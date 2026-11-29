@@ -101,6 +101,18 @@ def verify_resume(source_state, result_state, build_dir, video_frames):
                 scope="Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound")
 
 
+def make_command(mednafen, bios, cue, movie, state):
+    command = [str(mednafen), "-video.driver", "softfb", "-sound", "0",
+               "-autosave", "1", "-ss.region_autodetect", "0", "-ss.region_default",
+               "na", "-ss.bios_na_eu", str(bios), "-ss.cart", "none"]
+    # A copied config can contain absolute paths from an earlier audio run.
+    # Every writable state destination belongs to this new capture.
+    for setting, folder in (("state", "mcs"), ("sav", "sav"),
+                            ("savbackup", "b"), ("pgconfig", "pgconfig")):
+        command += ["-filesys.path_" + setting, str(state / folder)]
+    return command + ["-qtrecord.vcodec", "cscd", "-qtrecord", str(movie), str(cue)]
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source_run", type=Path)
@@ -163,12 +175,11 @@ def main():
         old = source / "emulator_state" / name
         if old.exists():
             shutil.copy2(old, state / name)
+    for folder in ("mcs", "sav", "b", "pgconfig"):
+        (state / folder).mkdir(exist_ok=True)
     movie_folder = Path(tempfile.mkdtemp(prefix="twc_capture_", dir=a.movie_dir.resolve(strict=True)))
     movie, frame, clip = movie_folder / "capture.mov", out / "frame.png", out / "capture.mp4"
-    command = [str(a.mednafen.resolve()), "-video.driver", "softfb", "-sound", "0",
-               "-autosave", "1", "-ss.region_autodetect", "0", "-ss.region_default",
-               "na", "-ss.bios_na_eu", str(bios), "-ss.cart", "none",
-               "-qtrecord.vcodec", "cscd", "-qtrecord", str(movie), str(cue)]
+    command = make_command(a.mednafen.resolve(), bios, cue, movie, state)
     env = dict(os.environ, MEDNAFEN_HOME=str(state), SDL_VIDEODRIVER="dummy",
                SDL_AUDIODRIVER="dummy")
     if injected:

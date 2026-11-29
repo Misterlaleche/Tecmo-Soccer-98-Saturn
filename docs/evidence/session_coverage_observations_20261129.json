@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "status": "incomplete_increment_after_execution_environment_outage",
+  "provenance": "Transcribed from completed tool output before outage; not original capture receipts, not newly rerun verification.",
+  "source_base": "4c136128d5ed91ef4e5acef27ca00cd59f4034bf",
+  "disc_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f",
+  "native_payloads_changed": false,
+  "archive_new_raw_evidence_confirmed": false,
+  "observations": [
+    {
+      "run": "run55_repeat_start",
+      "source": "rebuilt/run53_visible_video",
+      "mca_sha256": "4790c3184aa0af44fcec4053caa31abeb2f27a59ec02cfa2f58c4e5278ca49dd",
+      "exit_code": 0,
+      "resume_verified": true,
+      "coins": [
+        2,
+        0
+      ],
+      "starts": [
+        2,
+        0
+      ],
+      "continues": [
+        0,
+        0
+      ],
+      "credits_awarded": 2,
+      "credits": 0,
+      "clock": 36645,
+      "frames": 36541,
+      "reads": 184,
+      "rtc_rebases": 179,
+      "player_session_begin": [
+        36312,
+        36312
+      ],
+      "prior_player_total": 18375,
+      "prior_session_total": 18381
+    },
+    {
+      "run": "run59_repeat_match_audio",
+      "exit_code": 0,
+      "resume_verified": true,
+      "reads": 216,
+      "rtc_rebases": 211,
+      "phase": 5,
+      "recorded_error": 0,
+      "original_audio_analysis_passed": false,
+      "subsequent_read_only_audio_analysis": {
+        "seconds": 95.09498866213151,
+        "signal": "varying_pcm"
+      },
+      "verified_video_sibling": "run59_repeat_match_video_audio",
+      "visible_sibling": "BRA-SCO 0-0 TIME27 P1"
+    },
+    {
+      "run": "run60_p2_fresh_audio",
+      "fresh_boot": true,
+      "sound_enabled": true,
+      "exit_code": 0,
+      "fresh_start_integrity_checks": 18,
+      "explicit_start_expectations": 7,
+      "coins": [
+        0,
+        1
+      ],
+      "starts": [
+        0,
+        1
+      ],
+      "credits_awarded": 1,
+      "credits": 0,
+      "selected_players": 2,
+      "resident_checks": 13,
+      "rtc_checks": 13,
+      "reads": 77,
+      "rtc_rebases": 72,
+      "phase": 5,
+      "recorded_error": 0,
+      "original_audio_analysis_passed": false,
+      "subsequent_read_only_audio_analysis": {
+        "seconds": 198.58721088435374,
+        "signal": "varying_pcm"
+      }
+    },
+    {
+      "run": "run61_repeat_late_audio",
+      "exit_code": 0,
+      "resume_verified": true,
+      "audio_recording_validated": true,
+      "audio_seconds": 47.06371882086168,
+      "signal": "varying_pcm",
+      "clock": 48639,
+      "frames": 48502,
+      "reads": 216,
+      "begin": 36312,
+      "prior_player_total": 18375,
+      "prior_session_total": 18381
+    },
+    {
+      "run": "run62_repeat_close_audio",
+      "exit_code": 0,
+      "resume_verified": true,
+      "inputs_unchanged": true,
+      "mca_bytes": 1466584,
+      "mca_sha256": "36b310bb0cdad516474c93b04c0b13fa3839b84187bc0f7173d6c6c29589ddee",
+      "closure_verifier_result": "unconfirmed_at_outage",
+      "final_audio_analysis_result": "unconfirmed_at_outage"
+    },
+    {
+      "run": "run63_p2_confirm_audio",
+      "exit_code": 0,
+      "resume_verified": true,
+      "audio_recording_validated": true,
+      "game_confirmation_result": "not_independently_inspected"
+    }
+  ],
+  "failed_captures": [
+    "run60_p2_menu_audio_video",
+    "p2_match_visible"
+  ],
+  "completed_root_unit_tests": {
+    "extended_audio": 12,
+    "video_destination": 1
+  },
+  "whole_increment_review": "blocked_no_verdict",
+  "limitations": [
+    "New raw states and PCM not confirmed durably archived",
+    "No physical Saturn test",
+    "No complete soundtrack correctness assessment",
+    "No final second-closure verdict"
+  ]
+}
