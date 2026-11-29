@@ -101,6 +101,51 @@ def verify_resume(source_state, result_state, build_dir, video_frames):
                 scope="Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound")
 
 
+def validate_output_directory(out, source):
+    """Reject destinations that would modify or recursively copy the source."""
+    out, source = out.resolve(), source.resolve()
+    if out.exists() or out.is_relative_to(source):
+        raise ValueError("Use a new output directory outside the source run")
+
+
+def validate_resume_overrides(source_home):
+    """Require standard filenames and reject overrides that can redirect writes.
+
+    Mednafen loads module/game overrides after CLI settings. The primary
+    mednafen.cfg is safe to override by argv; these later files are not.
+    """
+    protected = {"filesys.path_" + name for name in ("state", "sav", "savbackup", "pgconfig")}
+    protected.update(("path_state", "path_sav"))
+    filenames = {"filesys.fname_state": "%f.%M%X", "filesys.fname_sav": "%f.%M%x",
+                 "filesys.fname_savbackup": "%f.%m%z%p.%x"}
+    primary = source_home / "mednafen.cfg"
+    candidates = [primary, source_home / "ss.cfg", *(source_home / "pgconfig").rglob("*.cfg")]
+    for path in candidates:
+        if not path.is_file():
+            continue
+        for line in path.read_text(encoding="utf-8-sig").splitlines():
+            words = line.split(None, 1)
+            if not words:
+                continue
+            key, value = words[0], words[1] if len(words) > 1 else ""
+            if key in filenames and value != filenames[key]:
+                raise ValueError(f"Capture requires the standard filename template: {path}: {key}")
+            if path != primary and key in protected:
+                raise ValueError(f"Copied override can redirect capture files: {path}: {words[0]}")
+
+
+def make_command(mednafen, bios, cue, movie, state):
+    command = [str(mednafen), "-video.driver", "softfb", "-sound", "0",
+               "-autosave", "1", "-ss.region_autodetect", "0", "-ss.region_default",
+               "na", "-ss.bios_na_eu", str(bios), "-ss.cart", "none"]
+    # A copied config can contain absolute paths from an earlier audio run.
+    # Every writable state destination belongs to this new capture.
+    for setting, folder in (("state", "mcs"), ("sav", "sav"),
+                            ("savbackup", "b"), ("pgconfig", "pgconfig")):
+        command += ["-filesys.path_" + setting, str(state / folder)]
+    return command + ["-qtrecord.vcodec", "cscd", "-qtrecord", str(movie), str(cue)]
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("source_run", type=Path)
@@ -124,6 +169,11 @@ def main():
         p.error("Provide both --input-preload and --input-script")
     source, cue, out, bios = (x.resolve() for x in
                               (a.source_run, a.cue, a.out_dir, a.bios))
+    try:
+        validate_output_directory(out, source)
+        validate_resume_overrides(source / "emulator_state")
+    except ValueError as error:
+        p.error(str(error))
     prior = json.loads((source / "run.json").read_text())
     before = disc_inputs(cue)
     if not prior["inputs_unchanged_during_run"] or prior["exit_code"]:
@@ -141,8 +191,6 @@ def main():
         p.error("Source autosave does not match its recorded digest")
     if not saved.name.startswith(cue.stem + "."):
         p.error("CUE basename must match the source autosave basename")
-    if out.exists():
-        p.error("Use a new output directory")
     state = out / "emulator_state"
     state.mkdir(parents=True)
     injected = None
@@ -163,12 +211,11 @@ def main():
         old = source / "emulator_state" / name
         if old.exists():
             shutil.copy2(old, state / name)
+    for folder in ("mcs", "sav", "b", "pgconfig"):
+        (state / folder).mkdir(exist_ok=True)
     movie_folder = Path(tempfile.mkdtemp(prefix="twc_capture_", dir=a.movie_dir.resolve(strict=True)))
     movie, frame, clip = movie_folder / "capture.mov", out / "frame.png", out / "capture.mp4"
-    command = [str(a.mednafen.resolve()), "-video.driver", "softfb", "-sound", "0",
-               "-autosave", "1", "-ss.region_autodetect", "0", "-ss.region_default",
-               "na", "-ss.bios_na_eu", str(bios), "-ss.cart", "none",
-               "-qtrecord.vcodec", "cscd", "-qtrecord", str(movie), str(cue)]
+    command = make_command(a.mednafen.resolve(), bios, cue, movie, state)
     env = dict(os.environ, MEDNAFEN_HOME=str(state), SDL_VIDEODRIVER="dummy",
                SDL_AUDIODRIVER="dummy")
     if injected:

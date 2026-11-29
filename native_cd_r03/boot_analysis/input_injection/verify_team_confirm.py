@@ -56,10 +56,23 @@ def main():
     parser.add_argument("after", type=Path)
     parser.add_argument("--boot", type=Path, default=ROOT / "native_cd_r03/original_boot")
     parser.add_argument("--epr", type=Path, default=ROOT / "intake_r02/recovered/epr20819.24")
+    parser.add_argument("--player", type=int, choices=(1, 2), default=1,
+                        help="Original player selector; default1 preserves the historical P1 check")
     parser.add_argument("--expect-team", type=lambda value: int(value, 0), choices=range(16), default=1,
                         help="Expected original team index; default1 preserves the historical Japan check")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
+    player_index = args.player - 1
+    team_key = "p%d_team" % args.player
+    team_address = 0x06076552 + 2 * player_index
+    wait_return = 0x06051bb8 if args.player == 1 else 0x06051d30
+    confirmed_return = 0x06051c14 if args.player == 1 else 0x06051d8c
+    host_a = 89 if args.player == 1 else 106
+    source_spans = list(SOURCE_SPANS)
+    if args.player == 2:
+        source_spans[0] = ("p2_shared_input_helper", 0x518b8, 0x51a40)
+        source_spans[2] = ("p2_wait_exit_and_first_postconfirm_yield", 0x51d2c, 0x51d8c)
+        source_spans.append(("p2_team_literal", 0x51c80, 0x51c84))
     manifest_path = args.boot / "payload_manifest.json"
     manifest = json.loads(manifest_path.read_text())
     kernel = (args.boot / "build/kernel.bin").read_bytes()
@@ -76,7 +89,7 @@ def main():
               "sha256": digest(source[lo:hi]),
               "before_matches_source": old_ram[lo:hi] == source[lo:hi],
               "after_matches_source": new_ram[lo:hi] == source[lo:hi]}
-             for name, lo, hi in SOURCE_SPANS]
+             for name, lo, hi in source_spans]
     checks = []
 
     def check(name, result):
@@ -88,6 +101,22 @@ def main():
     check("source literals identify the countdown, subcounter and original confirm mask",
           source[0x51b00:0x51b08].hex() == "060970c406099fd6"
           and source[0x51aec:0x51aee].hex() == "0e00")
+    if args.player == 2:
+        check("original P2 branch selects player1 index and the second team word",
+              source[0x51c80:0x51c84].hex() == "06076554"
+              and source[0x51d48:0x51d4c].hex() == "bdb6e401")
+        configs = []
+        for run in (args.before, args.after):
+            values = {}
+            for line in (run / "emulator_state/mednafen.cfg").read_text().splitlines():
+                key, _, value = line.partition(" ")
+                values[key] = value
+            configs.append(values)
+        check("both captured configurations bind P2 A to the verified independent key",
+              all(cfg.get("ss.input.port2") == "gamepad"
+                  and cfg.get("ss.input.port2.gamepad.a") == "keyboard 0x0 106"
+                  and cfg.get("ss.input.sport1.multitap") == cfg.get("ss.input.sport2.multitap") == "0"
+                  for cfg in configs))
     check("expected cursor derives from the intact original6x3 team table in both states",
           len(team_grid) == TEAM_GRID_COLUMNS * TEAM_GRID_ROWS and expected_cursor is not None
           and source[0x519cc:0x519d0].hex() == "06075b3c"
@@ -110,20 +139,20 @@ def main():
           after["receipt"]["input_injection_validated"] and events.get("script_complete")
           and not events.get("injector_error") and not events.get("held_scancodes_at_log_end")
           and [(e["scancode"], e["down"], e["push_result"]) for e in events.get("events", [])]
-          == [(89, 1, 1), (89, 0, 1)])
+          == [(host_a, 1, 1), (host_a, 0, 1)])
     delta = {key: after["frame"][key] - before["frame"][key]
              for key in ("frames", "samples", "busy")}
     check("normal native samples progressed on every added frame with no input error",
           delta["frames"] > 0 and delta["samples"] == delta["frames"] and delta["busy"] == 0
           and all(x["native_input_error"] == x["frame"]["last_error"] == x["error"] == 0
                   for x in (before, after)))
-    check("same original task and frame remain bound to P1 team selection",
+    check("same original task and frame remain bound to P%d team selection" % args.player,
           all(x["entry"] == 0x060085e6 and x["saved_sp"] == 0x060c77a8
-              and x["stack_low"] == 0x060c7400 and x["frame"]["r14"] == 0x06076552
+              and x["stack_low"] == 0x060c7400 and x["frame"]["r14"] == team_address
               and x["frame"]["r9"] == 0x06005634 for x in (old, new)))
     check("task advanced from unconfirmed wait to the original first postconfirmation wait",
-          old["frame"]["pr"] == 0x06051bb8 and old["frame"]["r11"] == 0xffffffff
-          and new["frame"]["pr"] == 0x06051c14 and new["frame"]["r11"] == 0
+          old["frame"]["pr"] == wait_return and old["frame"]["r11"] == 0xffffffff
+          and new["frame"]["pr"] == confirmed_return and new["frame"]["r11"] == 0
           and 0 < new["remaining_wait"] <= 60)
     check("countdown remains positive, excluding the original timeout return",
           0 < new["countdown"] <= old["countdown"] <= 10
@@ -138,15 +167,17 @@ def main():
           old["remaining_wait"] == 1 and timer_calls > 0
           and 0 <= postconfirm_frames < 60 and timer_calls + postconfirm_frames == delta["frames"])
     check("selected team, cursor, player and credit ledger stayed consistent",
-          before["p1_team"] == after["p1_team"] == args.expect_team
+          before[team_key] == after[team_key] == args.expect_team
           and old["cursor"] == new["cursor"] == expected_cursor
           and before["native_credit_ledger"] == after["native_credit_ledger"]
-          and before["selected_players"] == after["selected_players"] == 1)
+          and before["selected_players"] == after["selected_players"] == (1 << player_index))
     check("actual peripheral, native and SGL samples returned to released state",
-          after["frame"]["raw_p1"] == 0xffff
-          and after["physical_gamepad_serialization"]["port0"] == before["physical_gamepad_serialization"]["port0"]
-          and after["sgl_players"][0]["current_active_low"] == 0xffff)
-    result = {"schema": 2, "passed": all(x["passed"] for x in checks), "checks": checks,
+          after["frame"]["raw_p%d" % args.player] == 0xffff
+          and after["physical_gamepad_serialization"]["port%d" % player_index]
+              == before["physical_gamepad_serialization"]["port%d" % player_index]
+          and after["sgl_players"][player_index]["current_active_low"] == 0xffff)
+    result = {"schema": 3, "passed": all(x["passed"] for x in checks), "checks": checks,
+              "player": args.player, "host_a_scancode": host_a,
               "expected_team": args.expect_team, "expected_cursor": expected_cursor,
               "scope": "Actual original-game team confirmation by A before timeout, inferred from source-verified control flow, real input and capture continuity",
               "before": before, "after": after, "selector_before": old, "selector_after": new,
@@ -164,7 +195,10 @@ def main():
                       "expected_team_cells": matching_cells,
                       "index_contract": "Original519de..519ee addresses table[row*6+column]; ff cells are skipped by5196e..519d6."},
                   "timer_contract": "At051a4e, return0 only if970c4 already0 or decrement reaches0; otherwise return-1.99fd6 is incremented but its old unsigned value is tested>60, giving62 calls per decrement from0.",
-                  "confirmation_contract": "At051a12, P1 pressed word masked0e00 yields return0 for a fresh accepted action; the caller storesR11 and leaves the wait. Native A maps0400. Only timer return0 or this action result supplies the observed exit."},
+                  "confirmation_contract": "At051a12, the selected player's pressed word masked0e00 yields return0 for a fresh accepted action; the caller storesR11 and leaves the wait. Native A maps0400. Only timer return0 or this action result supplies the observed exit.",
+                  "player_selection": {"index": player_index, "team_address": team_address,
+                      "game_pressed_address": 0x06077f6c + 2 * player_index,
+                      "unconfirmed_return": wait_return, "first_postconfirmation_return": confirmed_return}},
               "verifier_sha256": digest(Path(__file__).read_bytes()),
               "manifest_sha256": digest(manifest_path.read_bytes()),
               "limits": ["Acceptance is established by the combined source and before/after evidence; this is not an instruction-by-instruction execution trace.",

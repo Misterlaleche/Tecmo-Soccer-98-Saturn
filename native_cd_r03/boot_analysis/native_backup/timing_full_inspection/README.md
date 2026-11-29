@@ -1,5 +1,9 @@
 # Read-only inspection of the full timing service
 
+For a second or later P1 session with retained timing statistics, use the
+separate [repeated-session delta verifier](REPEATED_SESSIONS.md). The
+first-interval rules described below remain unchanged.
+
 This tool inspects the `--transient-boot --timing-full` build. It
 does not change the frozen earlier run25 contract in the sibling
 `timing_close_contract/` folder, start an emulator, add runtime diagnostics or

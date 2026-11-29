@@ -62,15 +62,15 @@ def make_command(mednafen, bios, cue, wav_path, movie):
             "-qtrecord", str(movie), str(cue)]
 
 
-def inspect_wav(path):
+def inspect_wav(path, *, max_pcm_bytes=16 * 1024 * 1024):
     """Read actual PCM; no signal synthesis, normalization or audio repair."""
     with wave.open(str(path), "rb") as reader:
         channels, width, rate, frames, compression, _ = reader.getparams()
         if (channels, width, rate, compression) != (2, 2, RATE, "NONE"):
             raise ValueError(f"Expected PCM16 stereo at {RATE} Hz; got {reader.getparams()}")
         expected_bytes = frames * channels * width
-        if frames <= 0 or expected_bytes > 16 * 1024 * 1024:
-            raise ValueError("PCM sample count is empty or exceeds the short-capture bound")
+        if frames <= 0 or expected_bytes > max_pcm_bytes:
+            raise ValueError("PCM sample count is empty or exceeds the capture bound")
         pcm = reader.readframes(frames)
         if len(pcm) != expected_bytes:
             raise ValueError("WAV data is shorter than its declared sample count")
@@ -171,6 +171,7 @@ def run_capture(args):
         raise ValueError("Audio continuations must be between 1 and 5 seconds")
     if out.exists() or out.is_relative_to(source):
         raise ValueError("Use a new output directory outside the source run")
+    base.validate_resume_overrides(source / "emulator_state")
     prior = json.loads((source / "run.json").read_text())
     before = base.disc_inputs(cue)
     if prior.get("exit_code") != 0 or not prior.get("inputs_unchanged_during_run"):

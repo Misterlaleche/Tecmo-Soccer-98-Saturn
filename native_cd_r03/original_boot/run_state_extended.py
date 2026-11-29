@@ -12,12 +12,14 @@ import struct
 import subprocess
 import sys
 import time
+import wave
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "cd_environment"))
 from run_headless import disc_inputs
 sys.path.insert(0, str(ROOT / "native_cd_r03/tools"))
-from capture_resume import identity, verify_resume, validate_injection
+from capture_resume import identity, verify_resume, validate_injection, validate_resume_overrides
+from capture_audio_resume import inspect_wav, write_receipt
 
 
 def digest(path):
@@ -27,6 +29,7 @@ def digest(path):
 def resume_inputs(source, cue, bios, before):
     """Validate a frozen checkpoint without creating or changing output files."""
     source = source.resolve()
+    validate_resume_overrides(source / "emulator_state")
     prior_path = source / "run.json"
     prior = json.loads(prior_path.read_text())
     if not prior["inputs_unchanged_during_run"] or prior["exit_code"] != 0:
@@ -63,7 +66,7 @@ def resume_inputs(source, cue, bios, before):
                 copied_resume_files=records)
 
 
-def main():
+def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cue", type=Path)
     p.add_argument("--out-dir", type=Path, required=True)
@@ -74,21 +77,87 @@ def main():
     p.add_argument("--mednafen", type=Path, default=ROOT / "cd_environment/mednafen/AppDir/AppRun")
     p.add_argument("--input-preload", type=Path)
     p.add_argument("--input-script", type=Path)
-    a = p.parse_args()
-    if not 1 <= a.seconds <= 180:
+    p.add_argument("--audio", action="store_true",
+                   help="Enable sound and record PCM to capture.wav without a movie")
+    a = p.parse_args(argv)
+    if not math.isfinite(a.seconds) or not 1 <= a.seconds <= 180:
         p.error("Use 1..180 seconds")
     if bool(a.input_preload) != bool(a.input_script):
         p.error("Provide both --input-preload and --input-script")
+    return a
+
+
+def make_command(args, cue, bios, out):
+    state = out / "emulator_state"
+    command = [str(args.mednafen.resolve()), "-video.driver", "softfb", "-sound", "1" if args.audio else "0",
+               "-autosave", "1", "-ss.region_autodetect", "0", "-ss.region_default", "na",
+               "-ss.bios_na_eu", str(bios), "-ss.cart", "none"]
+    # An audio/video capture may have saved absolute paths in its config.
+    # Override every writable state path to keep the source checkpoint intact.
+    for setting, folder in (("state", "mcs"), ("sav", "sav"),
+                            ("savbackup", "b"), ("pgconfig", "pgconfig")):
+        command += ["-filesys.path_" + setting, str(state / folder)]
+    if args.audio:
+        command += ["-sound.driver", "sdl", "-sound.device", "default", "-sound.rate", "44100",
+                    "-sound.volume", "100", "-ss.forcemono", "0", "-soundrecord", str(out / "capture.wav")]
+    return command + [str(cue)]
+
+
+def capture_environment(state, parent_env=None):
+    env = dict(os.environ if parent_env is None else parent_env)
+    # Only the explicitly supplied input schedule may influence this capture.
+    for name in ("LD_PRELOAD", "SHARUN_ALLOW_LD_PRELOAD", "TWC_SDL_EVENT_SCRIPT", "TWC_SDL_EVENT_LOG"):
+        env.pop(name, None)
+    env.update(MEDNAFEN_HOME=str(state), SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy")
+    return env
+
+
+def validate_output_directory(out, source=None):
+    out = out.resolve()
+    if out.exists() or (source is not None and out.is_relative_to(source.resolve())):
+        raise ValueError("Use a new output directory outside the source run")
+
+
+def finish_audio_receipt(out, result, *, enabled, seconds):
+    operational = bool(result.get("exit_code") == 0 and len(result.get("autosaves", [])) == 1
+                       and result.get("inputs_unchanged_during_run")
+                       and (not result.get("resume_requested") or result.get("resume_verified"))
+                       and (not result.get("input_injection") or result["input_injection"].get("validated")))
+    if not enabled:
+        write_receipt(out, result)
+        return operational
+    result.update(audio_recording_requested=True, audio_recording_validated=False)
+    # Retain the execution and exact MCA identities even if WAV analysis fails.
+    write_receipt(out, result)
+    try:
+        # SDL dummy can advance faster than host wall time. Bound memory use
+        # independently; never reject PCM for exceeding the requested wall time.
+        budget = 128 * 1024 * 1024
+        result["audio_recording_limits"] = {"max_pcm_bytes": budget,
+            "requested_host_seconds": seconds, "wall_time_is_not_emulated_duration": True}
+        result["audio"] = inspect_wav(out / "capture.wav", max_pcm_bytes=budget)
+        result["audio_recording_validated"] = operational and result["audio"]["format_valid"]
+        result["audio_recording_scope"] = (
+            "PCM format/activity and capture continuity only; no movie or independent recorded-frame count. "
+            "Music, effects, audiovisual synchronization and physical Saturn audio are not certified.")
+    except (OSError, ValueError, EOFError, wave.Error) as error:
+        result["audio_analysis_error"] = str(error)
+    write_receipt(out, result)
+    return result["audio_recording_validated"]
+
+
+def main():
+    a = parse_args()
+    tool_hash = digest(Path(__file__))
     cue, out, bios = a.cue.resolve(), a.out_dir.resolve(), a.bios.resolve()
+    validate_output_directory(out, a.resume_run)
     before, cue_hash, bios_hash = disc_inputs(cue), digest(cue), digest(bios)
     resume = None
     if a.resume_run:
-        if out.exists():
-            p.error("Use a new output directory for resume")
         try:
             resume = resume_inputs(a.resume_run, cue, bios, before)
         except (OSError, ValueError, KeyError, TypeError) as error:
-            p.error(str(error))
+            raise SystemExit(str(error)) from error
     state = out / "emulator_state"
     state.mkdir(parents=True, exist_ok=False)
     if resume:
@@ -99,11 +168,11 @@ def main():
             item["copied_path"] = str(destination)
             item["copied_sha256_before_run"] = digest(destination)
             if item["copied_sha256_before_run"] != item["sha256"]:
-                p.error("Resume input changed while copying: " + item["relative_path"])
-    command = [str(a.mednafen.resolve()), "-video.driver", "softfb", "-sound", "0", "-autosave", "1",
-               "-ss.region_autodetect", "0", "-ss.region_default", "na", "-ss.bios_na_eu", str(bios),
-               "-ss.cart", "none", str(cue)]
-    env = dict(os.environ, MEDNAFEN_HOME=str(state), SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy")
+                raise SystemExit("Resume input changed while copying: " + item["relative_path"])
+    for folder in ("mcs", "sav", "b", "pgconfig"):
+        (state / folder).mkdir(exist_ok=True)
+    command = make_command(a, cue, bios, out)
+    env = capture_environment(state)
     injected = None
     if a.input_preload:
         preload = a.input_preload.resolve(strict=True)
@@ -151,7 +220,11 @@ def main():
                   input_images_before_run=before, input_images_after_run=after,
                   inputs_unchanged_during_run=same, autosaves=saves,
                   capture_mode="Actual Mednafen machine-state capture, no video recorder",
-                  scope="Emulator execution only. Independent state verification is a separate step. Sound disabled.")
+                  requested_seconds=a.seconds,
+                  sound_enabled=a.audio,
+                  tool_sha256=tool_hash,
+                  scope=("Emulator execution only. Independent state verification is a separate step. "
+                         + ("Sound enabled with PCM recording." if a.audio else "Sound disabled.")))
     if injected:
         log_path = Path(injected["log"])
         injected["log_sha256"] = digest(log_path) if log_path.exists() else None
@@ -174,30 +247,37 @@ def main():
                 bound = math.ceil(a.seconds * 61)
                 continuity = verify_resume(Path(resume["source_autosave_path"]),
                                            Path(saves[0]["path"]), cue.parent, bound)
-                # This argument bounds a possible fresh boot; it is not a video measurement.
+                # Host time is only a heuristic: dummy audio can run faster than wall time.
+                # Preserve the historical consistency checks without claiming a measured bound.
                 continuity.pop("recorded_video_frames", None)
                 continuity["state_only_fresh_boot_frame_bound"] = bound
-                continuity["frame_bound_basis"] = "ceil(requested wall seconds * 61); conservative surrogate, no frames were recorded"
+                continuity["frame_bound_basis"] = "ceil(requested wall seconds * 61); host-time heuristic, not an independent emulated-frame bound"
+                continuity["independent_emulated_frame_count_available"] = False
+                continuity["fresh_boot_exclusion_proven"] = False
+                continuity["scope"] = ("Copied-state identity and monotone native-counter consistency. "
+                    "The host-time heuristic does not independently exclude a fresh boot; "
+                    "game-state and transaction claims require separate inspection.")
                 result["resume_continuity"] = continuity
                 result["resume_verified"] = (continuity["verified"]
                     and result["source_resume_files_unchanged"]
                     and result["source_run_report_unchanged"]
                     and result["original_autosave_unchanged"] and same)
                 if result["resume_verified"]:
-                    result["capture_mode"] = "Actual Mednafen state-only execution resumed from a verified copied checkpoint; not a fresh boot"
+                    result["capture_mode"] = "Actual Mednafen state-only execution consistent with the verified copied checkpoint; see continuity scope"
             except (OSError, ValueError, KeyError, struct.error) as error:
                 result["resume_verification_error"] = str(error)
-    (out / "run.json").write_text(json.dumps(result, indent=2) + "\n")
+    valid = finish_audio_receipt(out, result, enabled=a.audio, seconds=a.seconds)
     summary = dict(report=str(out / "run.json"), exit_code=process.returncode,
                    autosaves=len(saves), inputs_unchanged=same)
     if resume:
         summary["resume_verified"] = result["resume_verified"]
     if injected:
         summary["input_events_verified"] = injected["validated"]
+    if a.audio:
+        summary["audio_recording_validated"] = result["audio_recording_validated"]
+        summary["signal_classification"] = result.get("audio", {}).get("signal_classification")
     print(json.dumps(summary))
-    raise SystemExit(0 if process.returncode == 0 and saves and same
-                     and (not resume or result["resume_verified"])
-                     and (not injected or injected["validated"]) else 1)
+    raise SystemExit(0 if valid else 1)
 
 
 if __name__ == "__main__":

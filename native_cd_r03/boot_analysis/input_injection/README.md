@@ -1,5 +1,10 @@
 # Input events for the supplied headless Mednafen session
 
+The independent P2 profile and its current recovery checks are documented in
+[P2_REVALIDATION_20261129.md](P2_REVALIDATION_20261129.md). That profile adds
+F13–F21 without changing the historical P1 mappings below. The historical
+sections retain the scope of their original captures.
+
 The supplied Mednafen1.32.1 can receive the port's ordinary controller input
 through SDL2 keyboard events while using the `dummy` video driver. This helper
 preloads a host library that submits scheduled key presses and releases through

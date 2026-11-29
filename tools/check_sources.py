@@ -66,6 +66,9 @@ def main():
             ("report_profiles", "native_cd_r03/tests", "test_report_profile.py"),
             ("capture_output", "native_cd_r03/tests", "test_capture_output.py"),
             ("build_profiles", "native_cd_r03/original_boot/tests", "test_build_profiles.py"),
+            ("extended_audio", "native_cd_r03/original_boot/tests", "test_extended_audio.py"),
+            ("capture_paths", "native_cd_r03/tests", "test_capture_paths.py"),
+            ("repeated_sessions", "native_cd_r03/boot_analysis/native_backup/timing_full_inspection", "test_session_delta.py"),
         ]:
             command = [sys.executable, "-m", "unittest", "discover", "-s", folder, "-p", pattern]
             result = subprocess.run(command, cwd=ROOT, check=True, text=True, capture_output=True)
