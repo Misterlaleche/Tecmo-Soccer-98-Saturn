@@ -1,0 +1,69 @@
+{
+  "artifacts": [
+    {
+      "all_member_bytes_and_hashes_verified": true,
+      "bytes": 9632615,
+      "manifest_files": 4,
+      "manifest_payload_bytes": 19211014,
+      "manifest_sha256": "d84828d76ae901e8c7b3553ba4d4dd359deb6f217b381f5aa0fb6d89da6e3831",
+      "member_files": 5,
+      "name": "Tecmo_World_Cup_98_V8_MODE_Consola_20261129.zip",
+      "path": "/tmp/tecmo-v8-delivery-final/Tecmo_World_Cup_98_V8_MODE_Consola_20261129.zip",
+      "sha256": "42fba74690d8a18a2fdc2f600255fee56a789e0bc56d516e3218ea9810f34db7"
+    },
+    {
+      "all_member_bytes_and_hashes_verified": true,
+      "bytes": 128227260,
+      "manifest_files": 705,
+      "manifest_payload_bytes": 193200988,
+      "manifest_sha256": "a8cac0c2f6c458cea4b12948099cf7f2b6a198a9381d93bb5cff1ef2959eba02",
+      "member_files": 706,
+      "name": "Tecmo_World_Cup_98_V8_Evidencia_Consola_20261129.tar.xz",
+      "path": "/tmp/tecmo-v8-delivery-final/Tecmo_World_Cup_98_V8_Evidencia_Consola_20261129.tar.xz",
+      "sha256": "1f1344a323a3e12e83147a1beaccfd1552d004514dcd12bc19930e9fe5c3cada",
+      "tar_uncompressed_bytes": 194242560,
+      "xz_eof_verified": true
+    }
+  ],
+  "build_bin_sha256": "b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15",
+  "capture_index_sha256": "0f34be6d510cdb99ef660c84334f4e653e99ffac593f6e7a15b28b3fee42d653",
+  "captures_excluded_from_verified_results": 2,
+  "captures_in_verified_results": 47,
+  "captures_total": 49,
+  "compression": {
+    "tar": "XZ preset6",
+    "zip": "DEFLATE"
+  },
+  "excluded_inputs": [
+    {
+      "path": "attract_validation/analyze_attract_video.py",
+      "reason": "Not a validation text/PNG/MP4 extra; Python scripts recovered from Git"
+    },
+    {
+      "path": "build_c/source_snapshot/",
+      "reason": "Source copy recovered from pinned Git commit; source_snapshot.json retained"
+    },
+    {
+      "path": "crt_validation/__pycache__/",
+      "reason": "Python bytecode cache"
+    },
+    {
+      "path": "crt_validation/analyze_crt_runs.py",
+      "reason": "Not a validation text/PNG/MP4 extra; Python scripts recovered from Git"
+    },
+    {
+      "path": "cycle_validation/verify_console_close.py",
+      "reason": "Not a validation text/PNG/MP4 extra; Python scripts recovered from Git"
+    }
+  ],
+  "passed": true,
+  "publication": "Exclusive hard links of fully verified temporary files; existing paths are rejected",
+  "schema": 1,
+  "source_commit": "69823a3ac042b2eb42e220106ad5d38494c96f1b",
+  "source_commit_timestamp": 1795992369,
+  "source_commit_url": "https://github.com/Misterlaleche/Tecmo-Soccer-98-Saturn/commit/69823a3ac042b2eb42e220106ad5d38494c96f1b",
+  "source_recovery": "Pinned Git commit; repository and build_c/source_snapshot source copies are not archived",
+  "source_repository": "https://github.com/Misterlaleche/Tecmo-Soccer-98-Saturn",
+  "source_tree": "594dc145a335071ca67a10607bddfbf37721f1b6",
+  "verification_scope": "All ZIP/TAR member sizes and SHA-256, ZIP CRC, strict single-stream XZ EOF and zero TAR padding; no emulator execution"
+}

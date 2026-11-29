@@ -29,6 +29,10 @@ un único inicio y cero monedas/créditos.
 [Guía del módulo de consola](native_cd_r03/original_boot/console/README.md) ·
 [English overview](docs/README_EN.md)
 
+La entrega v8 está cerrada: ZIP BIN/CUE para MODE y respaldo de evidencias.
+Sus [nombres, tamaños y hashes](docs/evidence/console_v8_20261129/release_artifacts.json)
+están publicados junto a la comprobación de recuperación en otra carpeta.
+
 ### Controles y opciones
 
 | Pantalla | Cruceta | A / Start | B |

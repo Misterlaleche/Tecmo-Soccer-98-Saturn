@@ -49,10 +49,38 @@ ubicaciones actuales y comprueban la relación por hashes.
 
 El build congelado se encuentra en `/tmp/tecmo-console-v8/build_c/`. Sus capturas
 usan ese BIN/CUE y su `payload_manifest.json`; no se reanudan con un build v7 ni
-con una reconstrucción posterior que tenga otro hash. Los archivos definitivos
-de distribución y respaldo están pendientes de empaquetado en este checkpoint.
-Sus nombres, tamaños y hashes se añadirán cuando se verifiquen; no se debe usar
-el ZIP v7 como si contuviera v8.
+con una reconstrucción posterior que tenga otro hash. Los entregables finales
+están verificados y guardados:
+
+- `Tecmo_World_Cup_98_V8_MODE_Consola_20261129.zip`: BIN/CUE C, LEEME,
+  SHA256SUMS y manifiesto; 9.632.615 bytes.
+- `Tecmo_World_Cup_98_V8_Evidencia_Consola_20261129.tar.xz`: 706 archivos,
+  incluidos 49 MCA distintos (47 válidos y dos intentos descartados), disco
+  exacto, outputs de compilación, vídeos, entradas y verificaciones;
+  128.227.260 bytes.
+
+Las identidades completas están en
+[release_artifacts.json](evidence/console_v8_20261129/release_artifacts.json).
+La [verificación de paquetes](evidence/console_v8_20261129/delivery_packaging_verification.json)
+comprueba todos los miembros y el final del flujo XZ. La
+[prueba de recuperación](evidence/console_v8_20261129/relocated_verification.json)
+vuelve a validar las 47 capturas desde otra carpeta y contrasta los 96 archivos
+de compilación con su código Git.
+
+El respaldo incluye `RECUPERAR.txt`, `MANIFEST.json`, `work/capture_index.json`
+y los directorios `work/build_c` y `work/<captura>`. Las fuentes y verificadores
+se recuperan del commit **`69823a3ac042b2eb42e220106ad5d38494c96f1b`**, árbol
+`594dc145a335071ca67a10607bddfbf37721f1b6`; no se duplica el checkout dentro
+del archivo binario. Tras clonar y seleccionar ese commit limpio, ejecutar:
+
+```sh
+python3 "$TWC_REPO/docs/evidence/console_v8_20261129/reverify_archive.py" \
+  "$TWC_RECOVERED" --repo "$TWC_REPO" --output NUEVO_INFORME.json
+```
+
+`TWC_RECOVERED` debe apuntar a la carpeta extraída
+`Tecmo_World_Cup_98_V8_Evidencia_Consola_20261129`. No se modifican los recibos
+históricos ni se ejecuta el emulador durante esa comprobación.
 
 `c_saved3` conserva el primer guardado de Hard, 120 sec, V-Goal 60 sec,
 5 Kick & SD y CRT `(4,-3)`. `c_cold_restore24` arrancó otra instancia copiando

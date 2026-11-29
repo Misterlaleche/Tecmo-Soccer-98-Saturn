@@ -130,8 +130,14 @@ sin aumentar los inicios ni New Game.
 - [x] Completar partido, verificar cierre y regreso a la demostración del build C.
 - [x] Cerrar la suite completa de host y los contratos de fuentes exigidos para la entrega.
 - [x] Actualizar ESTADO, RECUPERAR y ARQUITECTURA para v8 conservando el registro v7.
-- [ ] Regenerar el manifiesto final y registrar commit/identidades de publicación.
-- [ ] Preparar y verificar los paquetes BIN/CUE y respaldo.
-- [ ] Publicar Git y guardar los entregables finales.
+- [x] Regenerar el manifiesto final y registrar commit/identidades de publicación.
+- [x] Preparar y verificar los paquetes BIN/CUE y respaldo.
+- [x] Publicar Git y guardar los entregables finales.
+
+Fuentes del respaldo: `69823a3ac042b2eb42e220106ad5d38494c96f1b`. La
+verificación del paquete y la extracción en otra carpeta pasan; el respaldo
+contiene 706 archivos y 49 MCA (47 válidos y dos excluidos documentados).
+Las identidades de ambos entregables están en
+[release_artifacts.json](../../evidence/console_v8_20261129/release_artifacts.json).
 
 La confirmación física v8 queda separada de esta aceptación en Mednafen.

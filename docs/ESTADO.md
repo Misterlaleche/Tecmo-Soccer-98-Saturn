@@ -63,6 +63,18 @@ comprobar el centrado en la pantalla real y la recuperación de opciones tras
 apagar. No se ha validado una partida simultánea completa de dos jugadores
 en v8 ni una nueva sesión completa con sonido activado.
 
+### Entrega v8 cerrada
+
+Los dos entregables están verificados y guardados. El ZIP MODE contiene el
+BIN/CUE C exacto; el respaldo conserva 49 estados distintos, sus medios y
+verificaciones. Las fuentes se recuperan del commit
+`69823a3ac042b2eb42e220106ad5d38494c96f1b`.
+Los nombres, tamaños y hashes están en
+[release_artifacts.json](evidence/console_v8_20261129/release_artifacts.json).
+La extracción en otra carpeta volvió a verificar 705 miembros según el
+manifiesto, 96 fuentes de compilación y los 47 estados aceptados. El paquete
+completo incluye además el propio manifiesto: 706 archivos.
+
 ## Historial v7 — espera del título a la selección
 
 El usuario confirma que la entrega anterior ya funciona en su Saturn. La

@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "release": "v8 console menu and persistent settings",
+  "date": "2026-11-29",
+  "source_commit": "69823a3ac042b2eb42e220106ad5d38494c96f1b",
+  "source_tree": "594dc145a335071ca67a10607bddfbf37721f1b6",
+  "source_url": "https://github.com/Misterlaleche/Tecmo-Soccer-98-Saturn/tree/69823a3ac042b2eb42e220106ad5d38494c96f1b",
+  "frozen_build": "C",
+  "build_bin_sha256": "b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15",
+  "host_contract_groups_passed": 26,
+  "captured_states": 49,
+  "verified_states": 47,
+  "known_excluded_attempts": 2,
+  "emulator_match_cycle_verified": true,
+  "physical_saturn_v8_verified": false,
+  "artifacts_saved": true,
+  "private_delivery": "Binary companions are delivered separately; BIOS, SDK and original input ROM chips are excluded. Source code remains in the pinned Git commit.",
+  "artifacts": [
+    {
+      "all_member_bytes_and_hashes_verified": true,
+      "bytes": 9632615,
+      "manifest_files": 4,
+      "manifest_payload_bytes": 19211014,
+      "manifest_sha256": "d84828d76ae901e8c7b3553ba4d4dd359deb6f217b381f5aa0fb6d89da6e3831",
+      "member_files": 5,
+      "name": "Tecmo_World_Cup_98_V8_MODE_Consola_20261129.zip",
+      "sha256": "42fba74690d8a18a2fdc2f600255fee56a789e0bc56d516e3218ea9810f34db7"
+    },
+    {
+      "all_member_bytes_and_hashes_verified": true,
+      "bytes": 128227260,
+      "manifest_files": 705,
+      "manifest_payload_bytes": 193200988,
+      "manifest_sha256": "a8cac0c2f6c458cea4b12948099cf7f2b6a198a9381d93bb5cff1ef2959eba02",
+      "member_files": 706,
+      "name": "Tecmo_World_Cup_98_V8_Evidencia_Consola_20261129.tar.xz",
+      "sha256": "1f1344a323a3e12e83147a1beaccfd1552d004514dcd12bc19930e9fe5c3cada",
+      "tar_uncompressed_bytes": 194242560,
+      "xz_eof_verified": true
+    }
+  ],
+  "packaging_verification": "delivery_packaging_verification.json",
+  "relocated_reverification": "relocated_verification.json"
+}
