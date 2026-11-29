@@ -1,0 +1,467 @@
+{
+  "schema": 1,
+  "passed": false,
+  "checks": [
+    {
+      "name": "actual MCA identity matches completed capture receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "capture exited cleanly without changing its inputs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "local frozen disc matches executed disc receipt",
+      "passed": true,
+      "detail": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49"
+    },
+    {
+      "name": "enabled bounded 688 profile",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all initialized resident code matches frozen build",
+      "passed": true,
+      "detail": {
+        "bytes": 9180,
+        "live_sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493"
+      }
+    },
+    {
+      "name": "resident remains below fixed private window",
+      "passed": true,
+      "detail": {
+        "resident_end": 100678872,
+        "remaining_bytes": 40
+      }
+    },
+    {
+      "name": "versioned report and private window identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "clock alias is the canonical 48-byte frame state's counter",
+      "passed": true,
+      "detail": 100676600
+    },
+    {
+      "name": "error alias is the existing 552-byte backup state's last_error",
+      "passed": true,
+      "detail": 100676560
+    },
+    {
+      "name": "live 688 slot is bound to the exact 92-byte begin implementation",
+      "passed": true,
+      "detail": {
+        "address": 100675640,
+        "bytes": 92
+      }
+    },
+    {
+      "name": "all surviving declared program patches match actual RAM",
+      "passed": true,
+      "detail": {
+        "count": 47,
+        "failed": []
+      }
+    },
+    {
+      "name": "fresh slot0 remains selected",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "dirty byte remains boolean; publication may already have cleared it",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "native input, frame and backup contain no reported error",
+      "passed": true,
+      "detail": {
+        "input": 0,
+        "frame": 0,
+        "backup": 0
+      }
+    },
+    {
+      "name": "one credit is accounted for each accepted start",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "begin 00 has a nonzero timestamp at or before the captured clock",
+      "passed": true,
+      "detail": {
+        "private_offset": 576,
+        "address": 100679488,
+        "value": 7710,
+        "counter_delta_modulo_u32": 16698
+      }
+    },
+    {
+      "name": "begin 10 has a nonzero timestamp at or before the captured clock",
+      "passed": true,
+      "detail": {
+        "private_offset": 560,
+        "address": 100679472,
+        "value": 7710,
+        "counter_delta_modulo_u32": 16698
+      }
+    },
+    {
+      "name": "supplied Japan BIOS identity",
+      "passed": true,
+      "detail": "ac778ec04aaa4df296d30743536da3de31281f8ae5c94d7be433dcc84e25d85b"
+    },
+    {
+      "name": "supplied program identity",
+      "passed": true,
+      "detail": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+    },
+    {
+      "name": "audited BIOS source spans match",
+      "passed": true,
+      "detail": [
+        {
+          "name": "timing_dispatch_and_close",
+          "cpu_rom_start": 14402,
+          "cpu_rom_end_exclusive": 14804,
+          "sha256": "7be9090878b607b96783c225477ccd29889e50167d98734ea9bd59e490073c2b",
+          "matches_pinned_source": true
+        },
+        {
+          "name": "player_close_and_dirty_tail",
+          "cpu_rom_start": 14636,
+          "cpu_rom_end_exclusive": 14804,
+          "sha256": "0a0122e4d95193985e922427991c039dd7955153ea2418d6c6f622e19acf840d",
+          "matches_pinned_source": true
+        },
+        {
+          "name": "exact_statistics_add",
+          "cpu_rom_start": 3788,
+          "cpu_rom_end_exclusive": 3836,
+          "sha256": "69369ee9dd9c2f300b2a7df646e1701f4b2302097892355f0e8e46b551dd9189",
+          "matches_pinned_source": true
+        },
+        {
+          "name": "dirty_setter_resident_rom",
+          "cpu_rom_start": 198032,
+          "cpu_rom_end_exclusive": 198040,
+          "sha256": "0ce2ae966ef4cdcd685459f8e2f3fa0d23c8743c5f0a96428c3cc8c08f89783f",
+          "matches_pinned_source": true
+        }
+      ]
+    },
+    {
+      "name": "successful timing tail reaches source dirty setter",
+      "passed": true,
+      "detail": {
+        "slot": "06000648",
+        "resident_target": "06001190",
+        "dirty_byte": "06000653"
+      }
+    },
+    {
+      "name": "actual stop is the observed player1 close boundary",
+      "passed": false,
+      "detail": {
+        "present": false,
+        "slot": 0,
+        "error": 0,
+        "call_pc": 0,
+        "return_pc": 0,
+        "args_r4_r7": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "unmodified native call sets20 in JSR delay slot",
+      "passed": true,
+      "detail": {
+        "raw_start": 23904,
+        "source_sha256": "037dfb47b796052ae7c1ea4ccf2e9de8c5dd2b7129d3d4b3605adc32fd13fdb4",
+        "call_pc": 100687204,
+        "return_pc": 100687208
+      }
+    },
+    {
+      "name": "that call resolves the relocated private688 slot",
+      "passed": true,
+      "detail": {
+        "literal_cell": 100687716,
+        "original_value": 100664968,
+        "live_value": 100679048
+      }
+    },
+    {
+      "name": "actual boundary has the recorded clock and player timestamp",
+      "passed": false,
+      "detail": {
+        "clock": 24408,
+        "player1": 7710,
+        "player2": 0,
+        "session": 7710
+      }
+    },
+    {
+      "name": "selected statistics remain the original fresh1a01 record",
+      "passed": true,
+      "detail": "1a01000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "name": "original initialized scores remain intact",
+      "passed": true,
+      "detail": "16909b8f9308e00a50118d4179f7c4dab604e5b1417ca45053f72d874d663225"
+    },
+    {
+      "name": "no prior close error or global elapsed total",
+      "passed": true,
+      "detail": {
+        "elapsed_total": 0,
+        "last_error": 0
+      }
+    },
+    {
+      "name": "source addition returns the predicted player total",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "predicted mutation is confined to the source close contract",
+      "passed": true,
+      "detail": {
+        "changed_backup_byte_offsets": [
+          524,
+          525,
+          528,
+          529,
+          532,
+          533
+        ],
+        "changed_window_byte_offsets": [
+          83
+        ]
+      }
+    },
+    {
+      "name": "all three predicted duration values are4209",
+      "passed": false,
+      "detail": null
+    }
+  ],
+  "scope": "Read-only actual688/20 boundary verification and source-derived prediction. Player close has NOT executed in this capture.",
+  "state_sha256": "81c67cba0afbf825d63b85e6e7c231c1d80fdf249ff35ef37431c05b83555d13",
+  "receipt_sha256": "b31d09f18d0fa2b2dc9c1961811fcca561a9ff8bc5e138fb65dfe094ff8dde63",
+  "manifest_sha256": "97ca83f2804cb49012807fd5416939c07816d531d204d0d08feed1a92ecf22b3",
+  "executed_disc_sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49",
+  "live_kernel_sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493",
+  "source": {
+    "bios_file": "epr-20091.ic8",
+    "bios_region": "Japan",
+    "bios_raw_sha256": "ac778ec04aaa4df296d30743536da3de31281f8ae5c94d7be433dcc84e25d85b",
+    "bios_cpu_order": "Adjacent bytes swapped within each16-bit word",
+    "ranges": [
+      {
+        "name": "timing_dispatch_and_close",
+        "cpu_rom_start": 14402,
+        "cpu_rom_end_exclusive": 14804,
+        "sha256": "7be9090878b607b96783c225477ccd29889e50167d98734ea9bd59e490073c2b",
+        "matches_pinned_source": true
+      },
+      {
+        "name": "player_close_and_dirty_tail",
+        "cpu_rom_start": 14636,
+        "cpu_rom_end_exclusive": 14804,
+        "sha256": "0a0122e4d95193985e922427991c039dd7955153ea2418d6c6f622e19acf840d",
+        "matches_pinned_source": true
+      },
+      {
+        "name": "exact_statistics_add",
+        "cpu_rom_start": 3788,
+        "cpu_rom_end_exclusive": 3836,
+        "sha256": "69369ee9dd9c2f300b2a7df646e1701f4b2302097892355f0e8e46b551dd9189",
+        "matches_pinned_source": true
+      },
+      {
+        "name": "dirty_setter_resident_rom",
+        "cpu_rom_start": 198032,
+        "cpu_rom_end_exclusive": 198040,
+        "sha256": "0ce2ae966ef4cdcd685459f8e2f3fa0d23c8743c5f0a96428c3cc8c08f89783f",
+        "matches_pinned_source": true
+      }
+    ],
+    "program_file": "epr20819.24",
+    "program_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+    "program_pc_bias": 100663296
+  },
+  "inspection_tools": {
+    "verify_close_boundary.py": "3cb8f2113f1b1f8b6cc2ff1995856b65872fef99c698b739d2cb7a3dfcaf10e5",
+    "contract.py": "fa1d65abaae7cd9a05e7766bf528dbb55c2135ed834a69cbd9bfeacd82025a41",
+    "timing_begin/inspect_capture.py": "2b4608bcc994191385859f318b777ccaea227d5324a5c78e9ebf50df8632ab4e"
+  },
+  "observed": {
+    "terminal": {
+      "present": false,
+      "slot": 0,
+      "error": 0,
+      "call_pc": 0,
+      "return_pc": 0,
+      "args_r4_r7": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "clock_address": 100676600,
+    "clock": 24408,
+    "player1_timestamp": 7710,
+    "player2_timestamp": 0,
+    "session_timestamp": 7710,
+    "slot": 0,
+    "dirty": 0,
+    "backup_address": 100676012,
+    "stats_address": 100676524,
+    "stats_hex": "1a01000000000000000000000000000000000000000000000000000000000000",
+    "elapsed_total": 0,
+    "last_error": 0,
+    "game_scores_sha256": "16909b8f9308e00a50118d4179f7c4dab604e5b1417ca45053f72d874d663225",
+    "frame": {
+      "pad_raw0": 65535,
+      "pad_raw1": 65535,
+      "pad_samples": 24339,
+      "pad_busy": 0,
+      "pad_connected": 3,
+      "pad_unsupported": 0,
+      "pad_last_sf": 128,
+      "pad_last_sr": 207,
+      "frames": 24339,
+      "clock_counter": 24408,
+      "last_error": 0,
+      "private_commits": 3
+    },
+    "input": {
+      "magic": 1414090289,
+      "poll_sequence": 24339,
+      "credited_sequence": 24339,
+      "last_error": 0,
+      "raw_port0": 0,
+      "raw_port1": 0,
+      "raw_port2": 0,
+      "raw_port3": 0,
+      "raw_port4": 0,
+      "raw_port5": 0,
+      "coins0": 1,
+      "coins1": 0,
+      "coins_processed": 1,
+      "credits_awarded": 1,
+      "starts0": 1,
+      "starts1": 0,
+      "continues0": 0,
+      "continues1": 0,
+      "dropped_notifications": 0,
+      "credit_limit": 24,
+      "credits": 0,
+      "remainder": 0
+    },
+    "completed_reads": 101,
+    "cpu": {
+      "SH2-M": {
+        "pc": 100670234,
+        "pr": 100670626,
+        "sr": 256,
+        "gbr": 101710848,
+        "vbr": 100663296,
+        "sp": 101481188,
+        "r4_r7": [
+          20736,
+          0,
+          0,
+          0
+        ]
+      },
+      "SH2-S": {
+        "pc": 101067730,
+        "pr": 101067696,
+        "sr": 1009,
+        "gbr": 101710848,
+        "vbr": 100664320,
+        "sp": 101709568,
+        "r4_r7": [
+          638526024,
+          360448,
+          101610112,
+          101094864
+        ]
+      }
+    }
+  },
+  "predicted_successful_close": {
+    "executed": false,
+    "command": 32,
+    "sampled_clock": 24408,
+    "delta_modulo_u32": 16698,
+    "writes": [
+      {
+        "field": "maximum_player_duration",
+        "dense_stats_offset": 10,
+        "private_ram_address": 100676534,
+        "sparse_backup_token": 538459540,
+        "before": 0,
+        "predicted_after": 16698,
+        "aligned_u32_access_permitted": false
+      },
+      {
+        "field": "minimum_player_duration",
+        "dense_stats_offset": 14,
+        "private_ram_address": 100676538,
+        "sparse_backup_token": 538459548,
+        "before": 0,
+        "predicted_after": 16698,
+        "aligned_u32_access_permitted": false
+      },
+      {
+        "field": "accumulated_player_duration",
+        "dense_stats_offset": 18,
+        "private_ram_address": 100676542,
+        "sparse_backup_token": 538459556,
+        "before": 0,
+        "predicted_after": 16698,
+        "aligned_u32_access_permitted": false
+      }
+    ],
+    "stats_hex": "1a0100000000000000000000413a0000413a0000413a00000000000000000000",
+    "dirty_after": 1,
+    "last_error_after": 0,
+    "adapter_status": 0,
+    "unchanged": [
+      "all512 score bytes",
+      "statistics ID/start/continue/session totals",
+      "both player timestamps",
+      "session timestamp",
+      "elapsed_total",
+      "selected slot"
+    ]
+  },
+  "limits": [
+    "The delta uses native clock units; no conversion to seconds is assumed.",
+    "The supported native profile is slot0. Its rejection/error policy is an explicit home-console adaptation.",
+    "The BIOS addition predicate is signed-boundary based; it is not generic unsigned saturation.",
+    "Both players accumulate in the same selected statistics record, using their respective timestamps.",
+    "A repeated close adds the same interval again because the source does not advance its timestamp.",
+    "Stats values are byte-addressed big-endian and unaligned for SH-2 32-bit accesses.",
+    "The next native tick may publish and clear dirty; the stated dirty=1 is the immediate service postcondition.",
+    "Optional start-count statistics are not currently linked; accepted-start diagnostic counts must not be used to backfill this close.",
+    "No closure implementation, completed match flow, physical Saturn behavior or audio result is established here.",
+    "The frozen matching manifest, kernel, disc and actual MCA are required; receipt paths are not followed as local artifact identities."
+  ]
+}

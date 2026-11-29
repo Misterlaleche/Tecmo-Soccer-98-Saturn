@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": [
+    {
+      "name": "run25 source prediction at stop",
+      "passed": true,
+      "actual": {
+        "available": true,
+        "inferred_sampled_clock": 24615,
+        "final_clock": 24615,
+        "duration": 16905,
+        "counter_ticks_between_inferred_close_and_capture": 0,
+        "evidence_kind": "conditional reconstruction from timestamp and stored duration; not a logged call clock"
+      }
+    },
+    {
+      "name": "later final clock stays separate",
+      "passed": true,
+      "actual": {
+        "available": true,
+        "inferred_sampled_clock": 24615,
+        "final_clock": 24630,
+        "duration": 16905,
+        "counter_ticks_between_inferred_close_and_capture": 15,
+        "evidence_kind": "conditional reconstruction from timestamp and stored duration; not a logged call clock"
+      }
+    },
+    {
+      "name": "zero begin timestamp is legitimate",
+      "passed": true,
+      "actual": {
+        "available": true,
+        "inferred_sampled_clock": 50,
+        "final_clock": 100,
+        "duration": 50,
+        "counter_ticks_between_inferred_close_and_capture": 50,
+        "evidence_kind": "conditional reconstruction from timestamp and stored duration; not a logged call clock"
+      }
+    },
+    {
+      "name": "small elapsed interval crosses counter wrap",
+      "passed": true,
+      "actual": {
+        "available": true,
+        "inferred_sampled_clock": 0,
+        "final_clock": 16,
+        "duration": 16,
+        "counter_ticks_between_inferred_close_and_capture": 16,
+        "evidence_kind": "conditional reconstruction from timestamp and stored duration; not a logged call clock"
+      }
+    },
+    {
+      "name": "no completed duration",
+      "passed": true,
+      "actual": {
+        "available": false,
+        "reason": "duration is zero or outside the bounded non-overflowing profile"
+      }
+    },
+    {
+      "name": "duration extends past final capture",
+      "passed": true,
+      "actual": {
+        "available": false,
+        "reason": "stored interval does not fit before the captured final clock"
+      }
+    },
+    {
+      "name": "missing single interval evidence",
+      "passed": true,
+      "actual": {
+        "available": false,
+        "reason": "single-interval context is not established"
+      }
+    },
+    {
+      "name": "saturated total cannot yield a call clock",
+      "passed": true,
+      "actual": {
+        "available": false,
+        "reason": "duration is zero or outside the bounded non-overflowing profile"
+      }
+    },
+    {
+      "name": "half range duration is deliberately unsupported",
+      "passed": true,
+      "actual": {
+        "available": false,
+        "reason": "duration is zero or outside the bounded non-overflowing profile"
+      }
+    },
+    {
+      "name": "ambiguous final clock ordering is rejected",
+      "passed": true,
+      "actual": {
+        "available": false,
+        "reason": "stored interval does not fit before the captured final clock"
+      }
+    },
+    {
+      "name": "counter before timestamp cannot prove closure",
+      "passed": true,
+      "actual": {
+        "available": false,
+        "reason": "stored interval does not fit before the captured final clock"
+      }
+    }
+  ],
+  "source_sha256": {
+    "inspect_capture.py": "2e9947e39b78f362241796d669c8ce738f808284fd95b71068882e32c7f7ca23",
+    "test_inference.py": "c9a9e6b38e67aa1d056a77d3e4b838441a64f0b28ed62c9110b9ddf537f6e994"
+  },
+  "scope": "Host-only conditions for cautious clock reconstruction. No native execution or completed688 closure is claimed."
+}

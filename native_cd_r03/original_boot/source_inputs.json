@@ -280,5 +280,45 @@
       "requires": "native input; SF/IRQ/PIO safeguards retained; no second poll",
       "runtime_status_at_source_freeze": "Built and statically verified; fresh execution is owned by the parent runner."
     }
-  ]
+  ],
+  "boot_and_timing_profiles": {
+    "transient_boot": {
+      "flag": "--transient-boot",
+      "implementation": [
+        "kernel.c",
+        "entry_stub.s",
+        "kernel_transient.ld",
+        "build_original.py",
+        "prepare_payload.py"
+      ],
+      "prototype": "prototypes/boot_transfer",
+      "independent_review": "../boot_analysis/rtc_guard/boot_transfer_independent_review.json",
+      "entry_stub_bytes": 12,
+      "transition_prefix_bytes": 84,
+      "reviewed_boot_body_bytes": 452,
+      "initialization_stack_bound_bytes": 60,
+      "runtime_use_after_handoff": false
+    },
+    "timing_full": {
+      "flag": "--timing-full",
+      "implementation": [
+        "kernel.c",
+        "backup/twc_native_backup.c"
+      ],
+      "backup_source_sha256": "41d18bfb78ddc9df46896c70d8c335742a55866078b567b84ef73739e53ba2ab",
+      "contract": "../boot_analysis/native_backup/timing_close_contract",
+      "selectors": [
+        0,
+        1,
+        16,
+        17,
+        32,
+        33
+      ],
+      "record_start_enabled": false,
+      "report_layout_changed": false
+    },
+    "legacy_profile_verification": "prototypes/boot_transfer/legacy_profile_verification.json",
+    "integration_verification": "prototypes/boot_transfer/integration_verification.json"
+  }
 }

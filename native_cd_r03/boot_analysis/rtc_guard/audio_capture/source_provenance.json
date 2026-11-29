@@ -1,0 +1,72 @@
+{
+  "source_url": "https://mednafen.github.io/releases/files/mednafen-1.32.1.tar.xz",
+  "archive_sha256": "de7eb94ab66212ae7758376524368a8ab208234b33796625ca630547dbc83832",
+  "archive_bytes": 3571236,
+  "files": [
+    {
+      "archive_path": "mednafen/COPYING",
+      "local": "native_cd_r03/boot_analysis/rtc_guard/audio_capture/reference/COPYING",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "archive_path": "mednafen/src/drivers/sound.cpp",
+      "local": "native_cd_r03/boot_analysis/rtc_guard/audio_capture/reference/src/drivers/sound.cpp",
+      "bytes": 10405,
+      "sha256": "0c1c060f110054f25bca86269f613dffe4528f7b4bc8793f3e475da885ed3c8c"
+    },
+    {
+      "archive_path": "mednafen/src/drivers/sound.h",
+      "local": "native_cd_r03/boot_analysis/rtc_guard/audio_capture/reference/src/drivers/sound.h",
+      "bytes": 367,
+      "sha256": "ddb529eaf9094956f2fd56bead3c6923ef74101d565bc9873b0f361f26b3ddb4"
+    },
+    {
+      "archive_path": "mednafen/src/mednafen.cpp",
+      "local": "native_cd_r03/boot_analysis/rtc_guard/audio_capture/reference/src/mednafen.cpp",
+      "bytes": 74392,
+      "sha256": "bde3041d1152f4fb2c186b290275fdbadb6e0e53208257a2642a942a189e1179"
+    },
+    {
+      "archive_path": "mednafen/src/qtrecord.cpp",
+      "local": "native_cd_r03/boot_analysis/rtc_guard/audio_capture/reference/src/qtrecord.cpp",
+      "bytes": 22511,
+      "sha256": "e96916f8e92fdd2f64f1ea7179acca8db26889578b9562924706fb9e4c921e0a"
+    },
+    {
+      "archive_path": "mednafen/src/qtrecord.h",
+      "local": "native_cd_r03/boot_analysis/rtc_guard/audio_capture/reference/src/qtrecord.h",
+      "bytes": 3718,
+      "sha256": "46d8b67aca77e926c6a2d863b29a4bb6892e5b17a0d9c3bdc9a9065f19648cb2"
+    },
+    {
+      "archive_path": "mednafen/src/sexyal/drivers/sdl.cpp",
+      "local": "native_cd_r03/boot_analysis/rtc_guard/audio_capture/reference/src/sexyal/drivers/sdl.cpp",
+      "bytes": 10303,
+      "sha256": "42646cbe4aa93bbe2f47d60d62e265b84046057e09233a20679d0814e14a3be5"
+    },
+    {
+      "archive_path": "mednafen/src/ss/sound.cpp",
+      "local": "native_cd_r03/boot_analysis/rtc_guard/audio_capture/reference/src/ss/sound.cpp",
+      "bytes": 12971,
+      "sha256": "2e83769d98a737a9e277aab7a42c6b14686aa0eb5df84e16490ed4bc195f0bbb"
+    },
+    {
+      "archive_path": "mednafen/src/ss/ss.cpp",
+      "local": "native_cd_r03/boot_analysis/rtc_guard/audio_capture/reference/src/ss/ss.cpp",
+      "bytes": 73800,
+      "sha256": "dd15d2789845f52ad6a8f9c73d5a00a1473eb7b88724b3f873d29e6066169256"
+    }
+  ],
+  "scope": "Read-only audio capture source review; no emulator game execution",
+  "wav_record_sources": {
+    "src/sound/WAVRecord.cpp": {
+      "bytes": 3252,
+      "sha256": "a7a45f05855034dc7bea00e9d6f907bdd902ade2a0cd2f88b8011540bbad2fdd"
+    },
+    "src/sound/WAVRecord.h": {
+      "bytes": 1512,
+      "sha256": "4f46ff7d381f5d8ae8c8566c513a4b6a22854f616bbe89fb7130e1f8a9fba2ef"
+    }
+  }
+}

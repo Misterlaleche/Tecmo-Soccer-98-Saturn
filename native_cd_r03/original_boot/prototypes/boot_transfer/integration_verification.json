@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": {
+    "full_profile_flags": true,
+    "report_v4_208_start_only": true,
+    "kernel_identical_to_reviewed_combined_prototype": true,
+    "transfer_identical_to_reviewed_combined_prototype": true,
+    "kernel_end_and_margin": true,
+    "full_selectors_and_fallback": true,
+    "no_start_accounting_added": true,
+    "original_patch_and_catalog_counts": true,
+    "zero_build_diagnostics": true,
+    "disc_passed": true,
+    "old_profiles_passed": true,
+    "kernel_header_size_fnv": true,
+    "transition_header_size_fnv": true,
+    "program_header_size_fnv": true,
+    "profile_and_layout_tests": true
+  },
+  "kernel_end": "0x06003c60",
+  "resident_free_bytes": 160,
+  "build_flags": [
+    "--retail-handoff",
+    "--game-adapters",
+    "--native-input",
+    "--native-backup",
+    "--region-word",
+    "0x4000",
+    "--rtc-guard-trace",
+    "--rtc-io-rebase",
+    "--start-edge-latch",
+    "--timing-full",
+    "--transient-boot",
+    "--input-before-intback"
+  ],
+  "artifacts": {
+    "build/kernel.elf": {
+      "sha256": "44ba5c8cc1878ca9b65602d904cda779a6cc9b4f5c6b4e9f499343b393bc67d9",
+      "bytes": 13996
+    },
+    "build/kernel.bin": {
+      "sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "bytes": 9060
+    },
+    "build/transition.bin": {
+      "sha256": "ae36fed6a2103eb7af84fc687d724e2423a4ab8d80b03da7753b33ef6d338072",
+      "bytes": 536
+    },
+    "payload_manifest.json": {
+      "sha256": "e71e7c7d97b5c2aaa534cf30819d86b0d7af50c85deabfa493642a88aae110d1",
+      "bytes": 124735
+    },
+    "cd/PROGRAM.BIN": {
+      "sha256": "b1ac9777ea75d3e53ae74c8858ef0fef784a6072d837fc66847b61ed323ae20c",
+      "bytes": 1015808
+    },
+    "game.bin": {
+      "sha256": "65a49777bb5012ba475318fac1f314c86d289f8469f52a9a380d7af95f5344cf",
+      "bytes": 19197024
+    },
+    "game.cue": {
+      "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+      "bytes": 88
+    }
+  },
+  "test_command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "native_cd_r03/original_boot/tests",
+    "-p",
+    "test_*.py"
+  ],
+  "test_output": ".................\n----------------------------------------------------------------------\nRan 17 tests in 0.010s\n\nOK\n",
+  "emulator_execution_by_this_verification": false,
+  "independent_review_paths": [
+    "../boot_analysis/rtc_guard/boot_transfer_independent_review.json",
+    "../boot_analysis/rtc_guard/review_timing_wrapper.py"
+  ]
+}

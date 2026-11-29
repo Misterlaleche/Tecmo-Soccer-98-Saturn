@@ -1,0 +1,8 @@
+{
+  "scope": "Preserved negative review invocation: the isolated prototype was compared with the later live full-timing C source instead of its frozen input-order baseline. This is not a failed check of the final integrated image.",
+  "negative_report": "boot_transfer_wrong_live_baseline_negative.json",
+  "failed_check": "C source changes only the boot section attribute",
+  "correct_frozen_baseline_report": "boot_transfer_frozen_baseline_review.json",
+  "final_integrated_image_report": "transient_full_integration_review.json",
+  "historical_report_unchanged": true
+}

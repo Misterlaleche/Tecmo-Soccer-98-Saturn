@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "capture_mode": "Recorded PCM from a verified copied-state continuation",
+  "resume_requested": true,
+  "resume_verified": true,
+  "analysis_finalized": true,
+  "capture_validated": true,
+  "source_run": "/tmp/tecmo_port_artifacts/full_timing_evidence/run28_video",
+  "source_autosave_sha256": "e413760a327ee30065b1393f77d96440cbc1470d27ac971d8181232b201906a0",
+  "source_emulator_state_before": {
+    "b/game.67b6dc94fae7731ac206f1acc51a29d6/0.bkr": "c080938e953549e32b33a1fe3e05a042510b2785f4ef1ca61f443b6b49bf52a7",
+    "b/game.67b6dc94fae7731ac206f1acc51a29d6/C.bkr": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "mcs/game.67b6dc94fae7731ac206f1acc51a29d6.mca": "e413760a327ee30065b1393f77d96440cbc1470d27ac971d8181232b201906a0",
+    "mednafen.cfg": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+    "mednafen.lck": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sav/game.67b6dc94fae7731ac206f1acc51a29d6.bkr": "6a0d5bcdf8c8243c4f6b8666e76aa0fc8f4eef56df7993b414f3fa7bb3a3e141",
+    "sav/game.67b6dc94fae7731ac206f1acc51a29d6.smpc": "135ff9f9522f42e194b940d5dea3e9259cd1738c56f07f04ec89b49f1a825621"
+  },
+  "argv": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+    "-video.driver",
+    "softfb",
+    "-sound",
+    "1",
+    "-sound.driver",
+    "sdl",
+    "-sound.device",
+    "default",
+    "-sound.rate",
+    "44100",
+    "-sound.volume",
+    "100",
+    "-ss.forcemono",
+    "0",
+    "-autosave",
+    "1",
+    "-ss.region_autodetect",
+    "0",
+    "-ss.region_default",
+    "na",
+    "-ss.bios_na_eu",
+    "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+    "-ss.cart",
+    "none",
+    "-filesys.path_state",
+    "/tmp/tecmo_port_artifacts/full_timing_evidence/run28_audio/emulator_state/mcs",
+    "-filesys.path_sav",
+    "/tmp/tecmo_port_artifacts/full_timing_evidence/run28_audio/emulator_state/sav",
+    "-filesys.path_savbackup",
+    "/tmp/tecmo_port_artifacts/full_timing_evidence/run28_audio/emulator_state/b",
+    "-filesys.path_pgconfig",
+    "/tmp/tecmo_port_artifacts/full_timing_evidence/run28_audio/emulator_state/pgconfig",
+    "-soundrecord",
+    "/tmp/tecmo_port_artifacts/full_timing_evidence/run28_audio/capture.wav",
+    "-qtrecord.vcodec",
+    "cscd",
+    "-qtrecord",
+    "/dev/shm/twc_audio_ygsn40vr/capture.mov",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.cue"
+  ],
+  "requested_seconds": 2.0,
+  "exit_code": 0,
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "input_images_before_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "65a49777bb5012ba475318fac1f314c86d289f8469f52a9a380d7af95f5344cf"
+    },
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 16715776,
+      "sha256": "7350bc4d965dab6251c7a93b4f7eaeb51da2d496eb4b5710e676318d2492b236"
+    }
+  ],
+  "autosaves": [
+    {
+      "path": "/tmp/tecmo_port_artifacts/full_timing_evidence/run28_audio/emulator_state/mcs/game.67b6dc94fae7731ac206f1acc51a29d6.mca",
+      "bytes": 1684284,
+      "sha256": "0ec0124f7b272505e9e4f11f9a0a3ac656160ee7f78c1c9bfd67cbafff429c24"
+    }
+  ],
+  "requested_sound": {
+    "enabled": true,
+    "driver": "sdl",
+    "rate": 44100,
+    "channels": 2,
+    "host_sink": "SDL dummy",
+    "controller_input_injection": false
+  },
+  "tool_sha256": "8ce254bdeab984d41e5c7ff2a93bbf05ad3fe7c742eb63d9453e0601d534cb93",
+  "continuity_helper_sha256": "27ec2e84b33a6961dcf203e9436f2483bc10dbe5f697ac1f19ea2ca118fe5a40",
+  "limitations": "Emulator continuation only; PCM activity does not establish correct music, voices or physical Saturn audio",
+  "stop_method": "SIGINT",
+  "wall_seconds": 2.215,
+  "source_emulator_state_after": {
+    "b/game.67b6dc94fae7731ac206f1acc51a29d6/0.bkr": "c080938e953549e32b33a1fe3e05a042510b2785f4ef1ca61f443b6b49bf52a7",
+    "b/game.67b6dc94fae7731ac206f1acc51a29d6/C.bkr": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+    "mcs/game.67b6dc94fae7731ac206f1acc51a29d6.mca": "e413760a327ee30065b1393f77d96440cbc1470d27ac971d8181232b201906a0",
+    "mednafen.cfg": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+    "mednafen.lck": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sav/game.67b6dc94fae7731ac206f1acc51a29d6.bkr": "6a0d5bcdf8c8243c4f6b8666e76aa0fc8f4eef56df7993b414f3fa7bb3a3e141",
+    "sav/game.67b6dc94fae7731ac206f1acc51a29d6.smpc": "135ff9f9522f42e194b940d5dea3e9259cd1738c56f07f04ec89b49f1a825621"
+  },
+  "original_emulator_state_unchanged": true,
+  "original_autosave_unchanged": true,
+  "input_images_after_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "65a49777bb5012ba475318fac1f314c86d289f8469f52a9a380d7af95f5344cf"
+    },
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 16715776,
+      "sha256": "7350bc4d965dab6251c7a93b4f7eaeb51da2d496eb4b5710e676318d2492b236"
+    }
+  ],
+  "inputs_unchanged_during_run": true,
+  "source_movie": {
+    "path": "/dev/shm/twc_audio_ygsn40vr/capture.mov",
+    "exists": true,
+    "retained": true,
+    "bytes": 57931425,
+    "sha256": "3a7c1579ad82b162040e4649da23db00c715f7b5c905aeef7d2b60882f9814db"
+  },
+  "recorded_wav": {
+    "path": "/tmp/tecmo_port_artifacts/full_timing_evidence/run28_audio/capture.wav",
+    "exists": true,
+    "retained": true,
+    "bytes": 288452,
+    "sha256": "060343d8e274430a8389e2e797abb945879c0f1e45ef35b502f96fdf13637a45"
+  },
+  "audio": {
+    "path": "/tmp/tecmo_port_artifacts/full_timing_evidence/run28_audio/capture.wav",
+    "sha256": "060343d8e274430a8389e2e797abb945879c0f1e45ef35b502f96fdf13637a45",
+    "bytes": 288452,
+    "format_valid": true,
+    "format": "pcm_s16le",
+    "channels": 2,
+    "sample_width": 2,
+    "sample_rate": 44100,
+    "sample_frames": 72102,
+    "pcm_bytes": 288408,
+    "pcm_sha256": "1966fc2fb07e0776edb842e81b6cb873cb22c96c1c4d38893cef31b9eb12b9b6",
+    "duration_seconds": 1.6349659863945578,
+    "channels_statistics": [
+      {
+        "channel": 0,
+        "samples": 72102,
+        "minimum": -27648,
+        "maximum": 27647,
+        "mean": 14.175889711797176,
+        "peak_absolute": 27648,
+        "peak_normalized": 0.84375,
+        "rms": 8323.705053189227,
+        "rms_ac": 8323.692981882425,
+        "zero_samples": 183,
+        "nonzero_samples": 71919,
+        "full_scale_samples": 0,
+        "windows_100ms": 17,
+        "windows_with_nonzero_pcm": 17
+      },
+      {
+        "channel": 1,
+        "samples": 72102,
+        "minimum": -27648,
+        "maximum": 27647,
+        "mean": 14.175889711797176,
+        "peak_absolute": 27648,
+        "peak_normalized": 0.84375,
+        "rms": 8323.705053189227,
+        "rms_ac": 8323.692981882425,
+        "zero_samples": 183,
+        "nonzero_samples": 71919,
+        "full_scale_samples": 0,
+        "windows_100ms": 17,
+        "windows_with_nonzero_pcm": 17
+      }
+    ],
+    "nonzero_pcm_detected": true,
+    "signal_classification": "varying_pcm",
+    "musical_correctness_evaluated": false,
+    "interpretation": "PCM measurements only; no claim about correct music, voices, effects or hardware audio"
+  },
+  "movie_analysis": {
+    "video_frames": 98,
+    "has_audio": true,
+    "audio_sample_frames": 72102,
+    "metadata": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "cscd",
+          "codec_type": "video",
+          "time_base": "1/44100",
+          "duration_ts": 72102,
+          "duration": "1.634966",
+          "nb_frames": "98",
+          "nb_read_frames": "98",
+          "side_data_list": [
+            {}
+          ]
+        },
+        {
+          "codec_name": "pcm_s16be",
+          "codec_type": "audio",
+          "sample_rate": "44100",
+          "channels": 2,
+          "time_base": "1/44100",
+          "duration_ts": 72102,
+          "duration": "1.634966",
+          "nb_frames": "72102",
+          "nb_read_frames": "98"
+        }
+      ],
+      "format": {
+        "duration": "1.634966"
+      }
+    }
+  },
+  "resume_continuity": {
+    "verified": true,
+    "checks": {
+      "new_autosave_replaced_the_copied_source": true,
+      "same_initialized_kernel_in_both_states": true,
+      "same_resident_report_identity": true,
+      "retained_completed_read_baseline": true,
+      "native_frames_continue_consistently": true,
+      "source_frame_count_exceeds_short_fresh_boot": true
+    },
+    "source_native_frames": 14610,
+    "final_native_frames": 14708,
+    "source_completed_reads": 89,
+    "final_completed_reads": 89,
+    "recorded_video_frames": 98,
+    "scope": "Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound"
+  },
+  "audio_duration_concordance": {
+    "verified": true,
+    "wav_sample_frames": 72102,
+    "mov_sample_frames": 72102,
+    "sample_delta": 0,
+    "difference_seconds": 0.0,
+    "allowed_difference_samples": 735,
+    "scope": "Recorded PCM durations agree within 735 samples at 44100 Hz; payload equality is not asserted"
+  }
+}

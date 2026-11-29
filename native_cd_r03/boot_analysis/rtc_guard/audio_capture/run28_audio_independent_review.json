@@ -1,0 +1,216 @@
+{
+  "scope": "Independent read-only review of actual run28_audio; no emulator execution or image rebuild",
+  "verified": true,
+  "checks": [
+    {
+      "name": "WAV and MOV identities match execution receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "WAV identity is the independently reviewed run28 recording",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Source and resulting state identities match receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Entire original emulator-state directory still matches before and after inventories",
+      "passed": true,
+      "detail": {
+        "files": 7
+      }
+    },
+    {
+      "name": "BIN and analysis ISO still match both execution inventories",
+      "passed": true,
+      "detail": [
+        {
+          "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.bin",
+          "matches": true,
+          "sha256": "65a49777bb5012ba475318fac1f314c86d289f8469f52a9a380d7af95f5344cf"
+        },
+        {
+          "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.iso",
+          "matches": true,
+          "sha256": "7350bc4d965dab6251c7a93b4f7eaeb51da2d496eb4b5710e676318d2492b236"
+        }
+      ]
+    },
+    {
+      "name": "CUE and retail BIOS still match",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Execution log identifies Mednafen and opened SDL PCM output",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Receipt and log agree on graceful successful stop",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Capture and continuation helpers are unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "WAV is complete PCM16 stereo at44100Hz",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "MOV has one PCM16 big-endian stereo track",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "WAV and MOV sample durations are exactly equal",
+      "passed": true,
+      "detail": {
+        "wav_samples": 72102,
+        "mov_samples": "72102"
+      }
+    },
+    {
+      "name": "Every decoded MOV PCM byte equals the WAV PCM",
+      "passed": true,
+      "detail": {
+        "wav_pcm_sha256": "1966fc2fb07e0776edb842e81b6cb873cb22c96c1c4d38893cef31b9eb12b9b6",
+        "mov_decoded_pcm_sha256": "1966fc2fb07e0776edb842e81b6cb873cb22c96c1c4d38893cef31b9eb12b9b6",
+        "pcm_bytes": 288408
+      }
+    },
+    {
+      "name": "Both channels contain varying nonzero PCM throughout the short recording",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Independent statistics agree with the capture receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Initialized resident image remains exact in both states",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Both states retain active reportv4 without recorded terminal error",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Native frame increment equals all98 recorded video frames",
+      "passed": true,
+      "detail": {
+        "source": 14610,
+        "final": 14708,
+        "video": 98
+      }
+    },
+    {
+      "name": "Completed read baseline is retained and excludes a short fresh boot",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Audit did not alter recordings, receipt, source or resulting state",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "evidence_hashes": {
+    "/tmp/tecmo_port_artifacts/full_timing_evidence/run28_audio/run.json": "93c28e9e6ec29c46f38b7ad3a2950f647633cf2678391849bea7dc6e4c59ce47",
+    "/tmp/tecmo_port_artifacts/full_timing_evidence/run28_audio/capture.wav": "060343d8e274430a8389e2e797abb945879c0f1e45ef35b502f96fdf13637a45",
+    "/dev/shm/twc_audio_ygsn40vr/capture.mov": "3a7c1579ad82b162040e4649da23db00c715f7b5c905aeef7d2b60882f9814db",
+    "/tmp/tecmo_port_artifacts/full_timing_evidence/run28_video/emulator_state/mcs/game.67b6dc94fae7731ac206f1acc51a29d6.mca": "e413760a327ee30065b1393f77d96440cbc1470d27ac971d8181232b201906a0",
+    "/tmp/tecmo_port_artifacts/full_timing_evidence/run28_audio/emulator_state/mcs/game.67b6dc94fae7731ac206f1acc51a29d6.mca": "0ec0124f7b272505e9e4f11f9a0a3ac656160ee7f78c1c9bfd67cbafff429c24"
+  },
+  "manifest_sha256": "e71e7c7d97b5c2aaa534cf30819d86b0d7af50c85deabfa493642a88aae110d1",
+  "sample_frames": 72102,
+  "sample_rate": 44100,
+  "duration_seconds": 1.6349659863945578,
+  "video_frames": 98,
+  "channels_identical": true,
+  "channels_statistics": [
+    {
+      "channel": 0,
+      "minimum": -27648,
+      "maximum": 27647,
+      "mean": 14.175889711797176,
+      "rms": 8323.705053189227,
+      "ac_rms": 8323.692981882425,
+      "nonzero_samples": 71919,
+      "zero_samples": 183,
+      "minimum_count": 573,
+      "maximum_count": 406,
+      "full_pcm16_rail_count": 0,
+      "windows_100ms": 17,
+      "nonzero_windows": 17
+    },
+    {
+      "channel": 1,
+      "minimum": -27648,
+      "maximum": 27647,
+      "mean": 14.175889711797176,
+      "rms": 8323.705053189227,
+      "ac_rms": 8323.692981882425,
+      "nonzero_samples": 71919,
+      "zero_samples": 183,
+      "minimum_count": 573,
+      "maximum_count": 406,
+      "full_pcm16_rail_count": 0,
+      "windows_100ms": 17,
+      "nonzero_windows": 17
+    }
+  ],
+  "states": [
+    {
+      "state_sha256": "e413760a327ee30065b1393f77d96440cbc1470d27ac971d8181232b201906a0",
+      "kernel_matches": true,
+      "report_identity": [
+        1415007028,
+        4,
+        208
+      ],
+      "phase": 5,
+      "error": 0,
+      "trap_slot": 0,
+      "completed_reads": 89,
+      "native_frames": 14610,
+      "clock": 14652
+    },
+    {
+      "state_sha256": "0ec0124f7b272505e9e4f11f9a0a3ac656160ee7f78c1c9bfd67cbafff429c24",
+      "kernel_matches": true,
+      "report_identity": [
+        1415007028,
+        4,
+        208
+      ],
+      "phase": 5,
+      "error": 0,
+      "trap_slot": 0,
+      "completed_reads": 89,
+      "native_frames": 14708,
+      "clock": 14748
+    }
+  ],
+  "pcm_sha256": "1966fc2fb07e0776edb842e81b6cb873cb22c96c1c4d38893cef31b9eb12b9b6",
+  "musical_correctness_evaluated": false,
+  "limits": [
+    "Only this approximately1.635-second continued scene is covered.",
+    "Identical left/right channels are observed; stereo separation is not established.",
+    "No listening/reference-music comparison was performed.",
+    "Zero samples at the final PCM16 rails do not prove absence of clipping earlier in the emulated mixer.",
+    "No claim of physical Saturn/MODE audio or full-game sound coverage."
+  ]
+}

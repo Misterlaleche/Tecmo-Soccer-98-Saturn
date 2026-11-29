@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "link_passed": true,
+  "resident_end": "0x6003c60",
+  "free_resident_bytes": 160,
+  "resident_initialized_bytes": 9060,
+  "transfer_bytes": 536,
+  "incremental_vs_boot_split_only": 320,
+  "full_service_functions": {
+    "_full_timing_service": {
+      "address": 100667804,
+      "bytes": 60
+    },
+    "_twc_backup_timing": {
+      "address": 100674988,
+      "bytes": 288
+    },
+    "_add_stat": {
+      "address": 100674616,
+      "bytes": 64
+    }
+  },
+  "fallback_trap_retained": {
+    "address": 100667208,
+    "bytes": 8
+  },
+  "begin_only_function_discarded": true,
+  "full_selectors": [
+    "00",
+    "01",
+    "10",
+    "11",
+    "20",
+    "21"
+  ],
+  "record_start_not_added": true,
+  "high_ram_entry": "0x06000d00",
+  "private_window": [
+    "0x06003d00",
+    "0x06004000"
+  ],
+  "image_generated": false,
+  "emulator_execution": false,
+  "not_integrated": true,
+  "flags_limit": "This footprint link reuses the existing measurement wrapper under the old compile selection; a real --timing-full integration and manifest checks are still required.",
+  "frozen_inputs_unchanged": true,
+  "frozen_input_hashes": {
+    "game.bin": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49",
+    "build/kernel.bin": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493",
+    "payload_manifest.json": "97ca83f2804cb49012807fd5416939c07816d531d204d0d08feed1a92ecf22b3"
+  },
+  "measurement_source_sha256": "24dbb003d19c2a6a49dbef18dc67c205b3c04195b120c53f761b77aab551ab08",
+  "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+  "transfer_sha256": "ae36fed6a2103eb7af84fc687d724e2423a4ab8d80b03da7753b33ef6d338072",
+  "commands": [
+    [
+      "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+      "-m2",
+      "-mb",
+      "-Os",
+      "-std=gnu99",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-common",
+      "-fno-pic",
+      "-fno-tree-loop-distribute-patterns",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Werror=incompatible-pointer-types",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/backend",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/adapters",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/common",
+      "-DTWC_ENABLE_RETAIL_HANDOFF=1",
+      "-DTWC_ENABLE_CONFIG634=1",
+      "-DTWC_ENABLE_NATIVE_INPUT=1",
+      "-DTWC_NATIVE_REGION_WORD=16384u",
+      "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
+      "-DTWC_START_EDGE_LATCH=1",
+      "-DTWC_TIMING_BEGIN=1",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot",
+      "-fstack-usage",
+      "-c",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/boot_transfer/full_timing_build/kernel_copy.c",
+      "-o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/boot_transfer/full_timing_build/kernel.o"
+    ],
+    [
+      "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+      "-m2",
+      "-mb",
+      "-nostdlib",
+      "-Wl,--gc-sections",
+      "-Wl,-T,/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/boot_transfer/split_kernel.ld",
+      "-Wl,-Map,/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/boot_transfer/full_timing_build/combined.map",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/boot_transfer/full_timing_build/kernel.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_hw.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/handoff_twc_retail_handoff.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/services_twc_stv_leaves.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/services_twc_stv_config.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/trap_stubs.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/common_twc_smpc.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/common_twc_be.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/adapters_twc_game_adapters.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/adapters_twc_sound_port.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/input_twc_native_input.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/input_twc_stv_bridge.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/input_twc_pad.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/input_twc_pad_hw.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/input_twc_pad_cpu.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/input_twc_stv_clock.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backup_twc_native_backup.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/rtc_twc_rtc_guard.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/timing_begin_twc_timing_begin.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/start_edges.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/boot_transfer/build/transition.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/boot_transfer/build/entry_stub.o",
+      "-o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/boot_transfer/full_timing_build/combined.elf"
+    ],
+    [
+      "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-objcopy",
+      "-O",
+      "binary",
+      "--only-section=.text",
+      "--only-section=.data",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/boot_transfer/full_timing_build/combined.elf",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/boot_transfer/full_timing_build/kernel.bin"
+    ],
+    [
+      "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-objcopy",
+      "-O",
+      "binary",
+      "--only-section=.transfer",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/boot_transfer/full_timing_build/combined.elf",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/boot_transfer/full_timing_build/transfer.bin"
+    ]
+  ]
+}

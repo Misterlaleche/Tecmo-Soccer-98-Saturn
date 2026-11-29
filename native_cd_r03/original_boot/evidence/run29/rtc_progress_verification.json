@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": [
+    {
+      "name": "same actual state passed independent resident checks",
+      "passed": true,
+      "detail": 13
+    },
+    {
+      "name": "explicit checked-rebase build",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "resident memory remains below private STV window",
+      "passed": true,
+      "detail": {
+        "end": "06003c60"
+      }
+    },
+    {
+      "name": "active original engine without terminal stop or error",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "versioned rebase counter records qualified updates",
+      "passed": true,
+      "detail": 84
+    },
+    {
+      "name": "initial resource workload completed",
+      "passed": true,
+      "detail": 89
+    },
+    {
+      "name": "native input and interrupt frame state records activity without errors",
+      "passed": true,
+      "detail": {
+        "frames": 20575,
+        "clock": 20634,
+        "input_polls": 20575
+      }
+    },
+    {
+      "name": "game table and sound adapter has no recorded error",
+      "passed": true,
+      "detail": {
+        "table_completed": 3,
+        "sound_calls": 10
+      }
+    },
+    {
+      "name": "original guard decision instructions remain intact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "guard remains an identified suspended original coroutine",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "current guard observation has valid BCD seconds and does not reject",
+      "passed": true,
+      "detail": {
+        "saved_seconds_hex": "00000004",
+        "rtc_seconds_hex": "04"
+      }
+    },
+    {
+      "name": "diagnostic rejection hook remains installed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "master PC remains within resident or original program",
+      "passed": true,
+      "detail": "0605e9f4"
+    }
+  ],
+  "state_sha256": "049ecd78e71f12781f0b8c8699156b2f44f3fdc001cb2d389af741106e562904",
+  "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+  "rebase_count": 84,
+  "completed_reads": 89,
+  "report": {
+    "magic": 1415007028,
+    "version": 4,
+    "bytes": 208,
+    "phase": 5,
+    "error": 0,
+    "trap_slot": 0,
+    "trap_return_pc": 0,
+    "trap_call_pc": 0,
+    "trap_sr": 0,
+    "trap_sp": 0,
+    "trap_gbr": 0,
+    "trap_vbr": 0,
+    "trap_r4": 0,
+    "trap_r5": 0,
+    "trap_r6": 0,
+    "trap_r7": 0,
+    "trap_r0": 84,
+    "trap_r1": 0,
+    "trap_r2": 0,
+    "trap_r3": 0,
+    "original_entry": 100679680,
+    "reset_enabled": 1,
+    "reset_calls": 1,
+    "reset_result": 0,
+    "config634_enabled": 1,
+    "fs_init_calls": 1,
+    "fs_ready": 1,
+    "ordinary_reads": 87,
+    "protected_reads": 2,
+    "completed_reads": 89,
+    "log_sequence": 89,
+    "last_destination": 2097152,
+    "last_size": 547512,
+    "last_lba": 1715,
+    "last_fnv1a32": 3015180929,
+    "last_caller": 100694194,
+    "preserved_retail_before": 4070992443,
+    "preserved_retail_before_original": 4070992443,
+    "copied_program_fnv1a32": 190989684,
+    "window_address": 100678912,
+    "window_bytes": 768,
+    "window_seed": 1
+  },
+  "task": [
+    "00800001",
+    "060c4be0",
+    "06036b78",
+    "060c4800"
+  ],
+  "saved_frame": [
+    "06036b9a",
+    "0607651c",
+    "00000004",
+    "06005634",
+    "00000000",
+    "00000050",
+    "06000f40",
+    "0000000e"
+  ],
+  "rtc_seconds_hex": "04",
+  "input_state": [
+    1414090289,
+    20575,
+    20575,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    24,
+    0,
+    0
+  ],
+  "frame_state": [
+    65535,
+    65535,
+    20575,
+    0,
+    3,
+    0,
+    128,
+    207,
+    20575,
+    20634,
+    0,
+    3
+  ],
+  "scope": "Bounded original execution with checked CD/RTC compensation. No claim of complete gameplay, audible sound or real Saturn hardware."
+}

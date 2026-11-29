@@ -1,0 +1,376 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": [
+    {
+      "name": "host unsigned fields preserve552-byte target structure",
+      "passed": true
+    },
+    {
+      "name": "source helper versus formula 00000000+00000000",
+      "passed": true
+    },
+    {
+      "name": "source helper versus formula 00000000+ffffffff",
+      "passed": true
+    },
+    {
+      "name": "source helper versus formula 7fffffff+00000001",
+      "passed": true
+    },
+    {
+      "name": "source helper versus formula 70000000+90000001",
+      "passed": true
+    },
+    {
+      "name": "source helper versus formula 80000000+00000000",
+      "passed": true
+    },
+    {
+      "name": "source helper versus formula 80000000+80000000",
+      "passed": true
+    },
+    {
+      "name": "source helper versus formula fffffff0+00000020",
+      "passed": true
+    },
+    {
+      "name": "source helper versus formula ffffffff+00000000",
+      "passed": true
+    },
+    {
+      "name": "source helper versus formula ffffffff+00000001",
+      "passed": true
+    },
+    {
+      "name": "low-half large overflow wraps instead of generically saturating",
+      "passed": true
+    },
+    {
+      "name": "high-half to low-half wrap saturates exactly as source",
+      "passed": true
+    },
+    {
+      "name": "actual_run25: full backup matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "actual_run25: full window matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "actual_run25: status matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "actual_run25: immutable input snapshots",
+      "passed": true
+    },
+    {
+      "name": "actual_run25: sum agrees with executed source helper",
+      "passed": true
+    },
+    {
+      "name": "clear_prior_error: full backup matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "clear_prior_error: full window matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "clear_prior_error: status matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "clear_prior_error: immutable input snapshots",
+      "passed": true
+    },
+    {
+      "name": "clear_prior_error: sum agrees with executed source helper",
+      "passed": true
+    },
+    {
+      "name": "timestamp_wrap: full backup matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "timestamp_wrap: full window matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "timestamp_wrap: status matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "timestamp_wrap: immutable input snapshots",
+      "passed": true
+    },
+    {
+      "name": "timestamp_wrap: sum agrees with executed source helper",
+      "passed": true
+    },
+    {
+      "name": "total_high_half_wrap: full backup matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "total_high_half_wrap: full window matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "total_high_half_wrap: status matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "total_high_half_wrap: immutable input snapshots",
+      "passed": true
+    },
+    {
+      "name": "total_high_half_wrap: sum agrees with executed source helper",
+      "passed": true
+    },
+    {
+      "name": "total_low_half_large_wrap: full backup matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "total_low_half_large_wrap: full window matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "total_low_half_large_wrap: status matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "total_low_half_large_wrap: immutable input snapshots",
+      "passed": true
+    },
+    {
+      "name": "total_low_half_large_wrap: sum agrees with executed source helper",
+      "passed": true
+    },
+    {
+      "name": "unsigned_maximum_retained: full backup matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "unsigned_maximum_retained: full window matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "unsigned_maximum_retained: status matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "unsigned_maximum_retained: immutable input snapshots",
+      "passed": true
+    },
+    {
+      "name": "unsigned_maximum_retained: sum agrees with executed source helper",
+      "passed": true
+    },
+    {
+      "name": "unsigned_maximum_increased: full backup matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "unsigned_maximum_increased: full window matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "unsigned_maximum_increased: status matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "unsigned_maximum_increased: immutable input snapshots",
+      "passed": true
+    },
+    {
+      "name": "unsigned_maximum_increased: sum agrees with executed source helper",
+      "passed": true
+    },
+    {
+      "name": "minimum_decreased: full backup matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "minimum_decreased: full window matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "minimum_decreased: status matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "minimum_decreased: immutable input snapshots",
+      "passed": true
+    },
+    {
+      "name": "minimum_decreased: sum agrees with executed source helper",
+      "passed": true
+    },
+    {
+      "name": "minimum_retained: full backup matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "minimum_retained: full window matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "minimum_retained: status matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "minimum_retained: immutable input snapshots",
+      "passed": true
+    },
+    {
+      "name": "minimum_retained: sum agrees with executed source helper",
+      "passed": true
+    },
+    {
+      "name": "equal_limits: full backup matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "equal_limits: full window matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "equal_limits: status matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "equal_limits: immutable input snapshots",
+      "passed": true
+    },
+    {
+      "name": "equal_limits: sum agrees with executed source helper",
+      "passed": true
+    },
+    {
+      "name": "zero_duration_resets_minimum_sentinel: full backup matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "zero_duration_resets_minimum_sentinel: full window matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "zero_duration_resets_minimum_sentinel: status matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "zero_duration_resets_minimum_sentinel: immutable input snapshots",
+      "passed": true
+    },
+    {
+      "name": "zero_duration_resets_minimum_sentinel: sum agrees with executed source helper",
+      "passed": true
+    },
+    {
+      "name": "player2_uses_own_timestamp: full backup matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "player2_uses_own_timestamp: full window matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "player2_uses_own_timestamp: status matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "player2_uses_own_timestamp: immutable input snapshots",
+      "passed": true
+    },
+    {
+      "name": "player2_uses_own_timestamp: sum agrees with executed source helper",
+      "passed": true
+    },
+    {
+      "name": "invalid_slot_changes_only_error: full backup matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "invalid_slot_changes_only_error: full window matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "invalid_slot_changes_only_error: status matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "invalid_slot_changes_only_error: immutable input snapshots",
+      "passed": true
+    },
+    {
+      "name": "invalid_slot_precedes_command_error: full backup matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "invalid_slot_precedes_command_error: full window matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "invalid_slot_precedes_command_error: status matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "invalid_slot_precedes_command_error: immutable input snapshots",
+      "passed": true
+    },
+    {
+      "name": "unsupported_selector_is_not_success: full backup matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "unsupported_selector_is_not_success: full window matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "unsupported_selector_is_not_success: status matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "unsupported_selector_is_not_success: immutable input snapshots",
+      "passed": true
+    },
+    {
+      "name": "repeat_close_counts_same_interval_again: full backup matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "repeat_close_counts_same_interval_again: full window matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "repeat_close_counts_same_interval_again: status matches canonical C",
+      "passed": true
+    },
+    {
+      "name": "repeat_close_counts_same_interval_again: immutable input snapshots",
+      "passed": true
+    },
+    {
+      "name": "repeat_close_counts_same_interval_again: sum agrees with executed source helper",
+      "passed": true
+    },
+    {
+      "name": "repeated close deliberately is not idempotent",
+      "passed": true
+    }
+  ],
+  "scenario_count": 16,
+  "source_addition_cases": 9,
+  "bios_raw_sha256": "ac778ec04aaa4df296d30743536da3de31281f8ae5c94d7be433dcc84e25d85b",
+  "source_sha256": {
+    "contract.py": "fa1d65abaae7cd9a05e7766bf528dbb55c2135ed834a69cbd9bfeacd82025a41",
+    "test_contract.py": "aa203bb771f66afe2639d8f096f116fac6f872556ad0731da0af8394cac41542"
+  },
+  "canonical_c_sha256": "41d18bfb78ddc9df46896c70d8c335742a55866078b567b84ef73739e53ba2ab",
+  "host_compile_recipe": "cc -std=c99 -O2 -fPIC -shared ../twc_native_backup.c -o <temporary>/libbackup.so",
+  "scope": "Host comparison and limited execution of the source addition helper; no native688 closure execution or new resident implementation."
+}

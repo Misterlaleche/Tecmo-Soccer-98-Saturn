@@ -1,0 +1,76 @@
+FFFFFFF
+======================================================================
+FAIL: test_altered_entry_target_is_rejected (__main__.PayloadLayout.test_altered_entry_target_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_payload_layout.py", line 42, in test_altered_entry_target_is_rejected
+    self.verify(kernel=bytes(kernel))
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_payload_layout.py", line 15, in verify
+    self.assertTrue(hasattr(prepare, "verify_boot_layout"),
+AssertionError: False is not true : Payload preparation must reject incomplete or mismatched ELF exports
+
+======================================================================
+FAIL: test_boot_body_cannot_be_truncated_in_symbols (__main__.PayloadLayout.test_boot_body_cannot_be_truncated_in_symbols)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_payload_layout.py", line 58, in test_boot_body_cannot_be_truncated_in_symbols
+    self.verify(symbols=symbols)
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_payload_layout.py", line 15, in verify
+    self.assertTrue(hasattr(prepare, "verify_boot_layout"),
+AssertionError: False is not true : Payload preparation must reject incomplete or mismatched ELF exports
+
+======================================================================
+FAIL: test_old_84_byte_transfer_is_rejected (__main__.PayloadLayout.test_old_84_byte_transfer_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_payload_layout.py", line 32, in test_old_84_byte_transfer_is_rejected
+    self.verify(transfer=(PROTOTYPE / "transfer.bin").read_bytes()[:84])
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_payload_layout.py", line 15, in verify
+    self.assertTrue(hasattr(prepare, "verify_boot_layout"),
+AssertionError: False is not true : Payload preparation must reject incomplete or mismatched ELF exports
+
+======================================================================
+FAIL: test_private_window_boundary_cannot_move (__main__.PayloadLayout.test_private_window_boundary_cannot_move)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_payload_layout.py", line 52, in test_private_window_boundary_cannot_move
+    self.verify(symbols=symbols)
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_payload_layout.py", line 15, in verify
+    self.assertTrue(hasattr(prepare, "verify_boot_layout"),
+AssertionError: False is not true : Payload preparation must reject incomplete or mismatched ELF exports
+
+======================================================================
+FAIL: test_transient_elf_cannot_be_labeled_legacy (__main__.PayloadLayout.test_transient_elf_cannot_be_labeled_legacy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_payload_layout.py", line 46, in test_transient_elf_cannot_be_labeled_legacy
+    self.verify(transient=False)
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_payload_layout.py", line 15, in verify
+    self.assertTrue(hasattr(prepare, "verify_boot_layout"),
+AssertionError: False is not true : Payload preparation must reject incomplete or mismatched ELF exports
+
+======================================================================
+FAIL: test_truncated_kernel_export_is_rejected (__main__.PayloadLayout.test_truncated_kernel_export_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_payload_layout.py", line 36, in test_truncated_kernel_export_is_rejected
+    self.verify(kernel=(PROTOTYPE / "kernel.bin").read_bytes()[:-4])
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_payload_layout.py", line 15, in verify
+    self.assertTrue(hasattr(prepare, "verify_boot_layout"),
+AssertionError: False is not true : Payload preparation must reject incomplete or mismatched ELF exports
+
+======================================================================
+FAIL: test_whole_checked_transfer_is_required (__main__.PayloadLayout.test_whole_checked_transfer_is_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_payload_layout.py", line 25, in test_whole_checked_transfer_is_required
+    report = self.verify()
+             ^^^^^^^^^^^^^
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_payload_layout.py", line 15, in verify
+    self.assertTrue(hasattr(prepare, "verify_boot_layout"),
+AssertionError: False is not true : Payload preparation must reject incomplete or mismatched ELF exports
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.004s
+
+FAILED (failures=7)

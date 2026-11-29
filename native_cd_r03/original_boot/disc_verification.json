@@ -27,7 +27,7 @@
     {
       "iso_path": "/0.BIN;1",
       "bytes": 34346,
-      "sha256": "e776cba1a2820ba5ea4bf5658112f982904e5db9efbca8c071adeafbae8e9a78",
+      "sha256": "43653921041f3fc60fe92fb695f069ffe885ec3bfef700a395725901c89293b4",
       "extent_lba": 29,
       "matches_source": true
     },
@@ -397,8 +397,8 @@
     },
     {
       "iso_path": "/KERNEL.BIN;1",
-      "bytes": 9180,
-      "sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493",
+      "bytes": 9060,
+      "sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
       "extent_lba": 1094,
       "matches_source": true
     },
@@ -734,7 +734,7 @@
     {
       "iso_path": "/PROGRAM.BIN;1",
       "bytes": 1015808,
-      "sha256": "f02e3e0f48e499c8b11a32a7914c0eeb185f52dffb771e49984492dad48e95a9",
+      "sha256": "b1ac9777ea75d3e53ae74c8858ef0fef784a6072d837fc66847b61ed323ae20c",
       "extent_lba": 2107,
       "matches_source": true
     },
@@ -1580,8 +1580,8 @@
     },
     {
       "iso_path": "/TRANSFER.BIN;1",
-      "bytes": 84,
-      "sha256": "ed6919a726e5d4b3220df67ba37becab9ad243f20ff392a61547eb579fdf438a",
+      "bytes": 536,
+      "sha256": "ae36fed6a2103eb7af84fc687d724e2423a4ab8d80b03da7753b33ef6d338072",
       "extent_lba": 7651,
       "matches_source": true
     },
@@ -1714,7 +1714,7 @@
   ],
   "elf": {
     "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.elf",
-    "sha256": "c281918cd35833d8903705ca3bad57ae2fb9ff3592d282374f879b54a130579f",
+    "sha256": "2b911d0bdb5f0b132ca18f4f804ae7497c5b004d0bf49f582ff0c85bedce395f",
     "entry": "0x6004000",
     "checks": {
       "executable_sh2_big_endian": true,
@@ -1739,7 +1739,7 @@
         "flags": 6,
         "address": 100679808,
         "file_offset": 256,
-        "size_bytes": 30400,
+        "size_bytes": 30392,
         "alignment": 4
       },
       {
@@ -2630,7 +2630,7 @@
       },
       "_tick": {
         "address": 100704196,
-        "size_bytes": 1204
+        "size_bytes": 1196
       },
       "_startup_frames": {
         "address": 100714140,
@@ -2645,7 +2645,7 @@
         "size_bytes": 4
       },
       "_jo_core_check_held_error_now": {
-        "address": 100705400,
+        "address": 100705392,
         "size_bytes": 132
       },
       "_global_memory.3440": {
@@ -2749,7 +2749,7 @@
         "size_bytes": 0
       },
       "__etext": {
-        "address": 100710208,
+        "address": 100710200,
         "size_bytes": 0
       },
       "__bend": {
@@ -2785,7 +2785,7 @@
         "size_bytes": 0
       },
       "___jo_core_exception_screen": {
-        "address": 100709496,
+        "address": 100709488,
         "size_bytes": 712
       },
       "__edata": {
@@ -2857,7 +2857,7 @@
         "size_bytes": 0
       },
       "_main": {
-        "address": 100705532,
+        "address": 100705524,
         "size_bytes": 3964
       },
       "___jo_core_show_exception": {
@@ -2871,11 +2871,11 @@
   "images": {
     "game.iso": {
       "bytes": 16715776,
-      "sha256": "9517f54a3fb7ff92b7fbb31dd7289a6130f6eef3b2a407eb3b91c882c8554f54"
+      "sha256": "7350bc4d965dab6251c7a93b4f7eaeb51da2d496eb4b5710e676318d2492b236"
     },
     "game.bin": {
       "bytes": 19197024,
-      "sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49"
+      "sha256": "65a49777bb5012ba475318fac1f314c86d289f8469f52a9a380d7af95f5344cf"
     },
     "game.cue": {
       "bytes": 88,

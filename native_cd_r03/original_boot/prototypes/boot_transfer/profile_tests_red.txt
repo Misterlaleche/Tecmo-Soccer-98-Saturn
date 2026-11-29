@@ -1,0 +1,120 @@
+FFFFFFFFFF
+======================================================================
+FAIL: test_begin_and_full_are_mutually_exclusive (__main__.BuildProfiles.test_begin_and_full_are_mutually_exclusive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 52, in test_begin_and_full_are_mutually_exclusive
+    self.rejected(NATIVE + ["--timing-begin", "--timing-full"],
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 24, in rejected
+    self.parse(arguments)
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 17, in parse
+    self.assertTrue(hasattr(build, "parse_args"),
+AssertionError: False is not true : Build profiles must be validated before any output mutation
+
+======================================================================
+FAIL: test_default_keeps_original_layout_and_trap (__main__.BuildProfiles.test_default_keeps_original_layout_and_trap)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 29, in test_default_keeps_original_layout_and_trap
+    args = self.parse([])
+           ^^^^^^^^^^^^^^
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 17, in parse
+    self.assertTrue(hasattr(build, "parse_args"),
+AssertionError: False is not true : Build profiles must be validated before any output mutation
+
+======================================================================
+FAIL: test_existing_backup_dependency_is_retained (__main__.BuildProfiles.test_existing_backup_dependency_is_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 68, in test_existing_backup_dependency_is_retained
+    self.rejected(["--native-backup", "--timing-full"],
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 24, in rejected
+    self.parse(arguments)
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 17, in parse
+    self.assertTrue(hasattr(build, "parse_args"),
+AssertionError: False is not true : Build profiles must be validated before any output mutation
+
+======================================================================
+FAIL: test_existing_native_input_dependency_is_retained (__main__.BuildProfiles.test_existing_native_input_dependency_is_retained)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 64, in test_existing_native_input_dependency_is_retained
+    self.rejected(["--native-input", "--transient-boot"],
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 24, in rejected
+    self.parse(arguments)
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 17, in parse
+    self.assertTrue(hasattr(build, "parse_args"),
+AssertionError: False is not true : Build profiles must be validated before any output mutation
+
+======================================================================
+FAIL: test_full_profile_is_explicit_and_preserves_start_report (__main__.BuildProfiles.test_full_profile_is_explicit_and_preserves_start_report)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 35, in test_full_profile_is_explicit_and_preserves_start_report
+    args = self.parse(NATIVE + ["--transient-boot", "--timing-full",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 17, in parse
+    self.assertTrue(hasattr(build, "parse_args"),
+AssertionError: False is not true : Build profiles must be validated before any output mutation
+
+======================================================================
+FAIL: test_full_requires_actual_backup_profile (__main__.BuildProfiles.test_full_requires_actual_backup_profile)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 56, in test_full_requires_actual_backup_profile
+    self.rejected(["--retail-handoff", "--native-input", "--timing-full"],
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 24, in rejected
+    self.parse(arguments)
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 17, in parse
+    self.assertTrue(hasattr(build, "parse_args"),
+AssertionError: False is not true : Build profiles must be validated before any output mutation
+
+======================================================================
+FAIL: test_full_without_transient_defers_capacity_to_linker (__main__.BuildProfiles.test_full_without_transient_defers_capacity_to_linker)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 72, in test_full_without_transient_defers_capacity_to_linker
+    args = self.parse(NATIVE + ["--timing-full"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 17, in parse
+    self.assertTrue(hasattr(build, "parse_args"),
+AssertionError: False is not true : Build profiles must be validated before any output mutation
+
+======================================================================
+FAIL: test_layout_can_change_without_enabling_timing (__main__.BuildProfiles.test_layout_can_change_without_enabling_timing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 42, in test_layout_can_change_without_enabling_timing
+    args = self.parse(["--transient-boot"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 17, in parse
+    self.assertTrue(hasattr(build, "parse_args"),
+AssertionError: False is not true : Build profiles must be validated before any output mutation
+
+======================================================================
+FAIL: test_old_begin_profile_remains_valid (__main__.BuildProfiles.test_old_begin_profile_remains_valid)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 47, in test_old_begin_profile_remains_valid
+    args = self.parse(NATIVE + ["--timing-begin"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 17, in parse
+    self.assertTrue(hasattr(build, "parse_args"),
+AssertionError: False is not true : Build profiles must be validated before any output mutation
+
+======================================================================
+FAIL: test_transient_layout_does_not_bypass_backup_dependency (__main__.BuildProfiles.test_transient_layout_does_not_bypass_backup_dependency)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 60, in test_transient_layout_does_not_bypass_backup_dependency
+    self.rejected(["--transient-boot", "--timing-full"],
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 24, in rejected
+    self.parse(arguments)
+  File "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/tests/test_build_profiles.py", line 17, in parse
+    self.assertTrue(hasattr(build, "parse_args"),
+AssertionError: False is not true : Build profiles must be validated before any output mutation
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+FAILED (failures=10)

@@ -1,0 +1,221 @@
+{
+  "scope": "Read-only source review requested by local_toolchain; no game execution, patch or live-image change",
+  "source": {
+    "path": "intake_r02/recovered/epr20819.24",
+    "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+    "cpu_mapping": "CPU address=0x06000000+raw offset"
+  },
+  "spans": [
+    {
+      "name": "cleanup",
+      "start": "0x06006df2",
+      "end_exclusive": "0x06006e34",
+      "sha256": "09f1e22662a88727f621d50a6d6c1ea12ef1d9250ff030897a8905b84122db1a"
+    },
+    {
+      "name": "task_cancel",
+      "start": "0x06005578",
+      "end_exclusive": "0x06005586",
+      "sha256": "bd305b964b50c285dbc20af06d6af9da9c2aeb7f444b13c47adfdee7fbe094ef"
+    },
+    {
+      "name": "actor_task_cancel_loop",
+      "start": "0x06018ecc",
+      "end_exclusive": "0x06018ef8",
+      "sha256": "5082b38aa25e040feb30e63f24b948943527099bd929ad832e04c6f415f996fd"
+    },
+    {
+      "name": "two_groups",
+      "start": "0x0605050a",
+      "end_exclusive": "0x0605051a",
+      "sha256": "696e2fd53f1ba7186b2e0214c65bf525954c9b37fda617ed7a1024327296a618"
+    },
+    {
+      "name": "group0_init",
+      "start": "0x060500e8",
+      "end_exclusive": "0x060502be",
+      "sha256": "30b77395da86c6b103db2f32cea4b1244056223964c7edf2b3970ae679431a07"
+    },
+    {
+      "name": "group0_finish",
+      "start": "0x060502d8",
+      "end_exclusive": "0x0605030c",
+      "sha256": "b581bfa197f87b5c26cfa3d0bcb77abbc0c44b6c0abcefd7e2cb73b1ae9fce8d"
+    },
+    {
+      "name": "group1_init_finish",
+      "start": "0x06050324",
+      "end_exclusive": "0x0605050a",
+      "sha256": "ca4755ed0eed90d25025c2f3b3d99170334df9e9056879a789bba6ca59ec0c7e"
+    },
+    {
+      "name": "effect_reset",
+      "start": "0x06039df6",
+      "end_exclusive": "0x06039e72",
+      "sha256": "29a57ff9daf95081eb20ae67438ad41b06a62e6e048cc26b4d55c85cfc8679c0"
+    },
+    {
+      "name": "yield",
+      "start": "0x06005634",
+      "end_exclusive": "0x06005668",
+      "sha256": "60ce91d908e4eca1e9a39e18978870002f8893e1a6d5ed875a6bdf035e843543"
+    },
+    {
+      "name": "self_exit",
+      "start": "0x060056ac",
+      "end_exclusive": "0x060056ca",
+      "sha256": "1876b800d7fb9b56ee7f8597da39bfab6e4f2a5000acb99df0f602a23930dd65"
+    },
+    {
+      "name": "shadow_or",
+      "start": "0x0605b0dc",
+      "end_exclusive": "0x0605b0ea",
+      "sha256": "ebb9d1a108ed146122de0f1e60b734b970733bf7fe0a9233e7f96e0db743b466"
+    },
+    {
+      "name": "shadow_words",
+      "start": "0x0605b0fc",
+      "end_exclusive": "0x0605b10a",
+      "sha256": "dddd67d2c73737f262dedcac0719444a869def7af33108d8fe9422fd66d300c0"
+    },
+    {
+      "name": "shadow_mask",
+      "start": "0x0605bc10",
+      "end_exclusive": "0x0605bc20",
+      "sha256": "91e1006d3165a301297436f6b32f121437ced3404ad04dd09f8828bdf2bbee3e"
+    }
+  ],
+  "literal_values": {
+    "0x0600704c": "0x06005578",
+    "0x06007050": "0x06018ecc",
+    "0x06007054": "0x0605050a",
+    "0x06007058": "0x06039df6",
+    "0x0600705c": "0x06005634",
+    "0x060055a8": "0x06078038",
+    "0x06018f10": "0x06005578",
+    "0x060502c0": "0x060991e0",
+    "0x060502c4": "0x06099f68",
+    "0x060502c8": "0x060991e8",
+    "0x060502cc": "0x06075a58",
+    "0x060502d0": "0x06075a04",
+    "0x060502d4": "0x0605b0dc",
+    "0x06050310": "0x0605b0fc",
+    "0x06050314": "0x0605bc10",
+    "0x06050318": "0x0607828c",
+    "0x0605031c": "0x06005578",
+    "0x06050320": "0x060056ac",
+    "0x060505d0": "0x060991e4",
+    "0x060505d4": "0x06099f6c",
+    "0x060505d8": "0x060998a8",
+    "0x060505dc": "0x06075a58",
+    "0x060505e0": "0x0607828c",
+    "0x060505e4": "0x06005578",
+    "0x060505e8": "0x060056ac",
+    "0x0600566c": "0x06078288",
+    "0x06005670": "0x06078290",
+    "0x060056cc": "0x06078290",
+    "0x060056d0": "0x06078288"
+  },
+  "cleanup_call_sequence": [
+    {
+      "target": "0x06005578",
+      "ids": [
+        2,
+        0,
+        3,
+        4,
+        7,
+        9,
+        10,
+        11
+      ]
+    },
+    {
+      "target": "0x06018ecc",
+      "meaning": "23 task cancellations, ids14 through36 inclusive"
+    },
+    {
+      "target": "0x0605050a",
+      "meaning": "group0 and group1 state initialization plus task6/8 cancellation or self-exit"
+    },
+    {
+      "target": "0x06039df6",
+      "meaning": "direct effect-array/global cleanup"
+    },
+    {
+      "target": "0x06005634",
+      "argument_r4": 2,
+      "kind": "tail call to cooperative yield after restoring callerPR andR14"
+    }
+  ],
+  "task_cancel": {
+    "write": "W[0x06078038+16*(R4&0xffff)]=0",
+    "wait": false,
+    "r9_written": false
+  },
+  "group0": {
+    "array_base": "0x060991e8",
+    "record_count": 16,
+    "record_stride": "0x6c",
+    "template": "0x06075a58",
+    "shadow_calls": [
+      "0x0605b0dc(R4=0x10)",
+      "0x0605b0fc(R4=R5=R6=0x1ff)",
+      "0x0605bc10(R4=0x53)"
+    ],
+    "task_cancel_id": 6
+  },
+  "group1": {
+    "array_base": "0x060998a8",
+    "record_count": 16,
+    "record_stride": "0x6c",
+    "template": "0x06075a58",
+    "task_cancel_id": 8
+  },
+  "self_exit_precondition": {
+    "address": "0x0607828c",
+    "read_width_bytes": 2,
+    "extension": "unsigned16",
+    "comparisons": [
+      6,
+      8
+    ],
+    "different_id": "Calls5578(id), returns normally; R9 unchanged",
+    "same_id": "Calls56ac, switches to scheduler stack and cancels current task; does not return to enclosing cleanup path",
+    "source_only": "No actual state current_id was inspected in this review"
+  },
+  "shadow_calls": {
+    "GBR_offsets": [
+      "0x1d0",
+      "0x1da",
+      "0x1dc",
+      "0x1de"
+    ],
+    "calls_beyond_leaf": false,
+    "r9_written": false,
+    "hardware_wait": false
+  },
+  "effect_cleanup": {
+    "array_bases": [
+      "0x06095c88",
+      "0x06096278"
+    ],
+    "other_globals": "0x0609621c..0x06096274 plus0x060708f0",
+    "calls": false,
+    "r9_written": false
+  },
+  "conclusions": {
+    "direct_cd_or_file_read": false,
+    "bios_688_call": false,
+    "private_688_timestamp_write": false,
+    "hardware_poll_wait": false,
+    "cooperative_yield_count": 2,
+    "r9_preserved_on_returning_task_path": true
+  },
+  "limits": [
+    "This is a bounded original-source call-chain review, not a runtime timing measurement.",
+    "Task cancellation changes which game processes remain runnable; other independently scheduled tasks/IRQs can execute during the final yield.",
+    "No assertion that every game-side timer/global remains unchanged; the claim is specifically that this chain does not call688 or reset its private timestamp locations.",
+    "Self-exit if current_id is6 or8 must be excluded by the actual caller/capture before describing a normal return."
+  ]
+}

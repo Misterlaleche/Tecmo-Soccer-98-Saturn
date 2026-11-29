@@ -1,0 +1,77 @@
+{
+  "scope": "Host-only verification; synthetic PCM/state/process fixtures; no Mednafen game process launched",
+  "utc": "2026-11-29T10:42:13.968833+00:00",
+  "tool": "native_cd_r03/tools/capture_audio_resume.py",
+  "identities": [
+    {
+      "path": "native_cd_r03/tools/capture_audio_resume.py",
+      "bytes": 16930,
+      "sha256": "8ce254bdeab984d41e5c7ff2a93bbf05ad3fe7c742eb63d9453e0601d534cb93"
+    },
+    {
+      "path": "native_cd_r03/tools/test_capture_audio_resume.py",
+      "bytes": 10938,
+      "sha256": "7f110de616da0574e1ed89002f4e8f1ca4b991149837b9b6f7880fe56af3f561"
+    },
+    {
+      "path": "native_cd_r03/tools/capture_resume.py",
+      "bytes": 14442,
+      "sha256": "27ec2e84b33a6961dcf203e9436f2483bc10dbe5f697ac1f19ea2ca118fe5a40"
+    }
+  ],
+  "tests": {
+    "command": [
+      "python",
+      "native_cd_r03/tools/test_capture_audio_resume.py"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.220s\n\nOK\n",
+    "count": 12
+  },
+  "cli_help": {
+    "exit_code": 0,
+    "output": "usage: capture_audio_resume.py [-h] --out-dir OUT_DIR [--seconds SECONDS]\n                               [--bios BIOS] [--mednafen MEDNAFEN]\n                               [--movie-dir MOVIE_DIR] [--keep-movie]\n                               source_run cue\n\nRecord PCM from a short verified continuation, without changing its source.\nThe WAV is retained. A temporary real MOV provides the recorded-frame count\nfor the existing continuation check; it is removed only after successful\nanalysis unless --keep-movie is set. Silence is a valid recording result, not\nproof that music or sound effects work. This utility does not inject\ncontroller input.\n\npositional arguments:\n  source_run\n  cue\n\noptions:\n  -h, --help            show this help message and exit\n  --out-dir OUT_DIR\n  --seconds SECONDS\n  --bios BIOS\n  --mednafen MEDNAFEN\n  --movie-dir MOVIE_DIR\n  --keep-movie\n"
+  },
+  "initial_red": {
+    "case": "test_stereo_pcm_statistics_are_separate_and_exact",
+    "exit_code": 1,
+    "reason": "Expected failure: separate utility did not yet exist"
+  },
+  "static_review": {
+    "seconds_finite_and_bounded": [
+      1,
+      5
+    ],
+    "sound_enabled": true,
+    "sound_driver": "sdl",
+    "sound_rate": 44100,
+    "dummy_host_sink": true,
+    "source_copy_only": true,
+    "source_identity_checked_before_launch": true,
+    "source_directory_hashed_before_after": true,
+    "image_bios_hashes_before_after": true,
+    "save_paths_overridden_to_copy": true,
+    "receipt_precedes_pcm_analysis": true,
+    "reuse_actual_recorded_frame_resume_verifier": true,
+    "silence_classified_separately": true,
+    "no_music_correctness_claim": true,
+    "no_resident_change": true,
+    "no_change_to_existing_capture_resume": true,
+    "audio_duration_agreement_required": true,
+    "duration_tolerance_samples": 735,
+    "duration_tolerance_meaning": "Explicit 1/60 second at44100Hz; not an assertion of Saturn frame rate"
+  },
+  "duration_gate_red": {
+    "case": "test_one_sample_wav_cannot_validate_a_complete_mov",
+    "exit_code": 1,
+    "reason": "Expected failure: WAV/MOV duration concordance did not yet exist"
+  },
+  "independent_review": {
+    "reviewer": "hardware_audit",
+    "initial_result": "No blocker found in copy isolation, finite duration, PCM endian/statistics or silence classification",
+    "finding": "Positive WAV count alone did not establish agreement with MOV duration",
+    "resolution": "Exact rational MOV sample duration plus735-sample agreement gate and negative/control tests",
+    "final_result": "hardware_audit reviewed the duration gate; no further concrete blocker found; exact rational sample count and positive/integer checks confirmed"
+  }
+}

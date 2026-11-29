@@ -1,0 +1,497 @@
+{
+  "schema": 1,
+  "status": "ready_for_root_application",
+  "passed": true,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 9749,
+      "sha256": "72d1857a207cfaf2b46ad1274a8b2cced90f1e08f4620391ecae53e922a97969",
+      "source_sha256": "2c1b15af6ddd75489c07035a8160e11b93282b355efe70c132f121091a5226f9"
+    },
+    {
+      "path": "docs/README_EN.md",
+      "bytes": 5962,
+      "sha256": "3ebe4d8aa9994ff6d284d4d074af921ba070d142d617308a8cf25376cb2d8fdb",
+      "source_sha256": "944879a22322663c78de66b663fa360f5e456268ba522f790e84953a94c43dd4"
+    },
+    {
+      "path": "docs/ESTADO.md",
+      "bytes": 21189,
+      "sha256": "080caa5cf06ee09114094195a6a3d5be8ca3f5e6631dbefd47c2ca36fdd7a7f5",
+      "source_sha256": "c83dcd37b1cba0423168775d997462c20818499630054452ecd325b4921eebc5"
+    },
+    {
+      "path": "docs/RECUPERAR.md",
+      "bytes": 15586,
+      "sha256": "c9138139e6cde6133b74244154f888af3049be186312296faeea3e8f133404b8",
+      "source_sha256": "bd4f69d8b4e930a706fc00db64fbc8b7897160be9b747ad4dd266648401a44c9"
+    },
+    {
+      "path": "docs/ARQUITECTURA.md",
+      "bytes": 8055,
+      "sha256": "5944059603e85d45eb132a46700fb272bc29f5a6432457d9f6ef836f462d08cb",
+      "source_sha256": "3797ba1e370546d60325df9172077aa02dc1b7c9eaf1714d0a57d068bb26badc"
+    },
+    {
+      "path": "docs/VALIDACION.md",
+      "bytes": 8247,
+      "sha256": "9360e1932520c94718b0fd812bd3b8079581b7888d325179ac3112052f371e06",
+      "source_sha256": "64d7edbd27c093f96c210923d21b69201f0dc427faec8179cd629f145b1315d7"
+    },
+    {
+      "path": "docs/CONTROLES_Y_PARTIDO.md",
+      "bytes": 10886,
+      "sha256": "f8eacbe894995dec908aeff2684b95ad31658a67360fca53cc7449badd062d88",
+      "source_sha256": "2f3e596ea85baf69ea5d14f031e9f1a255d77fb16db350d187cebb4bda5308b9"
+    },
+    {
+      "path": "docs/CIERRE_Y_AUDIO.md",
+      "bytes": 11078,
+      "sha256": "329cb996f3d5b83933684f87515a0e33c7b5e0ad7a7598e459cf1a54fe35c3f3",
+      "source_sha256": null
+    }
+  ],
+  "shell_blocks_checked_without_execution": 17,
+  "checks": [
+    {
+      "name": "all seven original documentation files remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "README.md UTF-8 final newline and no draft placeholders",
+      "passed": true
+    },
+    {
+      "name": "README.md balanced code fences",
+      "passed": true
+    },
+    {
+      "name": "README.md shell block 1 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "README.md local link docs/README_EN.md",
+      "passed": true
+    },
+    {
+      "name": "README.md local link docs/RECUPERAR.md",
+      "passed": true
+    },
+    {
+      "name": "README.md local link docs/ESTADO.md",
+      "passed": true
+    },
+    {
+      "name": "README.md local link docs/CIERRE_Y_AUDIO.md",
+      "passed": true
+    },
+    {
+      "name": "README.md local link docs/ARQUITECTURA.md",
+      "passed": true
+    },
+    {
+      "name": "README.md local link docs/RECUPERAR.md",
+      "passed": true
+    },
+    {
+      "name": "README.md local link docs/ESTADO.md",
+      "passed": true
+    },
+    {
+      "name": "README.md local link THIRD_PARTY.md",
+      "passed": true
+    },
+    {
+      "name": "README.md no private storage IDs or execution-directory paths",
+      "passed": true
+    },
+    {
+      "name": "docs/README_EN.md UTF-8 final newline and no draft placeholders",
+      "passed": true
+    },
+    {
+      "name": "docs/README_EN.md balanced code fences",
+      "passed": true
+    },
+    {
+      "name": "docs/README_EN.md shell block 1 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/README_EN.md local link CONTROLES_Y_PARTIDO.md",
+      "passed": true
+    },
+    {
+      "name": "docs/README_EN.md local link RECUPERAR.md",
+      "passed": true
+    },
+    {
+      "name": "docs/README_EN.md local link ESTADO.md",
+      "passed": true
+    },
+    {
+      "name": "docs/README_EN.md local link CIERRE_Y_AUDIO.md",
+      "passed": true
+    },
+    {
+      "name": "docs/README_EN.md local link ARQUITECTURA.md",
+      "passed": true
+    },
+    {
+      "name": "docs/README_EN.md local link ../THIRD_PARTY.md",
+      "passed": true
+    },
+    {
+      "name": "docs/README_EN.md no private storage IDs or execution-directory paths",
+      "passed": true
+    },
+    {
+      "name": "docs/ESTADO.md UTF-8 final newline and no draft placeholders",
+      "passed": true
+    },
+    {
+      "name": "docs/ESTADO.md balanced code fences",
+      "passed": true
+    },
+    {
+      "name": "docs/ESTADO.md shell block 1 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/ESTADO.md local link CONTROLES_Y_PARTIDO.md",
+      "passed": true
+    },
+    {
+      "name": "docs/ESTADO.md local link CIERRE_Y_AUDIO.md",
+      "passed": true
+    },
+    {
+      "name": "docs/ESTADO.md local link RECUPERAR.md",
+      "passed": true
+    },
+    {
+      "name": "docs/ESTADO.md no private storage IDs or execution-directory paths",
+      "passed": true
+    },
+    {
+      "name": "docs/RECUPERAR.md UTF-8 final newline and no draft placeholders",
+      "passed": true
+    },
+    {
+      "name": "docs/RECUPERAR.md balanced code fences",
+      "passed": true
+    },
+    {
+      "name": "docs/RECUPERAR.md shell block 1 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/RECUPERAR.md shell block 2 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/RECUPERAR.md shell block 3 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/RECUPERAR.md shell block 4 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/RECUPERAR.md shell block 5 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/RECUPERAR.md shell block 6 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/RECUPERAR.md shell block 7 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/RECUPERAR.md shell block 8 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/RECUPERAR.md shell block 9 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/RECUPERAR.md shell block 10 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/RECUPERAR.md shell block 11 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/RECUPERAR.md shell block 12 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/RECUPERAR.md local link ESTADO.md",
+      "passed": true
+    },
+    {
+      "name": "docs/RECUPERAR.md local link CIERRE_Y_AUDIO.md",
+      "passed": true
+    },
+    {
+      "name": "docs/RECUPERAR.md no private storage IDs or execution-directory paths",
+      "passed": true
+    },
+    {
+      "name": "docs/ARQUITECTURA.md UTF-8 final newline and no draft placeholders",
+      "passed": true
+    },
+    {
+      "name": "docs/ARQUITECTURA.md balanced code fences",
+      "passed": true
+    },
+    {
+      "name": "docs/ARQUITECTURA.md local link evidence/full_timing_run_index.json",
+      "passed": true
+    },
+    {
+      "name": "docs/ARQUITECTURA.md no private storage IDs or execution-directory paths",
+      "passed": true
+    },
+    {
+      "name": "docs/VALIDACION.md UTF-8 final newline and no draft placeholders",
+      "passed": true
+    },
+    {
+      "name": "docs/VALIDACION.md balanced code fences",
+      "passed": true
+    },
+    {
+      "name": "docs/VALIDACION.md local link evidence/full_timing_run_index.json",
+      "passed": true
+    },
+    {
+      "name": "docs/VALIDACION.md no private storage IDs or execution-directory paths",
+      "passed": true
+    },
+    {
+      "name": "docs/CONTROLES_Y_PARTIDO.md UTF-8 final newline and no draft placeholders",
+      "passed": true
+    },
+    {
+      "name": "docs/CONTROLES_Y_PARTIDO.md balanced code fences",
+      "passed": true
+    },
+    {
+      "name": "docs/CONTROLES_Y_PARTIDO.md shell block 1 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/CONTROLES_Y_PARTIDO.md shell block 2 syntax only",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "docs/CONTROLES_Y_PARTIDO.md local link CIERRE_Y_AUDIO.md",
+      "passed": true
+    },
+    {
+      "name": "docs/CONTROLES_Y_PARTIDO.md local link ESTADO.md",
+      "passed": true
+    },
+    {
+      "name": "docs/CONTROLES_Y_PARTIDO.md no private storage IDs or execution-directory paths",
+      "passed": true
+    },
+    {
+      "name": "docs/CIERRE_Y_AUDIO.md UTF-8 final newline and no draft placeholders",
+      "passed": true
+    },
+    {
+      "name": "docs/CIERRE_Y_AUDIO.md balanced code fences",
+      "passed": true
+    },
+    {
+      "name": "docs/CIERRE_Y_AUDIO.md local link evidence/full_timing_run_index.json",
+      "passed": true
+    },
+    {
+      "name": "docs/CIERRE_Y_AUDIO.md no private storage IDs or execution-directory paths",
+      "passed": true
+    }
+  ],
+  "links": [
+    {
+      "source": "README.md",
+      "target": "docs/README_EN.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "README.md",
+      "target": "docs/RECUPERAR.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "README.md",
+      "target": "docs/ESTADO.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "README.md",
+      "target": "docs/CIERRE_Y_AUDIO.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "README.md",
+      "target": "docs/ARQUITECTURA.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "README.md",
+      "target": "docs/RECUPERAR.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "README.md",
+      "target": "docs/ESTADO.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "README.md",
+      "target": "THIRD_PARTY.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "docs/README_EN.md",
+      "target": "CONTROLES_Y_PARTIDO.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "docs/README_EN.md",
+      "target": "RECUPERAR.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "docs/README_EN.md",
+      "target": "ESTADO.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "docs/README_EN.md",
+      "target": "CIERRE_Y_AUDIO.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "docs/README_EN.md",
+      "target": "ARQUITECTURA.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "docs/README_EN.md",
+      "target": "../THIRD_PARTY.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "docs/ESTADO.md",
+      "target": "CONTROLES_Y_PARTIDO.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "docs/ESTADO.md",
+      "target": "CIERRE_Y_AUDIO.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "docs/ESTADO.md",
+      "target": "RECUPERAR.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "docs/RECUPERAR.md",
+      "target": "ESTADO.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "docs/RECUPERAR.md",
+      "target": "CIERRE_Y_AUDIO.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "docs/ARQUITECTURA.md",
+      "target": "evidence/full_timing_run_index.json",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": true
+    },
+    {
+      "source": "docs/VALIDACION.md",
+      "target": "evidence/full_timing_run_index.json",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": true
+    },
+    {
+      "source": "docs/CONTROLES_Y_PARTIDO.md",
+      "target": "CIERRE_Y_AUDIO.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "docs/CONTROLES_Y_PARTIDO.md",
+      "target": "ESTADO.md",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": false
+    },
+    {
+      "source": "docs/CIERRE_Y_AUDIO.md",
+      "target": "evidence/full_timing_run_index.json",
+      "exists_in_draft_or_export": true,
+      "root_will_supply": true
+    }
+  ],
+  "pending_root_metadata": [
+    "append the saved archive identity and source commit to docs/checkpoints.json after publication",
+    "refresh docs/source_manifest.json and publication verification",
+    "supply docs/evidence/full_timing_run_index.json and referenced compact evidence with the source export"
+  ],
+  "not_performed": [
+    "no changes to repository_export",
+    "no changes to code/build/disc/manifest",
+    "no Git operations",
+    "no emulator execution",
+    "no ROM BIOS disc or other game binaries copied"
+  ]
+}

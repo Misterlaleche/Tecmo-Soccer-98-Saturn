@@ -15,6 +15,9 @@ from read_state_memory import load_state, memory_bytes
 
 EPR_SHA = "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
 BLOCK_SHA = "bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a"
+TEAM_GRID_OFFSET = 0x75b3c
+TEAM_GRID_COLUMNS = 6
+TEAM_GRID_ROWS = 3
 SOURCE_SPANS = (("confirm_input", 0x51a0c, 0x51a40),
                 ("timer_predicate", 0x51a4e, 0x51ab8),
                 ("wait_exit_and_first_postconfirm_yield", 0x51bb4, 0x51c14),
@@ -53,6 +56,8 @@ def main():
     parser.add_argument("after", type=Path)
     parser.add_argument("--boot", type=Path, default=ROOT / "native_cd_r03/original_boot")
     parser.add_argument("--epr", type=Path, default=ROOT / "intake_r02/recovered/epr20819.24")
+    parser.add_argument("--expect-team", type=lambda value: int(value, 0), choices=range(16), default=1,
+                        help="Expected original team index; default1 preserves the historical Japan check")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     manifest_path = args.boot / "payload_manifest.json"
@@ -62,6 +67,11 @@ def main():
     before, after = [snapshot(run, manifest, kernel) for run in (args.before, args.after)]
     old, old_ram = selector_state(args.before)
     new, new_ram = selector_state(args.after)
+    grid_end = TEAM_GRID_OFFSET + TEAM_GRID_COLUMNS * TEAM_GRID_ROWS
+    team_grid = source[TEAM_GRID_OFFSET:grid_end]
+    matching_cells = [i for i, team in enumerate(team_grid) if team == args.expect_team]
+    expected_cursor = ([matching_cells[0] % TEAM_GRID_COLUMNS, matching_cells[0] // TEAM_GRID_COLUMNS]
+                       if len(matching_cells) == 1 else None)
     spans = [{"name": name, "raw_start": lo, "raw_end_exclusive": hi,
               "sha256": digest(source[lo:hi]),
               "before_matches_source": old_ram[lo:hi] == source[lo:hi],
@@ -78,6 +88,11 @@ def main():
     check("source literals identify the countdown, subcounter and original confirm mask",
           source[0x51b00:0x51b08].hex() == "060970c406099fd6"
           and source[0x51aec:0x51aee].hex() == "0e00")
+    check("expected cursor derives from the intact original6x3 team table in both states",
+          len(team_grid) == TEAM_GRID_COLUMNS * TEAM_GRID_ROWS and expected_cursor is not None
+          and source[0x519cc:0x519d0].hex() == "06075b3c"
+          and old_ram[0x519cc:0x519d0] == new_ram[0x519cc:0x519d0] == source[0x519cc:0x519d0]
+          and old_ram[TEAM_GRID_OFFSET:grid_end] == new_ram[TEAM_GRID_OFFSET:grid_end] == team_grid)
     check("both actual states match their capture receipts",
           all(x["receipt"]["state_hash_in_receipt"] for x in (before, after)))
     check("after is a verified direct resume of the actual baseline",
@@ -123,14 +138,16 @@ def main():
           old["remaining_wait"] == 1 and timer_calls > 0
           and 0 <= postconfirm_frames < 60 and timer_calls + postconfirm_frames == delta["frames"])
     check("selected team, cursor, player and credit ledger stayed consistent",
-          before["p1_team"] == after["p1_team"] == 1 and old["cursor"] == new["cursor"] == [2, 0]
+          before["p1_team"] == after["p1_team"] == args.expect_team
+          and old["cursor"] == new["cursor"] == expected_cursor
           and before["native_credit_ledger"] == after["native_credit_ledger"]
           and before["selected_players"] == after["selected_players"] == 1)
     check("actual peripheral, native and SGL samples returned to released state",
           after["frame"]["raw_p1"] == 0xffff
           and after["physical_gamepad_serialization"]["port0"] == before["physical_gamepad_serialization"]["port0"]
           and after["sgl_players"][0]["current_active_low"] == 0xffff)
-    result = {"schema": 1, "passed": all(x["passed"] for x in checks), "checks": checks,
+    result = {"schema": 2, "passed": all(x["passed"] for x in checks), "checks": checks,
+              "expected_team": args.expect_team, "expected_cursor": expected_cursor,
               "scope": "Actual original-game team confirmation by A before timeout, inferred from source-verified control flow, real input and capture continuity",
               "before": before, "after": after, "selector_before": old, "selector_after": new,
               "frame_delta": delta, "chronology": {"timer_calls_observed": timer_calls,
@@ -140,6 +157,12 @@ def main():
                   "observed_total_frames": delta["frames"]},
               "source": {"epr_sha256": digest(source), "runtime_base": 0x06000000,
                   "spans": spans,
+                  "team_grid": {"raw_start": TEAM_GRID_OFFSET, "raw_end_exclusive": grid_end,
+                      "runtime_address": 0x06000000 + TEAM_GRID_OFFSET,
+                      "columns": TEAM_GRID_COLUMNS, "rows": TEAM_GRID_ROWS,
+                      "bytes_hex": team_grid.hex(), "sha256": digest(team_grid),
+                      "expected_team_cells": matching_cells,
+                      "index_contract": "Original519de..519ee addresses table[row*6+column]; ff cells are skipped by5196e..519d6."},
                   "timer_contract": "At051a4e, return0 only if970c4 already0 or decrement reaches0; otherwise return-1.99fd6 is incremented but its old unsigned value is tested>60, giving62 calls per decrement from0.",
                   "confirmation_contract": "At051a12, P1 pressed word masked0e00 yields return0 for a fresh accepted action; the caller storesR11 and leaves the wait. Native A maps0400. Only timer return0 or this action result supplies the observed exit."},
               "verifier_sha256": digest(Path(__file__).read_bytes()),
@@ -150,6 +173,7 @@ def main():
                          "No emulator execution, input injection, image modification or emulated-memory write is performed."]}
     args.output.write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps({"passed": result["passed"], "checks": len(checks),
+                      "expected_team": args.expect_team, "expected_cursor": expected_cursor,
                       "chronology": result["chronology"],
                       "failed": [x["name"] for x in checks if not x["passed"]],
                       "output": str(args.output)}))

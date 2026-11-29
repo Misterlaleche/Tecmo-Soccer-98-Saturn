@@ -1,0 +1,751 @@
+{
+  "schema": 1,
+  "passed": false,
+  "checks": [
+    {
+      "name": "object instructions and literal placeholders are unchanged",
+      "passed": true
+    },
+    {
+      "name": "all 24 pool relocations retain their types, targets and addends",
+      "passed": true
+    },
+    {
+      "name": "all linked pool words equal their resolved resident symbols plus addends",
+      "passed": true
+    },
+    {
+      "name": "linked body differs only in the recorded absolute relocation words",
+      "passed": true
+    },
+    {
+      "name": "all imported boot code and state remain in resident RAM or private window",
+      "passed": true
+    },
+    {
+      "name": "every PC-relative load remains inside the temporary literal pool",
+      "passed": true
+    },
+    {
+      "name": "every relative branch remains inside the temporary instruction body",
+      "passed": true
+    },
+    {
+      "name": "temporary body has no direct BSR or RTS path",
+      "passed": true
+    },
+    {
+      "name": "final normal exit is the original-entry indirect JMP with NOP delay",
+      "passed": true
+    },
+    {
+      "name": "indirect call to _twc_bridge_init targets resident code",
+      "passed": true
+    },
+    {
+      "name": "indirect call to _twc_backup_init targets resident code",
+      "passed": true
+    },
+    {
+      "name": "indirect call to _stop targets resident code",
+      "passed": true
+    },
+    {
+      "name": "resident entry and its absolute jump stub are exact",
+      "passed": true
+    },
+    {
+      "name": "original transition including stack/copy/JMP literals is unchanged",
+      "passed": true
+    },
+    {
+      "name": "split binary files exactly cover their initialized ELF sections",
+      "passed": true
+    },
+    {
+      "name": "no allocated orphan section is omitted by the split export",
+      "passed": true
+    },
+    {
+      "name": "temporary body and transition fit the original last low-RAM page",
+      "passed": true
+    },
+    {
+      "name": "resident boundaries are preserved with 480 bytes remaining",
+      "passed": true
+    },
+    {
+      "name": "only the entry stub references the transient boot function",
+      "passed": true
+    },
+    {
+      "name": "no other resident aligned literal points into the temporary page",
+      "passed": true
+    },
+    {
+      "name": "unchanged compiler stack metadata bounds the init chain to 60 bytes",
+      "passed": true
+    },
+    {
+      "name": "bounded init stack is separate from the loader report and transfer code",
+      "passed": true
+    },
+    {
+      "name": "C source changes only the boot section attribute",
+      "passed": false
+    },
+    {
+      "name": "existing loader loads/checks all three payloads before takeover",
+      "passed": true
+    },
+    {
+      "name": "original startup installs its own stack before calling game main",
+      "passed": true
+    },
+    {
+      "name": "frozen image, resident and manifest inputs remain unchanged",
+      "passed": true
+    }
+  ],
+  "prototype": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/boot_transfer",
+  "combined_elf_sha256": "6f5648b1f2d469f2e4951f6aa8bb8878e7bdda7eb745e37c8c82424d88ddf6f5",
+  "kernel_sha256": "a20fdb151cba91854402a455d9aec2ce9d16e07d5b6b3e9551fa9e12ce068576",
+  "transfer_sha256": "6c2fc5bcc0ee424300d114448f60555facf5820544b8e15a008593b15db4c91a",
+  "relocations": [
+    {
+      "section": ".text.boot",
+      "offset": 296,
+      "type": 1,
+      "symbol": "_kernel_bss_start",
+      "addend": 0,
+      "linked_symbol": "_kernel_bss_start",
+      "resolved": 100675364,
+      "expected": 100675364
+    },
+    {
+      "section": ".text.boot",
+      "offset": 300,
+      "type": 1,
+      "symbol": "_kernel_bss_end",
+      "addend": 0,
+      "linked_symbol": "_kernel_bss_end",
+      "resolved": 100678432,
+      "expected": 100678432
+    },
+    {
+      "section": ".text.boot",
+      "offset": 304,
+      "type": 1,
+      "symbol": "_twc_kernel_report",
+      "addend": 0,
+      "linked_symbol": "_twc_kernel_report",
+      "resolved": 100675364,
+      "expected": 100675364
+    },
+    {
+      "section": ".text.boot",
+      "offset": 344,
+      "type": 1,
+      "symbol": "_twc_stv_window",
+      "addend": 0,
+      "linked_symbol": "_twc_stv_window",
+      "resolved": 100678912,
+      "expected": 100678912
+    },
+    {
+      "section": ".text.boot",
+      "offset": 348,
+      "type": 1,
+      "symbol": "_twc_trap_630",
+      "addend": 0,
+      "linked_symbol": "_twc_trap_630",
+      "resolved": 100667200,
+      "expected": 100667200
+    },
+    {
+      "section": ".text.boot",
+      "offset": 356,
+      "type": 1,
+      "symbol": "_twc_bridge_init",
+      "addend": 0,
+      "linked_symbol": "_twc_bridge_init",
+      "resolved": 100673332,
+      "expected": 100673332
+    },
+    {
+      "section": ".text.boot",
+      "offset": 360,
+      "type": 1,
+      "symbol": "_twc_timing_begin",
+      "addend": 0,
+      "linked_symbol": "_twc_timing_begin",
+      "resolved": 100675200,
+      "expected": 100675200
+    },
+    {
+      "section": ".text.boot",
+      "offset": 364,
+      "type": 1,
+      "symbol": "_twc_stv_copy20",
+      "addend": 0,
+      "linked_symbol": "_twc_stv_copy20",
+      "resolved": 100667028,
+      "expected": 100667028
+    },
+    {
+      "section": ".text.boot",
+      "offset": 368,
+      "type": 1,
+      "symbol": "_twc_native_frame_state",
+      "addend": 0,
+      "linked_symbol": "_twc_native_frame_state",
+      "resolved": 100676124,
+      "expected": 100676124
+    },
+    {
+      "section": ".text.boot",
+      "offset": 372,
+      "type": 1,
+      "symbol": "_twc_stv_queue_pop",
+      "addend": 0,
+      "linked_symbol": "_twc_stv_queue_pop",
+      "resolved": 100667064,
+      "expected": 100667064
+    },
+    {
+      "section": ".text.boot",
+      "offset": 376,
+      "type": 1,
+      "symbol": "_twc_native_input_state",
+      "addend": 0,
+      "linked_symbol": "_twc_native_input_state",
+      "resolved": 100676172,
+      "expected": 100676172
+    },
+    {
+      "section": ".text.boot",
+      "offset": 380,
+      "type": 1,
+      "symbol": "_twc_stv_copy4",
+      "addend": 0,
+      "linked_symbol": "_twc_stv_copy4",
+      "resolved": 100667108,
+      "expected": 100667108
+    },
+    {
+      "section": ".text.boot",
+      "offset": 384,
+      "type": 1,
+      "symbol": "_twc_stv_copy8",
+      "addend": 0,
+      "linked_symbol": "_twc_stv_copy8",
+      "resolved": 100667144,
+      "expected": 100667144
+    },
+    {
+      "section": ".text.boot",
+      "offset": 388,
+      "type": 1,
+      "symbol": ".text.reset_service",
+      "addend": 0,
+      "linked_symbol": "_reset_service",
+      "resolved": 100667744,
+      "expected": 100667744
+    },
+    {
+      "section": ".text.boot",
+      "offset": 400,
+      "type": 1,
+      "symbol": ".text.stop",
+      "addend": 0,
+      "linked_symbol": "_stop",
+      "resolved": 100667308,
+      "expected": 100667308
+    },
+    {
+      "section": ".text.boot",
+      "offset": 404,
+      "type": 1,
+      "symbol": ".text.native_tick_service",
+      "addend": 0,
+      "linked_symbol": "_native_tick_service",
+      "resolved": 100667660,
+      "expected": 100667660
+    },
+    {
+      "section": ".text.boot",
+      "offset": 412,
+      "type": 1,
+      "symbol": "_twc_backup_init",
+      "addend": 0,
+      "linked_symbol": "_twc_backup_init",
+      "resolved": 100674676,
+      "expected": 100674676
+    },
+    {
+      "section": ".text.boot",
+      "offset": 416,
+      "type": 1,
+      "symbol": ".text.native_start_service",
+      "addend": 0,
+      "linked_symbol": "_native_start_service",
+      "resolved": 100667584,
+      "expected": 100667584
+    },
+    {
+      "section": ".text.boot",
+      "offset": 420,
+      "type": 1,
+      "symbol": "_twc_native_backup_state",
+      "addend": 0,
+      "linked_symbol": "_twc_native_backup_state",
+      "resolved": 100675572,
+      "expected": 100675572
+    },
+    {
+      "section": ".text.boot",
+      "offset": 424,
+      "type": 1,
+      "symbol": "_twc_native_backup_state",
+      "addend": 508,
+      "linked_symbol": "_twc_native_backup_state",
+      "resolved": 100676080,
+      "expected": 100676080
+    },
+    {
+      "section": ".text.boot",
+      "offset": 436,
+      "type": 1,
+      "symbol": ".text.native_backup_base_service",
+      "addend": 0,
+      "linked_symbol": "_native_backup_base_service",
+      "resolved": 100667532,
+      "expected": 100667532
+    },
+    {
+      "section": ".text.boot",
+      "offset": 440,
+      "type": 1,
+      "symbol": ".text.native_clock_service",
+      "addend": 0,
+      "linked_symbol": "_native_clock_service",
+      "resolved": 100667416,
+      "expected": 100667416
+    },
+    {
+      "section": ".text.boot",
+      "offset": 444,
+      "type": 1,
+      "symbol": ".text.native_backup_access_service",
+      "addend": 0,
+      "linked_symbol": "_native_backup_access_service",
+      "resolved": 100667480,
+      "expected": 100667480
+    },
+    {
+      "section": ".text.boot",
+      "offset": 448,
+      "type": 1,
+      "symbol": ".text.native_backup_reset_service",
+      "addend": 0,
+      "linked_symbol": "_native_backup_reset_service",
+      "resolved": 100667428,
+      "expected": 100667428
+    }
+  ],
+  "relative_references": [
+    {
+      "kind": "literal",
+      "instruction": 3141722,
+      "destination": 3142012,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141724,
+      "destination": 3142016,
+      "width": 4
+    },
+    {
+      "kind": "branch",
+      "instruction": 3141730,
+      "destination": 3141920
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141732,
+      "destination": 3142020,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141736,
+      "destination": 3142024,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141740,
+      "destination": 3142028,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141752,
+      "destination": 3142002,
+      "width": 2
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141754,
+      "destination": 3142032,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141770,
+      "destination": 3142036,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141772,
+      "destination": 3142040,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141776,
+      "destination": 3142004,
+      "width": 2
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141778,
+      "destination": 3142006,
+      "width": 2
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141782,
+      "destination": 3142044,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141788,
+      "destination": 3142048,
+      "width": 4
+    },
+    {
+      "kind": "branch",
+      "instruction": 3141804,
+      "destination": 3141790
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141810,
+      "destination": 3142052,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141812,
+      "destination": 3142040,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141814,
+      "destination": 3142032,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141816,
+      "destination": 3142056,
+      "width": 4
+    },
+    {
+      "kind": "branch",
+      "instruction": 3141828,
+      "destination": 3141818
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141832,
+      "destination": 3142060,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141836,
+      "destination": 3142004,
+      "width": 2
+    },
+    {
+      "kind": "branch",
+      "instruction": 3141846,
+      "destination": 3141842
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141850,
+      "destination": 3142064,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141852,
+      "destination": 3142068,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141854,
+      "destination": 3142072,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141860,
+      "destination": 3142076,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141864,
+      "destination": 3142008,
+      "width": 2
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141870,
+      "destination": 3142080,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141872,
+      "destination": 3142084,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141876,
+      "destination": 3142088,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141878,
+      "destination": 3142092,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141882,
+      "destination": 3142096,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141884,
+      "destination": 3142060,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141890,
+      "destination": 3142100,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141894,
+      "destination": 3142104,
+      "width": 4
+    },
+    {
+      "kind": "branch",
+      "instruction": 3141904,
+      "destination": 3141926
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141908,
+      "destination": 3142108,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141910,
+      "destination": 3142112,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141914,
+      "destination": 3142116,
+      "width": 4
+    },
+    {
+      "kind": "branch",
+      "instruction": 3141922,
+      "destination": 3141728
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141930,
+      "destination": 3142120,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141932,
+      "destination": 3142124,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141934,
+      "destination": 3142128,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141940,
+      "destination": 3142132,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141942,
+      "destination": 3142060,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141946,
+      "destination": 3142136,
+      "width": 4
+    },
+    {
+      "kind": "branch",
+      "instruction": 3141954,
+      "destination": 3141968
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141956,
+      "destination": 3142140,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141958,
+      "destination": 3142112,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141962,
+      "destination": 3142144,
+      "width": 4
+    },
+    {
+      "kind": "branch",
+      "instruction": 3141964,
+      "destination": 3141914
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141968,
+      "destination": 3142148,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141970,
+      "destination": 3142152,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141974,
+      "destination": 3142156,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141978,
+      "destination": 3142160,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141982,
+      "destination": 3142164,
+      "width": 4
+    },
+    {
+      "kind": "literal",
+      "instruction": 3141990,
+      "destination": 3142028,
+      "width": 4
+    },
+    {
+      "kind": "branch",
+      "instruction": 3141998,
+      "destination": 3141996
+    }
+  ],
+  "indirect_calls": [
+    {
+      "instruction": 3141898,
+      "target": 100673332,
+      "symbol": "_twc_bridge_init"
+    },
+    {
+      "instruction": 3141948,
+      "target": 100674676,
+      "symbol": "_twc_backup_init"
+    },
+    {
+      "instruction": 3141916,
+      "target": 100667308,
+      "symbol": "_stop"
+    }
+  ],
+  "references_to_boot": [
+    {
+      "section": ".text.entry",
+      "offset": 8,
+      "type": 1,
+      "symbol": "_twc_kernel_boot",
+      "addend": 0,
+      "object": "entry_stub.o"
+    }
+  ],
+  "load_and_lifetime_review": [
+    "The existing loader verifies byte count and FNV of KERNEL, installs it, then verifies PROGRAM and TRANSFER before takeover. Program staging ends002f8000; report begins002fe000; stack top002fef00; TRANSFER begins002ff000. These spans do not overlap.",
+    "The unchanged transition masks IRQs, sets its private stack, disables/purges cache, copies the staged program to06004000..060fc000, then jumps to06000d00. The new12-byte stub uses R0 only and jumps to002ff054 without changing SP or PR.",
+    "Moved code is semantically unchanged modulo resolved absolute symbols. All PC-relative branches and literal loads remain within its copied section; all external calls and installed service pointers resolve to resident memory.",
+    "The init helpers do not enable interrupts or start DMA. The reviewed source call graph has no recursion and the identical-object compiler metadata gives a conservative60-byte init stack bound.",
+    "Normal exit is JMP to0x06004000. Original startup first clears high-RAM BSS and VDP1, then calls the retained628 reset service. Its original0x060540a4 path resets SP from the cell at0x06064e7c to0x060ffb00 and jumps to main0x06004108, which immediately makes its own calls without saving a return to the boot body.",
+    "The temporary boot page is dead after that handoff and may subsequently be overwritten by original low-RAM resources. The sole resident reference is the boot entry stub, which is not installed as a service or callback."
+  ],
+  "promotion_requirements": [
+    "Preserve the single combined ELF link and explicit section exports; exporting the complete sparse ELF as one binary would be incorrect.",
+    "Regenerate payload headers, manifest, PROGRAM function/literal patches and disc from the same combined ELF; resident function/report addresses have moved.",
+    "Require the full536-byte TRANSFER load and its new checksum before takeover; the old84-byte payload is insufficient.",
+    "Start a fresh native run for a new linked image. Existing saved states contain the old resident addresses and must not be presented as execution of this prototype.",
+    "Recheck any future service or initialization callback for lifetime leaks into the temporary section; the current result is specific to the reviewed object set."
+  ],
+  "limits": [
+    "Static and compiler-metadata review only; this prototype has not been executed.",
+    "The60-byte bound covers moved boot initialization, not every original-game interrupt or later game stack.",
+    "No claim that a general scan can exclude arbitrarily constructed control-flow targets; the source/relocation review covers this explicit binding design."
+  ],
+  "verifier_sha256": "8b201414fed8881b9574ea44cc715ad7b53fb193dff0186d88f0de81d59ab03a"
+}

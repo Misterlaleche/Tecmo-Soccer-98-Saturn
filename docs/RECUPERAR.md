@@ -8,7 +8,7 @@ Los binarios que contienen ROM, BIOS o recursos del juego se reconstruyen con lo
 
 ## 2. Requisitos
 
-Entorno de referencia: Linux x86-64, Python 3.10 o posterior, `make`, compiladores de host `cc`/`c++`, `readelf` y el SH GCC 8.2.0 incluido en el SDK suministrado. La conversión del disco usa las herramientas del SDK y PyCdlib 1.22.0.
+Entorno de referencia: Linux x86-64, Python 3.10 o posterior, `make`, compiladores de host `cc`/`c++`, `readelf` y el SH GCC 8.2.0 incluido en el SDK suministrado. La conversión del disco usa las herramientas del SDK y PyCdlib 1.22.0. Las capturas de vídeo/audio requieren además ffmpeg y ffprobe; las comprobaciones de fuente no los necesitan.
 
 Desde la raíz del checkout:
 
@@ -49,113 +49,120 @@ Con el SDK ya preparado, bastan `--rom-zip` y, si hace falta, `--bios`. El scrip
 
 ## 4. Compilar el lanzador del programa original
 
-La configuración ejecutada en run03 es:
-
-```sh
-python3 native_cd_r03/original_boot/build_original.py \
-  --retail-handoff --game-adapters --native-input --region-word 0x4000
-```
-
-La siguiente configuración añade los servicios acotados de respaldo y el reloj compartido:
-
-```sh
-python3 native_cd_r03/original_boot/build_original.py \
-  --retail-handoff --game-adapters --native-input --native-backup \
-  --region-word 0x4000
-```
-
-La configuración actual combina la adaptación RTC, la retención de START, las marcas de tiempo y el muestreo de mandos antes de INTBACK:
+La configuración actual combina el arranque temporal, el servicio de tiempo completo, la adaptación RTC, la retención de START y el muestreo previo a INTBACK:
 
 ```sh
 python3 native_cd_r03/original_boot/build_original.py \
   --retail-handoff --game-adapters --native-input --native-backup \
   --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase \
-  --start-edge-latch --timing-begin --input-before-intback
+  --start-edge-latch --timing-full --transient-boot --input-before-intback
 ```
 
-`--rtc-io-rebase` activa automáticamente el informe compacto y exige el perfil completo de respaldo nativo. Sin latch usa v3/208; `--start-edge-latch` exige entrada nativa y activa v4/208, conservando los flancos pendientes en el campo R1 hasta una parada terminal. El perfil actual combina ambas opciones. La configuración histórica sin RTC corresponde al diagnóstico del borrado. Los stubs actuales se enlazan por nombre y solo permanecen los necesarios; los manifiestos anteriores con tabla indexada siguen siendo legibles.
+`--timing-full` exige respaldo nativo y es incompatible con `--timing-begin`. Implementa `0x688/00/01/10/11/20/21` sobre el reloj canónico y el estado existente del respaldo. `--transient-boot` mueve la inicialización de un solo uso a TRANSFER y conserva un stub residente; las exportaciones proceden del mismo ELF y se comprueban por separado. El perfil completo actual necesita ese espacio recuperado. La aserción de memoria sigue rechazando cualquier combinación que no quepa.
 
-Comprueba en [ESTADO.md](ESTADO.md) cuál es el último resultado realmente capturado con esos argumentos. La presencia de una opción o de código compilable no demuestra por sí sola que el motor haya ejecutado ese camino.
+Este build produce un TRANSFER de 536 bytes, un kernel inicializado de 9.060 bytes y un fin residente en `0x06003c60`, con 160 bytes libres antes de la ventana privada. La inicialización debe probarse desde un **arranque nuevo**. No reanudes estados de una imagen anterior para validar la distribución nueva.
 
-`--timing-begin` exige respaldo nativo y enlaza las marcas `0x688/0x00/0x10/0x11`. Usa el reloj y el error existentes mediante alias comprobados; los demás comandos conservan una parada registrada. El perfil actual llega al partido. `--input-before-intback` exige entrada nativa, modifica solo el bloque de orden de llamadas del programa original y no añade una macro ni código al kernel. No exige por sí solo RTC o START. La configuración completa mostrada es la que acompaña los estados run16–run23; usa siempre el manifiesto de su disco.
+`--rtc-io-rebase` activa automáticamente los diagnósticos compactos y exige respaldo nativo. Sin latch usa v3/208. `--start-edge-latch` exige entrada nativa, activa diagnósticos compactos y usa v4/208; no exige RTC por sí mismo. Los campos R0/R1 del informe cuentan ajustes RTC y flancos START pendientes hasta una parada terminal. El perfil actual mantiene v4, sin retención de A/B/C.
 
-El build compila el kernel residente y la transición, prepara el programa parcheado, crea la imagen y ejecuta la verificación del disco. Las salidas están en `native_cd_r03/original_boot/`: `game.bin`, `game.cue`, `build_report.json`, `payload_manifest.json` y `disc_verification.json`. `JO_SDK_DIR` permite indicar otra ubicación del mismo SDK para este build; algunos scripts históricos de auditoría esperan la ruta canónica.
+`--input-before-intback` exige entrada nativa y reordena solo un bloque verificado de 60 bytes del programa original. No añade código al kernel ni exige por sí mismo RTC o START. Los stubs de servicios se enlazan por nombre y solo permanecen los necesarios; los manifiestos históricos con tabla indexada siguen siendo legibles.
 
-La construcción sin opciones conserva la parada deliberada en `0x628`, útil como prueba de entrada. Las revisiones actuales de la herramienta pueden producir direcciones de residentes o hashes de disco distintos a las capturas antiguas; utiliza los nuevos manifiestos correspondientes al nuevo disco. Los manifiestos históricos no deben sobrescribirse para hacerlos coincidir con una reconstrucción.
+La compatibilidad anterior permanece disponible. El perfil de los primeros partidos usa la misma orden, sustituyendo `--timing-full --transient-boot` por `--timing-begin`. Se comprobó que su kernel y transición siguen coincidiendo byte a byte con la versión previa. Las configuraciones tempranas son:
+
+```sh
+# Run03 histórico: entrada nativa, sin respaldo ni adaptación RTC.
+python3 native_cd_r03/original_boot/build_original.py \
+  --retail-handoff --game-adapters --native-input --region-word 0x4000
+
+# Perfil histórico que añade respaldo nativo.
+python3 native_cd_r03/original_boot/build_original.py \
+  --retail-handoff --game-adapters --native-input --native-backup \
+  --region-word 0x4000
+```
+
+La construcción sin opciones conserva la parada deliberada en `0x628`. La presencia de una opción o de código compilable no demuestra que una captura haya ejecutado ese camino: consulta [ESTADO.md](ESTADO.md) y el manifiesto de la imagen correspondiente.
+
+Las salidas están en `native_cd_r03/original_boot/`: `game.bin`, `game.cue`, `build_report.json`, `payload_manifest.json`, `disc_verification.json` y los payloads bajo `cd/`. El cargador valida los tamaños y FNV de PROGRAM, KERNEL y TRANSFER antes del traspaso. `JO_SDK_DIR` permite indicar otra ubicación del mismo SDK para este build; algunos scripts históricos esperan la ruta canónica.
+
+Antes de reconstruir, conserva juntos la imagen, kernel, manifiestos y estados que quieras seguir inspeccionando. Las marcas de tiempo ISO pueden cambiar al repetir la construcción. No reemplaces manifiestos históricos para hacerlos coincidir con una reconstrucción nueva.
 
 ## 5. Ejecutar y verificar
 
-El capturador de estado evita crear una película grande. Usa un directorio nuevo para cada ejecución:
+### Arranque nuevo y estados sin película
 
-```sh
-python3 native_cd_r03/tools/run_state.py \
-  native_cd_r03/original_boot/game.cue \
-  --out-dir local_runs/original_run01 --seconds 25
-
-python3 native_cd_r03/original_boot/inspect_state.py \
-  --help
-
-python3 native_cd_r03/tools/inspect_original.py \
-  local_runs/original_run01 \
-  --build-dir native_cd_r03/original_boot \
-  --expect-slot 0x0600063c
-```
-
-El `--expect-slot` mostrado corresponde a run03, sin respaldo nativo. Para otra configuración usa el servicio observado, siguiendo el informe del kernel y la inspección del estado. No conviertas una parada desconocida en éxito para satisfacer el verificador.
-
-Para el perfil RTC actual, usa una captura prolongada y su verificador específico:
-
-```sh
-python3 native_cd_r03/original_boot/run_state_extended.py \
-  native_cd_r03/original_boot/game.cue \
-  --out-dir local_runs/rtc_boot --seconds 110
-python3 native_cd_r03/tools/verify_rtc_progress.py \
-  local_runs/rtc_boot --build-dir native_cd_r03/original_boot
-```
-
-Una continuación conserva disco/BIOS/estado y comprueba que se ha reanudado el checkpoint:
-
-```sh
-python3 native_cd_r03/original_boot/run_state_extended.py \
-  native_cd_r03/original_boot/game.cue --resume-run local_runs/rtc_boot \
-  --out-dir local_runs/rtc_continue --seconds 20
-```
-
-La inyección de botones y sus límites se documentan en `native_cd_r03/boot_analysis/input_injection/README.md`. Los vídeos cortos pueden crecer mucho por el formato de grabación del emulador; usa preferentemente estados sin vídeo para las esperas largas y conserva cada fallo de captura como tal.
-
-Para reproducir el inicio P1 y la parada histórica de `run13`, usa las fuentes del commit `80534fbbb92c8c1d2995f4a40968ec44b363c098` o su complemento binario START. Ese perfil tiene START y RTC, pero no `--timing-begin`. Compila el inyector SDL y ejecútalo desde un arranque nuevo:
+El capturador de estado evita crear una película grande. Usa un directorio nuevo en cada ejecución. Para el perfil completo, el horario probado de moneda y START se ejecuta así:
 
 ```sh
 python3 native_cd_r03/boot_analysis/input_injection/build_verify.py
+
 python3 native_cd_r03/original_boot/run_state_extended.py \
   native_cd_r03/original_boot/game.cue \
-  --out-dir local_runs/start_fresh --seconds 180 \
+  --out-dir local_runs/full_timing_fresh --seconds 180 \
   --input-preload native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so \
   --input-script native_cd_r03/boot_analysis/input_injection/coin_start_fresh180.events
-python3 native_cd_r03/boot_analysis/input_injection/verify_start_acceptance.py \
-  local_runs/start_fresh --build-dir native_cd_r03/original_boot \
-  --expect coins0=1 --expect credits_awarded=1 --expect starts0=1 \
-  --expect starts1=0 --expect credits=0 --expect selected_players=1 \
-  --expect-slot 0x06000688 --output local_runs/start_fresh/start_acceptance.json
+
+python3 native_cd_r03/tools/verify_rtc_progress.py \
+  local_runs/full_timing_fresh --build-dir native_cd_r03/original_boot
+
+python3 native_cd_r03/boot_analysis/native_backup/timing_full_inspection/inspect_capture.py \
+  local_runs/full_timing_fresh --build-dir native_cd_r03/original_boot \
+  --require-active --output local_runs/full_timing_fresh/timing_observation.json
 ```
 
-La parada `0x688` del checkpoint histórico `run13` es el servicio de tiempo pendiente tras un inicio correcto. El verificador de progreso activo debe rechazar esa fase terminal; el verificador de aceptación comprueba la transacción y comunica la dependencia siguiente por separado. Un build posterior con `0x688` adaptado tendrá otro resultado esperado y debe usar sus propias pruebas.
+El recibo SDL prueba entrega de eventos al emulador; la aceptación del juego se verifica por separado. La inyección y los verificadores de moneda, START, equipo y acciones se documentan en `native_cd_r03/boot_analysis/input_injection/README.md`. El horario anterior no elige un equipo ni acredita un partido por sí solo.
 
-Con el perfil actual de marcas de tiempo, usa el mismo horario `coin_start_fresh180.events` en un directorio nuevo y comprueba la ejecución activa y las marcas observadas:
+Una continuación conserva disco/BIOS/estado y comprueba que se reanudó el checkpoint:
 
 ```sh
-python3 native_cd_r03/tools/verify_rtc_progress.py \
-  local_runs/timing_fresh --build-dir native_cd_r03/original_boot
-python3 native_cd_r03/boot_analysis/native_backup/timing_begin/inspect_capture.py \
-  local_runs/timing_fresh --build-dir native_cd_r03/original_boot \
-  --require-begins 0 16 --output local_runs/timing_fresh/timing_verification.json
+python3 native_cd_r03/original_boot/run_state_extended.py \
+  native_cd_r03/original_boot/game.cue \
+  --resume-run local_runs/full_timing_fresh \
+  --out-dir local_runs/full_timing_continue --seconds 20
 ```
 
-El horario `coin_start_controls_fresh180.events` añade derecha y A en el mismo arranque. La observación negativa `run15` corresponde al disco anterior `c18ce573…`, sin `--input-before-intback`; el mismo horario no debe presentarse como reproducción de ese fallo con el disco nuevo. `right_hold_diagnostic.events` termina su captura antes de la liberación programada: se utiliza solo para observar el mando mantenido y debe producir validación de entrada incompleta. No se presenta como una secuencia completa de botones.
+El comando no equivale a un arranque nuevo. Cada directorio conserva su recibo, estado y verificaciones. No reanudes entre builds distintos aunque el nombre del CUE coincida.
 
-El capturador de vídeo escribe ahora el MOV temporal en `/tmp` (configurable con `--movie-dir`), conserva el recibo del estado antes de convertir y registra cualquier fallo de conversión. El límite de duración sigue siendo breve; el MP4 no acredita por sí solo la continuidad ni la recepción del mando.
+### Verificar un cierre de tiempos
 
-El capturador configura BIOS retail, cartucho `none`, región NA y sonido desactivado para esta prueba. Esto verifica ejecución de código; no acredita audio audible ni funcionamiento en MODE físico. Antes de reconstruir otra imagen, conserva el disco, el estado capturado, el kernel y sus manifiestos juntos para poder verificarlos después.
+El inspector completo distingue integridad de una expectativa de cierre. Para acreditar un primer cierre desde un estado inmediatamente anterior con duraciones cero:
+
+```sh
+python3 native_cd_r03/boot_analysis/native_backup/timing_full_inspection/inspect_capture.py \
+  local_runs/after_close \
+  --baseline-run local_runs/before_close \
+  --build-dir native_cd_r03/original_boot \
+  --require-active --require-player1-close --require-session-close \
+  --output local_runs/after_close/full_timing_close.json
+```
+
+Las rutas `before_close` y `after_close` deben ser capturas reales; el segundo estado tiene que ser una continuación directa verificada del primero. Solicita cada expectativa solo cuando corresponda al recorrido observado. Las peticiones anticipadas de cierre en `run30` y `run31` conservaron integridad pero fallaron sus expectativas; no se recategorizan como cierres aprobados.
+
+El reloj final puede ser posterior al cierre. El inspector reconstruye condicionalmente el instante desde la marca y duración, bajo un único intervalo y un baseline de ceros; no existe una traza oculta de llamadas. Un resultado que solo pasa integridad no acredita los comandos de cierre.
+
+Para una parada histórica, usa `native_cd_r03/tools/inspect_original.py` con el `--expect-slot` realmente esperado por esa imagen. Por ejemplo, `0x0600063c` corresponde a run03 sin respaldo y `0x06000688` a run13 sin el servicio de tiempo. El criterio de progreso activo debe rechazar una fase terminal aunque esa parada esperada sea evidencia útil.
+
+### Vídeo breve y audio separado
+
+Los vídeos breves sirven para observar la escena; las esperas largas deben usar estados sin película:
+
+```sh
+python3 native_cd_r03/tools/capture_resume.py \
+  local_runs/full_timing_continue native_cd_r03/original_boot/game.cue \
+  --out-dir local_runs/full_timing_video --seconds 1.5 --movie-dir /tmp
+```
+
+El MOV temporal puede ocupar mucho espacio. El capturador conserva el recibo del estado antes de convertir y registra los fallos. Un MP4 aislado no acredita continuidad ni aceptación del mando. `right_hold_diagnostic.events` termina antes de su liberación programada y se conserva como diagnóstico parcial, no como una secuencia de entrada completa.
+
+Las capturas habituales de estado/vídeo usan BIOS retail, cartucho `none`, región NA y sonido desactivado. La herramienta de audio habilita expresamente PCM para una continuación neutral de entre uno y cinco segundos:
+
+```sh
+python3 native_cd_r03/tools/capture_audio_resume.py \
+  local_runs/full_timing_continue native_cd_r03/original_boot/game.cue \
+  --out-dir local_runs/full_timing_audio --seconds 2 --movie-dir /tmp
+```
+
+Usa los mismos hashes de disco/BIOS/estado, copia los archivos de estado y elimina una posible inyección de entrada heredada. Configura SDL dummy y registra `capture.wav`, un MOV temporal y `run.json`. `--keep-movie` conserva el MOV; sin esa opción se elimina solo después de validar la captura. `--bios` y `--mednafen` permiten indicar las rutas preparadas correspondientes.
+
+`capture_validated` exige ejecución y continuación correctas, PCM16 de dos canales a 44.100 Hz, muestras no vacías y duración concordante entre WAV/MOV. Una captura silenciosa puede cumplir esas condiciones operativas: consulta también `audio.signal_classification` y `audio.nonzero_pcm_detected`. `varying_pcm` prueba una señal variable; no evalúa corrección musical, voces, efectos ni audio físico. Véase [CIERRE_Y_AUDIO.md](CIERRE_Y_AUDIO.md).
 
 ## 6. Reconstruir las pruebas gráficas y de CD
 
@@ -191,9 +198,11 @@ python3 native_cd_r03/boot_analysis/native_backup/build_verify.py
 
 Las auditorías del archivo truncado y del ZIP auxiliar conservan sus entradas y resultados históricos; no es necesario repetirlas para construir con los cinco chips completos.
 
-## 8. Recuperar los estados exactos de esta investigación
+## 8. Recuperar estados exactos e históricos
 
-El complemento privado `TecmoWorldCup98_R03_EjecucionOriginal_20261129.zip` contiene los discos y estados posteriores que acompañan las fuentes publicadas. Su identidad está en `docs/checkpoints.json`; incluye dos BIN/CUE, kernels exactos y estados run03–run07. No contiene BIOS ni SDK.
+Consulta primero `docs/checkpoints.json` para identificar la imagen, fuentes y capturas del complemento que vas a recuperar. El índice `docs/evidence/full_timing_run_index.json` conserva el linaje del perfil nuevo. No mezcles sus estados con kernels o payloads de otro checkpoint.
+
+El complemento histórico `TecmoWorldCup98_R03_EjecucionOriginal_20261129.zip` contiene los discos y estados posteriores que acompañan las fuentes publicadas. Su identidad está en `docs/checkpoints.json`; incluye dos BIN/CUE, kernels exactos y estados run03–run07. No contiene BIOS ni SDK.
 
 Para colocar sus rutas de `original_boot/` junto al código del checkout, extráelo dentro de `native_cd_r03/`. Conserva antes cualquier build propio que difiera. Para comprobar el último estado íntegro restaurado:
 

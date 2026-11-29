@@ -1,0 +1,352 @@
+{
+  "scope": "Existing presentation MP4 timing/container audit; separate from the unchanged exact original PCM review",
+  "preview_structure_and_timing_verified": true,
+  "checks": [
+    {
+      "name": "Original exact-PCM review remains the approved20/20 artifact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Original WAV and MOV retain their exact identities",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Preview is the actual delivered MP4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Preview contains98 decoded H264 frames at640x480",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Presentation audio is AAC-LC stereo at44100Hz",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "AAC timing table and media header agree",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "AAC edit skips1024 priming ticks at unchanged playback rate",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "AAC source media duration after priming retains exactly72102 source samples",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "1000Hz movie edit accounts for the rounded72104-tick presentation duration",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Reported preview audio difference is exactly two source-rate samples",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Packet metadata records priming and rounded final duration",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Raw AAC decode exposes block padding rather than an exact PCM copy",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Audit did not modify preview, originals or their approved review",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "evidence_hashes": {
+    "/workspace/scratch/9ccfcf27ee46/deliverables/TecmoWorldCup98_R03_Partido_Audio_20261129.mp4": "95ccd0df2d9be2e1030d361f7721a8407fffedb9c899f0189f41ec6112ee28f7",
+    "/tmp/tecmo_port_artifacts/full_timing_evidence/run28_audio/capture.wav": "060343d8e274430a8389e2e797abb945879c0f1e45ef35b502f96fdf13637a45",
+    "/dev/shm/twc_audio_ygsn40vr/capture.mov": "3a7c1579ad82b162040e4649da23db00c715f7b5c905aeef7d2b60882f9814db",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/rtc_guard/audio_capture/run28_audio_independent_review.json": "9e2f90cf8a795915385385a247cc9db040b3d6f3132f5e14a93fb4803b8d93cc"
+  },
+  "tool_sha256": "4e014ed6494fc1468af01f442ef0f2879a37c13906e2ccc3c25e3bd9aae66307",
+  "source_sample_frames": 72102,
+  "sample_rate": 44100,
+  "source_duration_seconds": 1.6349659863945578,
+  "preview_audio_presentation_ticks": 72104,
+  "preview_audio_duration_seconds": 1.6350113378684807,
+  "audio_metadata_delta_samples": 2,
+  "audio_metadata_delta_microseconds": 45.35147392290249,
+  "video_duration_seconds": 1.6349666666666667,
+  "video_delta_microseconds": 0.6802721088435374,
+  "parsed_movie_header": {
+    "offset": 40,
+    "version": 0,
+    "timescale": 1000,
+    "duration": 1635
+  },
+  "parsed_tracks": [
+    {
+      "handler": "vide",
+      "media_header": {
+        "offset": 292,
+        "version": 0,
+        "timescale": 60000,
+        "duration": 98098
+      },
+      "stts": {
+        "offset": 652,
+        "entries": [
+          [
+            98,
+            1001
+          ]
+        ],
+        "total_ticks": 98098,
+        "samples": 98
+      },
+      "edit_list": {
+        "offset": 256,
+        "version": 0,
+        "entries": [
+          [
+            1635,
+            2002,
+            1,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "handler": "soun",
+      "media_header": {
+        "offset": 2884,
+        "version": 0,
+        "timescale": 44100,
+        "duration": 73126
+      },
+      "stts": {
+        "offset": 3171,
+        "entries": [
+          [
+            71,
+            1024
+          ],
+          [
+            1,
+            422
+          ]
+        ],
+        "total_ticks": 73126,
+        "samples": 72
+      },
+      "edit_list": {
+        "offset": 2848,
+        "version": 0,
+        "entries": [
+          [
+            1635,
+            1024,
+            1,
+            0
+          ]
+        ]
+      }
+    }
+  ],
+  "edit_duration_in_audio_ticks_exact": "144207/2",
+  "media_ticks_after_priming": 72102,
+  "raw_aac_decoded_sample_frames": 72704,
+  "raw_aac_decoded_extra_frames_over_source": 602,
+  "raw_aac_decoded_sha256": "9c4ed3bfa8f529dbc0c18fa1b7ad2044ef3e5b8027b2d2f7dd05b7a5fd4c65b2",
+  "packet_summary": {
+    "count": 72,
+    "first": {
+      "codec_type": "audio",
+      "stream_index": 1,
+      "pts": -1024,
+      "pts_time": "-0.023220",
+      "dts": -1024,
+      "dts_time": "-0.023220",
+      "duration": 1024,
+      "duration_time": "0.023220",
+      "size": "487",
+      "pos": "57715",
+      "flags": "KD_",
+      "side_data_list": [
+        {
+          "side_data_type": "Skip Samples",
+          "skip_samples": 1024,
+          "discard_padding": 0,
+          "skip_reason": 0,
+          "discard_reason": 0
+        }
+      ]
+    },
+    "last": {
+      "codec_type": "audio",
+      "stream_index": 1,
+      "pts": 71680,
+      "pts_time": "1.625397",
+      "dts": 71680,
+      "dts_time": "1.625397",
+      "duration": 424,
+      "duration_time": "0.009615",
+      "size": "545",
+      "pos": "2589423",
+      "flags": "K__"
+    }
+  },
+  "ffprobe": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 640,
+        "height": 480,
+        "coded_width": 640,
+        "coded_height": 480,
+        "closed_captions": 0,
+        "film_grain": 0,
+        "has_b_frames": 2,
+        "sample_aspect_ratio": "30921:32768",
+        "display_aspect_ratio": "10307:8192",
+        "pix_fmt": "yuv420p",
+        "level": 31,
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "refs": 4,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "60000/1001",
+        "avg_frame_rate": "60000/1001",
+        "time_base": "1/60000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 98098,
+        "duration": "1.634967",
+        "bit_rate": "12458020",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "98",
+        "nb_read_frames": "98",
+        "extradata_size": 49,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "eng",
+          "handler_name": "Mednafen Video Media Handler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc61.19.101 libx264"
+        }
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "profile": "LC",
+        "codec_type": "audio",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "sample_fmt": "fltp",
+        "sample_rate": "44100",
+        "channels": 2,
+        "channel_layout": "stereo",
+        "bits_per_sample": 0,
+        "initial_padding": 0,
+        "id": "0x2",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/44100",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 72104,
+        "duration": "1.635011",
+        "bit_rate": "192470",
+        "nb_frames": "72",
+        "nb_read_frames": "71",
+        "extradata_size": 5,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0,
+          "multilayer": 0
+        },
+        "tags": {
+          "language": "eng",
+          "handler_name": "Mednafen Sound Media Handler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      }
+    ],
+    "format": {
+      "filename": "/workspace/scratch/9ccfcf27ee46/deliverables/TecmoWorldCup98_R03_Partido_Audio_20261129.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "nb_stream_groups": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "1.635011",
+      "size": "2589968",
+      "bit_rate": "12672541",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "encoder": "Lavf61.7.103"
+      }
+    }
+  },
+  "original_pcm_equality_claim_unchanged": true,
+  "preview_pcm_equality_claim": false,
+  "musical_correctness_evaluated": false,
+  "conclusion": "Keep this MP4 as the lossy presentation copy. Its +2-sample reported endpoint is accounted for by the millisecond movie edit; the underlying source media timing after priming remains72102 samples. No recoding is required for this finding.",
+  "future_option": "If creating another preview, MP4 movie_timescale8820000 can represent both44100Hz audio and60000Hz video timing integrally. This does not make AAC lossless or remove decoder block padding."
+}

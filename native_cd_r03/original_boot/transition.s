@@ -1,4 +1,4 @@
-    .section .text
+    .section .text.transfer
     .align 2
     .global twc_transition_entry
 twc_transition_entry:

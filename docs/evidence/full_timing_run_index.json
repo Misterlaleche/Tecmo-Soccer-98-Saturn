@@ -1,0 +1,415 @@
+{
+  "schema": 1,
+  "disc_sha256": "65a49777bb5012ba475318fac1f314c86d289f8469f52a9a380d7af95f5344cf",
+  "captures": [
+    {
+      "run": "run26",
+      "receipt": "native_cd_r03/original_boot/evidence/run26/run.json",
+      "receipt_sha256": "77692793bb93734e07d79a15eec352bdb7c427687bf96fc63b5e3dee39309228",
+      "state_sha256": "a2737075688ffdffc0418b48803f26b59f1dfb83ab8a18075d9b2cdb10d2f338",
+      "resumed_from": null,
+      "resume_verified": null,
+      "completed_reads": 66,
+      "rtc_rebases": 61,
+      "phase": 5,
+      "error": 0,
+      "native_frames": 9549,
+      "clock": 9576,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": []
+    },
+    {
+      "run": "run26_confirm_a",
+      "receipt": "native_cd_r03/original_boot/evidence/run26_confirm_a/run.json",
+      "receipt_sha256": "5812a3fa48bf46d52e5e73329821022510da75242b9b5345723dc8b75feca548",
+      "state_sha256": "daa9ab1c8b4a7885ac91ad30a39152f925cba50495152a76916bf79d119e1fec",
+      "resumed_from": "run26_video",
+      "resume_verified": true,
+      "completed_reads": 66,
+      "rtc_rebases": 61,
+      "phase": 5,
+      "error": 0,
+      "native_frames": 9747,
+      "clock": 9774,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": [
+        {
+          "path": "original_boot/evidence/run26_confirm_a/capture.mp4",
+          "bytes": 1911714,
+          "sha256": "3b71e4f461dd994c6cf10b58983f423f6a8dd9c5af97c2b0ccf39f3d4a2503b5"
+        },
+        {
+          "path": "original_boot/evidence/run26_confirm_a/frame.png",
+          "bytes": 33822,
+          "sha256": "60e907f961ed0c5d7cb8ba0531ca507aae5fbb6cefebba99de36f0f3f8e38e7e"
+        }
+      ]
+    },
+    {
+      "run": "run26_video",
+      "receipt": "native_cd_r03/original_boot/evidence/run26_video/run.json",
+      "receipt_sha256": "d18355e61bb176d4beff5de5271ab32f9230c2019931e688b1f6a4bb6c23b760",
+      "state_sha256": "e3992fa311a295fecc32cdb8a94f6f5fa0884c20e070e786a6e8f43bbe542efa",
+      "resumed_from": "run26",
+      "resume_verified": true,
+      "completed_reads": 66,
+      "rtc_rebases": 61,
+      "phase": 5,
+      "error": 0,
+      "native_frames": 9628,
+      "clock": 9654,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": [
+        {
+          "path": "original_boot/evidence/run26_video/capture.mp4",
+          "bytes": 1263587,
+          "sha256": "6c442438117e8e51d1cbe06e346bfb1efd1b41f64029cb99bbc19d845bd5647a"
+        },
+        {
+          "path": "original_boot/evidence/run26_video/frame.png",
+          "bytes": 32147,
+          "sha256": "56094fde8e4aca40941b6d8d9dd12238259b27e2f02d08c6daec5a1c18aa6d8e"
+        }
+      ]
+    },
+    {
+      "run": "run27",
+      "receipt": "native_cd_r03/original_boot/evidence/run27/run.json",
+      "receipt_sha256": "d0b9a70a0d73fe3560cc28567189685f9659d68bc2a347e2fafe64b400102389",
+      "state_sha256": "26c548b88522bbaad632bd984036e59067ac8d4180903e094b1832c952970116",
+      "resumed_from": "run26_confirm_a",
+      "resume_verified": true,
+      "completed_reads": 83,
+      "rtc_rebases": 78,
+      "phase": 4,
+      "error": 0,
+      "native_frames": 12437,
+      "clock": 12471,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": []
+    },
+    {
+      "run": "run27_video",
+      "receipt": "native_cd_r03/original_boot/evidence/run27_video/run.json",
+      "receipt_sha256": "762741fef1e2ae19d0231278c040c32c82f85285d29f27d12c919b684001569b",
+      "state_sha256": "40c95a789c8c9b46d7eae4e8d5f36a388b191b4993f971374af31c13752284ef",
+      "resumed_from": "run27",
+      "resume_verified": true,
+      "completed_reads": 83,
+      "rtc_rebases": 78,
+      "phase": 4,
+      "error": 0,
+      "native_frames": 12519,
+      "clock": 12555,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": [
+        {
+          "path": "original_boot/evidence/run27_video/capture.mp4",
+          "bytes": 3613,
+          "sha256": "33df7343c4d6c265442721df581bbcfc1352da9df46ad08c9bc9d03998cc4fdc"
+        },
+        {
+          "path": "original_boot/evidence/run27_video/frame.png",
+          "bytes": 993,
+          "sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+        }
+      ]
+    },
+    {
+      "run": "run28",
+      "receipt": "native_cd_r03/original_boot/evidence/run28/run.json",
+      "receipt_sha256": "e9c914afd133a34ee931541d420d119e660fd46e228f20ea67f835c6d2694cb3",
+      "state_sha256": "7a33997b3702ba90f1a92ca9809cd59190719ce8d02b2a7f1154830097563fe6",
+      "resumed_from": "run27_video",
+      "resume_verified": true,
+      "completed_reads": 89,
+      "rtc_rebases": 84,
+      "phase": 5,
+      "error": 0,
+      "native_frames": 14550,
+      "clock": 14592,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": []
+    },
+    {
+      "run": "run28_audio",
+      "receipt": "native_cd_r03/original_boot/evidence/run28_audio/run.json",
+      "receipt_sha256": "93c28e9e6ec29c46f38b7ad3a2950f647633cf2678391849bea7dc6e4c59ce47",
+      "state_sha256": "0ec0124f7b272505e9e4f11f9a0a3ac656160ee7f78c1c9bfd67cbafff429c24",
+      "resumed_from": "run28_video",
+      "resume_verified": true,
+      "completed_reads": 89,
+      "rtc_rebases": 84,
+      "phase": 5,
+      "error": 0,
+      "native_frames": 14708,
+      "clock": 14748,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": [
+        {
+          "path": "original_boot/evidence/run28_audio/capture.wav",
+          "bytes": 288452,
+          "sha256": "060343d8e274430a8389e2e797abb945879c0f1e45ef35b502f96fdf13637a45"
+        }
+      ]
+    },
+    {
+      "run": "run28_video",
+      "receipt": "native_cd_r03/original_boot/evidence/run28_video/run.json",
+      "receipt_sha256": "15a9a2b6de1266288512c8b6ccecf2c97274fde1d3c2227b3ed18947919c8587",
+      "state_sha256": "e413760a327ee30065b1393f77d96440cbc1470d27ac971d8181232b201906a0",
+      "resumed_from": "run28",
+      "resume_verified": true,
+      "completed_reads": 89,
+      "rtc_rebases": 84,
+      "phase": 5,
+      "error": 0,
+      "native_frames": 14610,
+      "clock": 14652,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": [
+        {
+          "path": "original_boot/evidence/run28_video/capture.mp4",
+          "bytes": 3245055,
+          "sha256": "808a25ea996da5a160a6ee1b5f85a64a1787ba5b2a1a8d570b91f40224341dfc"
+        },
+        {
+          "path": "original_boot/evidence/run28_video/frame.png",
+          "bytes": 131337,
+          "sha256": "202a1b2abf7495a4672a6bd58c1ea156bc539b55cee863f5fd5b59d49e6b4aab"
+        }
+      ]
+    },
+    {
+      "run": "run29",
+      "receipt": "native_cd_r03/original_boot/evidence/run29/run.json",
+      "receipt_sha256": "c85d12778821b054bf41c73ea6f13df0617449e22cb63ba0dccb52a26c1ebc02",
+      "state_sha256": "049ecd78e71f12781f0b8c8699156b2f44f3fdc001cb2d389af741106e562904",
+      "resumed_from": "run28_video",
+      "resume_verified": true,
+      "completed_reads": 89,
+      "rtc_rebases": 84,
+      "phase": 5,
+      "error": 0,
+      "native_frames": 20575,
+      "clock": 20634,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": []
+    },
+    {
+      "run": "run30",
+      "receipt": "native_cd_r03/original_boot/evidence/run30/run.json",
+      "receipt_sha256": "392d4b7449c6e79d89d8c5bfe6aa2178ef35314644a8cd02564ccdaa73d76195",
+      "state_sha256": "29e6ae10c52f482535d0d699df28e56f16430f473590b9de35c3402f1ec2e0c7",
+      "resumed_from": "run29",
+      "resume_verified": true,
+      "completed_reads": 89,
+      "rtc_rebases": 84,
+      "phase": 5,
+      "error": 0,
+      "native_frames": 25346,
+      "clock": 25416,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": []
+    },
+    {
+      "run": "run30_video",
+      "receipt": "native_cd_r03/original_boot/evidence/run30_video/run.json",
+      "receipt_sha256": "3e0af8b2314f6a72c3171052c63dc0429bb315af283b26bcb68bd34239de3f7c",
+      "state_sha256": "96bfd1aec3ac36110975ef4b2251e6dce88a2dce8b801650f6a811774f7fc39b",
+      "resumed_from": "run30",
+      "resume_verified": true,
+      "completed_reads": 89,
+      "rtc_rebases": 84,
+      "phase": 5,
+      "error": 0,
+      "native_frames": 25404,
+      "clock": 25476,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": [
+        {
+          "path": "original_boot/evidence/run30_video/capture.mp4",
+          "bytes": 3141306,
+          "sha256": "76b602d5e10b0d4a756b2d02a5e647c6466ee9cbcd7c44c4771f0766e0b12b5a"
+        },
+        {
+          "path": "original_boot/evidence/run30_video/frame.png",
+          "bytes": 112184,
+          "sha256": "071979abf8913ee5ba123b06cd9021ea2b7a55777d397a59d743201c437ed285"
+        }
+      ]
+    },
+    {
+      "run": "run31",
+      "receipt": "native_cd_r03/original_boot/evidence/run31/run.json",
+      "receipt_sha256": "b568aca1ff1a36522427088835440a6ea158d7a657868be9e63164752768cd96",
+      "state_sha256": "80b3b33d52ac32dfaf84179a018b4a70ec64725dbda776f498360fd31ce86f79",
+      "resumed_from": "run30_video",
+      "resume_verified": true,
+      "completed_reads": 96,
+      "rtc_rebases": 91,
+      "phase": 5,
+      "error": 0,
+      "native_frames": 28068,
+      "clock": 28146,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": []
+    },
+    {
+      "run": "run31_video",
+      "receipt": "native_cd_r03/original_boot/evidence/run31_video/run.json",
+      "receipt_sha256": "9a29795b001dc3c7ec628f071454b88fb9e8e4901d9fb83b6bcdfde9ec547f8d",
+      "state_sha256": "ee1844968dbd018435b0376485f4f05641356db924a173fa52d9f9dd9e1ae73a",
+      "resumed_from": "run31",
+      "resume_verified": true,
+      "completed_reads": 96,
+      "rtc_rebases": 91,
+      "phase": 4,
+      "error": 0,
+      "native_frames": 28145,
+      "clock": 28224,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": [
+        {
+          "path": "original_boot/evidence/run31_video/capture.mp4",
+          "bytes": 817632,
+          "sha256": "70e8cd138c44435b40dc79886a54fa582f939b7bfb2b9f7bf645047a37f9583f"
+        },
+        {
+          "path": "original_boot/evidence/run31_video/frame.png",
+          "bytes": 993,
+          "sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+        }
+      ]
+    },
+    {
+      "run": "run32",
+      "receipt": "native_cd_r03/original_boot/evidence/run32/run.json",
+      "receipt_sha256": "cd8b78aac10b20f7ed1ad3fd0425f4cb105df8a9f8a7e7e2de681d6732fea692",
+      "state_sha256": "41bf3627962c6bcb4aeaf8da9ad182091852d0d3f1bf2d4aeeeb59e79b429dc2",
+      "resumed_from": "run31_video",
+      "resume_verified": true,
+      "completed_reads": 118,
+      "rtc_rebases": 113,
+      "phase": 4,
+      "error": 0,
+      "native_frames": 31737,
+      "clock": 31827,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": []
+    },
+    {
+      "run": "run32_video",
+      "receipt": "native_cd_r03/original_boot/evidence/run32_video/run.json",
+      "receipt_sha256": "18935dfcd338f457d4d52767a7becd6f45b1ee3a2ee0cb0d9ed90070d947d48e",
+      "state_sha256": "4024cd76a0eec9d66343151f6439b65ecec4e7b6f164fd9adc8b516925f7b515",
+      "resumed_from": "run32",
+      "resume_verified": true,
+      "completed_reads": 119,
+      "rtc_rebases": 114,
+      "phase": 5,
+      "error": 0,
+      "native_frames": 31810,
+      "clock": 31899,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": [
+        {
+          "path": "original_boot/evidence/run32_video/capture.mp4",
+          "bytes": 161735,
+          "sha256": "93c7cda64ad0a18c3d670a8eaf8e971f89461a7028c7797d6e2d58e06901c494"
+        },
+        {
+          "path": "original_boot/evidence/run32_video/frame.png",
+          "bytes": 25476,
+          "sha256": "3ff283e1bd21aa79e91d2e940e5b3b026663dfa316ff6a703907bb7b633aa870"
+        }
+      ]
+    },
+    {
+      "run": "run33",
+      "receipt": "native_cd_r03/original_boot/evidence/run33/run.json",
+      "receipt_sha256": "a0d2f63a3e2b57dc1d2b8b9bfe89ed884144a842f266bae3c6e0bed0cd9e8976",
+      "state_sha256": "6986012d8cb4be47b7dbfd77ab1ae62e3cbbac43fef1c5a166f744044764ca84",
+      "resumed_from": "run32_video",
+      "resume_verified": true,
+      "completed_reads": 138,
+      "rtc_rebases": 133,
+      "phase": 5,
+      "error": 0,
+      "native_frames": 33903,
+      "clock": 33999,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": []
+    },
+    {
+      "run": "run33_video",
+      "receipt": "native_cd_r03/original_boot/evidence/run33_video/run.json",
+      "receipt_sha256": "824be6c389cac07047bdb1ef93d379fa65f95a80d0dc3d6689edbafd5daf58cf",
+      "state_sha256": "c422bcff1a1c1f305605e8dde61f2433f978d7c27826063977db2eb4a1784e40",
+      "resumed_from": "run33",
+      "resume_verified": true,
+      "completed_reads": 138,
+      "rtc_rebases": 133,
+      "phase": 5,
+      "error": 0,
+      "native_frames": 33964,
+      "clock": 34059,
+      "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "generic_checks": 13,
+      "rtc_checks": 13,
+      "media": [
+        {
+          "path": "original_boot/evidence/run33_video/capture.mp4",
+          "bytes": 3014465,
+          "sha256": "40d0dd09585533459fbc63e58e2025ce6760072b0a03b1149e071c91f6f300ca"
+        },
+        {
+          "path": "original_boot/evidence/run33_video/frame.png",
+          "bytes": 155791,
+          "sha256": "8aaf9334285b6fbb467123c34919a89410fb7437e576f652bc71d885b42d5331"
+        }
+      ]
+    }
+  ],
+  "capture_count": 17,
+  "scope": "Fresh boot through original Brazil-Korea match, result, native duration close and observed return to insert-coin demonstration. Audio is an independent direct branch from run28_video. No physical Saturn/MODE test.",
+  "negative_evidence": [
+    "run26_confirm_a/team_confirmation_wrong_team_negative.json uses the old Japan expectation on Brazil and intentionally fails; parameterized source-derived Brazil verification passes.",
+    "run30/full_timing_close.json and run31/full_timing_close.json preserve premature close expectations: duration fields are still zero. Integrity checks pass; successful first-close evidence is direct run31_video to run32."
+  ],
+  "close_evidence": "native_cd_r03/original_boot/evidence/run32/full_timing_close.json",
+  "audio_evidence": "native_cd_r03/boot_analysis/rtc_guard/audio_capture/run28_audio_independent_review.json",
+  "private_companion_filename": "TecmoWorldCup98_R03_Cierre_Audio_20261129.zip"
+}

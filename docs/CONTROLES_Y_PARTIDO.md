@@ -1,5 +1,7 @@
 # Controles y primer partido desde CD
 
+> Este documento conserva el checkpoint histórico de la imagen `145c51c5…07d49`. La imagen posterior integra el tiempo completo, supera su parada de cierre y vuelve a la demostración. Véanse [CIERRE_Y_AUDIO.md](CIERRE_Y_AUDIO.md) y [ESTADO.md](ESTADO.md) para el estado actual.
+
 ## Resultado observado
 
 La imagen `145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49` arranca de nuevo en `run16`, acepta moneda y START y alcanza la selección original. Las continuaciones verificadas cambian Brasil por Japón, confirman el equipo antes del timeout, atraviesan VIEW MODE y llegan al partido Japón–Escocia. `run20_video` muestra el marcador 0–0 y el reloj 77; el informe conserva 93 lecturas, 88 ajustes RTC y ningún error o trampa. Las imágenes son fotogramas de la grabación de Mednafen.
@@ -102,8 +104,8 @@ python3 native_cd_r03/boot_analysis/input_injection/verify_match_action_a.py \
 
 Los estados, discos y vídeos exactos acompañan al código en los checkpoints privados. El repositorio guarda las fuentes, recibos, huellas y comprobadores.
 
-## Límites y siguiente dependencia
+## Límites de este checkpoint y evolución posterior
 
-La imagen usa el perfil v4, con retención de START. A/B/C siguen el camino original y una pulsación completa durante una carga síncrona puede perderse. Existe un prototipo aislado para retener A/B/C/START: 7.155 comprobaciones de host, incremento medido de 36 bytes y cuatro bytes libres. No se ha integrado ni ejecutado; requiere un perfil v5 explícito porque cambia la representación de los pendientes. Puede entregar una acción en el contexto siguiente, y varias pulsaciones iguales se fusionan.
+La imagen usa el perfil v4, con retención de START. A/B/C siguen el camino original y una pulsación completa durante una carga síncrona puede perderse. Existe un prototipo aislado para retener A/B/C/START: 7.155 comprobaciones de host, incremento medido de 36 bytes y cuatro bytes libres en el mapa histórico de este documento. No se ha integrado ni ejecutado; requiere un perfil v5 explícito porque cambia la representación de los pendientes. Puede entregar una acción en el contexto siguiente, y varias pulsaciones iguales se fusionan.
 
-Los comandos de estadísticas de tiempo `0x688/0x01/0x20/0x21` siguen terminando en una trampa registrada. `run25` demuestra ahora la necesidad real de `0x20` al cerrar el tiempo de P1. El módulo completo ya tiene contrato de host, pero su enlace medido necesita 280 bytes más que el espacio disponible. El siguiente trabajo debe resolver esa reserva y verificar el cierre con una imagen nueva y un arranque nuevo. El sonido está desactivado en las capturas y sigue pendiente la prueba en Saturn/MODE físico.
+En esta imagen histórica, los comandos de estadísticas de tiempo `0x688/0x01/0x20/0x21` terminan en una trampa registrada. `run25` demuestra ahora la necesidad real de `0x20` al cerrar el tiempo de P1. El módulo completo ya tiene contrato de host, pero su enlace medido necesita 280 bytes más que el espacio disponible. El build posterior resolvió la reserva trasladando solo la inicialización temporal e integró el servicio completo; un arranque nuevo y la comparación run31_video→run32 verifican los efectos de cierre. Esta página no cambia las identidades ni resultados del disco anterior. El sonido está desactivado en estas capturas históricas; la captura PCM posterior se documenta por separado. La prueba en Saturn/MODE físico sigue pendiente.

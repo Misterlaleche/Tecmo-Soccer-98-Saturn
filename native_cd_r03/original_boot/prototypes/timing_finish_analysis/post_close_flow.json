@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": {
+    "p1_close_only_after_R9_not_equal_one": true,
+    "p1_close_call20": true,
+    "branch_after_player_counters": true,
+    "same_R9_condition_bypasses_round_restart": true,
+    "round_restart10_is_separate_path": true,
+    "round_restart11_is_separate_path": true,
+    "default_return_flag_initialized_zero": true,
+    "default_return_flag_store": true,
+    "global_close_before_local_return": true,
+    "outer_return_zero_avoids_immediate_reentry": true,
+    "publication_bucket_loop_bound": true,
+    "backup_publication_slot_base": true,
+    "backup_publication_index_times_eight": true,
+    "backup_publication_add_and_write32": true,
+    "checksum_loop106_items": true,
+    "checksum_two_items_per_loop": true,
+    "checksum_write32_at_offset350": true,
+    "exact_conditional_and_unconditional_targets": true,
+    "checksum_literal350": true,
+    "duration_bucket_literal3600": true,
+    "publication_array_10_eight_entries": true,
+    "publication_array_18_eight_entries": true,
+    "publication_array_20_eight_entries": true,
+    "publication_array_28_eight_entries": true,
+    "publication_array_30_eight_entries": true,
+    "publication_array_38_eight_entries": true,
+    "independent_cleanup_source_identity": true,
+    "independent_cleanup_all13_spans_match": true,
+    "actual_witness_task1_is_not_cancelled_or_self_exited": true,
+    "actual_witness_R9_low_byte_is_not_one": true
+  },
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "scope": "Observed P1 close path at06005d64, not every possible player/continue path",
+  "runtime_mapping": "Verified raw offset +06000000 for this initialized program span",
+  "path": [
+    {
+      "pc": "06005d32",
+      "fact": "R9 signed byte differs from1; path reaches20 at5d64"
+    },
+    {
+      "pc": "06005d68",
+      "fact": "Scene cleanup06006df2, then canonical640 and pure subtraction06006efe"
+    },
+    {
+      "pc": "06005dca",
+      "fact": "Branch609c after counters; R9 is the retained outcome"
+    },
+    {
+      "pc": "0600609c",
+      "fact": "Same non1 outcome bypasses60a8..61b2 and jumps61b4"
+    },
+    {
+      "pc": "060061b4",
+      "fact": "Read640, subtract initial function clock, publish57 game-backup counters"
+    },
+    {
+      "pc": "0600637c",
+      "fact": "Call688/01 once, then return existing local flag0"
+    },
+    {
+      "pc": "06005890",
+      "fact": "Return0 branches57a6 into outer flow, not straight into a new00"
+    }
+  ],
+  "timestamp_restart_paths_excluded_by_observed_outcome": [
+    "0600615c command10",
+    "060061ac command11"
+  ],
+  "initial_new_session_begin": "06005ae6 calls06005894, which issues00 at0600589c and player begin10/11 afterward",
+  "publication": {
+    "routine": "06008a58",
+    "calls": 57,
+    "indices": "0..7, one duration bucket8..15, six eight-entry arrays16..63",
+    "per_call": "63c base;644 read32 and write32 at base+8*index;4a6c recomputes checksum",
+    "checksum": {
+      "read32_calls_per_publication": 106,
+      "last_read_token_offset": "0x348",
+      "write32_token_offset": "0x350",
+      "last_byte_bus_offset": "0x356"
+    },
+    "score_shadow_sparse_capacity": "0x400",
+    "within_existing_backup_capacity": true,
+    "total_service63c_calls": 57,
+    "total_service644_calls": 6213,
+    "new_bios_slots_in_this_bounded_publication": [],
+    "cd_reads_in_publication_routine": 0
+  },
+  "cleanup": {
+    "independent_report": "native_cd_r03/boot_analysis/rtc_guard/cleanup_6df2_review.json",
+    "report_sha256": "198c4d69f8f68ccdff695d38b8cfdd8e6b51401570a80e7e7c615822a1c78c98",
+    "source_spans_verified": 13,
+    "conclusions": {
+      "direct_cd_or_file_read": false,
+      "bios_688_call": false,
+      "private_688_timestamp_write": false,
+      "hardware_poll_wait": false,
+      "cooperative_yield_count": 2,
+      "r9_preserved_on_returning_task_path": true
+    },
+    "returning_path_precondition": "current task must not take the6/8 self-exit paths or be cancelled before its final yield; actual run25 task1 is outside all cancelled IDs",
+    "witness": {
+      "state": "/tmp/tecmo_port_artifacts/input_order_evidence/run25/emulator_state/mcs/game.4392b0ccad6df48150aad0c176feb025.mca",
+      "sha256": "c7215e9af9afead93fa6195fe8c569949abd19bb4d5876e664b961fbd39d49cd",
+      "current_task_id_address": "0x0607828c",
+      "current_task_id_word": 1,
+      "current_tcb": "0x6078048",
+      "actual_R9": "0x0",
+      "scope": "Captured old145c stop20 witness; not execution of the new full-timing image"
+    }
+  },
+  "capture_guidance": [
+    "Use neutral input through this finish; do not inject another coin or START while isolating it.",
+    "The first state with player finish stats plus nonzero backup.stats+22/elapsed_total can cover20 and01. Verify unchanged global/P1 timestamps against the prior state.",
+    "A final clock later than the close operation is normal; infer operation time only from audited accumulator changes and timestamp identity.",
+    "Inspect the first short continuation after a player-close witness; no later session start is required for01.",
+    "If01 is absent, inspect cleanup6df2 or a controlled adapter stop before assuming a timing arithmetic defect."
+  ],
+  "limits": [
+    "Source control flow only; this script neither runs the game nor proves a wall-clock deadline for reaching01.",
+    "R9 retention across cleanup is covered by the independent bounded call-chain review, subject to its returning-task precondition.",
+    "The outer attract/start gate can later reenter5a88; this bounded trace does not assert that arbitrary later activity cannot reset timestamps.",
+    "Disassembly spans include literal-pool bytes; only the signature-checked reachable instructions are used as control-flow evidence."
+  ],
+  "image_modified": false,
+  "emulator_execution": false,
+  "script_sha256": "64dc6316e30c2ec0cb0bd8f8242dfe3fb0ee92fb4f18be200d95fbb3eb88ec71"
+}

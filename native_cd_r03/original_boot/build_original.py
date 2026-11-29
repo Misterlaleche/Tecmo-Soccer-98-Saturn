@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 
 
-def main():
+def parse_args(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--retail-handoff", action="store_true", help="bind derived628 reset shim; an explicit experiment")
     ap.add_argument("--config634", action="store_true", help="bind exact634 copy leaf with explicit unseeded zero state")
@@ -24,12 +24,16 @@ def main():
     ap.add_argument("--compact-diagnostics", action="store_true", help="one file-log record and no leaf-call counters")
     ap.add_argument("--start-edge-latch", action="store_true", help="retain native START press edges until the original input snapshot consumes them")
     ap.add_argument("--timing-begin", action="store_true", help="bind guarded688 timestamp commands00/10/11; retain a trap for other commands")
+    ap.add_argument("--timing-full", action="store_true", help="bind verified688 timestamp/accounting commands00/01/10/11/20/21")
+    ap.add_argument("--transient-boot", action="store_true", help="move one-shot initialization into the checked TRANSFER page; keep the resident entry")
     ap.add_argument("--input-before-intback", action="store_true",
                     help="run native610 before SGL submits INTBACK, preserving both VBlank paths")
     ap.add_argument("--region-word", type=lambda v: int(v, 0), default=0x4000,
                     help="source-derived native credit policy: default USA ST-V0x4000; recorded in build report")
     ap.add_argument("--epr", type=Path, default=ROOT / "intake_r02/recovered/epr20819.24")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
+    if args.timing_full and args.timing_begin:
+        ap.error("--timing-full and --timing-begin are mutually exclusive")
     if args.rtc_io_rebase:
         args.compact_diagnostics = True
         if not args.native_backup:
@@ -44,12 +48,19 @@ def main():
         ap.error("--native-backup requires --native-input")
     if args.timing_begin and not args.native_backup:
         ap.error("--timing-begin requires --native-backup")
+    if args.timing_full and not args.native_backup:
+        ap.error("--timing-full requires --native-backup")
     if args.input_before_intback and not args.native_input:
         ap.error("--input-before-intback requires --native-input")
     if not 0 <= args.region_word <= 0xffffffff:
         ap.error("--region-word must be an unsigned32-bit value")
     if args.native_input:
         args.config634 = True
+    return args
+
+
+def main():
+    args = parse_args()
     sdk = Path(os.environ.get("JO_SDK_DIR", ROOT / "cd_environment/sdk/joengine-2026.7"))
     cc = sdk / "Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0"
     objcopy = sdk / "Compiler/LINUX/bin/sh-none-elf-objcopy"
@@ -77,7 +88,9 @@ def main():
              f"-DTWC_COMPACT_DIAGNOSTICS={int(args.compact_diagnostics)}",
              f"-DTWC_RTC_IO_REBASE={int(args.rtc_io_rebase)}",
              f"-DTWC_START_EDGE_LATCH={int(args.start_edge_latch)}",
-             f"-DTWC_TIMING_BEGIN={int(args.timing_begin)}"]
+             f"-DTWC_TIMING_BEGIN={int(args.timing_begin)}",
+             f"-DTWC_TIMING_FULL={int(args.timing_full)}",
+             f"-DTWC_TRANSIENT_BOOT={int(args.transient_boot)}"]
     sources = ["kernel.c", "backend/twc_cd_reader.c", "backend/twc_cd_hw.c", "handoff/twc_retail_handoff.c",
                "services/twc_stv_leaves.s", "services/twc_stv_config.s", "trap_stubs.s",
                "common/twc_smpc.c", "common/twc_be.c"]
@@ -106,13 +119,27 @@ def main():
             combined.write_text(generated.read_text() + "\n" + (HERE / "start_edges/twc_start_edges_tail.s").read_text())
             run([cc, "-m2", "-mb", "-c", combined, "-o", obj])
             objects.append(obj)
-        run([cc, "-m2", "-mb", "-nostdlib", "-Wl,--gc-sections", "-Wl,-T," + str(HERE / "kernel.ld"),
+        if args.transient_boot:
+            for source in ["transition.s", "entry_stub.s"]:
+                obj = build / (source.rsplit(".", 1)[0] + ".o")
+                run([cc, "-m2", "-mb", "-c", HERE / source, "-o", obj])
+                objects.append(obj)
+        linker = HERE / ("kernel_transient.ld" if args.transient_boot else "kernel.ld")
+        run([cc, "-m2", "-mb", "-nostdlib", "-Wl,--gc-sections", "-Wl,-T," + str(linker),
              "-Wl,-Map," + str(build / "kernel.map"), *objects, "-o", build / "kernel.elf"])
-        run([objcopy, "-O", "binary", build / "kernel.elf", build / "kernel.bin"])
-        run([cc, "-m2", "-mb", "-c", HERE / "transition.s", "-o", build / "transition.o"])
-        run([cc, "-m2", "-mb", "-nostdlib", "-Wl,-T," + str(HERE / "transition.ld"),
-             build / "transition.o", "-o", build / "transition.elf"])
-        run([objcopy, "-O", "binary", build / "transition.elf", build / "transition.bin"])
+        if args.transient_boot:
+            # The single ELF spans low and high RAM. Export each initialized
+            # region explicitly; never flatten the sparse address gap.
+            run([objcopy, "-O", "binary", "--only-section=.text", "--only-section=.data",
+                 build / "kernel.elf", build / "kernel.bin"])
+            run([objcopy, "-O", "binary", "--only-section=.transfer",
+                 build / "kernel.elf", build / "transition.bin"])
+        else:
+            run([objcopy, "-O", "binary", build / "kernel.elf", build / "kernel.bin"])
+            run([cc, "-m2", "-mb", "-c", HERE / "transition.s", "-o", build / "transition.o"])
+            run([cc, "-m2", "-mb", "-nostdlib", "-Wl,-T," + str(HERE / "transition.ld"),
+                 build / "transition.o", "-o", build / "transition.elf"])
+            run([objcopy, "-O", "binary", build / "transition.elf", build / "transition.bin"])
         run([sys.executable, HERE / "prepare_payload.py", "--epr", args.epr,
              *(["--game-adapters"] if args.game_adapters else []),
              *(["--native-input"] if args.native_input else []),
@@ -121,6 +148,8 @@ def main():
              *(["--compact-diagnostics"] if args.compact_diagnostics else []),
              *(["--start-edge-latch"] if args.start_edge_latch else []),
              *(["--timing-begin"] if args.timing_begin else []),
+             *(["--timing-full"] if args.timing_full else []),
+             *(["--transient-boot"] if args.transient_boot else []),
              *(["--input-before-intback"] if args.input_before_intback else [])])
         run([sys.executable, ROOT / "cd_environment/build_project.py", HERE])
         run([sys.executable, ROOT / "native_cd_r03/tools/verify_disc.py", HERE, "--output", HERE / "disc_verification.json"])
@@ -136,6 +165,8 @@ def main():
                   "compact_diagnostics": args.compact_diagnostics,
                   "start_edge_latch_enabled": args.start_edge_latch,
                   "timing_begin_enabled": args.timing_begin,
+                  "timing_full_enabled": args.timing_full,
+                  "transient_boot_enabled": args.transient_boot,
                   "input_before_intback_enabled": args.input_before_intback,
                   "commands": commands, "diagnostics": [line for line in text.splitlines() if "warning:" in line.lower() or "error:" in line.lower()],
                   "artifacts": []}
@@ -154,6 +185,8 @@ def main():
                       "compact_diagnostics": args.compact_diagnostics,
                       "start_edge_latch": args.start_edge_latch,
                       "timing_begin": args.timing_begin,
+                      "timing_full": args.timing_full,
+                      "transient_boot": args.transient_boot,
                       "input_before_intback": args.input_before_intback,
                       "diagnostics": report["diagnostics"]}))
 

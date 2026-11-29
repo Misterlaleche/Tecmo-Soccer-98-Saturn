@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": [
+    {
+      "name": "same actual state passed independent resident checks",
+      "passed": true,
+      "detail": 13
+    },
+    {
+      "name": "explicit checked-rebase build",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "resident memory remains below private STV window",
+      "passed": true,
+      "detail": {
+        "end": "06003c60"
+      }
+    },
+    {
+      "name": "active original engine without terminal stop or error",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "versioned rebase counter records qualified updates",
+      "passed": true,
+      "detail": 113
+    },
+    {
+      "name": "initial resource workload completed",
+      "passed": true,
+      "detail": 118
+    },
+    {
+      "name": "native input and interrupt frame state records activity without errors",
+      "passed": true,
+      "detail": {
+        "frames": 31737,
+        "clock": 31827,
+        "input_polls": 31737
+      }
+    },
+    {
+      "name": "game table and sound adapter has no recorded error",
+      "passed": true,
+      "detail": {
+        "table_completed": 4,
+        "sound_calls": 16
+      }
+    },
+    {
+      "name": "original guard decision instructions remain intact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "guard remains an identified suspended original coroutine",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "current guard observation has valid BCD seconds and does not reject",
+      "passed": true,
+      "detail": {
+        "saved_seconds_hex": "00000010",
+        "rtc_seconds_hex": "10"
+      }
+    },
+    {
+      "name": "diagnostic rejection hook remains installed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "master PC remains within resident or original program",
+      "passed": true,
+      "detail": "0600199e"
+    }
+  ],
+  "state_sha256": "41bf3627962c6bcb4aeaf8da9ad182091852d0d3f1bf2d4aeeeb59e79b429dc2",
+  "kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+  "rebase_count": 113,
+  "completed_reads": 118,
+  "report": {
+    "magic": 1415007028,
+    "version": 4,
+    "bytes": 208,
+    "phase": 4,
+    "error": 0,
+    "trap_slot": 0,
+    "trap_return_pc": 0,
+    "trap_call_pc": 0,
+    "trap_sr": 0,
+    "trap_sp": 0,
+    "trap_gbr": 0,
+    "trap_vbr": 0,
+    "trap_r4": 0,
+    "trap_r5": 0,
+    "trap_r6": 0,
+    "trap_r7": 0,
+    "trap_r0": 113,
+    "trap_r1": 0,
+    "trap_r2": 0,
+    "trap_r3": 0,
+    "original_entry": 100679680,
+    "reset_enabled": 1,
+    "reset_calls": 1,
+    "reset_result": 0,
+    "config634_enabled": 1,
+    "fs_init_calls": 1,
+    "fs_ready": 1,
+    "ordinary_reads": 115,
+    "protected_reads": 4,
+    "completed_reads": 118,
+    "log_sequence": 119,
+    "last_destination": 2670592,
+    "last_size": 33488,
+    "last_lba": 2020,
+    "last_fnv1a32": 26163546,
+    "last_caller": 101001088,
+    "preserved_retail_before": 4070992443,
+    "preserved_retail_before_original": 4070992443,
+    "copied_program_fnv1a32": 190989684,
+    "window_address": 100678912,
+    "window_bytes": 768,
+    "window_seed": 1
+  },
+  "task": [
+    "00800004",
+    "060c4be0",
+    "06036b78",
+    "060c4800"
+  ],
+  "saved_frame": [
+    "06036b9a",
+    "0607651c",
+    "00000010",
+    "06005634",
+    "00000000",
+    "00000050",
+    "06000f40",
+    "0000000e"
+  ],
+  "rtc_seconds_hex": "10",
+  "input_state": [
+    1414090289,
+    31737,
+    31737,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    24,
+    0,
+    0
+  ],
+  "frame_state": [
+    65535,
+    65535,
+    31737,
+    0,
+    3,
+    0,
+    128,
+    207,
+    31737,
+    31827,
+    0,
+    5
+  ],
+  "scope": "Bounded original execution with checked CD/RTC compensation. No claim of complete gameplay, audible sound or real Saturn hardware."
+}

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "Each private binary companion pins the matching public source commit and exact disc/state identities. TeamSelect preserves actual menu video and both fresh/resumed negative control tests. Partial captures are explicitly labeled.",
+  "note": "Each binary companion pins the matching public source commit and exact disc/state identities. Captures distinguish active execution, deliberate service stops and incomplete or ambiguous control attribution.",
   "archives": [
     {
       "filename": "TecmoWorldCup98_Auditoria_Archivos_R02_20261129.zip",
@@ -97,6 +97,45 @@
       ],
       "current_disc_sha256": "c18ce57330d462b44870abf3971b67f8c1f112648d5c4869286955b07d982c08",
       "partial_input_capture": "run14_right_held_diagnostic intentionally ends before the scheduled release; not a complete input capture."
+    },
+    {
+      "filename": "TecmoWorldCup98_R03_Partido_20261129.zip",
+      "bytes": 90067979,
+      "sha256": "80621b49a271c0a293a9e115ae25b6b66de79edbc3ac7764373c4a37e07c6d47",
+      "member_files": 196,
+      "verified": true,
+      "storage": "Separate private binary companion; source/text evidence remains in Git. No BIOS, SDK or emulator distribution.",
+      "source_commit": "1499077a3e458c6f9c98c02300a608e6c7c987c7",
+      "captures": [
+        "run16",
+        "run16_confirm_a",
+        "run16_right",
+        "run16_video",
+        "run17",
+        "run17_a_early",
+        "run17_confirm_a",
+        "run17_menu_ready",
+        "run18",
+        "run18_video",
+        "run19",
+        "run19_video",
+        "run19_view_a",
+        "run20",
+        "run20_video",
+        "run21_action_a",
+        "run21_neutral",
+        "run21_right",
+        "run22",
+        "run22_video",
+        "run23",
+        "run23_video",
+        "run24",
+        "run24_video",
+        "run25"
+      ],
+      "current_disc_sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49",
+      "terminal_capture": "run25 deliberately stops at688/20 after103 reads; kernel intact.",
+      "ambiguous_input_capture": "run17_confirm_a ends at zero countdown and does not distinguish A from timeout."
     }
   ]
 }

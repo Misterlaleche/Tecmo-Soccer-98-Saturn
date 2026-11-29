@@ -368,7 +368,53 @@ No capture receipt or historical result was relabeled as successful.
 python3 native_cd_r03/boot_analysis/input_injection/verify_team_confirm.py \
   native_cd_r03/original_boot/evidence/run17_menu_ready \
   native_cd_r03/original_boot/evidence/run17_a_early \
-  --output native_cd_r03/boot_analysis/input_injection/runtime_run17_team_confirmation.json
+  --boot /tmp/tecmo_port_artifacts/input_order_frozen \
+  --output /tmp/run17-team-confirmation.json
+```
+
+### Team parameter and observed Brazil confirmation: run26
+
+The verifier now accepts `--expect-team` with an original team index from 0
+through 15. Its default remains 1, preserving the historical Japan contract.
+The expected cursor is derived from the original 6-column, 3-row table at raw
+EPR `75b3c..75b4d`, rather than supplied independently or hardcoded. The tool
+also verifies the original table pointer and every table byte in both live
+states. All previous confirmation, timeout, input, chronology and ledger
+gates remain in place; this table validation adds the seventeenth check.
+
+| Verified case | Expected team | Derived cursor | Result |
+| --- | ---: | --- | --- |
+| Historical run17, Japan | 1 (default) | column2, row0 | 17/17 pass |
+| run26_video → run26_confirm_a, Brazil | 0 | column1, row0 | 17/17 pass |
+| Same Brazil captures with the default Japan expectation | 1 | column2, row0 | Correctly rejected by the team/cursor consistency gate |
+
+The original sixteen-check rejection of Brazil under the fixed Japan
+expectation is preserved byte-for-byte in
+`runtime_run26_wrong_team_original_negative.json`, SHA256
+`aa6b005eb1f3211e23ca2cd6e2488c4c158861d06fce4547ad6f86fc9e1a017d`.
+The new expected negative is in
+`runtime_run26_wrong_team_parameterized_negative.json`. Neither is relabeled
+as a capture failure or overwritten with a successful result.
+
+The Brazil acceptance result is in `runtime_run26_brazil_confirmation.json`.
+The native selector advances through the same source-verified confirmation
+path while the countdown remains positive. Its 63 selector calls plus 56
+postconfirmation frames equal the actual 119-frame advance; timeout would
+require at least 549 calls from this baseline. The team remains 0, cursor
+remains `[1,0]`, and the credit ledger is unchanged. Actual final MCA SHA256:
+`daa9ab1c8b4a7885ac91ad30a39152f925cba50495152a76916bf79d119e1fec`.
+
+The historical rerun uses the frozen `input_order_frozen` build and is saved
+separately in `runtime_run17_team_confirmation_parameterized.json`; the
+original run17 report remains unchanged. Current outputs use schema2 to
+record the expected team, derived cursor and source-table provenance.
+
+```sh
+python3 native_cd_r03/boot_analysis/input_injection/verify_team_confirm.py \
+  /tmp/tecmo_port_artifacts/full_timing_evidence/run26_video \
+  /tmp/tecmo_port_artifacts/full_timing_evidence/run26_confirm_a \
+  --expect-team 0 \
+  --output /tmp/run26-brazil-confirmation.json
 ```
 
 ### Observed original match controls: run21

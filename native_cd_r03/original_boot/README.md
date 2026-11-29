@@ -240,3 +240,102 @@ python3 native_cd_r03/original_boot/build_original.py \
 The isolated proposal, preparer comparison and integration checks are retained
 in `prototypes/input_phase`. Independent reviews are under
 `../boot_analysis/input_injection` and `../boot_analysis/rtc_guard`.
+
+### Actual match and the next timing boundary
+
+The reordered `145c51c5…07d49` image subsequently passed a fresh native run with
+9,631 frames, 9,631 pad samples and zero busy skips. Its 68 completed file reads,
+63 checked RTC updates, live reordered instructions and resident bytes all
+passed independent verification. A confirm press during a synchronous texture
+load could still be lost by the original one-frame action path; a separate
+confirm delivered before the menu timeout was accepted. The optional A/B/C
+retention prototype was not included in this image.
+
+Later captures of that same image reached the original match. `run20_video`
+showed JPN versus SCO, score 0–0, TIME77 and player1 with the ball, after 93
+completed loads and 88 checked RTC updates. The later end-of-play transition
+reached `run25` with 103 loads and an intact resident kernel, then deliberately
+stopped at service688 command20. The original call was `0x06005d64`, with return
+address `0x06005d68`. This new boundary, rather than a general assumption about
+all possible game flows, motivates the complete timing service below. These
+captures are preserved in the separate input-order checkpoint. They do not
+establish tested audio, physical Saturn behavior, or every match/game mode.
+
+### Temporary initialization and complete timing service
+
+`--transient-boot` moves only the existing one-shot `twc_kernel_boot` body into
+the checked TRANSFER page. A 12-byte resident stub remains at `0x06000d00` and
+jumps to the body at `0x002ff054`, after the unchanged 84-byte transition. The
+body initializes the same resident state and services and makes its existing
+nonreturning jump to original entry `0x06004000`. Every continuing service stays
+resident. The BIOS reservation, private window at `0x06003d00`, original program
+destination, staging order and private bootstrap stack remain unchanged.
+
+The linker emits one ELF containing the high-RAM kernel and low-RAM transfer
+section. The builder exports `.text`/`.data` and `.transfer` separately. Payload
+preparation checks the resident jump, complete body extent, original transition
+prefix, exact ELF section bytes and both memory limits before writing CD files.
+The loader verifies the whole TRANSFER size and FNV before takeover. Its new
+size is 536 bytes; an old 84-byte TRANSFER is rejected for this profile.
+
+This reclaims 440 resident bytes. `--timing-full` then binds the existing,
+source-verified `twc_backup_timing` through a small wrapper. It supports selectors
+00/01/10/11/20/21, requires native backup, and is mutually exclusive with
+`--timing-begin`. The complete current profile fits only with the recovered
+space; the unchanged linker assertion still rejects a configuration that exceeds
+`0x06003d00`. Smaller valid legacy configurations are not required to choose the
+transient layout. With both new flags omitted, the previous layout and timing
+choices remain available.
+
+Begin selectors retain their timestamp behavior. Player finish selectors20/21
+accumulate the unsigned difference from the corresponding timestamp and update
+the selected record's maximum and minimum. The minimum's zero value means
+unset. Selector01 accounts for the separate global session interval. The
+implementation preserves the BIOS's exact bit31-based overflow rule and uses
+byte-wise big-endian reads/writes for the unaligned packed statistics fields.
+It sets the existing dirty flag and retains explicit invalid-slot/command
+failures. The error wrapper restores the original command and return address
+before tail-jumping to the existing688 trap. Optional start/continue statistics
+accounting is not enabled by this change.
+
+The first combined build has BIN SHA256
+`65a49777bb5012ba475318fac1f314c86d289f8469f52a9a380d7af95f5344cf`,
+kernel SHA256
+`37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41`,
+and TRANSFER SHA256
+`ae36fed6a2103eb7af84fc687d724e2423a4ab8d80b03da7753b33ef6d338072`.
+The initialized resident image is 9,060 bytes; its total allocation ends at
+`0x06003c60`, leaving 160 bytes before the private window. The report remains
+version4/208 and START-only, now at `0x06003064`. Use this build's manifest for
+all addresses; the old state snapshots contain incompatible resident addresses.
+The original program retains 62 declared patches and the same 234 resources.
+
+Ten option checks and seven real-ELF export/mutation checks pass. An isolated
+legacy regression proves that the former timing-begin kernel still has exact
+SHA256 `78ed6d24…45493`, the legacy transition remains exact, and the default
+old/new profiles are byte-identical. The oversized full profile is rejected by
+the resident-limit assertion. Independent prototype review passed 26 checks for
+relocation, lifetime and the conservative 60-byte initialization stack bound.
+The full build produced no compiler diagnostics and passed all nine disc checks.
+The independent final integrated review passed26 checks of the actual BIN/ISO,
+all raw-sector payloads, the three boot files, regenerated original-program
+patches, resource identities and compiled loader arguments/checksums. A separate
+instruction model passed128 cases for the actual full-service wrapper, including
+preserved command/caller registers on the error tail. The reports are
+`../boot_analysis/rtc_guard/transient_full_integration_review.json` and
+`../boot_analysis/rtc_guard/timing_full_wrapper_integrated_review.json`.
+These are source/build results; a new native boot must establish execution of
+the combined profile.
+
+```sh
+python3 native_cd_r03/original_boot/build_original.py \
+  --retail-handoff --game-adapters --native-input --native-backup \
+  --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase \
+  --start-edge-latch --timing-full --transient-boot --input-before-intback
+```
+
+The exact measurements, old-profile comparisons, stack bound and integration
+ledger are in `prototypes/boot_transfer`. The source and captured-command
+contract for finish timing are in
+`../boot_analysis/native_backup/timing_close_contract`. A fresh boot is required;
+resuming the previous image's state cannot validate the new layout.

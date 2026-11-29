@@ -61,6 +61,90 @@ def elf_symbols(path):
     return result
 
 
+def verify_boot_layout(elf_path, symbols, kernel, transfer, transient):
+    """Reject mixed, truncated or sparse exports before creating CD payloads."""
+    base, limit, transfer_base = 0x06000d00, 0x06003d00, 0x002ff000
+    end = symbols["_kernel_end"]["address"]
+    binary_end = symbols["_kernel_binary_end"]["address"]
+    if (symbols["_kernel_start"]["address"] != base or
+            not base < binary_end <= end <= limit or
+            symbols["_twc_stv_window"]["address"] != limit):
+        raise ValueError("Resident kernel exceeds its fixed reservation")
+    if len(kernel) != binary_end - base:
+        raise ValueError("KERNEL byte count does not cover its initialized region")
+    if not 0 < len(transfer) <= 4096:
+        raise ValueError("TRANSFER exceeds the reserved low-RAM page")
+    # This exact transition is shared by both layouts; only the following
+    # one-shot body and the high-RAM entry change in the transient profile.
+    if sha(transfer[:84]) != "ed6919a726e5d4b3220df67ba37becab9ad243f20ff392a61547eb579fdf438a":
+        raise ValueError("TRANSFER prefix differs from the verified 84-byte transition")
+    if ("_twc_kernel_entry" in symbols) != transient:
+        raise ValueError("Transient boot flag does not match the linked entry layout")
+
+    data = elf_path.read_bytes()
+    header = struct.unpack_from(">HHIIIIIHHHHHH", data, 16)
+    rows = [struct.unpack_from(">10I", data, header[5] + i * header[10])
+            for i in range(header[11])]
+    strings = rows[header[12]]
+    names = data[strings[4]:strings[4] + strings[5]]
+    allowed = {".text", ".data"} | ({".transfer"} if transient else set())
+    expected_kernel = bytearray(len(kernel))
+    expected_transfer = None
+    allocated = []
+    for row in rows:
+        if not (row[2] & 2) or row[5] == 0 or row[1] == 8:
+            continue
+        name = names[row[0]:].split(b"\0", 1)[0].decode("ascii")
+        if name not in allowed:
+            raise ValueError("Unexported initialized ELF section: " + name)
+        chunk = data[row[4]:row[4] + row[5]]
+        allocated.append({"section": name, "address": row[3], "bytes": row[5]})
+        if name == ".transfer":
+            if row[3] != transfer_base or row[5] != len(transfer):
+                raise ValueError("TRANSFER does not exactly cover its linked section")
+            expected_transfer = chunk
+        else:
+            offset = row[3] - base
+            if offset < 0 or offset + len(chunk) > len(expected_kernel):
+                raise ValueError("KERNEL section is outside its declared export")
+            expected_kernel[offset:offset + len(chunk)] = chunk
+    if kernel != expected_kernel:
+        raise ValueError("KERNEL bytes differ from their linked initialized sections")
+    body = symbols["_twc_kernel_boot"]
+    if transient:
+        entry = symbols["_twc_kernel_entry"]
+        if (entry["address"] != base or entry["bytes"] != 12 or header[3] != base or
+                kernel[:8].hex() != "d001402b00090009" or
+                struct.unpack_from(">I", kernel, 8)[0] != body["address"]):
+            raise ValueError("Transient resident entry stub differs from its jump contract")
+        if (symbols["twc_transition_entry"]["address"] != transfer_base or
+                symbols["_transfer_start"]["address"] != transfer_base or
+                symbols["_transfer_end"]["address"] != transfer_base + len(transfer) or
+                expected_transfer != transfer):
+            raise ValueError("TRANSFER bytes do not cover the complete combined ELF export")
+        if (body["address"] != transfer_base + 84 or body["bytes"] == 0 or
+                symbols["_boot_body_start"]["address"] != body["address"] or
+                symbols["_boot_body_end"]["address"] != body["address"] + body["bytes"] or
+                body["address"] + body["bytes"] != transfer_base + len(transfer)):
+            raise ValueError("Temporary boot body is incomplete or outside its transfer range")
+        low_references = [(base + offset, struct.unpack_from(">I", kernel, offset)[0])
+                          for offset in range(0, len(kernel) - 3, 2)
+                          if transfer_base <= struct.unpack_from(">I", kernel, offset)[0] < 0x00300000]
+        if low_references != [(base + 8, body["address"])]:
+            raise ValueError("Unexpected resident literal into the temporary code page")
+    else:
+        if body["address"] != base or header[3] != base or len(transfer) != 84:
+            raise ValueError("Legacy boot requires its resident body and 84-byte TRANSFER")
+    return {"layout": "transient_body" if transient else "resident_body",
+            "single_combined_elf": transient, "resident_entry": base,
+            "resident_entry_bytes": 12 if transient else body["bytes"],
+            "boot_body_entry": body["address"], "boot_body_bytes": body["bytes"],
+            "transfer_entry": transfer_base, "transfer_bytes": len(transfer),
+            "transfer_end": transfer_base + len(transfer),
+            "unchanged_transition_prefix_bytes": 84, "allocated_exports": allocated,
+            "runtime_must_not_call_transient_body": transient}
+
+
 def trap_target(symbols, slot):
     """Resolve a named GC stub or an explicitly supported legacy table slot."""
     name = f"_twc_trap_{0x600 + slot:03x}"
@@ -361,8 +445,12 @@ def main():
     ap.add_argument("--compact-diagnostics", action="store_true")
     ap.add_argument("--start-edge-latch", action="store_true")
     ap.add_argument("--timing-begin", action="store_true")
+    ap.add_argument("--timing-full", action="store_true")
+    ap.add_argument("--transient-boot", action="store_true")
     ap.add_argument("--input-before-intback", action="store_true")
     args = ap.parse_args()
+    if args.timing_full and args.timing_begin:
+        ap.error("--timing-full and --timing-begin are mutually exclusive")
     epr = args.epr.read_bytes()
     symbols = elf_symbols(HERE / "build/kernel.elf")
     expected_report_bytes = 208 if args.compact_diagnostics else 328
@@ -376,6 +464,15 @@ def main():
         raise ValueError("START edge flag does not match the linked kernel producer")
     if ("_twc_timing_begin" in symbols) != args.timing_begin:
         raise ValueError("Timing-begin flag does not match the linked service")
+    if ("_full_timing_service" in symbols) != args.timing_full or ("_twc_backup_timing" in symbols) != args.timing_full:
+        raise ValueError("Timing-full flag does not match the linked service")
+    if args.timing_full:
+        if not args.native_input or "_twc_native_backup_state" not in symbols:
+            raise ValueError("Timing-full requires native input and backup state")
+        if symbols["_twc_native_backup_state"]["bytes"] != 552 or symbols["_twc_native_frame_state"]["bytes"] != 48:
+            raise ValueError("Timing-full state sizes differ from the verified contract")
+        if "_twc_trap_688" not in symbols or "_twc_backup_record_start" in symbols:
+            raise ValueError("Timing-full fallback/accounting scope differs from the requested profile")
     if args.timing_begin:
         if not args.native_input or "_twc_native_backup_state" not in symbols:
             raise ValueError("Timing-begin requires native input and backup state")
@@ -393,6 +490,7 @@ def main():
                                args.rtc_guard_trace, args.start_edge_latch, args.input_before_intback)
     kernel = (HERE / "build/kernel.bin").read_bytes()
     transfer = (HERE / "build/transition.bin").read_bytes()
+    boot_layout = verify_boot_layout(HERE / "build/kernel.elf", symbols, kernel, transfer, args.transient_boot)
     trap_layout, trap_stubs = trap_inventory(symbols, kernel)
     if args.start_edge_latch:
         if symbols["_twc_pending_start_edges"]["address"] != symbols["_twc_kernel_report"]["address"] + 68:
@@ -453,8 +551,10 @@ def main():
     (HERE / "payload_generated.h").write_text("\n".join(header))
     report = {"schema": 1, "source_epr_sha256": sha(epr), "full_initialized_raw_span": [START, END],
         "copied_bytes": len(program), "program_sha256": sha(program), "program_fnv1a32": f"{fnv(program):08x}",
-        "kernel_sha256": sha(kernel), "kernel_image_bytes": len(kernel), "kernel_symbols": symbols,
-        "transition_sha256": sha(transfer), "transition_bytes": len(transfer), "patches": patches,
+        "kernel_sha256": sha(kernel), "kernel_fnv1a32": f"{fnv(kernel):08x}",
+        "kernel_image_bytes": len(kernel), "kernel_symbols": symbols,
+        "transition_sha256": sha(transfer), "transition_fnv1a32": f"{fnv(transfer):08x}",
+        "transition_bytes": len(transfer), "boot_layout": boot_layout, "patches": patches,
         "unique_literal_patches": 50, "mov_l_xrefs": 67, "function_entry_patches": 3 + (2 if args.game_adapters else 0),
         "game_adapters_enabled": args.game_adapters,
         "native_input_enabled": args.native_input,
@@ -464,6 +564,8 @@ def main():
         "rtc_io_rebase_enabled": args.rtc_io_rebase,
         "start_edge_latch_enabled": args.start_edge_latch,
         "timing_begin_enabled": args.timing_begin,
+        "timing_full_enabled": args.timing_full,
+        "transient_boot_enabled": args.transient_boot,
         "input_before_intback_enabled": args.input_before_intback,
         "input_before_intback_extra_patches": 1 if args.input_before_intback else 0,
         "native_vblank_call_pc": 0x0605e74c if args.input_before_intback else 0x0605e780,
@@ -472,6 +574,13 @@ def main():
         "timing_begin_slot_address": 0x06003d88 if args.timing_begin else None,
         "timing_begin_clock_alias": "_twc_timing_clock" if args.timing_begin else None,
         "timing_begin_backup_error_alias": "_twc_timing_backup_error" if args.timing_begin else None,
+        "timing_full_supported_commands": [0x00, 0x01, 0x10, 0x11, 0x20, 0x21] if args.timing_full else [],
+        "timing_full_slot_address": 0x06003d88 if args.timing_full else None,
+        "timing_full_target_symbol": "_full_timing_service" if args.timing_full else None,
+        "timing_full_target_address": symbols["_full_timing_service"]["address"] if args.timing_full else None,
+        "timing_full_clock_address": symbols["_twc_native_frame_state"]["address"] + 36 if args.timing_full else None,
+        "timing_full_backup_error_address": symbols["_twc_native_backup_state"]["address"] + 548 if args.timing_full else None,
+        "timing_record_start_enabled": False,
         "start_edge_extra_patches": 1 if args.start_edge_latch else 0,
         "pending_start_report_offset": 68 if args.start_edge_latch else None,
         "compact_diagnostics": args.compact_diagnostics,

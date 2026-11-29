@@ -1,0 +1,541 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": [
+    {
+      "name": "both actual MCA files match completed clean unchanged-input receipts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "run32 is a verified direct continuation of the exact zero-duration baseline",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "both captures execute the selected frozen disc",
+      "passed": true,
+      "detail": "65a49777bb5012ba475318fac1f314c86d289f8469f52a9a380d7af95f5344cf"
+    },
+    {
+      "name": "entire initialized resident matches the frozen kernel in both states",
+      "passed": true,
+      "detail": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41"
+    },
+    {
+      "name": "full688 profile and fixed state layouts are explicitly recorded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "live full688 and canonical640 targets match in both states",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "audited supplied EPR BIOS and canonical native source identities match",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "begin close arithmetic and checksum instructions are original in both states",
+      "passed": true,
+      "detail": [
+        {
+          "name": "initial640_clock_store",
+          "raw_start": 23258,
+          "raw_end_exclusive": 23272,
+          "sha256": "95793a4e64532ee0a880bb1855e9dbad178d530fafd293ea1bda86c5dd68b14f",
+          "both_live_match": true
+        },
+        {
+          "name": "begin00_call",
+          "raw_start": 22680,
+          "raw_end_exclusive": 22688,
+          "sha256": "4c553995f8beeea9aff14832c77efb4fad87844313d5c6877d51e6f9d6f5f442",
+          "both_live_match": true
+        },
+        {
+          "name": "begin10_tail",
+          "raw_start": 22710,
+          "raw_end_exclusive": 22726,
+          "sha256": "3f4bfb1b20172173f8a9ac79aba4946556f05bb15b28aad92523b502fe260fd9",
+          "both_live_match": true
+        },
+        {
+          "name": "close20_then_game_clock_and_bookkeeping",
+          "raw_start": 23904,
+          "raw_end_exclusive": 23974,
+          "sha256": "5e2c4f9db8e5642633a795e6e53c6b4602e44951098356e30b15cf55cb276035",
+          "both_live_match": true
+        },
+        {
+          "name": "close01_call",
+          "raw_start": 25464,
+          "raw_end_exclusive": 25472,
+          "sha256": "fabbbdaf9c4758eaf70909cf507fceae07e3e7ea4ce93b3ee275183ddd4ef3c4",
+          "both_live_match": true
+        },
+        {
+          "name": "game_modulo_time_difference",
+          "raw_start": 28414,
+          "raw_end_exclusive": 28434,
+          "sha256": "dd961d5ddd16be0bf979652c4c4448ed9dd457190074a66b974525a0cff25c96",
+          "both_live_match": true
+        },
+        {
+          "name": "game_backup_checksum",
+          "raw_start": 18976,
+          "raw_end_exclusive": 19082,
+          "sha256": "9cdd9b2639243e1867e4df8db569fd66d1f084d2c8a1caac70a352de4bf7ad1f",
+          "both_live_match": true
+        },
+        {
+          "name": "checksum_seed_and_sparse_destination",
+          "raw_start": 19212,
+          "raw_end_exclusive": 19216,
+          "sha256": "9ddc1259b36ec3a0169775158a35bb1d1605a44c27f58094a3dea073b048620e",
+          "both_live_match": true
+        }
+      ]
+    },
+    {
+      "name": "command00 command20 and command01 operands remain distinct and exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "BIOS timing and exact addition source ranges retain their pinned hashes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "baseline selected durations and global elapsed total are truly zero",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all begin timestamps remain unchanged with no new accepted start or continue",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "player maximum minimum and accumulated duration all contain52bc",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "session close separately updated selected and global totals to52c2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "only the four duration fields changed within the selected statistics record",
+      "passed": true,
+      "detail": [
+        12,
+        13,
+        16,
+        17,
+        20,
+        21,
+        24,
+        25
+      ]
+    },
+    {
+      "name": "native counters advance without a session reset",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "separate reconstructed closing clocks lie within the actual continuation",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "player2 timestamp cannot explain this bounded single player interval",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two positive closes cannot fit the observed small non-overflowing totals",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "dirty publication completed without native input frame backup or report error",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original game backup bookkeeping has a valid independently recomputed checksum",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "game-owned interval bookkeeping is separate from688 statistics",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "execution progressed beyond both timing services into later native resource loading",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "scope": "Independent direct-byte verification of real player20 and session01 close effects during run31_video\u2192run32",
+  "before": {
+    "capture": "run31_video",
+    "mca_sha256": "ee1844968dbd018435b0376485f4f05641356db924a173fa52d9f9dd9e1ae73a",
+    "receipt_sha256": "9a29795b001dc3c7ec628f071454b88fb9e8e4901d9fb83b6bcdfde9ec547f8d",
+    "receipt_state_matches": true,
+    "exit_code": 0,
+    "inputs_unchanged": true,
+    "resume_requested": true,
+    "resume_verified": true,
+    "source_mca_sha256": "80b3b33d52ac32dfaf84179a018b4a70ec64725dbda776f498360fd31ce86f79",
+    "executed_disc_sha256": "65a49777bb5012ba475318fac1f314c86d289f8469f52a9a380d7af95f5344cf",
+    "kernel_matches": true,
+    "live_kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+    "addresses": {
+      "backup": 100675892,
+      "stats": 100676404,
+      "clock": 100676480,
+      "backup_error": 100676440
+    },
+    "stats_hex": "1a01000000000000000000000000000000000000000000000000000000000000",
+    "stats": {
+      "start_count": 0,
+      "continue_count": 0,
+      "player_maximum": 0,
+      "player_minimum": 0,
+      "player_total": 0,
+      "session_total": 0
+    },
+    "elapsed_global": 0,
+    "backup_error": 0,
+    "slot": 0,
+    "dirty": 0,
+    "stamps": {
+      "player1": 7506,
+      "player2": 0,
+      "session": 7506
+    },
+    "clock_final": 28224,
+    "native_frames": 28145,
+    "native_samples": 28145,
+    "native_busy": 0,
+    "frame_error": 0,
+    "private_publications": 3,
+    "input_magic": 1414090289,
+    "input_error": 0,
+    "ledger_words10_through21": [
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      24,
+      0,
+      0
+    ],
+    "accepted_starts": [
+      1,
+      0
+    ],
+    "accepted_continues": [
+      0,
+      0
+    ],
+    "credits_awarded": 1,
+    "credits_remaining": 0,
+    "report_header": [
+      1415007028,
+      4,
+      208
+    ],
+    "phase": 4,
+    "report_error": 0,
+    "completed_reads": 96,
+    "reset_calls": 1,
+    "reset_result": 0,
+    "slot640": 100667416,
+    "slot688": 100667804,
+    "master": {
+      "pc": 100669854,
+      "pr": 100670312,
+      "sp": 101481188
+    },
+    "game_block_sha256": "16909b8f9308e00a50118d4179f7c4dab604e5b1417ca45053f72d874d663225",
+    "game_checksum_computed": 2200583454,
+    "game_checksum_stored": 2200583454,
+    "game_dense_words16_and24": [
+      0,
+      0
+    ],
+    "game_runtime_words792c4_and792cc": [
+      0,
+      0
+    ]
+  },
+  "after": {
+    "capture": "run32",
+    "mca_sha256": "41bf3627962c6bcb4aeaf8da9ad182091852d0d3f1bf2d4aeeeb59e79b429dc2",
+    "receipt_sha256": "cd8b78aac10b20f7ed1ad3fd0425f4cb105df8a9f8a7e7e2de681d6732fea692",
+    "receipt_state_matches": true,
+    "exit_code": 0,
+    "inputs_unchanged": true,
+    "resume_requested": true,
+    "resume_verified": true,
+    "source_mca_sha256": "ee1844968dbd018435b0376485f4f05641356db924a173fa52d9f9dd9e1ae73a",
+    "executed_disc_sha256": "65a49777bb5012ba475318fac1f314c86d289f8469f52a9a380d7af95f5344cf",
+    "kernel_matches": true,
+    "live_kernel_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+    "addresses": {
+      "backup": 100675892,
+      "stats": 100676404,
+      "clock": 100676480,
+      "backup_error": 100676440
+    },
+    "stats_hex": "1a010000000000000000000052bc000052bc000052bc000052c2000000000000",
+    "stats": {
+      "start_count": 0,
+      "continue_count": 0,
+      "player_maximum": 21180,
+      "player_minimum": 21180,
+      "player_total": 21180,
+      "session_total": 21186
+    },
+    "elapsed_global": 21186,
+    "backup_error": 0,
+    "slot": 0,
+    "dirty": 0,
+    "stamps": {
+      "player1": 7506,
+      "player2": 0,
+      "session": 7506
+    },
+    "clock_final": 31827,
+    "native_frames": 31737,
+    "native_samples": 31737,
+    "native_busy": 0,
+    "frame_error": 0,
+    "private_publications": 5,
+    "input_magic": 1414090289,
+    "input_error": 0,
+    "ledger_words10_through21": [
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      24,
+      0,
+      0
+    ],
+    "accepted_starts": [
+      1,
+      0
+    ],
+    "accepted_continues": [
+      0,
+      0
+    ],
+    "credits_awarded": 1,
+    "credits_remaining": 0,
+    "report_header": [
+      1415007028,
+      4,
+      208
+    ],
+    "phase": 4,
+    "report_error": 0,
+    "completed_reads": 118,
+    "reset_calls": 1,
+    "reset_result": 0,
+    "slot640": 100667416,
+    "slot688": 100667804,
+    "master": {
+      "pc": 100669854,
+      "pr": 100670222,
+      "sp": 101475012
+    },
+    "game_block_sha256": "c9e50438d2bccfa8e10ea1eaa1072dbb978beaff49c3b6842bdf92eeb4e7c925",
+    "game_checksum_computed": 2200625826,
+    "game_checksum_stored": 2200625826,
+    "game_dense_words16_and24": [
+      21183,
+      21183
+    ],
+    "game_runtime_words792c4_and792cc": [
+      21183,
+      21183
+    ]
+  },
+  "closing_clock_reconstruction": {
+    "player20": {
+      "begin": 7506,
+      "duration": 21180,
+      "inferred_sampled_clock": 28686,
+      "ticks_before_final_capture": 3141
+    },
+    "session01": {
+      "begin": 7506,
+      "duration": 21186,
+      "inferred_sampled_clock": 28692,
+      "ticks_before_final_capture": 3135
+    },
+    "separation_ticks": 6,
+    "qualification": "Reconstructed from the raw changed statistics and unchanged timestamps, not from new runtime trace fields. The bounded monotonic-clock and no-reset/no-new-start session is verified by the paired capture and source profile."
+  },
+  "game_block_changes_not_attributed_to688": [
+    {
+      "dense_offset": 3,
+      "before": 0,
+      "after": 1
+    },
+    {
+      "dense_offset": 11,
+      "before": 0,
+      "after": 1
+    },
+    {
+      "dense_offset": 18,
+      "before": 0,
+      "after": 82
+    },
+    {
+      "dense_offset": 19,
+      "before": 0,
+      "after": 191
+    },
+    {
+      "dense_offset": 26,
+      "before": 0,
+      "after": 82
+    },
+    {
+      "dense_offset": 27,
+      "before": 0,
+      "after": 191
+    },
+    {
+      "dense_offset": 55,
+      "before": 0,
+      "after": 1
+    },
+    {
+      "dense_offset": 67,
+      "before": 0,
+      "after": 1
+    },
+    {
+      "dense_offset": 163,
+      "before": 0,
+      "after": 1
+    },
+    {
+      "dense_offset": 227,
+      "before": 0,
+      "after": 1
+    },
+    {
+      "dense_offset": 426,
+      "before": 61,
+      "after": 226
+    },
+    {
+      "dense_offset": 427,
+      "before": 30,
+      "after": 162
+    }
+  ],
+  "source": {
+    "epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+    "japan_bios_raw_sha256": "ac778ec04aaa4df296d30743536da3de31281f8ae5c94d7be433dcc84e25d85b",
+    "canonical_native_c_sha256": "41d18bfb78ddc9df46896c70d8c335742a55866078b567b84ef73739e53ba2ab",
+    "spans": [
+      {
+        "name": "initial640_clock_store",
+        "raw_start": 23258,
+        "raw_end_exclusive": 23272,
+        "sha256": "95793a4e64532ee0a880bb1855e9dbad178d530fafd293ea1bda86c5dd68b14f",
+        "both_live_match": true
+      },
+      {
+        "name": "begin00_call",
+        "raw_start": 22680,
+        "raw_end_exclusive": 22688,
+        "sha256": "4c553995f8beeea9aff14832c77efb4fad87844313d5c6877d51e6f9d6f5f442",
+        "both_live_match": true
+      },
+      {
+        "name": "begin10_tail",
+        "raw_start": 22710,
+        "raw_end_exclusive": 22726,
+        "sha256": "3f4bfb1b20172173f8a9ac79aba4946556f05bb15b28aad92523b502fe260fd9",
+        "both_live_match": true
+      },
+      {
+        "name": "close20_then_game_clock_and_bookkeeping",
+        "raw_start": 23904,
+        "raw_end_exclusive": 23974,
+        "sha256": "5e2c4f9db8e5642633a795e6e53c6b4602e44951098356e30b15cf55cb276035",
+        "both_live_match": true
+      },
+      {
+        "name": "close01_call",
+        "raw_start": 25464,
+        "raw_end_exclusive": 25472,
+        "sha256": "fabbbdaf9c4758eaf70909cf507fceae07e3e7ea4ce93b3ee275183ddd4ef3c4",
+        "both_live_match": true
+      },
+      {
+        "name": "game_modulo_time_difference",
+        "raw_start": 28414,
+        "raw_end_exclusive": 28434,
+        "sha256": "dd961d5ddd16be0bf979652c4c4448ed9dd457190074a66b974525a0cff25c96",
+        "both_live_match": true
+      },
+      {
+        "name": "game_backup_checksum",
+        "raw_start": 18976,
+        "raw_end_exclusive": 19082,
+        "sha256": "9cdd9b2639243e1867e4df8db569fd66d1f084d2c8a1caac70a352de4bf7ad1f",
+        "both_live_match": true
+      },
+      {
+        "name": "checksum_seed_and_sparse_destination",
+        "raw_start": 19212,
+        "raw_end_exclusive": 19216,
+        "sha256": "9ddc1259b36ec3a0169775158a35bb1d1605a44c27f58094a3dea073b048620e",
+        "both_live_match": true
+      }
+    ],
+    "source_commands": {
+      "00_begin_call": 100685980,
+      "20_player_close_call": 100687204,
+      "01_session_close_call": 100688764
+    },
+    "distinction": "BIOS688/20 updates dense stats+10/+14/+18;688/01 updates selected+22 and global elapsed.00 writes only its begin timestamp. The game additionally writes its own512-byte block through644 and regenerates checksum4a20/4a6c."
+  },
+  "limits": [
+    "The recorded final clock31827 is not the earlier sampled closing clock.",
+    "The source-derived reconstruction is not an instruction-by-instruction trace and uses the explicitly bounded unchanged-timestamp/no-reset session.",
+    "Native clock units are retained; no conversion to seconds is assumed.",
+    "The512-byte game block changed through separate original bookkeeping; it is not falsely declared unchanged across the whole continuation.",
+    "Start/continue statistics remain zero because the optional cabinet tally hook is not linked; accepted-start diagnostics remain1/0 without being backfilled.",
+    "This verifies the observed closing path and later progress, not every match outcome, continue flow or physical Saturn hardware."
+  ],
+  "manifest_sha256": "e71e7c7d97b5c2aaa534cf30819d86b0d7af50c85deabfa493642a88aae110d1",
+  "verifier_sha256": "76874e2091005b0e1109870cf19cb6985230d435b17840a5e74a4fd34c611441"
+}

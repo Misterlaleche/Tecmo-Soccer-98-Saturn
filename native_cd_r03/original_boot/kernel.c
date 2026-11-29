@@ -25,6 +25,18 @@
 #ifndef TWC_TIMING_BEGIN
 #define TWC_TIMING_BEGIN 0
 #endif
+#ifndef TWC_TIMING_FULL
+#define TWC_TIMING_FULL 0
+#endif
+#ifndef TWC_TRANSIENT_BOOT
+#define TWC_TRANSIENT_BOOT 0
+#endif
+#if TWC_TIMING_BEGIN && TWC_TIMING_FULL
+#error Timing-begin and timing-full are mutually exclusive
+#endif
+#if TWC_TIMING_FULL && !TWC_ENABLE_NATIVE_BACKUP
+#error Full timing requires the native backup profile
+#endif
 #if TWC_TIMING_BEGIN
 #include "timing_begin/twc_timing_begin.h"
 #endif
@@ -56,7 +68,7 @@ volatile u32 twc_stv_call_counts[4] __attribute__((used, externally_visible));
 extern u32 kernel_bss_start, kernel_bss_end;
 extern void twc_trap_610(void), twc_trap_628(void), twc_trap_630(void), twc_trap_634(void);
 extern void twc_trap_63c(void), twc_trap_640(void), twc_trap_644(void), twc_trap_664(void);
-extern void twc_trap_674(void), twc_trap_688(void);
+extern void twc_trap_674(void), twc_trap_688(unsigned command);
 extern void twc_service660(void), twc_service668(void), twc_service66c(void), twc_service634(void);
 
 static u32 fnv(const volatile u8 *p, u32 bytes)
@@ -148,6 +160,16 @@ static u32 native_backup_reset_service(void)
     result = (u32)twc_backup_reset_stats(&twc_native_backup_state, twc_stv_window);
     return backup_result(result, 0x06000674u, (u32)caller);
 }
+#if TWC_TIMING_FULL
+/* The fallback is a tail call after restoring the original command and PR.
+ * Invalid slots/commands therefore retain the actual game caller in the trap. */
+static void full_timing_service(unsigned command)
+{
+    int result = twc_backup_timing(&twc_native_backup_state, twc_stv_window,
+                                  command, twc_native_frame_state.clock_counter);
+    if (result < 0) twc_trap_688(command);
+}
+#endif
 #endif
 
 /* The renderer and game use these same native RAM/VRAM destinations. Capacity
@@ -277,7 +299,12 @@ static unsigned reset_service(void)
 }
 #endif
 
-void __attribute__((section(".text.entry"), noinline, used, externally_visible, noreturn))
+#if TWC_TRANSIENT_BOOT
+#define TWC_BOOT_SECTION ".text.boot"
+#else
+#define TWC_BOOT_SECTION ".text.entry"
+#endif
+void __attribute__((section(TWC_BOOT_SECTION), noinline, used, externally_visible, noreturn))
 twc_kernel_boot(void)
 {
     volatile u32 *p;
@@ -302,7 +329,9 @@ twc_kernel_boot(void)
      * 650..65f and6b8..6bf contain state, not a generic service table.
      * All unseeded state is explicitly zero, not fabricated BIOS settings. */
     R32(TWC_STV_BASE + 0x30u) = (u32)&twc_trap_630;
-#if TWC_TIMING_BEGIN
+#if TWC_TIMING_FULL
+    R32(TWC_STV_BASE + 0x88u) = (u32)&full_timing_service;
+#elif TWC_TIMING_BEGIN
     R32(TWC_STV_BASE + 0x88u) = (u32)&twc_timing_begin;
 #else
     R32(TWC_STV_BASE + 0x88u) = (u32)&twc_trap_688;

@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "passed": true,
+  "cases": 128,
+  "elf_sha256": "3d3b09a7ff27d78970a1b205005323bfb7a36b8e94d23b5ca22b60b1619ebbbb",
+  "wrapper": {
+    "address": 100667804,
+    "bytes": 60,
+    "sha256": "34d423fb2b0255cda6f785185c9b4d7c4671eeec806104306fcc33fd92f72e8d"
+  },
+  "targets": {
+    "_twc_backup_timing": 100674988,
+    "_twc_trap_688": 100667208,
+    "_twc_native_backup_state": 100675892,
+    "_twc_stv_window": 100678912,
+    "_twc_native_frame_state": 100676444
+  },
+  "verified": [
+    "canonical frame clock at+36 is passed in R7",
+    "backup state/window/command passed in R4/R5/R6",
+    "one call regardless of callee result",
+    "normal return restores original PR,SP,R8..R14",
+    "negative result restores original command R4 and PR,SP,R8 before tail-JMP trap688",
+    "R0 preserves the helper result for terminal diagnostics",
+    "no GBR, VBR or SR-mask instruction exists in the exact reviewed wrapper"
+  ],
+  "limits": [
+    "Callee behavior is stubbed to isolate the caller ABI; this is not a timing arithmetic test.",
+    "No emulator execution or payload modification.",
+    "The exact instruction prefix is required; a changed wrapper must be reviewed again."
+  ],
+  "verifier_sha256": "9560f965055cfae30ecfea6f54a561de55b627733a84b433bea52eee6213ac94"
+}

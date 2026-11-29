@@ -1,18 +1,16 @@
 # Tecmo Soccer 98 — Sega Saturn / MODE / CD
 
-Port en desarrollo de **Tecmo World Cup '98 de Sega ST-V a Sega Saturn**, con carga desde CD y dispositivos que presentan una unidad de CD, como MODE. El trabajo se basa en ejecutar el programa SH-2 original y adaptar sus dependencias del cartucho y del hardware arcade.
+Port en desarrollo de **Tecmo World Cup '98 de Sega ST-V a Sega Saturn**, con carga desde CD y dispositivos que presentan una unidad de CD, como MODE. El trabajo ejecuta el programa SH-2 original y adapta sus dependencias del cartucho y del hardware arcade.
 
-**Estado: el motor original ya ejecuta Japón–Escocia desde CD, con movimiento y una acción de P1 verificados.** El recorrido acepta START, permite pasar de Brasil a Japón con derecha, confirma Japón con A antes del timeout, atraviesa VIEW MODE y muestra el campo, los jugadores, el marcador y el reloj en marcha. La comparación entre ramas con y sin dirección verifica el cambio de rumbo y de rutina del jugador humano; otra captura demuestra que A entra en su rutina original de acción. `run20_video` conserva 93 lecturas completas, 88 ajustes RTC, kernel intacto y cero errores o trampas registrados. Las pruebas usan Mednafen, BIOS retail y ningún cartucho de expansión. Faltan la comprobación de todas las acciones, audio audible y Saturn/MODE físico.
+**El motor original ya completa el recorrido observado desde el arranque hasta volver a la demostración después del partido.** El nuevo arranque `run26` acepta moneda y START, confirma Brasil con A y alcanza Brasil–Corea. `run28_video` muestra el partido 0–0 con reloj 77; `run30_video` muestra el resultado 0–1. La continuación `run32` conserva **118 lecturas completas, 113 ajustes RTC, los 9.060 bytes inicializados del kernel intactos y cero errores o trampas**. Los efectos de cierre de P1 y de sesión pasan 20 comprobaciones de integridad, seis expectativas específicas y otras 23 comprobaciones independientes de bytes. Después, `run33_video` muestra el campo de demostración con **INSERT COIN(S), CREDIT 0**, 138 lecturas y 133 ajustes, sin error.
 
-El cambio que desbloquea los controles adelanta el muestreo nativo de mandos a la solicitud asíncrona INTBACK de SGL. Modifica un bloque comprobado de 60 bytes del programa original, sin aumentar el residente. En el arranque nuevo `run16`, las 9.631 interrupciones tienen 9.631 muestras correctas y ninguna respuesta de ocupado; el kernel sigue terminando en `0x06003cd8`, con 40 bytes libres. [Controles y primer partido](docs/CONTROLES_Y_PARTIDO.md) recoge el contrato, las capturas y sus límites.
+Para incorporar el servicio completo `0x688`, la inicialización de un solo uso se ejecuta desde una zona temporal de 536 bytes. Un trampolín residente de 12 bytes conserva la entrada. Esto recupera 440 bytes; el perfil completo termina en `0x06003c60` y deja **160 bytes libres** antes de la ventana privada. Las fronteras de BIOS, programa y servicios privados permanecen iguales. El servicio soporta `00/01/10/11/20/21`; la ejecución de cierre acreditada hasta aquí corresponde a P1 y sesión, no a P2.
 
-La continuación posterior al encuentro alcanza una parada controlada en **`0x688/0x20`**, el servicio de acumulación del tiempo de P1. `run25` conserva 103 cargas completas y kernel intacto. Esta es la siguiente dependencia observada; el cierre completo del partido aún necesita esa integración.
+**También se ha capturado PCM real del emulador:** `run28_audio` contiene 72.102 muestras por canal, a 44.100 Hz y dos canales, durante 1,635 segundos. La señal varía y la continuidad del estado está verificada. No se ha evaluado todavía si la música, las voces o los efectos coinciden con el juego de referencia.
 
-La retención de START conserva el flanco durante las cargas síncronas de CD y lo entrega una sola vez al capturador de entrada original. Las comprobaciones independientes verifican los bytes ejecutados, la contabilidad de créditos y los eventos del mando. La adaptación RTC anterior supera el borrado de RAM observado durante cargas largas y mantiene su traza de diagnóstico.
+El checkpoint anterior Japón–Escocia ya verificó movimiento y una acción de P1, además de navegación y confirmación de equipo. La corrección del orden de muestreo antes de INTBACK y la retención de START siguen activas. El prototipo de retención A/B/C no está integrado. Las pruebas usan Mednafen y BIOS retail, sin cartucho de expansión; Saturn/MODE físico, persistencia del respaldo y la cobertura completa de controles/modos siguen pendientes.
 
-La guarda original del reloj y su decisión siguen presentes. El adaptador solo establece una nueva referencia de esa observación tras una lectura completada, si el estado ya era válido al entrar y conserva su identidad al salir. El diagnóstico previo, los límites y las evidencias posteriores están en [ESTADO.md](docs/ESTADO.md).
-
-[English overview](docs/README_EN.md) · [Reconstruir el entorno](docs/RECUPERAR.md) · [Estado y siguiente paso](docs/ESTADO.md) · [Arquitectura](docs/ARQUITECTURA.md)
+[English overview](docs/README_EN.md) · [Reconstruir el entorno](docs/RECUPERAR.md) · [Estado y siguiente paso](docs/ESTADO.md) · [Cierre, arranque temporal y audio](docs/CIERRE_Y_AUDIO.md) · [Arquitectura](docs/ARQUITECTURA.md)
 
 ## Qué está conseguido
 
@@ -37,6 +35,12 @@ La guarda original del reloj y su decisión siguen presentes. El adaptador solo 
 | Primer partido original | JPN–SCO, 0–0, reloj 77; 93 cargas terminadas y residente intacto | `original_boot/evidence/run20_video/` |
 | Movimiento dentro del partido | Derecha cambia el objetivo y la orientación al valor exacto de la tabla original; actor humano vinculado a P1 | `boot_analysis/input_injection/runtime_run21_match_direction.json` |
 | Acción dentro del partido | A entra en la rutina original con selector 1, actor 3 y cadena de llamada humana verificadas | `boot_analysis/input_injection/runtime_run21_action_a_verification.json` |
+| Arranque temporal | Inicialización de 452 bytes fuera del residente, trampolín de 12 bytes; TRANSFER de 536 bytes y 160 bytes libres | `original_boot/prototypes/boot_transfer/` |
+| Servicio de tiempo completo | `00/01/10/11/20/21` enlazados; 26 comprobaciones independientes de integración y 128 casos del wrapper | `boot_analysis/rtc_guard/transient_full_integration_review.json`, `timing_full_wrapper_integrated_review.json` |
+| Nuevo partido original | Arranque nuevo, Brasil confirmado con A; BRA–KOR y resultado 0–1 en vídeo | `original_boot/evidence/run26_confirm_a/`, `run28_video/`, `run30_video/` |
+| Cierre de P1 y sesión | Duraciones 21.180 / 21.186; 118 lecturas, kernel intacto, motor activo | `original_boot/evidence/run32/full_timing_close.json` |
+| Retorno posterior al cierre | Campo de demostración con INSERT COIN(S), CREDIT 0; 138 lecturas y 133 ajustes | `original_boot/evidence/run33_video/` |
+| Audio capturado | PCM16 de dos canales, 44.100 Hz, 72.102 muestras por canal, señal variable | `original_boot/evidence/run28_audio/run.json` |
 
 Cada informe distingue análisis estático, pruebas de host, compilación y ejecución real del binario SH-2. La pantalla de título del proyecto gráfico es una prueba de carga y dibujo; el recorrido del motor original se registra por separado.
 

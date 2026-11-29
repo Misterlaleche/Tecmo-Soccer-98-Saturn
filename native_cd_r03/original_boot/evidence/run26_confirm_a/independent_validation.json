@@ -1,0 +1,190 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "clean actual emulator exit with unchanged inputs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "audited retail BIOS and no expansion cartridge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "autosave hash matches execution receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen executed disc identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "resident report header",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kernel image identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "entire live resident initialized image",
+      "passed": true,
+      "detail": {
+        "bytes": 9060,
+        "live_sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41"
+      }
+    },
+    {
+      "name": "original entry and full-copy checksum recorded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retail BIOS preserved before original entry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "private ST-V window address",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all initialized-code patch bytes in live game",
+      "passed": true,
+      "detail": 47
+    },
+    {
+      "name": "retail-compatible reset actually completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native independent filesystem init reached",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "execution_receipt": "/tmp/tecmo_port_artifacts/full_timing_evidence/run26_confirm_a/run.json",
+  "build_manifest": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/payload_manifest.json",
+  "state_sha256": "daa9ab1c8b4a7885ac91ad30a39152f925cba50495152a76916bf79d119e1fec",
+  "report": {
+    "magic": 1415007028,
+    "version": 4,
+    "bytes": 208,
+    "phase": 5,
+    "error": 0,
+    "trap_slot": 0,
+    "trap_return_pc": 0,
+    "trap_call_pc": 0,
+    "trap_sr": 0,
+    "trap_sp": 0,
+    "trap_gbr": 0,
+    "trap_vbr": 0,
+    "trap_r4": 0,
+    "trap_r5": 0,
+    "trap_r6": 0,
+    "trap_r7": 0,
+    "trap_r0": 61,
+    "trap_r1": 0,
+    "trap_r2": 0,
+    "trap_r3": 0,
+    "original_entry": 100679680,
+    "reset_enabled": 1,
+    "reset_calls": 1,
+    "reset_result": 0,
+    "config634_enabled": 1,
+    "fs_init_calls": 1,
+    "fs_ready": 1,
+    "ordinary_reads": 64,
+    "protected_reads": 2,
+    "completed_reads": 66,
+    "log_sequence": 66,
+    "last_destination": 2785280,
+    "last_size": 5912,
+    "last_lba": 2104,
+    "last_fnv1a32": 1493928232,
+    "last_caller": 100698432,
+    "preserved_retail_before": 4070992443,
+    "preserved_retail_before_original": 4070992443,
+    "copied_program_fnv1a32": 190989684,
+    "window_address": 100678912,
+    "window_bytes": 768,
+    "window_seed": 1
+  },
+  "files": [
+    {
+      "caller": 100698432,
+      "destination": 2785280,
+      "file_bytes": 5912,
+      "lba": 2104,
+      "result": 0,
+      "fnv1a32": 1493928232,
+      "kind": 1,
+      "index": 0,
+      "name": "POL_CUP.DAT"
+    }
+  ],
+  "machine": {
+    "PC": 101050866,
+    "registers": [
+      101050864,
+      0,
+      101052604,
+      1098799570,
+      2730,
+      16380,
+      0,
+      101045612,
+      100684768,
+      100679016,
+      100679008,
+      101147862,
+      101147864,
+      101147931,
+      101147928,
+      101710588
+    ]
+  },
+  "extras": {
+    "rtc_rebases": 61,
+    "pending_start_edges": 0,
+    "_twc_cd_status": [
+      0,
+      2106,
+      4063,
+      256,
+      6791,
+      3342,
+      493,
+      6844416,
+      6156112,
+      4,
+      68,
+      1536,
+      5912,
+      360448
+    ],
+    "_twc_game_adapter_report": [
+      1415004468,
+      0,
+      6,
+      3,
+      3,
+      0,
+      6,
+      6,
+      2,
+      655360,
+      229376,
+      953439036,
+      2
+    ]
+  },
+  "scope": "Independent verification of a bounded native original-entry execution. A deliberate service stop does not establish a playable port."
+}
