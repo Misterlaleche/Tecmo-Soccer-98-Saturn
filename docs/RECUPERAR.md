@@ -39,7 +39,9 @@ ubicaciones actuales y comprueban la relación por hashes.
 ### Entrega v6 CD Diagnóstico y respaldo de la incidencia
 
 La [identidad de entrega](evidence/cd_latency_20261129/delivery_candidate.json)
-fija el B ejecutado `fabd…`, su KERNEL y sus límites. «v6» es el nombre de esta
+fija el B ejecutado `fabd…`, su KERNEL y sus límites. Los tamaños y hashes de
+los archivos guardados están en [release_artifacts.json](evidence/cd_latency_20261129/release_artifacts.json).
+«v6» es el nombre de esta
 entrega, mientras el formato del informe residente sigue siendo v5/208.
 
 - `Tecmo_World_Cup_98_V6_MODE_CD_Diagnostico_20261129.zip`: carpeta

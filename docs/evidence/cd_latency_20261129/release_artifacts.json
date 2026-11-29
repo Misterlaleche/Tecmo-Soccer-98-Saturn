@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "label": "v6 CD diagnostic candidate; frozen B",
+  "source_commit": "b17ada945b6ef9fb15c5eb7415e720d10c7c73e2",
+  "source_tree": "6dde3128c2fc078bdfb8a4adfac3c2532fb02571",
+  "source_publication_readback_verified": true,
+  "deliverables_saved": true,
+  "artifacts": [
+    {
+      "filename": "Tecmo_World_Cup_98_V6_MODE_CD_Diagnostico_20261129.zip",
+      "bytes": 9621368,
+      "sha256": "8de53c1881a62fae39918ba8830665ac3eaacb178f56749fc09bd4a71682990b"
+    },
+    {
+      "filename": "Tecmo_World_Cup_98_V6_Evidencia_20261129.tar.xz",
+      "bytes": 216239696,
+      "sha256": "0d76dbeae0a5ab55e0f045b8ac61f61a85900511e668e354475a0fbc7fe444fa"
+    }
+  ],
+  "normal_bin_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+  "capture_counts": {
+    "new_capture_directories": 23,
+    "legacy_states": 44,
+    "autosave_members": 67,
+    "distinct_autosave_sha256s": 67,
+    "manual_mc0_members": 4,
+    "distinct_manual_sha256s": 4,
+    "retained_new_media": {
+      "png": 14,
+      "wav": 8,
+      "mp4": 9,
+      "mov": 1
+    },
+    "build_members": {
+      "experiment/build_b": 14,
+      "experiment/build_a": 14,
+      "builds/v5": 14,
+      "builds/rebuilt_375": 14,
+      "negative_control_NOT_FOR_HARDWARE/build": 14
+    }
+  },
+  "archive_manifest_sha256": "020a8520abeef55385a26c418b455cf3a44f79c12d31d2ce48b64d5228aacb8d",
+  "manifest_file_count": 737,
+  "packaging_report": "delivery_packaging_verification.json",
+  "portable_recovery_report": "archive_portability_validation.json",
+  "portable_gameplay_recheck": {
+    "passed": 25,
+    "total": 25,
+    "original_capture_reads": 0,
+    "relocated_report_sha256": "866728344f72be5c942ab11683e810a0c0f4205c202d43bd936bd36c062c4d3f",
+    "root_independent_rerun_same_report": true
+  },
+  "scope": "The delivered normal BIN is frozen B fabd1b, not regenerated375 or a forced-error fixture. The 50% result applies to one matched texture change; A/Right input acceptance covers two short windows. Physical Saturn/MODE boot remains unlocalized after the user report."
+}

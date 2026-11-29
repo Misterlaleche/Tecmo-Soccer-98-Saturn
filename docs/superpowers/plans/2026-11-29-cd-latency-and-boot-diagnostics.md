@@ -29,7 +29,7 @@
 - [x] In `twc_cd_reader.c`, cache validated root extent/length and last matching directory sector (12 B); reset on CD init. Test wrap/missing/corrupt/read-failure cases and verify fewer metadata reads for related files.
 - [x] In `main.c` and a small shared display header, show direct boot stages and reset failure code; preserve the original halt checks. Verify normal cold boot and a separately identified forced-failure diagnostic.
 - [x] Build and freeze each candidate; validate the linked map and all prepared resources. Run fresh Mednafen boot, timed selection, held direction/action, and a representative match segment with PCM/video as needed.
-- [ ] Review exact changes, update status/recovery/manifest and publish source/evidence. Deliver a clearly identified BIN/CUE candidate with measured improvements and the remaining physical-hardware question.
+- [x] Review exact changes, update status/recovery/manifest and publish source/evidence. Deliver a clearly identified BIN/CUE candidate with measured improvements and the remaining physical-hardware question.
 
 ## Verification completed before publication
 
@@ -37,4 +37,4 @@
 - Frozen B input acceptance: 25 checks passed; independent reread produces identical report SHA `55229c1ffc815ed479ee440c57909d041424e0913cbedcc48784b454b7ce36dc`.
 - Matched selection load: original-loop deficit 104 to 52; commands 102 to 51. This does not establish whole-game responsiveness.
 - The temporary missing human flag was an original goal cinematic; later kickoff and active human input were verified without native changes.
-- Artifact preservation and publication are the remaining finishing actions; physical Saturn startup still requires a user observation.
+- Source publication was read back from GitHub, and both verified archives were saved. The final delivery metadata and recovery checks are preserved in `docs/evidence/cd_latency_20261129/release_artifacts.json`. Physical Saturn startup still requires a user observation.

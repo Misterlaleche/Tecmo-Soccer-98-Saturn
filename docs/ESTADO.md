@@ -66,6 +66,18 @@ del experimento A y del fixture inválido.
   35 comprobaciones nuevas y 24 del contrato previo. Son pruebas de host,
   separadas del comportamiento temporal del dispositivo.
 
+### Entrega conservada
+
+El código y los resultados están publicados desde el commit
+`b17ada945b6ef9fb15c5eb7415e720d10c7c73e2`. Se han guardado el ZIP normal
+**v6 CD Diagnóstico** de 9.621.368 bytes y el respaldo de 216.239.696 bytes.
+La [identidad final de los dos archivos](evidence/cd_latency_20261129/release_artifacts.json)
+conserva sus hashes y el manifiesto de recuperación. El ZIP contiene únicamente
+el B probado; el respaldo conserva 67 autosaves distintos y cuatro manuales.
+Todos sus 738 miembros se verificaron después de comprimir. La revalidación
+desde otra ubicación pasa las mismas 25 condiciones sin leer las capturas
+originales; sus rutas y helper se identifican por separado del informe histórico.
+
 ### Alcance y siguiente observación física
 
 La primera captura de partido sin actor humano se localizó en la secuencia

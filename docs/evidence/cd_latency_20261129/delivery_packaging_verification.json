@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "source_commit": "b17ada945b6ef9fb15c5eb7415e720d10c7c73e2",
+  "source_tree": "6dde3128c2fc078bdfb8a4adfac3c2532fb02571",
+  "source_publication_readback_verified": true,
+  "mode_zip": {
+    "path": "/workspace/scratch/8b8901005a7e/outputs/Tecmo_World_Cup_98_V6_MODE_CD_Diagnostico_20261129.zip",
+    "bytes": 9621368,
+    "sha256": "8de53c1881a62fae39918ba8830665ac3eaacb178f56749fc09bd4a71682990b",
+    "prefix": "Tecmo_World_Cup_98_V6_CD_Diagnostico/",
+    "member_count": 4,
+    "members": {
+      "Tecmo_World_Cup_98_V6_CD_Diagnostico/game.bin": {
+        "bytes": 19199376,
+        "sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      },
+      "Tecmo_World_Cup_98_V6_CD_Diagnostico/game.cue": {
+        "bytes": 88,
+        "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+      },
+      "Tecmo_World_Cup_98_V6_CD_Diagnostico/LEEME.txt": {
+        "bytes": 4023,
+        "sha256": "00bd5bbaee4adfa5d48014820230a66f8049ef4c89937e583a8a3a8efacc3216"
+      },
+      "Tecmo_World_Cup_98_V6_CD_Diagnostico/SHA256SUMS.txt": {
+        "bytes": 226,
+        "sha256": "ac60709341da5fcdb189314cfcf932629f10dc1aa7cecd8e7a97c12681cd5130"
+      }
+    },
+    "checks": {
+      "zip_crc_all_members": true,
+      "every_member_sha256": true,
+      "full_bin_hash_frozen_B": true,
+      "single_cue_target_game_bin": true,
+      "exact_four_file_allowlist": true,
+      "no_states_fixtures_other_builds": true,
+      "published_commit_in_readme": true
+    },
+    "readme_original_source": "/tmp/tecmo-user-bug/delivery/LEEME.txt",
+    "readme_original_sha256": "f362e4eaf51934d7e34e044ba2985266445e1ed2c2cd5f07f4346faf89ceb478"
+  },
+  "evidence_archive": {
+    "path": "/workspace/scratch/8b8901005a7e/outputs/Tecmo_World_Cup_98_V6_Evidencia_20261129.tar.xz",
+    "bytes": 216239696,
+    "sha256": "0d76dbeae0a5ab55e0f045b8ac61f61a85900511e668e354475a0fbc7fe444fa",
+    "prefix": "Tecmo_World_Cup_98_V6_Evidencia_20261129/",
+    "compression": "XZ preset 1, CRC64",
+    "manifest_sha256": "020a8520abeef55385a26c418b455cf3a44f79c12d31d2ce48b64d5228aacb8d",
+    "manifest_member_count": 737,
+    "tar_regular_member_count": 738,
+    "uncompressed_member_bytes_excluding_manifest": 617011528,
+    "counts": {
+      "new_capture_directories": 23,
+      "legacy_states": 44,
+      "autosave_members": 67,
+      "distinct_autosave_sha256s": 67,
+      "manual_mc0_members": 4,
+      "distinct_manual_sha256s": 4,
+      "retained_new_media": {
+        "png": 14,
+        "wav": 8,
+        "mp4": 9,
+        "mov": 1
+      },
+      "build_members": {
+        "experiment/build_b": 14,
+        "experiment/build_a": 14,
+        "builds/v5": 14,
+        "builds/rebuilt_375": 14,
+        "negative_control_NOT_FOR_HARDWARE/build": 14
+      }
+    },
+    "recovered_build_artifacts": [
+      {
+        "archive_path": "builds/v5/game.iso",
+        "staged_path": "/tmp/tecmo-v6-package-stage/reconstructed/builds/v5/game.iso",
+        "original_source_paths": [
+          "/tmp/tecmo-recovery-v5/restored/native_cd_r03/original_boot/game.bin"
+        ],
+        "derivation": "Concatenate each MODE1/2352 sector user-data bytes 16..2063; exact saved build-report SHA verified.",
+        "bytes": 16715776,
+        "sha256": "515013340abab7aa31635c67773a4107490a22bbe3929bc2a4cd9337232f1435"
+      },
+      {
+        "archive_path": "builds/v5/build/transition.bin",
+        "staged_path": "/tmp/tecmo-v6-package-stage/reconstructed/builds/v5/build/transition.bin",
+        "original_source_paths": [
+          "/tmp/tecmo-recovery-v5/restored/native_cd_r03/original_boot/game.bin",
+          "/tmp/tecmo-recovery-v5/restored/native_cd_r03/original_boot/disc_verification.json",
+          "/tmp/tecmo-recovery-v5/restored/native_cd_r03/original_boot/build_report.json"
+        ],
+        "derivation": "Extract /TRANSFER.BIN;1 at recorded ISO extent from the hash-verified reconstructed ISO; exact saved SHA verified.",
+        "bytes": 536,
+        "sha256": "5cb254e9706bd8c656b71f227ac22d11f9691098a057e8a23bddb88048fcabc0"
+      },
+      {
+        "archive_path": "builds/v5/game.raw",
+        "staged_path": "/tmp/tecmo-v6-package-stage/reconstructed/builds/v5/game.raw",
+        "original_source_paths": [
+          "/tmp/tecmo-recovery-v5/restored/native_cd_r03/original_boot/game.bin",
+          "/tmp/tecmo-recovery-v5/restored/native_cd_r03/original_boot/disc_verification.json",
+          "/tmp/tecmo-recovery-v5/restored/native_cd_r03/original_boot/build_report.json"
+        ],
+        "derivation": "Extract /0.BIN;1 at recorded ISO extent from the hash-verified reconstructed ISO; exact saved SHA verified.",
+        "bytes": 34346,
+        "sha256": "438db26b83419bb21de4f27b27070fb23f54561b088ea5e324ddbaa386fc0785"
+      },
+      {
+        "archive_path": "experiment/build_a/cd/PROGRAM.BIN",
+        "staged_path": "/tmp/tecmo-v6-package-stage/reconstructed/experiment/build_a/cd/PROGRAM.BIN",
+        "original_source_paths": [
+          "/tmp/tecmo-user-bug/build_a/game.iso",
+          "/tmp/tecmo-user-bug/build_a/disc_verification.json",
+          "/tmp/tecmo-user-bug/build_a/payload_manifest.json"
+        ],
+        "derivation": "Extract PROGRAM.BIN at its recorded ISO extent; exact saved payload-manifest SHA verified.",
+        "bytes": 1015808,
+        "sha256": "01024463bc7631ad74df410305fc84a0c2633b987c86c8ccae5abfd7b93b4521"
+      }
+    ]
+  },
+  "checks": {
+    "every_tar_member_stream_hash_and_size": true,
+    "manifest_itself_hash_verified": true,
+    "xz_stream_checksum_and_eof": true,
+    "no_links_devices_or_outside_paths": true,
+    "no_duplicate_archive_members": true,
+    "exact_23_new_capture_directories": true,
+    "all_new_autosave_and_manual_hashes_match_index": true,
+    "all_44_legacy_states_match_original_receipts": true,
+    "all_67_autosaves_distinct": true,
+    "four_distinct_manual_saves": true,
+    "all_32_retained_new_media_included": true,
+    "five_builds_each_with_14_required_files": true,
+    "recovered_files_exact_recorded_hash": true,
+    "normal_mode_excludes_negative_fixture": true,
+    "source_receipts_unmodified": true,
+    "no_existing_output_overwritten": true,
+    "no_repo_upload_or_emulator_action": true
+  },
+  "readme_sha256": "7b5eccc3ecc17914a0628cd2565c2d73dc69a8f7a74bdcab927d25cedc8b8478",
+  "packaging_script": "/tmp/tecmo-v6-package-stage/package_v6.py",
+  "packaging_script_sha256": "a0247f9ae7e02de39abe32cdf94ec56f329300385d6d856ca3dde485d4105cd5"
+}

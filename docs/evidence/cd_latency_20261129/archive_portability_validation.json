@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "helper_sha256": "0852b90093f90e88d9eafa5cc91ba3cfc5ea6415c13ad5db27ce8a48f94ae7c1",
+  "original_verifier_and_report_preserved": {
+    "record_b_gameplay_evidence.py": "65557009c250fd0784d20ca3f6b2c1c7dd0670240cfa2fe9e5f536928d8953d3",
+    "csct_cache_gameplay_acceptance.json": "55229c1ffc815ed479ee440c57909d041424e0913cbedcc48784b454b7ce36dc"
+  },
+  "historical_and_portable_state_hashes_equal": true,
+  "original_23_receipts_unchanged": true,
+  "red_original_absolute_read_blocked": [
+    "/tmp/tecmo-user-bug/csct_cache_active_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca"
+  ],
+  "green_original_evidence_reads": [],
+  "unique_relocated_file_opens": 35,
+  "portable_gameplay_checks": {
+    "passed": 25,
+    "total": 25
+  },
+  "containment_checks": {
+    "contained_relative_member_uses_relocated_source": true,
+    "absolute_relative_path_rejected": true,
+    "parent_traversal_rejected": true,
+    "symlink_escape_rejected": true,
+    "source_capture_escape_rejected": true,
+    "missing_relocated_member_has_no_absolute_fallback": true
+  },
+  "portable_report_sha256": "866728344f72be5c942ab11683e810a0c0f4205c202d43bd936bd36c062c4d3f",
+  "scope": "Seven existing capture directories and build_b were materialized under a different root using hardlinks. No emulator ran. The audit prohibited all original evidence-root opens except reading the executed verifier file itself. Original receipts kept their recorded absolute metadata; source files were resolved only from relocated member paths. Output paths and new verifier identity legitimately differ from the historical report."
+}
