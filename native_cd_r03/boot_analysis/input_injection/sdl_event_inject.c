@@ -27,9 +27,11 @@ static uint64_t monotonic_ms(void)
 
 static int allowed_scancode(unsigned s)
 {
-    /* Only the captured port1 gamepad controls; no reset/debug/quit keys. */
+    /* Captured P1 controls plus the separate P2 profile's F13..F21. The
+     * launcher checks that those added keys do not overlap command bindings.
+     * No reset/debug/quit keys or modifiers are accepted. */
     return s == 4u || s == 7u || s == 22u || s == 26u || s == 40u ||
-           (s >= 89u && s <= 95u) || s == 97u;
+           (s >= 89u && s <= 95u) || s == 97u || (s >= 104u && s <= 112u);
 }
 
 static void fail(const char *reason)
