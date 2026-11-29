@@ -1,0 +1,1423 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": {
+    "iso_bin_size_ratio": true,
+    "all_sectors_match_payload_edc_ecc": true,
+    "cue_single_binary_mode1_2352": true,
+    "saturn_ip_header": true,
+    "ip_matches_system_area": true,
+    "remaining_system_area_zero": true,
+    "all_iso_files_match_sources": true,
+    "boot_executable_matches_raw": true,
+    "elf_layout_valid": true
+  },
+  "project": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/runtime",
+  "sectors_checked": 383,
+  "sector_mismatches": {
+    "sync": [],
+    "msf_mode": [],
+    "payload": [],
+    "edc": [],
+    "reserved": [],
+    "ecc_p": [],
+    "ecc_q": []
+  },
+  "files": [
+    {
+      "iso_path": "/0.BIN;1",
+      "bytes": 42728,
+      "sha256": "1371f6f858c08aadc450dd1582a46bbf348630d4168246b5fe014fd9c80d7899",
+      "extent_lba": 24,
+      "matches_source": true
+    },
+    {
+      "iso_path": "/ABS.TXT;1",
+      "bytes": 186,
+      "sha256": "ccb20c1d9c9f63f5a0aa43fb67a6a7ce363937165bf492c6305b22c2789160d5",
+      "extent_lba": 45,
+      "matches_source": true
+    },
+    {
+      "iso_path": "/BIB.TXT;1",
+      "bytes": 168,
+      "sha256": "aa09a5635a52649bdbcb093b50dae35877c036eb861be73c4c8702a9c4399393",
+      "extent_lba": 46,
+      "matches_source": true
+    },
+    {
+      "iso_path": "/CPY.TXT;1",
+      "bytes": 179,
+      "sha256": "0d937802c4c5a88e65670fbebc0920151cc224246bb0d12efd7d5a9ef613b8ac",
+      "extent_lba": 47,
+      "matches_source": true
+    },
+    {
+      "iso_path": "/PALIMP.BIN;1",
+      "bytes": 164,
+      "sha256": "e6039a2b9566e5f542be499a6d6262193a00a0943d408aebdce0f6f5e78e981b",
+      "extent_lba": 48,
+      "matches_source": true
+    },
+    {
+      "iso_path": "/TECMO.DAT;1",
+      "bytes": 56980,
+      "sha256": "7eca2de9aaf565ff4e12af7a91c1256b2dc412e0e4dfdc76c0694edbec07d573",
+      "extent_lba": 49,
+      "matches_source": true
+    },
+    {
+      "iso_path": "/TEXIMP.BIN;1",
+      "bytes": 368,
+      "sha256": "6d83f05acb2af9d9c30740efb5345ab08902d6ca92fb408652196d76c07a2762",
+      "extent_lba": 77,
+      "matches_source": true
+    },
+    {
+      "iso_path": "/TITLE_W.BIN;1",
+      "bytes": 315936,
+      "sha256": "50c6d826b67a964ecc345cef8cdf9f299aba995de3c216461249a112c2396920",
+      "extent_lba": 78,
+      "matches_source": true
+    }
+  ],
+  "elf": {
+    "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/runtime/game.elf",
+    "sha256": "ca4469897725fab44affc93077125ee3368426cdcd73123d6367475b0907b2f9",
+    "entry": "0x6004000",
+    "checks": {
+      "executable_sh2_big_endian": true,
+      "entry_and_image_start_06004000": true,
+      "raw_matches_initialized_elf_sections": true,
+      "allocated_sections_below_reserved_master_stack": true,
+      "allocated_sections_do_not_overlap": true
+    },
+    "allocated_sections": [
+      {
+        "name": "JO_START",
+        "type": 1,
+        "flags": 6,
+        "address": 100679680,
+        "file_offset": 128,
+        "size_bytes": 116,
+        "alignment": 4
+      },
+      {
+        "name": ".text",
+        "type": 1,
+        "flags": 6,
+        "address": 100679808,
+        "file_offset": 256,
+        "size_bytes": 37944,
+        "alignment": 4
+      },
+      {
+        "name": ".rodata",
+        "type": 1,
+        "flags": 2,
+        "address": 100717760,
+        "file_offset": 38208,
+        "size_bytes": 4450,
+        "alignment": 4
+      },
+      {
+        "name": ".data",
+        "type": 1,
+        "flags": 3,
+        "address": 100722224,
+        "file_offset": 42672,
+        "size_bytes": 184,
+        "alignment": 4
+      },
+      {
+        "name": ".bss",
+        "type": 8,
+        "flags": 3,
+        "address": 100722416,
+        "file_offset": 42856,
+        "size_bytes": 412528,
+        "alignment": 16
+      },
+      {
+        "name": "JO_WORK",
+        "type": 8,
+        "flags": 3,
+        "address": 101138432,
+        "file_offset": 49152,
+        "size_bytes": 54916,
+        "alignment": 16384
+      }
+    ],
+    "symbols": {
+      "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/jo_engine/start.o": {
+        "address": 0,
+        "size_bytes": 0
+      },
+      ".stack_top": {
+        "address": 100679756,
+        "size_bytes": 0
+      },
+      ".ccr": {
+        "address": 100679760,
+        "size_bytes": 0
+      },
+      ".low_load": {
+        "address": 100679784,
+        "size_bytes": 0
+      },
+      ".low_start": {
+        "address": 100679788,
+        "size_bytes": 0
+      },
+      ".low_end": {
+        "address": 100679792,
+        "size_bytes": 0
+      },
+      ".bss_start": {
+        "address": 100679764,
+        "size_bytes": 0
+      },
+      ".bss_end": {
+        "address": 100679768,
+        "size_bytes": 0
+      },
+      ".work_start": {
+        "address": 100679772,
+        "size_bytes": 0
+      },
+      ".work_end": {
+        "address": 100679776,
+        "size_bytes": 0
+      },
+      ".main": {
+        "address": 100679780,
+        "size_bytes": 0
+      },
+      "___jo_core_master_exception_save": {
+        "address": 100679892,
+        "size_bytes": 0
+      },
+      "___jo_core_exception_save": {
+        "address": 100679928,
+        "size_bytes": 0
+      },
+      "_jo_memset.part.6.constprop.39": {
+        "address": 100680556,
+        "size_bytes": 184
+      },
+      "_jo_smpc_read_status": {
+        "address": 100680740,
+        "size_bytes": 164
+      },
+      "___jo_smpc_status": {
+        "address": 101122424,
+        "size_bytes": 20
+      },
+      "_jo_smpc_parse_port": {
+        "address": 100680904,
+        "size_bytes": 1456
+      },
+      "___jo_smpc_intback_length": {
+        "address": 101122960,
+        "size_bytes": 4
+      },
+      "___jo_smpc_port_end": {
+        "address": 100722364,
+        "size_bytes": 2
+      },
+      "___jo_smpc_intback_buffer": {
+        "address": 101122448,
+        "size_bytes": 512
+      },
+      "___jo_smpc_peripherals": {
+        "address": 101123316,
+        "size_bytes": 720
+      },
+      "___jo_smpc_previous_pressed": {
+        "address": 101123252,
+        "size_bytes": 60
+      },
+      "___jo_smpc_gun_found": {
+        "address": 101122420,
+        "size_bytes": 1
+      },
+      "_jo_smpc_handler": {
+        "address": 100682360,
+        "size_bytes": 256
+      },
+      "___jo_smpc_intback_ireg0": {
+        "address": 101122446,
+        "size_bytes": 1
+      },
+      "___jo_smpc_intback_gun_ports": {
+        "address": 101122445,
+        "size_bytes": 1
+      },
+      "___jo_smpc_intback_busy": {
+        "address": 101122444,
+        "size_bytes": 1
+      },
+      "_jo_vdp2_merge_next": {
+        "address": 100682616,
+        "size_bytes": 106
+      },
+      "_jo_vdp2_free_in": {
+        "address": 100682724,
+        "size_bytes": 180
+      },
+      "_jo_vdp2_free": {
+        "address": 100682904,
+        "size_bytes": 96
+      },
+      "___jo_a0": {
+        "address": 100722360,
+        "size_bytes": 4
+      },
+      "___jo_a0_segments": {
+        "address": 101122324,
+        "size_bytes": 96
+      },
+      "___jo_b0": {
+        "address": 100722356,
+        "size_bytes": 4
+      },
+      "___jo_b0_segments": {
+        "address": 101122228,
+        "size_bytes": 96
+      },
+      "___jo_b1": {
+        "address": 100722352,
+        "size_bytes": 4
+      },
+      "___jo_b1_segments": {
+        "address": 101122036,
+        "size_bytes": 192
+      },
+      "___jo_vdp1_current_window": {
+        "address": 101132448,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_pre_clip_areas": {
+        "address": 101132432,
+        "size_bytes": 16
+      },
+      "_CSWTCH.199": {
+        "address": 100721904,
+        "size_bytes": 12
+      },
+      "_jo_vdp2_is_bank_used_by_rotation.part.4": {
+        "address": 100683000,
+        "size_bytes": 40
+      },
+      "___jo_bits": {
+        "address": 100721916,
+        "size_bytes": 128
+      },
+      "___jo_vdp2_shadow": {
+        "address": 101122964,
+        "size_bytes": 288
+      },
+      "_jo_vdp2_apply_text": {
+        "address": 100683040,
+        "size_bytes": 156
+      },
+      "___jo_vdp2_cells_tail": {
+        "address": 101122012,
+        "size_bytes": 4
+      },
+      "___jo_vdp2_frame_cells": {
+        "address": 101134920,
+        "size_bytes": 4
+      },
+      "_jo_vdp2_text_room": {
+        "address": 100683196,
+        "size_bytes": 88
+      },
+      "___jo_core_frame_open": {
+        "address": 101134929,
+        "size_bytes": 1
+      },
+      "___jo_vdp2_cells_head": {
+        "address": 101134912,
+        "size_bytes": 4
+      },
+      "_jo_vdp2_commit": {
+        "address": 100683284,
+        "size_bytes": 88
+      },
+      "___jo_vdp2_dirty": {
+        "address": 101120072,
+        "size_bytes": 20
+      },
+      "_jo_vdp2_shadow_set_bits": {
+        "address": 100683372,
+        "size_bytes": 300
+      },
+      "___jo_vdp2_frame_dirty": {
+        "address": 101120068,
+        "size_bytes": 4
+      },
+      "_jo_smpc_gun_set_port": {
+        "address": 100683672,
+        "size_bytes": 404
+      },
+      "___jo_smpc_gun_ports": {
+        "address": 101123312,
+        "size_bytes": 1
+      },
+      "_jo_vdp2_shadow_set": {
+        "address": 100684076,
+        "size_bytes": 284
+      },
+      "_jo_vdp2_update_map_registers.part.2.constprop.8": {
+        "address": 100684360,
+        "size_bytes": 156
+      },
+      "___jo_vdp2_screens": {
+        "address": 101124036,
+        "size_bytes": 220
+      },
+      "___jo_vdp2_set_tv_display": {
+        "address": 100684516,
+        "size_bytes": 32
+      },
+      "___jo_vdp2_tvmd": {
+        "address": 101122004,
+        "size_bytes": 2
+      },
+      "_jo_vdp2_update_pattern_register": {
+        "address": 100684548,
+        "size_bytes": 84
+      },
+      "_regs.3511": {
+        "address": 100721784,
+        "size_bytes": 20
+      },
+      "_jo_dma_purge_cache.part.1": {
+        "address": 100684632,
+        "size_bytes": 32
+      },
+      "_jo_dma_purge_cache": {
+        "address": 100684664,
+        "size_bytes": 64
+      },
+      "_jo_dma_start.part.7": {
+        "address": 100684728,
+        "size_bytes": 188
+      },
+      "_jo_dma_fill32.constprop.36": {
+        "address": 100684916,
+        "size_bytes": 96
+      },
+      "_jo_dma_wait": {
+        "address": 100685012,
+        "size_bytes": 16
+      },
+      "_jo_memcpy": {
+        "address": 100685028,
+        "size_bytes": 674
+      },
+      "___jo_vdp2_vblank": {
+        "address": 100685704,
+        "size_bytes": 708
+      },
+      "___jo_vdp2_hidden_fields": {
+        "address": 101122008,
+        "size_bytes": 4
+      },
+      "___jo_vdp2_frame_count": {
+        "address": 101121968,
+        "size_bytes": 4
+      },
+      "___jo_vdp2_rparams_dirty": {
+        "address": 101120352,
+        "size_bytes": 1
+      },
+      "___jo_vdp2_nbg1_swapping": {
+        "address": 101134930,
+        "size_bytes": 1
+      },
+      "_nbg1_shown_page": {
+        "address": 101122000,
+        "size_bytes": 4
+      },
+      "_nbg1_pages": {
+        "address": 101121992,
+        "size_bytes": 8
+      },
+      "___jo_core_vblank_count": {
+        "address": 101121988,
+        "size_bytes": 4
+      },
+      "_nbg1_swap_vblank": {
+        "address": 101121984,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_shown_field": {
+        "address": 101121980,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_vblank_fields": {
+        "address": 101121976,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_shown_tag": {
+        "address": 101121972,
+        "size_bytes": 4
+      },
+      "___jo_vdp2_frame_states": {
+        "address": 101120364,
+        "size_bytes": 1600
+      },
+      "___jo_vdp2_frame_first": {
+        "address": 101121964,
+        "size_bytes": 4
+      },
+      "_CSWTCH.539": {
+        "address": 100721856,
+        "size_bytes": 24
+      },
+      "___jo_vdp2_frame_group_count": {
+        "address": 100721848,
+        "size_bytes": 6
+      },
+      "___jo_vdp2_frame_group_slot": {
+        "address": 100721880,
+        "size_bytes": 6
+      },
+      "___jo_vdp2_colors_tail": {
+        "address": 101120360,
+        "size_bytes": 4
+      },
+      "___jo_vdp2_frame_applied": {
+        "address": 101120356,
+        "size_bytes": 4
+      },
+      "_jo_dma_copy": {
+        "address": 100686412,
+        "size_bytes": 104
+      },
+      "_jo_vsnprintf_wide_arg": {
+        "address": 100686516,
+        "size_bytes": 38
+      },
+      "_jo_memory_usage_percent": {
+        "address": 100686556,
+        "size_bytes": 184
+      },
+      "___jo_memory_zone_index": {
+        "address": 101120064,
+        "size_bytes": 4
+      },
+      "_memory_zones": {
+        "address": 101124256,
+        "size_bytes": 144
+      },
+      "_jo_get_inputs_vblank": {
+        "address": 100686740,
+        "size_bytes": 236
+      },
+      "_jo_inputs": {
+        "address": 101134492,
+        "size_bytes": 288
+      },
+      "_jo_input_push": {
+        "address": 100724404,
+        "size_bytes": 24
+      },
+      "_jo_input_pull": {
+        "address": 100724356,
+        "size_bytes": 24
+      },
+      "_jo_input_reported_push": {
+        "address": 100724380,
+        "size_bytes": 24
+      },
+      "_jo_input_reported_pull": {
+        "address": 100724332,
+        "size_bytes": 24
+      },
+      "_jo_input_gun_pending": {
+        "address": 100724320,
+        "size_bytes": 12
+      },
+      "_jo_core_vblank_out_handler": {
+        "address": 100686976,
+        "size_bytes": 68
+      },
+      "___jo_vdp1_vblank_erase_on": {
+        "address": 100724303,
+        "size_bytes": 1
+      },
+      "_jo_core_vblank_in_handler": {
+        "address": 100687044,
+        "size_bytes": 1652
+      },
+      "___jo_smpc_gun_latch_port": {
+        "address": 100724281,
+        "size_bytes": 1
+      },
+      "___jo_vdp1_next_shown_field": {
+        "address": 100724644,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_next_shown_tag": {
+        "address": 100724288,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_pending_table": {
+        "address": 100724660,
+        "size_bytes": 4
+      },
+      "___jo_core_framerate": {
+        "address": 100722344,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_flip_field": {
+        "address": 100724656,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_drawing": {
+        "address": 100724306,
+        "size_bytes": 1
+      },
+      "___jo_vdp1_pending_clear": {
+        "address": 100724312,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_pending_clear_top": {
+        "address": 100724310,
+        "size_bytes": 2
+      },
+      "___jo_vdp1_pending_clear_full": {
+        "address": 100724308,
+        "size_bytes": 2
+      },
+      "___jo_vdp1_taken_clear": {
+        "address": 100724284,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_taken_clear_full": {
+        "address": 100724282,
+        "size_bytes": 2
+      },
+      "___jo_vdp1_taken_tag": {
+        "address": 100724648,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_pending_tag": {
+        "address": 100724652,
+        "size_bytes": 4
+      },
+      "___jo_time_previous": {
+        "address": 100724300,
+        "size_bytes": 2
+      },
+      "_dividers.1499": {
+        "address": 100720028,
+        "size_bytes": 8
+      },
+      "___jo_time_microseconds": {
+        "address": 100724296,
+        "size_bytes": 4
+      },
+      "___jo_time_ticks": {
+        "address": 100724292,
+        "size_bytes": 4
+      },
+      "___vblank_callbacks": {
+        "address": 101117888,
+        "size_bytes": 20
+      },
+      "___jo_smpc_intback_frames": {
+        "address": 100724302,
+        "size_bytes": 1
+      },
+      "___jo_fs_open": {
+        "address": 100688696,
+        "size_bytes": 100
+      },
+      "___jo_fs_dir_count": {
+        "address": 101124400,
+        "size_bytes": 4
+      },
+      "___jo_fs_stat_files": {
+        "address": 101117908,
+        "size_bytes": 4
+      },
+      "___jo_fs_handles": {
+        "address": 100724612,
+        "size_bytes": 20
+      },
+      "___jo_fs_dir": {
+        "address": 101124404,
+        "size_bytes": 5120
+      },
+      "_jo_cd_command": {
+        "address": 100688796,
+        "size_bytes": 192
+      },
+      "_jo_cd_stop_read.part.2": {
+        "address": 100688988,
+        "size_bytes": 92
+      },
+      "___jo_cd_play_next_fad": {
+        "address": 101119996,
+        "size_bytes": 4
+      },
+      "___jo_cd_play_end_fad": {
+        "address": 101117944,
+        "size_bytes": 4
+      },
+      "___jo_cd_stream_owner": {
+        "address": 101120000,
+        "size_bytes": 1
+      },
+      "_jo_cd_get_sectors": {
+        "address": 100689080,
+        "size_bytes": 516
+      },
+      "_jo_cd_start_read": {
+        "address": 100689596,
+        "size_bytes": 228
+      },
+      "_jo_cd_init": {
+        "address": 100689824,
+        "size_bytes": 240
+      },
+      "___jo_cd_initialized": {
+        "address": 100724280,
+        "size_bytes": 1
+      },
+      "_jo_cd_sector_count": {
+        "address": 100690064,
+        "size_bytes": 56
+      },
+      "_jo_cd_read_sectors": {
+        "address": 100690120,
+        "size_bytes": 424
+      },
+      "___jo_fs_stat_bytes": {
+        "address": 101117936,
+        "size_bytes": 4
+      },
+      "___jo_fs_stat_vblanks": {
+        "address": 101117912,
+        "size_bytes": 4
+      },
+      "___jo_cd_sector_buffer": {
+        "address": 101117948,
+        "size_bytes": 2048
+      },
+      "___jo_fs_read_sectors": {
+        "address": 100690544,
+        "size_bytes": 148
+      },
+      "___jo_fs_data_end_fad": {
+        "address": 101120004,
+        "size_bytes": 4
+      },
+      "_jo_fs_read_sectors_to.isra.5": {
+        "address": 100690692,
+        "size_bytes": 116
+      },
+      "_jo_fs_lz_next_raw_byte": {
+        "address": 100690808,
+        "size_bytes": 88
+      },
+      "_jo_fs_try_init": {
+        "address": 100690896,
+        "size_bytes": 840
+      },
+      "___jo_fs_ready": {
+        "address": 101129524,
+        "size_bytes": 1
+      },
+      "_guards_ok": {
+        "address": 100691736,
+        "size_bytes": 140
+      },
+      "_palette_code": {
+        "address": 100724108,
+        "size_bytes": 172
+      },
+      "_active_record": {
+        "address": 100723572,
+        "size_bytes": 4
+      },
+      "_texture_code": {
+        "address": 100723732,
+        "size_bytes": 376
+      },
+      "_context_ok": {
+        "address": 100691876,
+        "size_bytes": 140
+      },
+      "_next_copy": {
+        "address": 100723568,
+        "size_bytes": 4
+      },
+      "_expected_copy_count": {
+        "address": 100723564,
+        "size_bytes": 4
+      },
+      "_expected_copies": {
+        "address": 100723516,
+        "size_bytes": 48
+      },
+      "_set_brightness": {
+        "address": 100692208,
+        "size_bytes": 140
+      },
+      "_update_cd_stats": {
+        "address": 100692348,
+        "size_bytes": 60
+      },
+      "_jo_vsnprintf": {
+        "address": 100692408,
+        "size_bytes": 1916
+      },
+      "_jo_snprintf": {
+        "address": 100694324,
+        "size_bytes": 32
+      },
+      "___jo_core_synch": {
+        "address": 100694356,
+        "size_bytes": 4196
+      },
+      "___jo_vdp2_frame_rparams": {
+        "address": 100724305,
+        "size_bytes": 1
+      },
+      "___jo_vdp2_frame_cram": {
+        "address": 100724304,
+        "size_bytes": 1
+      },
+      "___jo_vdp2_frame_text": {
+        "address": 101134908,
+        "size_bytes": 1
+      },
+      "___jo_vdp1_building_tag": {
+        "address": 101134924,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_erase_measure": {
+        "address": 100724636,
+        "size_bytes": 1
+      },
+      "___jo_vdp1_erase_measure_field": {
+        "address": 100724632,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_erase_lines": {
+        "address": 100724640,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_frame": {
+        "address": 100722404,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_windows": {
+        "address": 101132332,
+        "size_bytes": 96
+      },
+      "___jo_vdp1_frame_field": {
+        "address": 100724316,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_radix_low": {
+        "address": 101151264,
+        "size_bytes": 512
+      },
+      "___jo_vdp1_radix_high": {
+        "address": 101150752,
+        "size_bytes": 512
+      },
+      "___jo_vdp1_sort_a": {
+        "address": 101153776,
+        "size_bytes": 2000
+      },
+      "___jo_vdp1_sort_b": {
+        "address": 101151776,
+        "size_bytes": 2000
+      },
+      "___jo_vdp1_next_table": {
+        "address": 100724664,
+        "size_bytes": 4
+      },
+      "___jo_vdp1_dma_commands": {
+        "address": 101155776,
+        "size_bytes": 1216
+      },
+      "___jo_vdp1_dma_table": {
+        "address": 101138432,
+        "size_bytes": 12312
+      },
+      "___jo_core_last_synch_vblank": {
+        "address": 100724668,
+        "size_bytes": 4
+      },
+      "___jo_core_fps_vblank": {
+        "address": 100724436,
+        "size_bytes": 4
+      },
+      "___jo_core_late_frames": {
+        "address": 100724432,
+        "size_bytes": 4
+      },
+      "___jo_core_fps_frames": {
+        "address": 100724428,
+        "size_bytes": 4
+      },
+      "___jo_vdp2_rparams": {
+        "address": 101120096,
+        "size_bytes": 256
+      },
+      "___jo_core_error.constprop.29": {
+        "address": 100698552,
+        "size_bytes": 328
+      },
+      "_jo_core_error_background.constprop.33": {
+        "address": 100702256,
+        "size_bytes": 240
+      },
+      "___jo_vdp2_printf_palette": {
+        "address": 101134916,
+        "size_bytes": 2
+      },
+      "___jo_vdp2_print.constprop.32": {
+        "address": 100703104,
+        "size_bytes": 320
+      },
+      "___jo_sprintf_buf": {
+        "address": 101134844,
+        "size_bytes": 64
+      },
+      "_jo_core_error_show_usage": {
+        "address": 100703424,
+        "size_bytes": 332
+      },
+      "___jo_last_error": {
+        "address": 101134780,
+        "size_bytes": 64
+      },
+      "_jo_clear_screen": {
+        "address": 100703856,
+        "size_bytes": 240
+      },
+      "___jo_core_errorf": {
+        "address": 100698880,
+        "size_bytes": 156
+      },
+      "___jo_core_held_error_count": {
+        "address": 101120060,
+        "size_bytes": 4
+      },
+      "___jo_core_held_error": {
+        "address": 100724444,
+        "size_bytes": 64
+      },
+      "___jo_core_held_error_function": {
+        "address": 100724440,
+        "size_bytes": 4
+      },
+      "_jo_vdp1_draw_sprite.constprop.27": {
+        "address": 100699036,
+        "size_bytes": 632
+      },
+      "_CSWTCH.200": {
+        "address": 100721904,
+        "size_bytes": 12
+      },
+      "_CSWTCH.201": {
+        "address": 100721904,
+        "size_bytes": 12
+      },
+      "_reported.3103": {
+        "address": 101132428,
+        "size_bytes": 1
+      },
+      "___FUNCTION__.3104": {
+        "address": 100722132,
+        "size_bytes": 22
+      },
+      "___jo_vdp1_draw_sprite3D.constprop.26": {
+        "address": 100699668,
+        "size_bytes": 500
+      },
+      "___jo_sprite_id": {
+        "address": 100722368,
+        "size_bytes": 4
+      },
+      "___jo_sprite_attributes": {
+        "address": 100722376,
+        "size_bytes": 28
+      },
+      "___jo_sprite_pic": {
+        "address": 101130036,
+        "size_bytes": 2040
+      },
+      "___jo_gouraud_shading_runtime_index": {
+        "address": 100722372,
+        "size_bytes": 4
+      },
+      "___jo_sprite_lut": {
+        "address": 101129526,
+        "size_bytes": 510
+      },
+      "___FUNCTION__.3459": {
+        "address": 100722108,
+        "size_bytes": 22
+      },
+      "_jo_set_default_background_color": {
+        "address": 100700168,
+        "size_bytes": 80
+      },
+      "_back_color": {
+        "address": 101122016,
+        "size_bytes": 4
+      },
+      "_jo_vdp2_update_cycle_patterns": {
+        "address": 100700248,
+        "size_bytes": 1236
+      },
+      "___jo_vdp2_displayed_screens": {
+        "address": 101134932,
+        "size_bytes": 4
+      },
+      "_counts.3554": {
+        "address": 100721840,
+        "size_bytes": 5
+      },
+      "_reported.3563": {
+        "address": 101120092,
+        "size_bytes": 1
+      },
+      "_bitmap_bpp4.3577": {
+        "address": 100721840,
+        "size_bytes": 5
+      },
+      "___FUNCTION__.3573": {
+        "address": 100721804,
+        "size_bytes": 33
+      },
+      "_jo_vdp2_set_zoom": {
+        "address": 100701484,
+        "size_bytes": 196
+      },
+      "_jo_vdp2_set_displayed_screens": {
+        "address": 100701680,
+        "size_bytes": 36
+      },
+      "___jo_vdp2_reserve_nbg1_bitmap": {
+        "address": 100701716,
+        "size_bytes": 540
+      },
+      "___jo_vdp2_nbg1_bitmap_reserved": {
+        "address": 101122032,
+        "size_bytes": 1
+      },
+      "_nbg1_cell": {
+        "address": 101122028,
+        "size_bytes": 4
+      },
+      "_nbg1_map": {
+        "address": 101122024,
+        "size_bytes": 4
+      },
+      "___FUNCTION__.3173": {
+        "address": 100721888,
+        "size_bytes": 15
+      },
+      "___jo_vdp2_nbg1_bitmap": {
+        "address": 101134940,
+        "size_bytes": 4
+      },
+      "_screen_flags": {
+        "address": 101134936,
+        "size_bytes": 4
+      },
+      "_reported.4272": {
+        "address": 101134928,
+        "size_bytes": 1
+      },
+      "___FUNCTION__.4274": {
+        "address": 100722156,
+        "size_bytes": 25
+      },
+      "___FUNCTION__.4243": {
+        "address": 100722184,
+        "size_bytes": 26
+      },
+      "_jo_malloc_find_free_block": {
+        "address": 100702496,
+        "size_bytes": 252
+      },
+      "___FUNCTION__.2269": {
+        "address": 100721716,
+        "size_bytes": 26
+      },
+      "_jo_malloc_with_behaviour": {
+        "address": 100702748,
+        "size_bytes": 356
+      },
+      "___FUNCTION__.2303": {
+        "address": 100721744,
+        "size_bytes": 25
+      },
+      "___jo_sprite_addr": {
+        "address": 100724508,
+        "size_bytes": 4
+      },
+      "_jo_list_add": {
+        "address": 100703756,
+        "size_bytes": 100
+      },
+      "___FUNCTION__.2328": {
+        "address": 100721772,
+        "size_bytes": 12
+      },
+      "_draw_hud": {
+        "address": 100704096,
+        "size_bytes": 624
+      },
+      "_resources": {
+        "address": 100719964,
+        "size_bytes": 64
+      },
+      "_jo_add_memory_zone": {
+        "address": 100704720,
+        "size_bytes": 128
+      },
+      "___FUNCTION__.2251": {
+        "address": 100721696,
+        "size_bytes": 19
+      },
+      "_jo_fs_close": {
+        "address": 100704848,
+        "size_bytes": 416
+      },
+      "___FUNCTION__.2331": {
+        "address": 100722044,
+        "size_bytes": 8
+      },
+      "_jo_fs_read_file_ptr.constprop.17": {
+        "address": 100705264,
+        "size_bytes": 2480
+      },
+      "___FUNCTION__.2769.lto_priv.40": {
+        "address": 100722088,
+        "size_bytes": 20
+      },
+      "___FUNCTION__.2734": {
+        "address": 100722052,
+        "size_bytes": 14
+      },
+      "___FUNCTION__.2759": {
+        "address": 100722068,
+        "size_bytes": 19
+      },
+      "_load_code": {
+        "address": 100707744,
+        "size_bytes": 800
+      },
+      "_draw_resource": {
+        "address": 100708544,
+        "size_bytes": 196
+      },
+      "_resource_palette": {
+        "address": 100723508,
+        "size_bytes": 8
+      },
+      "___FUNCTION__.2847": {
+        "address": 100719764,
+        "size_bytes": 22
+      },
+      "_jo_core_check_held_error_now": {
+        "address": 100708740,
+        "size_bytes": 132
+      },
+      "_tick": {
+        "address": 100708872,
+        "size_bytes": 4252
+      },
+      "_pristine_palette": {
+        "address": 100722880,
+        "size_bytes": 164
+      },
+      "_pristine_texture": {
+        "address": 100722512,
+        "size_bytes": 368
+      },
+      "___jo_current_palette_id": {
+        "address": 101122020,
+        "size_bytes": 4
+      },
+      "___jo_cram": {
+        "address": 100722348,
+        "size_bytes": 4
+      },
+      "___FUNCTION__.2940": {
+        "address": 100719788,
+        "size_bytes": 32
+      },
+      "_global_memory.3440": {
+        "address": 100724672,
+        "size_bytes": 393216
+      },
+      "___callbacks": {
+        "address": 101120036,
+        "size_bytes": 20
+      },
+      "___jo_vdp1_frames": {
+        "address": 101156992,
+        "size_bytes": 36356
+      },
+      "___jo_vdp2_printf_spread": {
+        "address": 100720092,
+        "size_bytes": 32
+      },
+      "___jo_vdp2_printf_font": {
+        "address": 100720628,
+        "size_bytes": 1024
+      },
+      "___jo_vdp2_printf_kana_font": {
+        "address": 100720124,
+        "size_bytes": 504
+      },
+      "___FUNCTION__.3512": {
+        "address": 100721652,
+        "size_bytes": 13
+      },
+      "___jo_fs_background_jobs": {
+        "address": 101120008,
+        "size_bytes": 28
+      },
+      "___jo_fs_background_job_count": {
+        "address": 101120056,
+        "size_bytes": 4
+      },
+      "___jo_core_cd_disc_seen": {
+        "address": 101117921,
+        "size_bytes": 1
+      },
+      "___jo_core_cd_tray_reported": {
+        "address": 101117920,
+        "size_bytes": 1
+      },
+      "___jo_core_reset_keys_frames": {
+        "address": 101117916,
+        "size_bytes": 4
+      },
+      "_shown.3425": {
+        "address": 101117922,
+        "size_bytes": 1
+      },
+      "___FUNCTION__.3426": {
+        "address": 100721668,
+        "size_bytes": 26
+      },
+      "___jo_cd_take_vblank": {
+        "address": 101117940,
+        "size_bytes": 4
+      },
+      "___FUNCTION__.2917": {
+        "address": 100720064,
+        "size_bytes": 15
+      },
+      "___FUNCTION__.2616": {
+        "address": 100720080,
+        "size_bytes": 11
+      },
+      "_shown.3590": {
+        "address": 100724608,
+        "size_bytes": 4
+      },
+      "_names.3591": {
+        "address": 100720036,
+        "size_bytes": 28
+      },
+      "___jo_core_master_exception_10": {
+        "address": 100679886,
+        "size_bytes": 0
+      },
+      "__jo_work_start": {
+        "address": 101138432,
+        "size_bytes": 0
+      },
+      "___jo_low_work_ram_end": {
+        "address": 2097152,
+        "size_bytes": 0
+      },
+      "___Start": {
+        "address": 100679680,
+        "size_bytes": 0
+      },
+      "__etext": {
+        "address": 100717752,
+        "size_bytes": 0
+      },
+      "__bend": {
+        "address": 101134944,
+        "size_bytes": 0
+      },
+      "___jo_vdp1_radix_count": {
+        "address": 100680008,
+        "size_bytes": 0
+      },
+      "___jo_vdp1_build_dma": {
+        "address": 100680120,
+        "size_bytes": 0
+      },
+      "___jo_low_work_ram_load": {
+        "address": 100722408,
+        "size_bytes": 0
+      },
+      "___jo_sprite_def": {
+        "address": 101132452,
+        "size_bytes": 2040
+      },
+      "___jo_core_master_exception_9": {
+        "address": 100679880,
+        "size_bytes": 0
+      },
+      "_jo_start": {
+        "address": 100679680,
+        "size_bytes": 0
+      },
+      "__jo_work_end": {
+        "address": 101193348,
+        "size_bytes": 0
+      },
+      "___jo_core_exception_screen": {
+        "address": 100717040,
+        "size_bytes": 712
+      },
+      "_twc_import_arithmetic_shift": {
+        "address": 100680528,
+        "size_bytes": 28
+      },
+      "___jo_sprite_end_codes": {
+        "address": 101132076,
+        "size_bytes": 255
+      },
+      "__edata": {
+        "address": 100722408,
+        "size_bytes": 0
+      },
+      "___dtors": {
+        "address": 100722224,
+        "size_bytes": 0
+      },
+      "___jo_core_null_access": {
+        "address": 101117924,
+        "size_bytes": 12
+      },
+      "___jo_core_slave_exception": {
+        "address": 100724512,
+        "size_bytes": 96
+      },
+      "_twc_import_evidence": {
+        "address": 100723576,
+        "size_bytes": 156
+      },
+      "___jo_vdp1_radix_scatter_high": {
+        "address": 100680080,
+        "size_bytes": 0
+      },
+      "_twc_import_copy_bridge": {
+        "address": 100692016,
+        "size_bytes": 192
+      },
+      "___jo_core_master_exception": {
+        "address": 100722416,
+        "size_bytes": 96
+      },
+      "___ctors_end": {
+        "address": 100722224,
+        "size_bytes": 0
+      },
+      "_twc_resource_records": {
+        "address": 100723044,
+        "size_bytes": 464
+      },
+      "___jo_vdp1_radix_scatter_low": {
+        "address": 100680044,
+        "size_bytes": 0
+      },
+      "___jo_core_master_exception_4": {
+        "address": 100679868,
+        "size_bytes": 0
+      },
+      "___ctors": {
+        "address": 100722224,
+        "size_bytes": 0
+      },
+      "_twc_runtime": {
+        "address": 100722224,
+        "size_bytes": 120
+      },
+      "___jo_low_work_ram_start": {
+        "address": 2097152,
+        "size_bytes": 0
+      },
+      "___jo_core_master_exception_6": {
+        "address": 100679874,
+        "size_bytes": 0
+      },
+      "_end": {
+        "address": 101134944,
+        "size_bytes": 0
+      },
+      "___udivsi3": {
+        "address": 100680394,
+        "size_bytes": 74
+      },
+      "__bstart": {
+        "address": 100722416,
+        "size_bytes": 0
+      },
+      "___dtors_end": {
+        "address": 100722224,
+        "size_bytes": 0
+      },
+      "___jo_core_user_break_handler": {
+        "address": 100679808,
+        "size_bytes": 0
+      },
+      "_main": {
+        "address": 100713124,
+        "size_bytes": 3916
+      },
+      "___jo_core_show_exception": {
+        "address": 100679982,
+        "size_bytes": 0
+      },
+      "_twc_call_original_importer": {
+        "address": 100680468,
+        "size_bytes": 60
+      }
+    },
+    "stack_lower_bound": "0x060fbc00",
+    "remaining_static_gap_bytes": 501116
+  },
+  "images": {
+    "game.iso": {
+      "bytes": 784384,
+      "sha256": "694f27b30ffb01a237bc0bb505898b98ff2c45e8f22ea57cffbbc09f88f9b8be"
+    },
+    "game.bin": {
+      "bytes": 900816,
+      "sha256": "1c1bdc49ffa4526f3fad1642cef18947211c4afc3f971f447c5b7584ba8f83ac"
+    },
+    "game.cue": {
+      "bytes": 88,
+      "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+    },
+    "game.ip.bin": {
+      "bytes": 6144,
+      "sha256": "b5d25eaadc2295686556f9fddd4b845c4838c691c5fa2187fece552416fdb0bb"
+    }
+  },
+  "scope": "Read-only disc, content and static RAM layout checks. This is not gameplay or hardware validation."
+}

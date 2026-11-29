@@ -1,0 +1,543 @@
+{
+  "schema_version": 1,
+  "passed": true,
+  "scope": "Metadata/integrity audit only; no CD rebuild, ROM modifications, or ROM web downloads",
+  "tools": {
+    "py7zr": "1.1.4",
+    "dependencies_location": "/workspace/scratch/9ccfcf27ee46/intake_r02/sevenzip/python_deps",
+    "decompressed_roms_saved_to_disk": false
+  },
+  "mame_reference": {
+    "repository": "mamedev/mame",
+    "commit": "dc524e15acfddf13d94455a0c59e7a8ae36ee228",
+    "commit_timestamp_utc": "2026-11-28T19:47:02Z",
+    "fetched_date_utc": "2026-11-29",
+    "source_path": "src/mame/sega/stv.cpp",
+    "source_blob_sha": "f0995a90e64139c93c03cde1e135cccd91730463",
+    "manifest_lines": [
+      2845,
+      2859
+    ],
+    "url": "https://github.com/mamedev/mame/blob/dc524e15acfddf13d94455a0c59e7a8ae36ee228/src/mame/sega/stv.cpp#L2845-L2859",
+    "source_license": "LGPL-2.1+",
+    "method": "GitHub connector fetch_file; verified pinned commit returns same blob SHA as default branch",
+    "notes": "Manifest is metadata from MAME; hashes validate raw, unswapped individual ROM files."
+  },
+  "expected_game_members": {
+    "epr-20820.ic24": {
+      "role": "World Soccer program; not the World Cup program",
+      "size_bytes": 1048576,
+      "crc32": "b10451f9",
+      "sha1": "180b5071eaa5d6e9903da3fe4845ee2b6a93ef22"
+    },
+    "mpr20821.12": {
+      "role": "Shared World Cup / World Soccer data ROM",
+      "size_bytes": 4194304,
+      "crc32": "2d930d23",
+      "sha1": "5fcaf4257f3639cb3aa407d2936f616499a09d97"
+    },
+    "mpr20822.13": {
+      "role": "Shared World Cup / World Soccer data ROM",
+      "size_bytes": 4194304,
+      "crc32": "8b33a5e2",
+      "sha1": "d5689ac8aad63509febe9aa4077351be09b2d8d4"
+    },
+    "mpr20823.14": {
+      "role": "Shared World Cup / World Soccer data ROM",
+      "size_bytes": 4194304,
+      "crc32": "6e6d4e95",
+      "sha1": "c387d03ba27580c62ac0bf780915fdf41552df6f"
+    },
+    "mpr20824.15": {
+      "role": "Shared World Cup / World Soccer data ROM",
+      "size_bytes": 4194304,
+      "crc32": "4cf18a25",
+      "sha1": "310961a5f114fea8938a3f514dffd5231e910a5a"
+    }
+  },
+  "checks": {
+    "first_7z_complete": true,
+    "second_7z_complete": true,
+    "both_7z_byte_identical": true,
+    "all_five_world_soccer_chips_match": true,
+    "program_zip_valid_and_crc_correct": true,
+    "program_zip_only_world_soccer_program": true,
+    "program_zip_matches_7z_program": true,
+    "world_cup_program_not_substituted": true
+  },
+  "archives": [
+    {
+      "filename": "08-twsoc98.7z",
+      "path": "/workspace/scratch/9ccfcf27ee46/project_sources/08-twsoc98.7z",
+      "size_bytes": 5516227,
+      "crc32": "0c9214cc",
+      "sha1": "6fe6e54cf453198843a4b2e19466dcc4f6ab500c",
+      "sha256": "9d51cfc4d12a85ed57265e47de3ab917ac5f28ec52e43ccb83e130b8906140df",
+      "format": "7z",
+      "signature_header": {
+        "version": [
+          0,
+          3
+        ],
+        "start_header_crc32": "4d377c75",
+        "start_header_crc_matches": true,
+        "next_header_offset_from_byte32": 5516158,
+        "next_header_size_bytes": 37,
+        "next_header_end_offset": 5516227,
+        "next_header_ends_at_eof": true,
+        "next_header_crc32": "0ca281ba",
+        "next_header_crc_matches": true,
+        "encoded_header": true
+      },
+      "compression_methods": [
+        "LZMA"
+      ],
+      "solid": true,
+      "blocks": 1,
+      "header_size_reported_by_py7zr": 347,
+      "entry_count": 20,
+      "raw_size_bytes": 25231360,
+      "raw_size_reported_by_py7zr": 25231360,
+      "decompressed_all_members_to_memory": true,
+      "all_member_crc32_and_sizes_pass": true,
+      "expected_game_chip_checks": {
+        "epr-20820.ic24": true,
+        "mpr20821.12": true,
+        "mpr20822.13": true,
+        "mpr20823.14": true,
+        "mpr20824.15": true
+      },
+      "all_five_game_chips_match_manifest": true,
+      "complete_container": true,
+      "entries": [
+        {
+          "filename": "mpr20821.12",
+          "size_bytes": 4194304,
+          "crc32": "2d930d23",
+          "sha1": "5fcaf4257f3639cb3aa407d2936f616499a09d97",
+          "sha256": "d18b65bd0a0ed643ecb31b15da70f5ec3f22a9571d7e01f23c97309ce1de3af1",
+          "declared_size_bytes": 4194304,
+          "stored_crc32": "2d930d23",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [
+            "mpr20821.12"
+          ],
+          "role": "Shared World Cup / World Soccer data ROM",
+          "matches_named_expected_chip": true
+        },
+        {
+          "filename": "mpr20822.13",
+          "size_bytes": 4194304,
+          "crc32": "8b33a5e2",
+          "sha1": "d5689ac8aad63509febe9aa4077351be09b2d8d4",
+          "sha256": "94840806901d44d0d1da5fed36f039238e0503e4d6b4fbc883c59c69c2d72c40",
+          "declared_size_bytes": 4194304,
+          "stored_crc32": "8b33a5e2",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [
+            "mpr20822.13"
+          ],
+          "role": "Shared World Cup / World Soccer data ROM",
+          "matches_named_expected_chip": true
+        },
+        {
+          "filename": "mpr20823.14",
+          "size_bytes": 4194304,
+          "crc32": "6e6d4e95",
+          "sha1": "c387d03ba27580c62ac0bf780915fdf41552df6f",
+          "sha256": "b780be75b93172c10eef5a6a8246eaf0cb2c928bcf3fc72d9b4842d88e92048d",
+          "declared_size_bytes": 4194304,
+          "stored_crc32": "6e6d4e95",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [
+            "mpr20823.14"
+          ],
+          "role": "Shared World Cup / World Soccer data ROM",
+          "matches_named_expected_chip": true
+        },
+        {
+          "filename": "mpr20824.15",
+          "size_bytes": 4194304,
+          "crc32": "4cf18a25",
+          "sha1": "310961a5f114fea8938a3f514dffd5231e910a5a",
+          "sha256": "81e8849739119bfb95c0018a3dc99251739a573bd03b86188f6520007a825dfa",
+          "declared_size_bytes": 4194304,
+          "stored_crc32": "4cf18a25",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [
+            "mpr20824.15"
+          ],
+          "role": "Shared World Cup / World Soccer data ROM",
+          "matches_named_expected_chip": true
+        },
+        {
+          "filename": "stv1061.bin",
+          "size_bytes": 524288,
+          "crc32": "728dbca3",
+          "sha1": "0ed2030177f0aa8285645c395ae9ad9f568ab1d6",
+          "sha256": "3830a7ba4e47ea4e7a5216d4feca069fe373c2a0c1182f92317e92de4c09cdb0",
+          "declared_size_bytes": 524288,
+          "stored_crc32": "728dbca3",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [],
+          "role": "Additional archive member outside the five game chips",
+          "matches_named_expected_chip": false
+        },
+        {
+          "filename": "stv110.bin",
+          "size_bytes": 524288,
+          "crc32": "3dfeda92",
+          "sha1": "8eb33192a57df5f3a1dfb57263054867c6b2db6d",
+          "sha256": "3e3b17f71a2cd5d96a595f6a8f14cba258b623a5627541f382aa55ee40f1b23e",
+          "declared_size_bytes": 524288,
+          "stored_crc32": "3dfeda92",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [],
+          "role": "Additional archive member outside the five game chips",
+          "matches_named_expected_chip": false
+        },
+        {
+          "filename": "epr-18022.ic2",
+          "size_bytes": 65536,
+          "crc32": "0ca70f80",
+          "sha1": "edf5ade72d9fa2f4d5f83f9f89e6cecfadd77f56",
+          "sha256": "111427213e2635b18753cbfb7cc4a0bffdd7c71cedec5cacadb11eec0211afda",
+          "declared_size_bytes": 65536,
+          "stored_crc32": "0ca70f80",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [],
+          "role": "Additional archive member outside the five game chips",
+          "matches_named_expected_chip": false
+        },
+        {
+          "filename": "epr-20820.ic24",
+          "size_bytes": 1048576,
+          "crc32": "b10451f9",
+          "sha1": "180b5071eaa5d6e9903da3fe4845ee2b6a93ef22",
+          "sha256": "cc84a427cd688e873146f6744a27910c329bf01cc173853c2c016e1f19085fd4",
+          "declared_size_bytes": 1048576,
+          "stored_crc32": "b10451f9",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [
+            "epr-20820.ic24"
+          ],
+          "role": "World Soccer program; not the World Cup program",
+          "matches_named_expected_chip": true
+        },
+        {
+          "filename": "epr-17740.ic8",
+          "size_bytes": 524288,
+          "crc32": "5c5aa63d",
+          "sha1": "06860d96923b81afbc21e0ad32ee19487d8ff6e7",
+          "sha256": "4ae07c0e28741b17b5b7cc05ff870d415d48d70174d31cb137311f34b9131509",
+          "declared_size_bytes": 524288,
+          "stored_crc32": "5c5aa63d",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [],
+          "role": "Additional archive member outside the five game chips",
+          "matches_named_expected_chip": false
+        },
+        {
+          "filename": "epr-17740a.ic8",
+          "size_bytes": 524288,
+          "crc32": "3e23c81f",
+          "sha1": "f9b282fd27693e9891843597b2e1823da3d23c7b",
+          "sha256": "803f42cbb36beef66ec620ef17f950c8228fb216c709205a9d66101e177aa0ec",
+          "declared_size_bytes": 524288,
+          "stored_crc32": "3e23c81f",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [],
+          "role": "Additional archive member outside the five game chips",
+          "matches_named_expected_chip": false
+        },
+        {
+          "filename": "epr-17741a.ic8",
+          "size_bytes": 524288,
+          "crc32": "4166c663",
+          "sha1": "cc41d30de06160083d77e0dc5d69e61fec7fdcb5",
+          "sha256": "944101e07d17cd06e1eabe5886a747d5fd459453e8d968b25ce825b2b08aaa6d",
+          "declared_size_bytes": 524288,
+          "stored_crc32": "4166c663",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [],
+          "role": "Additional archive member outside the five game chips",
+          "matches_named_expected_chip": false
+        },
+        {
+          "filename": "epr-17742a.ic8",
+          "size_bytes": 524288,
+          "crc32": "02daf123",
+          "sha1": "23185beb1ce9c09b8719e57d1adb7b28c8141fd5",
+          "sha256": "515b75e5b9d396f365d900c23852df6dc96bb4697cb87d2436a2432422ae46fe",
+          "declared_size_bytes": 524288,
+          "stored_crc32": "02daf123",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [],
+          "role": "Additional archive member outside the five game chips",
+          "matches_named_expected_chip": false
+        },
+        {
+          "filename": "epr-17951a.ic8",
+          "size_bytes": 524288,
+          "crc32": "2672f9d8",
+          "sha1": "63cf4a6432f6c87952f9cf3ab0f977aed2367303",
+          "sha256": "c7bb18aee2097ed3523e61f979db353839d8b3cef804eaed7fa04bd8567108ad",
+          "declared_size_bytes": 524288,
+          "stored_crc32": "2672f9d8",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [],
+          "role": "Additional archive member outside the five game chips",
+          "matches_named_expected_chip": false
+        },
+        {
+          "filename": "epr-17952a.ic8",
+          "size_bytes": 524288,
+          "crc32": "d1be2adf",
+          "sha1": "eaf1c3e5d602e1139d2090a78d7e19f04f916794",
+          "sha256": "bac5a52794cf424271f073df228e0b0eb042dede6a3b829eb49abf155e7e0137",
+          "declared_size_bytes": 524288,
+          "stored_crc32": "d1be2adf",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [],
+          "role": "Additional archive member outside the five game chips",
+          "matches_named_expected_chip": false
+        },
+        {
+          "filename": "epr-17953a.ic8",
+          "size_bytes": 524288,
+          "crc32": "a4c47570",
+          "sha1": "9efc73717ec8a13417e65c54344ded9fc25bf5ef",
+          "sha256": "f366d69b77a2c0c5a41b849853a38bbf671eb0d65985020875d50126365ad2ea",
+          "declared_size_bytes": 524288,
+          "stored_crc32": "a4c47570",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [],
+          "role": "Additional archive member outside the five game chips",
+          "matches_named_expected_chip": false
+        },
+        {
+          "filename": "epr-17954a.ic8",
+          "size_bytes": 524288,
+          "crc32": "f7722da3",
+          "sha1": "af79cff317e5b57d49e463af16a9f616ed1eee08",
+          "sha256": "3e6f91506031badc4ebdf7fe5b4f33180222a369b575522861688d3b27322a68",
+          "declared_size_bytes": 524288,
+          "stored_crc32": "f7722da3",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [],
+          "role": "Additional archive member outside the five game chips",
+          "matches_named_expected_chip": false
+        },
+        {
+          "filename": "epr-19730.ic8",
+          "size_bytes": 524288,
+          "crc32": "d0e0889d",
+          "sha1": "fae53107c894e0c41c49e191dbe706c9cd6e50bd",
+          "sha256": "b70daf496ecd476f8c4cb0cf79a5b201f85efb13da23b3495fe75795ca98fa30",
+          "declared_size_bytes": 524288,
+          "stored_crc32": "d0e0889d",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [],
+          "role": "Additional archive member outside the five game chips",
+          "matches_named_expected_chip": false
+        },
+        {
+          "filename": "epr-19854.ic8",
+          "size_bytes": 524288,
+          "crc32": "e09d1f60",
+          "sha1": "b55cdcb45b2a5b0b35e352cf7625f0bd659084df",
+          "sha256": "a2a13f306c1ce85dc5751ab1210697f9f331f384bcd18662ff85f30c6c41b97b",
+          "declared_size_bytes": 524288,
+          "stored_crc32": "e09d1f60",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [],
+          "role": "Additional archive member outside the five game chips",
+          "matches_named_expected_chip": false
+        },
+        {
+          "filename": "epr-20091.ic8",
+          "size_bytes": 524288,
+          "crc32": "59ed40f4",
+          "sha1": "eff0f54c70bce05ff3a289bf30b1027e1c8cd117",
+          "sha256": "ac778ec04aaa4df296d30743536da3de31281f8ae5c94d7be433dcc84e25d85b",
+          "declared_size_bytes": 524288,
+          "stored_crc32": "59ed40f4",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [],
+          "role": "Additional archive member outside the five game chips",
+          "matches_named_expected_chip": false
+        },
+        {
+          "filename": "epr-23603.ic8",
+          "size_bytes": 524288,
+          "crc32": "f688ae60",
+          "sha1": "1a31b6b1a4257fcb6ac6a91e67dd798f91505f48",
+          "sha256": "74ab14ff163fd6f09c0c4f944d89474d64332144979c9b06377079cac614c4de",
+          "declared_size_bytes": 524288,
+          "stored_crc32": "f688ae60",
+          "declared_size_matches": true,
+          "stored_crc_matches": true,
+          "matched_game_manifest_names": [],
+          "role": "Additional archive member outside the five game chips",
+          "matches_named_expected_chip": false
+        }
+      ]
+    },
+    {
+      "filename": "10-twsoc98-2.7z",
+      "path": "/workspace/scratch/9ccfcf27ee46/project_sources/10-twsoc98-2.7z",
+      "size_bytes": 5516227,
+      "crc32": "0c9214cc",
+      "sha1": "6fe6e54cf453198843a4b2e19466dcc4f6ab500c",
+      "sha256": "9d51cfc4d12a85ed57265e47de3ab917ac5f28ec52e43ccb83e130b8906140df",
+      "format": "7z",
+      "byte_for_byte_identical_to": "08-twsoc98.7z",
+      "signature_header": {
+        "version": [
+          0,
+          3
+        ],
+        "start_header_crc32": "4d377c75",
+        "start_header_crc_matches": true,
+        "next_header_offset_from_byte32": 5516158,
+        "next_header_size_bytes": 37,
+        "next_header_end_offset": 5516227,
+        "next_header_ends_at_eof": true,
+        "next_header_crc32": "0ca281ba",
+        "next_header_crc_matches": true,
+        "encoded_header": true
+      },
+      "validation_method": "All bytes compared equal; member validation inherited from the identical first archive; no redundant decompression",
+      "complete_container": true,
+      "all_five_game_chips_match_manifest": true
+    },
+    {
+      "filename": "09-twsoc98.zip",
+      "path": "/workspace/scratch/9ccfcf27ee46/project_sources/09-twsoc98.zip",
+      "size_bytes": 289936,
+      "crc32": "bbbf6e92",
+      "sha1": "a927ca6d64ba5b952423da87c815aeda182c760f",
+      "sha256": "d83796339e40c48cfbf91f1ba3aa7b5d9a53444d70a1aba3b7c30df325b30c48",
+      "format": "ZIP",
+      "valid_central_directory": true,
+      "entry_count": 1,
+      "entries": [
+        {
+          "filename": "epr-20820.ic24",
+          "size_bytes": 1048576,
+          "crc32": "b10451f9",
+          "sha1": "180b5071eaa5d6e9903da3fe4845ee2b6a93ef22",
+          "sha256": "cc84a427cd688e873146f6744a27910c329bf01cc173853c2c016e1f19085fd4",
+          "declared_size_bytes": 1048576,
+          "stored_crc32": "b10451f9",
+          "stored_crc_matches": true,
+          "declared_size_matches": true,
+          "matched_game_manifest_names": [
+            "epr-20820.ic24"
+          ],
+          "role": "World Soccer program; not the World Cup program",
+          "matches_named_expected_chip": true
+        }
+      ],
+      "all_member_crc32_and_sizes_pass": true,
+      "only_variant_program": true
+    }
+  ],
+  "summary": {
+    "sevenzip_total_entries": 20,
+    "sevenzip_raw_bytes": 25231360,
+    "game_chip_count": 5,
+    "game_chip_raw_bytes": 17825792,
+    "shared_data_roms": [
+      "mpr20821.12",
+      "mpr20822.13",
+      "mpr20823.14",
+      "mpr20824.15"
+    ],
+    "shared_data_bytes": 16777216,
+    "additional_members": [
+      {
+        "filename": "stv1061.bin",
+        "size_bytes": 524288
+      },
+      {
+        "filename": "stv110.bin",
+        "size_bytes": 524288
+      },
+      {
+        "filename": "epr-18022.ic2",
+        "size_bytes": 65536
+      },
+      {
+        "filename": "epr-17740.ic8",
+        "size_bytes": 524288
+      },
+      {
+        "filename": "epr-17740a.ic8",
+        "size_bytes": 524288
+      },
+      {
+        "filename": "epr-17741a.ic8",
+        "size_bytes": 524288
+      },
+      {
+        "filename": "epr-17742a.ic8",
+        "size_bytes": 524288
+      },
+      {
+        "filename": "epr-17951a.ic8",
+        "size_bytes": 524288
+      },
+      {
+        "filename": "epr-17952a.ic8",
+        "size_bytes": 524288
+      },
+      {
+        "filename": "epr-17953a.ic8",
+        "size_bytes": 524288
+      },
+      {
+        "filename": "epr-17954a.ic8",
+        "size_bytes": 524288
+      },
+      {
+        "filename": "epr-19730.ic8",
+        "size_bytes": 524288
+      },
+      {
+        "filename": "epr-19854.ic8",
+        "size_bytes": 524288
+      },
+      {
+        "filename": "epr-20091.ic8",
+        "size_bytes": 524288
+      },
+      {
+        "filename": "epr-23603.ic8",
+        "size_bytes": 524288
+      }
+    ],
+    "world_soccer_program": "epr-20820.ic24",
+    "world_cup_program": "epr20819.24",
+    "variant_boundary": "Four raw MPR files exactly match both manifests; epr-20820.ic24 is World Soccer only and must not replace World Cup epr20819.24."
+  }
+}

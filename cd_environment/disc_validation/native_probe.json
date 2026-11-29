@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "project": "/workspace/scratch/9ccfcf27ee46/native_probe",
+  "passed": true,
+  "checks": {
+    "iso_bin_size_ratio": true,
+    "all_sector_checks_pass": true,
+    "cue_single_binary_mode1_2352": true,
+    "saturn_ip_header": true,
+    "ip_matches_iso_system_area": true,
+    "remaining_system_area_zero": true,
+    "all_iso_files_match_assets": true,
+    "0bin_matches_game_raw": true,
+    "elf_memory_checks_pass": true
+  },
+  "images": {
+    "game.iso": {
+      "bytes": 399360,
+      "sha256": "6decf062c6518c0bd7734c69f1445db198ddac9247051564af17116c43c7018e"
+    },
+    "game.bin": {
+      "bytes": 458640,
+      "sha256": "317819e25a2230de1e098717155dce741223314b4521471d239642a818a4bdce"
+    },
+    "game.cue": {
+      "bytes": 88,
+      "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+    },
+    "game.ip.bin": {
+      "bytes": 6144,
+      "sha256": "d33dd46e73a04cdb1bfb110de557371c858180bcce7c3bbd448d43414f68f4df"
+    }
+  },
+  "sectors_checked": 195,
+  "sector_mismatches": {
+    "sync": [],
+    "msf_mode": [],
+    "payload": [],
+    "edc": [],
+    "reserved": [],
+    "ecc_p": [],
+    "ecc_q": []
+  },
+  "cue_text": "FILE \"game.bin\" BINARY\n  TRACK 01 MODE1/2352\n    INDEX 01 00:00:00\n    POSTGAP 00:02:00\n",
+  "files": [
+    {
+      "iso_path": "/0.BIN;1",
+      "source": "/workspace/scratch/9ccfcf27ee46/native_probe/cd/0.bin",
+      "bytes": 37310,
+      "sha256": "900956b2a805e0611b00b0f5b1f7b9e2867f1b94298ce345a35bd983a676f066",
+      "extent_lba": 24,
+      "matches_source": true
+    },
+    {
+      "iso_path": "/FLAGSET.BIN;1",
+      "source": "/workspace/scratch/9ccfcf27ee46/native_probe/cd/FLAGSET.BIN",
+      "bytes": 26,
+      "sha256": "e321c0d89319c62d7580b3a535a592183761f374af54ca8b769246e385169cf7",
+      "extent_lba": 43,
+      "matches_source": true
+    },
+    {
+      "iso_path": "/MATINIT.BIN;1",
+      "source": "/workspace/scratch/9ccfcf27ee46/native_probe/cd/MATINIT.BIN",
+      "bytes": 156,
+      "sha256": "00f33f08523a487a4ef4b03d4e84500452c18d23ba6824e8ffe82fb8da55617a",
+      "extent_lba": 44,
+      "matches_source": true
+    }
+  ],
+  "elf": {
+    "path": "/workspace/scratch/9ccfcf27ee46/native_probe/game.elf",
+    "sha256": "a1746b949c5bb839ca4863f0e3847a39dd52fce0c4be78a03635df98a03caac4",
+    "entry": "0x06004000",
+    "machine": 42,
+    "flags": 2,
+    "sections": [
+      {
+        "name": "JO_START",
+        "type": 1,
+        "flags": 6,
+        "address": 100679680,
+        "file_offset": 256,
+        "size_bytes": 116,
+        "alignment": 4
+      },
+      {
+        "name": ".text",
+        "type": 1,
+        "flags": 6,
+        "address": 100679808,
+        "file_offset": 384,
+        "size_bytes": 32936,
+        "alignment": 4
+      },
+      {
+        "name": ".rodata",
+        "type": 1,
+        "flags": 2,
+        "address": 100712768,
+        "file_offset": 33344,
+        "size_bytes": 4146,
+        "alignment": 4
+      },
+      {
+        "name": ".data",
+        "type": 1,
+        "flags": 3,
+        "address": 100716928,
+        "file_offset": 37504,
+        "size_bytes": 62,
+        "alignment": 4
+      },
+      {
+        "name": ".bss",
+        "type": 8,
+        "flags": 3,
+        "address": 100716992,
+        "file_offset": 37566,
+        "size_bytes": 83084,
+        "alignment": 16
+      },
+      {
+        "name": "JO_WORK",
+        "type": 8,
+        "flags": 3,
+        "address": 100810752,
+        "file_offset": 49152,
+        "size_bytes": 54916,
+        "alignment": 16384
+      }
+    ],
+    "symbols": {
+      "_twc_runtime": {
+        "address": 100716928,
+        "size_bytes": 36
+      },
+      "_twc_report": {
+        "address": 100798828,
+        "size_bytes": 260
+      },
+      "_workspace": {
+        "address": 100799088,
+        "size_bytes": 536
+      },
+      "__bstart": {
+        "address": 100716992,
+        "size_bytes": 0
+      },
+      "__bend": {
+        "address": 100800076,
+        "size_bytes": 0
+      },
+      "__jo_work_start": {
+        "address": 100810752,
+        "size_bytes": 0
+      },
+      "__jo_work_end": {
+        "address": 100865668,
+        "size_bytes": 0
+      }
+    },
+    "master_stack_start": "0x060fbc00",
+    "gap_after_jo_work_to_stack_bytes": 828796,
+    "checks": {
+      "sh_machine_42": true,
+      "sh2_flags": true,
+      "entry_06004000": true,
+      "all_allocated_sections_inside_high_ram_below_master_stack": true,
+      "raw_matches_elf_initialized_sections": true,
+      "low_ram_code_empty": true,
+      "workspace_inside_bss_and_aligned4": true,
+      "report_inside_bss": true,
+      "runtime_inside_data": true,
+      "named_objects_do_not_overlap": true,
+      "bss_before_jo_work": true,
+      "jo_work_before_master_stack": true
+    }
+  },
+  "scope": "Read-only content, MODE1 EDC/ECC, and static RAM layout checks; not a physical Saturn/MODE test"
+}

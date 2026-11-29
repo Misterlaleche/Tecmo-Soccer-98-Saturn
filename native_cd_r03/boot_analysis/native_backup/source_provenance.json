@@ -1,0 +1,103 @@
+{
+  "bios": {
+    "filename": "epr-20091.ic8",
+    "region": "Japan",
+    "raw_sha256": "ac778ec04aaa4df296d30743536da3de31281f8ae5c94d7be433dcc84e25d85b",
+    "cpu_order": "adjacent bytes swapped in every16-bitword",
+    "ranges": {
+      "63c_selected_base": {
+        "start": "0x372c",
+        "end_exclusive": "0x3744",
+        "cpu_bytes_sha256": "257726353330c959c769932774fc5ad58f172d470d4c775bfcb7c280183c400a"
+      },
+      "640_counter": {
+        "start": "0x3744",
+        "end_exclusive": "0x3758",
+        "cpu_bytes_sha256": "e384df8bfc1320787a6ff027c36bfe856fc2ac38c4189b0fea651d94e7334eee"
+      },
+      "644_dispatch_and_odd_byte_access": {
+        "start": "0x30812",
+        "end_exclusive": "0x30878",
+        "cpu_bytes_sha256": "ff0c038254593f42cd3ccbaea8349fbc7d31cf73bef143c837e19565accb9562"
+      },
+      "674_selected_stats_reset": {
+        "start": "0x3a9c",
+        "end_exclusive": "0x3afe",
+        "cpu_bytes_sha256": "010e90c14ba6ea9442f67a13af6083194f86b7aa7fa8ab61443bfe696a1ade51"
+      },
+      "selected_stats_template_copy": {
+        "start": "0x4908",
+        "end_exclusive": "0x4988",
+        "cpu_bytes_sha256": "530e38bd55bdae1b833b7486cd075f4c2f8cfc24786efc7054d33f8b0f0681d9"
+      },
+      "zero_stats_template": {
+        "start": "0x67b8",
+        "end_exclusive": "0x67f4",
+        "cpu_bytes_sha256": "5dcc1b5872dd9ff1c234501f1fefda01f664164e1583c3e1bb3dbea47588ab31"
+      },
+      "688_timing": {
+        "start": "0x3842",
+        "end_exclusive": "0x39d4",
+        "cpu_bytes_sha256": "7be9090878b607b96783c225477ccd29889e50167d98734ea9bd59e490073c2b"
+      },
+      "statistics_add": {
+        "start": "0xecc",
+        "end_exclusive": "0xefc",
+        "cpu_bytes_sha256": "69369ee9dd9c2f300b2a7df646e1701f4b2302097892355f0e8e46b551dd9189"
+      }
+    }
+  },
+  "game": {
+    "filename": "epr20819.24",
+    "sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+    "cpu_order": "file order",
+    "runtime_pc_bias": "0x06000000",
+    "ranges": {
+      "checksum": [
+        "0x4a20",
+        "0x4a6c"
+      ],
+      "checksum_store": [
+        "0x4a6c",
+        "0x4a8a"
+      ],
+      "startup_validation_and_clear": [
+        "0x4a8a",
+        "0x4b38"
+      ],
+      "score_records_store": [
+        "0x4b38",
+        "0x4c00"
+      ]
+    }
+  },
+  "profile_region": {
+    "source_instruction_range": "CPU ROM3018..301e",
+    "source_literal": "CPU W3068",
+    "original_destination": "L06000248",
+    "jp_epr20091_value": "0x1000",
+    "usa_epr17952a_value": "0x4000",
+    "usa_raw_sha256": "bac5a52794cf424271f073df228e0b0eb042dede6a3b829eb49abf155e7e0137",
+    "credit_cap_table_cpu_rom": "0x31c10",
+    "credit_cap_table": [
+      9,
+      9,
+      9,
+      9,
+      24,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9,
+      9
+    ],
+    "credit_cap_table_identical_in_supplied_jp_and_usa": true,
+    "policy": "Select an explicit source-derived ST-V profile. Do not read a similarly addressed retail BIOS field as if it had the same meaning."
+  }
+}

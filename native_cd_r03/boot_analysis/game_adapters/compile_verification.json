@@ -1,0 +1,67 @@
+{
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+        "-m2",
+        "-mb",
+        "-Os",
+        "-std=gnu99",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-common",
+        "-fno-pic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-Wall",
+        "-Wextra",
+        "-Wshadow",
+        "-Werror",
+        "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/asset_tools/cd_backend",
+        "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/game_adapters",
+        "-c",
+        "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/game_adapters/twc_game_adapters.c",
+        "-o",
+        "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/game_adapters/twc_game_adapters.o"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+        "-m2",
+        "-mb",
+        "-Os",
+        "-std=gnu99",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-common",
+        "-fno-pic",
+        "-ffunction-sections",
+        "-fdata-sections",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-Wall",
+        "-Wextra",
+        "-Wshadow",
+        "-Werror",
+        "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/asset_tools/cd_backend",
+        "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/game_adapters",
+        "-c",
+        "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/game_adapters/twc_sound_port.s",
+        "-o",
+        "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/game_adapters/twc_sound_port.o"
+      ],
+      "exit": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "size_output": "   text\t   data\t    bss\t    dec\t    hex\tfilename\n    572\t      0\t     52\t    624\t    270\t/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/game_adapters/twc_game_adapters.o\n     64\t      0\t      0\t     64\t     40\t/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/game_adapters/twc_sound_port.o\n",
+  "undefined_symbols": "\n/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/game_adapters/twc_game_adapters.o:\n         U _twc_cd_find_root\n         U _twc_cd_read_at\n         U _twc_cd_status\n\n/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/game_adapters/twc_sound_port.o:\n         U _twc_sound_port_command\n",
+  "runtime_executed": false
+}

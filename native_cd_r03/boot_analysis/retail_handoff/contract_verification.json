@@ -1,0 +1,130 @@
+{
+  "schema_version": 2,
+  "checks": {
+    "retail_identity": true,
+    "usa_stv_identity": true,
+    "usa_dynamic_628_slot": true,
+    "usa_service_wrapper": true,
+    "jp_comparison_identity": true,
+    "usa_jp_selected_reset_ranges_identical": true,
+    "retail_copy_descriptor_master": true,
+    "retail_copy_descriptor_resident": true,
+    "retail_default_rts": true,
+    "retail_api300_null_substitution": true,
+    "retail_api280_copy128": true,
+    "retail_default_priority_prefix": true,
+    "reset_preserves_retained_retail_code": true,
+    "reset_preserves_new_kernel_and_private_slots": true,
+    "master_and_slave_vector_targets_retained": true
+  },
+  "all_checks_passed": true,
+  "retail_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "source_stv_bios": {
+    "filename": "epr-17952a.ic8",
+    "region": "USA",
+    "raw_sha256": "bac5a52794cf424271f073df228e0b0eb042dede6a3b829eb49abf155e7e0137",
+    "cpu_order": "adjacent bytes swapped within each 16-bit word"
+  },
+  "comparison_stv_bios": {
+    "filename": "epr-20091.ic8",
+    "region": "Japan",
+    "raw_sha256": "ac778ec04aaa4df296d30743536da3de31281f8ae5c94d7be433dcc84e25d85b"
+  },
+  "usa_jp_reset_comparisons": [
+    {
+      "name": "slot_installation",
+      "start": "0x29a",
+      "end_exclusive": "0x2b2",
+      "byte_identical": true,
+      "usa_sha256": "3a0f6b3be105c2e05fdc83477655f10b8025be5e06a0ebac9083f5565124e60b",
+      "jp_sha256": "3a0f6b3be105c2e05fdc83477655f10b8025be5e06a0ebac9083f5565124e60b"
+    },
+    {
+      "name": "slot_offset_table",
+      "start": "0x530",
+      "end_exclusive": "0x564",
+      "byte_identical": true,
+      "usa_sha256": "fefb4316b75a5f786cd45c3e95e0728bbce585e8dd4a9303624cd8b40ec066ba",
+      "jp_sha256": "fefb4316b75a5f786cd45c3e95e0728bbce585e8dd4a9303624cd8b40ec066ba"
+    },
+    {
+      "name": "slot_target_table",
+      "start": "0x564",
+      "end_exclusive": "0x5d0",
+      "byte_identical": true,
+      "usa_sha256": "73b0a62fbf92ba426885733e15361f1ca83995eec2d89a541d973c21b413fe1b",
+      "jp_sha256": "73b0a62fbf92ba426885733e15361f1ca83995eec2d89a541d973c21b413fe1b"
+    },
+    {
+      "name": "slot628_and_reset_helper",
+      "start": "0x34c4",
+      "end_exclusive": "0x35b0",
+      "byte_identical": true,
+      "usa_sha256": "5284109d4cfce94be64d8e682e07ab99355186acdadc092073a2df0f36042e75",
+      "jp_sha256": "5284109d4cfce94be64d8e682e07ab99355186acdadc092073a2df0f36042e75"
+    },
+    {
+      "name": "scu_reset",
+      "start": "0x35d8",
+      "end_exclusive": "0x3680",
+      "byte_identical": true,
+      "usa_sha256": "86af7e7d0dfc860f24b1d306180bffe5771874876a635d918ee5eb110c9b4dc6",
+      "jp_sha256": "86af7e7d0dfc860f24b1d306180bffe5771874876a635d918ee5eb110c9b4dc6"
+    },
+    {
+      "name": "sh2_defaults_instructions",
+      "start": "0x3020",
+      "end_exclusive": "0x3058",
+      "byte_identical": true,
+      "usa_sha256": "6eb6ac233692fdc7c644ad0a786f096d3c3ba76e4249bcb31c9fee4f50411af0",
+      "jp_sha256": "6eb6ac233692fdc7c644ad0a786f096d3c3ba76e4249bcb31c9fee4f50411af0"
+    },
+    {
+      "name": "sh2_defaults_literals",
+      "start": "0x306a",
+      "end_exclusive": "0x3078",
+      "byte_identical": true,
+      "usa_sha256": "9ea27ad2461b59027db378dbaced21f20716467030ab86189421a6f17ddb0597",
+      "jp_sha256": "9ea27ad2461b59027db378dbaced21f20716467030ab86189421a6f17ddb0597"
+    },
+    {
+      "name": "sound_and_cache_helpers",
+      "start": "0x40a8",
+      "end_exclusive": "0x4114",
+      "byte_identical": true,
+      "usa_sha256": "3297ea42b8c37f9086c497edf5b1a021d87da02c48abf8f934d3963696869791",
+      "jp_sha256": "3297ea42b8c37f9086c497edf5b1a021d87da02c48abf8f934d3963696869791"
+    }
+  ],
+  "comparison_limit": "Only the recorded ranges were compared. ROM word0x3068 differs (USA4000, JP1000), but it is outside the executed3020..3056 routine and its306a..3076 literal pool.",
+  "shim_source_sha256": "f0d88cbd34852c5f3bf15711c5e5193f99f3fecfa380b7da7460268488a98f08",
+  "original_slot628_target": "0x000034c4",
+  "private_state_base": "0x06003d00",
+  "private_state_bias": "0x3700",
+  "vector_ranges": [
+    [
+      "0x20000600",
+      "0x26000000",
+      512
+    ],
+    [
+      "0x20000a00",
+      "0x26000400",
+      512
+    ]
+  ],
+  "callback_range": [
+    "0x06000a00",
+    "0x06000a80"
+  ],
+  "callback_default": "0x0600083c",
+  "priority_source": "0x20001080",
+  "priority_destination": "0x06000a80",
+  "runtime_execution_performed": false,
+  "not_implemented": [
+    "ST-V resident VBlank callback618",
+    "credit/input publication",
+    "cartridge-side write257ffffc"
+  ],
+  "sound_reset_source": "https://github.com/mamedev/mame/blob/dc524e15acfddf13d94455a0c59e7a8ae36ee228/src/mame/sega/stv.cpp#L1172-L1175"
+}

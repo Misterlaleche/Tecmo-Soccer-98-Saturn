@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "catalog_generation": {
+    "command": "python cd_analysis/catalog_audit.py",
+    "observed_exit_code": 0,
+    "verified_complete_spans": 198,
+    "partially_available_spans": 1,
+    "missing_spans": 35,
+    "terminal_unsized_records": 1
+  },
+  "integration_checks": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s cd_analysis -p 'test_*.py' -v",
+    "observed_exit_code": 0,
+    "tests_run": 6,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "result": "OK"
+  },
+  "game_patches_created": false,
+  "asset_bytes_exported": false,
+  "missing_rom_bytes_synthesized": false,
+  "game_emulation_executed": false,
+  "native_saturn_execution_performed_by_this_audit": false,
+  "protection_decoder_executed_by_this_audit": false
+}

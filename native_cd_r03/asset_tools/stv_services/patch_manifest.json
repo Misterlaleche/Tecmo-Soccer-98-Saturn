@@ -1,0 +1,386 @@
+{
+  "epr_sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+  "epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "original_window": [
+    "0x06000600",
+    "0x06000900"
+  ],
+  "private_window": [
+    "0x06003d00",
+    "0x06004000"
+  ],
+  "instruction_reference_count": 47,
+  "unique_literal_patch_count": 34,
+  "patches": [
+    {
+      "epr_offset": "0x00404c",
+      "loaded_address": "0x0600404c",
+      "expected_be32": "0x06000628",
+      "replacement_be32": "0x06003d28",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x00402a"
+      ]
+    },
+    {
+      "epr_offset": "0x00422c",
+      "loaded_address": "0x0600422c",
+      "expected_be32": "0x06000668",
+      "replacement_be32": "0x06003d68",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x00415a"
+      ]
+    },
+    {
+      "epr_offset": "0x004b28",
+      "loaded_address": "0x06004b28",
+      "expected_be32": "0x06000644",
+      "replacement_be32": "0x06003d44",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x004a2c",
+        "0x004a78",
+        "0x004aaa"
+      ]
+    },
+    {
+      "epr_offset": "0x004b2c",
+      "loaded_address": "0x06004b2c",
+      "expected_be32": "0x0600063c",
+      "replacement_be32": "0x06003d3c",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x004a94"
+      ]
+    },
+    {
+      "epr_offset": "0x004b30",
+      "loaded_address": "0x06004b30",
+      "expected_be32": "0x06000674",
+      "replacement_be32": "0x06003d74",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x004ae2"
+      ]
+    },
+    {
+      "epr_offset": "0x004b68",
+      "loaded_address": "0x06004b68",
+      "expected_be32": "0x0600063c",
+      "replacement_be32": "0x06003d3c",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x004b48"
+      ]
+    },
+    {
+      "epr_offset": "0x004b74",
+      "loaded_address": "0x06004b74",
+      "expected_be32": "0x06000644",
+      "replacement_be32": "0x06003d44",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x004b5e"
+      ]
+    },
+    {
+      "epr_offset": "0x004e68",
+      "loaded_address": "0x06004e68",
+      "expected_be32": "0x0600063c",
+      "replacement_be32": "0x06003d3c",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x004e4c"
+      ]
+    },
+    {
+      "epr_offset": "0x004e70",
+      "loaded_address": "0x06004e70",
+      "expected_be32": "0x06000644",
+      "replacement_be32": "0x06003d44",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x004e5c"
+      ]
+    },
+    {
+      "epr_offset": "0x005168",
+      "loaded_address": "0x06005168",
+      "expected_be32": "0x06000634",
+      "replacement_be32": "0x06003d34",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x005070"
+      ]
+    },
+    {
+      "epr_offset": "0x005198",
+      "loaded_address": "0x06005198",
+      "expected_be32": "0x06000798",
+      "replacement_be32": "0x06003e98",
+      "kind": "data_alias",
+      "referencing_instruction_offsets": [
+        "0x0050d4"
+      ]
+    },
+    {
+      "epr_offset": "0x0057f4",
+      "loaded_address": "0x060057f4",
+      "expected_be32": "0x0600066c",
+      "replacement_be32": "0x06003d6c",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x00576c"
+      ]
+    },
+    {
+      "epr_offset": "0x005a60",
+      "loaded_address": "0x06005a60",
+      "expected_be32": "0x06000688",
+      "replacement_be32": "0x06003d88",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x005898",
+        "0x0058f0",
+        "0x005912"
+      ]
+    },
+    {
+      "epr_offset": "0x005cd0",
+      "loaded_address": "0x06005cd0",
+      "expected_be32": "0x06000640",
+      "replacement_be32": "0x06003d40",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x005ada",
+        "0x005b90"
+      ]
+    },
+    {
+      "epr_offset": "0x005f64",
+      "loaded_address": "0x06005f64",
+      "expected_be32": "0x06000688",
+      "replacement_be32": "0x06003d88",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x005d60",
+        "0x005e74",
+        "0x005f54"
+      ]
+    },
+    {
+      "epr_offset": "0x005f6c",
+      "loaded_address": "0x06005f6c",
+      "expected_be32": "0x06000640",
+      "replacement_be32": "0x06003d40",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x005d6e",
+        "0x005e80"
+      ]
+    },
+    {
+      "epr_offset": "0x006190",
+      "loaded_address": "0x06006190",
+      "expected_be32": "0x06000688",
+      "replacement_be32": "0x06003d88",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x006012",
+        "0x00604a",
+        "0x006068",
+        "0x006158"
+      ]
+    },
+    {
+      "epr_offset": "0x006194",
+      "loaded_address": "0x06006194",
+      "expected_be32": "0x06000640",
+      "replacement_be32": "0x06003d40",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x006076",
+        "0x0060bc"
+      ]
+    },
+    {
+      "epr_offset": "0x006324",
+      "loaded_address": "0x06006324",
+      "expected_be32": "0x06000688",
+      "replacement_be32": "0x06003d88",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x0061a8"
+      ]
+    },
+    {
+      "epr_offset": "0x006328",
+      "loaded_address": "0x06006328",
+      "expected_be32": "0x06000640",
+      "replacement_be32": "0x06003d40",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x0061b4"
+      ]
+    },
+    {
+      "epr_offset": "0x0063c8",
+      "loaded_address": "0x060063c8",
+      "expected_be32": "0x06000688",
+      "replacement_be32": "0x06003d88",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x006378"
+      ]
+    },
+    {
+      "epr_offset": "0x008a4c",
+      "loaded_address": "0x06008a4c",
+      "expected_be32": "0x0600063c",
+      "replacement_be32": "0x06003d3c",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x0089e4"
+      ]
+    },
+    {
+      "epr_offset": "0x008a50",
+      "loaded_address": "0x06008a50",
+      "expected_be32": "0x06000644",
+      "replacement_be32": "0x06003d44",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x0089f0"
+      ]
+    },
+    {
+      "epr_offset": "0x008b50",
+      "loaded_address": "0x06008b50",
+      "expected_be32": "0x0600063c",
+      "replacement_be32": "0x06003d3c",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x008a5c"
+      ]
+    },
+    {
+      "epr_offset": "0x008b54",
+      "loaded_address": "0x06008b54",
+      "expected_be32": "0x06000644",
+      "replacement_be32": "0x06003d44",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x008a6c",
+        "0x008a84"
+      ]
+    },
+    {
+      "epr_offset": "0x008b60",
+      "loaded_address": "0x06008b60",
+      "expected_be32": "0x0600066c",
+      "replacement_be32": "0x06003d6c",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x008ab4"
+      ]
+    },
+    {
+      "epr_offset": "0x008b6c",
+      "loaded_address": "0x06008b6c",
+      "expected_be32": "0x06000664",
+      "replacement_be32": "0x06003d64",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x008aca"
+      ]
+    },
+    {
+      "epr_offset": "0x008c4c",
+      "loaded_address": "0x06008c4c",
+      "expected_be32": "0x0600066c",
+      "replacement_be32": "0x06003d6c",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x008bc8"
+      ]
+    },
+    {
+      "epr_offset": "0x008c54",
+      "loaded_address": "0x06008c54",
+      "expected_be32": "0x06000664",
+      "replacement_be32": "0x06003d64",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x008bd8"
+      ]
+    },
+    {
+      "epr_offset": "0x008d3c",
+      "loaded_address": "0x06008d3c",
+      "expected_be32": "0x0600066c",
+      "replacement_be32": "0x06003d6c",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x008cc8"
+      ]
+    },
+    {
+      "epr_offset": "0x008d4c",
+      "loaded_address": "0x06008d4c",
+      "expected_be32": "0x06000664",
+      "replacement_be32": "0x06003d64",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x008cfe"
+      ]
+    },
+    {
+      "epr_offset": "0x008e64",
+      "loaded_address": "0x06008e64",
+      "expected_be32": "0x06000664",
+      "replacement_be32": "0x06003d64",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x008d72"
+      ]
+    },
+    {
+      "epr_offset": "0x05dc34",
+      "loaded_address": "0x0605dc34",
+      "expected_be32": "0x06000728",
+      "replacement_be32": "0x06003e28",
+      "kind": "data_alias",
+      "referencing_instruction_offsets": [
+        "0x05dc0c"
+      ]
+    },
+    {
+      "epr_offset": "0x05e928",
+      "loaded_address": "0x0605e928",
+      "expected_be32": "0x06000610",
+      "replacement_be32": "0x06003d10",
+      "kind": "service_slot_pointer",
+      "referencing_instruction_offsets": [
+        "0x05e77c"
+      ]
+    }
+  ],
+  "derived_reference": {
+    "slot": "0x06000660",
+    "derived_from": "0x06000668",
+    "mov_r9_r10_at": "0x0600415e",
+    "add_minus8_r10_at": "0x06004162",
+    "indirect_call_at": "0x06004184",
+    "required_table_separation": 8
+  },
+  "direct_data_contracts": {
+    "0x06000728": "Game reads signed word at0605dc12, complements it, passes to060624a6.",
+    "0x06000798": "Game reads BE32 at060050dc, tests mask0x40; preserve four bytes through079b."
+  },
+  "limits": [
+    "Data-only relocation list; script does not patch files.",
+    "Known call-site inventory, not exhaustive static reachability proof.",
+    "Private state initialization and unimplemented service contracts remain required."
+  ]
+}

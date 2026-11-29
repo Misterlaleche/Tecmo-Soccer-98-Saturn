@@ -1,0 +1,46 @@
+{
+  "schema": "twc98-freestanding-cd-component-v1",
+  "repository": "https://github.com/romjapan/saroo-stv",
+  "commit": "511b601aa40937c49671a27eb7eef3ab28e96ab7",
+  "license": "MIT, original copyright2026 romjapan",
+  "upstream_files": [
+    {
+      "path": "upstream/cd_io.c",
+      "upstream_blob_sha": "f622a7bafea697db474c6e0cf47542d8df731b2f",
+      "saved_git_blob_sha": "f622a7bafea697db474c6e0cf47542d8df731b2f",
+      "sha256": "31d630179463afeda6f277160cd2a4ab46357616d2cd397d376c15c3e1a5ce85",
+      "exact_blob_match": true
+    },
+    {
+      "path": "upstream/cd_io.h",
+      "upstream_blob_sha": "f2eba2116d1bc53935506590b1ec1ab29333c40a",
+      "saved_git_blob_sha": "f2eba2116d1bc53935506590b1ec1ab29333c40a",
+      "sha256": "53cacfc020c623f34f7aed29e40bf93016965c4118bf40d1e0ece82aa117efd5",
+      "exact_blob_match": true
+    },
+    {
+      "path": "upstream/LICENSE",
+      "upstream_blob_sha": "47210669d118855592d321f5b5fa30c97cbd912b",
+      "saved_git_blob_sha": "47210669d118855592d321f5b5fa30c97cbd912b",
+      "sha256": "8a5073c6bd7d76dc960ec41db85a05af24ba19f7587d1873b0d09f91d8ca641b",
+      "exact_blob_match": true
+    }
+  ],
+  "host_checks": {
+    "passed": 24,
+    "failed": 0,
+    "scope": "Production reader and ISO parser with fixture transport; not hardware timing"
+  },
+  "sh2_build": {
+    "status": "compiled and linked",
+    "text_bytes": 2364,
+    "bss_bytes": 2106,
+    "aligned_reservation_bytes": 4472,
+    "candidate_start": "0x06000d00",
+    "candidate_end": "0x06001e78",
+    "undefined_symbols": 0,
+    "remaining_relocations": 0,
+    "memory_free_or_runtime_installed_claimed": false
+  },
+  "runtime_execution_by_this_component_task": false
+}

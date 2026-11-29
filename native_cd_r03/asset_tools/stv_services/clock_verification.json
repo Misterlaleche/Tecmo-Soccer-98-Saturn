@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "host_test": "clock model: 720000 guarded steps passed across72 boundary scenarios",
+  "guarded_steps": 720000,
+  "initial_state_scenarios": 72,
+  "reference": "64-bit closed-form positive signed-threshold crossing count, with saturating counter",
+  "native_text_bytes": 44,
+  "undefined_symbols": 0,
+  "relocations": 0,
+  "elf_sha256": "09c83dbaf57386fa039ed4a6f7f4ec468bd540ea0368c6ea648c86307aa4e5ac",
+  "slot610_replacement": false,
+  "initial_state_supplied": false,
+  "limits": [
+    "The arithmetic subroutine is only one part of full slot610.",
+    "Native SH2 compiled and linked but not executed by this test.",
+    "The return value and C ABI are an explicit new helper interface, not the original BIOS entry ABI."
+  ]
+}

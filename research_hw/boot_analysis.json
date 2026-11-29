@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "method": "Static inspection of verified user-supplied program and USA ST-V BIOS; no game or CPU emulation executed.",
+  "sources": {
+    "program": {
+      "path": "recovered/epr20819.24",
+      "size_bytes": 1048576,
+      "crc32": "d930dfc8",
+      "sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+      "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+    },
+    "bios": {
+      "path": "recovered/epr-17952a.ic8",
+      "size_bytes": 524288,
+      "crc32": "d1be2adf",
+      "sha1": "eaf1c3e5d602e1139d2090a78d7e19f04f916794",
+      "sha256": "bac5a52794cf424271f073df228e0b0eb042dede6a3b829eb49abf155e7e0137",
+      "cpu_view_transform": "swap adjacent bytes, per MAME ROM_LOAD16_WORD_SWAP_BIOS"
+    }
+  },
+  "archive_audit": "actual_rom_audit.json",
+  "header": {
+    "signature": "SEGA ST-V(TITAN)",
+    "maker": "(C)TECMO",
+    "product_field": "",
+    "version": "V1.000",
+    "date": "19980410",
+    "media_field": "CART-A",
+    "regions": "JTUE",
+    "title_fields": [
+      "WORLD CUP'98",
+      "WORLD CUP'98",
+      "WORLD CUP'98"
+    ],
+    "boot_header_bytes": 4096,
+    "master_stack": "0x060ffb00",
+    "slave_stack": "0x060ff700",
+    "uninterpreted_c0_df_hex": "cff00000000034270000439eccb8fdbac23d0000000000000000000000000000",
+    "uninterpreted_f0_ff_hex": "00000000000000000000000000000000"
+  },
+  "boot_staging": {
+    "ram_start": "0x06004000",
+    "ram_end_exclusive": "0x06005000",
+    "size_bytes": 4096,
+    "initial_entry": "0x06004100",
+    "evidence_bios_cpu_offsets": [
+      "0x0000471a-0x0000475a",
+      "0x0000470e-0x00004718"
+    ],
+    "note": "Staged header is subsequently overwritten by the game program load."
+  },
+  "header_control_flow": {
+    "raw_entry": "0x00000100",
+    "first_signature": "9001002300090cfa",
+    "braf_target_raw": "0x00000e00",
+    "region_branch_offsets": [
+      "0x00000e00",
+      "0x00000e20",
+      "0x00000e40",
+      "0x00000e60",
+      "0x00000e80",
+      "0x00000ea0",
+      "0x00000ec0",
+      "0x00000ee0"
+    ],
+    "final_stub_raw": "0x00000f00",
+    "final_stub_runtime": "0x06004f00",
+    "loader_slot": "0x06000694",
+    "table_pointer_raw": "0x00000f10",
+    "table_pointer_runtime": "0x06004f10"
+  },
+  "bios_loader": {
+    "service_slot": "0x06000694",
+    "service_rom_value": "0x00004500",
+    "service_pointer_rom_offset": "0x00000c94",
+    "service_table_copy": {
+      "descriptor_rom_offset": "0x000004c0",
+      "source": "0x00000600",
+      "destination": "0x06000000",
+      "length_longwords": 448,
+      "length_bytes": 1792
+    },
+    "selector_byte": "0x06000656",
+    "descriptor_stride_bytes": 16,
+    "normal_selector_evidence": "BIOS CPU 0x32b6 loads 1, 0x32ba loads selector address, 0x32be stores byte.",
+    "alternate_selector_evidence": "BIOS CPU 0x4254-0x425c writes 2 and branches to loader with table pointer 0x06004f10.",
+    "copy_function": "0x00004526",
+    "copy_length_units": "32-bit longwords",
+    "odd_lane_copy_evidence": "BIOS CPU 0x4536 doubles count; loop 0x4538-0x4546 reads two 16-bit bus words and writes their low bytes per iteration."
+  },
+  "descriptors": [
+    {
+      "index": 0,
+      "raw_offset": "0x00000f10",
+      "raw_hex": "00000000000000000000000000000000",
+      "source": "0x00000000",
+      "destination": "0x00000000",
+      "length_longwords": 0,
+      "length_bytes": 0,
+      "entry": "0x00000000",
+      "role": "zero descriptor"
+    },
+    {
+      "index": 1,
+      "raw_offset": "0x00000f20",
+      "raw_hex": "22008000060040000003e00006004000",
+      "source": "0x22008000",
+      "destination": "0x06004000",
+      "length_longwords": 253952,
+      "length_bytes": 1015808,
+      "entry": "0x06004000",
+      "role": "normal game"
+    },
+    {
+      "index": 2,
+      "raw_offset": "0x00000f30",
+      "raw_hex": "221c0000060040000002000006004000",
+      "source": "0x221c0000",
+      "destination": "0x06004000",
+      "length_longwords": 131072,
+      "length_bytes": 524288,
+      "entry": "0x06004000",
+      "role": "alternate/test path"
+    }
+  ],
+  "normal_program_load": {
+    "source_uncached_bus": "0x22008000",
+    "source_physical_bus": "0x02008000",
+    "raw_start": "0x00004000",
+    "raw_end_exclusive": "0x000fc000",
+    "ram_start": "0x06004000",
+    "ram_end_exclusive": "0x060fc000",
+    "length_bytes": 1015808,
+    "length_longwords": 253952,
+    "entry": "0x06004000",
+    "mapping": "For this normal-program segment, runtime address = raw program file offset + 0x06000000.",
+    "loaded_segment_sha256": "46fdfae6dc62ddada276969ad72b23f46c607549311b30f1f4c610cec69c79ca"
+  },
+  "master_startup": {
+    "entry": "0x06004000",
+    "entry_signature": "4f22d50ed60e35628d04e4002540750135628bfb",
+    "zero_interval": {
+      "start": "0x060764d0",
+      "end_exclusive": "0x06100000",
+      "length_bytes": 564016
+    },
+    "vdp1_zero_interval": {
+      "start": "0x05c00000",
+      "end_exclusive": "0x05cc0000",
+      "length_bytes": 786432
+    },
+    "bios_indirect_call_slot": "0x06000628",
+    "trampoline": "0x060540a4",
+    "game_main": "0x06004108",
+    "stack_pointer_source": "0x06064e7c",
+    "stack_value": "0x060ffb00",
+    "gbr": "0x060ffc00",
+    "note": "The upper loaded program interval from 0x060764d0 onward is cleared before main, so loaded bytes are not all persistent code/data. BIOS slot call behavior remains a runtime dependency."
+  },
+  "slave_startup": {
+    "initializer": "0x06062b14",
+    "entry_slot": "0x06000250",
+    "entry": "0x06062b34",
+    "store_instruction": "0x06062b28",
+    "store_signature": "d112c7032102",
+    "stack_pointer_source": "0x06064e80",
+    "stack_value": "0x060ff700",
+    "dispatch_pointer": "0x26062b7c",
+    "next_worker": "0x06062b88",
+    "evidence": "Game 0x06062b24-0x06062b28 installs its entry; supplied BIOS CPU 0x31b0-0x31b6 loads and jumps through this slot. Game code at 0x0605412a-0x0605412e installs next_worker into the dispatch pointer's cached alias.",
+    "note": "Addresses identified from actual stores and control flow, not inferred from MAME DRC speedup sites."
+  },
+  "unknowns": [
+    "No emulation or hardware execution was performed.",
+    "The fifth data ROM remains truncated/unverified; full asset/protection coverage is unavailable.",
+    "Full ST-V BIOS API behavior, exception/interrupt setup, all SH-2/SCU DMA uses, timing, and bank/stream working sets are not fully traced.",
+    "The alternate/test descriptor crosses cartridge layout boundaries; this audit does not describe it as one contiguous raw-file copy.",
+    "Header fields at 0xc0-0xdf and 0xf0-0xff are recorded without guessed meanings.",
+    "Native Saturn or SAROO boot feasibility is not established by this static audit."
+  ],
+  "disassembler": {
+    "upstream": "mamedev/mame",
+    "commit": "dc524e15acfddf13d94455a0c59e7a8ae36ee228",
+    "source": "src/devices/cpu/sh/sh_dasm.cpp",
+    "source_blob_sha": "016d3022708993e81f2914de43b7783399687ebb",
+    "mode": "SH-2",
+    "build": "g++ -std=c++17 -O2 -Wall -Wextra -Wno-unused-parameter dasm/main.cpp dasm/sh_dasm.cpp -o dasm/sh2_dasm"
+  }
+}

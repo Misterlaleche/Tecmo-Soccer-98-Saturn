@@ -1,0 +1,40 @@
+{
+  "schema": "twc98-component-verification-v1",
+  "helper_manifest_matches_verified_epr": [
+    {
+      "filename": "MATINIT.BIN",
+      "bytes": 156,
+      "identity_matches": true
+    },
+    {
+      "filename": "FLAGSET.BIN",
+      "bytes": 26,
+      "identity_matches": true
+    }
+  ],
+  "host_checks": {
+    "count": 18,
+    "failures": 0,
+    "source": "tests/test_checks.c",
+    "scope": "Checker acceptance/rejection logic; does not execute SH2"
+  },
+  "cross_compile": {
+    "twc_probe.c": "passed, no diagnostics",
+    "twc_probe_checks.c": "passed, no diagnostics",
+    "twc_probe_call.s": "passed; ELF32 big endian SH2, no relocations"
+  },
+  "independent_static_review": {
+    "reviewer": "/root/hardware_audit",
+    "result": "No blocking ABI or relocation issue found",
+    "checked": [
+      "Exact helper SHA256 and executed opcode paths",
+      "Matrix MOVA, branch, writable range and 4-byte alignment",
+      "Flag literal and exclusion of adjacent VDP2 routine",
+      "Balanced 16-byte wrapper stack save and restore",
+      "GBR restored before SR; PR/SP and R8-R14 preserved"
+    ],
+    "runtime_execution": false
+  },
+  "runtime_execution_by_this_component_task": false,
+  "hardware_execution": false
+}

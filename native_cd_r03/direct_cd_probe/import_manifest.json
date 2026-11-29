@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "program": {
+    "name": "epr20819.24",
+    "bytes": 1048576,
+    "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+  },
+  "runtime_mapping": "RAM PC = raw offset + 0x06000000",
+  "purpose": "Bounded original palette and 8bpp texture import, not original startup or gameplay",
+  "slices": [
+    {
+      "file": "cd/PALIMP.BIN",
+      "raw_start": 40160,
+      "raw_end_exclusive": 40324,
+      "original_entry_pc": "0x06009ce0",
+      "size": 164,
+      "sha256": "e6039a2b9566e5f542be499a6d6262193a00a0943d408aebdce0f6f5e78e981b",
+      "fnv1a32": "0xac42bcb8",
+      "entry_offset": 0,
+      "alignment": 4,
+      "runtime_literal_bindings": [
+        {
+          "offset": 160,
+          "original_be32": "0x0605d2a8",
+          "binding": "bounded source/destination copy bridge"
+        }
+      ]
+    },
+    {
+      "file": "cd/TEXIMP.BIN",
+      "raw_start": 40324,
+      "raw_end_exclusive": 40692,
+      "original_entry_pc": "0x06009d84",
+      "size": 368,
+      "sha256": "6d83f05acb2af9d9c30740efb5345ab08902d6ca92fb408652196d76c07a2762",
+      "fnv1a32": "0xa156eba5",
+      "entry_offset": 0,
+      "alignment": 4,
+      "runtime_literal_bindings": [
+        {
+          "offset": 344,
+          "original_be32": "0x06078294",
+          "binding": "Jo reserved texture-definition rows"
+        },
+        {
+          "offset": 352,
+          "original_be32": "0x00008000",
+          "binding": "reserved VDP1 byte offset"
+        },
+        {
+          "offset": 356,
+          "original_be32": "0x06053620",
+          "binding": "R0/R1 arithmetic shift ABI bridge; validated count 1"
+        },
+        {
+          "offset": 360,
+          "original_be32": "0x25c08000",
+          "binding": "reserved uncached VDP1 pixel destination"
+        },
+        {
+          "offset": 364,
+          "original_be32": "0x0605d2a8",
+          "binding": "bounded source/destination copy bridge"
+        }
+      ]
+    }
+  ]
+}

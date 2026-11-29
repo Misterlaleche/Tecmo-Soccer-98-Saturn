@@ -1,0 +1,39 @@
+{
+  "hardware_protocol": {
+    "publisher": "Sega",
+    "document": "SMPC User's Manual",
+    "document_id": "ST-169-R1-072694",
+    "url": "https://antime.kapsi.fi/sega/files/ST-169-R1-072694.pdf",
+    "printed_pages": [75, 97],
+    "pdf_pages_zero_based": [84, 106],
+    "table": "3.36",
+    "facts_used": [
+      "SH2 direct mode uses PDR/DDR and IOSEL; standard digital pad has four TH/TR selector states.",
+      "Selectors11,01,10,00 yield identification/L, directions, Start/A/C/B, R/X/Y/Z respectively.",
+      "Read data after at least2 microseconds following TH/TR changes.",
+      "Button states are active-low."
+    ]
+  },
+  "arcade_mapping": {
+    "repository": "mamedev/mame",
+    "ref": "mame0289",
+    "path": "src/mame/sega/stv.cpp",
+    "git_blob_sha1": "931c2a4db8648268c9a392794003292d011b00de",
+    "url": "https://github.com/mamedev/mame/blob/mame0289/src/mame/sega/stv.cpp",
+    "mapping_lines": [1361, 1408],
+    "twcup98_input_declaration_line": 4059,
+    "facts_used": [
+      "Tecmo World Cup98 uses the standardstv input set.",
+      "A/B ports: actions1/2/3/4=01/02/04/08,Down10,Up20,Right40,Left80.",
+      "C port: Coin1/2=01/02,Start1/2=10/20; active-low at the hardware boundary."
+    ]
+  },
+  "explicit_conversion_policy": {
+    "supported_peripherals": "Two standard digital pads connected directly; unsupported/disconnected ports are neutral with diagnostics.",
+    "mapping": "Dpad/A/B/C and Start map naturally; L is a coin switch. X/Y/Z/R are currently unmapped.",
+    "state": "Fresh source-derived profile with private volatile credit/statistics storage.",
+    "cabinet": "No physical EEPROM, Saturn backup memory, coin-meter or lockout writes.",
+    "ownership": "Temporary interrupt-masked direct-pad sampling restores SMPC control mode and does not issueINTBACK.",
+    "runtime_validation": "Not established by host tests or the standaloneSH2 link. Integration/emulator/hardware results must be recorded separately."
+  }
+}

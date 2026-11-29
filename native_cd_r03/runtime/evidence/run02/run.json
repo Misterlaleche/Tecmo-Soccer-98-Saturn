@@ -1,0 +1,109 @@
+{
+  "argv": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+    "-video.driver",
+    "softfb",
+    "-sound",
+    "0",
+    "-autosave",
+    "1",
+    "-ss.region_autodetect",
+    "0",
+    "-ss.region_default",
+    "na",
+    "-ss.bios_na_eu",
+    "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+    "-ss.cart",
+    "none",
+    "-qtrecord",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/runtime/evidence/run02/capture.mov",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/runtime/game.cue"
+  ],
+  "env_overrides": {
+    "MEDNAFEN_HOME": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/runtime/evidence/run02/emulator_state",
+    "SDL_VIDEODRIVER": "dummy",
+    "SDL_AUDIODRIVER": "dummy"
+  },
+  "cue": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/runtime/game.cue",
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "input_images_before_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/runtime/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 900816,
+      "sha256": "1c1bdc49ffa4526f3fad1642cef18947211c4afc3f971f447c5b7584ba8f83ac"
+    },
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/runtime/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 784384,
+      "sha256": "694f27b30ffb01a237bc0bb505898b98ff2c45e8f22ea57cffbbc09f88f9b8be"
+    }
+  ],
+  "input_images_after_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/runtime/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 900816,
+      "sha256": "1c1bdc49ffa4526f3fad1642cef18947211c4afc3f971f447c5b7584ba8f83ac"
+    },
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/runtime/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 784384,
+      "sha256": "694f27b30ffb01a237bc0bb505898b98ff2c45e8f22ea57cffbbc09f88f9b8be"
+    }
+  ],
+  "inputs_unchanged_during_run": true,
+  "exit_code": 0,
+  "end_reason": "SIGINT after 30 seconds",
+  "wall_seconds": 30.17,
+  "log": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/runtime/evidence/run02/mednafen.log",
+  "capture_mode": "Actual Mednafen software-framebuffer video; display normalized to 640x480 for inspection",
+  "emulator_limitations": "Emulation evidence, not a real Saturn/MODE hardware test; sound disabled; default data-only CPU cache emulation",
+  "source_movie": {
+    "bytes": 482844042,
+    "sha256": "4857df36d3b5a4ed04e1a048446f653c8cdf50b08c14e921dd4e543988273816",
+    "retained": false
+  },
+  "video_metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "cscd",
+        "width": 10560,
+        "height": 480,
+        "avg_frame_rate": "16870000/282039",
+        "nb_frames": "1687",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "28.203900"
+    }
+  },
+  "frame": {
+    "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/runtime/evidence/run02/frame.png",
+    "width": 640,
+    "height": 480,
+    "sha256": "4a7a7c728c62a97577a000f9cea43c3bb23ff3d015e59848d2ad697a7d26b75d"
+  },
+  "mp4": {
+    "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/runtime/evidence/run02/capture.mp4",
+    "bytes": 4419942,
+    "sha256": "d611194a4e74ed1c39e35978d99863aa7aec5a84a71bb013bc1f808482d53f82"
+  },
+  "autosaves": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/runtime/evidence/run02/emulator_state/mcs/game.996393b42a58aebfc80caab59f2d901a.mca",
+      "bytes": 718640,
+      "sha256": "cf95f793552cf1f147b6b2849a616278a724a8c293f910663828c03b990ab534"
+    }
+  ]
+}

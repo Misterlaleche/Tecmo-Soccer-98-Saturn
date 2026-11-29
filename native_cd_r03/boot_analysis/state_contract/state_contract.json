@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "method": "Static source inspection and Python transcription; no SH2 execution.",
+  "bios": {
+    "filename": "epr-20091.ic8",
+    "region": "Japan",
+    "raw_sha256": "ac778ec04aaa4df296d30743536da3de31281f8ae5c94d7be433dcc84e25d85b"
+  },
+  "game_program_sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+  "source_ranges": [
+    {
+      "name": "credit_snapshot_publisher",
+      "cpu_rom_start": "0x308fe",
+      "cpu_rom_end_exclusive": "0x30ab0",
+      "runtime_start": "0x60014fe",
+      "sha256": "e600798e657c3c5f3e124ee7a39325ab1933abd3616fd6eca6d7c548a9e65173"
+    },
+    {
+      "name": "publisher_main_tick_call",
+      "cpu_rom_start": "0x30114",
+      "cpu_rom_end_exclusive": "0x3013e",
+      "runtime_start": "0x6000d14",
+      "sha256": "40cb309fc74ebdeaca0392045d0a08577184257f733e3eb65a22475238d47b0b"
+    },
+    {
+      "name": "factory_profile_conditional_copy",
+      "cpu_rom_start": "0x4a60",
+      "cpu_rom_end_exclusive": "0x4a7a",
+      "runtime_start": "0x4a60",
+      "sha256": "dec99857a7e359dd12e6863b7e2dd75db670f725b25772b3942cfb1f7dacb506"
+    },
+    {
+      "name": "game_profile_header_defaults",
+      "cpu_rom_start": "0x48b8",
+      "cpu_rom_end_exclusive": "0x4908",
+      "runtime_start": "0x48b8",
+      "sha256": "2b85b8a7d1c92723d903f93f5b8f561d9ae2239cc6c556ea4b8f375dd8b08fb9"
+    },
+    {
+      "name": "copy_longwords",
+      "cpu_rom_start": "0x3690",
+      "cpu_rom_end_exclusive": "0x36a0",
+      "runtime_start": "0x3690",
+      "sha256": "dcddb13e72efa10207da665e9778e86eff075c85723d12f608b6b0afb84ac91d"
+    },
+    {
+      "name": "copy_words",
+      "cpu_rom_start": "0x3680",
+      "cpu_rom_end_exclusive": "0x3690",
+      "runtime_start": "0x3680",
+      "sha256": "de37837f430db8b391d4f5b33dfa085a8cc4d70d362c86be20c3c23fef42e45c"
+    },
+    {
+      "name": "profile_copy8_service",
+      "cpu_rom_start": "0x4dc0",
+      "cpu_rom_end_exclusive": "0x4df8",
+      "runtime_start": "0x4dc0",
+      "sha256": "676be44a4e0b806e4952b61281784d23606e14fe2b64a5ffebba94f1f0df4834"
+    }
+  ],
+  "factory_system_config": {
+    "condition": "ROM4994 detects invalid signature/checksums for both configuration copies; ROM4a66..4a76 selects factory defaults.",
+    "source_cpu_rom": "0x0000672c",
+    "destination": "0x0600078c",
+    "copy_longwords": 4,
+    "hex": "000000000100010100000000000808fd",
+    "derived_B790": 1,
+    "derived_B795": 0,
+    "derived_W79a": "0x08fd"
+  },
+  "game_profile_default": {
+    "condition": "ROM4aa0 requests refresh of a game profile; ROM48b8 reads that logical cartridge's first0x1000 bytes.",
+    "profile_destination": "0x0600079c + 10*slot_index",
+    "identifier_source_epr": [
+      "0xf40",
+      2
+    ],
+    "identifier_hex": "1a01",
+    "eight_byte_defaults_source_epr": [
+      "0xf48",
+      8
+    ],
+    "eight_byte_defaults_hex": "0101010101010000",
+    "whole_record_hex": "1a010101010101010000"
+  },
+  "publisher": {
+    "entry": "0x060014fe",
+    "source_cpu_rom": "0x308fe",
+    "snapshot_range": [
+      "0x06000740",
+      "0x06000754"
+    ],
+    "reads": [
+      "B06000790",
+      "B06000795",
+      "W0600079a",
+      "B06000828+p",
+      "B20183d05+2*p",
+      "B20183d5d+2*p"
+    ],
+    "known_unwritten_snapshot_bytes": [
+      "0x06000752",
+      "0x06000753"
+    ],
+    "partial_shared_mode_update": "Only740..742 and743+4*p are updated for active players; unused credit triples remain unchanged.",
+    "meaning": "Credit/eligibility publication; raw controller state is supplied by different services/data."
+  },
+  "conditional_fresh_state_example": {
+    "assumptions": [
+      "zeroed private window",
+      "invalid EEPROM/factory branch",
+      "single game selected as logical slot0",
+      "no later configuration edits",
+      "all four backing credit/remainder pairs initialized to zero"
+    ],
+    "copy20_hex": "0000010000000000000000000000000008110000",
+    "copy8_hex": "0101010101010000",
+    "is_observed_game_entry_state": false,
+    "is_installed_in_native_kernel": false
+  },
+  "unknowns": [
+    "valid stored EEPROM may replace factory system/game settings",
+    "later BIOS configuration edits before game entry were not exhaustively traced",
+    "native input edge/event/credit producer and backup shadow not implemented here",
+    "private bytes752/753 require a separate producer or explicit initialization policy"
+  ]
+}

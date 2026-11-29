@@ -1,0 +1,54 @@
+{
+  "purpose": "Negative fingerprint-gate test only; not the deliverable diagnostic disc",
+  "positive_project": "/workspace/scratch/9ccfcf27ee46/native_probe",
+  "output": "/workspace/scratch/9ccfcf27ee46/cd_environment/negative_probe",
+  "mutation": {
+    "file": "MATINIT.BIN",
+    "file_offset": 155,
+    "iso_offset": 90267,
+    "extent_lba": 44,
+    "before_byte": 0,
+    "after_byte": 1,
+    "xor_mask": 1,
+    "changed_iso_bytes": 1,
+    "rationale": "Mutates embedded matrix data rather than an instruction; the fingerprint gate must still reject before execution."
+  },
+  "positive_iso_sha256": "81435d655ab92d51f0cbb59aabf09bbdb43c06072cd9b6f40672ad5ed8d00795",
+  "negative_iso_sha256": "c2dc2e5853f163cf8337cc0f53bf4326f74cd50e1921576d99f42af7ac46432b",
+  "positive_payload_sha256": "00f33f08523a487a4ef4b03d4e84500452c18d23ba6824e8ffe82fb8da55617a",
+  "negative_payload_sha256": "4bc567065401071a1854b5fd07a3794dde4088438d729beef8b715e8c18db37b",
+  "same_executable_payload": true,
+  "executable_sha256": "900956b2a805e0611b00b0f5b1f7b9e2867f1b94298ce345a35bd983a676f066",
+  "same_ip_file": true,
+  "same_iso_system_area": true,
+  "bin_sha256": "287a074ee2ab31c7c9c237d38fe096d86f8901ae449d24a65fba1bd93b1d9705",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/Other Utilities/JoEngineCueMaker",
+        "game.iso",
+        "."
+      ],
+      "exit_code": 0,
+      "stdout": "Jo Engine Cue Sheet Maker v2.0 (c) 2020-2026 by Johannes Fetz\n\ngame.iso found.\n\ngame.cue generated.\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/Other Utilities/JoEngineIsoToBin",
+        "game.iso",
+        "game.bin",
+        "game.cue"
+      ],
+      "exit_code": 0,
+      "stdout": "game.bin: track 1, data: 195 sectors of 2352 bytes (MODE1/2352)\n",
+      "stderr": ""
+    }
+  ],
+  "expected_result": {
+    "code": 3,
+    "code_name": "TWC_PROBE_BAD_FINGERPRINT",
+    "calls_completed": 0,
+    "total_original_calls": 0
+  }
+}

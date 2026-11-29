@@ -1,0 +1,118 @@
+{
+  "purpose": "Actual emulator negative test of input fingerprint rejection; no full game execution claim",
+  "passed": true,
+  "checks": {
+    "emulator_exit_zero": true,
+    "disc_sectors_valid": true,
+    "single_asset_byte_changed": true,
+    "same_executable": true,
+    "same_ip": true,
+    "runtime_magic": true,
+    "completed_two_runs": true,
+    "no_cd_load_error": true,
+    "bad_fingerprint_code": true,
+    "reported_calls_zero": true,
+    "cumulative_calls_zero": true,
+    "no_passed_check_bits": true,
+    "matrix_hash_matches_corrupted_input": true,
+    "expected_hash_is_audited_original": true,
+    "workspace_remained_zero_initialized": true,
+    "iso_unchanged_since_pre_run_construction": true,
+    "bin_unchanged_since_pre_run_construction": true
+  },
+  "runtime": {
+    "magic": 1415004977,
+    "version": 1,
+    "phase": 2,
+    "runs": 2,
+    "load_error": 0,
+    "total_original_calls": 0,
+    "cd_bytes": 8192,
+    "cd_files": 4,
+    "cd_vblanks": 21
+  },
+  "report": {
+    "code": 3,
+    "passed_checks": 0,
+    "calls_completed": 0,
+    "failed_case": 4294967295,
+    "failure_offset": 0,
+    "expected": 602390438,
+    "actual": 619168057,
+    "matrix_fingerprint": 619168057,
+    "flag_fingerprint": 2948809894
+  },
+  "report_code_name": "TWC_PROBE_BAD_FINGERPRINT",
+  "corrupted_matrix_fnv1a32": "24e7c139",
+  "symbol_addresses": {
+    "_twc_runtime": {
+      "address": "0x0600d180",
+      "size_bytes": 36
+    },
+    "_twc_report": {
+      "address": "0x0602116c",
+      "size_bytes": 260
+    },
+    "_workspace": {
+      "address": "0x06021270",
+      "size_bytes": 536
+    }
+  },
+  "selected_ram_hex": {
+    "runtime": "545743310000000100000002000000020000000000000000000020000000000400000015",
+    "report": "000000030000000000000000ffffffff0000000023e7bfa624e7c13924e7c139afc344a60000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "workspace_zero_bytes": 536,
+  "state_sha256": "c08244437df071e59948ae825b927ed96a2ce3ec43177a441a73fca875cb8445",
+  "frame": "evidence/run01/frame.png",
+  "run_report": "evidence/run01/run.json",
+  "input_provenance": {
+    "before_execution": "mutation.json records negative ISO/BIN hashes before run was launched",
+    "after_execution": "disc_validation.json repeats identical hashes",
+    "images": {
+      "game.iso": {
+        "bytes": 399360,
+        "sha256": "c2dc2e5853f163cf8337cc0f53bf4326f74cd50e1921576d99f42af7ac46432b"
+      },
+      "game.bin": {
+        "bytes": 458640,
+        "sha256": "287a074ee2ab31c7c9c237d38fe096d86f8901ae449d24a65fba1bd93b1d9705"
+      },
+      "game.cue": {
+        "bytes": 88,
+        "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+      },
+      "game.ip.bin": {
+        "bytes": 6144,
+        "sha256": "d33dd46e73a04cdb1bfb110de557371c858180bcce7c3bbd448d43414f68f4df"
+      }
+    },
+    "before_run_hashes": {
+      "iso_sha256": "c2dc2e5853f163cf8337cc0f53bf4326f74cd50e1921576d99f42af7ac46432b",
+      "bin_sha256": "287a074ee2ab31c7c9c237d38fe096d86f8901ae449d24a65fba1bd93b1d9705"
+    }
+  },
+  "negative_disc_warning": "Exclude negative game.iso/game.bin/game.cue and altered MATINIT.BIN from the delivered diagnostic images. This evidence is a deliberately rejected input test.",
+  "qualification": "Counters and untouched workspace support no original-helper calls; this is an emulator state observation, not a full instruction trace.",
+  "mutation_details": {
+    "file": "MATINIT.BIN",
+    "file_offset": 155,
+    "iso_offset": 90267,
+    "extent_lba": 44,
+    "before_byte": 0,
+    "after_byte": 1,
+    "xor_mask": 1,
+    "changed_iso_bytes": 1,
+    "rationale": "Mutates embedded matrix data rather than an instruction; the fingerprint gate must still reject before execution."
+  },
+  "payload_identity": {
+    "original_matrix_sha256": "00f33f08523a487a4ef4b03d4e84500452c18d23ba6824e8ffe82fb8da55617a",
+    "corrupted_matrix_sha256": "4bc567065401071a1854b5fd07a3794dde4088438d729beef8b715e8c18db37b",
+    "executable_sha256": "900956b2a805e0611b00b0f5b1f7b9e2867f1b94298ce345a35bd983a676f066",
+    "ip_sha256": "d33dd46e73a04cdb1bfb110de557371c858180bcce7c3bbd448d43414f68f4df",
+    "same_executable_as_final_positive_disc": true,
+    "same_ip_as_final_positive_disc": true
+  },
+  "frame_timing": "The frame was captured one second before exit and shows the first completed rejection (Run 1, zero calls). The clean-exit autosave was taken later and contains two completed rejections (Run 2, zero cumulative calls).",
+  "source_disc_note": "Negative ISO was derived before a comment-only positive rebuild remastered ISO timestamps. Its executable and IP are byte-identical to the final positive disc, verified by the hashes above."
+}

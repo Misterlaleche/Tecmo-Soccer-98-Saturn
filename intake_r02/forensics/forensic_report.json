@@ -1,0 +1,411 @@
+{
+  "schema": "twc98-archive-tail-forensics-v1",
+  "scope": "Read-only original-upload comparison; no archives or ROM bytes changed or synthesized",
+  "archives": {
+    "old": {
+      "path": "/workspace/scratch/9ccfcf27ee46/project_sources/06-twcup98.zip",
+      "bytes": 7667401,
+      "sha256": "a187af597c2a5a294565a84c5f1e3a6e0f212b38305eab6eadc210be408ba939",
+      "zipfile_is_zipfile": false,
+      "eocd": null
+    },
+    "replacement": {
+      "path": "/workspace/scratch/9ccfcf27ee46/project_sources/07-twcup98-2.zip",
+      "bytes": 7713481,
+      "sha256": "3d2eba0595de6df729cf965f9f17d23f8f4122359f91df7e37bdb6d08325a1da",
+      "zipfile_is_zipfile": true,
+      "eocd": {
+        "offset": 7713437,
+        "fixed_header_bytes": 22,
+        "disk_number": 0,
+        "central_directory_disk": 0,
+        "entries_on_disk": 5,
+        "entries_total": 5,
+        "central_directory_offset": 7713152,
+        "central_directory_bytes": 285,
+        "comment_bytes": 22,
+        "comment_ascii": "TORRENTZIPPED-FF03E2A7"
+      },
+      "testzip_bad_member": null
+    },
+    "duplicate": {
+      "path": "/workspace/scratch/9ccfcf27ee46/project_sources/11-twcup98-4.zip",
+      "bytes": 7713481,
+      "sha256": "3d2eba0595de6df729cf965f9f17d23f8f4122359f91df7e37bdb6d08325a1da",
+      "zipfile_is_zipfile": true,
+      "eocd": {
+        "offset": 7713437,
+        "fixed_header_bytes": 22,
+        "disk_number": 0,
+        "central_directory_disk": 0,
+        "entries_on_disk": 5,
+        "entries_total": 5,
+        "central_directory_offset": 7713152,
+        "central_directory_bytes": 285,
+        "comment_bytes": 22,
+        "comment_ascii": "TORRENTZIPPED-FF03E2A7"
+      },
+      "testzip_bad_member": null
+    }
+  },
+  "byte_comparison": {
+    "old_is_exact_prefix_of_replacement": true,
+    "equal_prefix_bytes": 7667401,
+    "differing_bytes_within_old_length": 0,
+    "replacement_and_duplicate_identical": true,
+    "missing_suffix_bytes": 46080,
+    "missing_suffix_sha256": "568eec5b52f6ae0ac51811c5eced44871ae4ae13502731cd98ab5f4fc788df22"
+  },
+  "missing_suffix_accounting": {
+    "affected_member": "mpr20824.15",
+    "compressed_stream_tail_bytes": 45751,
+    "central_directory_bytes": 285,
+    "eocd_fixed_header_bytes": 22,
+    "archive_comment_bytes": 22,
+    "metadata_total_bytes": 329,
+    "total_bytes": 46080
+  },
+  "old_local_records": [
+    {
+      "filename": "epr20819.24",
+      "local_header_offset": 0,
+      "local_header_and_name_bytes": 41,
+      "compressed_data_offset": 41,
+      "compressed_data_end_exclusive": 289828,
+      "compressed_bytes_declared": 289787,
+      "compressed_bytes_available": 289787,
+      "compressed_bytes_missing": 0,
+      "uncompressed_bytes_declared": 1048576,
+      "uncompressed_bytes_obtained": 1048576,
+      "uncompressed_bytes_unavailable": 0,
+      "flags": 2,
+      "compression_method": 8,
+      "deflate_eof_reached": true,
+      "unused_compressed_bytes": 0,
+      "expected_crc32": "d930dfc8",
+      "obtained_crc32": "d930dfc8",
+      "full_entry_crc_matches": true,
+      "obtained_sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+      "obtained_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+    },
+    {
+      "filename": "mpr20821.12",
+      "local_header_offset": 289828,
+      "local_header_and_name_bytes": 41,
+      "compressed_data_offset": 289869,
+      "compressed_data_end_exclusive": 1658796,
+      "compressed_bytes_declared": 1368927,
+      "compressed_bytes_available": 1368927,
+      "compressed_bytes_missing": 0,
+      "uncompressed_bytes_declared": 4194304,
+      "uncompressed_bytes_obtained": 4194304,
+      "uncompressed_bytes_unavailable": 0,
+      "flags": 2,
+      "compression_method": 8,
+      "deflate_eof_reached": true,
+      "unused_compressed_bytes": 0,
+      "expected_crc32": "2d930d23",
+      "obtained_crc32": "2d930d23",
+      "full_entry_crc_matches": true,
+      "obtained_sha1": "5fcaf4257f3639cb3aa407d2936f616499a09d97",
+      "obtained_sha256": "d18b65bd0a0ed643ecb31b15da70f5ec3f22a9571d7e01f23c97309ce1de3af1"
+    },
+    {
+      "filename": "mpr20822.13",
+      "local_header_offset": 1658796,
+      "local_header_and_name_bytes": 41,
+      "compressed_data_offset": 1658837,
+      "compressed_data_end_exclusive": 3032149,
+      "compressed_bytes_declared": 1373312,
+      "compressed_bytes_available": 1373312,
+      "compressed_bytes_missing": 0,
+      "uncompressed_bytes_declared": 4194304,
+      "uncompressed_bytes_obtained": 4194304,
+      "uncompressed_bytes_unavailable": 0,
+      "flags": 2,
+      "compression_method": 8,
+      "deflate_eof_reached": true,
+      "unused_compressed_bytes": 0,
+      "expected_crc32": "8b33a5e2",
+      "obtained_crc32": "8b33a5e2",
+      "full_entry_crc_matches": true,
+      "obtained_sha1": "d5689ac8aad63509febe9aa4077351be09b2d8d4",
+      "obtained_sha256": "94840806901d44d0d1da5fed36f039238e0503e4d6b4fbc883c59c69c2d72c40"
+    },
+    {
+      "filename": "mpr20823.14",
+      "local_header_offset": 3032149,
+      "local_header_and_name_bytes": 41,
+      "compressed_data_offset": 3032190,
+      "compressed_data_end_exclusive": 5839389,
+      "compressed_bytes_declared": 2807199,
+      "compressed_bytes_available": 2807199,
+      "compressed_bytes_missing": 0,
+      "uncompressed_bytes_declared": 4194304,
+      "uncompressed_bytes_obtained": 4194304,
+      "uncompressed_bytes_unavailable": 0,
+      "flags": 2,
+      "compression_method": 8,
+      "deflate_eof_reached": true,
+      "unused_compressed_bytes": 0,
+      "expected_crc32": "6e6d4e95",
+      "obtained_crc32": "6e6d4e95",
+      "full_entry_crc_matches": true,
+      "obtained_sha1": "c387d03ba27580c62ac0bf780915fdf41552df6f",
+      "obtained_sha256": "b780be75b93172c10eef5a6a8246eaf0cb2c928bcf3fc72d9b4842d88e92048d"
+    },
+    {
+      "filename": "mpr20824.15",
+      "local_header_offset": 5839389,
+      "local_header_and_name_bytes": 41,
+      "compressed_data_offset": 5839430,
+      "compressed_data_end_exclusive": 7713152,
+      "compressed_bytes_declared": 1873722,
+      "compressed_bytes_available": 1827971,
+      "compressed_bytes_missing": 45751,
+      "uncompressed_bytes_declared": 4194304,
+      "uncompressed_bytes_obtained": 3080772,
+      "uncompressed_bytes_unavailable": 1113532,
+      "flags": 2,
+      "compression_method": 8,
+      "deflate_eof_reached": false,
+      "unused_compressed_bytes": 0,
+      "expected_crc32": "4cf18a25",
+      "obtained_crc32": "4ee4e8df",
+      "full_entry_crc_matches": false,
+      "obtained_sha1": "0dc42575e76b3b307d8afe41c1fde8bc88ad2f13",
+      "obtained_sha256": "6608e65c5223b9b49cc628651b9efa3feb14479a7a0f3ddf3bb7e7b8bedb79f2"
+    }
+  ],
+  "replacement_local_records": [
+    {
+      "filename": "epr20819.24",
+      "local_header_offset": 0,
+      "local_header_and_name_bytes": 41,
+      "compressed_data_offset": 41,
+      "compressed_data_end_exclusive": 289828,
+      "compressed_bytes_declared": 289787,
+      "compressed_bytes_available": 289787,
+      "compressed_bytes_missing": 0,
+      "uncompressed_bytes_declared": 1048576,
+      "uncompressed_bytes_obtained": 1048576,
+      "uncompressed_bytes_unavailable": 0,
+      "flags": 2,
+      "compression_method": 8,
+      "deflate_eof_reached": true,
+      "unused_compressed_bytes": 0,
+      "expected_crc32": "d930dfc8",
+      "obtained_crc32": "d930dfc8",
+      "full_entry_crc_matches": true,
+      "obtained_sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+      "obtained_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+    },
+    {
+      "filename": "mpr20821.12",
+      "local_header_offset": 289828,
+      "local_header_and_name_bytes": 41,
+      "compressed_data_offset": 289869,
+      "compressed_data_end_exclusive": 1658796,
+      "compressed_bytes_declared": 1368927,
+      "compressed_bytes_available": 1368927,
+      "compressed_bytes_missing": 0,
+      "uncompressed_bytes_declared": 4194304,
+      "uncompressed_bytes_obtained": 4194304,
+      "uncompressed_bytes_unavailable": 0,
+      "flags": 2,
+      "compression_method": 8,
+      "deflate_eof_reached": true,
+      "unused_compressed_bytes": 0,
+      "expected_crc32": "2d930d23",
+      "obtained_crc32": "2d930d23",
+      "full_entry_crc_matches": true,
+      "obtained_sha1": "5fcaf4257f3639cb3aa407d2936f616499a09d97",
+      "obtained_sha256": "d18b65bd0a0ed643ecb31b15da70f5ec3f22a9571d7e01f23c97309ce1de3af1"
+    },
+    {
+      "filename": "mpr20822.13",
+      "local_header_offset": 1658796,
+      "local_header_and_name_bytes": 41,
+      "compressed_data_offset": 1658837,
+      "compressed_data_end_exclusive": 3032149,
+      "compressed_bytes_declared": 1373312,
+      "compressed_bytes_available": 1373312,
+      "compressed_bytes_missing": 0,
+      "uncompressed_bytes_declared": 4194304,
+      "uncompressed_bytes_obtained": 4194304,
+      "uncompressed_bytes_unavailable": 0,
+      "flags": 2,
+      "compression_method": 8,
+      "deflate_eof_reached": true,
+      "unused_compressed_bytes": 0,
+      "expected_crc32": "8b33a5e2",
+      "obtained_crc32": "8b33a5e2",
+      "full_entry_crc_matches": true,
+      "obtained_sha1": "d5689ac8aad63509febe9aa4077351be09b2d8d4",
+      "obtained_sha256": "94840806901d44d0d1da5fed36f039238e0503e4d6b4fbc883c59c69c2d72c40"
+    },
+    {
+      "filename": "mpr20823.14",
+      "local_header_offset": 3032149,
+      "local_header_and_name_bytes": 41,
+      "compressed_data_offset": 3032190,
+      "compressed_data_end_exclusive": 5839389,
+      "compressed_bytes_declared": 2807199,
+      "compressed_bytes_available": 2807199,
+      "compressed_bytes_missing": 0,
+      "uncompressed_bytes_declared": 4194304,
+      "uncompressed_bytes_obtained": 4194304,
+      "uncompressed_bytes_unavailable": 0,
+      "flags": 2,
+      "compression_method": 8,
+      "deflate_eof_reached": true,
+      "unused_compressed_bytes": 0,
+      "expected_crc32": "6e6d4e95",
+      "obtained_crc32": "6e6d4e95",
+      "full_entry_crc_matches": true,
+      "obtained_sha1": "c387d03ba27580c62ac0bf780915fdf41552df6f",
+      "obtained_sha256": "b780be75b93172c10eef5a6a8246eaf0cb2c928bcf3fc72d9b4842d88e92048d"
+    },
+    {
+      "filename": "mpr20824.15",
+      "local_header_offset": 5839389,
+      "local_header_and_name_bytes": 41,
+      "compressed_data_offset": 5839430,
+      "compressed_data_end_exclusive": 7713152,
+      "compressed_bytes_declared": 1873722,
+      "compressed_bytes_available": 1873722,
+      "compressed_bytes_missing": 0,
+      "uncompressed_bytes_declared": 4194304,
+      "uncompressed_bytes_obtained": 4194304,
+      "uncompressed_bytes_unavailable": 0,
+      "flags": 2,
+      "compression_method": 8,
+      "deflate_eof_reached": true,
+      "unused_compressed_bytes": 0,
+      "expected_crc32": "4cf18a25",
+      "obtained_crc32": "4cf18a25",
+      "full_entry_crc_matches": true,
+      "obtained_sha1": "310961a5f114fea8938a3f514dffd5231e910a5a",
+      "obtained_sha256": "81e8849739119bfb95c0018a3dc99251739a573bd03b86188f6520007a825dfa"
+    }
+  ],
+  "decoded_missing_tail": {
+    "method": "Raw Deflate decompression of only available old input, without flush, zero-fill or inferred bytes; then direct comparison against the replacement's CRC-validated full member",
+    "old_partial_deflate_eof": false,
+    "old_partial_output_bytes": 3080772,
+    "old_partial_output_sha256": "6608e65c5223b9b49cc628651b9efa3feb14479a7a0f3ddf3bb7e7b8bedb79f2",
+    "old_partial_output_matches_full_prefix": true,
+    "missing_uncompressed_bytes": 1113532,
+    "missing_raw_chip_range_half_open": [
+      3080772,
+      4194304
+    ],
+    "missing_raw_chip_range_hex": [
+      "0x2f0244",
+      "0x400000"
+    ],
+    "mapping": {
+      "raw_byte_to_filesystem": "0x00c00000 + (raw_chip_byte_offset XOR 1)",
+      "alignment_note": "Both interval boundaries are even, so byte-pair swapping preserves the interval endpoints",
+      "missing_filesystem_range_half_open": [
+        15663684,
+        16777216
+      ],
+      "missing_filesystem_range_hex": [
+        "0xef0244",
+        "0x1000000"
+      ]
+    },
+    "tail_content": {
+      "sha256": "309ed07840792a2516031462f93eb9822ded36a20c956412983e06a11a5bcafa",
+      "unique_byte_values": 255,
+      "most_common_bytes": [
+        {
+          "hex": "ff",
+          "count": 1048581
+        },
+        {
+          "hex": "01",
+          "count": 8472
+        },
+        {
+          "hex": "02",
+          "count": 1829
+        },
+        {
+          "hex": "a5",
+          "count": 1750
+        },
+        {
+          "hex": "b5",
+          "count": 1547
+        },
+        {
+          "hex": "ba",
+          "count": 1297
+        },
+        {
+          "hex": "06",
+          "count": 1083
+        },
+        {
+          "hex": "0c",
+          "count": 1065
+        },
+        {
+          "hex": "03",
+          "count": 1049
+        },
+        {
+          "hex": "a6",
+          "count": 910
+        }
+      ],
+      "runs_of_equal_bytes": 49765,
+      "longest_run": {
+        "value_hex": "ff",
+        "bytes": 1048576,
+        "chip_start": 3145728,
+        "chip_end_exclusive": 4194304
+      },
+      "mixed_bytes_before_terminal_ff_run": 64956,
+      "mixed_prefix_sha256": "58e0a0850999e148a390c95e71b5b0f0227c7a11fcaf69899035968378dd0288",
+      "terminal_ff_run_bytes": 1048576,
+      "terminal_ff_chip_start": 3145728,
+      "terminal_ff_chip_start_hex": "0x300000"
+    },
+    "catalog_comparison": {
+      "source": "Parsed directly from pair-swapped mpr20821.12 in the replacement ZIP",
+      "directory_bytes_sha256": "914e6fe7ebda2a05fd5915be0efd5235c8d877b0fc59b3a26f2c5e2ac806d799",
+      "records": 235,
+      "bounded_spans": 234,
+      "last_record": {
+        "name": "DUMMY.DAT",
+        "fs_start": 15016136
+      },
+      "last_record_has_known_length": false,
+      "maximum_bounded_span_end": 15016136,
+      "bytes_between_last_record_start_and_missing_range": 647548,
+      "overlap_with_bounded_spans": [],
+      "inference_limit": "No bounded directory asset overlaps the absent decoded suffix. The final DUMMY.DAT entry is unsized; its terminal-marker role and whether post-catalog data is ever accessed are not proven here."
+    },
+    "retrospective_limit": "The complete replacement now proves the old partial decoded prefix matches it. The incomplete old stream alone could not supply the missing bytes, reach Deflate EOF, or pass the full member CRC/SHA1."
+  },
+  "proven": [
+    "The old file is exactly the replacement file with a suffix absent; no earlier byte differs.",
+    "The old file ends inside the fifth member's Deflate payload, before Deflate EOF and before ZIP central-directory metadata.",
+    "The first four old local records are complete and pass their declared CRCs.",
+    "Both replacement files are byte-identical and pass ZIP CRC validation for all five members.",
+    "The fifth complete member contains 4194304 bytes; its complete hashes are recorded below."
+  ],
+  "not_determined": [
+    "Which upload, download, copy, archive-production, synchronization, or storage stage removed or failed to retain the suffix.",
+    "Whether the event was an interruption, deliberate byte limit, storage issue, or another mechanism; no transfer logs or earlier complete old file were supplied.",
+    "A complete ZIP does not itself establish full game correctness or a working Saturn conversion."
+  ],
+  "interpretation": {
+    "compression": "ZIP Deflate compression is valid and lossless when the complete stream and metadata are present. Compression is not the demonstrated defect.",
+    "recovery": "Recovering complete early local records from the old file does not recover the absent suffix or complete fifth ROM. Rebuilding only a central directory cannot restore missing Deflate input.",
+    "benefit": "The replacement restores the actual absent ROM payload plus ZIP metadata, permitting full extraction and validation of the fifth ROM. The absent decoded suffix lies beyond all bounded catalog assets, but includes mixed data before its terminal FF run. Truncation offers no demonstrated benefit; a deliberate smaller asset package would need a separate validated extraction process. The identical second replacement adds no different game content."
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "purpose": "Original-entry boundary probe, not full game startup",
+  "source_epr": {
+    "bytes": 1048576,
+    "crc32": "d930dfc8",
+    "sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+    "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+  },
+  "original_initialized_span": {
+    "raw_begin": 16384,
+    "raw_end_exclusive": 484560,
+    "bytes": 468176,
+    "crc32": "f309dd33",
+    "sha1": "e690f6b850d445e224e8cd9abad881429b0b5ed8",
+    "sha256": "7ef0c45e39b1a5a35b28a76c2ccbd9d65215a5891632cabc42149850c232eeb0"
+  },
+  "program_payload": {
+    "bytes": 468176,
+    "crc32": "4412eb38",
+    "sha1": "7bffa92442313ccbcd1fee2285ddc599f317dd45",
+    "sha256": "2b93ff6dddf90357568e26996e0f4631f38c45d72f26e3a8dabdbe34209e0b95",
+    "fnv1a32": "30e69989"
+  },
+  "transfer_payload": {
+    "bytes": 1284,
+    "crc32": "673e73a3",
+    "sha1": "5e04a8242e034bbf54af8af5020aae70f4f58841",
+    "sha256": "6e71602a4a6cc3ac9b961d8da7640277416fc69cb75e00da95121b837ea9b852",
+    "fnv1a32": "31c4419e"
+  },
+  "patches": [
+    {
+      "raw_offset": 16460,
+      "payload_offset": 76,
+      "runtime_address": 100679756,
+      "kind": "one data-pointer literal",
+      "expected_be32": 100664872,
+      "replacement_be32": 3084540,
+      "original_instructions_unchanged": true,
+      "reason": "Route first unresolved ST-V service through private record-and-stop pointer; retain retail BIOS RAM"
+    }
+  ],
+  "memory_ownership": {
+    "stage": [
+      2097152,
+      2565328
+    ],
+    "transition_page": [
+      3080192,
+      3084288
+    ],
+    "report": [
+      3084288,
+      3084544
+    ],
+    "stack_reserved": [
+      3137536,
+      3141632
+    ],
+    "program_destination": [
+      100679680,
+      101147856
+    ],
+    "original_bss_clear": [
+      101147856,
+      101711872
+    ],
+    "retained_retail_bios": [
+      100663296,
+      100679680
+    ],
+    "original_vdp1_clear": [
+      96468992,
+      97255424
+    ]
+  },
+  "trap_address": 3080704,
+  "terminal_loop_address": 3081472,
+  "expected": {
+    "magic": 1415004723,
+    "phase": 6,
+    "error": 0,
+    "quiesce_flags": 63,
+    "validation_bits": 15,
+    "first_service_slot": 100664872,
+    "original_callsite": 100679726,
+    "captured_pr": 100679730,
+    "captured_r2": 3084540,
+    "captured_r3": 3080704,
+    "captured_r4": 0,
+    "captured_r5": 97255424,
+    "captured_r6": 0,
+    "captured_sp": 3141628,
+    "captured_sr": 241,
+    "captured_sr_note": "Interrupt mask F; original final TST sets T=1",
+    "bss_nonzero_longwords": 0,
+    "vdp_nonzero_longwords": 0,
+    "bios_hashes_equal": true
+  },
+  "no_bios_binary_included": true,
+  "runtime_execution_performed_by_payload_preparation": false
+}

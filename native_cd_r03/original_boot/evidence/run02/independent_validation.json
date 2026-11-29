@@ -1,0 +1,177 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "clean actual emulator exit with unchanged inputs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "audited retail BIOS and no expansion cartridge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "autosave hash matches execution receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen executed disc identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "resident report header",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kernel image identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "entire live resident initialized image",
+      "passed": true,
+      "detail": {
+        "bytes": 5029,
+        "live_sha256": "31ede78dbbd9e714961902e09310076d8e314281887ef92f59722344e68124bd"
+      }
+    },
+    {
+      "name": "original entry and full-copy checksum recorded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retail BIOS preserved before original entry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "private ST-V window address",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all initialized-code patch bytes in live game",
+      "passed": true,
+      "detail": 38
+    },
+    {
+      "name": "expected deliberate unknown-service stop",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original service call return address",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retail-compatible reset actually completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native independent filesystem init reached",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "execution_receipt": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run02/run.json",
+  "build_manifest": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/snapshots/reset_only/payload_manifest.json",
+  "state_sha256": "70c558f07aa4cb37dfb2ac11e4692b2d81a9a0f60d763ee17c13cf700f4befc7",
+  "report": {
+    "magic": 1415007028,
+    "version": 1,
+    "bytes": 808,
+    "phase": 255,
+    "error": 0,
+    "trap_slot": 100664848,
+    "trap_return_pc": 101050244,
+    "trap_call_pc": 101050240,
+    "trap_sr": 0,
+    "trap_sp": 101710452,
+    "trap_gbr": 101710848,
+    "trap_vbr": 100663296,
+    "trap_r4": 4294959611,
+    "trap_r5": 637403296,
+    "trap_r6": 101049970,
+    "trap_r7": 633339904,
+    "trap_r0": 100671068,
+    "trap_r1": 0,
+    "trap_r2": 101051086,
+    "trap_r3": 100665600,
+    "original_entry": 100679680,
+    "reset_enabled": 1,
+    "reset_calls": 1,
+    "reset_result": 0,
+    "config634_enabled": 0,
+    "fs_init_calls": 1,
+    "fs_ready": 1,
+    "ordinary_reads": 0,
+    "protected_reads": 0,
+    "completed_reads": 0,
+    "log_sequence": 0,
+    "last_destination": 0,
+    "last_size": 0,
+    "last_lba": 0,
+    "last_fnv1a32": 0,
+    "last_caller": 0,
+    "preserved_retail_before": 4070992443,
+    "preserved_retail_before_original": 4070992443,
+    "copied_program_fnv1a32": 4173461518,
+    "window_address": 100678912,
+    "window_bytes": 768,
+    "window_seed": 0
+  },
+  "files": [],
+  "machine": {
+    "PC": 100671628,
+    "registers": [
+      255,
+      100671656,
+      101051086,
+      100665600,
+      4294959611,
+      637403296,
+      101049970,
+      633339904,
+      3,
+      100691204,
+      2097152,
+      1,
+      101048504,
+      28,
+      101711024,
+      101710440
+    ]
+  },
+  "extras": {
+    "_twc_stv_call_counts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "_twc_cd_status": [
+      0,
+      0,
+      4055,
+      896,
+      4,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      24576,
+      0,
+      0
+    ]
+  },
+  "scope": "Independent verification of a bounded native original-entry execution. A deliberate service stop does not establish a playable port."
+}

@@ -1,0 +1,123 @@
+{
+  "state": "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen_state/stock_validation/mcs/game.4f570a4dd0cbb30bb617a87f18404e1f.mca",
+  "state_sha256": "e0ac87889bcc27e2bdb2d638c1ce911193cbf2939a72a71786e9718e81a70613",
+  "decompressed_bytes": 4748060,
+  "field": "WorkRAMH",
+  "field_raw_state_offset": "0x37f2f3",
+  "transform": "Swap bytes within each serialized 16-bit word to obtain big-endian Saturn memory",
+  "requested_address": "0x06004000",
+  "physical_address": "0x06004000",
+  "size_bytes": 64,
+  "hex": "e0f0600c400edf11d111e0102100e0012100d115d215d3163232890360162202affa7204d10bd20ce000312289022102affb7104d109d20a312289022102affb",
+  "big_endian_u32": [
+    "0xe0f0600c",
+    "0x400edf11",
+    "0xd111e010",
+    "0x2100e001",
+    "0x2100d115",
+    "0xd215d316",
+    "0x32328903",
+    "0x60162202",
+    "0xaffa7204",
+    "0xd10bd20c",
+    "0xe0003122",
+    "0x89022102",
+    "0xaffb7104",
+    "0xd109d20a",
+    "0x31228902",
+    "0x2102affb"
+  ],
+  "range_sha256": "e5390c204b83630dcda7eede66f2c9ae229647147a4e202458366f717b5b37ae",
+  "sections": [
+    {
+      "name": "MDFNDRIVE_00000000",
+      "bytes": 60,
+      "fields": 3
+    },
+    {
+      "name": "MDFNRINP",
+      "bytes": 220,
+      "fields": 13
+    },
+    {
+      "name": "BIOS_HASH",
+      "bytes": 68,
+      "fields": 2
+    },
+    {
+      "name": "SH2-M",
+      "bytes": 6944,
+      "fields": 97
+    },
+    {
+      "name": "SH2-S",
+      "bytes": 6944,
+      "fields": 97
+    },
+    {
+      "name": "SH2-S-Resume",
+      "bytes": 459,
+      "fields": 21
+    },
+    {
+      "name": "SCU",
+      "bytes": 4835,
+      "fields": 76
+    },
+    {
+      "name": "SMPC",
+      "bytes": 1345,
+      "fields": 57
+    },
+    {
+      "name": "SMPC_P0_Gamepad",
+      "bytes": 14,
+      "fields": 1
+    },
+    {
+      "name": "SMPC_P1_Gamepad",
+      "bytes": 14,
+      "fields": 1
+    },
+    {
+      "name": "CDB",
+      "bytes": 484747,
+      "fields": 127
+    },
+    {
+      "name": "VDP1",
+      "bytes": 1051339,
+      "fields": 103
+    },
+    {
+      "name": "VDP2",
+      "bytes": 530307,
+      "fields": 65
+    },
+    {
+      "name": "VDP2REND",
+      "bytes": 458,
+      "fields": 20
+    },
+    {
+      "name": "SOUND",
+      "bytes": 50,
+      "fields": 2
+    },
+    {
+      "name": "M68K",
+      "bytes": 198,
+      "fields": 11
+    },
+    {
+      "name": "SCSP",
+      "bytes": 529179,
+      "fields": 69
+    },
+    {
+      "name": "MAIN",
+      "bytes": 2130199,
+      "fields": 11
+    }
+  ]
+}

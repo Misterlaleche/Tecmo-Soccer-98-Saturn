@@ -1,0 +1,47 @@
+{
+  "status": "passed",
+  "pad_host_test": "pad protocol/mapping: 12 scenarios passed",
+  "bridge_host_test": "bridge: 128 assertions passed (pad/shadow/credit/start/clock/errors)",
+  "native_text_and_constants_bytes": 2884,
+  "native_owned_bss_bytes": 12,
+  "caller_input_state_bytes": 88,
+  "caller_frame_state_bytes": 48,
+  "combined_bytes_before_link_alignment": 3032,
+  "undefined_symbols": 0,
+  "relocations": 0,
+  "elf_sha256": "f725f1c379b065e0440d6e3cd015e625bf4577718487c3595afb38f557e4ea8e",
+  "sources": [
+    {
+      "path": "native_cd_r03/asset_tools/stv_services/twc_pad.c",
+      "sha256": "2552b2a566ad8e95ec14701191387429905b4d0dc5a7647889ae1c0f873be49e"
+    },
+    {
+      "path": "native_cd_r03/asset_tools/stv_services/twc_pad_hw.c",
+      "sha256": "5375a7aeb990a7173d2973c136abc457d92520bfe4a044b8f5b2a7610673a101"
+    },
+    {
+      "path": "native_cd_r03/asset_tools/stv_services/twc_pad_cpu.s",
+      "sha256": "eff172368e7f5185606a510d53907aa6ea19b7edbeffc721521769f1ebae6fec"
+    },
+    {
+      "path": "native_cd_r03/asset_tools/stv_services/twc_stv_clock.c",
+      "sha256": "c7793d6ec429798a0dc0923f404258b427e8e802af9b0c300e2182a28842499d"
+    },
+    {
+      "path": "native_cd_r03/asset_tools/stv_services/twc_stv_bridge.c",
+      "sha256": "c6e1257f905c4e438f9c13532d9b2c6c65b70c5ad742cf9ac2865d0cba3005ee"
+    },
+    {
+      "path": "native_cd_r03/boot_analysis/native_input/twc_native_input.c",
+      "sha256": "2d82b02436c5847c83b9a6e94d012b0928c9d2a8cebe94de4db06389cfbdef1c"
+    }
+  ],
+  "clock_owner": "TwcStvFrameState.clock_counter; must be shared with640/688",
+  "shadow": "12-byte twc_jamma_mmio_shadow; initFF, update offsets0/2/4/8/10",
+  "limits": [
+    "Native code compiled/linked; this verification does not execute it on Saturn or an emulator.",
+    "Standard digital pads only; direct-port/SMPC coexistence still needs runtime validation.",
+    "Full kernel linking, first-entry wrapper and literal629ac patch are separate integration work.",
+    "Fresh volatile home-console profile; physical arcade/Saturn backup and cabinet output writes are intentionally absent."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "file": "epr-18022.ic2",
+  "actual": {
+    "size_bytes": 65536,
+    "crc32": "0ca70f80",
+    "sha1": "edf5ade72d9fa2f4d5f83f9f89e6cecfadd77f56",
+    "sha256": "111427213e2635b18753cbfb7cc4a0bffdd7c71cedec5cacadb11eec0211afda"
+  },
+  "matches_pinned_mame": true,
+  "role": "Sega VERSUS CITY external billboard control ROM, Z80, not a twcup98 asset chip",
+  "source_url": "https://github.com/mamedev/mame/blob/dc524e15acfddf13d94455a0c59e7a8ae36ee228/src/mame/sega/segabill.cpp",
+  "source_blob_sha": "e3fc9034ccb5187ec13ceeb3ba2a9e64dd4d7dec",
+  "source_lines": {
+    "board_description": 16,
+    "rom_manifest": [
+      135,
+      138
+    ],
+    "cpu_configuration": [
+      149,
+      164
+    ]
+  }
+}

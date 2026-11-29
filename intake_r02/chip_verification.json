@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "purpose": "R02 complete-input intake; no game patch or CD rebuild",
+  "manifest_provenance": {
+    "repository": "mamedev/mame",
+    "commit": "dc524e15acfddf13d94455a0c59e7a8ae36ee228",
+    "commit_timestamp_utc": "2026-11-28T19:47:02Z",
+    "fetched_date_utc": "2026-11-29",
+    "source_path": "src/mame/sega/stv.cpp",
+    "source_blob_sha": "f0995a90e64139c93c03cde1e135cccd91730463",
+    "manifest_lines": [
+      2845,
+      2859
+    ],
+    "url": "https://github.com/mamedev/mame/blob/dc524e15acfddf13d94455a0c59e7a8ae36ee228/src/mame/sega/stv.cpp#L2845-L2859",
+    "source_license": "LGPL-2.1+",
+    "method": "GitHub connector fetch_file; verified pinned commit returns same blob SHA as default branch",
+    "notes": "Manifest is metadata from MAME; hashes validate raw, unswapped individual ROM files."
+  },
+  "archives": [
+    {
+      "path": "project_sources/07-twcup98-2.zip",
+      "hashes": {
+        "size_bytes": 7713481,
+        "crc32": "700fd6ab",
+        "sha1": "85af5def5c6adb4586cc87851e84241c39c2b923",
+        "sha256": "3d2eba0595de6df729cf965f9f17d23f8f4122359f91df7e37bdb6d08325a1da"
+      },
+      "roms": [
+        {
+          "filename": "epr20819.24",
+          "actual": {
+            "size_bytes": 1048576,
+            "crc32": "d930dfc8",
+            "sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+            "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+          },
+          "expected": {
+            "size_bytes": 1048576,
+            "crc32": "d930dfc8",
+            "sha1": "f66cc955181720661a0334fe67fa5750ddf9758b"
+          },
+          "matches_pinned_manifest": true,
+          "zip_crc_checked": true,
+          "compressed_size": 289787,
+          "compressed_payload_start": 41,
+          "compressed_payload_end_exclusive": 289828,
+          "previously_verified_chip_present": true,
+          "identical_to_previously_verified_chip": true
+        },
+        {
+          "filename": "mpr20821.12",
+          "actual": {
+            "size_bytes": 4194304,
+            "crc32": "2d930d23",
+            "sha1": "5fcaf4257f3639cb3aa407d2936f616499a09d97",
+            "sha256": "d18b65bd0a0ed643ecb31b15da70f5ec3f22a9571d7e01f23c97309ce1de3af1"
+          },
+          "expected": {
+            "size_bytes": 4194304,
+            "crc32": "2d930d23",
+            "sha1": "5fcaf4257f3639cb3aa407d2936f616499a09d97"
+          },
+          "matches_pinned_manifest": true,
+          "zip_crc_checked": true,
+          "compressed_size": 1368927,
+          "compressed_payload_start": 289869,
+          "compressed_payload_end_exclusive": 1658796,
+          "previously_verified_chip_present": true,
+          "identical_to_previously_verified_chip": true
+        },
+        {
+          "filename": "mpr20822.13",
+          "actual": {
+            "size_bytes": 4194304,
+            "crc32": "8b33a5e2",
+            "sha1": "d5689ac8aad63509febe9aa4077351be09b2d8d4",
+            "sha256": "94840806901d44d0d1da5fed36f039238e0503e4d6b4fbc883c59c69c2d72c40"
+          },
+          "expected": {
+            "size_bytes": 4194304,
+            "crc32": "8b33a5e2",
+            "sha1": "d5689ac8aad63509febe9aa4077351be09b2d8d4"
+          },
+          "matches_pinned_manifest": true,
+          "zip_crc_checked": true,
+          "compressed_size": 1373312,
+          "compressed_payload_start": 1658837,
+          "compressed_payload_end_exclusive": 3032149,
+          "previously_verified_chip_present": true,
+          "identical_to_previously_verified_chip": true
+        },
+        {
+          "filename": "mpr20823.14",
+          "actual": {
+            "size_bytes": 4194304,
+            "crc32": "6e6d4e95",
+            "sha1": "c387d03ba27580c62ac0bf780915fdf41552df6f",
+            "sha256": "b780be75b93172c10eef5a6a8246eaf0cb2c928bcf3fc72d9b4842d88e92048d"
+          },
+          "expected": {
+            "size_bytes": 4194304,
+            "crc32": "6e6d4e95",
+            "sha1": "c387d03ba27580c62ac0bf780915fdf41552df6f"
+          },
+          "matches_pinned_manifest": true,
+          "zip_crc_checked": true,
+          "compressed_size": 2807199,
+          "compressed_payload_start": 3032190,
+          "compressed_payload_end_exclusive": 5839389,
+          "previously_verified_chip_present": true,
+          "identical_to_previously_verified_chip": true
+        },
+        {
+          "filename": "mpr20824.15",
+          "actual": {
+            "size_bytes": 4194304,
+            "crc32": "4cf18a25",
+            "sha1": "310961a5f114fea8938a3f514dffd5231e910a5a",
+            "sha256": "81e8849739119bfb95c0018a3dc99251739a573bd03b86188f6520007a825dfa"
+          },
+          "expected": {
+            "size_bytes": 4194304,
+            "crc32": "4cf18a25",
+            "sha1": "310961a5f114fea8938a3f514dffd5231e910a5a"
+          },
+          "matches_pinned_manifest": true,
+          "zip_crc_checked": true,
+          "compressed_size": 1873722,
+          "compressed_payload_start": 5839430,
+          "compressed_payload_end_exclusive": 7713152,
+          "previously_verified_chip_present": false,
+          "identical_to_previously_verified_chip": null
+        }
+      ],
+      "zip_central_directory_offset": 7713152,
+      "zip_eocd_offset": 7713437,
+      "all_five_members_pass_size_crc32_sha1": true
+    },
+    {
+      "path": "project_sources/11-twcup98-4.zip",
+      "hashes": {
+        "size_bytes": 7713481,
+        "crc32": "700fd6ab",
+        "sha1": "85af5def5c6adb4586cc87851e84241c39c2b923",
+        "sha256": "3d2eba0595de6df729cf965f9f17d23f8f4122359f91df7e37bdb6d08325a1da"
+      },
+      "roms": [
+        {
+          "filename": "epr20819.24",
+          "actual": {
+            "size_bytes": 1048576,
+            "crc32": "d930dfc8",
+            "sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+            "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+          },
+          "expected": {
+            "size_bytes": 1048576,
+            "crc32": "d930dfc8",
+            "sha1": "f66cc955181720661a0334fe67fa5750ddf9758b"
+          },
+          "matches_pinned_manifest": true,
+          "zip_crc_checked": true,
+          "compressed_size": 289787,
+          "compressed_payload_start": 41,
+          "compressed_payload_end_exclusive": 289828,
+          "previously_verified_chip_present": true,
+          "identical_to_previously_verified_chip": true
+        },
+        {
+          "filename": "mpr20821.12",
+          "actual": {
+            "size_bytes": 4194304,
+            "crc32": "2d930d23",
+            "sha1": "5fcaf4257f3639cb3aa407d2936f616499a09d97",
+            "sha256": "d18b65bd0a0ed643ecb31b15da70f5ec3f22a9571d7e01f23c97309ce1de3af1"
+          },
+          "expected": {
+            "size_bytes": 4194304,
+            "crc32": "2d930d23",
+            "sha1": "5fcaf4257f3639cb3aa407d2936f616499a09d97"
+          },
+          "matches_pinned_manifest": true,
+          "zip_crc_checked": true,
+          "compressed_size": 1368927,
+          "compressed_payload_start": 289869,
+          "compressed_payload_end_exclusive": 1658796,
+          "previously_verified_chip_present": true,
+          "identical_to_previously_verified_chip": true
+        },
+        {
+          "filename": "mpr20822.13",
+          "actual": {
+            "size_bytes": 4194304,
+            "crc32": "8b33a5e2",
+            "sha1": "d5689ac8aad63509febe9aa4077351be09b2d8d4",
+            "sha256": "94840806901d44d0d1da5fed36f039238e0503e4d6b4fbc883c59c69c2d72c40"
+          },
+          "expected": {
+            "size_bytes": 4194304,
+            "crc32": "8b33a5e2",
+            "sha1": "d5689ac8aad63509febe9aa4077351be09b2d8d4"
+          },
+          "matches_pinned_manifest": true,
+          "zip_crc_checked": true,
+          "compressed_size": 1373312,
+          "compressed_payload_start": 1658837,
+          "compressed_payload_end_exclusive": 3032149,
+          "previously_verified_chip_present": true,
+          "identical_to_previously_verified_chip": true
+        },
+        {
+          "filename": "mpr20823.14",
+          "actual": {
+            "size_bytes": 4194304,
+            "crc32": "6e6d4e95",
+            "sha1": "c387d03ba27580c62ac0bf780915fdf41552df6f",
+            "sha256": "b780be75b93172c10eef5a6a8246eaf0cb2c928bcf3fc72d9b4842d88e92048d"
+          },
+          "expected": {
+            "size_bytes": 4194304,
+            "crc32": "6e6d4e95",
+            "sha1": "c387d03ba27580c62ac0bf780915fdf41552df6f"
+          },
+          "matches_pinned_manifest": true,
+          "zip_crc_checked": true,
+          "compressed_size": 2807199,
+          "compressed_payload_start": 3032190,
+          "compressed_payload_end_exclusive": 5839389,
+          "previously_verified_chip_present": true,
+          "identical_to_previously_verified_chip": true
+        },
+        {
+          "filename": "mpr20824.15",
+          "actual": {
+            "size_bytes": 4194304,
+            "crc32": "4cf18a25",
+            "sha1": "310961a5f114fea8938a3f514dffd5231e910a5a",
+            "sha256": "81e8849739119bfb95c0018a3dc99251739a573bd03b86188f6520007a825dfa"
+          },
+          "expected": {
+            "size_bytes": 4194304,
+            "crc32": "4cf18a25",
+            "sha1": "310961a5f114fea8938a3f514dffd5231e910a5a"
+          },
+          "matches_pinned_manifest": true,
+          "zip_crc_checked": true,
+          "compressed_size": 1873722,
+          "compressed_payload_start": 5839430,
+          "compressed_payload_end_exclusive": 7713152,
+          "previously_verified_chip_present": false,
+          "identical_to_previously_verified_chip": null
+        }
+      ],
+      "zip_central_directory_offset": 7713152,
+      "zip_eocd_offset": 7713437,
+      "all_five_members_pass_size_crc32_sha1": true
+    }
+  ],
+  "new_archives_byte_identical": true,
+  "old_archive_comparison": {
+    "old_path": "project_sources/06-twcup98.zip",
+    "old_hashes": {
+      "size_bytes": 7667401,
+      "crc32": "16d8788d",
+      "sha1": "892c554e306291c17870ada011ff2ed0d9e725a3",
+      "sha256": "a187af597c2a5a294565a84c5f1e3a6e0f212b38305eab6eadc210be408ba939"
+    },
+    "new_archive_bytes": 7713481,
+    "additional_bytes_in_complete_archive": 46080,
+    "old_is_exact_byte_prefix_of_complete_archive": true,
+    "physical_or_software_cause_of_previous_truncation": "Not established by file comparison",
+    "old_ends_inside_member": "mpr20824.15",
+    "missing_final_member_compressed_bytes": 45751,
+    "missing_central_directory_and_trailer_bytes": 329,
+    "interpretation": "Old file is the exact beginning of the complete ZIP with its tail absent; no repair or guessed bytes needed once the complete input is available."
+  },
+  "verified_unique_rom_count": 5,
+  "verified_unique_rom_bytes": 17825792,
+  "verified_program_bytes": 1048576,
+  "verified_data_chip_bytes": 16777216,
+  "previous_four_chips_identical": true,
+  "new_complete_chip": "mpr20824.15",
+  "recovered_directory": "intake_r02/recovered",
+  "earlier_reports_or_recovered_files_changed": false,
+  "game_execution_performed": false,
+  "cd_rebuilt": false
+}

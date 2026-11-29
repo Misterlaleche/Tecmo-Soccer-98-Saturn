@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "scope": "Reset-enabled, no game adapters; tested in evidence/run02",
+  "files": [
+    {
+      "path": "game.bin",
+      "bytes": 19192320,
+      "sha256": "b1b9c38c1e8bded51cc7e0c8959ada22236ca14ea112968378bd39b4b3bb8515"
+    },
+    {
+      "path": "game.cue",
+      "bytes": 88,
+      "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+    },
+    {
+      "path": "game.elf",
+      "bytes": 45088,
+      "sha256": "7c479d73044a2b4ae9aa8df595218f0b2cca660d8e5f6bf1930afebfbbdda032"
+    },
+    {
+      "path": "game.ip.bin",
+      "bytes": 6144,
+      "sha256": "7f4a6bd6f6b7739bbf44c0f15b0e55f11ae35088d32c60b2e98d13ca59606d32"
+    },
+    {
+      "path": "build/kernel.elf",
+      "bytes": 6952,
+      "sha256": "81da8b750bcad3d2ad84e7d240c7d5a3324a41d7f0f56b5ecadb294553194708"
+    },
+    {
+      "path": "build/kernel.bin",
+      "bytes": 5029,
+      "sha256": "31ede78dbbd9e714961902e09310076d8e314281887ef92f59722344e68124bd"
+    },
+    {
+      "path": "build/kernel.map",
+      "bytes": 12764,
+      "sha256": "39d2e3aec5d05104921c0dd2c985e6a328b578f2248160f210c463819ac91201"
+    },
+    {
+      "path": "build/transition.elf",
+      "bytes": 516,
+      "sha256": "e5961968194e35477a3af91e7fa2644589a9fedbdb1197e8326684a5bdb26ad4"
+    },
+    {
+      "path": "build/transition.bin",
+      "bytes": 84,
+      "sha256": "ed6919a726e5d4b3220df67ba37becab9ad243f20ff392a61547eb579fdf438a"
+    },
+    {
+      "path": "payload_manifest.json",
+      "bytes": 108969,
+      "sha256": "c79282f464ae41e43c5e281540418806776687b36c843ce6221e0df4ac12f8a4"
+    },
+    {
+      "path": "payload_generated.h",
+      "bytes": 315,
+      "sha256": "85d9692f33084a8dac96cbcf5d3ecd7c1f07d92425c192994f10addabb30e9df"
+    },
+    {
+      "path": "build_report.json",
+      "bytes": 10663,
+      "sha256": "769de7e648fe90866d3ea2af5ffed48c687b5e3111fd1ce5f803faee8eef045a"
+    },
+    {
+      "path": "disc_verification.json",
+      "bytes": 79486,
+      "sha256": "91580a1ad6a33a987eaf33cc65c49c490e5c577e6dd24f77ce655b00e2d251e7"
+    },
+    {
+      "path": "source_inputs.json",
+      "bytes": 2392,
+      "sha256": "3d1d6fe2f442a87cf437a1190f5d6430ec57e76664c0ba45a0f1419700cf7dad"
+    }
+  ]
+}

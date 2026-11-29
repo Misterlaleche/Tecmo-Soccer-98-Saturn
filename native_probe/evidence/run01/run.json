@@ -1,0 +1,78 @@
+{
+  "argv": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+    "-video.driver",
+    "softfb",
+    "-sound",
+    "0",
+    "-autosave",
+    "1",
+    "-ss.region_autodetect",
+    "0",
+    "-ss.region_default",
+    "na",
+    "-ss.bios_na_eu",
+    "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+    "-ss.cart",
+    "none",
+    "-qtrecord",
+    "/workspace/scratch/9ccfcf27ee46/native_probe/evidence/run01/capture.mov",
+    "/workspace/scratch/9ccfcf27ee46/native_probe/game.cue"
+  ],
+  "env_overrides": {
+    "MEDNAFEN_HOME": "/workspace/scratch/9ccfcf27ee46/native_probe/evidence/run01/emulator_state",
+    "SDL_VIDEODRIVER": "dummy",
+    "SDL_AUDIODRIVER": "dummy"
+  },
+  "cue": "/workspace/scratch/9ccfcf27ee46/native_probe/game.cue",
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "exit_code": 0,
+  "end_reason": "SIGINT after 18 seconds",
+  "wall_seconds": 18.116,
+  "log": "/workspace/scratch/9ccfcf27ee46/native_probe/evidence/run01/mednafen.log",
+  "capture_mode": "Actual Mednafen software-framebuffer video; display normalized to 640x480 for inspection",
+  "emulator_limitations": "Emulation evidence, not a real Saturn/MODE hardware test; sound disabled; default data-only CPU cache emulation",
+  "source_movie": {
+    "bytes": 164848647,
+    "sha256": "a90fcff0067795089e4c3ae3386d6ed537b2d445a0126802110a3f0ccfeec1eb",
+    "retained": false
+  },
+  "video_metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "cscd",
+        "width": 10560,
+        "height": 480,
+        "avg_frame_rate": "5305000/88673",
+        "nb_frames": "1061",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "17.734600"
+    }
+  },
+  "frame": {
+    "path": "/workspace/scratch/9ccfcf27ee46/native_probe/evidence/run01/frame.png",
+    "width": 640,
+    "height": 480,
+    "sha256": "b27de76392aea86ef80161778ac8132bd00c3c666184482e3aeb472f7689133e"
+  },
+  "mp4": {
+    "path": "/workspace/scratch/9ccfcf27ee46/native_probe/evidence/run01/capture.mp4",
+    "bytes": 2998893,
+    "sha256": "d721900920d9e2163bfc5daa08a82a8f3e13c99674d2644eadc3f968e20be35a"
+  },
+  "autosaves": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_probe/evidence/run01/emulator_state/mcs/game.3b2a856c5479e8c4116ffdfc6c07ec59.mca",
+      "bytes": 356769,
+      "sha256": "bfd028899d54d1b8d5af90ac57876019aedd4df297fe644197efce82431d031e"
+    }
+  ]
+}

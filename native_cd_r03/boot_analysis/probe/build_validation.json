@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "checks": {
+    "reject_modified_eprom": true,
+    "prepared_payload_matches_verified_source": true,
+    "single_pointer_literal_only": true,
+    "original_first_service_call_unchanged": true,
+    "initialized_span_exact": true,
+    "memory_ownership_disjoint": true,
+    "copy_count_exact": true,
+    "bss_count_exact": true,
+    "video_count_exact": true,
+    "transition_is_big_endian_SH_executable": true,
+    "transition_fixed_layout": true,
+    "manifest_hashes_match_payloads": true,
+    "probe_low_ram_unallocated_by_linker": true,
+    "cue_and_bin_present": true
+  },
+  "all_checks_passed": true,
+  "program_payload": {
+    "bytes": 468176,
+    "crc32": "4412eb38",
+    "sha1": "7bffa92442313ccbcd1fee2285ddc599f317dd45",
+    "sha256": "2b93ff6dddf90357568e26996e0f4631f38c45d72f26e3a8dabdbe34209e0b95"
+  },
+  "transfer_payload": {
+    "bytes": 1284,
+    "crc32": "673e73a3",
+    "sha1": "5e04a8242e034bbf54af8af5020aae70f4f58841",
+    "sha256": "6e71602a4a6cc3ac9b961d8da7640277416fc69cb75e00da95121b837ea9b852"
+  },
+  "game_bin": {
+    "bytes": 997248,
+    "crc32": "95b31a75",
+    "sha1": "e84bee34f69a6eaecbbea2e36db2b4b1b66c4f81",
+    "sha256": "65570be37d401871392a7f134c72eee42e0045c71820d40e33ffb6ae70521b4b"
+  },
+  "game_cue": "FILE \"game.bin\" BINARY\n  TRACK 01 MODE1/2352\n    INDEX 01 00:00:00\n    POSTGAP 00:02:00\n",
+  "runtime_execution_proven_by_this_check": false
+}

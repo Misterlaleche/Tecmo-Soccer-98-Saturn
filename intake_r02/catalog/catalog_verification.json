@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "source_catalog": "cd_analysis/catalog.json",
+  "new_catalog": "intake_r02/catalog/catalog.json",
+  "status": "passed",
+  "old_summary": {
+    "verified_complete": 198,
+    "partially_available": 1,
+    "missing": 35,
+    "terminal_unsized": 1
+  },
+  "new_summary": {
+    "verified_complete": 234,
+    "terminal_unsized": 1
+  },
+  "directory_unchanged": true,
+  "all_235_record_names_and_offsets_unchanged": true,
+  "previous_198_complete_resource_hashes_unchanged": true,
+  "three_known_protected_transactions_unchanged": true,
+  "newly_complete_spans": [
+    {
+      "index": 198,
+      "name": "CEL_EN01.DAT",
+      "fs_start": 12547876,
+      "fs_end_exclusive": 12596620,
+      "directory_span_bytes": 48744,
+      "previous_availability": "partially_available",
+      "sha256": "60228f41bbd32d8a1ff4c2309d36edb6c2e519d4186e0abfca72b2bf7cce2866"
+    },
+    {
+      "index": 199,
+      "name": "CEL_EN02.DAT",
+      "fs_start": 12596620,
+      "fs_end_exclusive": 12653972,
+      "directory_span_bytes": 57352,
+      "previous_availability": "missing",
+      "sha256": "5958a5df768902e6cc19dd42b257e3e246108d49e74c9874380f4c1ffc546ee8"
+    },
+    {
+      "index": 200,
+      "name": "CEL_EN03.DAT",
+      "fs_start": 12653972,
+      "fs_end_exclusive": 12710556,
+      "directory_span_bytes": 56584,
+      "previous_availability": "missing",
+      "sha256": "d0c622e861df4aa00a6aeca53d226d724ec0e08e65f1f1f34e8e92092eba2d47"
+    },
+    {
+      "index": 201,
+      "name": "CEL_EN04.DAT",
+      "fs_start": 12710556,
+      "fs_end_exclusive": 12771140,
+      "directory_span_bytes": 60584,
+      "previous_availability": "missing",
+      "sha256": "7d4bd70a7c32cab3b94b6817063cfbc5f700c9da0aa955c23947e6bf41a07938"
+    },
+    {
+      "index": 202,
+      "name": "CEL_EN05.DAT",
+      "fs_start": 12771140,
+      "fs_end_exclusive": 12826380,
+      "directory_span_bytes": 55240,
+      "previous_availability": "missing",
+      "sha256": "af1b0b71e04866b9db165ae66c991611e64be6fd0f09590937347ddd39151aa7"
+    },
+    {
+      "index": 203,
+      "name": "CEL_EN06.DAT",
+      "fs_start": 12826380,
+      "fs_end_exclusive": 12886708,
+      "directory_span_bytes": 60328,
+      "previous_availability": "missing",
+      "sha256": "35f6eccefab4cb6297196eaeff93bea687e349a60b85e55f276fed4261294272"
+    },
+    {
+      "index": 204,
+      "name": "CEL_EN07.DAT",
+      "fs_start": 12886708,
+      "fs_end_exclusive": 12939068,
+      "directory_span_bytes": 52360,
+      "previous_availability": "missing",
+      "sha256": "26ac3269fb88dfad588905573c82d9125a90622ed238ddcdaa61741aade071aa"
+    },
+    {
+      "index": 205,
+      "name": "CEL_EN08.DAT",
+      "fs_start": 12939068,
+      "fs_end_exclusive": 12997636,
+      "directory_span_bytes": 58568,
+      "previous_availability": "missing",
+      "sha256": "06ba0eba3ddd0ef960db5d86796d713ae4a1b9bf14b08a3adea1fbbc33d189cf"
+    },
+    {
+      "index": 206,
+      "name": "CEL_EN09.DAT",
+      "fs_start": 12997636,
+      "fs_end_exclusive": 13050092,
+      "directory_span_bytes": 52456,
+      "previous_availability": "missing",
+      "sha256": "9dc9ec0f48fc424809e374567734ec1394e7fb4f1ec83aa9afca5a3c108658f9"
+    },
+    {
+      "index": 207,
+      "name": "CEL_EN10.DAT",
+      "fs_start": 13050092,
+      "fs_end_exclusive": 13110164,
+      "directory_span_bytes": 60072,
+      "previous_availability": "missing",
+      "sha256": "aa3ff57a47abda1fe9a6ffd5cd660345ea328a96289a3512515e8aaa67185dd6"
+    },
+    {
+      "index": 208,
+      "name": "CEL_EN11.DAT",
+      "fs_start": 13110164,
+      "fs_end_exclusive": 13170268,
+      "directory_span_bytes": 60104,
+      "previous_availability": "missing",
+      "sha256": "c7db91e4df38d50aa630b36b5ca37bab0e15453a944377f5b7eb67657ae9fc8b"
+    },
+    {
+      "index": 209,
+      "name": "CEL_EN12.DAT",
+      "fs_start": 13170268,
+      "fs_end_exclusive": 13228868,
+      "directory_span_bytes": 58600,
+      "previous_availability": "missing",
+      "sha256": "058b9830521729921fefd59db1646e59aa7bc9f64a380da7f8ebf759c4a8b435"
+    },
+    {
+      "index": 210,
+      "name": "CEL_EN13.DAT",
+      "fs_start": 13228868,
+      "fs_end_exclusive": 13284588,
+      "directory_span_bytes": 55720,
+      "previous_availability": "missing",
+      "sha256": "23e75f18fb79a394a533ac93f781f6db402a53c543b3938dbf2ce5b787ce46ce"
+    },
+    {
+      "index": 211,
+      "name": "CEL_EN14.DAT",
+      "fs_start": 13284588,
+      "fs_end_exclusive": 13340660,
+      "directory_span_bytes": 56072,
+      "previous_availability": "missing",
+      "sha256": "987598ffdc70d53098a77afe088c55b2f802257dd7771a9f08a4f406719e33cd"
+    },
+    {
+      "index": 212,
+      "name": "CEL_EN15.DAT",
+      "fs_start": 13340660,
+      "fs_end_exclusive": 13398972,
+      "directory_span_bytes": 58312,
+      "previous_availability": "missing",
+      "sha256": "8ad24399ba887878ce52a30c4427a4a0f96c187b6251b7e969294c9b3923b99a"
+    },
+    {
+      "index": 213,
+      "name": "CEL_EN17.DAT",
+      "fs_start": 13398972,
+      "fs_end_exclusive": 13456100,
+      "directory_span_bytes": 57128,
+      "previous_availability": "missing",
+      "sha256": "25fd7d650d35bb29130afa527ba62547439b8efbc8b8e0703668793d804dbe43"
+    },
+    {
+      "index": 214,
+      "name": "CEL_EN18.DAT",
+      "fs_start": 13456100,
+      "fs_end_exclusive": 13515084,
+      "directory_span_bytes": 58984,
+      "previous_availability": "missing",
+      "sha256": "37b70fb099476259f4050a1848976dbe64fb1707cc3c543c0c3eda7c3237a08a"
+    },
+    {
+      "index": 215,
+      "name": "TEX_EN00.DAT",
+      "fs_start": 13515084,
+      "fs_end_exclusive": 13594464,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "25deb574861afda41eae400263e99c4406d01b6f3f6654dc2096008208db1ddb"
+    },
+    {
+      "index": 216,
+      "name": "TEX_EN01.DAT",
+      "fs_start": 13594464,
+      "fs_end_exclusive": 13673844,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "cc80d9cab9164b8a970a5a069d65c0a18b17af54787f54696f08f8058f980605"
+    },
+    {
+      "index": 217,
+      "name": "TEX_EN02.DAT",
+      "fs_start": 13673844,
+      "fs_end_exclusive": 13753224,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "069c5a94e22baf44bcb5eefbfb536493a55b21e24174e64fa4301403e461e45d"
+    },
+    {
+      "index": 218,
+      "name": "TEX_EN03.DAT",
+      "fs_start": 13753224,
+      "fs_end_exclusive": 13832604,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "67f7f185dcdef2d274fc067ce9b8637030797428d1fff580ef7f5b889d802b98"
+    },
+    {
+      "index": 219,
+      "name": "TEX_EN04.DAT",
+      "fs_start": 13832604,
+      "fs_end_exclusive": 13911984,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "fd2c32f66afcc355613d14a476178dac0d0e442d20764f7f7e2b5a0d9f39f7c9"
+    },
+    {
+      "index": 220,
+      "name": "TEX_EN05.DAT",
+      "fs_start": 13911984,
+      "fs_end_exclusive": 13991364,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "ad9e6ec8b582c1b45e2d0efdf6efbadf38e4840609dc6011f317318b81e1251a"
+    },
+    {
+      "index": 221,
+      "name": "TEX_EN06.DAT",
+      "fs_start": 13991364,
+      "fs_end_exclusive": 14070744,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "be99d307dfa3f3c62a8f3164436159b05f54fa5e9e5f2b60b6f2db37b870209d"
+    },
+    {
+      "index": 222,
+      "name": "TEX_EN07.DAT",
+      "fs_start": 14070744,
+      "fs_end_exclusive": 14150124,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "bad25d755addae4aa7c1941e917c74c6ae85fcd05a7ff315a9f42d77dfa6a900"
+    },
+    {
+      "index": 223,
+      "name": "TEX_EN08.DAT",
+      "fs_start": 14150124,
+      "fs_end_exclusive": 14229504,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "be0d472fb392e72dc8995ff141c6924164715607cf881de19da38b90db356cf4"
+    },
+    {
+      "index": 224,
+      "name": "TEX_EN09.DAT",
+      "fs_start": 14229504,
+      "fs_end_exclusive": 14308884,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "71a9e54d5027ad28110566a763981186c8073d613262eaa009d211e6a33d9652"
+    },
+    {
+      "index": 225,
+      "name": "TEX_EN10.DAT",
+      "fs_start": 14308884,
+      "fs_end_exclusive": 14388264,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "db26037b49b7aa5044271acdc9529a0e6e2997e9d4a0875f9170d394e0aff8d3"
+    },
+    {
+      "index": 226,
+      "name": "TEX_EN11.DAT",
+      "fs_start": 14388264,
+      "fs_end_exclusive": 14467644,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "22e90714ead7d60f4c3ed4bcd19fbf1b841d886ab2b58cd7c5363ab011a28b8b"
+    },
+    {
+      "index": 227,
+      "name": "TEX_EN12.DAT",
+      "fs_start": 14467644,
+      "fs_end_exclusive": 14547024,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "367768b76ca1ebe5b0e4c2a9eb8dd53ff6ea34af7968b00caecc0fa956635256"
+    },
+    {
+      "index": 228,
+      "name": "TEX_EN13.DAT",
+      "fs_start": 14547024,
+      "fs_end_exclusive": 14626404,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "c88df3431dce40c86c29f9ad57eeaeaed3c6173f89d94f488cd120bbc9daef69"
+    },
+    {
+      "index": 229,
+      "name": "TEX_EN14.DAT",
+      "fs_start": 14626404,
+      "fs_end_exclusive": 14705784,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "05d448402b77a0773f8ee0c5927444d47ce312bf9143b54f10904018daa41218"
+    },
+    {
+      "index": 230,
+      "name": "TEX_EN15.DAT",
+      "fs_start": 14705784,
+      "fs_end_exclusive": 14785164,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "b8eb4fc4b15f1f3a2ef03f0b12c2bb73d0dab439fd013d3272dab241ae514b36"
+    },
+    {
+      "index": 231,
+      "name": "TEX_EN17.DAT",
+      "fs_start": 14785164,
+      "fs_end_exclusive": 14864544,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "0fc4d8e44103fd3fdd33894276754ebca4fd10a2a53eb87421c5766db2f673dc"
+    },
+    {
+      "index": 232,
+      "name": "TEX_EN18.DAT",
+      "fs_start": 14864544,
+      "fs_end_exclusive": 14943924,
+      "directory_span_bytes": 79380,
+      "previous_availability": "missing",
+      "sha256": "0f0171751a404355294e0d117f82effe923340e3e8765712cba207a9cd94b8bf"
+    },
+    {
+      "index": 233,
+      "name": "FBI.DAT",
+      "fs_start": 14943924,
+      "fs_end_exclusive": 15016136,
+      "directory_span_bytes": 72212,
+      "previous_availability": "missing",
+      "sha256": "213fe9a7893cf15f9f8c5ce562d4603a42d25d2ed3b9ee3b26660895ac8acef4"
+    }
+  ],
+  "newly_complete_span_count": 36,
+  "fbi": {
+    "index": 233,
+    "name": "FBI.DAT",
+    "fs_start": 14943924,
+    "fs_end_exclusive": 15016136,
+    "directory_span_bytes": 72212,
+    "availability": "verified_complete",
+    "cpu_order_sha256": "213fe9a7893cf15f9f8c5ce562d4603a42d25d2ed3b9ee3b26660895ac8acef4",
+    "first_16_bytes_hex": "4642492020202020000000108000be5d"
+  },
+  "cel_en01": {
+    "index": 198,
+    "name": "CEL_EN01.DAT",
+    "fs_start": 12547876,
+    "fs_end_exclusive": 12596620,
+    "directory_span_bytes": 48744,
+    "availability": "verified_complete",
+    "cpu_order_sha256": "60228f41bbd32d8a1ff4c2309d36edb6c2e519d4186e0abfca72b2bf7cce2866"
+  },
+  "catalog_record_count": 235,
+  "all_234_bounded_spans_complete": true,
+  "final_unsized_record": "DUMMY.DAT",
+  "full_data_coverage_fs_start": 0,
+  "full_data_coverage_fs_end_exclusive": 16777216,
+  "protected_data_decoded_by_this_audit": false,
+  "game_execution_performed": false,
+  "cd_rebuilt": false,
+  "path_note": "Relative research_hw references inside regenerated metadata originate from cd_analysis/catalog_audit.py; the existing R00 evidence is at project root/research_hw, not intake_r02/research_hw."
+}

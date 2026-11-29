@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "scope": "Native input+game adapters, no backup; tested in evidence/run03",
+  "files": [
+    {
+      "path": "game.bin",
+      "bytes": 19197024,
+      "sha256": "75cb98990d377722038e0ad3c7126d2a836f3e9dac35e38802b4a9a84ae0c651"
+    },
+    {
+      "path": "game.cue",
+      "bytes": 88,
+      "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+    },
+    {
+      "path": "game.elf",
+      "bytes": 45088,
+      "sha256": "8ab0b9477242f7a30268a8248dbac947aade19b0d7089da55c6f7d2c41c3b863"
+    },
+    {
+      "path": "game.ip.bin",
+      "bytes": 6144,
+      "sha256": "7f4a6bd6f6b7739bbf44c0f15b0e55f11ae35088d32c60b2e98d13ca59606d32"
+    },
+    {
+      "path": "build/kernel.elf",
+      "bytes": 11732,
+      "sha256": "aa672df3b1b61bd05681f70653e5772e6635256a4bdf0da3f9f3034c35a65cdd"
+    },
+    {
+      "path": "build/kernel.bin",
+      "bytes": 8404,
+      "sha256": "5fffdd6646f68cf26b4e04a49475682c61c118f39976a75365ced8d3060ab6c2"
+    },
+    {
+      "path": "build/kernel.map",
+      "bytes": 25371,
+      "sha256": "940ece638ef6ce57b2fa9ce17011715099c27cdad29cc5df62f9c60f44f37fc7"
+    },
+    {
+      "path": "build/transition.elf",
+      "bytes": 516,
+      "sha256": "e5961968194e35477a3af91e7fa2644589a9fedbdb1197e8326684a5bdb26ad4"
+    },
+    {
+      "path": "build/transition.bin",
+      "bytes": 84,
+      "sha256": "ed6919a726e5d4b3220df67ba37becab9ad243f20ff392a61547eb579fdf438a"
+    },
+    {
+      "path": "payload_manifest.json",
+      "bytes": 115873,
+      "sha256": "53a8d615916bc04836809090c4c3c4e954b2c0dd258d28b8081babed9a946a06"
+    },
+    {
+      "path": "payload_generated.h",
+      "bytes": 315,
+      "sha256": "3024302050fe01ed8b5d650476db86250e4af58aae20f641103d2b379e3a04cb"
+    },
+    {
+      "path": "build_report.json",
+      "bytes": 22864,
+      "sha256": "3bca4f5275bd57fd7caa618c12b756e1901b0030310421c4c80f80e957813fbe"
+    },
+    {
+      "path": "disc_verification.json",
+      "bytes": 79486,
+      "sha256": "dfea7624fa0343e6c4b8e7e717d9d7c017977e8d242866f8fae3dce95586eaaf"
+    },
+    {
+      "path": "source_inputs.json",
+      "bytes": 6060,
+      "sha256": "797cf94874226431d9818f79963a232a9b83542a2749c48b70dd0738511f04d2"
+    },
+    {
+      "path": "kernel.c",
+      "bytes": 9824,
+      "sha256": "a578ff4c5fbc810dd62e4640c28d3b5deb07520fd8f4b83b5d3cce8ad8d6cd47"
+    },
+    {
+      "path": "kernel.h",
+      "bytes": 2370,
+      "sha256": "91b0f8ea27c77703f345fa573fbea1ff3b846a04387fb45fbde923b3ddea919a"
+    },
+    {
+      "path": "kernel.ld",
+      "bytes": 1126,
+      "sha256": "4eb396c14d294b80478f53b671c05f93179fcff9440654bedf5212bf445fdbd2"
+    },
+    {
+      "path": "trap_stubs.s",
+      "bytes": 2705,
+      "sha256": "a3623a061889393940f5661125295562bf4a3a6682661482d00380bec855ce57"
+    },
+    {
+      "path": "build_original.py",
+      "bytes": 5844,
+      "sha256": "d3d5b33946fb0f7cf1b033b98c0955c3c820077cf929c4fa8eacfda50d5c2351"
+    },
+    {
+      "path": "prepare_payload.py",
+      "bytes": 17092,
+      "sha256": "10b8116c922a623e6c4c3ad652ea5769f671cab72fea51b8d3bdb591a41fa2bc"
+    },
+    {
+      "path": "report_schema.json",
+      "bytes": 9749,
+      "sha256": "5b9225f31dce497203f373900666b03a1645853701b583c4fea278d082e24c7e"
+    }
+  ]
+}

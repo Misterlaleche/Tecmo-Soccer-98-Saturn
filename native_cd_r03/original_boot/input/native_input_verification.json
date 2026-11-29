@@ -1,0 +1,112 @@
+{
+  "host_contract": {
+    "status": "passed",
+    "checks": 362,
+    "state_bytes": 88,
+    "cpu_execution": false
+  },
+  "sh2_compile_succeeded": true,
+  "sh2_text_bytes": 1626,
+  "sh2_const_bytes": 26,
+  "caller_owned_state_bytes": 88,
+  "undefined_external_symbols": [],
+  "object_sha256": "34fd8cc7c2d6669b60daddbb85c9842c9f98e687a6b3b393e99aba3f4ed3aeaf",
+  "source_sha256": "2d82b02436c5847c83b9a6e94d012b0928c9d2a8cebe94de4db06389cfbdef1c",
+  "compile_command": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+    "-m2",
+    "-mb",
+    "-Os",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fomit-frame-pointer",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-c",
+    "twc_native_input.c",
+    "-o",
+    "build/twc_native_input.o"
+  ],
+  "sections": [
+    {
+      "name": ".text",
+      "bytes": 0,
+      "flags": 6
+    },
+    {
+      "name": ".data",
+      "bytes": 0,
+      "flags": 3
+    },
+    {
+      "name": ".bss",
+      "bytes": 0,
+      "flags": 3
+    },
+    {
+      "name": ".text.get16",
+      "bytes": 20,
+      "flags": 6
+    },
+    {
+      "name": ".text.get32",
+      "bytes": 48,
+      "flags": 6
+    },
+    {
+      "name": ".text.validate",
+      "bytes": 216,
+      "flags": 6
+    },
+    {
+      "name": ".text.sat_inc",
+      "bytes": 14,
+      "flags": 6
+    },
+    {
+      "name": ".text.record",
+      "bytes": 108,
+      "flags": 6
+    },
+    {
+      "name": ".text.twc_input_poll",
+      "bytes": 372,
+      "flags": 6
+    },
+    {
+      "name": ".text.twc_credit_tick",
+      "bytes": 320,
+      "flags": 6
+    },
+    {
+      "name": ".text.twc_state_publish",
+      "bytes": 96,
+      "flags": 6
+    },
+    {
+      "name": ".text.twc_input_init",
+      "bytes": 232,
+      "flags": 6
+    },
+    {
+      "name": ".text.twc_start_consume",
+      "bytes": 200,
+      "flags": 6
+    },
+    {
+      "name": ".rodata.game_profile.1011",
+      "bytes": 10,
+      "flags": 2
+    },
+    {
+      "name": ".rodata.system_config.1010",
+      "bytes": 16,
+      "flags": 2
+    }
+  ],
+  "actual_saturn_or_sh2_execution_performed": false,
+  "scope": "Fresh two-player, shared one-coin-one-credit profile. Private accounting and explicit unsupported-state errors."
+}

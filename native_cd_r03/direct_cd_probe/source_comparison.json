@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "comparisons": [
+    {
+      "destination": "main.c",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": false
+    },
+    {
+      "destination": "twc_import.c",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "twc_import.h",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "twc_runtime.h",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "twc_import_shims.s",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "import_blob_constants.h",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "import_manifest.json",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "report_schema.json",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "prepare_importers.py",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "makefile",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": false
+    },
+    {
+      "destination": "cd/PALIMP.BIN",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "cd/TEXIMP.BIN",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "cd/TECMO.DAT",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "cd/TITLE_W.BIN",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "cd/ABS.TXT",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "cd/BIB.TXT",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "cd/CPY.TXT",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "backend/twc_cd.h",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "backend/twc_cd_internal.h",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "backend/twc_cd_reader.c",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "backend/twc_cd_hw.c",
+      "original_source_still_unchanged": true,
+      "copy_still_identical": true
+    },
+    {
+      "destination": "backend/upstream/LICENSE",
+      "original_source_still_unchanged": false,
+      "copy_still_identical": true
+    }
+  ],
+  "all_baseline_runtime_sources_unchanged": true,
+  "all_backend_c_and_headers_unchanged": true,
+  "noncode_source_note": "Upstream LICENSE source lost one trailing blank line after copying; the retained MIT license text and attribution are identical."
+}

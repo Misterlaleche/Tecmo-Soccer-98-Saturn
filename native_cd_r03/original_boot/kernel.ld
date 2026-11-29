@@ -1,0 +1,39 @@
+OUTPUT_FORMAT("elf32-sh")
+OUTPUT_ARCH(sh)
+ENTRY(_twc_kernel_boot)
+SECTIONS {
+  . = 0x06000d00;
+  _kernel_start = .;
+  .text : {
+    KEEP(*(.text.entry))
+    KEEP(*(.text.twc_fs_init))
+    KEEP(*(.text.twc_fs_read))
+    KEEP(*(.text.twc_fs_read_protected))
+    KEEP(*(.text.twc_load_acct_table))
+    KEEP(*(.text.twc_load_capa_table))
+    KEEP(*(.text.twc_sound_port_bridge))
+    *(.text.stv_wrappers)
+    *(.text.twc_stv_leaves)
+    *(.text.twc_stv_config)
+    *(.text*)
+    *(.rodata*)
+  }
+  . = ALIGN(4);
+  .data : { *(.data*) }
+  . = ALIGN(4);
+  _kernel_binary_end = .;
+  .bss (NOLOAD) : {
+    _kernel_bss_start = .;
+    *(.bss.report)
+    *(.bss*) *(COMMON)
+    . = ALIGN(4);
+    _kernel_bss_end = .;
+  }
+  _kernel_end = .;
+  _twc_stv_window = 0x06003d00;
+  /DISCARD/ : { *(.comment*) *(.note*) *(.eh_frame*) }
+}
+ASSERT(_twc_kernel_boot == 0x06000d00, "Kernel entry moved")
+ASSERT(_kernel_start >= 0x06000d00, "Kernel overwrites retained retail BIOS")
+ASSERT(_kernel_end <= 0x06003d00, "Resident code/data/scratch overlaps private STV window")
+ASSERT(_twc_stv_window + 0x300 == 0x06004000, "Incorrect private window end")

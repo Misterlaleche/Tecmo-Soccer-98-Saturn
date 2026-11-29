@@ -1,0 +1,261 @@
+{
+  "schema": 1,
+  "symbol": "_twc_cd_smoke",
+  "address": "0x0600f410",
+  "bytes": 176,
+  "byte_order": "big-endian native SH2",
+  "fields": [
+    {
+      "name": "magic",
+      "offset": 0,
+      "bytes": 4
+    },
+    {
+      "name": "version",
+      "offset": 4,
+      "bytes": 4
+    },
+    {
+      "name": "bytes",
+      "offset": 8,
+      "bytes": 4
+    },
+    {
+      "name": "phase",
+      "offset": 12,
+      "bytes": 4
+    },
+    {
+      "name": "attempts",
+      "offset": 16,
+      "bytes": 4
+    },
+    {
+      "name": "error",
+      "offset": 20,
+      "bytes": 4
+    },
+    {
+      "name": "started_frame",
+      "offset": 24,
+      "bytes": 4
+    },
+    {
+      "name": "finished_frame",
+      "offset": 28,
+      "bytes": 4
+    },
+    {
+      "name": "takeover_started",
+      "offset": 32,
+      "bytes": 4
+    },
+    {
+      "name": "init_result",
+      "offset": 36,
+      "bytes": 4
+    },
+    {
+      "name": "find_result",
+      "offset": 40,
+      "bytes": 4
+    },
+    {
+      "name": "read_result",
+      "offset": 44,
+      "bytes": 4
+    },
+    {
+      "name": "file_lba",
+      "offset": 48,
+      "bytes": 4
+    },
+    {
+      "name": "file_bytes",
+      "offset": 52,
+      "bytes": 4
+    },
+    {
+      "name": "required_bytes",
+      "offset": 56,
+      "bytes": 4
+    },
+    {
+      "name": "expected_fnv1a32",
+      "offset": 60,
+      "bytes": 4
+    },
+    {
+      "name": "actual_fnv1a32",
+      "offset": 64,
+      "bytes": 4
+    },
+    {
+      "name": "allocation_base",
+      "offset": 68,
+      "bytes": 4
+    },
+    {
+      "name": "payload_address",
+      "offset": 72,
+      "bytes": 4
+    },
+    {
+      "name": "allocation_bytes",
+      "offset": 76,
+      "bytes": 4
+    },
+    {
+      "name": "capacity",
+      "offset": 80,
+      "bytes": 4
+    },
+    {
+      "name": "guard_before_a",
+      "offset": 84,
+      "bytes": 4
+    },
+    {
+      "name": "guard_before_b",
+      "offset": 88,
+      "bytes": 4
+    },
+    {
+      "name": "guard_after_a",
+      "offset": 92,
+      "bytes": 4
+    },
+    {
+      "name": "guard_after_b",
+      "offset": 96,
+      "bytes": 4
+    },
+    {
+      "name": "guards_intact",
+      "offset": 100,
+      "bytes": 4
+    },
+    {
+      "name": "buffer_released",
+      "offset": 104,
+      "bytes": 4
+    },
+    {
+      "name": "passed",
+      "offset": 108,
+      "bytes": 4
+    },
+    {
+      "name": "sdk_cd_files_at_takeover",
+      "offset": 112,
+      "bytes": 4
+    },
+    {
+      "name": "sdk_cd_bytes_at_takeover",
+      "offset": 116,
+      "bytes": 4
+    },
+    {
+      "name": "backend.code",
+      "offset": 120,
+      "bytes": 4
+    },
+    {
+      "name": "backend.last_lba",
+      "offset": 124,
+      "bytes": 4
+    },
+    {
+      "name": "backend.hirq",
+      "offset": 128,
+      "bytes": 4
+    },
+    {
+      "name": "backend.response",
+      "offset": 132,
+      "bytes": 4
+    },
+    {
+      "name": "backend.commands",
+      "offset": 136,
+      "bytes": 4
+    },
+    {
+      "name": "backend.sectors_read",
+      "offset": 140,
+      "bytes": 4
+    },
+    {
+      "name": "backend.batches",
+      "offset": 144,
+      "bytes": 4
+    },
+    {
+      "name": "backend.fifo_bytes",
+      "offset": 148,
+      "bytes": 4
+    },
+    {
+      "name": "backend.bytes_copied",
+      "offset": 152,
+      "bytes": 4
+    },
+    {
+      "name": "backend.display_off_paces",
+      "offset": 156,
+      "bytes": 4
+    },
+    {
+      "name": "backend.read_calls",
+      "offset": 160,
+      "bytes": 4
+    },
+    {
+      "name": "backend.last_command",
+      "offset": 164,
+      "bytes": 4
+    },
+    {
+      "name": "backend.requested_bytes",
+      "offset": 168,
+      "bytes": 4
+    },
+    {
+      "name": "backend.capacity",
+      "offset": 172,
+      "bytes": 4
+    }
+  ],
+  "expected_final": {
+    "magic": 1413694259,
+    "version": 1,
+    "bytes": 176,
+    "phase": 6,
+    "attempts": 1,
+    "error": 0,
+    "takeover_started": 1,
+    "init_result": 0,
+    "find_result": 0,
+    "read_result": 0,
+    "file_bytes": 315936,
+    "required_bytes": 315936,
+    "expected_fnv1a32": 1884904413,
+    "actual_fnv1a32": 1884904413,
+    "allocation_bytes": 315952,
+    "capacity": 315936,
+    "guard_before_a": 1952675635,
+    "guard_before_b": 2781043260,
+    "guard_after_a": 2781043260,
+    "guard_after_b": 1952675635,
+    "guards_intact": 1,
+    "buffer_released": 1,
+    "passed": 1,
+    "sdk_cd_files_at_takeover": 4,
+    "backend.code": 0,
+    "backend.bytes_copied": 315936,
+    "backend.read_calls": 1,
+    "backend.requested_bytes": 315936,
+    "backend.capacity": 315936
+  },
+  "note": "Predeclared native read criteria, not a hardware/emulator result. Use linked symbol address if source is rebuilt."
+}

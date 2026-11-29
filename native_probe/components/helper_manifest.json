@@ -1,0 +1,60 @@
+{
+  "schema": "twc98-native-helper-manifest-v1",
+  "purpose": "Bounded original SH2 helper diagnostic; not complete game startup",
+  "epr": {
+    "name": "epr20819.24",
+    "bytes": 1048576,
+    "sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+    "crc32": "d930dfc8"
+  },
+  "helpers": [
+    {
+      "filename": "MATINIT.BIN",
+      "original_entry": "0x0605a670",
+      "epr_begin": "0x5a670",
+      "epr_end_exclusive": "0x5a70c",
+      "bytes": 156,
+      "sha256": "00f33f08523a487a4ef4b03d4e84500452c18d23ba6824e8ffe82fb8da55617a",
+      "fnv1a32": "23e7bfa6",
+      "crc32": "81cd436d",
+      "alignment_bytes": 4,
+      "entry_offset": 0,
+      "executable_path_ranges_half_open": [["0x00", "0x0a"], ["0x26", "0x48"]],
+      "pc_relative_destination_offset": "0x6c",
+      "writable_matrix_range_half_open": ["0x6c", "0x9c"],
+      "gbr_writes": [{"offset": "0x1c", "bytes": 4}, {"offset": "0x20", "bytes": 1}],
+      "clobbered_registers": ["r0", "r1", "r2"],
+      "return_r0": "0x00000001",
+      "relocation_patches": [],
+      "external_calls": [],
+      "hardware_register_accesses": []
+    },
+    {
+      "filename": "FLAGSET.BIN",
+      "original_entry": "0x0605ac54",
+      "epr_begin": "0x5ac54",
+      "epr_end_exclusive": "0x5ac6e",
+      "bytes": 26,
+      "sha256": "e321c0d89319c62d7580b3a535a592183761f374af54ca8b769246e385169cf7",
+      "fnv1a32": "afc344a6",
+      "crc32": "7c7aba4d",
+      "alignment_bytes": 4,
+      "entry_offset": 0,
+      "executable_path_ranges_half_open": [["0x00", "0x0a"]],
+      "literal_range_half_open": ["0x18", "0x1a"],
+      "gbr_read_write": {"offset": "0xc0", "bytes": 2, "operation": "word |= 0x8000"},
+      "clobbered_registers": ["r0", "r1"],
+      "return_r0": "sign-extended output word",
+      "relocation_patches": [],
+      "external_calls": [],
+      "hardware_register_accesses": [],
+      "excluded_adjacent_entry": "0x0605ac5e (also writes VDP2 TVMD)"
+    }
+  ],
+  "workspace": {"bytes": 536, "alignment_bytes": 4, "allocation": "compiler-owned static BSS", "scratch_bytes": 256, "guard_regions": 6, "bytes_per_guard": 16},
+  "reference": {
+    "repository": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98",
+    "commit": "317383cfd3efc4e1f094748629948fe392bafbf8",
+    "entry_seed_source": "native-port/aot-entries.json"
+  }
+}

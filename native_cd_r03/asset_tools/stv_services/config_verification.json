@@ -1,0 +1,27 @@
+{
+  "status": "passed",
+  "check_count": 9,
+  "checks": [
+    "supplied BIOS length and SHA-1",
+    "BIOS dynamic table binds slot634 to ROM4dc0",
+    "all24 instructions and both relocated state literals",
+    "changed instruction at+0xe rejected",
+    "changed instruction at+0x1c rejected",
+    "changed instruction at+0x2e rejected",
+    "all256 byte indices keep eight source bytes within private window",
+    "freestanding final ELF has no undefined symbols or relocations",
+    "56 executable bytes including two address literals"
+  ],
+  "slot": "0x06000634",
+  "bios_cpu_rom_entry": "0x4dc0",
+  "bios_raw_sha1": "eff0f54c70bce05ff3a289bf30b1027e1c8cd117",
+  "original_instruction_sha256": "cb0abb37eec4c87bd7f01d3765abea23592d23d6c711dae9a79a48a27601e2e5",
+  "elf_sha256": "5ae49e11cbc3a38a0b6fc5243515654a7f400e0561703e5cbf687828652aa4bf",
+  "text_bytes": 56,
+  "initial_state_supplied": false,
+  "contract": "R4=destination; ascending byte copy8 from private+0x19e+sign_extend8(10*B(private+0x50)); preserves R0.",
+  "limits": [
+    "Structural instruction equivalence only, no hardware execution.",
+    "Caller must provide writable destination and valid profile state."
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "argv": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+    "-video.driver",
+    "softfb",
+    "-sound",
+    "0",
+    "-autosave",
+    "1",
+    "-ss.region_autodetect",
+    "0",
+    "-ss.region_default",
+    "na",
+    "-ss.bios_na_eu",
+    "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+    "-ss.cart",
+    "none",
+    "-qtrecord",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/probe/evidence/run01/capture.mov",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/probe/game.cue"
+  ],
+  "env_overrides": {
+    "MEDNAFEN_HOME": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/probe/evidence/run01/emulator_state",
+    "SDL_VIDEODRIVER": "dummy",
+    "SDL_AUDIODRIVER": "dummy"
+  },
+  "cue": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/probe/game.cue",
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "input_images_before_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/probe/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 997248,
+      "sha256": "10396ac2e0f8b7f3b1b332e10cb168f8bf6e88cc905748c64dafbb0f3e9e588f"
+    },
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/probe/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 868352,
+      "sha256": "0cde30334cabe6b39a7887794e9a83e9ae95d4d7c3d6a7a96039551ae16312ba"
+    }
+  ],
+  "input_images_after_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/probe/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 997248,
+      "sha256": "10396ac2e0f8b7f3b1b332e10cb168f8bf6e88cc905748c64dafbb0f3e9e588f"
+    },
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/probe/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 868352,
+      "sha256": "0cde30334cabe6b39a7887794e9a83e9ae95d4d7c3d6a7a96039551ae16312ba"
+    }
+  ],
+  "inputs_unchanged_during_run": true,
+  "exit_code": 0,
+  "end_reason": "SIGINT after 25 seconds",
+  "wall_seconds": 25.123,
+  "log": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/probe/evidence/run01/mednafen.log",
+  "capture_mode": "Actual Mednafen software-framebuffer video; display normalized to 640x480 for inspection",
+  "emulator_limitations": "Emulation evidence, not a real Saturn/MODE hardware test; sound disabled; default data-only CPU cache emulation",
+  "source_movie": {
+    "bytes": 199486975,
+    "sha256": "b92f105b695217fea271b434fd4005700762e8b2639940df6da2fcfb625eba72",
+    "retained": false
+  },
+  "video_metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "cscd",
+        "width": 10560,
+        "height": 480,
+        "avg_frame_rate": "14820000/247717",
+        "nb_frames": "1482",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "24.771700"
+    }
+  },
+  "frame": {
+    "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/probe/evidence/run01/frame.png",
+    "width": 640,
+    "height": 480,
+    "sha256": "a03e2301bf9cda2e394d55b7774c8145789b1d3fc67142c71a8eec41b9ab3ad4"
+  },
+  "mp4": {
+    "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/probe/evidence/run01/capture.mp4",
+    "bytes": 3027055,
+    "sha256": "f70874c4866865def31eae51502101af08ef6eed1539ec959090b2379eac9772"
+  },
+  "autosaves": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/probe/evidence/run01/emulator_state/mcs/game.21d6d5d9eb73d1edf109a56e98aed7eb.mca",
+      "bytes": 581835,
+      "sha256": "4018f389ad50f3ddd35468ca2b4626802bc13c78d4ec7c0c37f37bb1d59cb6a3"
+    }
+  ]
+}

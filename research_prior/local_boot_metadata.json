@@ -1,0 +1,37 @@
+{
+  "status": "read_only_metadata_check_passed",
+  "full_game_zip_valid": false,
+  "does_not_certify_full_rom_set": true,
+  "epr": {
+    "member": "epr20819.24",
+    "compressed_data_offset": 41,
+    "compressed_bytes": 289787,
+    "size": 1048576,
+    "sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+    "crc32": "d930dfc8",
+    "program_copy": {
+      "epr_begin": "0x4000",
+      "epr_end_exclusive": "0xfc000",
+      "bytes": 1015808,
+      "sha256": "46fdfae6dc62ddada276969ad72b23f46c607549311b30f1f4c610cec69c79ca"
+    },
+    "stack_literal_at_0x06064e7c": "0x060ffb00",
+    "pure_helper_regions_sha256": {
+      "0x0605a670_to_0x0605a6b8_exclusive": "957666ff61dee1a832a86dbec5e6ecce62e96acc133d4f20f7d7bc603cfee83e",
+      "0x0605ac54_to_0x0605ac6e_exclusive": "e321c0d89319c62d7580b3a535a592183761f374af54ca8b769246e385169cf7"
+    }
+  },
+  "bios": {
+    "member": "epr-20091.ic8",
+    "size": 524288,
+    "raw_sha1": "eff0f54c70bce05ff3a289bf30b1027e1c8cd117",
+    "raw_sha256": "ac778ec04aaa4df296d30743536da3de31281f8ae5c94d7be433dcc84e25d85b",
+    "word_swapped_sha256": "9163bd0f1727b390c9859dc033454f1ffd56528578d89f27381a3b9421bd8fd1"
+  },
+  "not_verified": [
+    "Complete cartridge data (game ZIP is truncated)",
+    "Resident 16KiB state reconstruction",
+    "Execution of either helper or full game on Saturn hardware",
+    "Any protection transaction output"
+  ]
+}

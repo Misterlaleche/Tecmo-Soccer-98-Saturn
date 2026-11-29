@@ -1,0 +1,355 @@
+{
+  "schema": "tecmo98-prior-art-audit-v1",
+  "research_date_utc": "2026-11-29",
+  "purpose": "Evidence for native Tecmo World Cup 98 on Saturn; no runtime or release validation claimed.",
+  "saroo_stv": {
+    "repository": "https://github.com/romjapan/saroo-stv",
+    "commit": "511b601aa40937c49671a27eb7eef3ab28e96ab7",
+    "commit_author_date": "2026-10-30T17:35:24Z",
+    "license": "MIT",
+    "inspected": [
+      "README.md",
+      "saroo-mcu/README.md",
+      "games/bakubaku.json",
+      "games/introdon.json",
+      "hle/README.md",
+      "tools/build_manual_candidate.py",
+      "tools/build_hle_ram.py",
+      "tools/build_mpr_diag.py",
+      "tools/build_boot_diag.py",
+      "runtime/saroo_rom.c",
+      "runtime/cart_cd.c"
+    ],
+    "author_reports_hardware_games": [
+      "bakubaku",
+      "introdon"
+    ],
+    "tecmo_support_in_checked_tree": false,
+    "generic_descriptor_only_port": false,
+    "constraints": [
+      "build_boot_diag.py hardcodes Baku fpr17969.13 and SHA1.",
+      "build_mpr_diag.py requires four 4MiB MPR banks and has Baku-specific sound, input, video and startup guards/patches.",
+      "build_manual_candidate.py explicitly branches to an Introdon-specific builder.",
+      "Current documented hardware path needs HW1.3+ with AA24, FPGA06, and patched v0.9 mcuapp.bin; original FPGA unchanged.",
+      "Current HLE build still requires external ST-V BIOS validation and factory/credit tables.",
+      "bakubaku.json includes stale no-AA24 relocation metadata which conflicts with current README/runtime."
+    ],
+    "memory": {
+      "resident_data_bytes": 16777216,
+      "guest_start": "0x02400000",
+      "guest_end_inclusive": "0x033fffff",
+      "sdram_offset": "0x00400000",
+      "tecmo_capacity_inference": "Same four-bank data span is promising only; does not prove boot/protection compatibility."
+    },
+    "upstream_claim_verification": "README/source inspected; no Saturn hardware execution performed."
+  },
+  "windows_recomp": {
+    "repository": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98",
+    "commit": "317383cfd3efc4e1f094748629948fe392bafbf8",
+    "commit_author_date": "2026-11-02T20:04:10Z",
+    "target": "Windows x64 static C++ translation with host-side device services; not native Saturn.",
+    "inspection_progress": "Expanded from README-only to specific source audit listed below.",
+    "runtime_execution_tested": false,
+    "release_binaries_downloaded": false,
+    "proprietary_upstream_firmware_downloaded": false,
+    "code_license": "MIT for original implementation; 315-5881 adaptation BSD-3-Clause; firmware/game data excluded.",
+    "sources": [
+      {
+        "path": "BUILDING.md",
+        "blob_sha": "09aeab97580b8de68eb68e2e1c74f20cb5758d0f",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/BUILDING.md",
+        "inspection": "source_read"
+      },
+      {
+        "path": "NOTICE.md",
+        "blob_sha": "0c51142bcbdd00c890357f5bac8140cfb04b0d82",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/NOTICE.md",
+        "inspection": "source_read"
+      },
+      {
+        "path": "firmware/NOTICE.md",
+        "blob_sha": "cea4d9b2ae56511214df108e1769c565297f327f",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/firmware/NOTICE.md",
+        "inspection": "source_read"
+      },
+      {
+        "path": "tools/prepare_inputs.py",
+        "blob_sha": "ca662f58d520b4288b3cd75cb11b7bf808bdda22",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/tools/prepare_inputs.py",
+        "inspection": "source_read"
+      },
+      {
+        "path": "tools/export_aot.ps1",
+        "blob_sha": "cd24f4f4e0e79231d4c331e951d875b002f7d049",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/tools/export_aot.ps1",
+        "inspection": "source_read"
+      },
+      {
+        "path": "native-port/aot-entries.json",
+        "blob_sha": "c7418130224d84e614b23068693d4eb9ef63179b",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/native-port/aot-entries.json",
+        "inspection": "source_read"
+      },
+      {
+        "path": "scripts/ExportNativeBlocks.java",
+        "blob_sha": "09b9b4d9d37c23f9da6a686d349f1b69142a2e81",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/scripts/ExportNativeBlocks.java",
+        "inspection": "source_read"
+      },
+      {
+        "path": "native-port/src/image_loader.cpp",
+        "blob_sha": "175dc21e8f4bd8e7cbf62fd1658ee1f1bbc1917d",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/native-port/src/image_loader.cpp",
+        "inspection": "source_read"
+      },
+      {
+        "path": "native-port/src/boot.cpp",
+        "blob_sha": "cd485788afcc320ef3578305ac9a9e5487af2730",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/native-port/src/boot.cpp",
+        "inspection": "source_read"
+      },
+      {
+        "path": "native-port/src/native_session.cpp",
+        "blob_sha": "774701457b2bd44baa923d93fd33dacff075bc8e",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/native-port/src/native_session.cpp",
+        "inspection": "source_read"
+      },
+      {
+        "path": "native-port/src/native_session.hpp",
+        "blob_sha": "f792ba4c536f17a9e35c33d865a75ef3fa3dfd2d",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/native-port/src/native_session.hpp",
+        "inspection": "source_read"
+      },
+      {
+        "path": "native-port/src/platform.cpp",
+        "blob_sha": "015bf5a56f9cf4a00602b44891cf915d9b1e9c0f",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/native-port/src/platform.cpp",
+        "inspection": "source_read"
+      },
+      {
+        "path": "native-port/src/reset_tail.cpp",
+        "blob_sha": "5a9d4531eff828f00d51568b5e0b29900b3eb85a",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/native-port/src/reset_tail.cpp",
+        "inspection": "source_read"
+      },
+      {
+        "path": "native-port/src/cartridge.cpp",
+        "blob_sha": "24017fe39de4d3d62a150c883393a9c99a34ec8c",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/native-port/src/cartridge.cpp",
+        "inspection": "source_read"
+      },
+      {
+        "path": "native-port/src/native_crypt5881.hpp",
+        "blob_sha": "ddb34e29f7662465e2caa7a817a49494baa82c79",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/native-port/src/native_crypt5881.hpp",
+        "inspection": "source_read"
+      },
+      {
+        "path": "native-port/src/native_crypt5881.cpp",
+        "blob_sha": "a41c38c7e30646fc1c29bd4e37ab4c167073bf3a",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/native-port/src/native_crypt5881.cpp",
+        "inspection": "source_read"
+      },
+      {
+        "path": "native-port/src/crypt_check.cpp",
+        "blob_sha": "2b7f7c9b868bce0e9794d98905ded3b5c4a48dd6",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/native-port/src/crypt_check.cpp",
+        "inspection": "source_read"
+      },
+      {
+        "path": "native-port/src/native_io.hpp",
+        "blob_sha": "7b2f3163c51ea0cadb4743fc026db8732a0f547c",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/native-port/src/native_io.hpp",
+        "inspection": "source_read"
+      },
+      {
+        "path": "native-port/third-party/mame-315-5881/NOTICE.md",
+        "blob_sha": "49d68841faa24d158d0767e887cd6034925daad2",
+        "url": "https://github.com/mapacheopi-blip/tecmo-world-cup-recomp-98/blob/317383cfd3efc4e1f094748629948fe392bafbf8/native-port/third-party/mame-315-5881/NOTICE.md",
+        "inspection": "source_read"
+      }
+    ],
+    "boot": {
+      "epr_sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+      "copied_epr_offset_begin": "0x00004000",
+      "copied_epr_offset_end_exclusive": "0x000fc000",
+      "copied_bytes": 1015808,
+      "ram_destination_begin": "0x06004000",
+      "ram_destination_end_exclusive": "0x060fc000",
+      "original_entry": "0x06004000",
+      "host_runtime_resume_pc": "0x06004108",
+      "resume_gbr": "0x060ffc00",
+      "resume_sr": "0x000000f0",
+      "resume_vbr": "0x06000000",
+      "stack_pointer_source": "longword at 0x06064e7c in loaded program",
+      "handoff_helper_cache_control": "0x11 at 0xfffffe92",
+      "resident_capture": {
+        "bytes": 16384,
+        "ram_start": "0x06000000",
+        "sha256": "0420455ca4d92a7c75cac7d8722da401eac7758b49c76345b807002898b883d0",
+        "source_reconstruction_tool_found": false
+      },
+      "raw_bios": {
+        "sha1": "eff0f54c70bce05ff3a289bf30b1027e1c8cd117",
+        "sha256": "ac778ec04aaa4df296d30743536da3de31281f8ae5c94d7be433dcc84e25d85b",
+        "transform": "swap bytes within every 16-bit word",
+        "transformed_sha256": "9163bd0f1727b390c9859dc033454f1ffd56528578d89f27381a3b9421bd8fd1"
+      },
+      "caveat": "The constructor installs resident data and manually executes reset equivalents before resuming. These register values alone do not recreate a complete native Saturn/ST-V startup.",
+      "stack_pointer_literal_verified_from_user_epr": "0x060ffb00"
+    },
+    "protection": {
+      "key": "0x05200913",
+      "register_range": "0x04fffff0..0x04ffffff",
+      "enable_control": "bit 0x00010000 of 32-bit register at 0x04fffff0",
+      "address_low_halfword": "0x04fffff8",
+      "address_high_halfword": "0x04fffffa",
+      "subkey_high_halfword": "0x04fffffc",
+      "stream_read_dword": "0x04fffffc",
+      "input_word_address": "0x02000000 + 2 * protection_word_address",
+      "input_word_endianness": "cart callback supplies (bytes[1]<<8)|bytes[0]",
+      "output_dword": "take two next() words, swap bytes in each, first in high half, second in low half",
+      "initial_game_check": {
+        "function": "0x06009614",
+        "signature_length": 14,
+        "cart_signature": "0x22400000",
+        "ram_signature": "0x06065120",
+        "control_write_readback": "write halfword0x1234 to0x04fffff8; expect0x1234",
+        "failure_path": "0x06009648"
+      },
+      "reference_replay_tool": "native-port/src/crypt_check.cpp consumes external CSV kind,address,data,mask; no supplied trace-export/predecode manifest found in inspected source tree.",
+      "decoder": "native-port/src/native_crypt5881.cpp/.hpp is standalone MAME0.289 BSD adaptation with stream decompression.",
+      "port_implication": "Retain native game code but intercept/replace accesses or call sites; direct SAROO ROM mapping does not create hardware protection registers.",
+      "offline_predecode_status": "Possible engineering approach, not implemented or proven complete by this audit. Need enumerate and validate every transaction tuple/read count."
+    },
+    "known_host_adjustments": [
+      {
+        "kind": "explicit game behavior fix",
+        "site": "0x060583e0",
+        "condition": "R4=0 and R5=0 (slAtan zero vector)",
+        "behavior": "Return zero angle with source guards; original nonzero path retained.",
+        "native_saturn_status": "Do not automatically transplant; reproduce/confirm original-hardware behavior first."
+      },
+      {
+        "kind": "host scheduler behavior",
+        "sites": [
+          "0x0605ee10",
+          "0x06062b9a",
+          "0x06062bc4"
+        ],
+        "behavior": "Tracks shared render queue publication, uses cooperative slices64/64/24; not original CPU-cycle scheduling.",
+        "native_saturn_status": "Not a Saturn patch requirement; real CPUs already execute concurrently."
+      },
+      {
+        "kind": "translation correctness",
+        "site": "generate_aot.py and aot_architecture.py",
+        "behavior": "Ghidra MAC.L and self-predecrement IR repairs.",
+        "native_saturn_status": "Not needed when running original SH2 opcodes directly."
+      }
+    ],
+    "native_milestone_recommendation": {
+      "first_preparable": "Hash-verified game-program loader plus a bounded native SH2 helper diagnostic; no complete-game boot claim.",
+      "minimal_original_helpers": [
+        "0x0605a670 matrix/GBR initialization",
+        "0x0605ac54 GBR flag setter"
+      ],
+      "next_boot_blockers": [
+        "Choose actual media/cart memory target",
+        "Reconstruct/replace the resident service state without copying upstream capture",
+        "Provide/bridge ST-V BIOS call sites and vectors",
+        "Satisfy initial protection register readback, then decode stream transactions",
+        "Map active-low ST-V I/O to Saturn controls and confirm interrupt/cache/timing behavior"
+      ],
+      "scope": "No title screen, sound, input or full match demonstrated by this source audit."
+    }
+  },
+  "unverified_misc": {
+    "theguyv_twc98": "Root tree contains web files and no README; not assessed further.",
+    "jleague_shared_engine": "Only fan-forum assertion found; no primary technical proof established."
+  },
+  "local_boot_validation": {
+    "status": "read_only_metadata_check_passed",
+    "full_game_zip_valid": false,
+    "does_not_certify_full_rom_set": true,
+    "epr": {
+      "member": "epr20819.24",
+      "compressed_data_offset": 41,
+      "compressed_bytes": 289787,
+      "size": 1048576,
+      "sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+      "crc32": "d930dfc8",
+      "program_copy": {
+        "epr_begin": "0x4000",
+        "epr_end_exclusive": "0xfc000",
+        "bytes": 1015808,
+        "sha256": "46fdfae6dc62ddada276969ad72b23f46c607549311b30f1f4c610cec69c79ca"
+      },
+      "stack_literal_at_0x06064e7c": "0x060ffb00",
+      "pure_helper_regions_sha256": {
+        "0x0605a670_to_0x0605a6b8_exclusive": "957666ff61dee1a832a86dbec5e6ecce62e96acc133d4f20f7d7bc603cfee83e",
+        "0x0605ac54_to_0x0605ac6e_exclusive": "e321c0d89319c62d7580b3a535a592183761f374af54ca8b769246e385169cf7"
+      }
+    },
+    "bios": {
+      "member": "epr-20091.ic8",
+      "size": 524288,
+      "raw_sha1": "eff0f54c70bce05ff3a289bf30b1027e1c8cd117",
+      "raw_sha256": "ac778ec04aaa4df296d30743536da3de31281f8ae5c94d7be433dcc84e25d85b",
+      "word_swapped_sha256": "9163bd0f1727b390c9859dc033454f1ffd56528578d89f27381a3b9421bd8fd1"
+    },
+    "not_verified": [
+      "Complete cartridge data (game ZIP is truncated)",
+      "Resident 16KiB state reconstruction",
+      "Execution of either helper or full game on Saturn hardware",
+      "Any protection transaction output"
+    ]
+  },
+  "local_source_copies": [
+    {
+      "path": "upstream_recomp/LICENSE",
+      "bytes": 1089,
+      "sha256": "3e9e20468d79bd9a3dd0b9ac2ce36f159b277bf00c7954573084028ff3d22158"
+    },
+    {
+      "path": "upstream_recomp/NOTICE.md",
+      "bytes": 1517,
+      "sha256": "d20d2005d428cc46da8501ffbaab920164dd1a7f37bb8bd40d3003116c68806d"
+    },
+    {
+      "path": "upstream_recomp/native-port/aot-entries.json",
+      "bytes": 641,
+      "sha256": "d8888cd599d103f97eef637d022583fbdeffc128174ee01a8a9cde969764b7dd"
+    },
+    {
+      "path": "upstream_recomp/native-port/src/native_crypt5881.cpp",
+      "bytes": 27640,
+      "sha256": "4d038d67b69e5353bc7f93c217dab6c3e964a15b6c21160f30ee021d42c5ff33"
+    },
+    {
+      "path": "upstream_recomp/native-port/src/native_crypt5881.hpp",
+      "bytes": 2367,
+      "sha256": "66c806dd095d946fabd1c1fb8dc11c2bfea485dbc5d33542220fa46dfecf821a"
+    },
+    {
+      "path": "upstream_recomp/native-port/third-party/mame-315-5881/LICENSE.txt",
+      "bytes": 1546,
+      "sha256": "f53efb688bcdd8b8f0ce9e1fad936df1cd2cffeaa44229cdeafa85791f0528de"
+    },
+    {
+      "path": "upstream_recomp/native-port/third-party/mame-315-5881/NOTICE.md",
+      "bytes": 989,
+      "sha256": "f87802cf9b34e6436075ba10099c257cc54d52d9195a06cec6a5168a42e3da1e"
+    },
+    {
+      "path": "upstream_recomp/scripts/ExportNativeBlocks.java",
+      "bytes": 9853,
+      "sha256": "aac7e7cd9415d3db918896a5d20a742602bf14bf222b3d277d172d66eef5ac85"
+    },
+    {
+      "path": "upstream_recomp/tools/prepare_inputs.py",
+      "bytes": 2529,
+      "sha256": "18cfa253268be754aaac623aacb990c7b6454db7767fca0d16735a980b3e52e4"
+    }
+  ],
+  "validation_scope": "Source inspection and read-only hashes/literal cross-check only. No third-party binary, runtime, SH2 helper, emulator, or Saturn hardware execution was performed by this agent."
+}

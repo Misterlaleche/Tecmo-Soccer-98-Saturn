@@ -1,0 +1,178 @@
+{
+  "bios_raw_sha1": "eff0f54c70bce05ff3a289bf30b1027e1c8cd117",
+  "epr_sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+  "default_slot610": "0x06000d14",
+  "game_call_pc": "0x0605e780",
+  "bios_literal610_locations": [
+    "0x4390",
+    "0xd2f8",
+    "0xd3c0"
+  ],
+  "literal_references": "The three observed references read/call the slot. No clock-only rebinding is established by this bounded audit; relative/indirect assignments are not excluded.",
+  "full_service_sequence": [
+    {
+      "entry": "0x06002098",
+      "when": "always first",
+      "role": "poll ST-V ports and dispatch input decoder"
+    },
+    {
+      "entry": "0x00000efc",
+      "when": "L(0x06000800)==0",
+      "role": "fraction and backup clock update"
+    },
+    {
+      "entry": "0x06001988",
+      "when": "L(0x06000800)==0",
+      "role": "credit processing"
+    },
+    {
+      "entry": "0x060014fe",
+      "when": "L(0x06000800)==0",
+      "role": "publish credit/eligibility state"
+    },
+    {
+      "role": "conditional service/test/reset, statistics checksum and backup mirror paths"
+    },
+    {
+      "entry": "0x060012a8",
+      "when": "tail call",
+      "role": "cabinet output flush via port20400007"
+    }
+  ],
+  "input_dependencies": {
+    "read_mmio": [
+      "0x20400001",
+      "0x20400003",
+      "0x20400005",
+      "0x20400009",
+      "0x2040000b",
+      "0x20100077"
+    ],
+    "decoded_port_mirrors": "0x06002864..0x0600287b",
+    "decoder_table": "0x06002850 indexed by low2 bits of L(0x06000798)",
+    "native_kernel_risk": "Original port mirror/decoder addresses lie in the proposed resident kernel interval. They require relocation, not direct execution/copy."
+  },
+  "clock_subroutine": {
+    "source_entry": "0x00000efc",
+    "fraction_address": "0x06000758",
+    "increment": "0x55929fad",
+    "operation": "32-bit ADDV; stored fraction wraps modulo2^32",
+    "overflow_event": "old fraction nonnegative, new fraction negative (positive signed overflow)",
+    "counter_original_base": "0x20180000",
+    "counter_byte_offsets": [
+      1,
+      3,
+      5,
+      7
+    ],
+    "counter_operation": "unsigned saturating add3 on overflow event",
+    "bsrf_targets": [
+      {
+        "pc": "0x00000f0e",
+        "loaded_displacement": "0x0600052c",
+        "target": "0x0600143e",
+        "role": "read strided BE32"
+      },
+      {
+        "pc": "0x00000f1c",
+        "loaded_displacement": "0x06000544",
+        "target": "0x06001464",
+        "role": "write strided BE32"
+      }
+    ],
+    "not_a_callback": "06000544 is an immediate BSRF displacement, not a dereferenced callback slot.",
+    "private_adaptation": "Valid as a time-update subroutine with caller-owned fraction/counter; no need to write Saturn backup memory. Not equivalent to full slot610."
+  },
+  "additional_state_words": {
+    "0x0600064c": "ROM4686 reads a word for cartridge layout selection; do not fill it with a trap pointer.",
+    "0x060006b4": "Resident0d68..0d74 reads byte indexed by current game, then tests bit0.",
+    "0x060006b8..0x060006bf": "ROM4ae2..4b02 reads four successive16-bit configuration words; do not blanket-fill with trap pointers."
+  },
+  "ranges": [
+    {
+      "name": "slot610_main_before_literal_pool",
+      "file_start": "0x30114",
+      "file_end_exclusive": "0x301c6",
+      "mapped_start": "0x6000d14",
+      "sha256": "2848f874c830f8d5c6f57d37636a6d4b0ad90d7a4f1cd5a045315dfc95d8c791"
+    },
+    {
+      "name": "slot610_backup_copy_and_output_tail",
+      "file_start": "0x30208",
+      "file_end_exclusive": "0x30222",
+      "mapped_start": "0x6000e08",
+      "sha256": "33c7ee9f977bf7b2b1e13091cf8c0a9fd97114022e6dc2155e84e3ade19ddb74"
+    },
+    {
+      "name": "input_poll_and_decoder_dispatch",
+      "file_start": "0x31498",
+      "file_end_exclusive": "0x31522",
+      "mapped_start": "0x6002098",
+      "sha256": "7fb53246e6ba731d85e636caa886ffc0de7d4a53a57c04e253c3c61b818cf893"
+    },
+    {
+      "name": "cabinet_output_flush",
+      "file_start": "0x306a8",
+      "file_end_exclusive": "0x306da",
+      "mapped_start": "0x60012a8",
+      "sha256": "4edd57037723cca87be1d0023058f77fd39d299afd0e94a3bf76ea775fdf781f"
+    },
+    {
+      "name": "clock_update",
+      "file_start": "0xefc",
+      "file_end_exclusive": "0xf26",
+      "mapped_start": "0xefc",
+      "sha256": "4d9afbaaeb202fd5ab09e0a81a849d21131ddc603de81deeed14cdde2bf1aded"
+    },
+    {
+      "name": "saturating_add_nonnegative",
+      "file_start": "0xecc",
+      "file_end_exclusive": "0xed6",
+      "mapped_start": "0xecc",
+      "sha256": "9fde136fd94e3e68dc1c101410f9aa208e7f3e7f5b48a878c9bdf6f5342c00a9"
+    },
+    {
+      "name": "saturating_add_negative",
+      "file_start": "0xef0",
+      "file_end_exclusive": "0xefc",
+      "mapped_start": "0xef0",
+      "sha256": "aea63c2bb4a54a11c594ef59a7199cbba6c0b439ce36609ff06a53f8dfd081b4"
+    },
+    {
+      "name": "strided_read32",
+      "file_start": "0x3083e",
+      "file_end_exclusive": "0x30858",
+      "mapped_start": "0x600143e",
+      "sha256": "019e2694b4391894e0c658ad273e616bedf6b538bf45d43dd760f184fe627d54"
+    },
+    {
+      "name": "strided_write32",
+      "file_start": "0x30864",
+      "file_end_exclusive": "0x30878",
+      "mapped_start": "0x6001464",
+      "sha256": "51186379a691b7ad9c901172e22704d6b56f9b0e5cf85694b813e55bc190d344"
+    },
+    {
+      "name": "game_call_and_saved_context_restore",
+      "file_start": "0x5e77c",
+      "file_end_exclusive": "0x5e7a0",
+      "mapped_start": "0x605e77c",
+      "sha256": "d61e23ccaacdb6c0f7fe515a78be3e48baf6cf37373a64455db08938ee9a29fc"
+    },
+    {
+      "name": "layout_word64c_reader",
+      "file_start": "0x4680",
+      "file_end_exclusive": "0x4698",
+      "mapped_start": "0x4680",
+      "sha256": "3674fc4c127213892ce6e114df4fc5c20dd06606a9a96ad7e88c2a6cdf6ce62e"
+    },
+    {
+      "name": "config_words6b8_reader",
+      "file_start": "0x4ae2",
+      "file_end_exclusive": "0x4b04",
+      "mapped_start": "0x4ae2",
+      "sha256": "921e41bdc18b8b7af2ddfafb500a6b04645e6ba3833734a8a5111718b82b7f25"
+    }
+  ],
+  "status": "Audited original source behavior. A source-derived home-console610 adapter is supplied separately; it does not claim identical firmware or cabinet hardware execution."
+}

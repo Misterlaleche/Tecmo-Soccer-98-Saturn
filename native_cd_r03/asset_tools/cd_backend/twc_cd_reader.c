@@ -1,0 +1,148 @@
+/* MIT-derived ISO/read logic; see upstream/LICENSE and README.md. */
+#include "twc_cd_internal.h"
+
+TwcCdReport twc_cd_status;
+twc_cd_u8 twc_cd_scratch[TWC_CD_SECTOR_BYTES] __attribute__((aligned(4)));
+typedef char cd_type_check[(sizeof(twc_cd_u32) == 4 && sizeof(twc_cd_u16) == 2
+    && sizeof(TwcCdIndexEntry) == 20) ? 1 : -1];
+
+int twc_cd_fail(twc_cd_u32 code)
+{
+    twc_cd_status.code = code;
+    return -1;
+}
+
+static int sector(twc_cd_u32 lba)
+{
+    if (lba > TWC_CD_MAX_LBA) return twc_cd_fail(TWC_CD_BAD_LBA);
+    return twc_cd_hw_read_sectors(lba, 1, (twc_cd_u32 *)twc_cd_scratch);
+}
+
+static twc_cd_u32 le32(const twc_cd_u8 *p)
+{
+    return p[0] | ((twc_cd_u32)p[1] << 8)
+         | ((twc_cd_u32)p[2] << 16) | ((twc_cd_u32)p[3] << 24);
+}
+
+static twc_cd_u32 be32(const twc_cd_u8 *p)
+{
+    return ((twc_cd_u32)p[0] << 24) | ((twc_cd_u32)p[1] << 16)
+         | ((twc_cd_u32)p[2] << 8) | p[3];
+}
+
+static twc_cd_u32 name_size(const char *name)
+{
+    twc_cd_u32 n = 0;
+    if (name) while (n < 12 && name[n]) ++n;
+    return n;
+}
+
+int twc_cd_read_at(twc_cd_u32 lba, twc_cd_u32 file_length,
+                   twc_cd_u32 offset, void *destination,
+                   twc_cd_u32 size, twc_cd_u32 capacity)
+{
+    twc_cd_u8 *dst = (twc_cd_u8 *)destination;
+    const twc_cd_uptr address = (twc_cd_uptr)destination;
+    const twc_cd_uptr scratch = (twc_cd_uptr)twc_cd_scratch;
+    twc_cd_status.code = 0;
+    twc_cd_status.last_lba = lba;
+    twc_cd_status.requested_bytes = size;
+    twc_cd_status.capacity = capacity;
+    ++twc_cd_status.read_calls;
+    if (offset > file_length || size > file_length - offset)
+        return twc_cd_fail(TWC_CD_BAD_RANGE);
+    if (size > capacity) return twc_cd_fail(TWC_CD_NO_CAPACITY);
+    if (size && !destination) return twc_cd_fail(TWC_CD_BAD_ARGUMENT);
+    if (size && address > ~(twc_cd_uptr)0 - size)
+        return twc_cd_fail(TWC_CD_BAD_DESTINATION);
+    if (size && address < scratch + TWC_CD_SECTOR_BYTES && address + size > scratch)
+        return twc_cd_fail(TWC_CD_BAD_DESTINATION);
+    if (size && (lba > TWC_CD_MAX_LBA
+        || ((offset + size - 1) >> 11) > TWC_CD_MAX_LBA - lba))
+        return twc_cd_fail(TWC_CD_BAD_LBA);
+    while (size) {
+        twc_cd_u32 within = offset & 2047, count = 2048 - within, i;
+        if (!within && size >= 2048 && !((twc_cd_uptr)dst & 3)) {
+            twc_cd_u32 n = size >> 11;
+            if (n > TWC_CD_BATCH_SECTORS) n = TWC_CD_BATCH_SECTORS;
+            if (twc_cd_hw_read_sectors(lba + (offset >> 11), n, (twc_cd_u32 *)dst)) return -1;
+            offset += n << 11; dst += n << 11; size -= n << 11;
+            twc_cd_status.bytes_copied += n << 11;
+        } else {
+            if (count > size) count = size;
+            if (sector(lba + (offset >> 11))) return -1;
+            for (i = 0; i < count; ++i) dst[i] = twc_cd_scratch[within + i];
+            offset += count; dst += count; size -= count;
+            twc_cd_status.bytes_copied += count;
+        }
+    }
+    return 0;
+}
+
+int twc_cd_read_bytes(twc_cd_u32 lba, twc_cd_u32 file_length,
+                      void *destination, twc_cd_u32 capacity)
+{
+    return twc_cd_read_at(lba, file_length, 0, destination, file_length, capacity);
+}
+
+int twc_cd_find(const TwcCdIndexEntry *entries, twc_cd_u32 count,
+                const char *name, TwcCdFile *file)
+{
+    twc_cd_u32 i, j, length = name_size(name);
+    twc_cd_status.code = 0;
+    if (!entries || !file || count > TWC_CD_MAX_INDEX_ENTRIES || !length)
+        return twc_cd_fail(TWC_CD_BAD_NAME);
+    for (i = 0; i < count; ++i) {
+        for (j = 0; j < length && entries[i].name[j] == name[j]; ++j) {}
+        if (j != length || (length < 12 && entries[i].name[length])) continue;
+        file->lba = entries[i].lba;
+        file->size = entries[i].size;
+        return 0;
+    }
+    return twc_cd_fail(TWC_CD_NOT_FOUND);
+}
+
+int twc_cd_find_root(const char *name, TwcCdFile *file)
+{
+    twc_cd_u32 root, bytes, sectors, s, n = name_size(name);
+    twc_cd_status.code = 0;
+    if (!n || !file) return twc_cd_fail(TWC_CD_BAD_NAME);
+    if (sector(16)) return -1;
+    if (twc_cd_scratch[0] != 1 || twc_cd_scratch[1] != 'C'
+        || twc_cd_scratch[2] != 'D' || twc_cd_scratch[3] != '0'
+        || twc_cd_scratch[4] != '0' || twc_cd_scratch[5] != '1'
+        || twc_cd_scratch[6] != 1 || twc_cd_scratch[156] < 34
+        || twc_cd_scratch[157] || !(twc_cd_scratch[181] & 2))
+        return twc_cd_fail(TWC_CD_BAD_PVD);
+    root = le32(twc_cd_scratch + 158);
+    bytes = le32(twc_cd_scratch + 166);
+    if (!root || !bytes || bytes > 65536 || root != be32(twc_cd_scratch + 162)
+        || bytes != be32(twc_cd_scratch + 170)) return twc_cd_fail(TWC_CD_BAD_ROOT);
+    sectors = (bytes + 2047) >> 11;
+    if (root > TWC_CD_MAX_LBA || sectors - 1 > TWC_CD_MAX_LBA - root)
+        return twc_cd_fail(TWC_CD_BAD_LBA);
+    for (s = 0; s < sectors; ++s) {
+        twc_cd_u32 pos = 0, remaining = bytes - (s << 11);
+        if (sector(root + s)) return -1;
+        while (pos < 2048 && pos < remaining && twc_cd_scratch[pos]) {
+            const twc_cd_u8 *p = twc_cd_scratch + pos;
+            twc_cd_u32 j, length;
+            if (p[0] < 34 || pos + p[0] > 2048 || pos + p[0] > remaining || p[32] > p[0] - 33)
+                return twc_cd_fail(TWC_CD_BAD_DIRECTORY);
+            length = p[32];
+            if (length >= 2 && p[33 + length - 2] == ';' && p[33 + length - 1] == '1') length -= 2;
+            if (length == n) {
+                for (j = 0; j < n && p[33 + j] == (twc_cd_u8)name[j]; ++j) {}
+                if (j == n) {
+                    if (p[1] || (p[25] & 0x82) || p[26] || p[27]) return twc_cd_fail(TWC_CD_UNSUPPORTED_FILE);
+                    file->lba = le32(p + 2); file->size = le32(p + 10);
+                    if (file->lba != be32(p + 6) || file->size != be32(p + 14))
+                        return twc_cd_fail(TWC_CD_BAD_DIRECTORY);
+                    return 0;
+                }
+            }
+            pos += p[0];
+        }
+    }
+    return twc_cd_fail(TWC_CD_NOT_FOUND);
+}

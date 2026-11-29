@@ -1,0 +1,34 @@
+{
+  "purpose": "Unmodified Jo Engine sample for environment validation only, not native probe or port",
+  "argv": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/squashfs-root/AppRun",
+    "-video.driver",
+    "softfb",
+    "-sound",
+    "0",
+    "-autosave",
+    "1",
+    "-ss.region_autodetect",
+    "0",
+    "-ss.region_default",
+    "na",
+    "-ss.bios_na_eu",
+    "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+    "-ss.cart",
+    "none",
+    "-qtrecord",
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/logs/stock_validation.mov",
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Samples/demo - minimal/game.cue"
+  ],
+  "env_overrides": {
+    "MEDNAFEN_HOME": "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen_state/stock_validation",
+    "SDL_VIDEODRIVER": "dummy",
+    "SDL_AUDIODRIVER": "dummy"
+  },
+  "exit_code": 0,
+  "end_reason": "SIGINT after 18 seconds",
+  "wall_seconds": 18.065,
+  "log": "/workspace/scratch/9ccfcf27ee46/cd_environment/logs/stock_validation_mednafen.log",
+  "movie": "/workspace/scratch/9ccfcf27ee46/cd_environment/logs/stock_validation.mov",
+  "movie_bytes": 152679084
+}

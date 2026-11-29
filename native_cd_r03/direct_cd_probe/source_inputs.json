@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "purpose": "Initial exact copies before isolated direct-CD diagnostic changes",
+  "files": [
+    {
+      "source": "native_cd_r03/runtime/main.c",
+      "destination": "main.c",
+      "sha256": "303c3ca826952955ae6ebed81147ca66da8c63be2b7e373939ce10ddbe680d31"
+    },
+    {
+      "source": "native_cd_r03/runtime/twc_import.c",
+      "destination": "twc_import.c",
+      "sha256": "9a24a980790a6d6332c5517b48381329d9e5c735ca0266659f1a437876d4ef76"
+    },
+    {
+      "source": "native_cd_r03/runtime/twc_import.h",
+      "destination": "twc_import.h",
+      "sha256": "f8902979159afbf0d87045fcca7e185ac72eedff73df9066dad0539a164c349b"
+    },
+    {
+      "source": "native_cd_r03/runtime/twc_runtime.h",
+      "destination": "twc_runtime.h",
+      "sha256": "abe542eea970c41f614ffd604b26833f8085cfc6684c8d51a18ca972937fcff6"
+    },
+    {
+      "source": "native_cd_r03/runtime/twc_import_shims.s",
+      "destination": "twc_import_shims.s",
+      "sha256": "5f2a2a630223fc5bec3cfad17074c2fa8e557739412b903d529d47331af2ded2"
+    },
+    {
+      "source": "native_cd_r03/runtime/import_blob_constants.h",
+      "destination": "import_blob_constants.h",
+      "sha256": "a4d1e7f2ac9c1ad5ee13117b6567eca9241121d8cb40a8754550e8469799913a"
+    },
+    {
+      "source": "native_cd_r03/runtime/import_manifest.json",
+      "destination": "import_manifest.json",
+      "sha256": "c79161888d21ff102d1d9277f396d55b5bd4f98a3f9430637e4d19bf44dbcdcb"
+    },
+    {
+      "source": "native_cd_r03/runtime/report_schema.json",
+      "destination": "report_schema.json",
+      "sha256": "a968653bfe19ee42a110a10e3fe868d612990b5f53726603390d7bf73fa41407"
+    },
+    {
+      "source": "native_cd_r03/runtime/prepare_importers.py",
+      "destination": "prepare_importers.py",
+      "sha256": "83c035774188eabff2645f4e0d7ff3efe8dded92420d60577bce046e5665de13"
+    },
+    {
+      "source": "native_cd_r03/runtime/makefile",
+      "destination": "makefile",
+      "sha256": "b69c220c8c0c2442342321a558670399199fded47bd6d2e1c10384b4130d87e7"
+    },
+    {
+      "source": "native_cd_r03/runtime/cd/PALIMP.BIN",
+      "destination": "cd/PALIMP.BIN",
+      "sha256": "e6039a2b9566e5f542be499a6d6262193a00a0943d408aebdce0f6f5e78e981b"
+    },
+    {
+      "source": "native_cd_r03/runtime/cd/TEXIMP.BIN",
+      "destination": "cd/TEXIMP.BIN",
+      "sha256": "6d83f05acb2af9d9c30740efb5345ab08902d6ca92fb408652196d76c07a2762"
+    },
+    {
+      "source": "native_cd_r03/runtime/cd/TECMO.DAT",
+      "destination": "cd/TECMO.DAT",
+      "sha256": "7eca2de9aaf565ff4e12af7a91c1256b2dc412e0e4dfdc76c0694edbec07d573"
+    },
+    {
+      "source": "native_cd_r03/runtime/cd/TITLE_W.BIN",
+      "destination": "cd/TITLE_W.BIN",
+      "sha256": "50c6d826b67a964ecc345cef8cdf9f299aba995de3c216461249a112c2396920"
+    },
+    {
+      "source": "native_cd_r03/runtime/cd/ABS.TXT",
+      "destination": "cd/ABS.TXT",
+      "sha256": "ccb20c1d9c9f63f5a0aa43fb67a6a7ce363937165bf492c6305b22c2789160d5"
+    },
+    {
+      "source": "native_cd_r03/runtime/cd/BIB.TXT",
+      "destination": "cd/BIB.TXT",
+      "sha256": "aa09a5635a52649bdbcb093b50dae35877c036eb861be73c4c8702a9c4399393"
+    },
+    {
+      "source": "native_cd_r03/runtime/cd/CPY.TXT",
+      "destination": "cd/CPY.TXT",
+      "sha256": "0d937802c4c5a88e65670fbebc0920151cc224246bb0d12efd7d5a9ef613b8ac"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/cd_backend/twc_cd.h",
+      "destination": "backend/twc_cd.h",
+      "sha256": "c3e892b5d0b8e06f0bfa28e6070ef92e610463eada09016eb6a37b6fe9987e22"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/cd_backend/twc_cd_internal.h",
+      "destination": "backend/twc_cd_internal.h",
+      "sha256": "b0d204f342b0f39a2d2af45d65aac2fb08121c403c8ce88409c5bb9981848b24"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/cd_backend/twc_cd_reader.c",
+      "destination": "backend/twc_cd_reader.c",
+      "sha256": "a7db556b63455349130edd6cf075cea2da0f22c5662dd21758ee81e7b2b2ac20"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/cd_backend/twc_cd_hw.c",
+      "destination": "backend/twc_cd_hw.c",
+      "sha256": "6a5aac5f6c48a3257cb030497baaea4df4c185cf401b99e72c1791f4c590fdf9"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/cd_backend/upstream/LICENSE",
+      "destination": "backend/upstream/LICENSE",
+      "sha256": "4f8fd4907d38ab345cb323693de9aa594bf924a6c7fe37be26e86e22ba2d63e7"
+    }
+  ]
+}

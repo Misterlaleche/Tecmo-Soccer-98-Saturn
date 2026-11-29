@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "project": "Tecmo Soccer 98",
+  "selected_game": "twcup98",
+  "target": "Saturn MODE/CD",
+  "selected_archive": {
+    "uploaded_name": "twcup98 2.zip",
+    "workspace_relative_path": "project_sources/07-twcup98-2.zip",
+    "size_bytes": 7713481,
+    "sha256": "3d2eba0595de6df729cf965f9f17d23f8f4122359f91df7e37bdb6d08325a1da",
+    "all_five_chips_verified": true
+  },
+  "identical_alternative": {
+    "uploaded_name": "twcup98 4.zip",
+    "workspace_relative_path": "project_sources/11-twcup98-4.zip"
+  },
+  "verified_chip_directory": "intake_r02/recovered",
+  "full_catalog": "intake_r02/catalog/catalog.json",
+  "full_catalog_bounded_resources": 234,
+  "unverified_final_record": "DUMMY.DAT has no next offset; no inferred size",
+  "variant_rule": "Keep twsoc98 epr-20820.ic24 separate from twcup98 epr20819.24. Four MPR data chips are shared and verified.",
+  "old_archive": "project_sources/06-twcup98.zip is truncated and superseded as a source, retained for forensic comparison only.",
+  "r01_availability_correction": "Earlier missing labels meant excluded with an unverified chip. Retrospective comparison proves all bounded catalog resources were in the old recoverable prefix; the omitted suffix was beyond the catalog.",
+  "remaining_rom_input_blocker": false,
+  "full_game_boot_verified": false,
+  "code_baseline": {
+    "checkpoint": "R01 native helper diagnostic",
+    "disc_bin_sha256": "317819e25a2230de1e098717155dce741223314b4521471d239642a818a4bdce",
+    "unchanged_in_this_intake": true
+  },
+  "current_attachment_not_available": "joengine-2026.7(1).zip",
+  "attachment_note": "The new SDK attachment failed availability. This audit does not claim to use that new delivery. Prior R01 SDK work belongs to the preceding turn."
+}

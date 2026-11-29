@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Small, strict adapter for Jo Engine's mkisofs invocation using PyCdlib.
+
+PyCdlib masters the ISO9660 filesystem. Saturn IP.BIN occupies the reserved
+32 KiB system area. This does not implement a general mkisofs replacement.
+"""
+from pathlib import Path
+import hashlib
+import json
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "python_deps"))
+import pycdlib
+
+
+def main():
+    values, positional = {}, []
+    value_flags = {"-sysid", "-volid", "-volset", "-publisher", "-preparer", "-appid",
+                   "-abstract", "-copyright", "-biblio", "-generic-boot", "-o"}
+    noarg_flags = {"-quiet", "-full-iso9660-filenames"}
+    argv, i = sys.argv[1:], 0
+    while i < len(argv):
+        token = argv[i]
+        if token in noarg_flags:
+            i += 1
+        elif token in value_flags:
+            if i + 1 >= len(argv):
+                raise ValueError(f"Missing value for {token}")
+            values[token] = argv[i + 1]
+            i += 2
+        elif token.startswith("-"):
+            raise ValueError(f"Unsupported mkisofs option {token}; no silent approximation")
+        else:
+            positional.append(token)
+            i += 1
+    if len(positional) != 1 or "-generic-boot" not in values or "-o" not in values:
+        raise ValueError("Require one asset directory, -generic-boot IP.BIN, and -o output.iso")
+    source, output, ip = Path(positional[0]), Path(values["-o"]), Path(values["-generic-boot"])
+    if not source.is_dir():
+        raise ValueError(f"Missing asset directory: {source}")
+    boot = ip.read_bytes()
+    if not boot.startswith(b"SEGA SEGASATURN") or len(boot) > 32768:
+        raise ValueError("Invalid Saturn boot system area")
+
+    def metadata_name(flag):
+        return Path(values[flag]).name.upper() if flag in values else ""
+
+    iso = pycdlib.PyCdlib()
+    iso.new(interchange_level=2, sys_ident=values.get("-sysid", "SEGA SATURN"),
+            vol_ident=values.get("-volid", "SaturnApp"), vol_set_ident=values.get("-volset", "SaturnApp"),
+            pub_ident_str=values.get("-publisher", ""), preparer_ident_str=values.get("-preparer", ""),
+            app_ident_str=values.get("-appid", "SaturnApp"), copyright_file=metadata_name("-copyright"),
+            abstract_file=metadata_name("-abstract"), bibli_file=metadata_name("-biblio"))
+    paths, seen, records = sorted(source.rglob("*")), set(), []
+    for path in paths:
+        if path.is_symlink():
+            raise ValueError(f"Symlink not accepted: {path}")
+        relative = path.relative_to(source).as_posix().upper()
+        destination = "/" + relative + (";1" if path.is_file() else "")
+        if destination in seen:
+            raise ValueError(f"ISO filename collision: {destination}")
+        seen.add(destination)
+        if path.is_dir():
+            iso.add_directory(iso_path=destination)
+    # Add 0.BIN first, then the remaining files in deterministic name order.
+    files = sorted((p for p in paths if p.is_file()), key=lambda p: (p.name.upper() != "0.BIN", p.relative_to(source).as_posix().upper()))
+    for path in files:
+        destination = "/" + path.relative_to(source).as_posix().upper() + ";1"
+        iso.add_file(str(path), iso_path=destination)
+        records.append({"source": str(path), "iso_path": destination, "bytes": path.stat().st_size,
+                        "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
+    if "/0.BIN;1" not in seen:
+        raise ValueError("Saturn application 0.BIN is absent")
+    iso.write(str(output))
+    iso.close()
+    # System area is reserved by ISO9660; no filesystem structures are replaced.
+    with output.open("r+b") as f:
+        f.write(boot.ljust(32768, b"\0"))
+        f.seek(0, 2)
+        f.write(b"\0" * (150 * 2048))
+    check = pycdlib.PyCdlib()
+    check.open(str(output))
+    for item in records:
+        item["extent_lba"] = check.get_record(iso_path=item["iso_path"]).extent_location()
+    check.close()
+    metadata = {"builder": "PyCdlib 1.22.0 Jo Engine adapter", "argv": argv,
+                "boot_file": str(ip), "boot_bytes": len(boot), "boot_sha256": hashlib.sha256(boot).hexdigest(),
+                "system_area_bytes": 32768, "trailing_padding_sectors": 150,
+                "iso_bytes": output.stat().st_size, "iso_sha256": hashlib.sha256(output.read_bytes()).hexdigest(),
+                "files": records}
+    output.with_suffix(output.suffix + ".meta.json").write_text(json.dumps(metadata, indent=2) + "\n")
+    print(f"PyCdlib: wrote {output} ({output.stat().st_size} bytes), {len(records)} files")
+
+
+if __name__ == "__main__":
+    main()

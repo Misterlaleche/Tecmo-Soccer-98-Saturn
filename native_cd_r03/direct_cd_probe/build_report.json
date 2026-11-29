@@ -1,0 +1,42 @@
+{
+  "command": [
+    "python3",
+    "cd_environment/build_project.py",
+    "native_cd_r03/direct_cd_probe"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 5.414,
+  "diagnostics": [],
+  "artifacts": [
+    {
+      "name": "game.elf",
+      "bytes": 58872,
+      "sha256": "84ccf06e1cfeee797ea73574845e6d55c9074daf64df49916f8e6d6a6ef3dcff"
+    },
+    {
+      "name": "game.raw",
+      "bytes": 46456,
+      "sha256": "1783b2c9b53a20987d3128e7167f0ce976222d9bd0566a7e897193603ccb6a1f"
+    },
+    {
+      "name": "game.ip.bin",
+      "bytes": 6144,
+      "sha256": "ea00c441918135832100a3d24f60e0ee01e5bfff7f57dd79d0ff59f71002b455"
+    },
+    {
+      "name": "game.iso",
+      "bytes": 788480,
+      "sha256": "a6e071beb6d02e0ed47b200ee1fb44d65d2bb5a60bf2be22112db3836bb98c82"
+    },
+    {
+      "name": "game.bin",
+      "bytes": 905520,
+      "sha256": "4ce34de6eb42e45e5632081468ad4f890c9ab4ec49d91fe25bb679461e9c5fa4"
+    },
+    {
+      "name": "game.cue",
+      "bytes": 88,
+      "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+    }
+  ]
+}

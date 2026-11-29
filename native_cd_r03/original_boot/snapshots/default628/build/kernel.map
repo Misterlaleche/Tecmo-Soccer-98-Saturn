@@ -1,0 +1,169 @@
+
+Discarded input sections
+
+ .text          0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+ .data          0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+ .bss           0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+ .comment       0x0000000000000000       0x12 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+ .text          0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o
+ .data          0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o
+ .bss           0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o
+ .text.twc_cd_find
+                0x0000000000000000       0x98 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o
+ .comment       0x0000000000000000       0x12 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o
+ .text          0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_hw.o
+ .data          0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_hw.o
+ .bss           0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_hw.o
+ .comment       0x0000000000000000       0x12 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_hw.o
+ .text          0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/handoff_twc_retail_handoff.o
+ .data          0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/handoff_twc_retail_handoff.o
+ .bss           0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/handoff_twc_retail_handoff.o
+ .text.wait_smpc
+                0x0000000000000000       0x24 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/handoff_twc_retail_handoff.o
+ .text.twc_retail_handoff_reset
+                0x0000000000000000      0x2c0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/handoff_twc_retail_handoff.o
+ .comment       0x0000000000000000       0x12 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/handoff_twc_retail_handoff.o
+ .text          0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/services_twc_stv_leaves.o
+ .data          0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/services_twc_stv_leaves.o
+ .bss           0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/services_twc_stv_leaves.o
+ .text          0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/services_twc_stv_config.o
+ .data          0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/services_twc_stv_config.o
+ .bss           0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/services_twc_stv_config.o
+ .text          0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/trap_stubs.o
+ .data          0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/trap_stubs.o
+ .bss           0x0000000000000000        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/trap_stubs.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+*default*        0x0000000000000000 0xffffffffffffffff
+
+Linker script and memory map
+
+                0x0000000006000d00                . = 0x6000d00
+                0x0000000006000d00                _kernel_start = .
+
+.text           0x0000000006000d00     0x1079
+ *(.text.entry)
+ .text.entry    0x0000000006000d00      0x10c /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+                0x0000000006000d00                twc_kernel_boot
+ *(.text.twc_fs_init)
+ .text.twc_fs_init
+                0x0000000006000e0c       0x60 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+                0x0000000006000e0c                twc_fs_init
+ *(.text.twc_fs_read)
+ .text.twc_fs_read
+                0x0000000006000e6c       0x1c /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+                0x0000000006000e6c                twc_fs_read
+ *(.text.twc_fs_read_protected)
+ .text.twc_fs_read_protected
+                0x0000000006000e88       0x1c /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+                0x0000000006000e88                twc_fs_read_protected
+ *(.text.stv_wrappers)
+ .text.stv_wrappers
+                0x0000000006000ea4       0x70 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/trap_stubs.o
+                0x0000000006000ea4                twc_service660
+                0x0000000006000ec0                twc_service668
+                0x0000000006000edc                twc_service66c
+                0x0000000006000ef8                twc_service634
+ *(.text.twc_stv_leaves)
+ .text.twc_stv_leaves
+                0x0000000006000f14       0x74 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/services_twc_stv_leaves.o
+                0x0000000006000f14                twc_stv_copy20
+                0x0000000006000f38                twc_stv_queue_pop
+                0x0000000006000f64                twc_stv_copy4
+ *(.text.twc_stv_config)
+ .text.twc_stv_config
+                0x0000000006000f88       0x38 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/services_twc_stv_config.o
+                0x0000000006000f88                twc_stv_copy8
+ *(.text*)
+ .text.stop     0x0000000006000fc0       0x3c /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+ .text.read_file
+                0x0000000006000ffc      0x26c /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+ .text.le32     0x0000000006001268       0x24 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o
+ .text.be32     0x000000000600128c       0x1e /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o
+ *fill*         0x00000000060012aa        0x2 
+ .text.sector   0x00000000060012ac       0x2c /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o
+ .text.twc_cd_fail
+                0x00000000060012d8        0xc /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o
+                0x00000000060012d8                twc_cd_fail
+ .text.twc_cd_read_at
+                0x00000000060012e4      0x15c /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o
+                0x00000000060012e4                twc_cd_read_at
+ .text.twc_cd_read_bytes
+                0x0000000006001440       0x1c /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o
+                0x0000000006001440                twc_cd_read_bytes
+ .text.twc_cd_find_root
+                0x000000000600145c      0x274 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o
+                0x000000000600145c                twc_cd_find_root
+ .text.hw_error
+                0x00000000060016d0       0x28 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_hw.o
+ .text.wait_flag
+                0x00000000060016f8       0x28 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_hw.o
+ .text.command  0x0000000006001720      0x1d0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_hw.o
+ .text.twc_cd_hw_read_sectors
+                0x00000000060018f0      0x19c /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_hw.o
+                0x00000000060018f0                twc_cd_hw_read_sectors
+ .text.twc_cd_init
+                0x0000000006001a8c       0x84 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_hw.o
+                0x0000000006001a8c                twc_cd_init
+ .text.traps    0x0000000006001b10      0x25c /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/trap_stubs.o
+                0x0000000006001b10                twc_service_stubs
+                0x0000000006001d5e                twc_service_terminal
+ *(.rodata*)
+ .rodata.observed_slots.1148
+                0x0000000006001d6c        0xd /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+
+.rela.dyn       0x0000000006001d7c        0x0
+ .rela.text.entry
+                0x0000000006001d7c        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+ .rela.text.twc_stv_leaves
+                0x0000000006001d7c        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+ .rela.text.twc_stv_config
+                0x0000000006001d7c        0x0 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+                0x0000000006001d7c                . = ALIGN (0x4)
+
+.data
+ *(.data*)
+                0x0000000006001d7c                . = ALIGN (0x4)
+                0x0000000006001d7c                _kernel_binary_end = .
+
+.bss            0x0000000006001d7c      0xb74
+                0x0000000006001d7c                _kernel_bss_start = .
+ *(.bss.report)
+ .bss.report    0x0000000006001d7c      0x328 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+                0x0000000006001d7c                twc_kernel_report
+ *(.bss*)
+ .bss.twc_stv_call_counts
+                0x00000000060020a4       0x10 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+                0x00000000060020a4                twc_stv_call_counts
+ .bss.twc_cd_scratch
+                0x00000000060020b4      0x800 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o
+                0x00000000060020b4                twc_cd_scratch
+ .bss.twc_cd_status
+                0x00000000060028b4       0x38 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o
+                0x00000000060028b4                twc_cd_status
+ .bss.last_r4   0x00000000060028ec        0x2 /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_hw.o
+ *(COMMON)
+                0x00000000060028f0                . = ALIGN (0x4)
+ *fill*         0x00000000060028ee        0x2 
+                0x00000000060028f0                _kernel_bss_end = .
+                0x00000000060028f0                _kernel_end = .
+                0x0000000006003d00                _twc_stv_window = 0x6003d00
+
+/DISCARD/
+ *(.comment*)
+ *(.note*)
+ *(.eh_frame*)
+                0x0000000000000001                ASSERT ((_twc_kernel_boot == 0x6000d00), Kernel entry moved)
+                0x0000000000000001                ASSERT ((_kernel_start >= 0x6000d00), Kernel overwrites retained retail BIOS)
+                0x0000000000000001                ASSERT ((_kernel_end <= 0x6003d00), Resident code/data/scratch overlaps private STV window)
+                0x0000000000000001                ASSERT (((_twc_stv_window + 0x300) == 0x6004000), Incorrect private window end)
+LOAD /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.o
+LOAD /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o
+LOAD /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_hw.o
+LOAD /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/handoff_twc_retail_handoff.o
+LOAD /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/services_twc_stv_leaves.o
+LOAD /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/services_twc_stv_config.o
+LOAD /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/trap_stubs.o
+OUTPUT(/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.elf elf32-sh)

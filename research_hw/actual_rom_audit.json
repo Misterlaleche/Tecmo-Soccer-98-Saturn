@@ -1,0 +1,258 @@
+{
+  "schema_version": 1,
+  "source_archive": "/workspace/scratch/9ccfcf27ee46/rom_inputs/twcup98.zip",
+  "source_archive_hashes": {
+    "size_bytes": 7667401,
+    "crc32": "16d8788d",
+    "sha1": "892c554e306291c17870ada011ff2ed0d9e725a3",
+    "sha256": "a187af597c2a5a294565a84c5f1e3a6e0f212b38305eab6eadc210be408ba939"
+  },
+  "zip_central_directory_present": false,
+  "zip_eocd_present": false,
+  "input_unchanged": true,
+  "roms": [
+    {
+      "filename": "epr20819.24",
+      "header_offset": 0,
+      "flags": 2,
+      "method": 8,
+      "compressed_size": 289787,
+      "declared_size": 1048576,
+      "declared_crc32": "d930dfc8",
+      "payload_start": 41,
+      "payload_end_exclusive": 289828,
+      "status": "complete_local_record",
+      "expected": {
+        "size_bytes": 1048576,
+        "crc32": "d930dfc8",
+        "sha1": "f66cc955181720661a0334fe67fa5750ddf9758b"
+      },
+      "actual": {
+        "size_bytes": 1048576,
+        "crc32": "d930dfc8",
+        "sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+        "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+      },
+      "matches_manifest": true,
+      "matches_local_zip_record": true,
+      "recovered_path": "/workspace/scratch/9ccfcf27ee46/research_hw/recovered/epr20819.24"
+    },
+    {
+      "filename": "mpr20821.12",
+      "header_offset": 289828,
+      "flags": 2,
+      "method": 8,
+      "compressed_size": 1368927,
+      "declared_size": 4194304,
+      "declared_crc32": "2d930d23",
+      "payload_start": 289869,
+      "payload_end_exclusive": 1658796,
+      "status": "complete_local_record",
+      "expected": {
+        "size_bytes": 4194304,
+        "crc32": "2d930d23",
+        "sha1": "5fcaf4257f3639cb3aa407d2936f616499a09d97"
+      },
+      "actual": {
+        "size_bytes": 4194304,
+        "crc32": "2d930d23",
+        "sha1": "5fcaf4257f3639cb3aa407d2936f616499a09d97",
+        "sha256": "d18b65bd0a0ed643ecb31b15da70f5ec3f22a9571d7e01f23c97309ce1de3af1"
+      },
+      "matches_manifest": true,
+      "matches_local_zip_record": true,
+      "recovered_path": "/workspace/scratch/9ccfcf27ee46/research_hw/recovered/mpr20821.12"
+    },
+    {
+      "filename": "mpr20822.13",
+      "header_offset": 1658796,
+      "flags": 2,
+      "method": 8,
+      "compressed_size": 1373312,
+      "declared_size": 4194304,
+      "declared_crc32": "8b33a5e2",
+      "payload_start": 1658837,
+      "payload_end_exclusive": 3032149,
+      "status": "complete_local_record",
+      "expected": {
+        "size_bytes": 4194304,
+        "crc32": "8b33a5e2",
+        "sha1": "d5689ac8aad63509febe9aa4077351be09b2d8d4"
+      },
+      "actual": {
+        "size_bytes": 4194304,
+        "crc32": "8b33a5e2",
+        "sha1": "d5689ac8aad63509febe9aa4077351be09b2d8d4",
+        "sha256": "94840806901d44d0d1da5fed36f039238e0503e4d6b4fbc883c59c69c2d72c40"
+      },
+      "matches_manifest": true,
+      "matches_local_zip_record": true,
+      "recovered_path": "/workspace/scratch/9ccfcf27ee46/research_hw/recovered/mpr20822.13"
+    },
+    {
+      "filename": "mpr20823.14",
+      "header_offset": 3032149,
+      "flags": 2,
+      "method": 8,
+      "compressed_size": 2807199,
+      "declared_size": 4194304,
+      "declared_crc32": "6e6d4e95",
+      "payload_start": 3032190,
+      "payload_end_exclusive": 5839389,
+      "status": "complete_local_record",
+      "expected": {
+        "size_bytes": 4194304,
+        "crc32": "6e6d4e95",
+        "sha1": "c387d03ba27580c62ac0bf780915fdf41552df6f"
+      },
+      "actual": {
+        "size_bytes": 4194304,
+        "crc32": "6e6d4e95",
+        "sha1": "c387d03ba27580c62ac0bf780915fdf41552df6f",
+        "sha256": "b780be75b93172c10eef5a6a8246eaf0cb2c928bcf3fc72d9b4842d88e92048d"
+      },
+      "matches_manifest": true,
+      "matches_local_zip_record": true,
+      "recovered_path": "/workspace/scratch/9ccfcf27ee46/research_hw/recovered/mpr20823.14"
+    },
+    {
+      "filename": "mpr20824.15",
+      "header_offset": 5839389,
+      "flags": 2,
+      "method": 8,
+      "compressed_size": 1873722,
+      "declared_size": 4194304,
+      "declared_crc32": "4cf18a25",
+      "payload_start": 5839430,
+      "payload_end_exclusive": 7713152,
+      "status": "truncated_compressed_payload",
+      "available_compressed_bytes": 1827971,
+      "missing_compressed_bytes": 45751,
+      "expected": {
+        "size_bytes": 4194304,
+        "crc32": "4cf18a25",
+        "sha1": "310961a5f114fea8938a3f514dffd5231e910a5a"
+      },
+      "matches_manifest": null
+    }
+  ],
+  "all_five_roms_verified": false,
+  "verified_rom_count": 4,
+  "verified_rom_bytes": 13631488,
+  "bios_archive": {
+    "path": "/workspace/scratch/9ccfcf27ee46/rom_inputs/stvbios.zip",
+    "hashes": {
+      "size_bytes": 3455065,
+      "crc32": "d8a19deb",
+      "sha1": "b14bbed4bf459439cf7e96d2f79d7adea5d31448",
+      "sha256": "1c4970da5f7066dd213d3dca14f7e45408cf667f508f4653025626bb33fbeb14"
+    },
+    "roms": [
+      {
+        "filename": "epr-17740.ic8",
+        "size_bytes": 524288,
+        "crc32": "5c5aa63d",
+        "sha1": "06860d96923b81afbc21e0ad32ee19487d8ff6e7",
+        "sha256": "4ae07c0e28741b17b5b7cc05ff870d415d48d70174d31cb137311f34b9131509"
+      },
+      {
+        "filename": "epr-17740a.ic8",
+        "size_bytes": 524288,
+        "crc32": "3e23c81f",
+        "sha1": "f9b282fd27693e9891843597b2e1823da3d23c7b",
+        "sha256": "803f42cbb36beef66ec620ef17f950c8228fb216c709205a9d66101e177aa0ec"
+      },
+      {
+        "filename": "epr-17741a.ic8",
+        "size_bytes": 524288,
+        "crc32": "4166c663",
+        "sha1": "cc41d30de06160083d77e0dc5d69e61fec7fdcb5",
+        "sha256": "944101e07d17cd06e1eabe5886a747d5fd459453e8d968b25ce825b2b08aaa6d"
+      },
+      {
+        "filename": "epr-17742a.ic8",
+        "size_bytes": 524288,
+        "crc32": "02daf123",
+        "sha1": "23185beb1ce9c09b8719e57d1adb7b28c8141fd5",
+        "sha256": "515b75e5b9d396f365d900c23852df6dc96bb4697cb87d2436a2432422ae46fe"
+      },
+      {
+        "filename": "epr-17951a.ic8",
+        "size_bytes": 524288,
+        "crc32": "2672f9d8",
+        "sha1": "63cf4a6432f6c87952f9cf3ab0f977aed2367303",
+        "sha256": "c7bb18aee2097ed3523e61f979db353839d8b3cef804eaed7fa04bd8567108ad"
+      },
+      {
+        "filename": "epr-17952a.ic8",
+        "size_bytes": 524288,
+        "crc32": "d1be2adf",
+        "sha1": "eaf1c3e5d602e1139d2090a78d7e19f04f916794",
+        "sha256": "bac5a52794cf424271f073df228e0b0eb042dede6a3b829eb49abf155e7e0137"
+      },
+      {
+        "filename": "epr-17953a.ic8",
+        "size_bytes": 524288,
+        "crc32": "a4c47570",
+        "sha1": "9efc73717ec8a13417e65c54344ded9fc25bf5ef",
+        "sha256": "f366d69b77a2c0c5a41b849853a38bbf671eb0d65985020875d50126365ad2ea"
+      },
+      {
+        "filename": "epr-17954a.ic8",
+        "size_bytes": 524288,
+        "crc32": "f7722da3",
+        "sha1": "af79cff317e5b57d49e463af16a9f616ed1eee08",
+        "sha256": "3e6f91506031badc4ebdf7fe5b4f33180222a369b575522861688d3b27322a68"
+      },
+      {
+        "filename": "epr-19730.ic8",
+        "size_bytes": 524288,
+        "crc32": "d0e0889d",
+        "sha1": "fae53107c894e0c41c49e191dbe706c9cd6e50bd",
+        "sha256": "b70daf496ecd476f8c4cb0cf79a5b201f85efb13da23b3495fe75795ca98fa30"
+      },
+      {
+        "filename": "epr-19854.ic8",
+        "size_bytes": 524288,
+        "crc32": "e09d1f60",
+        "sha1": "b55cdcb45b2a5b0b35e352cf7625f0bd659084df",
+        "sha256": "a2a13f306c1ce85dc5751ab1210697f9f331f384bcd18662ff85f30c6c41b97b"
+      },
+      {
+        "filename": "epr-20091.ic8",
+        "size_bytes": 524288,
+        "crc32": "59ed40f4",
+        "sha1": "eff0f54c70bce05ff3a289bf30b1027e1c8cd117",
+        "sha256": "ac778ec04aaa4df296d30743536da3de31281f8ae5c94d7be433dcc84e25d85b"
+      },
+      {
+        "filename": "epr-23603.ic8",
+        "size_bytes": 524288,
+        "crc32": "f688ae60",
+        "sha1": "1a31b6b1a4257fcb6ac6a91e67dd798f91505f48",
+        "sha256": "74ab14ff163fd6f09c0c4f944d89474d64332144979c9b06377079cac614c4de"
+      },
+      {
+        "filename": "stv1061.bin",
+        "size_bytes": 524288,
+        "crc32": "728dbca3",
+        "sha1": "0ed2030177f0aa8285645c395ae9ad9f568ab1d6",
+        "sha256": "3830a7ba4e47ea4e7a5216d4feca069fe373c2a0c1182f92317e92de4c09cdb0"
+      },
+      {
+        "filename": "stv110.bin",
+        "size_bytes": 524288,
+        "crc32": "3dfeda92",
+        "sha1": "8eb33192a57df5f3a1dfb57263054867c6b2db6d",
+        "sha256": "3e3b17f71a2cd5d96a595f6a8f14cba258b623a5627541f382aa55ee40f1b23e"
+      },
+      {
+        "filename": "stvbios.nv",
+        "size_bytes": 128,
+        "crc32": "15432ae2",
+        "sha1": "7d9364d546f3d3f839ec36be148076f8d26a65a6",
+        "sha256": "f5055e5b45adf57c3cdcff5351a611af11fc9cfe68179fb4fd9253fddd25824c"
+      }
+    ]
+  }
+}

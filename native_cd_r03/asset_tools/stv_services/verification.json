@@ -1,0 +1,58 @@
+{
+  "status": "passed",
+  "check_count": 11,
+  "checks": [
+    "supplied BIOS length and SHA-1",
+    "factory config recognized; not used as service740 state",
+    "private window absolute symbol and four-byte alignment",
+    "copy20 all instructions and resolved private literal",
+    "copy20 altered executable instruction rejected",
+    "queue_pop all instructions and resolved private literal",
+    "queue_pop altered executable instruction rejected",
+    "copy4 all instructions and resolved private literal",
+    "copy4 altered executable instruction rejected",
+    "freestanding final ELF has no undefined symbols or relocations",
+    "native leaves fit within 128 executable bytes including literals"
+  ],
+  "bios_raw_sha1": "eff0f54c70bce05ff3a289bf30b1027e1c8cd117",
+  "bios_cpu_sha256": "9163bd0f1727b390c9859dc033454f1ffd56528578d89f27381a3b9421bd8fd1",
+  "elf_sha256": "940b521b34c21df30b92cfcb88fbbbbf80e0b2f96d9e8649c8ebfc550a759c65",
+  "text_bytes": 116,
+  "private_window_bytes": 768,
+  "details": [
+    {
+      "name": "copy20",
+      "slot": "0x660",
+      "bios_cpu_rom_offset": "0x308e0",
+      "original_entry": "0x60014e0",
+      "instruction_bytes": 30,
+      "original_instruction_sha256": "a4eed35502864843951cdf23a01c66208d208414f6bf9bac06c87e16ef142399",
+      "native_entry": "0x6002000",
+      "native_state_literal": "0x6003e40"
+    },
+    {
+      "name": "queue_pop",
+      "slot": "0x668",
+      "bios_cpu_rom_offset": "0x30598",
+      "original_entry": "0x6001198",
+      "instruction_bytes": 40,
+      "original_instruction_sha256": "e0dc9f59a9e6160cdc641cb21bed6807f497a2271fe7a9b29694d16a15cbb537",
+      "native_entry": "0x6002024",
+      "native_state_literal": "0x6003e00"
+    },
+    {
+      "name": "copy4",
+      "slot": "0x66c",
+      "bios_cpu_rom_offset": "0x305c8",
+      "original_entry": "0x60011c8",
+      "instruction_bytes": 30,
+      "original_instruction_sha256": "ff21eec0c11215ce40770776c0da6390cb6f8ab1a2c3c724b492b44f0919d3ca",
+      "native_entry": "0x6002050",
+      "native_state_literal": "0x6003f28"
+    }
+  ],
+  "limits": [
+    "Structural instruction equivalence, not an executed hardware test.",
+    "Initial derived state, event producer, credit logic and other services are not supplied."
+  ]
+}

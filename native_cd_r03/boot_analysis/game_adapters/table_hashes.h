@@ -1,0 +1,5 @@
+#ifndef TWC_TABLE_HASHES_H
+#define TWC_TABLE_HASHES_H
+#define TWC_ACCT_TABLE_FNV 0x38d4533cu
+#define TWC_CAPA_TABLE_FNV 0x98a6882fu
+#endif

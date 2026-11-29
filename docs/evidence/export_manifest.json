@@ -1,0 +1,245 @@
+{
+  "schema": "twc98-protected-export-v1",
+  "game_key": "05200913",
+  "subkey": "1212",
+  "decoder_source_commit": "317383cfd3efc4e1f094748629948fe392bafbf8",
+  "chips": [
+    {
+      "name": "mpr20821.12",
+      "bytes": 4194304,
+      "crc32": "2d930d23",
+      "sha1": "5fcaf4257f3639cb3aa407d2936f616499a09d97",
+      "sha256": "d18b65bd0a0ed643ecb31b15da70f5ec3f22a9571d7e01f23c97309ce1de3af1"
+    },
+    {
+      "name": "mpr20822.13",
+      "bytes": 4194304,
+      "crc32": "8b33a5e2",
+      "sha1": "d5689ac8aad63509febe9aa4077351be09b2d8d4",
+      "sha256": "94840806901d44d0d1da5fed36f039238e0503e4d6b4fbc883c59c69c2d72c40"
+    },
+    {
+      "name": "mpr20823.14",
+      "bytes": 4194304,
+      "crc32": "6e6d4e95",
+      "sha1": "c387d03ba27580c62ac0bf780915fdf41552df6f",
+      "sha256": "b780be75b93172c10eef5a6a8246eaf0cb2c928bcf3fc72d9b4842d88e92048d"
+    },
+    {
+      "name": "mpr20824.15",
+      "bytes": 4194304,
+      "crc32": "4cf18a25",
+      "sha1": "310961a5f114fea8938a3f514dffd5231e910a5a",
+      "sha256": "81e8849739119bfb95c0018a3dc99251739a573bd03b86188f6520007a825dfa"
+    }
+  ],
+  "resources": [
+    {
+      "name": "TECMO.DAT",
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/assets/TECMO.DAT",
+      "bytes": 56980,
+      "sha256": "7eca2de9aaf565ff4e12af7a91c1256b2dc412e0e4dfdc76c0694edbec07d573",
+      "crc32": "b117ec53",
+      "fnv1a32": "5797cf22",
+      "clear_prefix_sha256": "6afa62f004ce1bb051322f5ca48de4014128d15c051cfde99f50df505015c2ee",
+      "decoded_tail_sha256": "614ab224ae2cde6517678ea671b0a91c773bf57d435f868cd01c95ba24da50be",
+      "source_word": 6884050,
+      "source_fs_start": 9573264,
+      "source_fs_end_exclusive": 9630244,
+      "encrypted_start_fs": 9573796,
+      "layout": {
+        "tag": "TECMO   ",
+        "palette_banks_16_colors": 16,
+        "palette_colors": 256,
+        "palette_offset": 12,
+        "palette_bytes": 512,
+        "textures": [
+          {
+            "index": 0,
+            "width": 504,
+            "height": 112,
+            "mode": 2,
+            "descriptor_offset": 528,
+            "payload_offset": 532,
+            "bytes": 56448,
+            "sha256": "614ab224ae2cde6517678ea671b0a91c773bf57d435f868cd01c95ba24da50be"
+          }
+        ],
+        "clear_prefix_bytes": 532
+      },
+      "decoder_reads": {
+        "status": "ok",
+        "error": "",
+        "requested_output_bytes": 56448,
+        "produced_output_bytes": 56448,
+        "source_word_reads": 7603,
+        "source_bytes_read": 15206,
+        "source_min_fs": 9573796,
+        "source_max_fs_end_exclusive": 9589002,
+        "source_reads_outside_resource_span": 0,
+        "nonsequential_source_reads": 0,
+        "full_filesystem_bytes": 16777216
+      }
+    },
+    {
+      "name": "TITLE_S.BIN",
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/assets/TITLE_S.BIN",
+      "bytes": 315936,
+      "sha256": "f5133c2924769c6f332ffc544b643226753ea31def80e81a159bf2d706e6d67b",
+      "crc32": "5b5062ec",
+      "fnv1a32": "0d8500c6",
+      "clear_prefix_sha256": "96589b96583595a3f0dc9e5eb9ed34e6ed82ec153b2bb5df8f6d4a8167dc16f3",
+      "decoded_tail_sha256": "578b398737ebfeb5c405f9f3623bed1a2964031dc2c02f34dd46b85f5d7cc568",
+      "source_word": 6912546,
+      "source_fs_start": 9630244,
+      "source_fs_end_exclusive": 9946180,
+      "encrypted_start_fs": 9630788,
+      "layout": {
+        "tag": "TITLE   ",
+        "palette_banks_16_colors": 16,
+        "palette_colors": 256,
+        "palette_offset": 12,
+        "palette_bytes": 512,
+        "textures": [
+          {
+            "index": 0,
+            "width": 352,
+            "height": 224,
+            "mode": 2,
+            "descriptor_offset": 528,
+            "payload_offset": 544,
+            "bytes": 78848,
+            "sha256": "c263a09f82ff8b71003ee91b77475515f460ef9cf797bdc85fb8118f7ee1d36b"
+          },
+          {
+            "index": 1,
+            "width": 352,
+            "height": 224,
+            "mode": 2,
+            "descriptor_offset": 532,
+            "payload_offset": 79392,
+            "bytes": 78848,
+            "sha256": "8d91d9266e84d2fdc8077e97910019e0a60c5cfcdf376c6c5032b594ef79a9f4"
+          },
+          {
+            "index": 2,
+            "width": 352,
+            "height": 224,
+            "mode": 2,
+            "descriptor_offset": 536,
+            "payload_offset": 158240,
+            "bytes": 78848,
+            "sha256": "749fa5ec5153df149311e3384b5aab1cc3e4d789304a864a1775c15eac7fd5e9"
+          },
+          {
+            "index": 3,
+            "width": 352,
+            "height": 224,
+            "mode": 2,
+            "descriptor_offset": 540,
+            "payload_offset": 237088,
+            "bytes": 78848,
+            "sha256": "15405966d2268b8e24494b33b55836067b46de89bfddc6de617a018d0b66ae43"
+          }
+        ],
+        "clear_prefix_bytes": 544
+      },
+      "decoder_reads": {
+        "status": "ok",
+        "error": "",
+        "requested_output_bytes": 315392,
+        "produced_output_bytes": 315392,
+        "source_word_reads": 96435,
+        "source_bytes_read": 192870,
+        "source_min_fs": 9630788,
+        "source_max_fs_end_exclusive": 9823658,
+        "source_reads_outside_resource_span": 0,
+        "nonsequential_source_reads": 0,
+        "full_filesystem_bytes": 16777216
+      }
+    },
+    {
+      "name": "TITLE_W.BIN",
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/assets/TITLE_W.BIN",
+      "bytes": 315936,
+      "sha256": "50c6d826b67a964ecc345cef8cdf9f299aba995de3c216461249a112c2396920",
+      "crc32": "972e8359",
+      "fnv1a32": "70595bdd",
+      "clear_prefix_sha256": "e00fbcdd07d6a064a4fa1cb60e493fd99a5c7938f5cc3da0d8adbf1caeae9d51",
+      "decoded_tail_sha256": "d3b72c37f732b2f24135b29863f59c9ab463fb3b20439343bf8f34be264d8147",
+      "source_word": 7070514,
+      "source_fs_start": 9946180,
+      "source_fs_end_exclusive": 10262116,
+      "encrypted_start_fs": 9946724,
+      "layout": {
+        "tag": "TITLE   ",
+        "palette_banks_16_colors": 16,
+        "palette_colors": 256,
+        "palette_offset": 12,
+        "palette_bytes": 512,
+        "textures": [
+          {
+            "index": 0,
+            "width": 352,
+            "height": 224,
+            "mode": 2,
+            "descriptor_offset": 528,
+            "payload_offset": 544,
+            "bytes": 78848,
+            "sha256": "c8553a8e2d5e6b6f3dd7e712d05feeda2e9ebf494c0fe48c9cd51c3c92314524"
+          },
+          {
+            "index": 1,
+            "width": 352,
+            "height": 224,
+            "mode": 2,
+            "descriptor_offset": 532,
+            "payload_offset": 79392,
+            "bytes": 78848,
+            "sha256": "af9b0ac8e114b6239c422b773360a1ee7fcb1d8e4f26c1837eb43869e74a78bd"
+          },
+          {
+            "index": 2,
+            "width": 352,
+            "height": 224,
+            "mode": 2,
+            "descriptor_offset": 536,
+            "payload_offset": 158240,
+            "bytes": 78848,
+            "sha256": "c1d70a0c401ddc8bf462ce383d0de82657278da0a57966f951dc3cf65c171430"
+          },
+          {
+            "index": 3,
+            "width": 352,
+            "height": 224,
+            "mode": 2,
+            "descriptor_offset": 540,
+            "payload_offset": 237088,
+            "bytes": 78848,
+            "sha256": "06b51fe9da0691d85202177765784c18d54ec9c7be8356670c093bd92668c7e5"
+          }
+        ],
+        "clear_prefix_bytes": 544
+      },
+      "decoder_reads": {
+        "status": "ok",
+        "error": "",
+        "requested_output_bytes": 315392,
+        "produced_output_bytes": 315392,
+        "source_word_reads": 111736,
+        "source_bytes_read": 223472,
+        "source_min_fs": 9946724,
+        "source_max_fs_end_exclusive": 10170196,
+        "source_reads_outside_resource_span": 0,
+        "nonsequential_source_reads": 0,
+        "full_filesystem_bytes": 16777216
+      }
+    }
+  ],
+  "claims": "Host protection decode and structural validation; not full game execution",
+  "all_bounded_spans": {
+    "directory": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/assets/filesystem",
+    "count": 234,
+    "bytes": 15012360
+  }
+}

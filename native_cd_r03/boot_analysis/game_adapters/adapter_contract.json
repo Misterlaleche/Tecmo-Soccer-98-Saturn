@@ -1,0 +1,133 @@
+{
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "passed": true,
+  "checks": [
+    {
+      "name": "two explicit sound port stores",
+      "passed": true
+    },
+    {
+      "name": "shadow stores remain useful JSR delay slots",
+      "passed": true
+    },
+    {
+      "name": "arcade PDR2 port literal",
+      "passed": true
+    },
+    {
+      "name": "relocated shadow literal is separate",
+      "passed": true
+    },
+    {
+      "name": "both port users resolve to R1",
+      "passed": true
+    },
+    {
+      "name": "sound function saves original PR",
+      "passed": true
+    },
+    {
+      "name": "sound function restores original PR",
+      "passed": true
+    },
+    {
+      "name": "SGL input handler reads arcade port base",
+      "passed": true
+    },
+    {
+      "name": "SGL input handler five odd-spaced reads",
+      "passed": true
+    },
+    {
+      "name": "ACCT_TBL odd-lane raw mapping",
+      "passed": true
+    },
+    {
+      "name": "ACCT_TBL source signature",
+      "passed": true
+    },
+    {
+      "name": "CAPA_TBL odd-lane raw mapping",
+      "passed": true
+    },
+    {
+      "name": "CAPA_TBL source signature",
+      "passed": true
+    }
+  ],
+  "sound": {
+    "literal_offset": 382484,
+    "expected_literal": 537919607,
+    "target_symbol": "_twc_sound_port_bridge",
+    "opcode_patches": [
+      {
+        "offset": 382052,
+        "expected": "2100",
+        "replacement": "410b"
+      },
+      {
+        "offset": 382206,
+        "expected": "2100",
+        "replacement": "410b"
+      }
+    ],
+    "mapping": "ST-V PDR2 bit4 set => Saturn SNDOFF7; clear => Saturn SNDON6"
+  },
+  "tables": [
+    {
+      "name": "ACCT_TBL",
+      "entry": 39624,
+      "runtime_entry": 100702920,
+      "original_first12": "d418d619d51975fe62402558",
+      "source_literal_offset": 39724,
+      "source_uncached_address": 571736065,
+      "raw_offset": 655360,
+      "bytes": 229376,
+      "program_file_offset": 638976,
+      "destination": 2097152,
+      "original_parser": 100925120,
+      "sha256": "f8f1fcc104aafa10339db56696fd596fd46131b676c8b1aad97fd25b4638f46d",
+      "fnv1a32": 953439036
+    },
+    {
+      "name": "CAPA_TBL",
+      "entry": 39660,
+      "runtime_entry": 100702956,
+      "original_first12": "d413d610d51375fe62402558",
+      "source_literal_offset": 39740,
+      "source_uncached_address": 571998209,
+      "raw_offset": 786432,
+      "bytes": 32768,
+      "program_file_offset": 770048,
+      "destination": 2097152,
+      "original_parser": 100925508,
+      "sha256": "b8c9a63fff5dc109228cfd136640abb6386a40f724eff3c7755af2dba470eddc",
+      "fnv1a32": 2561050671
+    }
+  ],
+  "sgllib_input": {
+    "literal_offset": 403884,
+    "expected_literal": 541065217,
+    "referencing_instruction": 403746,
+    "target_symbol": "_twc_jamma_mmio_shadow",
+    "shadow_bytes": 12,
+    "byte_offsets": [
+      0,
+      2,
+      4,
+      8,
+      10
+    ],
+    "logical_port_indexes": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "polarity": "Active-low bytes: bitwise complement of active-high logical JAMMA ports.",
+    "initial_value": "All FF; no buttons held before first poll.",
+    "preserved": "Original input packet formatter060629b0/060629f4 and original INTBACK handler06062a26"
+  },
+  "scope": "Source-backed adapter contracts and compiled code; actual execution must be separately verified."
+}

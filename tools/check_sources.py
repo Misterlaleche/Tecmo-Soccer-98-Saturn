@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Check the published source manifest and run ROM-independent host contracts.
+
+This does not claim Saturn execution. It can run in a fresh clone without the
+SDK, ROM, BIOS, emulator, game assets or external Python packages.
+"""
+from pathlib import Path
+import argparse
+import hashlib
+import json
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--manifest-only", action="store_true")
+    args = p.parse_args()
+    manifest = json.loads((ROOT / "docs/source_manifest.json").read_text())
+    failures = []
+    for item in manifest["files"]:
+        path = ROOT / item["path"]
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != item["sha256"]:
+            failures.append(item["path"])
+    if failures:
+        raise SystemExit("Source manifest mismatch: " + ", ".join(failures))
+    results = []
+    if not args.manifest_only:
+        native = ROOT / "native_cd_r03/boot_analysis/native_input"
+        backup = ROOT / "native_cd_r03/boot_analysis/native_backup"
+        bridge = ROOT / "native_cd_r03/asset_tools/stv_services"
+        cd = ROOT / "native_cd_r03/asset_tools/cd_backend"
+        cases = [
+            ("native_input", [native / "test_native_input.c", native / "twc_native_input.c"]),
+            ("pad", ["-DTWC_PAD_HOST_TEST", bridge / "test_pad.c", bridge / "twc_pad.c", bridge / "twc_pad_hw.c"]),
+            ("bridge610", ["-I" + str(native), bridge / "test_bridge.c", bridge / "twc_pad.c",
+                           bridge / "twc_stv_clock.c", bridge / "twc_stv_bridge.c", native / "twc_native_input.c"]),
+            ("native_backup", [backup / "test_native_backup.c", backup / "twc_native_backup.c"]),
+            ("cd_reader", [cd / "test_cd_reader.c", cd / "twc_cd_reader.c"]),
+        ]
+        with tempfile.TemporaryDirectory(prefix="twc98-contracts-") as temp:
+            for name, sources in cases:
+                exe = Path(temp) / name
+                command = ["cc", "-std=c99", "-O2", "-Wall", "-Wextra", "-Werror", *sources, "-o", exe]
+                subprocess.run([str(x) for x in command], check=True, cwd=ROOT)
+                result = subprocess.run([str(exe)], check=True, text=True, capture_output=True)
+                results.append({"name": name, "passed": True, "output": result.stdout.strip()})
+    print(json.dumps({"passed": True, "manifest_files": len(manifest["files"]), "host_contracts": results,
+                      "scope": "Source integrity and host contracts; not native game execution"}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "evidence_type": "static program analysis; no game execution or decryption by this audit",
+  "program_raw_to_runtime_addend": 100663296,
+  "program_mapping_evidence": "../research_hw/boot_analysis.json",
+  "disassembly_evidence": "reader_disassembly.txt",
+  "entry_points": {
+    "filesystem_init": 100701716,
+    "filename_comparator": 100701848,
+    "ordinary_reader": 100701884,
+    "protected_reader": 100702052,
+    "dma_transfer": 101044904,
+    "dma_wait": 101045196
+  },
+  "reader_common": {
+    "inputs": {
+      "R4": "filename pointer",
+      "R5": "destination pointer",
+      "R6": "overwritten; not a checked capacity or requested byte count"
+    },
+    "saved_and_restored_registers": [
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "PR"
+    ],
+    "untouched_registers_in_selected_bodies": [
+      "R8",
+      "R9"
+    ],
+    "defined_return_value": null,
+    "side_effect": {
+      "write_byte_address": 101159708,
+      "write_value": 1,
+      "cleared_before_return": false
+    },
+    "lookup": "Linear case-sensitive comparison, next catalog byte NUL or max12 stops match; wraps at count; no not-found return observed",
+    "size_source": "next directory start offset minus current start offset"
+  },
+  "initializer": {
+    "signature_bytes": 14,
+    "expected_program_string": 101077280,
+    "filesystem_base": 574619648,
+    "flag_clear_address": 101159708,
+    "probe_address": 83886072,
+    "probe_value": 4660,
+    "probe_behavior": "write word then spin until same value reads back"
+  },
+  "ordinary_reader": {
+    "transfer_arguments": {
+      "R4": "0x22400000 + directory start",
+      "R5": "original destination",
+      "R6": "adjacent-offset span"
+    },
+    "completion": "tail-call dma_wait before returning to original caller",
+    "callers_observed": [
+      {
+        "name": "FBI.DAT",
+        "call_pc": 100684342,
+        "filename_pc": 101075108,
+        "destination": 2097152,
+        "caller_r6": 393216
+      },
+      {
+        "name": "SG_DRV.DAT",
+        "call_pc": 100702366,
+        "filename_pc": 101075388,
+        "destination": 2670592,
+        "caller_r6": 23920
+      }
+    ]
+  },
+  "dma_helper": {
+    "engine": "SH-2 on-chip DMAC channel0, not SCU DMA",
+    "registers": {
+      "SAR0": 4294967168,
+      "DAR0": 4294967172,
+      "TCR0": 4294967176,
+      "CHCR0": 4294967180,
+      "DMAOR": 4294967216
+    },
+    "busy_predicate": "(CHCR0 & 3) == 1",
+    "other_writes": [
+      {
+        "address": 4294966897,
+        "value": 0
+      },
+      {
+        "address_expression": "GBR+0xb9",
+        "value": 16
+      },
+      {
+        "address": 4294966930,
+        "value": 17,
+        "condition": "destination < 0x20000000",
+        "register": "CCR",
+        "bits": "cache purge plus enable"
+      }
+    ]
+  },
+  "protected_reader": {
+    "clear_prefix_rule": "12 + 32*N32 + 4 + 4*N4",
+    "N32_location": "BE32 at resource+8",
+    "N4_location": "BE32 at resource+12+32*N32",
+    "source_word_rule": "(0x00400000 + encrypted_start_fs) / 2",
+    "output_longword_count_rule": "(next_directory_offset - encrypted_start_fs) >> 2",
+    "output_length_evidence_pcs": [
+      100702230,
+      100702234,
+      100702238,
+      100702260,
+      100702262,
+      100702264,
+      100702266,
+      100702268
+    ],
+    "source_compressed_length": null,
+    "source_consumption": "unknown until measured; must not be equated to requested output length",
+    "game_key": 85985555,
+    "fixed_subkey": 4626,
+    "register_sequence": [
+      {
+        "op": "write8",
+        "address": 83886065,
+        "value": 0
+      },
+      {
+        "op": "write16",
+        "address": 83886072,
+        "value_expression": "source_word & 0xffff"
+      },
+      {
+        "op": "write16",
+        "address": 83886074,
+        "value_expression": "source_word >>16"
+      },
+      {
+        "op": "write16",
+        "address": 83886076,
+        "value": 4626
+      },
+      {
+        "op": "write8",
+        "address": 83886065,
+        "value": 1
+      },
+      {
+        "op": "read32_repeat",
+        "address": 620756988,
+        "count_expression": "output_longword_count"
+      },
+      {
+        "op": "write8",
+        "address": 83886065,
+        "value": 0
+      }
+    ],
+    "transactions": [
+      {
+        "name": "TECMO.DAT",
+        "catalog_index": 181,
+        "fs_start": 9573264,
+        "fs_end_exclusive": 9630244,
+        "directory_span_bytes": 56980,
+        "first_eight_bytes_ascii": "TECMO   ",
+        "count_32byte_records": 16,
+        "count_4byte_records_fs_offset": 9573788,
+        "count_4byte_records": 1,
+        "clear_prefix_bytes": 532,
+        "clear_prefix_sha256": "6afa62f004ce1bb051322f5ca48de4014128d15c051cfde99f50df505015c2ee",
+        "encrypted_start_fs": 9573796,
+        "encrypted_start_cpu": 47322532,
+        "encrypted_start_cpu_uncached": 584193444,
+        "source_word_address": 6884050,
+        "game_key": 85985555,
+        "subkey": 4626,
+        "requested_output_bytes": 56448,
+        "requested_output_longwords": 14112,
+        "source_words_consumed": null,
+        "source_words_consumed_note": "Must be measured by decoder; output count is not source-consumption count.",
+        "input_tail_sha256": "3a2a54fa701ca4bb66d70c02f9fd9dd4e760fe04dd3ff3cd07b80ba8e5a22ee2",
+        "decoded_output_sha256": null,
+        "decoder_executed": false,
+        "caller": {
+          "call_pc": 100684076,
+          "filename_pc": 101075072,
+          "destination": 2097152,
+          "caller_r6": 196608
+        }
+      },
+      {
+        "name": "TITLE_S.BIN",
+        "catalog_index": 182,
+        "fs_start": 9630244,
+        "fs_end_exclusive": 9946180,
+        "directory_span_bytes": 315936,
+        "first_eight_bytes_ascii": "TITLE   ",
+        "count_32byte_records": 16,
+        "count_4byte_records_fs_offset": 9630768,
+        "count_4byte_records": 4,
+        "clear_prefix_bytes": 544,
+        "clear_prefix_sha256": "96589b96583595a3f0dc9e5eb9ed34e6ed82ec153b2bb5df8f6d4a8167dc16f3",
+        "encrypted_start_fs": 9630788,
+        "encrypted_start_cpu": 47379524,
+        "encrypted_start_cpu_uncached": 584250436,
+        "source_word_address": 6912546,
+        "game_key": 85985555,
+        "subkey": 4626,
+        "requested_output_bytes": 315392,
+        "requested_output_longwords": 78848,
+        "source_words_consumed": null,
+        "source_words_consumed_note": "Must be measured by decoder; output count is not source-consumption count.",
+        "input_tail_sha256": "61770b11d34baef6d58660284ac7df2514b0000c0f398060996e49ad4a75ac3e",
+        "decoded_output_sha256": null,
+        "decoder_executed": false,
+        "caller": {
+          "call_pc": 100684276,
+          "filename_pc": 101075096,
+          "destination": 2097152,
+          "caller_r6": 393216
+        }
+      },
+      {
+        "name": "TITLE_W.BIN",
+        "catalog_index": 183,
+        "fs_start": 9946180,
+        "fs_end_exclusive": 10262116,
+        "directory_span_bytes": 315936,
+        "first_eight_bytes_ascii": "TITLE   ",
+        "count_32byte_records": 16,
+        "count_4byte_records_fs_offset": 9946704,
+        "count_4byte_records": 4,
+        "clear_prefix_bytes": 544,
+        "clear_prefix_sha256": "e00fbcdd07d6a064a4fa1cb60e493fd99a5c7938f5cc3da0d8adbf1caeae9d51",
+        "encrypted_start_fs": 9946724,
+        "encrypted_start_cpu": 47695460,
+        "encrypted_start_cpu_uncached": 584566372,
+        "source_word_address": 7070514,
+        "game_key": 85985555,
+        "subkey": 4626,
+        "requested_output_bytes": 315392,
+        "requested_output_longwords": 78848,
+        "source_words_consumed": null,
+        "source_words_consumed_note": "Must be measured by decoder; output count is not source-consumption count.",
+        "input_tail_sha256": "3f8c4f9dba897f4be956e716fbaaac24face988025be6b4f401a1046a1488360",
+        "decoded_output_sha256": null,
+        "decoder_executed": false,
+        "caller": {
+          "call_pc": 100684276,
+          "filename_pc": 101075084,
+          "destination": 2097152,
+          "caller_r6": 393216
+        }
+      }
+    ],
+    "title_selection": {
+      "address": 101147947,
+      "zero": "TITLE_W.BIN",
+      "nonzero": "TITLE_S.BIN",
+      "meaning_traced": false
+    }
+  },
+  "standalone_crypto_glue": {
+    "candidate": "../research_prior/upstream_recomp/native-port/src/native_crypt5881.*",
+    "input_callback": "read LE16 from CPU-order filesystem image at 2*source_word - 0x00400000",
+    "output_store": "write each next() uint16 little-endian; two outputs per original longword read",
+    "requirement": "Reject unverified source reads; record consumed range; flag reads beyond catalog span for investigation",
+    "execution_performed_by_this_audit": false
+  },
+  "source_provenance": {
+    "mame_commit": "dc524e15acfddf13d94455a0c59e7a8ae36ee228",
+    "stv_cpp_blob_sha": "f0995a90e64139c93c03cde1e135cccd91730463",
+    "stv_protection_glue_url": "https://github.com/mamedev/mame/blob/dc524e15acfddf13d94455a0c59e7a8ae36ee228/src/mame/sega/stv.cpp#L348-L399",
+    "sh7604_cpp_blob_sha": "7c29e62e54537046831cc8fe9cbb48d0ef5749d5",
+    "sh7604_url": "https://github.com/mamedev/mame/blob/dc524e15acfddf13d94455a0c59e7a8ae36ee228/src/devices/cpu/sh/sh7604.cpp"
+  },
+  "limits": [
+    "Only selected call sites classified",
+    "No whole-game control flow traced",
+    "No Saturn or game execution",
+    "No game patches",
+    "No asset decryption in this audit"
+  ]
+}

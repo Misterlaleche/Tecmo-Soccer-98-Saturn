@@ -1,0 +1,45 @@
+{
+  "schema": "twc98-asset-export-verification-v1",
+  "checks": [
+    {
+      "name": "TECMO.DAT",
+      "check": "ASan/UBSan replay, exact decoded hash and exact read statistics",
+      "passed": true
+    },
+    {
+      "name": "TITLE_S.BIN",
+      "check": "ASan/UBSan replay, exact decoded hash and exact read statistics",
+      "passed": true
+    },
+    {
+      "name": "TITLE_W.BIN",
+      "check": "ASan/UBSan replay, exact decoded hash and exact read statistics",
+      "passed": true
+    },
+    {
+      "check": "Out-of-ROM callback rejected before any read/output",
+      "passed": true
+    },
+    {
+      "check": "Catalog-span crossing is explicitly reported",
+      "passed": true
+    },
+    {
+      "check": "Full-size wrong chip rejected by CRC/SHA1 gate",
+      "passed": true
+    },
+    {
+      "check": "Short header, oversized palette count and zero-width texture rejected",
+      "passed": true
+    }
+  ],
+  "passed": 7,
+  "failed": 0,
+  "visual_review": "Original TECMO red/white logo and Cup98/Soccer98 title artwork recognized from all three generated contact previews",
+  "sanitizer_scope": "AddressSanitizer and UndefinedBehaviorSanitizer active; LeakSanitizer disabled because the workspace ptrace harness prevents it from operating",
+  "not_claimed": [
+    "Original ST-V hardware capture comparison",
+    "Full game boot",
+    "Protection classification of other resources"
+  ]
+}

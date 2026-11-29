@@ -1,0 +1,104 @@
+{
+  "host_contract": {
+    "assertions": 991,
+    "scenario_groups": 3,
+    "state_bytes": 552,
+    "passed": true
+  },
+  "sh2_compile_succeeded": true,
+  "sh2_text_and_constants_bytes": 756,
+  "caller_owned_state_bytes": 552,
+  "core_63c_644_674_code_literal_bytes": 348,
+  "core_code_and_state_bytes_before_link_alignment_and_wrappers": 900,
+  "undefined_external_symbols": [],
+  "sections": [
+    {
+      "name": ".text",
+      "bytes": 0,
+      "flags": 6
+    },
+    {
+      "name": ".data",
+      "bytes": 0,
+      "flags": 3
+    },
+    {
+      "name": ".bss",
+      "bytes": 0,
+      "flags": 3
+    },
+    {
+      "name": ".text.read_be",
+      "bytes": 22,
+      "flags": 6
+    },
+    {
+      "name": ".text.write_be",
+      "bytes": 18,
+      "flags": 6
+    },
+    {
+      "name": ".text.add_stat",
+      "bytes": 64,
+      "flags": 6
+    },
+    {
+      "name": ".text.twc_backup_base",
+      "bytes": 36,
+      "flags": 6
+    },
+    {
+      "name": ".text.twc_backup_reset_stats",
+      "bytes": 84,
+      "flags": 6
+    },
+    {
+      "name": ".text.twc_backup_init",
+      "bytes": 28,
+      "flags": 6
+    },
+    {
+      "name": ".text.twc_backup_access",
+      "bytes": 160,
+      "flags": 6
+    },
+    {
+      "name": ".text.twc_backup_timing",
+      "bytes": 288,
+      "flags": 6
+    },
+    {
+      "name": ".text.twc_backup_record_start",
+      "bytes": 56,
+      "flags": 6
+    }
+  ],
+  "compile_command": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+    "-m2",
+    "-mb",
+    "-Os",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fomit-frame-pointer",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-c",
+    "twc_native_backup.c",
+    "-o",
+    "build/twc_native_backup.o"
+  ],
+  "source_sha256": "41d18bfb78ddc9df46896c70d8c335742a55866078b567b84ef73739e53ba2ab",
+  "header_sha256": "95d9bcc19e5a18ad1447ad0f916ae092c9a0ab64ea51e59347be1bf07eda1b46",
+  "object_sha256": "79d18610ef1d614ce3fbdecbb691d7909a372cba97e6442023ba174b189444b6",
+  "actual_saturn_or_sh2_execution_performed": false,
+  "independent_read_only_review": {
+    "reviewer": "prior_art",
+    "result": "No concrete bounds or ABI blocker found for the supported fresh slot0 call set.",
+    "integration_note": "Invoke record_start once after an accepted664 transaction. Do not rebuild selected counters from cumulative diagnostic counters after reset_stats."
+  },
+  "scope": "Bounded fresh slot0 score storage and selected statistics, with exact observed688 timing commands; private volatile home-console storage."
+}
