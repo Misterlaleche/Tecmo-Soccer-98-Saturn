@@ -1,4 +1,5 @@
 #include "twc_pad.h"
+#include "twc_native_input.h"
 
 int twc_pad_hw_sample(unsigned char phases[2][4],
                        unsigned int *sf, unsigned int *sr);
@@ -18,7 +19,11 @@ static unsigned actions(unsigned pressed)
 
 static unsigned system_bits(unsigned pressed)
 {
+#if TWC_CONSOLE_MODE
+    return (pressed >> 7) & 0x10u; /* START only; L has no console function. */
+#else
     return ((pressed >> 7) & 0x10u) | ((pressed >> 3) & 1u);
+#endif
 }
 
 int twc_pad_poll(TwcPadState *s, unsigned int p[6])

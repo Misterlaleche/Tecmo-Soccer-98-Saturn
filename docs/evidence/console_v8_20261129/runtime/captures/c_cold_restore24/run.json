@@ -1,0 +1,95 @@
+{
+  "argv": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+    "-video.driver",
+    "softfb",
+    "-sound",
+    "0",
+    "-autosave",
+    "1",
+    "-ss.region_autodetect",
+    "0",
+    "-ss.region_default",
+    "na",
+    "-ss.bios_na_eu",
+    "/workspace/scratch/8b8901005a7e/project_sources/02-mpr-17933-2-.bin",
+    "-ss.cart",
+    "none",
+    "-filesys.path_state",
+    "/tmp/tecmo-console-v8/c_cold_restore24/emulator_state/mcs",
+    "-filesys.path_sav",
+    "/tmp/tecmo-console-v8/c_cold_restore24/emulator_state/sav",
+    "-filesys.path_savbackup",
+    "/tmp/tecmo-console-v8/c_cold_restore24/emulator_state/b",
+    "-filesys.path_pgconfig",
+    "/tmp/tecmo-console-v8/c_cold_restore24/emulator_state/pgconfig",
+    "/tmp/tecmo-console-v8/build_c/game.cue"
+  ],
+  "wall_seconds": 24.233,
+  "exit_code": 0,
+  "end_reason": "SIGINT after 24 seconds",
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "input_images_before_run": [
+    {
+      "path": "/tmp/tecmo-console-v8/build_c/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19206432,
+      "sha256": "b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15"
+    },
+    {
+      "path": "/tmp/tecmo-console-v8/build_c/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 16723968,
+      "sha256": "ada5acc862666be9c6802247cdd1a5507e41f17cdb0230a0595117b3f60cc4fa"
+    }
+  ],
+  "input_images_after_run": [
+    {
+      "path": "/tmp/tecmo-console-v8/build_c/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19206432,
+      "sha256": "b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15"
+    },
+    {
+      "path": "/tmp/tecmo-console-v8/build_c/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 16723968,
+      "sha256": "ada5acc862666be9c6802247cdd1a5507e41f17cdb0230a0595117b3f60cc4fa"
+    }
+  ],
+  "inputs_unchanged_during_run": true,
+  "autosaves": [
+    {
+      "path": "/tmp/tecmo-console-v8/c_cold_restore24/emulator_state/mcs/game.fba69f59a54c10c181e5b8b10e98d439.mca",
+      "bytes": 1193858,
+      "sha256": "aa19e99338e444cf081385605cf9458f1fb1a30c9a70617903b34904d812ebd7"
+    }
+  ],
+  "capture_mode": "Actual Mednafen machine-state capture, no video recorder",
+  "requested_seconds": 24.0,
+  "sound_enabled": false,
+  "tool_sha256": "c62902740eb1324a8c1083758e80338de5bf97588e618bce83f49724999bead4",
+  "scope": "Emulator execution only. Independent state verification is a separate step. Sound disabled.",
+  "backup_source_run": "/tmp/tecmo-console-v8/c_saved3",
+  "backup_source_report_sha256": "bf6523e1d0ad5a7a210dda8231a69fb447c9b767db609f0b3fa2f10115e82faf",
+  "copied_persistent_files": [
+    {
+      "relative_path": "sav/game.fba69f59a54c10c181e5b8b10e98d439.bkr",
+      "source_path": "/tmp/tecmo-console-v8/c_saved3/emulator_state/sav/game.fba69f59a54c10c181e5b8b10e98d439.bkr",
+      "bytes": 32768,
+      "sha256": "aaf8a41fdd55e16aee93144938ff44516d4bbb27d5095471822c6c0e464af85c",
+      "copied_path": "/tmp/tecmo-console-v8/c_cold_restore24/emulator_state/sav/game.fba69f59a54c10c181e5b8b10e98d439.bkr",
+      "copied_sha256_before_run": "aaf8a41fdd55e16aee93144938ff44516d4bbb27d5095471822c6c0e464af85c",
+      "source_unchanged_after_run": true
+    }
+  ],
+  "cold_boot_with_backup": true,
+  "resume_requested": false,
+  "source_mca_copied": false,
+  "source_configuration_copied": false,
+  "backup_source_report_unchanged": true,
+  "backup_copy_verified": true
+}

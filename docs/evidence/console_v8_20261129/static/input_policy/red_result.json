@@ -1,0 +1,35 @@
+{
+  "compile_command": [
+    "cc",
+    "-std=c99",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wshadow",
+    "-Werror",
+    "-DTWC_CONSOLE_MODE=1",
+    "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input",
+    "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/common",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/test_console_input.c",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_native_input.c",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_pad.c",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_stv_bridge.c",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_stv_clock.c",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/common/twc_be.c",
+    "-o",
+    "/tmp/tecmo-console-v8-research/input_policy/console_input_red"
+  ],
+  "compile_exit": 0,
+  "run_command": [
+    "/tmp/tecmo-console-v8-research/input_policy/console_input_red"
+  ],
+  "run_exit": 1,
+  "stdout": "console input: 137 checks, 0/7 cases passed\n",
+  "stderr": "initialization_and_abi:110: f.window[0x143] == 2 && f.window[0x147] == 2\nl_is_inert_on_both_pads:129: twc_jamma_mmio_shadow[4] == 0xffu\ncaller_authorizes_each_start:167: twc_bridge_start(f.window, &f.input, 0) == 1\ncontrols_keep_their_mapping:203: twc_jamma_mmio_shadow[4] == 0xffu && coins_are_zero(&f)\nlogical_coins_cannot_bypass_policy:237: (f.input.raw_ports[2] & 3u) == 0\nvalidation_and_signed_probe:285: twc_bridge_start(f.window, &f.input, 0) == TWC_INPUT_BAD_STATE\nbridge_clock_and_gate_remain_active:308: read16(f.window, 0x108) == 0x400 && twc_jamma_mmio_shadow[4] == 0xef\n",
+  "test_sha256": "4a40f6c9f500c752680cf4f550c36c96291354d03fb012b94faea8b70a8f8c05",
+  "production_sha256": {
+    "twc_native_input.c": "225a8e6e57116625ac8b3f0a1ef92d528340ae45b51c621626d79256eedc3f35",
+    "twc_native_input.h": "eb9e9131c80f0aa6cb1c2a99e5f89660d967fa10a43a9d0f2fa69e5afe76109b",
+    "twc_pad.c": "2552b2a566ad8e95ec14701191387429905b4d0dc5a7647889ae1c0f873be49e"
+  }
+}

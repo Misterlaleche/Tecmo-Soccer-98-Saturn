@@ -1,0 +1,132 @@
+{
+  "kind": "READ_ONLY_EPR_CONTRACT",
+  "epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "spans": [
+    {
+      "name": "vdp2_publish_gate",
+      "start_address": "0x0605e6a6",
+      "raw_offset": 386726,
+      "end_exclusive_address": "0x0605e6b8",
+      "bytes": "c41320088b2dc41bc8018b2ad48cd58c9688",
+      "sha256": "68e0a510e5f92a23fa48f78758a2814c37baf225d7a527126ab87d6b916450bb"
+    },
+    {
+      "name": "rotation_copy",
+      "start_address": "0x0605e6de",
+      "raw_offset": 386782,
+      "end_exclusive_address": "0x0605e6fe",
+      "bytes": "c570c830890cc4ccc8018909c685d47f6503b056e630e080600c350cb0517468",
+      "sha256": "b200a09fef45c622fe586072d01c314605f4b79d83df42c7c7e6cbe7dc303ddb"
+    },
+    {
+      "name": "dma_completion",
+      "start_address": "0x0605e6fe",
+      "raw_offset": 386814,
+      "end_exclusive_address": "0x0605e708",
+      "bytes": "e1905013c903880189fb",
+      "sha256": "030002f096c022ec19318c52b89a64b2744ed40c382ff78ca4b4f526bd55f9bd"
+    },
+    {
+      "name": "vdp1_first_window_publish",
+      "start_address": "0x06064342",
+      "raw_offset": 410434,
+      "end_exclusive_address": "0x0606435c",
+      "bytes": "d61474fcd71c506051635265170017131725506b516e1708171b",
+      "sha256": "14edcfb3435b3e14b46cf8607c62c601db88e28834a35729ece8ed1e9dbca0f5"
+    },
+    {
+      "name": "vdp1_window_literal_pools",
+      "start_address": "0x06064394",
+      "raw_offset": 410516,
+      "end_exclusive_address": "0x060643a4",
+      "bytes": "060ffefc060fff00060fff28060fff2c",
+      "sha256": "18feb592615ee28eca783645f986740fba9dbd722e057a8847c2283a8964c5cc"
+    },
+    {
+      "name": "vdp1_window_setter",
+      "start_address": "0x06062e16",
+      "raw_offset": 405014,
+      "end_exclusive_address": "0x06062e52",
+      "bytes": "c150d33961036009c0a9c90120088d0565034008d243330c6022c20e6646604613631305e20142287201302c3068c2cc6013813e6046732c13036203",
+      "sha256": "218a8ac9f3f3f82e925aaa0c69caed7b7e747dc52d33eda1922c09732d351eb7"
+    },
+    {
+      "name": "original_vblank610",
+      "start_address": "0x0605e77c",
+      "raw_offset": 386940,
+      "end_exclusive_address": "0x0605e784",
+      "bytes": "d06a6002400b0009",
+      "sha256": "be8d882732b41ce33e2c856ebcb9cdecb2a9cd61e0e9e39c315efa5318e6321c"
+    },
+    {
+      "name": "attract_selector",
+      "start_address": "0x06006a2a",
+      "raw_offset": 27178,
+      "end_exclusive_address": "0x06006a38",
+      "bytes": "65e3d3306430d230644c420b741f",
+      "sha256": "fc36b626ddcd4a21e6db65febbba742f687c0a8a82e4baebeb916f475de81ba5"
+    },
+    {
+      "name": "attract_cycle",
+      "start_address": "0x06006b24",
+      "raw_offset": 27428,
+      "end_exclusive_address": "0x06006b30",
+      "bytes": "d34460307001c90362332200",
+      "sha256": "cfe4c565a1133cc90b61caf3d3730cb5086930ab4f2e1ec74b5f26ab04a13a18"
+    },
+    {
+      "name": "fade_update",
+      "start_address": "0x0603df78",
+      "raw_offset": 253816,
+      "end_exclusive_address": "0x0603dfd0",
+      "bytes": "26688b01a00414c26063880389001452854220088b0160e381428542600d30578b01605381428542d311600d430b61531403624172012421e003814153435242323c612331c78d021422a08d0009607324718141a08814c2",
+      "sha256": "6161a5557b84e5cf934e639d94abd8e886bf1f163ac938662780f98d565859b5"
+    }
+  ],
+  "live_v7_native610_call": {
+    "site": "0x0605e748",
+    "call": "0x0605e74c",
+    "return": "0x0605e750",
+    "bytes": "d0776002400b0009",
+    "literal_cell": "0x0605e928",
+    "literal_value": "0x06003d10"
+  },
+  "scaling": {
+    "mode": "704x448 interlaced",
+    "logical_x_to_vdp1": 2,
+    "logical_y_to_vdp1": 2,
+    "logical_x_to_nbg": 2,
+    "logical_y_to_nbg": 2,
+    "logical_x_to_rbg": 1,
+    "logical_y_to_rbg": 1
+  },
+  "source_shadows": {
+    "vdp2_regs": "0x060ffcc0",
+    "rpt_dest_pointer": "0x060ffe14",
+    "rpt_a": "0x060ffe1c",
+    "rpt_b": "0x060ffe84",
+    "rpt_source_stride": 104,
+    "rpt_dest_stride": 128,
+    "rpt_copy_bytes": 96,
+    "vdp1_window0_clip_start": "0x060fff08",
+    "vdp1_window0_clip_end": "0x060fff10",
+    "vdp1_window0_origin": "0x060fff34",
+    "vdp1_window1_clip_start": "0x060fff0c",
+    "vdp1_window1_clip_end": "0x060fff14",
+    "vdp1_window1_origin": "0x060fff38"
+  },
+  "host_test": {
+    "compiler": "cc -std=c99 -O2 -Wall -Wextra -Werror -fsanitize=undefined,address",
+    "run_env": "ASAN_OPTIONS=detect_leaks=0",
+    "result": "PASS",
+    "xy_settings": 1089,
+    "why_no_lsan": "LeakSanitizer cannot operate under ptrace in this executor; no allocation in production helpers."
+  },
+  "notes": [
+    "No emulator execution in this task.",
+    "No production kernel, build or patcher modified.",
+    "Only crt_math.c/h and host test added under console after explicit parent authorization.",
+    "Existing source shadows must never be cumulatively offset.",
+    "The 0605e748..784 block differs from EPR in v7."
+  ]
+}

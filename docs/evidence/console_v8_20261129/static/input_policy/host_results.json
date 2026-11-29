@@ -1,0 +1,122 @@
+[
+  {
+    "name": "console",
+    "compile_command": [
+      "cc",
+      "-std=c99",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Werror",
+      "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input",
+      "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/common",
+      "-DTWC_CONSOLE_MODE=1",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/test_console_input.c",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_native_input.c",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_pad.c",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_stv_bridge.c",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_stv_clock.c",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/common/twc_be.c",
+      "-o",
+      "/tmp/tecmo-console-v8-research/input_policy/console"
+    ],
+    "compile_exit": 0,
+    "compile_stdout": "",
+    "compile_stderr": "",
+    "run_command": [
+      "/tmp/tecmo-console-v8-research/input_policy/console"
+    ],
+    "run_exit": 0,
+    "stdout": "console input: 1276 checks, 7/7 cases passed\n",
+    "stderr": ""
+  },
+  {
+    "name": "historical_input",
+    "compile_command": [
+      "cc",
+      "-std=c99",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Werror",
+      "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input",
+      "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/common",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/boot_analysis/native_input/test_native_input.c",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_native_input.c",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/common/twc_be.c",
+      "-o",
+      "/tmp/tecmo-console-v8-research/input_policy/historical_input"
+    ],
+    "compile_exit": 0,
+    "compile_stdout": "",
+    "compile_stderr": "",
+    "run_command": [
+      "/tmp/tecmo-console-v8-research/input_policy/historical_input"
+    ],
+    "run_exit": 0,
+    "stdout": "{\"status\":\"passed\",\"checks\":362,\"state_bytes\":88,\"cpu_execution\":false}\n",
+    "stderr": ""
+  },
+  {
+    "name": "historical_bridge",
+    "compile_command": [
+      "cc",
+      "-std=c99",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Werror",
+      "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input",
+      "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/common",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/asset_tools/stv_services/test_bridge.c",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_native_input.c",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_pad.c",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_stv_bridge.c",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_stv_clock.c",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/common/twc_be.c",
+      "-o",
+      "/tmp/tecmo-console-v8-research/input_policy/historical_bridge"
+    ],
+    "compile_exit": 0,
+    "compile_stdout": "",
+    "compile_stderr": "",
+    "run_command": [
+      "/tmp/tecmo-console-v8-research/input_policy/historical_bridge"
+    ],
+    "run_exit": 0,
+    "stdout": "bridge: 128 assertions passed (pad/shadow/credit/start/clock/errors)\n",
+    "stderr": ""
+  },
+  {
+    "name": "historical_pad",
+    "compile_command": [
+      "cc",
+      "-std=c99",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Werror",
+      "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input",
+      "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/common",
+      "-DTWC_PAD_HOST_TEST",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/asset_tools/stv_services/test_pad.c",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_pad.c",
+      "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_pad_hw.c",
+      "-o",
+      "/tmp/tecmo-console-v8-research/input_policy/historical_pad"
+    ],
+    "compile_exit": 0,
+    "compile_stdout": "",
+    "compile_stderr": "",
+    "run_command": [
+      "/tmp/tecmo-console-v8-research/input_policy/historical_pad"
+    ],
+    "run_exit": 0,
+    "stdout": "pad protocol/mapping: 12 scenarios passed\n",
+    "stderr": ""
+  }
+]

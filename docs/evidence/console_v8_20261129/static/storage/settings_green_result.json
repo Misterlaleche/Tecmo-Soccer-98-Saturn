@@ -1,0 +1,20 @@
+{
+  "compile_command": [
+    "cc",
+    "-std=c99",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/test_console_settings.c",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/console_settings.c",
+    "-o",
+    "/tmp/tecmo-console-v8-research/storage/settings_green"
+  ],
+  "compile_exit": 0,
+  "run_exit": 0,
+  "stdout": "console settings: 7344 checks, 4/4 cases passed\n",
+  "stderr": "",
+  "source_sha256": "0ad6bcb054142a97aced52b981219651c828ddd7811ad93ad1a7de44241c8945",
+  "test_sha256": "e0b737dcae54ba5ef00b8a5c549f6c8b3a8ca3fd88da3299836069c893d2f174"
+}

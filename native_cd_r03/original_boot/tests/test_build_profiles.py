@@ -30,6 +30,17 @@ class BuildProfiles(unittest.TestCase):
         self.assertFalse(args.transient_boot)
         self.assertFalse(args.timing_full)
         self.assertFalse(args.timing_begin)
+        self.assertFalse(args.console_mode)
+
+    def test_console_requires_complete_production_profile(self):
+        self.rejected(["--console-mode"], "--console-mode requires")
+
+    def test_console_is_explicit_on_full_native_profile(self):
+        args = self.parse(NATIVE + ["--game-adapters", "--transient-boot",
+                                   "--timing-full", "--start-edge-latch",
+                                   "--action-edge-latch", "--rtc-io-rebase",
+                                   "--input-before-intback", "--console-mode"])
+        self.assertTrue(args.console_mode)
 
     def test_full_profile_is_explicit_and_preserves_start_report(self):
         args = self.parse(NATIVE + ["--transient-boot", "--timing-full",

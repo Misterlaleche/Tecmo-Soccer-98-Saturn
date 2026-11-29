@@ -1,0 +1,122 @@
+"""Console patches must be bounded, attributable and guarded by the exact source."""
+import importlib.util
+import json
+from pathlib import Path
+import struct
+import unittest
+
+BOOT = Path(__file__).resolve().parents[1]
+ROOT = BOOT.parents[1]
+SPEC = importlib.util.spec_from_file_location("prepare_console", BOOT / "console/prepare_console.py")
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+
+
+class ConsolePayload(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.epr = (ROOT / "intake_r02/recovered/epr20819.24").read_bytes()
+        cls.symbols = {"_twc_console_poll": {"address": 0x06008e8c},
+                       "_twc_console_dispatch": {"address": 0x06008af4},
+                       "_twc_crt_vdp1_hook": {"address": 0x060093c0},
+                       "_twc_crt_window1_clip": {"address": 0x06009420},
+                       "_twc_crt_window1_local": {"address": 0x06009440}}
+        cls.resident = bytes.fromhex("000b0009") + bytes(1600)
+        cls.auxiliary = bytes.fromhex("0009") + bytes(240) + bytes.fromhex("06003d3c06003d4406004a6c") + bytes(4)
+        cls.flow = json.loads((BOOT / "console/contracts/flow.json").read_text())
+        cls.attract = json.loads((BOOT / "console/contracts/attract.json").read_text())
+
+    def patch(self, epr=None, program=None, resident=None):
+        epr = self.epr if epr is None else epr
+        if program is None:
+            program = bytearray(epr[0x4000:0xfc000])
+            for offset in (0x8b50,0x8b54,0x8b60,0x8b6c):
+                struct.pack_into(">I",program,offset-0x4000,struct.unpack_from(">I",epr,offset)[0]+0x3700)
+        return MODULE.patch_console(program, epr, self.symbols,
+            self.resident if resident is None else resident,self.auxiliary)
+
+    def test_complete_patch_does_not_cross_audited_extents(self):
+        original = self.epr[0x4000:0xfc000]
+        output, changes = self.patch()
+        covered = set()
+        for row in changes:
+            at = row["payload_offset"]
+            after = bytes.fromhex(row["replacement_hex"])
+            cells = set(range(at, at + len(after)))
+            self.assertFalse(cells & covered)
+            covered |= cells
+            self.assertEqual(output[at:at+len(after)], after)
+        for i, (a, b) in enumerate(zip(original, output)):
+            if a != b:
+                self.assertIn(i, covered)
+        self.assertEqual(len(output), len(original))
+        self.assertEqual(output[0x94cc-0x4000:0x94dc-0x4000], self.epr[0x94cc:0x94dc])
+
+    def test_credit_tail_calls_keep_their_delay_slot_and_reach_one_rts(self):
+        output, _ = self.patch()
+        for row in self.flow["credit_cave"]["callers"]:
+            address = int(row["source"], 16)
+            if 0x06008a9e <= address < 0x06008ba0:
+                continue
+            at = address - 0x06004000
+            opcode = struct.unpack_from(">H", output, at)[0]
+            disp = opcode & 4095
+            if disp & 2048:
+                disp -= 4096
+            self.assertEqual(address + 4 + disp*2, 0x06008e88)
+            self.assertEqual(opcode >> 12, 0xb if row["kind"] == "BSR" else 0xa)
+            self.assertEqual(output[at+2:at+4], self.epr[address-0x06000000+2:address-0x06000000+4])
+
+    def test_title_still_has_press_start_and_all_poll_routes_use_console_gateway(self):
+        output, _ = self.patch()
+        for literal in self.flow["idle_poll"]["pointer_literals"]:
+            self.assertEqual(struct.unpack_from(">I", output, int(literal,16)-0x06004000)[0],
+                             self.symbols["_twc_console_poll"]["address"])
+        self.assertEqual(output[0x648f8-0x4000:0x64906-0x4000], b"PRESS START\0\0\0")
+        self.assertEqual(output[0x6491c-0x4000:0x6492f-0x4000], b"PRESS START BUTTON\0")
+
+    def test_only_classified_card_waits_are_extended(self):
+        output, changes = self.patch()
+        waits = [r for r in changes if r["kind"] == "console_attract_text_wait"]
+        self.assertEqual(len(waits), 112)
+        for row in self.attract["entries"]:
+            at = row["epr_offset"]-0x4000
+            self.assertEqual(output[at:at+2].hex(), row["replacement"])
+            self.assertEqual(row["new_scheduler_periods"]-row["fade_in_period_budget"],180)
+
+    def test_shared_literals_are_preserved_at_the_new_pc_relative_destinations(self):
+        output,_ = self.patch()
+        for instruction,literal,value in ((0x8a5c,0x8b90,0x06003d3c),
+                (0x8a6c,0x8b94,0x06003d44),(0x8a84,0x8b94,0x06003d44),
+                (0x8a94,0x8b98,0x06004a6c)):
+            opcode = struct.unpack_from(">H",output,instruction-0x4000)[0]
+            self.assertEqual(((instruction+4)&~3)+4*(opcode&255),literal)
+            self.assertEqual(struct.unpack_from(">I",output,literal-0x4000)[0],value)
+
+    def test_crt_hook_literal_is_aligned_and_original_system_clip_is_retained(self):
+        output,_ = self.patch()
+        opcode = struct.unpack_from(">H",output,0x64342-0x4000)[0]
+        literal = ((0x64342+4)&~3)+4*(opcode&255)
+        self.assertEqual(literal,0x6434c)
+        self.assertEqual(struct.unpack_from(">I",output,literal-0x4000)[0],
+                         self.symbols["_twc_crt_vdp1_hook"]["address"])
+        self.assertEqual(output[0x64300-0x4000:0x64342-0x4000],self.epr[0x64300:0x64342])
+
+    def test_wrong_epr_and_already_patched_spans_are_rejected(self):
+        epr = bytearray(self.epr)
+        epr[0x648f8] ^= 1
+        with self.assertRaises(ValueError):
+            self.patch(epr=bytes(epr))
+        program = bytearray(self.epr[0x4000:0xfc000])
+        program[0x5884-0x4000] ^= 1
+        with self.assertRaises(ValueError):
+            self.patch(program=bytes(program))
+
+    def test_bad_cave_size_and_missing_rts_are_rejected(self):
+        for data in (self.resident[:-1], bytes(1604), self.resident+bytes(4)):
+            with self.subTest(size=len(data)), self.assertRaises(ValueError):
+                self.patch(resident=data)
+
+
+if __name__ == "__main__":
+    unittest.main()

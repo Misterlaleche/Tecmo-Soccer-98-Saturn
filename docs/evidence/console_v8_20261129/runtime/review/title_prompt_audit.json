@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "build": "build_c",
+  "source_video": "/tmp/tecmo-console-v8/c_title_ready4/capture.mp4",
+  "source_sha256": "674b8e848b1cc03f425d25ad404d7ddae2304fc8bbc5382b57d96b79e748e1dc",
+  "frame_index_zero_based": 131,
+  "frame_timestamp_seconds": 2.1855166666666666,
+  "frame_rate": "60000/1001",
+  "extracted_frame": "/tmp/tecmo-console-v8-research/storage/title_blink_c/title_press_start_frame131.png",
+  "extracted_frame_sha256": "e4e5e46f98587e5e54ff0dc108a9e34ccf1269826cf4c6133f062d91a737b82f",
+  "method": "ffmpeg select=eq(n\\,131); one PNG, no image transformations",
+  "visual_observation": "PRESS START BUTTON is clearly visible and centered below title logo and above copyright. Other recorded samples omit the prompt as part of its blink cycle.",
+  "reviewer_emulation_executed": false
+}

@@ -1,0 +1,1356 @@
+{
+  "schema": "twc.console-v8.match-close.readonly.v1",
+  "generated_utc": "2026-11-29T22:30:27.213111+00:00",
+  "invocation": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/tmp/tecmo-console-v8/cycle_validation/verify_console_close.py",
+    "--repo",
+    "/tmp/tecmo-title-select-worktree",
+    "--build-dir",
+    "/tmp/tecmo-console-v8/build_c",
+    "--before",
+    "/tmp/tecmo-console-v8/c_return20",
+    "--after",
+    "/tmp/tecmo-console-v8/c_result3",
+    "--output",
+    "/tmp/tecmo-console-v8/cycle_validation/negative_reversed_report.json"
+  ],
+  "emulator_launched": false,
+  "physical_hardware_test": false,
+  "build_directory": "/tmp/tecmo-console-v8/build_c",
+  "epr_path": "/tmp/tecmo-user-bug-worktree/intake_r02/recovered/epr20819.24",
+  "checks": [
+    {
+      "name": "frozen C identity: game.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen C identity: game.iso",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen C identity: game.cue",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen C identity: payload_manifest.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen C identity: build/kernel.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "verified World Cup EPR identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "audited timing source identity: native_cd_r03/original_boot/backup/twc_native_backup.c",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "audited timing source identity: native_cd_r03/original_boot/input/twc_stv_clock.c",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "audited timing source identity: native_cd_r03/original_boot/input/twc_stv_bridge.c",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "console and full timing profile",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "P1 close: exact EPR bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "P1 close: original 688 literal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "P2 close: exact EPR bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "P2 close: original 688 literal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "session close: exact EPR bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "session close: original 688 literal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: parser received the tracked MCA",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: ABI size _twc_native_input_state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: ABI size _twc_native_frame_state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: ABI size _twc_native_backup_state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: ABI size _twc_kernel_report",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: clean execution and unchanged inputs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: exact audited BIOS",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: no expansion cartridge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: state matches receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: exact C input_images_before_run game.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: exact C input_images_before_run game.iso",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: exact C input_images_after_run game.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: exact C input_images_after_run game.iso",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: C cue",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: native identities and no errors",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: no coins, credits, continues or notification drops",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: one accepted P1 start and one New Game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: no repeat boot or filesystem init",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: original score checksum valid",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: custom configuration and CRT retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: eligible without credits",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: original call spans retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: redirected timing pool 00005f64",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: redirected timing pool 000063c8",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: actual timing and clock dispatch targets",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: parser received the tracked MCA",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: ABI size _twc_native_input_state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: ABI size _twc_native_frame_state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: ABI size _twc_native_backup_state",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: ABI size _twc_kernel_report",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: clean execution and unchanged inputs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: exact audited BIOS",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: no expansion cartridge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: state matches receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: exact C input_images_before_run game.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: exact C input_images_before_run game.iso",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: exact C input_images_after_run game.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: exact C input_images_after_run game.iso",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: C cue",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: native identities and no errors",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: no coins, credits, continues or notification drops",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: one accepted P1 start and one New Game",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: no repeat boot or filesystem init",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: original score checksum valid",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: custom configuration and CRT retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: eligible without credits",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: original call spans retained",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: redirected timing pool 00005f64",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: redirected timing pool 000063c8",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: actual timing and clock dispatch targets",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: media identity frame",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_result3: media identity mp4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact closure baseline state",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "exact post-close state",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "c_return20 -> c_result3: exact source-state hash",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "c_return20 -> c_result3: receipt confirms resumed unchanged source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20 -> c_result3: receipt counters agree with raw states",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "c_return20 -> c_result3: bounded monotone frames and clock",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "c_return20 -> c_result3: fractional clock consistent with each intervening frame",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "c_return20 -> c_result3: recorded video frame count agrees",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "unique captures in this audit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "zero duration baseline and unchanged begin stamps",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "exact bounded player and session close",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "original game returned once without automatic New Game",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "no injected input during close",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "conditional inferred close clocks lie inside interval",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "two positive closes with the unchanged stamp cannot fit",
+      "passed": false,
+      "detail": null
+    },
+    {
+      "name": "unused P2 timestamp cannot explain player close in interval",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "c_return20: current integrity helper on TEMP",
+      "passed": true,
+      "detail": {
+        "exit_code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "c_result3: current integrity helper on TEMP",
+      "passed": true,
+      "detail": {
+        "exit_code": 0,
+        "stderr": ""
+      }
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-console-v8/build_c/game.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-console-v8/build_c/game.iso",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-console-v8/build_c/game.cue",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-console-v8/build_c/payload_manifest.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-console-v8/build_c/build/kernel.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-user-bug-worktree/intake_r02/recovered/epr20819.24",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/backup/twc_native_backup.c",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_stv_clock.c",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_stv_bridge.c",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-title-select-worktree/native_cd_r03/tools/inspect_original.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-title-select-worktree/cd_environment/read_state_memory.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-title-select-worktree/native_cd_r03/report_profile.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-console-v8/cycle_validation/verify_console_close.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-console-v8/c_return20/run.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-console-v8/c_return20/emulator_state/mcs/game.fba69f59a54c10c181e5b8b10e98d439.mca",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-console-v8/c_result3/run.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-console-v8/c_result3/emulator_state/mcs/game.fba69f59a54c10c181e5b8b10e98d439.mca",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-console-v8/c_result3/frame.png",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input unchanged: /tmp/tecmo-console-v8/c_result3/capture.mp4",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "original_call_spans": [
+    {
+      "meaning": "P1 close",
+      "command": 32,
+      "address": "06005d60",
+      "end_exclusive": "06005d6e",
+      "bytes": "d1806312430be420d37f430b0009",
+      "pool_address": "06005f64",
+      "original_target_slot": "06000688",
+      "live_target_slot": "06003d88"
+    },
+    {
+      "meaning": "P2 close",
+      "command": 33,
+      "address": "06005e74",
+      "end_exclusive": "06005e80",
+      "bytes": "d13b6312430be421b7b90009",
+      "pool_address": "06005f64",
+      "original_target_slot": "06000688",
+      "live_target_slot": "06003d88"
+    },
+    {
+      "meaning": "session close",
+      "command": 1,
+      "address": "06006378",
+      "end_exclusive": "06006380",
+      "bytes": "d3136232420be401",
+      "pool_address": "060063c8",
+      "original_target_slot": "06000688",
+      "live_target_slot": "06003d88"
+    }
+  ],
+  "closure_inference": {
+    "status": "conditional inference, not an instruction or call trace",
+    "clock_unit": "native BIOS-derived ticks; no conversion to seconds",
+    "begin_timestamps": {
+      "p1": 1710,
+      "p2": 0,
+      "session": 1710
+    },
+    "interval": [
+      21969,
+      20778
+    ],
+    "p1_duration": 0,
+    "session_duration": 0,
+    "inferred_p1_close_clock": 1710,
+    "inferred_session_close_clock": 1710,
+    "separation_ticks": 0,
+    "minimum_positive_close_duration": 20259,
+    "two_close_lower_bound": 40518,
+    "unused_p2_candidate_clock": 0,
+    "assumptions": [
+      "Audited timing implementation, intact linked kernel and original caller bytes",
+      "No hidden intervening reinitialization or begin timestamp rewrite followed by restoration; endpoints and native counters are consistent with this",
+      "Small positive, monotone, non-overflow clock interval"
+    ],
+    "interpretation": "Under these conditions, one P1 close and one session close explain the sole accumulated durations; exact clocks are reconstructed from begin plus duration, not logged calls",
+    "statistics_start_count": "Zero is intentional because timing_record_start_enabled=false; the separate native-input accepted-start counter is [1,0]",
+    "console_credit_equation": "All coin/credit values must be zero independently of accepted starts; no credits_awarded-minus-starts equation is used"
+  },
+  "return_branches": {
+    "edges": [
+      {
+        "parent": "c_return20",
+        "child": "c_result3",
+        "parent_state_sha256": "ce23199e801ef216cd7a41be688b250a7596d3eae031b9b1a47a65aa20eef89e",
+        "child_state_sha256": "3b424fb037975ec35513b96e45783b663c03111033ab5c8481e14ad86f76e49d",
+        "frames_delta": -1187,
+        "clock_delta": -1191,
+        "recorded_video_frames": 162,
+        "independent_video_frame_bound": true,
+        "scope": "State hashes, receipt provenance and counter consistency; state-only host-time bounds are not independent frame evidence"
+      }
+    ],
+    "title_states": [],
+    "manually_reopened_menu_states": [],
+    "automatic_attract_states": [],
+    "image_review_method": "Exact PNGs were separately viewed by the auditing agent; this script preserves the hash-linked annotations and does not infer visible content from scene IDs or directory names"
+  },
+  "observations": [
+    {
+      "name": "c_return20",
+      "path": "/tmp/tecmo-console-v8/c_return20",
+      "state_relative_path": "emulator_state/mcs/game.fba69f59a54c10c181e5b8b10e98d439.mca",
+      "state_sha256": "ce23199e801ef216cd7a41be688b250a7596d3eae031b9b1a47a65aa20eef89e",
+      "state_bytes": 1707412,
+      "receipt_sha256": "ce01c5dd70216021ee223b4453ba72fdade97b59bdfbbc2d41396290fb805af1",
+      "source_state_sha256": "3b424fb037975ec35513b96e45783b663c03111033ab5c8481e14ad86f76e49d",
+      "source_run_recorded": "/tmp/tecmo-console-v8/c_result3",
+      "native_frames": 21907,
+      "clock_counter": 21969,
+      "clock_fraction": 3526762839,
+      "clock_gate": 0,
+      "system_word": 526589,
+      "private_commits": 4,
+      "frame_error": 0,
+      "input": {
+        "magic": "54494e31",
+        "poll_sequence": 21907,
+        "credited_sequence": 21907,
+        "error": 0,
+        "raw_ports": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "coins": [
+          0,
+          0
+        ],
+        "coins_processed": 0,
+        "credits_awarded": 0,
+        "starts": [
+          1,
+          0
+        ],
+        "continues": [
+          0,
+          0
+        ],
+        "dropped_notifications": 0,
+        "credit_limit": 24,
+        "credits": 0,
+        "remainder": 0
+      },
+      "window": {
+        "credits": 0,
+        "remainder": 0,
+        "eligibility": [
+          2,
+          2
+        ],
+        "stats_slot": 0,
+        "dirty": 0,
+        "config": [
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      "timestamps": {
+        "p1": 1710,
+        "p2": 0,
+        "session": 1710
+      },
+      "stats_hex": "1a01000000000000000000004da600004da600004da600004da9000000000000",
+      "stats": {
+        "starts": 0,
+        "continues": 0,
+        "player_max": 19878,
+        "player_min": 19878,
+        "player_total": 19878,
+        "session_total": 19881
+      },
+      "elapsed_total": 19881,
+      "backup_error": 0,
+      "game_checksum_stored": 2200623218,
+      "game_checksum_computed": 2200623218,
+      "game_duration_fields": [
+        19878,
+        19878
+      ],
+      "backup_sha256": "891630a1c15284dd674408ea08bfaecdc91fd74564b7b5d00126e74be1a83744",
+      "console": {
+        "auto_open": 0,
+        "module_loads": 2,
+        "menu_opens": 1,
+        "new_games": 1,
+        "save_status": 0,
+        "save_writes": 1,
+        "load_status": 1,
+        "last_action": 6,
+        "version": 1,
+        "scene_returns": 1,
+        "crt_applies": 20055,
+        "reserved": 0,
+        "config": [
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          0,
+          0
+        ],
+        "x": 4,
+        "y": -3,
+        "screen": 0,
+        "requested_players": 1
+      },
+      "scene": 0,
+      "selected_players": 1,
+      "report": {
+        "magic": 1415007028,
+        "version": 5,
+        "bytes": 208,
+        "phase": 5,
+        "error": 0,
+        "trap_slot": 0,
+        "trap_return_pc": 0,
+        "trap_call_pc": 0,
+        "trap_sr": 0,
+        "trap_sp": 0,
+        "trap_gbr": 0,
+        "trap_vbr": 0,
+        "trap_r4": 0,
+        "trap_r5": 0,
+        "trap_r6": 0,
+        "trap_r7": 0,
+        "trap_r0": 48,
+        "trap_r1": 0,
+        "trap_r2": 0,
+        "trap_r3": 0,
+        "original_entry": 100679680,
+        "reset_enabled": 1,
+        "reset_calls": 1,
+        "reset_result": 0,
+        "config634_enabled": 1,
+        "fs_init_calls": 1,
+        "fs_ready": 1,
+        "ordinary_reads": 49,
+        "protected_reads": 3,
+        "completed_reads": 54,
+        "log_sequence": 54,
+        "last_destination": 2097152,
+        "last_size": 56980,
+        "last_lba": 5342,
+        "last_fnv1a32": 1469566754,
+        "last_caller": 100684080,
+        "preserved_retail_before": 4109265384,
+        "preserved_retail_before_original": 4109265384,
+        "copied_program_fnv1a32": 2747104271,
+        "window_address": 100678912,
+        "window_bytes": 768,
+        "window_seed": 1
+      },
+      "receipt_continuity": {
+        "verified": true,
+        "checks": {
+          "new_autosave_replaced_the_copied_source": true,
+          "same_initialized_kernel_in_both_states": true,
+          "same_resident_report_identity": true,
+          "retained_completed_read_baseline": true,
+          "native_frames_continue_consistently": true,
+          "source_frame_count_exceeds_short_fresh_boot": true
+        },
+        "source_native_frames": 20720,
+        "final_native_frames": 21907,
+        "source_completed_reads": 50,
+        "final_completed_reads": 54,
+        "scope": "Copied-state identity and monotone native-counter consistency. The host-time heuristic does not independently exclude a fresh boot; game-state and transaction claims require separate inspection.",
+        "state_only_fresh_boot_frame_bound": 1220,
+        "frame_bound_basis": "ceil(requested wall seconds * 61); host-time heuristic, not an independent emulated-frame bound",
+        "independent_emulated_frame_count_available": false,
+        "fresh_boot_exclusion_proven": false
+      },
+      "media": [],
+      "input_injection": null
+    },
+    {
+      "name": "c_result3",
+      "path": "/tmp/tecmo-console-v8/c_result3",
+      "state_relative_path": "emulator_state/mcs/game.fba69f59a54c10c181e5b8b10e98d439.mca",
+      "state_sha256": "3b424fb037975ec35513b96e45783b663c03111033ab5c8481e14ad86f76e49d",
+      "state_bytes": 1775343,
+      "receipt_sha256": "2efb32875d434f680bca4028718eda2dc43a48eab7f2ad03131072c370f6eb18",
+      "source_state_sha256": "8e7fd857114b4d44df98e003d8705407821e7bf0f49f7c2c45e717c4bcf089bb",
+      "source_run_recorded": "/tmp/tecmo-console-v8/c_closing25",
+      "native_frames": 20720,
+      "clock_counter": 20778,
+      "clock_fraction": 190562864,
+      "clock_gate": 0,
+      "system_word": 526589,
+      "private_commits": 2,
+      "frame_error": 0,
+      "input": {
+        "magic": "54494e31",
+        "poll_sequence": 20720,
+        "credited_sequence": 20720,
+        "error": 0,
+        "raw_ports": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "coins": [
+          0,
+          0
+        ],
+        "coins_processed": 0,
+        "credits_awarded": 0,
+        "starts": [
+          1,
+          0
+        ],
+        "continues": [
+          0,
+          0
+        ],
+        "dropped_notifications": 0,
+        "credit_limit": 24,
+        "credits": 0,
+        "remainder": 0
+      },
+      "window": {
+        "credits": 0,
+        "remainder": 0,
+        "eligibility": [
+          2,
+          2
+        ],
+        "stats_slot": 0,
+        "dirty": 0,
+        "config": [
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          0,
+          0
+        ]
+      },
+      "timestamps": {
+        "p1": 1710,
+        "p2": 0,
+        "session": 1710
+      },
+      "stats_hex": "1a01000000000000000000000000000000000000000000000000000000000000",
+      "stats": {
+        "starts": 0,
+        "continues": 0,
+        "player_max": 0,
+        "player_min": 0,
+        "player_total": 0,
+        "session_total": 0
+      },
+      "elapsed_total": 0,
+      "backup_error": 0,
+      "game_checksum_stored": 2200583454,
+      "game_checksum_computed": 2200583454,
+      "game_duration_fields": [
+        0,
+        0
+      ],
+      "backup_sha256": "9678b17a8c5deee6f10b05daf70b667c66a106597f780950d265571a890fb359",
+      "console": {
+        "auto_open": 0,
+        "module_loads": 2,
+        "menu_opens": 1,
+        "new_games": 1,
+        "save_status": 0,
+        "save_writes": 1,
+        "load_status": 1,
+        "last_action": 5,
+        "version": 1,
+        "scene_returns": 0,
+        "crt_applies": 19034,
+        "reserved": 0,
+        "config": [
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          0,
+          0
+        ],
+        "x": 4,
+        "y": -3,
+        "screen": 0,
+        "requested_players": 1
+      },
+      "scene": 5,
+      "selected_players": 1,
+      "report": {
+        "magic": 1415007028,
+        "version": 5,
+        "bytes": 208,
+        "phase": 5,
+        "error": 0,
+        "trap_slot": 0,
+        "trap_return_pc": 0,
+        "trap_call_pc": 0,
+        "trap_sr": 0,
+        "trap_sp": 0,
+        "trap_gbr": 0,
+        "trap_vbr": 0,
+        "trap_r4": 0,
+        "trap_r5": 0,
+        "trap_r6": 0,
+        "trap_r7": 0,
+        "trap_r0": 44,
+        "trap_r1": 0,
+        "trap_r2": 0,
+        "trap_r3": 0,
+        "original_entry": 100679680,
+        "reset_enabled": 1,
+        "reset_calls": 1,
+        "reset_result": 0,
+        "config634_enabled": 1,
+        "fs_init_calls": 1,
+        "fs_ready": 1,
+        "ordinary_reads": 46,
+        "protected_reads": 2,
+        "completed_reads": 50,
+        "log_sequence": 50,
+        "last_destination": 2818048,
+        "last_size": 12016,
+        "last_lba": 2072,
+        "last_fnv1a32": 3032141505,
+        "last_caller": 100910980,
+        "preserved_retail_before": 4109265384,
+        "preserved_retail_before_original": 4109265384,
+        "copied_program_fnv1a32": 2747104271,
+        "window_address": 100678912,
+        "window_bytes": 768,
+        "window_seed": 1
+      },
+      "receipt_continuity": {
+        "verified": true,
+        "checks": {
+          "new_autosave_replaced_the_copied_source": true,
+          "same_initialized_kernel_in_both_states": true,
+          "same_resident_report_identity": true,
+          "retained_completed_read_baseline": true,
+          "native_frames_continue_consistently": true,
+          "source_frame_count_exceeds_short_fresh_boot": true
+        },
+        "source_native_frames": 20558,
+        "final_native_frames": 20720,
+        "source_completed_reads": 50,
+        "final_completed_reads": 50,
+        "recorded_video_frames": 162,
+        "scope": "Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound"
+      },
+      "media": [
+        {
+          "kind": "frame",
+          "relative_path": "frame.png",
+          "sha256": "646436f9802e9ca5d556e70db84ae61c08f53996e0ce959e71da3904f7d07811",
+          "bytes": 105580,
+          "human_visual_review": "CONTINUE? 5; no Credits caption visible"
+        },
+        {
+          "kind": "mp4",
+          "relative_path": "capture.mp4",
+          "sha256": "b478686c5b9145074aae7ec590ef937f57ec836461dc3cd7fdcc1d942f1d688f",
+          "bytes": 6404247,
+          "human_visual_review": null
+        }
+      ],
+      "input_injection": null
+    }
+  ],
+  "integrity_helper_results": [
+    {
+      "name": "c_return20",
+      "exit_code": 0,
+      "passed": true,
+      "state_sha256": "ce23199e801ef216cd7a41be688b250a7596d3eae031b9b1a47a65aa20eef89e",
+      "checks": [
+        {
+          "name": "clean actual emulator exit with unchanged inputs",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "audited retail BIOS and no expansion cartridge",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "autosave hash matches execution receipt",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "frozen executed disc identity",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "resident report header and manifest profile agree",
+          "passed": true,
+          "detail": {
+            "report_version": 5,
+            "report_bytes": 208,
+            "edge_profile": "actions",
+            "manifest_header_scope": "explicit version/size",
+            "pending_mask": 251662080,
+            "game_mask": 251662080,
+            "pending_report_offset": 68,
+            "pending_value": 0,
+            "terminal": false,
+            "pending_field_scope": "pending game-packed A/B/C/START bits",
+            "observations": {
+              "rtc_rebases": 48,
+              "pending_action_edges": 0
+            }
+          }
+        },
+        {
+          "name": "kernel image identity",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entire live resident initialized image",
+          "passed": true,
+          "detail": {
+            "bytes": 9136,
+            "live_sha256": "c4a0d6be5d26bf3b0dee457ff011ae5b30b4122e7afa98d60547319aff162018"
+          }
+        },
+        {
+          "name": "original entry and full-copy checksum recorded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "retail BIOS preserved before original entry",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private ST-V window address",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "console persistent state ABI",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "CRT mutable buffer extent",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "all initialized-code patch bytes in live game",
+          "passed": true,
+          "detail": 190
+        },
+        {
+          "name": "retail-compatible reset actually completed",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "native independent filesystem init reached",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "historical_run_written": false,
+      "temporary_copy_removed": true
+    },
+    {
+      "name": "c_result3",
+      "exit_code": 0,
+      "passed": true,
+      "state_sha256": "3b424fb037975ec35513b96e45783b663c03111033ab5c8481e14ad86f76e49d",
+      "checks": [
+        {
+          "name": "clean actual emulator exit with unchanged inputs",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "audited retail BIOS and no expansion cartridge",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "autosave hash matches execution receipt",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "frozen executed disc identity",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "resident report header and manifest profile agree",
+          "passed": true,
+          "detail": {
+            "report_version": 5,
+            "report_bytes": 208,
+            "edge_profile": "actions",
+            "manifest_header_scope": "explicit version/size",
+            "pending_mask": 251662080,
+            "game_mask": 251662080,
+            "pending_report_offset": 68,
+            "pending_value": 0,
+            "terminal": false,
+            "pending_field_scope": "pending game-packed A/B/C/START bits",
+            "observations": {
+              "rtc_rebases": 44,
+              "pending_action_edges": 0
+            }
+          }
+        },
+        {
+          "name": "kernel image identity",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "entire live resident initialized image",
+          "passed": true,
+          "detail": {
+            "bytes": 9136,
+            "live_sha256": "c4a0d6be5d26bf3b0dee457ff011ae5b30b4122e7afa98d60547319aff162018"
+          }
+        },
+        {
+          "name": "original entry and full-copy checksum recorded",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "retail BIOS preserved before original entry",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "private ST-V window address",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "console persistent state ABI",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "CRT mutable buffer extent",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "all initialized-code patch bytes in live game",
+          "passed": true,
+          "detail": 190
+        },
+        {
+          "name": "retail-compatible reset actually completed",
+          "passed": true,
+          "detail": null
+        },
+        {
+          "name": "native independent filesystem init reached",
+          "passed": true,
+          "detail": null
+        }
+      ],
+      "historical_run_written": false,
+      "temporary_copy_removed": true
+    }
+  ],
+  "input_identity": [
+    {
+      "path": "/tmp/tecmo-console-v8/build_c/game.bin",
+      "bytes": 19206432,
+      "sha256": "b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15"
+    },
+    {
+      "path": "/tmp/tecmo-console-v8/build_c/game.iso",
+      "bytes": 16723968,
+      "sha256": "ada5acc862666be9c6802247cdd1a5507e41f17cdb0230a0595117b3f60cc4fa"
+    },
+    {
+      "path": "/tmp/tecmo-console-v8/build_c/game.cue",
+      "bytes": 88,
+      "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+    },
+    {
+      "path": "/tmp/tecmo-console-v8/build_c/payload_manifest.json",
+      "bytes": 214140,
+      "sha256": "62077372abfa2c8a7ce800724bf529380bef4ff761c7c56927196d13f3635546"
+    },
+    {
+      "path": "/tmp/tecmo-console-v8/build_c/build/kernel.bin",
+      "bytes": 9136,
+      "sha256": "c4a0d6be5d26bf3b0dee457ff011ae5b30b4122e7afa98d60547319aff162018"
+    },
+    {
+      "path": "/tmp/tecmo-user-bug-worktree/intake_r02/recovered/epr20819.24",
+      "bytes": 1048576,
+      "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+    },
+    {
+      "path": "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/backup/twc_native_backup.c",
+      "bytes": 3767,
+      "sha256": "41d18bfb78ddc9df46896c70d8c335742a55866078b567b84ef73739e53ba2ab"
+    },
+    {
+      "path": "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_stv_clock.c",
+      "bytes": 787,
+      "sha256": "c7793d6ec429798a0dc0923f404258b427e8e802af9b0c300e2182a28842499d"
+    },
+    {
+      "path": "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_stv_bridge.c",
+      "bytes": 2835,
+      "sha256": "300bdae392911eaa907a87d198033a2d577b06e0d5b79ca63564cc8ef21fe4c8"
+    },
+    {
+      "path": "/tmp/tecmo-title-select-worktree/native_cd_r03/tools/inspect_original.py",
+      "bytes": 8646,
+      "sha256": "e52444bf64ce49dee8aeacbf7bf1e590b5bf5933e6d9095ecbe41a801d73c716"
+    },
+    {
+      "path": "/tmp/tecmo-title-select-worktree/cd_environment/read_state_memory.py",
+      "bytes": 4476,
+      "sha256": "8e3dfcf12eb6ab0bd687b3372d0d926c314dc52b199bebb50994390dac630ab4"
+    },
+    {
+      "path": "/tmp/tecmo-title-select-worktree/native_cd_r03/report_profile.py",
+      "bytes": 6171,
+      "sha256": "7f3b92d9c886374f16daa39512f6afb050b2172e16960a25f77c673894cebc40"
+    },
+    {
+      "path": "/tmp/tecmo-console-v8/cycle_validation/verify_console_close.py",
+      "bytes": 28918,
+      "sha256": "a405599850f59e15630638dcfe556c485c86fd32195d370c514aec6d82a5f9df"
+    },
+    {
+      "path": "/tmp/tecmo-console-v8/c_return20/run.json",
+      "bytes": 6556,
+      "sha256": "ce01c5dd70216021ee223b4453ba72fdade97b59bdfbbc2d41396290fb805af1"
+    },
+    {
+      "path": "/tmp/tecmo-console-v8/c_return20/emulator_state/mcs/game.fba69f59a54c10c181e5b8b10e98d439.mca",
+      "bytes": 1707412,
+      "sha256": "ce23199e801ef216cd7a41be688b250a7596d3eae031b9b1a47a65aa20eef89e"
+    },
+    {
+      "path": "/tmp/tecmo-console-v8/c_result3/run.json",
+      "bytes": 4489,
+      "sha256": "2efb32875d434f680bca4028718eda2dc43a48eab7f2ad03131072c370f6eb18"
+    },
+    {
+      "path": "/tmp/tecmo-console-v8/c_result3/emulator_state/mcs/game.fba69f59a54c10c181e5b8b10e98d439.mca",
+      "bytes": 1775343,
+      "sha256": "3b424fb037975ec35513b96e45783b663c03111033ab5c8481e14ad86f76e49d"
+    },
+    {
+      "path": "/tmp/tecmo-console-v8/c_result3/frame.png",
+      "bytes": 105580,
+      "sha256": "646436f9802e9ca5d556e70db84ae61c08f53996e0ce959e71da3904f7d07811"
+    },
+    {
+      "path": "/tmp/tecmo-console-v8/c_result3/capture.mp4",
+      "bytes": 6404247,
+      "sha256": "b478686c5b9145074aae7ec590ef937f57ec836461dc3cd7fdcc1d942f1d688f"
+    }
+  ],
+  "limitations": [
+    "Read-only reinspection of existing emulator captures. No new Mednafen execution and no Saturn hardware test was performed by this audit.",
+    "The elapsed-close inference is conditional; no instruction log or service-call log exists for this interval.",
+    "State-only resume steps provide copied-state hashes and monotone-counter evidence. Their host-time frame bounds do not independently exclude a fresh boot; the report retains that limitation.",
+    "Recorded video frames are checked only where available. The native fractional clock is not identical to the frame counter.",
+    "The supplied chain begins at c_result3; its earlier parent receipt is recorded but earlier gameplay ancestry is outside this audit.",
+    "This is the single-P1, unchanged configuration, small-clock build C case. It does not establish two-player or arbitrary long-session closure behavior.",
+    "Current audited source hashes and the exact frozen linked kernel are checked separately; the frozen build directory itself does not contain a full C-source snapshot.",
+    "Temporary helper outputs are removed. Historical receipts, states, media, source files and frozen build inputs are checked unchanged."
+  ],
+  "passed": false,
+  "checks_total": 105,
+  "failed_checks": [
+    "exact closure baseline state",
+    "exact post-close state",
+    "c_return20 -> c_result3: exact source-state hash",
+    "c_return20 -> c_result3: receipt counters agree with raw states",
+    "c_return20 -> c_result3: bounded monotone frames and clock",
+    "c_return20 -> c_result3: fractional clock consistent with each intervening frame",
+    "c_return20 -> c_result3: recorded video frame count agrees",
+    "zero duration baseline and unchanged begin stamps",
+    "exact bounded player and session close",
+    "original game returned once without automatic New Game",
+    "conditional inferred close clocks lie inside interval",
+    "two positive closes with the unchanged stamp cannot fit"
+  ]
+}

@@ -1,0 +1,545 @@
+{
+  "schema": 1,
+  "passed": true,
+  "scope": "Static EPR/source contract only; no hardware, emulator, game-menu or persistent-save execution",
+  "epr": {
+    "path": "/tmp/tecmo-title-select-worktree/intake_r02/recovered/epr20819.24",
+    "bytes": 1048576,
+    "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+  },
+  "program": {
+    "path": "/tmp/tecmo-title-select/build_combined/cd/PROGRAM.BIN",
+    "sha256": "404e1df0c28be555b7c129cfc258aaeff17c10441b8a3534b2b7ee457f92ae8c",
+    "bytes": 1015808
+  },
+  "source_files": {
+    "native_cd_r03/original_boot/input/twc_native_input.c": "225a8e6e57116625ac8b3f0a1ef92d528340ae45b51c621626d79256eedc3f35",
+    "native_cd_r03/original_boot/services/twc_stv_config.s": "9c80b4124c9bdcdc175223698024c6373a023acaf2818624cb6f8ebbd3fa461d",
+    "native_cd_r03/original_boot/backup/twc_native_backup.c": "41d18bfb78ddc9df46896c70d8c335742a55866078b567b84ef73739e53ba2ab",
+    "native_cd_r03/original_boot/kernel.c": "cebf5541efbae625eaee7d3a13a2daf7a6ca1c8e429ae909a7fb68317405d011"
+  },
+  "checks": [
+    {
+      "name": "exact verified World Cup EPR",
+      "passed": true
+    },
+    {
+      "name": "header game ID",
+      "passed": true
+    },
+    {
+      "name": "header default eight-byte config",
+      "passed": true
+    },
+    {
+      "name": "test overlay header destination",
+      "passed": true
+    },
+    {
+      "name": "test overlay first code literal matches its own BSS boundary",
+      "passed": true
+    },
+    {
+      "name": "main startup calls config apply with BSR delay NOP",
+      "passed": true
+    },
+    {
+      "name": "main config entry and return",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 005070",
+      "passed": true
+    },
+    {
+      "name": "config copy service",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 0050d4",
+      "passed": true
+    },
+    {
+      "name": "system config reference retained",
+      "passed": true
+    },
+    {
+      "name": "cfg1 original numerical lookup",
+      "passed": true
+    },
+    {
+      "name": "cfg2 original numerical lookup",
+      "passed": true
+    },
+    {
+      "name": "cfg3 original numerical lookup",
+      "passed": true
+    },
+    {
+      "name": "cfg4 original numerical lookup",
+      "passed": true
+    },
+    {
+      "name": "cfg0 original menu title",
+      "passed": true
+    },
+    {
+      "name": "cfg0 original value labels",
+      "passed": true
+    },
+    {
+      "name": "cfg1 original menu title",
+      "passed": true
+    },
+    {
+      "name": "cfg1 original value labels",
+      "passed": true
+    },
+    {
+      "name": "cfg2 original menu title",
+      "passed": true
+    },
+    {
+      "name": "cfg2 original value labels",
+      "passed": true
+    },
+    {
+      "name": "cfg3 original menu title",
+      "passed": true
+    },
+    {
+      "name": "cfg3 original value labels",
+      "passed": true
+    },
+    {
+      "name": "cfg4 original menu title",
+      "passed": true
+    },
+    {
+      "name": "cfg4 original value labels",
+      "passed": true
+    },
+    {
+      "name": "cfg5 original menu title",
+      "passed": true
+    },
+    {
+      "name": "cfg5 original value labels",
+      "passed": true
+    },
+    {
+      "name": "service menu accepts first three indices 0..3",
+      "passed": true
+    },
+    {
+      "name": "service menu accepts next three indices 0..2",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 0e0c78",
+      "passed": true
+    },
+    {
+      "name": "service menu writes through slot630",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 00ec9e",
+      "passed": true
+    },
+    {
+      "name": "normal period timer reads cfg1-derived word",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 00eca0",
+      "passed": true
+    },
+    {
+      "name": "two-player test uses selected-player mask 3",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 00ecae",
+      "passed": true
+    },
+    {
+      "name": "two-player addition uses cfg2-derived word",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 00ecba",
+      "passed": true
+    },
+    {
+      "name": "overtime uses cfg4-derived word",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 00ec94",
+      "passed": true
+    },
+    {
+      "name": "current period timer address",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 00ec96",
+      "passed": true
+    },
+    {
+      "name": "period state selects ordinary vs overtime",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 03db2c",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 03db2e",
+      "passed": true
+    },
+    {
+      "name": "timecount feeds subcounter reload",
+      "passed": true
+    },
+    {
+      "name": "subcounter decrement and reload before timer decrement",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 03ea5c",
+      "passed": true
+    },
+    {
+      "name": "difficulty consumer 0603ea5c",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 03f7ac",
+      "passed": true
+    },
+    {
+      "name": "difficulty consumer 0603f7ac",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 00d1aa",
+      "passed": true
+    },
+    {
+      "name": "V-goal gate 0600d1aa",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 00d210",
+      "passed": true
+    },
+    {
+      "name": "V-goal gate 0600d210",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 00d1ac",
+      "passed": true
+    },
+    {
+      "name": "penalty consumer 0600d1ac",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 00d2b4",
+      "passed": true
+    },
+    {
+      "name": "penalty consumer 0600d2b4",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 00d404",
+      "passed": true
+    },
+    {
+      "name": "penalty consumer 0600d404",
+      "passed": true
+    },
+    {
+      "name": "MOV.L literal opcode at EPR 00d444",
+      "passed": true
+    },
+    {
+      "name": "penalty consumer 0600d444",
+      "passed": true
+    },
+    {
+      "name": "five-kick opening gate uses enum2",
+      "passed": true
+    },
+    {
+      "name": "sudden death followup uses enum1",
+      "passed": true
+    },
+    {
+      "name": "prepared main config code is unchanged",
+      "passed": true
+    },
+    {
+      "name": "prepared config slot relocated",
+      "passed": true
+    },
+    {
+      "name": "prepared system config reference relocated",
+      "passed": true
+    }
+  ],
+  "check_count": 68,
+  "default_config_hex": "0101010101010000",
+  "config_slot0_private_offset": 414,
+  "config_bytes": 8,
+  "options": [
+    {
+      "index": 0,
+      "original_label": "DIFFICULTY",
+      "valid_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "default_index": 1,
+      "original_value_labels": [
+        "EASY_____",
+        "NORMAL___",
+        "HARD_____",
+        "VERY HARD"
+      ],
+      "private_window_offset": 414,
+      "private_address_current_layout": 100679326,
+      "derived_game_address": 101147936,
+      "derived_game_width": 1,
+      "numeric_table": null,
+      "test_overlay_label_epr_offset": 988612,
+      "test_overlay_label_runtime_address": 100750788,
+      "test_overlay_value_table_epr_offset": 989828
+    },
+    {
+      "index": 1,
+      "original_label": "GAME TIME",
+      "valid_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "default_index": 1,
+      "original_value_labels": [
+        "60sec_",
+        "90sec_",
+        "120sec",
+        "150sec"
+      ],
+      "private_window_offset": 415,
+      "private_address_current_layout": 100679327,
+      "derived_game_address": 101147938,
+      "derived_game_width": 2,
+      "numeric_table": {
+        "raw_offset": 413602,
+        "runtime_address": 101076898,
+        "bytes_hex": "003c005a00780096",
+        "values": [
+          60,
+          90,
+          120,
+          150
+        ]
+      },
+      "test_overlay_label_epr_offset": 988624,
+      "test_overlay_label_runtime_address": 100750800,
+      "test_overlay_value_table_epr_offset": 989844
+    },
+    {
+      "index": 2,
+      "original_label": "EXTEND TIME FOR PERSON",
+      "valid_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "default_index": 1,
+      "original_value_labels": [
+        "0sec_",
+        "30sec",
+        "60sec",
+        "90sec"
+      ],
+      "private_window_offset": 416,
+      "private_address_current_layout": 100679328,
+      "derived_game_address": 101147940,
+      "derived_game_width": 2,
+      "numeric_table": {
+        "raw_offset": 413610,
+        "runtime_address": 101076906,
+        "bytes_hex": "0000001e003c005a",
+        "values": [
+          0,
+          30,
+          60,
+          90
+        ]
+      },
+      "test_overlay_label_epr_offset": 988636,
+      "test_overlay_label_runtime_address": 100750812,
+      "test_overlay_value_table_epr_offset": 989860
+    },
+    {
+      "index": 3,
+      "original_label": "TIME COUNT",
+      "valid_indices": [
+        0,
+        1,
+        2
+      ],
+      "default_index": 1,
+      "original_value_labels": [
+        "54/60sec",
+        "1sec____",
+        "66/60sec"
+      ],
+      "private_window_offset": 417,
+      "private_address_current_layout": 100679329,
+      "derived_game_address": 101147942,
+      "derived_game_width": 2,
+      "numeric_table": {
+        "raw_offset": 413618,
+        "runtime_address": 101076914,
+        "bytes_hex": "0036003c00420042",
+        "values": [
+          54,
+          60,
+          66,
+          66
+        ]
+      },
+      "test_overlay_label_epr_offset": 988660,
+      "test_overlay_label_runtime_address": 100750836,
+      "test_overlay_value_table_epr_offset": 989876
+    },
+    {
+      "index": 4,
+      "original_label": "V GOAL EXTRA",
+      "valid_indices": [
+        0,
+        1,
+        2
+      ],
+      "default_index": 1,
+      "original_value_labels": [
+        "OFF__",
+        "30sec",
+        "60sec"
+      ],
+      "private_window_offset": 418,
+      "private_address_current_layout": 100679330,
+      "derived_game_address": 101147944,
+      "derived_game_width": 2,
+      "numeric_table": {
+        "raw_offset": 413626,
+        "runtime_address": 101076922,
+        "bytes_hex": "0000001e003c003c",
+        "values": [
+          0,
+          30,
+          60,
+          60
+        ]
+      },
+      "test_overlay_label_epr_offset": 988672,
+      "test_overlay_label_runtime_address": 100750848,
+      "test_overlay_value_table_epr_offset": 989892
+    },
+    {
+      "index": 5,
+      "original_label": "P.K",
+      "valid_indices": [
+        0,
+        1,
+        2
+      ],
+      "default_index": 1,
+      "original_value_labels": [
+        "OFF_________",
+        "SUDDEN DEATH",
+        "5KICK&SD____"
+      ],
+      "private_window_offset": 419,
+      "private_address_current_layout": 100679331,
+      "derived_game_address": 101147946,
+      "derived_game_width": 1,
+      "numeric_table": null,
+      "test_overlay_label_epr_offset": 988688,
+      "test_overlay_label_runtime_address": 100750864,
+      "test_overlay_value_table_epr_offset": 989908
+    }
+  ],
+  "unused_or_preserved": [
+    {
+      "index": 6,
+      "meaning": "Hidden World Cup/World Soccer title selector",
+      "default": 0,
+      "valid_indices": [
+        0,
+        1
+      ],
+      "derived_game_address": 101147947
+    },
+    {
+      "index": 7,
+      "meaning": "Not consumed by main apply routine; preserve existing byte",
+      "default": 0
+    }
+  ],
+  "apply": {
+    "runtime_function": 100683882,
+    "raw_offset": 20586,
+    "code_bytes": 142,
+    "code_sha256": "633c610c1a2f0c69bc43869b11166b3167ce1708b3277261c454b4e7fbbc12bd",
+    "startup_call_raw_offset": 16526,
+    "startup_call_expected_hex": "b7ec0009",
+    "entry_expected_hex": "2fe64f227ff8d23d6ef36322430b64e3",
+    "return_expected_hex": "7f084f26000b6ef6",
+    "required_existing_literal_relocations": [
+      {
+        "raw_offset": 20840,
+        "old": "06000634",
+        "prepared": "06003d34"
+      },
+      {
+        "raw_offset": 20888,
+        "old": "06000798",
+        "prepared": "06003e98"
+      }
+    ],
+    "new_patch_required_for_option_values": false,
+    "integration": "Update validated desired bytes at private window+19e; call main 0600506a synchronously from Options exit before New Game; do not call test-overlay code or slot630."
+  },
+  "recommended_requested_rows": {
+    "Difficulty": 0,
+    "Play Time": 1,
+    "Extra Time / V-Goal": 4,
+    "Penalty Shootout": 5
+  },
+  "time_semantics": {
+    "regular_period": "W0607654e = derived cfg1, plus derived cfg2 when W06097148==3 and B06076548==0",
+    "extra_period": "W0607654e = derived cfg4 when B06076548!=0",
+    "clock_quantum": "Derived cfg3 reloads W060708f2; countdown updates decrement period timer once per quantum when original active-state predicates permit. 60 updates per timer unit at default; labels describe nominal seconds, not a measured wall-clock duration."
+  },
+  "persistence": "Current native backup and private config are volatile and initialized on every boot; Saturn persistence must be added separately. Original menu uses ST-V slot630, currently an explicit trap.",
+  "test_overlay": {
+    "epr_origin": 917504,
+    "linked_runtime_origin": 100679680,
+    "game_assignments_runtime_function": 100682244,
+    "game_assignments_epr_offset": 920068,
+    "warning": "Same runtime origin as main game; not a callable submenu while main program is resident. Its SGL/render/task globals and service write slot differ."
+  }
+}

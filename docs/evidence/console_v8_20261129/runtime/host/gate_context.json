@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "full_host_suite_passed": true,
+  "host_groups": 26,
+  "source_manifest_sha256_at_full_suite": "801e436ffacbcff3c2f296c26c1ce9383dc090e9a3c14b5046401e4e9a452a3c",
+  "source_manifest_files_at_full_suite": 1658,
+  "post_suite_changes": "Only documentation, audit receipts, and the separately executed close verifier were added. No Saturn runtime source or host contract implementation changed. The final source manifest is checked again before publication.",
+  "compiled_source_snapshot_files": 96,
+  "compiled_source_snapshot_matches_current": true,
+  "verified_states": 47,
+  "excluded_attempts": 2,
+  "whitespace_check": {
+    "authored_files": "Passed staged diff --check",
+    "archival_exception": "static/crt_attract/CRT_ATTRACT_REVIEW.md retains one extra blank line at EOF to preserve the research copy SHA recorded in research_inventory.json. No code whitespace defect."
+  }
+}

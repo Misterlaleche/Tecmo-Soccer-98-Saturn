@@ -8,8 +8,12 @@ Los binarios que contienen ROM, BIOS o recursos del juego se reconstruyen con lo
 
 ### Elegir la identidad antes de reconstruir
 
-El candidato actual v7 reduce la espera del título a la selección. Su método,
-resultados y límites están en
+El candidato actual es el **build C v8**, con menú de consola sin monedas,
+opciones y centrado CRT persistentes. Su identidad y resultados están en
+[ESTADO.md](ESTADO.md) y en el
+[índice de ejecución v8](evidence/console_v8_20261129/runtime/README.md).
+La base v7 reduce la espera del título a la selección; su método,
+resultados y límites históricos están en
 [OPTIMIZACION_CARGA_SELECCION.md](OPTIMIZACION_CARGA_SELECCION.md).
 El candidato anterior B incorpora cambios de CD y diagnóstico visible a raíz de
 la incidencia descrita en [INCIDENCIA_CD_Y_ARRANQUE.md](INCIDENCIA_CD_Y_ARRANQUE.md).
@@ -17,6 +21,7 @@ No sustituye retrospectivamente las imágenes de los estados históricos.
 
 | Imagen | SHA-256 de `game.bin` | Uso |
 | --- | --- | --- |
+| v8 consola, build C congelado | `b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15` | Menú, opciones, guardado/carga fría, CRT y entrada al campo sin monedas |
 | v5 histórico | `c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f` | Sesiones/P2 y estados anteriores a los cambios de CD |
 | v7 de carga de selección | `66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6` | Nueva transición título → selector, controles y continuación propia |
 | B congelado y ejecutado | `fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608` | Capturas `csct_cache_*` y comparación controlada de navegación |
@@ -40,7 +45,30 @@ verificado. El informe de salida debe quedar fuera de las capturas. No cambies
 los recibos históricos para adaptar sus rutas; los inspectores reciben las
 ubicaciones actuales y comprueban la relación por hashes.
 
-### Entrega v7 y respaldo incremental de la transición
+### Checkpoint v8 y recuperación de opciones
+
+El build congelado se encuentra en `/tmp/tecmo-console-v8/build_c/`. Sus capturas
+usan ese BIN/CUE y su `payload_manifest.json`; no se reanudan con un build v7 ni
+con una reconstrucción posterior que tenga otro hash. Los archivos definitivos
+de distribución y respaldo están pendientes de empaquetado en este checkpoint.
+Sus nombres, tamaños y hashes se añadirán cuando se verifiquen; no se debe usar
+el ZIP v7 como si contuviera v8.
+
+`c_saved3` conserva el primer guardado de Hard, 120 sec, V-Goal 60 sec,
+5 Kick & SD y CRT `(4,-3)`. `c_cold_restore24` arrancó otra instancia copiando
+sólo `sav/game.fba69f59a54c10c181e5b8b10e98d439.bkr`, de 32 KiB. El runner
+comprobó su identidad y no copió MCA, archivo SMPC ni historial de respaldos.
+La observación recupera `load_status=0`, los ocho índices y los valores
+derivados originales. El [índice runtime](evidence/console_v8_20261129/runtime/README.md)
+conserva los recibos de esa prueba y los de CRT/cancelación/Default.
+
+Los contratos de fuentes, ABI y BIOS se recuperan de
+[static/STATIC_AUDIT.md](evidence/console_v8_20261129/static/STATIC_AUDIT.md).
+Incluyen una receta que sólo lee el EPR/BIOS locales y reproduce las guardas
+sin ejecutar un emulador. La guía de controles, memoria y paquete persistido
+está en el [README de consola](../native_cd_r03/original_boot/console/README.md).
+
+### Entrega histórica v7 y respaldo incremental de la transición
 
 `Tecmo_World_Cup_98_V7_MODE_Carga_Seleccion_20261129.zip` contiene la carpeta
 `Tecmo_World_Cup_98_V7/` con el BIN/CUE combinado, LEEME y SHA256SUMS. Para
@@ -151,17 +179,32 @@ Con el SDK ya preparado, bastan `--rom-zip` y, si hace falta, `--bios`. El scrip
 
 ## 4. Compilar el lanzador del programa original
 
-La configuración v7 combina el arranque temporal, el servicio de tiempo completo,
-la adaptación RTC, la retención de A/B/C/START y el muestreo previo a INTBACK.
-Las fuentes actuales incluyen el controlador CD por eventos CSCT, lotes de
-hasta 96 sectores, pistas de directorio y panel de arranque sin flags nuevos:
+La configuración **v8** añade `--console-mode` al perfil completo de arranque
+temporal, tiempos, RTC, retención de A/B/C/Start y muestreo previo a INTBACK.
+Conserva el controlador CD por eventos CSCT, los lotes de hasta 96 sectores,
+las pistas de directorio y el panel de arranque incorporados antes:
 
 ```sh
 python3 native_cd_r03/original_boot/build_original.py \
   --retail-handoff --game-adapters --native-input --native-backup \
   --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase \
-  --start-edge-latch --action-edge-latch --timing-full --transient-boot --input-before-intback
+  --start-edge-latch --action-edge-latch --timing-full \
+  --transient-boot --input-before-intback --console-mode
 ```
+
+`--console-mode` exige los flags funcionales de ese perfil y define
+`TWC_CONSOLE_MODE=1`. La política admite inicios P1/P2 sin créditos y no convierte
+L en moneda. El build C verificado tiene KERNEL inicializado de **9.136 bytes**,
+fin residente `0x06003cbc` y **68 bytes libres**. Su auxiliar de consola mide
+258 bytes (`0x06008a9e..0x06008ba0`) y la región residente de consola 1.604
+(`0x06008e88..0x060094cc`). El overlay mide **4.996 bytes**, FNV-1a `0779bc58`,
+con entrada `0x00200010`; se comprueba antes de ejecutarlo. Los límites de
+enlace incluyen BSS y la reserva separada de BIOS BUP.
+
+La configuración histórica v7 usa la orden anterior **sin `--console-mode`**,
+desde su commit `9f5922fdeb747fc736260fb351a4c00cffa9e6dd`. Omitir el flag en un
+árbol posterior conserva la política arcade, pero no sustituye la recuperación
+de las fuentes exactas cuando se necesita reproducir sus estados.
 
 `--timing-full` exige respaldo nativo y es incompatible con `--timing-begin`. Implementa `0x688/00/01/10/11/20/21` sobre el reloj canónico y el estado existente del respaldo. `--transient-boot` mueve la inicialización de un solo uso a TRANSFER y conserva un stub residente; las exportaciones proceden del mismo ELF y se comprueban por separado. El perfil completo actual necesita ese espacio recuperado. La aserción de memoria sigue rechazando cualquier combinación que no quepa.
 
@@ -201,15 +244,62 @@ python3 native_cd_r03/original_boot/build_original.py \
 
 La construcción sin opciones conserva la parada deliberada en `0x628`. La presencia de una opción o de código compilable no demuestra que una captura haya ejecutado ese camino: consulta [ESTADO.md](ESTADO.md) y el manifiesto de la imagen correspondiente.
 
-Las salidas están en `native_cd_r03/original_boot/`: `game.bin`, `game.cue`, `build_report.json`, `payload_manifest.json`, `disc_verification.json` y los payloads bajo `cd/`. El cargador valida los tamaños y FNV de PROGRAM, KERNEL y TRANSFER antes del traspaso. `JO_SDK_DIR` permite indicar otra ubicación del mismo SDK para este build; algunos scripts históricos esperan la ruta canónica.
+Las salidas están en `native_cd_r03/original_boot/`: `game.bin`, `game.cue`, `build_report.json`, `payload_manifest.json`, `disc_verification.json` y los payloads bajo `cd/`. El cargador valida los tamaños y FNV de PROGRAM, KERNEL y TRANSFER antes del traspaso. V8 añade `build/console_overlay.bin`, su ELF/mapa e identidad, y las exportaciones residentes de consola; el caller nativo valida el overlay al cargarlo. `JO_SDK_DIR` permite indicar otra ubicación del mismo SDK para este build; algunos scripts históricos esperan la ruta canónica.
 
 Antes de reconstruir, conserva juntos la imagen, kernel, manifiestos y estados que quieras seguir inspeccionando. Las marcas de tiempo ISO pueden cambiar al repetir la construcción. No reemplaces manifiestos históricos para hacerlos coincidir con una reconstrucción nueva.
 
 ## 5. Ejecutar y verificar
 
-### Arranque nuevo y estados sin película
+### V8: arranque nuevo y prueba de persistencia sin savestate
 
-El capturador de estado evita crear una película grande. Usa un directorio nuevo en cada ejecución. Para el perfil completo, el horario probado de moneda y START se ejecuta así:
+Para observar el build C congelado sin respaldo previo, usar un directorio nuevo:
+
+```sh
+python3 native_cd_r03/original_boot/run_state_extended.py \
+  /tmp/tecmo-console-v8/build_c/game.cue \
+  --out-dir local_runs/v8_cold_fresh --seconds 24
+
+python3 native_cd_r03/tools/inspect_original.py \
+  local_runs/v8_cold_fresh --build-dir /tmp/tecmo-console-v8/build_c
+```
+
+Para repetir la restauración de preferencias de `c_saved3` con el mismo disco y
+BIOS, iniciar otro directorio mediante `--backup-from`:
+
+```sh
+python3 native_cd_r03/original_boot/run_state_extended.py \
+  /tmp/tecmo-console-v8/build_c/game.cue \
+  --backup-from /tmp/tecmo-console-v8/c_saved3 \
+  --out-dir local_runs/v8_cold_restore --seconds 24
+
+python3 native_cd_r03/tools/inspect_original.py \
+  local_runs/v8_cold_restore --build-dir /tmp/tecmo-console-v8/build_c
+```
+
+Los paths anteriores son los del checkpoint actual. Si se recuperan en otro
+directorio, cambiar juntos disco, build y captura de origen conservando sus
+hashes. `--bios` y `--mednafen` permiten indicar sus ubicaciones locales. El
+runner rechaza combinar `--backup-from` y `--resume-run`; el primero copia
+únicamente el BKR interno identificado, mientras el segundo continúa un estado.
+`run.json` debe registrar `cold_boot_with_backup=true`, `resume_requested=false`
+y `backup_copy_verified=true`.
+
+El capturador genera `observations.json` y `independent_validation.json`. En la
+carga fría verificada, `console.load_status=0`, `config=[2,2,1,1,2,2,0,0]`,
+X/Y=`4/-3` y los derivados son Difficulty 2, Play Time 120, Extra Time 60 y
+Penalty 2. Un BKR correcto con un MCA reanudado no demostraría esa restauración;
+por eso los recibos distinguen ambos métodos.
+
+Los horarios y capturas de navegación, las cuatro esquinas CRT, cancelaciones
+y sobrescritura con Default se identifican en
+[runtime/README.md](evidence/console_v8_20261129/runtime/README.md). Para v8 se
+pulsan Start y la confirmación de New Game; los horarios históricos que
+inyectan una moneda no prueban el flujo nuevo. La llegada al campo no cierra
+por sí sola la validación de un partido ni de su regreso a la demostración.
+
+### Perfil histórico: arranque nuevo y estados sin película
+
+El capturador de estado evita crear una película grande. Usa un directorio nuevo en cada ejecución. Para el perfil arcade histórico completo, el horario probado de moneda y START se ejecuta así:
 
 ```sh
 python3 native_cd_r03/boot_analysis/input_injection/build_verify.py

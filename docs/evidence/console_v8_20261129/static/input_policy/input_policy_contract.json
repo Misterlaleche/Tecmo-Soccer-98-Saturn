@@ -1,0 +1,82 @@
+{
+  "schema": "twc-console-input-contract-v1",
+  "flag": {
+    "name": "TWC_CONSOLE_MODE",
+    "default": 0,
+    "console": 1
+  },
+  "abi": {
+    "TwcNativeInputState": 88,
+    "TwcPadState": 32,
+    "TwcStvFrameState": 48,
+    "additional_bss_bytes": 0
+  },
+  "eligibility": {
+    "private_status_offsets": [
+      "0x143",
+      "0x147"
+    ],
+    "status": 2,
+    "credits": 0,
+    "remainder": 0
+  },
+  "start": {
+    "entry": "twc_bridge_start / actual slot664",
+    "players": [
+      0,
+      1
+    ],
+    "accepted_return": 1,
+    "poll_never_starts": true,
+    "each_explicit_call_is_a_transaction": true,
+    "signed_minus_one": {
+      "private_13f_not_2": 0,
+      "private_13f_equal_2": "TWC_INPUT_BAD_PLAYER"
+    },
+    "accepted_start_dirty_accounting_preserved": true
+  },
+  "coins": {
+    "physical_l": "unmapped for both pads",
+    "logical_port2_mask": "bits 0 and 1 forced zero",
+    "credit_tick": "validate and acknowledge poll sequence only",
+    "queues_events_counters_dirty_updates": false
+  },
+  "invalid_state": {
+    "nonzero_credit_count": "TWC_INPUT_BAD_STATE, left intact rather than silently repaired",
+    "profile_queue_scsp_guards": "preserved"
+  },
+  "test": {
+    "path": "native_cd_r03/original_boot/input/test_console_input.c",
+    "define": "TWC_CONSOLE_MODE=1",
+    "sources": [
+      "test_console_input.c",
+      "twc_native_input.c",
+      "twc_pad.c",
+      "twc_stv_bridge.c",
+      "twc_stv_clock.c",
+      "../common/twc_be.c"
+    ],
+    "red_cases_passed": 0,
+    "green_cases_passed": 7,
+    "green_assertions": 1276
+  },
+  "integration_owner": "root",
+  "integration_requirements": [
+    "Pass TWC_CONSOLE_MODE=1 to input and pad translation units for the explicit console build.",
+    "Only confirm New Game through the actual slot664 caller; no automatic authorization/debounce was added to the poller.",
+    "Update the historic unconditional L-coin sentence in twc_pad.h documentation if desired; this unowned header was not edited.",
+    "Run the combined kernel linker/map checks. The 378-byte object saving is not a full linked-kernel size claim."
+  ],
+  "sh2_object_text_bytes": {
+    "before": {
+      "twc_native_input.c": 1578,
+      "twc_pad.c": 392
+    },
+    "console": {
+      "twc_native_input.c": 1220,
+      "twc_pad.c": 372
+    },
+    "combined_delta": -378,
+    "default0_object_identity": true
+  }
+}

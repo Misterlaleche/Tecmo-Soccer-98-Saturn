@@ -1,0 +1,153 @@
+{
+  "schema": "twc98.console_crt.runtime_patch.v1",
+  "input_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "input_epr_size": 1048576,
+  "files": {
+    "runtime": "native_cd_r03/original_boot/console/console_crt.c",
+    "shim": "native_cd_r03/original_boot/console/console_crt_hook.s",
+    "pure_math_test_only": "native_cd_r03/original_boot/console/crt_math.c"
+  },
+  "patches": [
+    {
+      "purpose": "Replace original first-window VDP1 publication before indirect DMA trigger",
+      "address": "0x06064342",
+      "epr_offset": 410434,
+      "program_bin_offset": 394050,
+      "expected_hex": "d61474fcd71c506051635265170017131725506b516e1708171b",
+      "replacement_template_hex": "d002402b00090009000900000000000900090009000900090009",
+      "relocations": [
+        {
+          "offset": 10,
+          "width": 4,
+          "endian": "big",
+          "symbol": "_twc_crt_vdp1_hook"
+        }
+      ],
+      "resume_address": "0x0606435c"
+    },
+    {
+      "purpose": "Window 1 user clip DMA source",
+      "address": "0x06064398",
+      "epr_offset": 410520,
+      "program_bin_offset": 394136,
+      "expected_hex": "060fff00",
+      "replacement_u32_symbol": "_twc_crt_window1_clip"
+    },
+    {
+      "purpose": "Window 1 local origin DMA source",
+      "address": "0x060643a0",
+      "epr_offset": 410528,
+      "program_bin_offset": 394144,
+      "expected_hex": "060fff2c",
+      "replacement_u32_symbol": "_twc_crt_window1_local"
+    }
+  ],
+  "native_tick_service_call": "twc_console_crt_apply()",
+  "current_v7_native_610_site": "0x0605e74c",
+  "vdp2_publication_guards": {
+    "state_magic": "0x54434338",
+    "TVSTAT_at_0x25f80004_mask": "0x0008",
+    "u8_0x260ffc13": "must equal 0",
+    "u8_0x260ffc1b_bit0": "must equal 0"
+  },
+  "original_shadows_never_mutated": true,
+  "buffer_symbols": [
+    {
+      "symbol": "_twc_crt_window1_clip",
+      "section": ".console_crt_data",
+      "size": 32,
+      "alignment": 4
+    },
+    {
+      "symbol": "_twc_crt_window1_local",
+      "section": ".console_crt_data",
+      "size": 32,
+      "alignment": 4
+    }
+  ],
+  "standalone_SH2_Os_allocated_sizes": {
+    ".text.clip_pair": 54,
+    ".text.rotation_value": 78,
+    ".text.twc_console_vdp1_publish": 268,
+    ".text.twc_console_crt_apply": 700,
+    ".text.twc_crt_vdp1_hook": 60,
+    ".console_crt_data": 64,
+    "total_before_intersection_padding": 1224
+  },
+  "suggested_placement": {
+    "resident_kernel": [
+      ".text.clip_pair",
+      ".text.rotation_value"
+    ],
+    "audited_credit_region": [
+      ".text.twc_console_vdp1_publish",
+      ".text.twc_console_crt_apply",
+      ".text.twc_crt_vdp1_hook",
+      ".console_crt_data"
+    ],
+    "no_runtime_crt_math_object_required": true
+  },
+  "hook_ABI": {
+    "preserves": [
+      "R3",
+      "R5",
+      "R8..R14 (C ABI)",
+      "PR",
+      "GBR (unused by C)",
+      "MACH",
+      "MACL"
+    ],
+    "replays": {
+      "R4": "entry R4 minus 4",
+      "R6": "0x060ffefc",
+      "R7": "0x25c00020"
+    },
+    "clobbers": [
+      "R0",
+      "R1",
+      "R2",
+      "T"
+    ],
+    "scratch_note": "Original resume overwrites R0/R1/R2 before use; no branch consumes old T"
+  },
+  "coordinate_contract": {
+    "logical_limits": [
+      -16,
+      16
+    ],
+    "native_resolution": [
+      704,
+      448
+    ],
+    "native_xy_scale": 2,
+    "RBG0_xy_scale": 1,
+    "RBG0_logical_resolution": [
+      352,
+      224
+    ],
+    "font_layer": "NBG0; original printer map0x25e7c000",
+    "options_and_crt": "Only NBG0 retained; sprite priorities set0; original shadows restore normal layers on next publication"
+  },
+  "second_window_contract": {
+    "original_clip_source": "0x060fff00",
+    "original_local_source": "0x060fff2c",
+    "copy_time": "Every VDP1 publish before original DMA trigger; 32 bytes each",
+    "write_cache_note": "SH-2 cache is write-through; updated arrays are in HWRAM and consumed after function returns. State/shadow reads use uncached aliases.",
+    "physical_system_clip_unchanged": true
+  },
+  "verification": {
+    "epr_expected_bytes": true,
+    "standalone_SH2_compile": true,
+    "host_math_ASan_UBSan": "PASS; 1089 XY settings",
+    "runtime_emulator_executed_by_this_agent": false,
+    "physical_saturn": false
+  },
+  "remaining_validation": [
+    "Four CRT extremes in title/menu, selection, match, return to attract",
+    "Field geometry, players, HUD and text translate by same apparent logical step",
+    "OPTIONS/CRT retains font and hides all original background/sprite content",
+    "Second SGL window sources and list publication remain correct",
+    "NBG exposed edge can continue map because original NBG window enable is zero; no extra window reserved without proving compatibility",
+    "Runtime handles original horizontal-only line-scroll mode02; no active line-window observed in31 states"
+  ]
+}

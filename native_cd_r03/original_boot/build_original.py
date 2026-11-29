@@ -29,10 +29,20 @@ def parse_args(argv=None):
     ap.add_argument("--transient-boot", action="store_true", help="move one-shot initialization into the checked TRANSFER page; keep the resident entry")
     ap.add_argument("--input-before-intback", action="store_true",
                     help="run native610 before SGL submits INTBACK, preserving both VBlank paths")
+    ap.add_argument("--console-mode", action="store_true",
+                    help="coinless console menu, saved game options, CRT centering and readable attract cards")
     ap.add_argument("--region-word", type=lambda v: int(v, 0), default=0x4000,
                     help="source-derived native credit policy: default USA ST-V0x4000; recorded in build report")
     ap.add_argument("--epr", type=Path, default=ROOT / "intake_r02/recovered/epr20819.24")
     args = ap.parse_args(argv)
+    if args.console_mode and not all((args.retail_handoff, args.game_adapters,
+            args.native_input, args.native_backup, args.rtc_io_rebase,
+            args.start_edge_latch, args.action_edge_latch, args.timing_full,
+            args.transient_boot, args.input_before_intback)):
+        ap.error("--console-mode requires the complete native production profile: "
+                 "--retail-handoff --game-adapters --native-input --native-backup "
+                 "--rtc-io-rebase --start-edge-latch --action-edge-latch "
+                 "--timing-full --transient-boot --input-before-intback")
     if args.timing_full and args.timing_begin:
         ap.error("--timing-full and --timing-begin are mutually exclusive")
     if args.action_edge_latch and not args.start_edge_latch:
@@ -85,6 +95,8 @@ def main():
              "-I" + str(HERE / "backend"), "-I" + str(HERE / "adapters"),
              "-I" + str(HERE / "input"),
              "-I" + str(HERE / "common"),
+             "-I" + str(build),
+             f"-DTWC_CONSOLE_MODE={int(args.console_mode)}",
              f"-DTWC_ENABLE_RETAIL_HANDOFF={int(args.retail_handoff)}", f"-DTWC_ENABLE_CONFIG634={int(args.config634)}",
              f"-DTWC_ENABLE_NATIVE_INPUT={int(args.native_input)}", f"-DTWC_NATIVE_REGION_WORD={args.region_word}u",
              f"-DTWC_ENABLE_NATIVE_BACKUP={int(args.native_backup)}",
@@ -109,8 +121,13 @@ def main():
         sources += ["rtc/twc_rtc_guard.c"]
     if args.timing_begin:
         sources += ["timing_begin/twc_timing_begin.c"]
+    if args.console_mode:
+        sources += ["console/console_gateway.c", "console/console_crt.c", "console/console_crt_hook.s"]
     objects = []
     try:
+        if args.console_mode:
+            from console.build_overlay import build_overlay
+            build_overlay(HERE, build, cc, objcopy, flags, run)
         for source in sources:
             obj = build / (source.replace("/", "_").rsplit(".", 1)[0] + ".o")
             run([cc, *flags, "-c", HERE / source, "-o", obj])
@@ -129,7 +146,8 @@ def main():
                 obj = build / (source.rsplit(".", 1)[0] + ".o")
                 run([cc, "-m2", "-mb", "-c", HERE / source, "-o", obj])
                 objects.append(obj)
-        linker = HERE / ("kernel_transient.ld" if args.transient_boot else "kernel.ld")
+        linker = HERE / ("console/kernel_console.ld" if args.console_mode else
+                         ("kernel_transient.ld" if args.transient_boot else "kernel.ld"))
         run([cc, "-m2", "-mb", "-nostdlib", "-Wl,--gc-sections", "-Wl,-T," + str(linker),
              "-Wl,-Map," + str(build / "kernel.map"), *objects, "-o", build / "kernel.elf"])
         if args.transient_boot:
@@ -139,6 +157,11 @@ def main():
                  build / "kernel.elf", build / "kernel.bin"])
             run([objcopy, "-O", "binary", "--only-section=.transfer",
                  build / "kernel.elf", build / "transition.bin"])
+            if args.console_mode:
+                run([objcopy, "-O", "binary", "--only-section=.console",
+                     build / "kernel.elf", build / "console_resident.bin"])
+                run([objcopy, "-O", "binary", "--only-section=.console_aux",
+                     build / "kernel.elf", build / "console_aux.bin"])
         else:
             run([objcopy, "-O", "binary", build / "kernel.elf", build / "kernel.bin"])
             run([cc, "-m2", "-mb", "-c", HERE / "transition.s", "-o", build / "transition.o"])
@@ -156,7 +179,8 @@ def main():
              *(["--timing-begin"] if args.timing_begin else []),
              *(["--timing-full"] if args.timing_full else []),
              *(["--transient-boot"] if args.transient_boot else []),
-             *(["--input-before-intback"] if args.input_before_intback else [])])
+             *(["--input-before-intback"] if args.input_before_intback else []),
+             *(["--console-mode"] if args.console_mode else [])])
         run([sys.executable, ROOT / "cd_environment/build_project.py", HERE])
         run([sys.executable, ROOT / "native_cd_r03/tools/verify_disc.py", HERE, "--output", HERE / "disc_verification.json"])
     finally:
@@ -175,9 +199,12 @@ def main():
                   "timing_full_enabled": args.timing_full,
                   "transient_boot_enabled": args.transient_boot,
                   "input_before_intback_enabled": args.input_before_intback,
+                  "console_mode_enabled": args.console_mode,
                   "commands": commands, "diagnostics": [line for line in text.splitlines() if "warning:" in line.lower() or "error:" in line.lower()],
                   "artifacts": []}
-        for name in ["build/kernel.elf", "build/kernel.bin", "build/transition.bin", "game.elf", "game.raw", "game.ip.bin", "game.iso", "game.bin", "game.cue"]:
+        for name in ["build/kernel.elf", "build/kernel.bin", "build/transition.bin",
+                     "build/console_overlay.elf", "build/console_overlay.bin", "build/console_resident.bin",
+                     "game.elf", "game.raw", "game.ip.bin", "game.iso", "game.bin", "game.cue"]:
             p = HERE / name
             if p.exists():
                 data = p.read_bytes()
@@ -196,6 +223,7 @@ def main():
                       "timing_full": args.timing_full,
                       "transient_boot": args.transient_boot,
                       "input_before_intback": args.input_before_intback,
+                      "console_mode": args.console_mode,
                       "diagnostics": report["diagnostics"]}))
 
 

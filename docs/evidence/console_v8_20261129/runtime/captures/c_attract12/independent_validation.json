@@ -1,0 +1,232 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "clean actual emulator exit with unchanged inputs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "audited retail BIOS and no expansion cartridge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "autosave hash matches execution receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen executed disc identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "resident report header and manifest profile agree",
+      "passed": true,
+      "detail": {
+        "report_version": 5,
+        "report_bytes": 208,
+        "edge_profile": "actions",
+        "manifest_header_scope": "explicit version/size",
+        "pending_mask": 251662080,
+        "game_mask": 251662080,
+        "pending_report_offset": 68,
+        "pending_value": 0,
+        "terminal": false,
+        "pending_field_scope": "pending game-packed A/B/C/START bits",
+        "observations": {
+          "rtc_rebases": 8,
+          "pending_action_edges": 0
+        }
+      }
+    },
+    {
+      "name": "kernel image identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "entire live resident initialized image",
+      "passed": true,
+      "detail": {
+        "bytes": 9136,
+        "live_sha256": "c4a0d6be5d26bf3b0dee457ff011ae5b30b4122e7afa98d60547319aff162018"
+      }
+    },
+    {
+      "name": "original entry and full-copy checksum recorded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retail BIOS preserved before original entry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "private ST-V window address",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "console persistent state ABI",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "CRT mutable buffer extent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all initialized-code patch bytes in live game",
+      "passed": true,
+      "detail": 190
+    },
+    {
+      "name": "retail-compatible reset actually completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native independent filesystem init reached",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "execution_receipt": "c_attract12/run.json",
+  "build_manifest": "build_c/payload_manifest.json",
+  "state_sha256": "0369541d59249a2c148c4c97ee19009bf93d2977ea5be3a1a5c5976729af6c8c",
+  "report": {
+    "magic": 1415007028,
+    "version": 5,
+    "bytes": 208,
+    "phase": 4,
+    "error": 0,
+    "trap_slot": 0,
+    "trap_return_pc": 0,
+    "trap_call_pc": 0,
+    "trap_sr": 0,
+    "trap_sp": 0,
+    "trap_gbr": 0,
+    "trap_vbr": 0,
+    "trap_r4": 0,
+    "trap_r5": 0,
+    "trap_r6": 0,
+    "trap_r7": 0,
+    "trap_r0": 8,
+    "trap_r1": 0,
+    "trap_r2": 0,
+    "trap_r3": 0,
+    "original_entry": 100679680,
+    "reset_enabled": 1,
+    "reset_calls": 1,
+    "reset_result": 0,
+    "config634_enabled": 1,
+    "fs_init_calls": 1,
+    "fs_ready": 1,
+    "ordinary_reads": 12,
+    "protected_reads": 2,
+    "completed_reads": 14,
+    "log_sequence": 15,
+    "last_destination": 2097152,
+    "last_size": 29312,
+    "last_lba": 1991,
+    "last_fnv1a32": 1589305956,
+    "last_caller": 100691758,
+    "preserved_retail_before": 4109265384,
+    "preserved_retail_before_original": 4109265384,
+    "copied_program_fnv1a32": 2747104271,
+    "window_address": 100678912,
+    "window_bytes": 768,
+    "window_seed": 1
+  },
+  "report_profile": {
+    "report_version": 5,
+    "report_bytes": 208,
+    "edge_profile": "actions",
+    "manifest_header_scope": "explicit version/size",
+    "pending_mask": 251662080,
+    "game_mask": 251662080,
+    "pending_report_offset": 68,
+    "pending_value": 0,
+    "terminal": false,
+    "pending_field_scope": "pending game-packed A/B/C/START bits",
+    "observations": {
+      "rtc_rebases": 8,
+      "pending_action_edges": 0
+    }
+  },
+  "files": [
+    {
+      "caller": 100691758,
+      "destination": 2097152,
+      "file_bytes": 0,
+      "lba": 0,
+      "result": 4294967295,
+      "fnv1a32": 0,
+      "kind": 1,
+      "index": 0,
+      "name": "FIELD6.DAT"
+    }
+  ],
+  "machine": {
+    "PC": 100669942,
+    "registers": [
+      4294967295,
+      11938664,
+      4033,
+      629735432,
+      4,
+      409774,
+      128,
+      174,
+      100678720,
+      100669972,
+      1,
+      174,
+      100669932,
+      100678776,
+      409600,
+      101481272
+    ]
+  },
+  "extras": {
+    "rtc_rebases": 8,
+    "pending_action_edges": 0,
+    "_twc_cd_status": [
+      0,
+      24,
+      4033,
+      128,
+      1289,
+      951,
+      83,
+      1947648,
+      1839112,
+      0,
+      15,
+      4224,
+      29312,
+      327680
+    ],
+    "_twc_game_adapter_report": [
+      1415004468,
+      0,
+      4,
+      2,
+      2,
+      0,
+      6,
+      6,
+      1,
+      786432,
+      32768,
+      2561050671,
+      1
+    ]
+  },
+  "scope": "Independent verification of a bounded native original-entry execution. A deliberate service stop does not establish a playable port.",
+  "collector_path_base": "work root supplied with --work"
+}

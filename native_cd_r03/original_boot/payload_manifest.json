@@ -6,70 +6,90 @@
     1032192
   ],
   "copied_bytes": 1015808,
-  "program_sha256": "404e1df0c28be555b7c129cfc258aaeff17c10441b8a3534b2b7ee457f92ae8c",
-  "program_fnv1a32": "5ad1e7b8",
-  "kernel_sha256": "6cde91f25de8bbc3b0bccde8cb43703297745f712369d19581215aeba6424426",
-  "kernel_fnv1a32": "3a307d3e",
-  "kernel_image_bytes": 9192,
+  "program_sha256": "db9886bb0f8d2cb2b0432ba2deaba3ce8d895b9d2c5d64880f539430525c8565",
+  "program_fnv1a32": "a3bd7c0f",
+  "kernel_sha256": "c4a0d6be5d26bf3b0dee457ff011ae5b30b4122e7afa98d60547319aff162018",
+  "kernel_fnv1a32": "a14c996f",
+  "kernel_image_bytes": 9136,
   "kernel_symbols": {
     "kernel.c": {
       "address": 0,
       "bytes": 0
     },
     "_stop": {
-      "address": 100667288,
+      "address": 100667300,
       "bytes": 60
     },
     "_backup_result": {
-      "address": 100667348,
+      "address": 100667360,
       "bytes": 48
     },
     "_native_clock_service": {
-      "address": 100667396,
+      "address": 100667408,
       "bytes": 12
     },
     "_native_backup_reset_service": {
-      "address": 100667408,
+      "address": 100667420,
       "bytes": 52
     },
     "_native_backup_access_service": {
-      "address": 100667460,
+      "address": 100667472,
       "bytes": 52
     },
     "_native_backup_base_service": {
-      "address": 100667512,
+      "address": 100667524,
       "bytes": 52
     },
     "_native_start_service": {
-      "address": 100667564,
+      "address": 100667576,
       "bytes": 76
     },
     "_native_tick_service": {
-      "address": 100667640,
-      "bytes": 84
+      "address": 100667652,
+      "bytes": 96
     },
     "_full_timing_service": {
-      "address": 100667724,
+      "address": 100667748,
       "bytes": 60
     },
     "_read_file": {
-      "address": 100667784,
-      "bytes": 544
+      "address": 100667808,
+      "bytes": 576
     },
     "_reset_service": {
-      "address": 100668328,
+      "address": 100668384,
       "bytes": 124
+    },
+    "_console_filename": {
+      "address": 100701224,
+      "bytes": 12
+    },
+    "console_gateway.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "console_crt.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "_clip_pair": {
+      "address": 100675500,
+      "bytes": 54
+    },
+    "_rotation_value": {
+      "address": 100675554,
+      "bytes": 78
     },
     "twc_game_adapters.c": {
       "address": 0,
       "bytes": 0
     },
     "_fail": {
-      "address": 100671484,
+      "address": 100671676,
       "bytes": 20
     },
     "_load_table": {
-      "address": 100671504,
+      "address": 100671696,
       "bytes": 244
     },
     "twc_action_edges.c": {
@@ -81,27 +101,27 @@
       "bytes": 0
     },
     "_le32": {
-      "address": 100668452,
+      "address": 100668644,
       "bytes": 36
     },
     "_be32": {
-      "address": 100668488,
+      "address": 100668680,
       "bytes": 30
     },
     "_sector": {
-      "address": 100668520,
+      "address": 100668712,
       "bytes": 44
     },
     "_root_hints": {
-      "address": 100676712,
+      "address": 100676656,
       "bytes": 8
     },
     "_cached_bytes": {
-      "address": 100676720,
+      "address": 100676664,
       "bytes": 4
     },
     "_cached_root": {
-      "address": 100676724,
+      "address": 100676668,
       "bytes": 4
     },
     "twc_cd_hw.c": {
@@ -109,19 +129,19 @@
       "bytes": 0
     },
     "_hw_error": {
-      "address": 100669700,
+      "address": 100669892,
       "bytes": 40
     },
     "_wait_flag": {
-      "address": 100669740,
+      "address": 100669932,
       "bytes": 40
     },
     "_command": {
-      "address": 100669780,
+      "address": 100669972,
       "bytes": 332
     },
     "_last_r4": {
-      "address": 100678832,
+      "address": 100678776,
       "bytes": 2
     },
     "twc_retail_handoff.c": {
@@ -140,24 +160,20 @@
       "address": 0,
       "bytes": 0
     },
-    "_sat_inc": {
-      "address": 100671912,
-      "bytes": 14
-    },
     "_validate": {
-      "address": 100671928,
+      "address": 100672104,
       "bytes": 216
     },
     "_record": {
-      "address": 100672144,
+      "address": 100672320,
       "bytes": 94
     },
-    "_system_config.1009": {
-      "address": 100675796,
+    "_system_config.1000": {
+      "address": 100675740,
       "bytes": 16
     },
-    "_game_profile.1010": {
-      "address": 100675784,
+    "_game_profile.1001": {
+      "address": 100675728,
       "bytes": 10
     },
     "twc_stv_bridge.c": {
@@ -173,7 +189,7 @@
       "bytes": 0
     },
     "_select.947": {
-      "address": 100675812,
+      "address": 100675756,
       "bytes": 4
     },
     "twc_stv_clock.c": {
@@ -185,15 +201,15 @@
       "bytes": 0
     },
     "_read_be": {
-      "address": 100674652,
+      "address": 100674464,
       "bytes": 22
     },
     "_write_be": {
-      "address": 100674674,
+      "address": 100674486,
       "bytes": 18
     },
     "_add_stat": {
-      "address": 100674692,
+      "address": 100674504,
       "bytes": 64
     },
     "twc_rtc_guard.c": {
@@ -201,83 +217,95 @@
       "bytes": 0
     },
     "_frame_matches": {
-      "address": 100675352,
+      "address": 100675164,
       "bytes": 120
     },
     "_twc_backup_reset_stats": {
-      "address": 100674792,
+      "address": 100674604,
       "bytes": 84
     },
     "_kernel_bss_start": {
-      "address": 100675816,
+      "address": 100675760,
       "bytes": 0
     },
     "_twc_cd_read_bytes": {
-      "address": 100668956,
+      "address": 100669148,
       "bytes": 28
     },
     "_twc_backup_access": {
-      "address": 100674904,
+      "address": 100674716,
       "bytes": 160
     },
     "_twc_stv_copy20": {
-      "address": 100667008,
+      "address": 100667020,
       "bytes": 30
     },
     "_twc_stv_copy4": {
-      "address": 100667088,
+      "address": 100667100,
       "bytes": 30
     },
     "_twc_cd_hw_read_sectors": {
-      "address": 100670112,
+      "address": 100670304,
       "bytes": 448
     },
     "_twc_backup_init": {
-      "address": 100674876,
+      "address": 100674688,
       "bytes": 28
     },
     "_twc_sound_port_command": {
-      "address": 100671748,
+      "address": 100671940,
       "bytes": 164
     },
     "_twc_native_input_state": {
-      "address": 100676624,
+      "address": 100676568,
       "bytes": 88
     },
+    "_twc_console_dispatch": {
+      "address": 100698868,
+      "bytes": 156
+    },
     "_twc_load_acct_table": {
-      "address": 100666788,
+      "address": 100666800,
       "bytes": 48
+    },
+    "_console_code_end": {
+      "address": 100701300,
+      "bytes": 0
+    },
+    "_console_aux_end": {
+      "address": 100699040,
+      "bytes": 0
     },
     "_transfer_end": {
       "address": 3142168,
       "bytes": 0
     },
     "_twc_cd_scratch": {
-      "address": 100676728,
+      "address": 100676672,
       "bytes": 2048
     },
     "_twc_load_capa_table": {
-      "address": 100666836,
+      "address": 100666848,
       "bytes": 48
     },
     "_twc_game_adapter_report": {
-      "address": 100678836,
+      "address": 100678780,
       "bytes": 52
     },
     "_twc_rtc_guard_begin": {
-      "address": 100675472,
+      "address": 100675284,
       "bytes": 128
     },
     "_twc_pad_poll": {
-      "address": 100673992,
-      "bytes": 364
+      "address": 100673824,
+      "bytes": 344
     },
     "_twc_rtc_guard_end": {
-      "address": 100675600,
+      "address": 100675412,
       "bytes": 88
     },
     "_twc_cd_reader_reset": {
-      "address": 100668564,
+      "address": 100668756,
       "bytes": 32
     },
     "_boot_body_start": {
@@ -285,79 +313,111 @@
       "bytes": 0
     },
     "_twc_start_consume": {
-      "address": 100673268,
-      "bytes": 200
+      "address": 100673132,
+      "bytes": 168
+    },
+    "_twc_crt_window1_clip": {
+      "address": 100701268,
+      "bytes": 32
     },
     "_twc_backup_base": {
-      "address": 100674756,
+      "address": 100674568,
       "bytes": 36
     },
     "_twc_trap_630": {
-      "address": 100667180,
+      "address": 100667192,
       "bytes": 8
+    },
+    "_console_crt_mutable_end": {
+      "address": 100701300,
+      "bytes": 0
     },
     "_twc_kernel_entry": {
       "address": 100666624,
       "bytes": 12
     },
     "_twc_wait_smpc": {
-      "address": 100671404,
+      "address": 100671596,
       "bytes": 36
     },
     "_twc_input_poll": {
-      "address": 100672240,
-      "bytes": 372
+      "address": 100672416,
+      "bytes": 368
     },
     "_twc_pad_settle": {
-      "address": 100674598,
+      "address": 100674410,
       "bytes": 10
     },
     "_twc_credit_tick": {
-      "address": 100672612,
-      "bytes": 328
+      "address": 100672784,
+      "bytes": 28
     },
     "_twc_native_backup_state": {
-      "address": 100676024,
+      "address": 100675968,
       "bytes": 552
     },
+    "_console_aux_start": {
+      "address": 100698782,
+      "bytes": 0
+    },
+    "_console_aux_code_end": {
+      "address": 100699024,
+      "bytes": 0
+    },
     "_twc_cd_find_root": {
-      "address": 100668984,
+      "address": 100669176,
       "bytes": 716
     },
+    "_console_state_end": {
+      "address": 100701376,
+      "bytes": 0
+    },
     "_kernel_end": {
-      "address": 100678900,
+      "address": 100678844,
       "bytes": 0
     },
     "_twc_input_init": {
-      "address": 100673036,
+      "address": 100672900,
       "bytes": 232
     },
     "_twc_backup_timing": {
-      "address": 100675064,
+      "address": 100674876,
       "bytes": 288
     },
     "_twc_read_be32": {
-      "address": 100671440,
+      "address": 100671632,
       "bytes": 42
     },
     "_twc_native_frame_state": {
-      "address": 100676576,
+      "address": 100676520,
       "bytes": 48
     },
+    "_console_crt_mutable_start": {
+      "address": 100701236,
+      "bytes": 0
+    },
+    "_console_resident_start": {
+      "address": 100699784,
+      "bytes": 0
+    },
     "_twc_action_edges_profile": {
-      "address": 100675688,
+      "address": 100675632,
       "bytes": 84
     },
     "_twc_bridge_tick": {
-      "address": 100673592,
+      "address": 100673424,
       "bytes": 308
     },
     "_twc_trap_688": {
-      "address": 100667188,
+      "address": 100667200,
       "bytes": 8
     },
+    "_twc_crt_window1_local": {
+      "address": 100701236,
+      "bytes": 32
+    },
     "_twc_cd_status": {
-      "address": 100678776,
+      "address": 100678720,
       "bytes": 56
     },
     "twc_transition_entry": {
@@ -365,11 +425,15 @@
       "bytes": 0
     },
     "_twc_start_edges_latch": {
-      "address": 100675688,
+      "address": 100675632,
       "bytes": 84
     },
     "_transfer_start": {
       "address": 3141632,
+      "bytes": 0
+    },
+    "_twc_crt_vdp1_hook": {
+      "address": 100701164,
       "bytes": 0
     },
     "_twc_kernel_boot": {
@@ -381,83 +445,111 @@
       "bytes": 0
     },
     "_twc_state_publish": {
-      "address": 100672940,
-      "bytes": 96
+      "address": 100672812,
+      "bytes": 88
+    },
+    "_twc_console_fault": {
+      "address": 100668508,
+      "bytes": 24
     },
     "_twc_pad_hw_sample": {
-      "address": 100674356,
+      "address": 100674168,
       "bytes": 220
     },
     "_twc_retail_handoff_reset": {
-      "address": 100670700,
+      "address": 100670892,
       "bytes": 704
     },
+    "_twc_console_call_ui": {
+      "address": 100668532,
+      "bytes": 112
+    },
+    "_twc_console_crt_apply": {
+      "address": 100700464,
+      "bytes": 700
+    },
     "_twc_start_edges_tail": {
-      "address": 100666996,
+      "address": 100667008,
       "bytes": 12
     },
     "_boot_body_end": {
       "address": 3142168,
       "bytes": 0
     },
+    "_twc_console_vdp1_publish": {
+      "address": 100700196,
+      "bytes": 268
+    },
+    "_twc_console_poll": {
+      "address": 100699788,
+      "bytes": 408
+    },
+    "_console_resident_end": {
+      "address": 100701388,
+      "bytes": 0
+    },
     "_twc_sound_port_bridge": {
-      "address": 100666884,
+      "address": 100666896,
       "bytes": 64
     },
     "_twc_fs_init": {
       "address": 100666636,
-      "bytes": 96
+      "bytes": 108
     },
     "_twc_service_trap": {
-      "address": 100667196,
+      "address": 100667208,
       "bytes": 92
     },
     "_kernel_binary_end": {
-      "address": 100675816,
+      "address": 100675760,
       "bytes": 0
     },
     "_twc_cd_fail": {
-      "address": 100668596,
+      "address": 100668788,
       "bytes": 12
     },
     "_twc_pad_irq_restore": {
-      "address": 100674592,
+      "address": 100674404,
       "bytes": 6
     },
     "_twc_cd_read_at": {
-      "address": 100668608,
+      "address": 100668800,
       "bytes": 348
     },
+    "_twc_console_credit_noop": {
+      "address": 100699784,
+      "bytes": 0
+    },
     "_twc_stv_queue_pop": {
-      "address": 100667044,
+      "address": 100667056,
       "bytes": 40
     },
     "_twc_service_terminal": {
-      "address": 100667274,
+      "address": 100667286,
       "bytes": 0
     },
     "_twc_stv_clock_advance": {
-      "address": 100674608,
+      "address": 100674420,
       "bytes": 44
     },
     "_twc_bridge_start": {
-      "address": 100673900,
+      "address": 100673732,
       "bytes": 64
     },
     "_twc_pending_start_edges": {
-      "address": 100675884,
+      "address": 100675828,
       "bytes": 0
     },
     "_twc_fs_read_protected": {
-      "address": 100666760,
+      "address": 100666772,
       "bytes": 28
     },
     "_twc_stv_copy8": {
-      "address": 100667124,
+      "address": 100667136,
       "bytes": 48
     },
     "_twc_pad_irq_lock": {
-      "address": 100674576,
+      "address": 100674388,
       "bytes": 16
     },
     "_kernel_start": {
@@ -465,40 +557,48 @@
       "bytes": 0
     },
     "_twc_cd_init": {
-      "address": 100670560,
+      "address": 100670752,
       "bytes": 140
     },
     "_twc_start_edges_consume": {
-      "address": 100666948,
+      "address": 100666960,
       "bytes": 48
     },
+    "_twc_console_boot": {
+      "address": 100698784,
+      "bytes": 84
+    },
     "_twc_kernel_report": {
-      "address": 100675816,
+      "address": 100675760,
       "bytes": 208
     },
+    "_console_state": {
+      "address": 100701312,
+      "bytes": 0
+    },
     "_twc_pad_init": {
-      "address": 100673964,
+      "address": 100673796,
       "bytes": 28
     },
     "_twc_fs_read": {
-      "address": 100666732,
+      "address": 100666744,
       "bytes": 28
     },
     "_twc_jamma_mmio_shadow": {
-      "address": 100678888,
+      "address": 100678832,
       "bytes": 12
     },
     "_kernel_bss_end": {
-      "address": 100678900,
+      "address": 100678844,
       "bytes": 0
     },
     "_twc_bridge_init": {
-      "address": 100673468,
+      "address": 100673300,
       "bytes": 124
     }
   },
-  "transition_sha256": "c9d4e97d191c153051b75b345fb714cb523f6483d9b17d492c2ace871a12f986",
-  "transition_fnv1a32": "882e91c1",
+  "transition_sha256": "09da0e2c13fc4c5c9174d0e6018113eda8c0034d60683390cd8ab5c10f1f4b0f",
+  "transition_fnv1a32": "9fa8ff8f",
   "transition_bytes": 536,
   "boot_layout": {
     "layout": "transient_body",
@@ -518,9 +618,19 @@
         "bytes": 536
       },
       {
+        "section": ".console_aux",
+        "address": 100698782,
+        "bytes": 258
+      },
+      {
+        "section": ".console",
+        "address": 100699784,
+        "bytes": 1604
+      },
+      {
         "section": ".text",
         "address": 100666624,
-        "bytes": 9192
+        "bytes": 9136
       }
     ],
     "runtime_must_not_call_transient_body": true
@@ -1084,94 +1194,6 @@
     },
     {
       "kind": "instruction_referenced_pointer_literal",
-      "raw_offset": 35664,
-      "payload_offset": 19280,
-      "runtime_address": 100698960,
-      "original_be32": 100664892,
-      "replacement_be32": 100678972,
-      "uncached_alias": false,
-      "xrefs": [
-        {
-          "raw_instruction_offset": 35420,
-          "runtime_pc": 100698716,
-          "opcode": "d33c",
-          "destination_register": 3,
-          "literal_runtime_address": 100698960,
-          "instruction": "MOV.L @(disp,PC),Rn"
-        }
-      ],
-      "bytes": 4
-    },
-    {
-      "kind": "instruction_referenced_pointer_literal",
-      "raw_offset": 35668,
-      "payload_offset": 19284,
-      "runtime_address": 100698964,
-      "original_be32": 100664900,
-      "replacement_be32": 100678980,
-      "uncached_alias": false,
-      "xrefs": [
-        {
-          "raw_instruction_offset": 35436,
-          "runtime_pc": 100698732,
-          "opcode": "d339",
-          "destination_register": 3,
-          "literal_runtime_address": 100698964,
-          "instruction": "MOV.L @(disp,PC),Rn"
-        },
-        {
-          "raw_instruction_offset": 35460,
-          "runtime_pc": 100698756,
-          "opcode": "d233",
-          "destination_register": 2,
-          "literal_runtime_address": 100698964,
-          "instruction": "MOV.L @(disp,PC),Rn"
-        }
-      ],
-      "bytes": 4
-    },
-    {
-      "kind": "instruction_referenced_pointer_literal",
-      "raw_offset": 35680,
-      "payload_offset": 19296,
-      "runtime_address": 100698976,
-      "original_be32": 100664940,
-      "replacement_be32": 100679020,
-      "uncached_alias": false,
-      "xrefs": [
-        {
-          "raw_instruction_offset": 35508,
-          "runtime_pc": 100698804,
-          "opcode": "d22a",
-          "destination_register": 2,
-          "literal_runtime_address": 100698976,
-          "instruction": "MOV.L @(disp,PC),Rn"
-        }
-      ],
-      "bytes": 4
-    },
-    {
-      "kind": "instruction_referenced_pointer_literal",
-      "raw_offset": 35692,
-      "payload_offset": 19308,
-      "runtime_address": 100698988,
-      "original_be32": 100664932,
-      "replacement_be32": 100679012,
-      "uncached_alias": false,
-      "xrefs": [
-        {
-          "raw_instruction_offset": 35530,
-          "runtime_pc": 100698826,
-          "opcode": "dd28",
-          "destination_register": 13,
-          "literal_runtime_address": 100698988,
-          "instruction": "MOV.L @(disp,PC),Rn"
-        }
-      ],
-      "bytes": 4
-    },
-    {
-      "kind": "instruction_referenced_pointer_literal",
       "raw_offset": 35916,
       "payload_offset": 19532,
       "runtime_address": 100699212,
@@ -1691,9 +1713,9 @@
       "payload_offset": 22204,
       "runtime_address": 100701884,
       "original_hex": "2fe6e301d2222fd62fc6ec00",
-      "replacement_hex": "d001402b0009000906000d6c",
+      "replacement_hex": "d001402b0009000906000d78",
       "target_symbol": "_twc_fs_read",
-      "target_address": 100666732,
+      "target_address": 100666744,
       "abi": "R4 name/R5 destination/R6 ignored for readers; PR preserved",
       "bytes": 12
     },
@@ -1703,9 +1725,9 @@
       "payload_offset": 22372,
       "runtime_address": 100702052,
       "original_hex": "2fe6e301d23a2fd62fc6ec00",
-      "replacement_hex": "d001402b0009000906000d88",
+      "replacement_hex": "d001402b0009000906000d94",
       "target_symbol": "_twc_fs_read_protected",
-      "target_address": 100666760,
+      "target_address": 100666772,
       "abi": "R4 name/R5 destination/R6 ignored for readers; PR preserved",
       "bytes": 12
     },
@@ -1715,9 +1737,9 @@
       "payload_offset": 23240,
       "runtime_address": 100702920,
       "original_hex": "d418d619d51975fe62402558",
-      "replacement_hex": "d001402b0009000906000da4",
+      "replacement_hex": "d001402b0009000906000db0",
       "target_symbol": "_twc_load_acct_table",
-      "target_address": 100666788,
+      "target_address": 100666800,
       "table": "ACCT_TBL",
       "abi": "No arguments; original caller PR preserved",
       "bytes": 12
@@ -1728,9 +1750,9 @@
       "payload_offset": 23276,
       "runtime_address": 100702956,
       "original_hex": "d413d610d51375fe62402558",
-      "replacement_hex": "d001402b0009000906000dd4",
+      "replacement_hex": "d001402b0009000906000de0",
       "target_symbol": "_twc_load_capa_table",
-      "target_address": 100666836,
+      "target_address": 100666848,
       "table": "CAPA_TBL",
       "abi": "No arguments; original caller PR preserved",
       "bytes": 12
@@ -1741,7 +1763,7 @@
       "payload_offset": 366100,
       "runtime_address": 101045780,
       "original_be32": 537919607,
-      "replacement_be32": 100666884,
+      "replacement_be32": 100666896,
       "target_symbol": "_twc_sound_port_bridge",
       "bytes": 4
     },
@@ -1773,7 +1795,7 @@
       "payload_offset": 387500,
       "runtime_address": 101067180,
       "original_be32": 541065217,
-      "replacement_be32": 100678888,
+      "replacement_be32": 100678832,
       "target_symbol": "_twc_jamma_mmio_shadow",
       "target_bytes": 12,
       "xrefs": [
@@ -1794,7 +1816,7 @@
       "payload_offset": 208040,
       "runtime_address": 100887720,
       "original_be32": 101033200,
-      "replacement_be32": 100667180,
+      "replacement_be32": 100667192,
       "target_symbol": "_twc_trap_630",
       "target_symbol_offset": 0,
       "diagnostic_alias": "630 identifies this trace trap; it is not an original BIOS630 invocation",
@@ -1821,9 +1843,9 @@
       "payload_offset": 1254,
       "runtime_address": 100680934,
       "original_hex": "6bf66cf66df6000b6ef6",
-      "replacement_hex": "d001402b000906000e74",
+      "replacement_hex": "d001402b000906000e80",
       "target_symbol": "_twc_start_edges_tail",
-      "target_address": 100666996,
+      "target_address": 100667008,
       "literal_runtime_address": 100680940,
       "snapshot_entry": 100680676,
       "snapshot_callers": [
@@ -1898,10 +1920,2219 @@
       "preserved_contract": "One native tick per VBlank on both paths; SF guard, IRQ masking, PIO restore, original INTBACK and outer frame unchanged",
       "review_scope": "Exact-source call-order adaptation; arbitrary dynamic mid-block targets and physical Saturn timing are not proven",
       "bytes": 60
+    },
+    {
+      "kind": "console_resident_in_former_credit_renderers",
+      "raw_offset": 36488,
+      "payload_offset": 20104,
+      "runtime_address": 100699784,
+      "bytes": 1604,
+      "original_hex": "2fe6e601d5982fd62fc66c4c2fb62fa62f962f864f227ffcdd94635023388d024c08a09e0009e0102560db9103dc633c23688901a08f0009d38e62c3654c4500353c32dc2f226120251060f28401805162f26120611ce20231238905d486e6324b0b6523a005ee0ed484e6324b0b6523ee1066c3d882e90ada8236dc6460634c2f328461600c40158f4f654c45158b0f35938905d17ce632410b65e3a0087e0264f24a0b0009640365e3480be6327e04d476e6324b0b65e363c333dc84312f0063f0633c33938d077e01e63264f0d36e430b65e3a0087e0264f04a0b644c640365e3480be6327e04d469e6324b0b65e33cdc84c26d0363dc33938d0e7e01e632d36165e364d37f044f2668f669f66af66bf66cf66df6432b6ef64a0b64dc640365e3480be632a032000935938905e632d155410b65e3a0087e0264f24a0b0009640365e3480be6327e04e632d4514b0b65e3a01c0009e632d44f4b0be502a0160009e01003dc633c23688b10d34167c3664c4600363c37dc6260617032108b0484616203847132008901e30025307f044f2668f669f66af66bf66cf66df6000b6ef6e601d53d2fe62fd62fc62fb66c4cd7302fa62f962f864f227ffcdd2b635023388d024c08a0ef0009e0102560da2803dc633c23688901a0e00009654c4500357c63c333dc2f326230252064f274016040805169f2e50963406990633c43158f196b9c4b158f07ee453b678f04ee423b578f01ee40ee3e62c332dc8421600c30578f0162c37efe32dc8422600c30578b08a0077efe3b678f04ee483b578f01ee46ee44d416e6324a0be53a63c333dc6230e302622c32338924e632d4064a0b65e3a0247e0cffff0607929e060764dc0603e110060792a106064930060649380603e4000605d3dc0603e36006064944060649480606494c0606495c0607929f06064968d48fe6324a0b65e37e0e629cd88d63c32f2233dc8431600c40158b514b158b17e30a3b338905e63265e3480b6493a00a7e0264f2d184410b00096403d38365e3430be6327e04e632d4814a0b65e37e016bc33bdc84b1e20a6b0363bc33238905e63265e3480b64b3a0097e02d376430b64bc6403d27565e3420be6327e04e632d4744a0b65e33cdc84c2e20a6d0363dc33238d047e01e63265e3a01764d3d36a430b64dcd269640365e3e6327f044f2668f669f66af66bf66cf66df6422b6ef6e10a3b138906e63265e36493480b0009a02e000964f2d35c430b0009d25b640365e3e6327f044f2668f669f66af66bf66cf66df6422b6ef6d457e6324a0be545a0160009e01003dc633c23688b10664c4600367c63603cdc2fc262c033208b05846163f27301623030208901e20025207f044f2668f669f66af66bf66cf66df6000b6ef62fe6e601d5442fd62fc66c4c2fb62fa62f962f864f227ffcdd40635023388d024c08a0ee0009e0102560da3d03dc633c23688901a0df0009d33a62c3654c4500353c32dc2f22e7236120251064f274016040805169f2e50962406990622c42158f196b9c4b158f076e733b678f04ee223b578f01ee21ee2063c333dc8431600c30578f0162c37eff32dc8422600c30578b08a0077eff3b678f04ee253b578f01ee246e73d420e6324a0be51e63c333dc6230e302622c32338905e632d41b4a0b65e3a0057e0ce632d40c4a0b65e37e0ed80d629c2f2263c333dc8431600c40158b6e4b158b32e30a3b338921d104e63265e3410b6493a0247e02ffff060649380603e3600605d3dc0603e40006064944060649480606495c060792a0060764dc0603e110060792a1060649840606493064f2d144410b0009640365e3480be6327e04e632d4404a0b65e37e016bc33bdc84b1e20a6b0363bc33238906d13be63265e3410b64b3a0087e02d136410b64bc640365e3480be6327e04e632d4344a0b65e33cdc84c2e20a6d0363dc33238d0e7e01e632d12d65e364d37f044f2668f669f66af66bf66cf66df6412b6ef6d125410b64dc640365e3480be632a0370009e10a3b13890de632d32065e364937f044f2668f669f66af66bf66cf66df6432b6ef664f2d317430b0009640365e3480be632a01c0009e632d4164a0be523a0160009e01002dc622c22688b10d31267c3664c4600363c37dc6260617032108b0484616203847132008901e30025307f044f2668f669f66af66bf66cf66df6000b6ef6ffff0605d3dc060649440603e360060649480606495c060792a1",
+      "replacement_hex": "000b00092f862f962fa62fb6d1524f22d252631233208f036213501c88018904552cd44fd14f410b0009d44f614021188d07e100d24d24102210d14d6112410b0009d14ce500e8ff6910699c6093d14a88010429410b344cd1486211917a631321282329d246688a622121288d146093e10288018f16281bd337513421188d226533843f20088904843fe203610c31268b16845fafc5650c88018ded23388d09e000e801d12c6083e201801f1124e202112be0014f266bf66af669f6000b68f6843f600c280b28888df4e000d922ea00608319a4eb03809fe001809e519671011916d12819bb410b0009d0276583400be40130b68f036803d424af93650360a3809e28888f03e104191bafd3e0006083c8018d086183d11ee4006012400b000988018f0a6183410121188d09e401d1186012400b000988018902d416af726503d11560832181d104801f521772011127afaee205080000090600948054434338c80100010600145c060793040607930506003d6c060792a506008daa06077f6c06077f6e0605d3cc06001474c801000206003d64c8010003060971482f862f962fa62fb62fc6d82f4f22d12f628232108b55848c6903848d399c6803388cd32be708d22b6c33d12b6b2366124710710423627304561a22628ff77204da266683d126659364124a0b0009d12566831c03659364124a0b0009d12266831c05659362126129611f319c328c622d4128212b1b13db1dd11d62b22122d11d64124a0b0009d11c668365932102d11b64124a0b0009d11a210252bb1123d1196012d1196509655f359c380c688d4528258b21524f266cf66bf66af669f6000b68f6e800afade90026009480544343380600945406009434260fff0006002fac260fff0c260fff14260fff38260ffefc25c00020260fff0825c0002c260fff1025c00034260fff3425c0004c2f862f962fa62fb62fc62fd62fe6d8874f22d1877ff0628232108b0bd1856011c8088907d184611021188b03d1836010c8018901a0e40009848cd6816903d1816293848d322c6112670f6462680355616a1350626373d67c333cdb7c25690527051a3a5865a3da7a25b96c4321a9251bd17824a947082152610321690137011a3c1861c3d57421b9214b2512d173d0746112d4746513357821492509251bd172dc722152d172d5736d1661126ed365522da96cc225690527051a3e5865e325b925dbdd6d26c906372d52061a65133568665326b921a9261bd1686b2395a02162d167661261633178d76624692109214b9497e0482712e604dc636a033aac3cac67c1461061c1677d611ddc6031b8214927593acc217b2a118f7c70019482e0609a81e508d1586703377c317c6111eb01c8012b09611d8f01663366232bb8316c8f01664366a3db5131678f0137bc616341118900e100271145108fe37001d14c6011c8308d3271ec60116008c801892dd148da496b12de49dd4964a3dc49e703e605e5001f831f921fe14c0b2fd22b0264a3e704e606e5011f831f921fe14c0b2fd21b01e1c01f1164a3d13fe7161f83e6172f12e5154c0b1f9261b3714011057a68d13a9c303a108fd73bccd017e101840e600c30168b0fd12dd2356011d1352019d135cb012101e1002211720222117202221172022211d20c512e7101121e7f104f266ef66df66cf66bf66af669f6000b68f6c8018f016b336b23af6c0009f80007ff01c002c000800009260094805443433825f80004260ffc13260ffc1b260ffd34260ffd300007ff0007ffff00f80000ff25f8007025f80074260ffd600007fffefff8000125f800a0260ffd4c260ffd40260ffd4825f8008025f80084260ffd6425f800a4260ffcc025f80000260ffce0260ffe14260ffe1c1fffffc00004000006002fe202000000260ffeec25f800f00000ff0025f800204f222f362f462f564f024f12d007400b00094f164f0665f664f663f64f2674fcd603d704d004402b0009000906009024060ffefc25c000200606435c434f4e534f4c452e42494e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "original_sha256": "528f7f9d55baf544441e857ce952e6c85c0709b1c8185892b16d847102f1fc06",
+      "replacement_sha256": "426d884aeb13f02322a7d5fb05f5fc1fc1e2370b4557538401b06c6f89ba51ae",
+      "state_address": 100701312,
+      "state_bytes": 64,
+      "next_original_function": 100701388
+    },
+    {
+      "kind": "console_auxiliary_in_former_idle_poll",
+      "raw_offset": 35486,
+      "payload_offset": 19102,
+      "runtime_address": 100698782,
+      "bytes": 258,
+      "original_hex": "2fe62fd62fc62fb64f22d42c7ffc6543635023388907d22ae000804125006322d427430b0009db27e010dc27dd289e3ed428004c600cc8048b1f84436403b165e500b3c6e40063b1633d23e943158b0860d2400be40088018b03e2012c21a049602385b1600d20e940158b4260d2400be40188018b3da03800092f4284436403b144e504b1b1e40064f274076440b13de508b27be40163b1633d23e943158b1a60d2400be40088018b15a01fe2010800ffff0600063c0600064406004a6c060793040600066c06077f6c0609714806000664060764dc85b1600d20e940158b0860d2400be40188018b03e2022c21a001e001e0007f044f266bf66cf66df6000b6ef6",
+      "replacement_hex": "00092f86e3002f96e240d10d4f226813213042108ffc7101d10be901d00be5002812e400189c400b000920088d046503d107d407410b0009189b4f2669f6000b68f60600948054434338060014740600145cc80100042f86d81c4f22d11c628232108f046183528c602388018904551cd118d418410b0009d11860108801890cd0171824400b000988018d06e0001804808ed0134f26000b68f6d1126511e102655d625372ff321689e2d00f400b0009d106600e8801521d7201112de206112b8be7d00aafe60009000906009480544343380600145cc8010001060792a506006bcc060057a60609714806005a880600587806003d3c06003d4406004a6c00000000",
+      "original_sha256": "ac657f18c5d7147415df11b1805114f555f11f1ea534724d9be2f4c07eba2d8d",
+      "replacement_sha256": "1fae658442b56a1ef85b72d887d9ff38f8f8c70ee8dfd84da3078800280a2cf3",
+      "shared_literal_relocations": [
+        {
+          "old": "06008b50",
+          "new": "06008b90",
+          "epr_value": "0600063c",
+          "prepared_value": "06003d3c"
+        },
+        {
+          "old": "06008b54",
+          "new": "06008b94",
+          "epr_value": "06000644",
+          "prepared_value": "06003d44"
+        },
+        {
+          "old": "06008b58",
+          "new": "06008b98",
+          "epr_value": "06004a6c",
+          "prepared_value": "06004a6c"
+        }
+      ],
+      "retired_internal_literal_cells": [
+        100698976,
+        100698988
+      ],
+      "superseded_original_service_pointer_patches": [
+        {
+          "kind": "instruction_referenced_pointer_literal",
+          "raw_offset": 35664,
+          "payload_offset": 19280,
+          "runtime_address": 100698960,
+          "original_be32": 100664892,
+          "replacement_be32": 100678972,
+          "uncached_alias": false,
+          "xrefs": [
+            {
+              "raw_instruction_offset": 35420,
+              "runtime_pc": 100698716,
+              "opcode": "d33c",
+              "destination_register": 3,
+              "literal_runtime_address": 100698960,
+              "instruction": "MOV.L @(disp,PC),Rn"
+            }
+          ]
+        },
+        {
+          "kind": "instruction_referenced_pointer_literal",
+          "raw_offset": 35668,
+          "payload_offset": 19284,
+          "runtime_address": 100698964,
+          "original_be32": 100664900,
+          "replacement_be32": 100678980,
+          "uncached_alias": false,
+          "xrefs": [
+            {
+              "raw_instruction_offset": 35436,
+              "runtime_pc": 100698732,
+              "opcode": "d339",
+              "destination_register": 3,
+              "literal_runtime_address": 100698964,
+              "instruction": "MOV.L @(disp,PC),Rn"
+            },
+            {
+              "raw_instruction_offset": 35460,
+              "runtime_pc": 100698756,
+              "opcode": "d233",
+              "destination_register": 2,
+              "literal_runtime_address": 100698964,
+              "instruction": "MOV.L @(disp,PC),Rn"
+            }
+          ]
+        },
+        {
+          "kind": "instruction_referenced_pointer_literal",
+          "raw_offset": 35680,
+          "payload_offset": 19296,
+          "runtime_address": 100698976,
+          "original_be32": 100664940,
+          "replacement_be32": 100679020,
+          "uncached_alias": false,
+          "xrefs": [
+            {
+              "raw_instruction_offset": 35508,
+              "runtime_pc": 100698804,
+              "opcode": "d22a",
+              "destination_register": 2,
+              "literal_runtime_address": 100698976,
+              "instruction": "MOV.L @(disp,PC),Rn"
+            }
+          ]
+        },
+        {
+          "kind": "instruction_referenced_pointer_literal",
+          "raw_offset": 35692,
+          "payload_offset": 19308,
+          "runtime_address": 100698988,
+          "original_be32": 100664932,
+          "replacement_be32": 100679012,
+          "uncached_alias": false,
+          "xrefs": [
+            {
+              "raw_instruction_offset": 35530,
+              "runtime_pc": 100698826,
+              "opcode": "dd28",
+              "destination_register": 13,
+              "literal_runtime_address": 100698988,
+              "instruction": "MOV.L @(disp,PC),Rn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "console_shared_literal_instruction_relocation",
+      "raw_offset": 35420,
+      "payload_offset": 19036,
+      "runtime_address": 100698716,
+      "bytes": 2,
+      "original_hex": "d33c",
+      "replacement_hex": "d34c",
+      "original_sha256": "57670753d324804c770312ced79f0d8a54058bb70b7b4354433815708dac5925",
+      "replacement_sha256": "796651e0ab7442306911aec63ca1bfbabb0af39f93858e61fe4cab789933078a"
+    },
+    {
+      "kind": "console_shared_literal_instruction_relocation",
+      "raw_offset": 35436,
+      "payload_offset": 19052,
+      "runtime_address": 100698732,
+      "bytes": 2,
+      "original_hex": "d339",
+      "replacement_hex": "d349",
+      "original_sha256": "95ef7ec2a816ddba494caf4259aca9af5e36564e0f2ebf0a4ffee327cad0511b",
+      "replacement_sha256": "bb28de36016923e87e91f31fccf1d5b77dbe5618e9466d15ba24a34c41b0892e"
+    },
+    {
+      "kind": "console_shared_literal_instruction_relocation",
+      "raw_offset": 35460,
+      "payload_offset": 19076,
+      "runtime_address": 100698756,
+      "bytes": 2,
+      "original_hex": "d233",
+      "replacement_hex": "d243",
+      "original_sha256": "b074b3dd4f1d849da6ab8587081cbe84cc9f7df17636042954b11bec7dc30eac",
+      "replacement_sha256": "d9fbcc20553e8a6d22110d9a258de2e34c202939de24bc2f732a5b08478401c1"
+    },
+    {
+      "kind": "console_shared_literal_instruction_relocation",
+      "raw_offset": 35476,
+      "payload_offset": 19092,
+      "runtime_address": 100698772,
+      "bytes": 2,
+      "original_hex": "d330",
+      "replacement_hex": "d340",
+      "original_sha256": "bc319d744bf490a6999b3d54324bd10ade4c7616d2652fcb1aca0ff5633d12d3",
+      "replacement_sha256": "a0d29f63b3f03d5dd374dd74be974acb334c5e8b7519d8a9ea793de6a887c221"
+    },
+    {
+      "kind": "console_credit_renderer_call_to_noop",
+      "raw_offset": 35832,
+      "payload_offset": 19448,
+      "runtime_address": 100699128,
+      "bytes": 2,
+      "original_hex": "b217",
+      "replacement_hex": "b146",
+      "original_sha256": "2f97a16ab8d16bf724fb2f1eb5005688365a8eca12ea4127eb28b280d35a7b40",
+      "replacement_sha256": "e5af7cb39dc5c9218b139db38e68f608a4e226f9a8875e6641cc5771424f18f8",
+      "original_target": 100700202,
+      "replacement_target": 100699784,
+      "preserves_delay_slot": true
+    },
+    {
+      "kind": "console_credit_renderer_call_to_noop",
+      "raw_offset": 35868,
+      "payload_offset": 19484,
+      "runtime_address": 100699164,
+      "bytes": 2,
+      "original_hex": "b205",
+      "replacement_hex": "b134",
+      "original_sha256": "4ec02bb79214bc472712b04e2e783a645ee71b3853e45b68cbe50165d8874f34",
+      "replacement_sha256": "17d4de60d262b95b0429aafc56a1e1a8fedc0d006f0712192ae8e5c60a13671c",
+      "original_target": 100700202,
+      "replacement_target": 100699784,
+      "preserves_delay_slot": true
+    },
+    {
+      "kind": "console_credit_renderer_call_to_noop",
+      "raw_offset": 35872,
+      "payload_offset": 19488,
+      "runtime_address": 100699168,
+      "bytes": 2,
+      "original_hex": "b132",
+      "replacement_hex": "b132",
+      "original_sha256": "a2415c010e46d170c07c61a414ad814aa49c64a333fca2ac9c87656f5462b2ff",
+      "replacement_sha256": "a2415c010e46d170c07c61a414ad814aa49c64a333fca2ac9c87656f5462b2ff",
+      "original_target": 100699784,
+      "replacement_target": 100699784,
+      "preserves_delay_slot": true
+    },
+    {
+      "kind": "console_credit_renderer_call_to_noop",
+      "raw_offset": 35938,
+      "payload_offset": 19554,
+      "runtime_address": 100699234,
+      "bytes": 2,
+      "original_hex": "b111",
+      "replacement_hex": "b111",
+      "original_sha256": "8ff81e87653ff6b0941600b2b4e6528a89c53f6fc9761c8a017aa77212e84e51",
+      "replacement_sha256": "8ff81e87653ff6b0941600b2b4e6528a89c53f6fc9761c8a017aa77212e84e51",
+      "original_target": 100699784,
+      "replacement_target": 100699784,
+      "preserves_delay_slot": true
+    },
+    {
+      "kind": "console_credit_renderer_call_to_noop",
+      "raw_offset": 35954,
+      "payload_offset": 19570,
+      "runtime_address": 100699250,
+      "bytes": 2,
+      "original_hex": "b1da",
+      "replacement_hex": "b109",
+      "original_sha256": "1b8605b112dc7cd4a6b43450576c884131ea89fe066b0efb8e42b8573071cb5f",
+      "replacement_sha256": "a0693aef0fd0e3ebdf76e1b421f82dd7b8cc435075eff49fac249a6c49013441",
+      "original_target": 100700202,
+      "replacement_target": 100699784,
+      "preserves_delay_slot": true
+    },
+    {
+      "kind": "console_credit_renderer_call_to_noop",
+      "raw_offset": 35992,
+      "payload_offset": 19608,
+      "runtime_address": 100699288,
+      "bytes": 2,
+      "original_hex": "b2ea",
+      "replacement_hex": "b0f6",
+      "original_sha256": "e4928589264d25a334cee67e99e610e8b275eda5b23289b3432000e3146f6f17",
+      "replacement_sha256": "a1f9aa25b1ed660d74477937f02f5eba16d1f5f5875b4a10c2f4c8f648f88d7b",
+      "original_target": 100700784,
+      "replacement_target": 100699784,
+      "preserves_delay_slot": true
+    },
+    {
+      "kind": "console_credit_renderer_call_to_noop",
+      "raw_offset": 36000,
+      "payload_offset": 19616,
+      "runtime_address": 100699296,
+      "bytes": 2,
+      "original_hex": "b0f2",
+      "replacement_hex": "b0f2",
+      "original_sha256": "cbf38d07d85e1744a6082efd3735eb04154fbc37ba4ac399286d84b3092e96a9",
+      "replacement_sha256": "cbf38d07d85e1744a6082efd3735eb04154fbc37ba4ac399286d84b3092e96a9",
+      "original_target": 100699784,
+      "replacement_target": 100699784,
+      "preserves_delay_slot": true
+    },
+    {
+      "kind": "console_credit_renderer_call_to_noop",
+      "raw_offset": 36004,
+      "payload_offset": 19620,
+      "runtime_address": 100699300,
+      "bytes": 2,
+      "original_hex": "b1c1",
+      "replacement_hex": "b0f0",
+      "original_sha256": "0259fb756dd318ba2204f28efffeb7fabdc2514eda6c2672b54f069ceb59ae88",
+      "replacement_sha256": "80e8b8bb05262cbdf4d020dafa8d5a3433199b8b53f6d487b3f37a4ab59493f0",
+      "original_target": 100700202,
+      "replacement_target": 100699784,
+      "preserves_delay_slot": true
+    },
+    {
+      "kind": "console_credit_renderer_call_to_noop",
+      "raw_offset": 36076,
+      "payload_offset": 19692,
+      "runtime_address": 100699372,
+      "bytes": 2,
+      "original_hex": "b0cc",
+      "replacement_hex": "b0cc",
+      "original_sha256": "84c5d3cb8d33f06755b9c37fc440357ae9224a7decb6eba83865fa2015565b19",
+      "replacement_sha256": "84c5d3cb8d33f06755b9c37fc440357ae9224a7decb6eba83865fa2015565b19",
+      "original_target": 100699784,
+      "replacement_target": 100699784,
+      "preserves_delay_slot": true
+    },
+    {
+      "kind": "console_credit_renderer_call_to_noop",
+      "raw_offset": 36116,
+      "payload_offset": 19732,
+      "runtime_address": 100699412,
+      "bytes": 2,
+      "original_hex": "b189",
+      "replacement_hex": "b0b8",
+      "original_sha256": "56318f383cf7f4476dac979b65b943de97bef008ec596f45e9d5e5555c1bc0a8",
+      "replacement_sha256": "578584655aefa82d3ae359f4c2ba2e3b5899aaa5d0a68ad3b00fd195d38c9814",
+      "original_target": 100700202,
+      "replacement_target": 100699784,
+      "preserves_delay_slot": true
+    },
+    {
+      "kind": "console_credit_renderer_call_to_noop",
+      "raw_offset": 36142,
+      "payload_offset": 19758,
+      "runtime_address": 100699438,
+      "bytes": 2,
+      "original_hex": "b17c",
+      "replacement_hex": "b0ab",
+      "original_sha256": "a8c844e14eda2136a4fa168ed0381b051ea61791cca2ce32a762275350daabbb",
+      "replacement_sha256": "c388b02b01a67b97660478432f769ee24f28bdd52a65143b253c4f79ab2334da",
+      "original_target": 100700202,
+      "replacement_target": 100699784,
+      "preserves_delay_slot": true
+    },
+    {
+      "kind": "console_credit_renderer_call_to_noop",
+      "raw_offset": 36188,
+      "payload_offset": 19804,
+      "runtime_address": 100699484,
+      "bytes": 2,
+      "original_hex": "b165",
+      "replacement_hex": "b094",
+      "original_sha256": "9b512ee77b5bf676da42e7e2a4e933fe86f84b812e91fe1b68c72246929546e5",
+      "replacement_sha256": "0fefbf4118aabe939d526f60bf739b3256386cfbc5944d6673a56307951ed6bf",
+      "original_target": 100700202,
+      "replacement_target": 100699784,
+      "preserves_delay_slot": true
+    },
+    {
+      "kind": "console_credit_renderer_call_to_noop",
+      "raw_offset": 36192,
+      "payload_offset": 19808,
+      "runtime_address": 100699488,
+      "bytes": 2,
+      "original_hex": "b092",
+      "replacement_hex": "b092",
+      "original_sha256": "9a0b0f45168c4df0f7f1f60706bbb58a10fd15b78d8f61215b7d997a3dd41789",
+      "replacement_sha256": "9a0b0f45168c4df0f7f1f60706bbb58a10fd15b78d8f61215b7d997a3dd41789",
+      "original_target": 100699784,
+      "replacement_target": 100699784,
+      "preserves_delay_slot": true
+    },
+    {
+      "kind": "console_credit_renderer_call_to_noop",
+      "raw_offset": 36252,
+      "payload_offset": 19868,
+      "runtime_address": 100699548,
+      "bytes": 2,
+      "original_hex": "a268",
+      "replacement_hex": "a074",
+      "original_sha256": "d36f2f4227697929cbcb9948b7c78c9d45c1c74adcf40d34cf768f6a314921b6",
+      "replacement_sha256": "9540d5e051fd12a24ebeb7416af5b9175a99e356669b0ccb17073caa088be26f",
+      "original_target": 100700784,
+      "replacement_target": 100699784,
+      "preserves_delay_slot": true
+    },
+    {
+      "kind": "console_credit_renderer_call_to_noop",
+      "raw_offset": 36256,
+      "payload_offset": 19872,
+      "runtime_address": 100699552,
+      "bytes": 2,
+      "original_hex": "b072",
+      "replacement_hex": "b072",
+      "original_sha256": "e1fe68e4bc0744de6ddec3c397b64fb4ab702d96225ff26f6b587d6ac3dc75dd",
+      "replacement_sha256": "e1fe68e4bc0744de6ddec3c397b64fb4ab702d96225ff26f6b587d6ac3dc75dd",
+      "original_target": 100699784,
+      "replacement_target": 100699784,
+      "preserves_delay_slot": true
+    },
+    {
+      "kind": "console_credit_renderer_call_to_noop",
+      "raw_offset": 36262,
+      "payload_offset": 19878,
+      "runtime_address": 100699558,
+      "bytes": 2,
+      "original_hex": "a140",
+      "replacement_hex": "a06f",
+      "original_sha256": "fed23373802b3c0b6800d345cc84929155404d0ad96f745f0f5c7b661f706bfc",
+      "replacement_sha256": "bd4f405f11f84d7fca9e85f5b03973d87356e6b9f7f843d751a993446a020f15",
+      "original_target": 100700202,
+      "replacement_target": 100699784,
+      "preserves_delay_slot": true
+    },
+    {
+      "kind": "console_idle_poll_pointer",
+      "raw_offset": 27096,
+      "payload_offset": 10712,
+      "runtime_address": 100690392,
+      "bytes": 4,
+      "original_hex": "06008a9e",
+      "replacement_hex": "06008e8c",
+      "original_sha256": "57075bb003c81a099596efc424b56d58e9dce443468180e760b05b0025590803",
+      "replacement_sha256": "694d8609c1c740e3914d89d03ae2c8efd4c2c19201f8b0834f4e19ceb9fa843c"
+    },
+    {
+      "kind": "console_idle_poll_pointer",
+      "raw_offset": 27404,
+      "payload_offset": 11020,
+      "runtime_address": 100690700,
+      "bytes": 4,
+      "original_hex": "06008a9e",
+      "replacement_hex": "06008e8c",
+      "original_sha256": "57075bb003c81a099596efc424b56d58e9dce443468180e760b05b0025590803",
+      "replacement_sha256": "694d8609c1c740e3914d89d03ae2c8efd4c2c19201f8b0834f4e19ceb9fa843c"
+    },
+    {
+      "kind": "console_idle_poll_pointer",
+      "raw_offset": 27728,
+      "payload_offset": 11344,
+      "runtime_address": 100691024,
+      "bytes": 4,
+      "original_hex": "06008a9e",
+      "replacement_hex": "06008e8c",
+      "original_sha256": "57075bb003c81a099596efc424b56d58e9dce443468180e760b05b0025590803",
+      "replacement_sha256": "694d8609c1c740e3914d89d03ae2c8efd4c2c19201f8b0834f4e19ceb9fa843c"
+    },
+    {
+      "kind": "console_idle_poll_pointer",
+      "raw_offset": 339612,
+      "payload_offset": 323228,
+      "runtime_address": 101002908,
+      "bytes": 4,
+      "original_hex": "06008a9e",
+      "replacement_hex": "06008e8c",
+      "original_sha256": "57075bb003c81a099596efc424b56d58e9dce443468180e760b05b0025590803",
+      "replacement_sha256": "694d8609c1c740e3914d89d03ae2c8efd4c2c19201f8b0834f4e19ceb9fa843c"
+    },
+    {
+      "kind": "console_scene_dispatch",
+      "raw_offset": 22660,
+      "payload_offset": 6276,
+      "runtime_address": 100685956,
+      "bytes": 16,
+      "original_hex": "b10000096403604e880189f3af890009",
+      "replacement_hex": "d302430b0009402b0009000906008af4",
+      "original_sha256": "573b2df08819e955173088dd6c4892ed16c271e9258afaf6f92f55421b70f694",
+      "replacement_sha256": "2b77df2b58d6bc0641986b694aa203c2bdfc12af301c9bd5cf09a951bc341a7a"
+    },
+    {
+      "kind": "console_skip_obsolete_credit_statistics",
+      "raw_offset": 22570,
+      "payload_offset": 6186,
+      "runtime_address": 100685866,
+      "bytes": 6,
+      "original_hex": "d387430b0009",
+      "replacement_hex": "000900090009",
+      "original_sha256": "5e952a7895edba1b4f6d8266087b32343d676fd3e3bf5c7066aef85e23e39057",
+      "replacement_sha256": "99f2d3e1db45f3bc7476b969128bd9c2ec9dcdcf389c37a73f004342d955d6ef"
+    },
+    {
+      "kind": "console_coin_prompt_to_press_start",
+      "raw_offset": 411896,
+      "payload_offset": 395512,
+      "runtime_address": 101075192,
+      "bytes": 15,
+      "original_hex": "494e5345525420434f494e28532900",
+      "replacement_hex": "505245535320535441525400000000",
+      "original_sha256": "149107625f545421a045346ef8554cfbc8354be8545b9781cca80f3296bbd627",
+      "replacement_sha256": "c6f1da6c38401037fd1a7d2b1a6924cf07ba49af6374ffdafca1db370a118fa3"
+    },
+    {
+      "kind": "console_coin_prompt_to_press_start",
+      "raw_offset": 411912,
+      "payload_offset": 395528,
+      "runtime_address": 101075208,
+      "bytes": 20,
+      "original_hex": "494e53455254204d4f524520434f494e28532900",
+      "replacement_hex": "5052455353205354415254000000000000000000",
+      "original_sha256": "94bfb7ff9f74eb17bd5856c5d216464cb8ea6f22a76d4e8f20e7c1b2d87cd14c",
+      "replacement_sha256": "d482ef36962b2399ecc34fafb9d541915200e2f92fcf6872fb83532adebe1587"
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474188,
+      "payload_offset": 457804,
+      "runtime_address": 101137484,
+      "bytes": 2,
+      "original_hex": "000a",
+      "replacement_hex": "00b8",
+      "original_sha256": "67ebbd370daa02ba9aadd05d8e091e862d0d8bcadafdf2a22360240a42fe922e",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 31,
+      "original_periods": 10,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474202,
+      "payload_offset": 457818,
+      "runtime_address": 101137498,
+      "bytes": 2,
+      "original_hex": "000a",
+      "replacement_hex": "00b8",
+      "original_sha256": "67ebbd370daa02ba9aadd05d8e091e862d0d8bcadafdf2a22360240a42fe922e",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 31,
+      "original_periods": 10,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474216,
+      "payload_offset": 457832,
+      "runtime_address": 101137512,
+      "bytes": 2,
+      "original_hex": "000a",
+      "replacement_hex": "00b8",
+      "original_sha256": "67ebbd370daa02ba9aadd05d8e091e862d0d8bcadafdf2a22360240a42fe922e",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 31,
+      "original_periods": 10,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474230,
+      "payload_offset": 457846,
+      "runtime_address": 101137526,
+      "bytes": 2,
+      "original_hex": "000a",
+      "replacement_hex": "00b8",
+      "original_sha256": "67ebbd370daa02ba9aadd05d8e091e862d0d8bcadafdf2a22360240a42fe922e",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 31,
+      "original_periods": 10,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474269,
+      "payload_offset": 457885,
+      "runtime_address": 101137565,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b8",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474310,
+      "payload_offset": 457926,
+      "runtime_address": 101137606,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b8",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474349,
+      "payload_offset": 457965,
+      "runtime_address": 101137645,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b8",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474388,
+      "payload_offset": 458004,
+      "runtime_address": 101137684,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b8",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474447,
+      "payload_offset": 458063,
+      "runtime_address": 101137743,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b8",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474486,
+      "payload_offset": 458102,
+      "runtime_address": 101137782,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b8",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474564,
+      "payload_offset": 458180,
+      "runtime_address": 101137860,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b8",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474605,
+      "payload_offset": 458221,
+      "runtime_address": 101137901,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b8",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474665,
+      "payload_offset": 458281,
+      "runtime_address": 101137961,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b5",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474679,
+      "payload_offset": 458295,
+      "runtime_address": 101137975,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b5",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474693,
+      "payload_offset": 458309,
+      "runtime_address": 101137989,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b5",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474707,
+      "payload_offset": 458323,
+      "runtime_address": 101138003,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b5",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474721,
+      "payload_offset": 458337,
+      "runtime_address": 101138017,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b5",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474735,
+      "payload_offset": 458351,
+      "runtime_address": 101138031,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b5",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474749,
+      "payload_offset": 458365,
+      "runtime_address": 101138045,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b5",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474763,
+      "payload_offset": 458379,
+      "runtime_address": 101138059,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b5",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474824,
+      "payload_offset": 458440,
+      "runtime_address": 101138120,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b5",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474838,
+      "payload_offset": 458454,
+      "runtime_address": 101138134,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b5",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474852,
+      "payload_offset": 458468,
+      "runtime_address": 101138148,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b5",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474866,
+      "payload_offset": 458482,
+      "runtime_address": 101138162,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b5",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474880,
+      "payload_offset": 458496,
+      "runtime_address": 101138176,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b5",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474894,
+      "payload_offset": 458510,
+      "runtime_address": 101138190,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b5",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474908,
+      "payload_offset": 458524,
+      "runtime_address": 101138204,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b5",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 474922,
+      "payload_offset": 458538,
+      "runtime_address": 101138218,
+      "bytes": 2,
+      "original_hex": "0016",
+      "replacement_hex": "00b5",
+      "original_sha256": "06b6b4095e023805a3cd41879f15ba5ab2f2e33a6f53d916904496062f324995",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 31,
+      "original_periods": 22,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475059,
+      "payload_offset": 458675,
+      "runtime_address": 101138355,
+      "bytes": 2,
+      "original_hex": "000a",
+      "replacement_hex": "00b8",
+      "original_sha256": "67ebbd370daa02ba9aadd05d8e091e862d0d8bcadafdf2a22360240a42fe922e",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 32,
+      "original_periods": 10,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475073,
+      "payload_offset": 458689,
+      "runtime_address": 101138369,
+      "bytes": 2,
+      "original_hex": "000a",
+      "replacement_hex": "00b8",
+      "original_sha256": "67ebbd370daa02ba9aadd05d8e091e862d0d8bcadafdf2a22360240a42fe922e",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 32,
+      "original_periods": 10,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475087,
+      "payload_offset": 458703,
+      "runtime_address": 101138383,
+      "bytes": 2,
+      "original_hex": "000a",
+      "replacement_hex": "00b8",
+      "original_sha256": "67ebbd370daa02ba9aadd05d8e091e862d0d8bcadafdf2a22360240a42fe922e",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 32,
+      "original_periods": 10,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475101,
+      "payload_offset": 458717,
+      "runtime_address": 101138397,
+      "bytes": 2,
+      "original_hex": "000a",
+      "replacement_hex": "00b8",
+      "original_sha256": "67ebbd370daa02ba9aadd05d8e091e862d0d8bcadafdf2a22360240a42fe922e",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 32,
+      "original_periods": 10,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475138,
+      "payload_offset": 458754,
+      "runtime_address": 101138434,
+      "bytes": 2,
+      "original_hex": "0017",
+      "replacement_hex": "00b8",
+      "original_sha256": "67a88a2dc9a9749ec611eef8f47ef5ffcc335f2950d1bfaaf31169ed01904012",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 32,
+      "original_periods": 23,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475175,
+      "payload_offset": 458791,
+      "runtime_address": 101138471,
+      "bytes": 2,
+      "original_hex": "0017",
+      "replacement_hex": "00b8",
+      "original_sha256": "67a88a2dc9a9749ec611eef8f47ef5ffcc335f2950d1bfaaf31169ed01904012",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 32,
+      "original_periods": 23,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475212,
+      "payload_offset": 458828,
+      "runtime_address": 101138508,
+      "bytes": 2,
+      "original_hex": "0017",
+      "replacement_hex": "00b8",
+      "original_sha256": "67a88a2dc9a9749ec611eef8f47ef5ffcc335f2950d1bfaaf31169ed01904012",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 32,
+      "original_periods": 23,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475249,
+      "payload_offset": 458865,
+      "runtime_address": 101138545,
+      "bytes": 2,
+      "original_hex": "0017",
+      "replacement_hex": "00b8",
+      "original_sha256": "67a88a2dc9a9749ec611eef8f47ef5ffcc335f2950d1bfaaf31169ed01904012",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 32,
+      "original_periods": 23,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475308,
+      "payload_offset": 458924,
+      "runtime_address": 101138604,
+      "bytes": 2,
+      "original_hex": "0017",
+      "replacement_hex": "00b8",
+      "original_sha256": "67a88a2dc9a9749ec611eef8f47ef5ffcc335f2950d1bfaaf31169ed01904012",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 32,
+      "original_periods": 23,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475347,
+      "payload_offset": 458963,
+      "runtime_address": 101138643,
+      "bytes": 2,
+      "original_hex": "0017",
+      "replacement_hex": "00b8",
+      "original_sha256": "67a88a2dc9a9749ec611eef8f47ef5ffcc335f2950d1bfaaf31169ed01904012",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 32,
+      "original_periods": 23,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475437,
+      "payload_offset": 459053,
+      "runtime_address": 101138733,
+      "bytes": 2,
+      "original_hex": "0017",
+      "replacement_hex": "00b8",
+      "original_sha256": "67a88a2dc9a9749ec611eef8f47ef5ffcc335f2950d1bfaaf31169ed01904012",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 32,
+      "original_periods": 23,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475478,
+      "payload_offset": 459094,
+      "runtime_address": 101138774,
+      "bytes": 2,
+      "original_hex": "0017",
+      "replacement_hex": "00b8",
+      "original_sha256": "67a88a2dc9a9749ec611eef8f47ef5ffcc335f2950d1bfaaf31169ed01904012",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 32,
+      "original_periods": 23,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475562,
+      "payload_offset": 459178,
+      "runtime_address": 101138858,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 32,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475576,
+      "payload_offset": 459192,
+      "runtime_address": 101138872,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 32,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475590,
+      "payload_offset": 459206,
+      "runtime_address": 101138886,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 32,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475604,
+      "payload_offset": 459220,
+      "runtime_address": 101138900,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 32,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475618,
+      "payload_offset": 459234,
+      "runtime_address": 101138914,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 32,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475632,
+      "payload_offset": 459248,
+      "runtime_address": 101138928,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 32,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475646,
+      "payload_offset": 459262,
+      "runtime_address": 101138942,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 32,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475660,
+      "payload_offset": 459276,
+      "runtime_address": 101138956,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 32,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475745,
+      "payload_offset": 459361,
+      "runtime_address": 101139041,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 32,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475759,
+      "payload_offset": 459375,
+      "runtime_address": 101139055,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 32,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475773,
+      "payload_offset": 459389,
+      "runtime_address": 101139069,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 32,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475787,
+      "payload_offset": 459403,
+      "runtime_address": 101139083,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 32,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475801,
+      "payload_offset": 459417,
+      "runtime_address": 101139097,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 32,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475815,
+      "payload_offset": 459431,
+      "runtime_address": 101139111,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 32,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475829,
+      "payload_offset": 459445,
+      "runtime_address": 101139125,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 32,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475843,
+      "payload_offset": 459459,
+      "runtime_address": 101139139,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 32,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475975,
+      "payload_offset": 459591,
+      "runtime_address": 101139271,
+      "bytes": 2,
+      "original_hex": "000a",
+      "replacement_hex": "00b8",
+      "original_sha256": "67ebbd370daa02ba9aadd05d8e091e862d0d8bcadafdf2a22360240a42fe922e",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 33,
+      "original_periods": 10,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 475989,
+      "payload_offset": 459605,
+      "runtime_address": 101139285,
+      "bytes": 2,
+      "original_hex": "000a",
+      "replacement_hex": "00b8",
+      "original_sha256": "67ebbd370daa02ba9aadd05d8e091e862d0d8bcadafdf2a22360240a42fe922e",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 33,
+      "original_periods": 10,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476003,
+      "payload_offset": 459619,
+      "runtime_address": 101139299,
+      "bytes": 2,
+      "original_hex": "000a",
+      "replacement_hex": "00b8",
+      "original_sha256": "67ebbd370daa02ba9aadd05d8e091e862d0d8bcadafdf2a22360240a42fe922e",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 33,
+      "original_periods": 10,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476017,
+      "payload_offset": 459633,
+      "runtime_address": 101139313,
+      "bytes": 2,
+      "original_hex": "000a",
+      "replacement_hex": "00b8",
+      "original_sha256": "67ebbd370daa02ba9aadd05d8e091e862d0d8bcadafdf2a22360240a42fe922e",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 33,
+      "original_periods": 10,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476054,
+      "payload_offset": 459670,
+      "runtime_address": 101139350,
+      "bytes": 2,
+      "original_hex": "0020",
+      "replacement_hex": "00b8",
+      "original_sha256": "474f2af47544e9c7ce4338cabd43c5ca1c26432b7300ce387406157ea433891f",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 33,
+      "original_periods": 32,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476091,
+      "payload_offset": 459707,
+      "runtime_address": 101139387,
+      "bytes": 2,
+      "original_hex": "0020",
+      "replacement_hex": "00b8",
+      "original_sha256": "474f2af47544e9c7ce4338cabd43c5ca1c26432b7300ce387406157ea433891f",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 33,
+      "original_periods": 32,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476128,
+      "payload_offset": 459744,
+      "runtime_address": 101139424,
+      "bytes": 2,
+      "original_hex": "0020",
+      "replacement_hex": "00b8",
+      "original_sha256": "474f2af47544e9c7ce4338cabd43c5ca1c26432b7300ce387406157ea433891f",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 33,
+      "original_periods": 32,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476165,
+      "payload_offset": 459781,
+      "runtime_address": 101139461,
+      "bytes": 2,
+      "original_hex": "0020",
+      "replacement_hex": "00b8",
+      "original_sha256": "474f2af47544e9c7ce4338cabd43c5ca1c26432b7300ce387406157ea433891f",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 33,
+      "original_periods": 32,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476224,
+      "payload_offset": 459840,
+      "runtime_address": 101139520,
+      "bytes": 2,
+      "original_hex": "0020",
+      "replacement_hex": "00b8",
+      "original_sha256": "474f2af47544e9c7ce4338cabd43c5ca1c26432b7300ce387406157ea433891f",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 33,
+      "original_periods": 32,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476263,
+      "payload_offset": 459879,
+      "runtime_address": 101139559,
+      "bytes": 2,
+      "original_hex": "0020",
+      "replacement_hex": "00b8",
+      "original_sha256": "474f2af47544e9c7ce4338cabd43c5ca1c26432b7300ce387406157ea433891f",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 33,
+      "original_periods": 32,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476320,
+      "payload_offset": 459936,
+      "runtime_address": 101139616,
+      "bytes": 2,
+      "original_hex": "0020",
+      "replacement_hex": "00b8",
+      "original_sha256": "474f2af47544e9c7ce4338cabd43c5ca1c26432b7300ce387406157ea433891f",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 33,
+      "original_periods": 32,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476361,
+      "payload_offset": 459977,
+      "runtime_address": 101139657,
+      "bytes": 2,
+      "original_hex": "0020",
+      "replacement_hex": "00b8",
+      "original_sha256": "474f2af47544e9c7ce4338cabd43c5ca1c26432b7300ce387406157ea433891f",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 33,
+      "original_periods": 32,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476421,
+      "payload_offset": 460037,
+      "runtime_address": 101139717,
+      "bytes": 2,
+      "original_hex": "0019",
+      "replacement_hex": "00b5",
+      "original_sha256": "b35d9708f364a8e3b09f1ef3af3f2c36be29f3007e28cca15ab51a5161d276a0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 33,
+      "original_periods": 25,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476435,
+      "payload_offset": 460051,
+      "runtime_address": 101139731,
+      "bytes": 2,
+      "original_hex": "0019",
+      "replacement_hex": "00b5",
+      "original_sha256": "b35d9708f364a8e3b09f1ef3af3f2c36be29f3007e28cca15ab51a5161d276a0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 33,
+      "original_periods": 25,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476449,
+      "payload_offset": 460065,
+      "runtime_address": 101139745,
+      "bytes": 2,
+      "original_hex": "0019",
+      "replacement_hex": "00b5",
+      "original_sha256": "b35d9708f364a8e3b09f1ef3af3f2c36be29f3007e28cca15ab51a5161d276a0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 33,
+      "original_periods": 25,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476463,
+      "payload_offset": 460079,
+      "runtime_address": 101139759,
+      "bytes": 2,
+      "original_hex": "0019",
+      "replacement_hex": "00b5",
+      "original_sha256": "b35d9708f364a8e3b09f1ef3af3f2c36be29f3007e28cca15ab51a5161d276a0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 33,
+      "original_periods": 25,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476477,
+      "payload_offset": 460093,
+      "runtime_address": 101139773,
+      "bytes": 2,
+      "original_hex": "0019",
+      "replacement_hex": "00b5",
+      "original_sha256": "b35d9708f364a8e3b09f1ef3af3f2c36be29f3007e28cca15ab51a5161d276a0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 33,
+      "original_periods": 25,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476491,
+      "payload_offset": 460107,
+      "runtime_address": 101139787,
+      "bytes": 2,
+      "original_hex": "0019",
+      "replacement_hex": "00b5",
+      "original_sha256": "b35d9708f364a8e3b09f1ef3af3f2c36be29f3007e28cca15ab51a5161d276a0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 33,
+      "original_periods": 25,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476505,
+      "payload_offset": 460121,
+      "runtime_address": 101139801,
+      "bytes": 2,
+      "original_hex": "0019",
+      "replacement_hex": "00b5",
+      "original_sha256": "b35d9708f364a8e3b09f1ef3af3f2c36be29f3007e28cca15ab51a5161d276a0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 33,
+      "original_periods": 25,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476519,
+      "payload_offset": 460135,
+      "runtime_address": 101139815,
+      "bytes": 2,
+      "original_hex": "0019",
+      "replacement_hex": "00b5",
+      "original_sha256": "b35d9708f364a8e3b09f1ef3af3f2c36be29f3007e28cca15ab51a5161d276a0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 33,
+      "original_periods": 25,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476624,
+      "payload_offset": 460240,
+      "runtime_address": 101139920,
+      "bytes": 2,
+      "original_hex": "0019",
+      "replacement_hex": "00b5",
+      "original_sha256": "b35d9708f364a8e3b09f1ef3af3f2c36be29f3007e28cca15ab51a5161d276a0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 33,
+      "original_periods": 25,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476638,
+      "payload_offset": 460254,
+      "runtime_address": 101139934,
+      "bytes": 2,
+      "original_hex": "0019",
+      "replacement_hex": "00b5",
+      "original_sha256": "b35d9708f364a8e3b09f1ef3af3f2c36be29f3007e28cca15ab51a5161d276a0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 33,
+      "original_periods": 25,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476652,
+      "payload_offset": 460268,
+      "runtime_address": 101139948,
+      "bytes": 2,
+      "original_hex": "0019",
+      "replacement_hex": "00b5",
+      "original_sha256": "b35d9708f364a8e3b09f1ef3af3f2c36be29f3007e28cca15ab51a5161d276a0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 33,
+      "original_periods": 25,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476666,
+      "payload_offset": 460282,
+      "runtime_address": 101139962,
+      "bytes": 2,
+      "original_hex": "0019",
+      "replacement_hex": "00b5",
+      "original_sha256": "b35d9708f364a8e3b09f1ef3af3f2c36be29f3007e28cca15ab51a5161d276a0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 33,
+      "original_periods": 25,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476680,
+      "payload_offset": 460296,
+      "runtime_address": 101139976,
+      "bytes": 2,
+      "original_hex": "0019",
+      "replacement_hex": "00b5",
+      "original_sha256": "b35d9708f364a8e3b09f1ef3af3f2c36be29f3007e28cca15ab51a5161d276a0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 33,
+      "original_periods": 25,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476694,
+      "payload_offset": 460310,
+      "runtime_address": 101139990,
+      "bytes": 2,
+      "original_hex": "0019",
+      "replacement_hex": "00b5",
+      "original_sha256": "b35d9708f364a8e3b09f1ef3af3f2c36be29f3007e28cca15ab51a5161d276a0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 33,
+      "original_periods": 25,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476708,
+      "payload_offset": 460324,
+      "runtime_address": 101140004,
+      "bytes": 2,
+      "original_hex": "0019",
+      "replacement_hex": "00b5",
+      "original_sha256": "b35d9708f364a8e3b09f1ef3af3f2c36be29f3007e28cca15ab51a5161d276a0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 33,
+      "original_periods": 25,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476722,
+      "payload_offset": 460338,
+      "runtime_address": 101140018,
+      "bytes": 2,
+      "original_hex": "0019",
+      "replacement_hex": "00b5",
+      "original_sha256": "b35d9708f364a8e3b09f1ef3af3f2c36be29f3007e28cca15ab51a5161d276a0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 33,
+      "original_periods": 25,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476856,
+      "payload_offset": 460472,
+      "runtime_address": 101140152,
+      "bytes": 2,
+      "original_hex": "000a",
+      "replacement_hex": "00b8",
+      "original_sha256": "67ebbd370daa02ba9aadd05d8e091e862d0d8bcadafdf2a22360240a42fe922e",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 34,
+      "original_periods": 10,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476870,
+      "payload_offset": 460486,
+      "runtime_address": 101140166,
+      "bytes": 2,
+      "original_hex": "000a",
+      "replacement_hex": "00b8",
+      "original_sha256": "67ebbd370daa02ba9aadd05d8e091e862d0d8bcadafdf2a22360240a42fe922e",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 34,
+      "original_periods": 10,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476884,
+      "payload_offset": 460500,
+      "runtime_address": 101140180,
+      "bytes": 2,
+      "original_hex": "000a",
+      "replacement_hex": "00b8",
+      "original_sha256": "67ebbd370daa02ba9aadd05d8e091e862d0d8bcadafdf2a22360240a42fe922e",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 34,
+      "original_periods": 10,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476898,
+      "payload_offset": 460514,
+      "runtime_address": 101140194,
+      "bytes": 2,
+      "original_hex": "000a",
+      "replacement_hex": "00b8",
+      "original_sha256": "67ebbd370daa02ba9aadd05d8e091e862d0d8bcadafdf2a22360240a42fe922e",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 34,
+      "original_periods": 10,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476935,
+      "payload_offset": 460551,
+      "runtime_address": 101140231,
+      "bytes": 2,
+      "original_hex": "0014",
+      "replacement_hex": "00b8",
+      "original_sha256": "f431a7f47862c05a44c40ef1f447d207ba15d339cef1fb9357564974137c1673",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 34,
+      "original_periods": 20,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 476972,
+      "payload_offset": 460588,
+      "runtime_address": 101140268,
+      "bytes": 2,
+      "original_hex": "0014",
+      "replacement_hex": "00b8",
+      "original_sha256": "f431a7f47862c05a44c40ef1f447d207ba15d339cef1fb9357564974137c1673",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 34,
+      "original_periods": 20,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477009,
+      "payload_offset": 460625,
+      "runtime_address": 101140305,
+      "bytes": 2,
+      "original_hex": "0014",
+      "replacement_hex": "00b8",
+      "original_sha256": "f431a7f47862c05a44c40ef1f447d207ba15d339cef1fb9357564974137c1673",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 34,
+      "original_periods": 20,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477046,
+      "payload_offset": 460662,
+      "runtime_address": 101140342,
+      "bytes": 2,
+      "original_hex": "0014",
+      "replacement_hex": "00b8",
+      "original_sha256": "f431a7f47862c05a44c40ef1f447d207ba15d339cef1fb9357564974137c1673",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 34,
+      "original_periods": 20,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477138,
+      "payload_offset": 460754,
+      "runtime_address": 101140434,
+      "bytes": 2,
+      "original_hex": "0014",
+      "replacement_hex": "00b8",
+      "original_sha256": "f431a7f47862c05a44c40ef1f447d207ba15d339cef1fb9357564974137c1673",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 34,
+      "original_periods": 20,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477177,
+      "payload_offset": 460793,
+      "runtime_address": 101140473,
+      "bytes": 2,
+      "original_hex": "0014",
+      "replacement_hex": "00b8",
+      "original_sha256": "f431a7f47862c05a44c40ef1f447d207ba15d339cef1fb9357564974137c1673",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 34,
+      "original_periods": 20,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477234,
+      "payload_offset": 460850,
+      "runtime_address": 101140530,
+      "bytes": 2,
+      "original_hex": "0014",
+      "replacement_hex": "00b8",
+      "original_sha256": "f431a7f47862c05a44c40ef1f447d207ba15d339cef1fb9357564974137c1673",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 34,
+      "original_periods": 20,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477275,
+      "payload_offset": 460891,
+      "runtime_address": 101140571,
+      "bytes": 2,
+      "original_hex": "0014",
+      "replacement_hex": "00b8",
+      "original_sha256": "f431a7f47862c05a44c40ef1f447d207ba15d339cef1fb9357564974137c1673",
+      "replacement_sha256": "366cf04d2c1c031f0c073d87a1effd6d2e2c0868720a7cf41b1261c57e8d37ff",
+      "scene_index": 34,
+      "original_periods": 20,
+      "periods": 184,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477352,
+      "payload_offset": 460968,
+      "runtime_address": 101140648,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 34,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477366,
+      "payload_offset": 460982,
+      "runtime_address": 101140662,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 34,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477380,
+      "payload_offset": 460996,
+      "runtime_address": 101140676,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 34,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477394,
+      "payload_offset": 461010,
+      "runtime_address": 101140690,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 34,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477408,
+      "payload_offset": 461024,
+      "runtime_address": 101140704,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 34,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477422,
+      "payload_offset": 461038,
+      "runtime_address": 101140718,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 34,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477436,
+      "payload_offset": 461052,
+      "runtime_address": 101140732,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 34,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477450,
+      "payload_offset": 461066,
+      "runtime_address": 101140746,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 34,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477535,
+      "payload_offset": 461151,
+      "runtime_address": 101140831,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 34,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477549,
+      "payload_offset": 461165,
+      "runtime_address": 101140845,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 34,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477563,
+      "payload_offset": 461179,
+      "runtime_address": 101140859,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 34,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477577,
+      "payload_offset": 461193,
+      "runtime_address": 101140873,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 34,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477591,
+      "payload_offset": 461207,
+      "runtime_address": 101140887,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 34,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477605,
+      "payload_offset": 461221,
+      "runtime_address": 101140901,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 34,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477619,
+      "payload_offset": 461235,
+      "runtime_address": 101140915,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 34,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_attract_text_wait",
+      "raw_offset": 477633,
+      "payload_offset": 461249,
+      "runtime_address": 101140929,
+      "bytes": 2,
+      "original_hex": "0018",
+      "replacement_hex": "00b5",
+      "original_sha256": "b5609376c87f00c645433e48648cb02e6a3f83467f2c827194de5d58f971c8f0",
+      "replacement_sha256": "3f17bd4e2dadf8c68fa29afddb05faad4e66f536c028c272db9a93f315d2dbd2",
+      "scene_index": 34,
+      "original_periods": 24,
+      "periods": 181,
+      "full_brightness_periods": 180
+    },
+    {
+      "kind": "console_crt_publication",
+      "raw_offset": 410434,
+      "payload_offset": 394050,
+      "runtime_address": 101073730,
+      "bytes": 26,
+      "original_hex": "d61474fcd71c506051635265170017131725506b516e1708171b",
+      "replacement_hex": "d002402b000900090009060093ec000900090009000900090009",
+      "original_sha256": "14edcfb3435b3e14b46cf8607c62c601db88e28834a35729ece8ed1e9dbca0f5",
+      "replacement_sha256": "0c155cb0bdc38c322c3ff4dc926063af43bb0b9a1a6f18655d388a3501b53675",
+      "purpose": "Replace original first-window VDP1 publication before indirect DMA trigger"
+    },
+    {
+      "kind": "console_crt_publication",
+      "raw_offset": 410520,
+      "payload_offset": 394136,
+      "runtime_address": 101073816,
+      "bytes": 4,
+      "original_hex": "060fff00",
+      "replacement_hex": "06009454",
+      "original_sha256": "d261c6765ccc46072631f0ec88b65419fe712a3893ae004815521c8aa46cf201",
+      "replacement_sha256": "696a48e96ff5ed3be28a16dccb83183870b445d0634b8024a635b3d2a7c48214",
+      "purpose": "Window 1 user clip DMA source"
+    },
+    {
+      "kind": "console_crt_publication",
+      "raw_offset": 410528,
+      "payload_offset": 394144,
+      "runtime_address": 101073824,
+      "bytes": 4,
+      "original_hex": "060fff2c",
+      "replacement_hex": "06009434",
+      "original_sha256": "4ca098a1771c80b25187a029de0fce32e62beeb7f65d5afc0599be3fd102783f",
+      "replacement_sha256": "4e233f92b66f9b2e2a3726d8f02eac97125ac939f0708536a58ecc596edbf111",
+      "purpose": "Window 1 local origin DMA source"
     }
   ],
-  "unique_literal_patches": 50,
+  "unique_literal_patches": 46,
   "mov_l_xrefs": 67,
+  "source_literal_inventory": 50,
+  "source_mov_l_inventory": 67,
   "function_entry_patches": 5,
   "game_adapters_enabled": true,
   "native_input_enabled": true,
@@ -1918,15 +4149,15 @@
     "game_mask": 251662080,
     "pending_report_offset": 68,
     "producer": {
-      "address": 100675688,
+      "address": 100675632,
       "bytes": 84
     },
     "consumer": {
-      "address": 100666948,
+      "address": 100666960,
       "bytes": 48
     },
     "marker": {
-      "address": 100675688,
+      "address": 100675632,
       "bytes": 84
     },
     "private_press_addresses": [
@@ -1939,6 +4170,43 @@
   "timing_full_enabled": true,
   "transient_boot_enabled": true,
   "input_before_intback_enabled": true,
+  "console_mode_enabled": true,
+  "console": {
+    "abi": 1,
+    "state_address": 100701312,
+    "state_bytes": 64,
+    "resident_bytes": 1604,
+    "resident_sha256": "426d884aeb13f02322a7d5fb05f5fc1fc1e2370b4557538401b06c6f89ba51ae",
+    "auxiliary_bytes": 258,
+    "auxiliary_sha256": "1fae658442b56a1ef85b72d887d9ff38f8f8c70ee8dfd84da3078800280a2cf3",
+    "crt_command_buffers_span": [
+      100701236,
+      100701300
+    ],
+    "overlay_bytes": 4996,
+    "overlay_sha256": "cf28baf0206db92d743360baac6c450e3a3f5459f007523ce3a5480b5f112d24",
+    "overlay_fnv1a32": "0779bc58",
+    "overlay_span": [
+      2097152,
+      2162688
+    ],
+    "overlay_entry": 2097168,
+    "bios_backup_driver_span": [
+      2162688,
+      2179072
+    ],
+    "bios_backup_workspace_span": [
+      2179072,
+      2187384
+    ],
+    "configuration_span": [
+      100679326,
+      100679334
+    ],
+    "attract_text_waits": 112,
+    "save_device": "internal_backup_ram",
+    "save_filename": "TWC98OPTION"
+  },
   "input_before_intback_extra_patches": 1,
   "native_vblank_call_pc": 101050188,
   "native_vblank_return_pc": 101050192,
@@ -1956,9 +4224,9 @@
   ],
   "timing_full_slot_address": 100679048,
   "timing_full_target_symbol": "_full_timing_service",
-  "timing_full_target_address": 100667724,
-  "timing_full_clock_address": 100676612,
-  "timing_full_backup_error_address": 100676572,
+  "timing_full_target_address": 100667748,
+  "timing_full_clock_address": 100676556,
+  "timing_full_backup_error_address": 100676516,
   "timing_record_start_enabled": false,
   "start_edge_extra_patches": 1,
   "pending_start_report_offset": null,
@@ -1995,9 +4263,9 @@
       "original_slot": 100664880,
       "symbol": "_twc_trap_630",
       "symbol_offset": 0,
-      "address": 100667180,
+      "address": 100667192,
       "bytes": 8,
-      "branch_target": 100667196,
+      "branch_target": 100667208,
       "encoded_hex": "2f06e00ca0040009"
     },
     {
@@ -2005,9 +4273,9 @@
       "original_slot": 100664968,
       "symbol": "_twc_trap_688",
       "symbol_offset": 0,
-      "address": 100667188,
+      "address": 100667200,
       "bytes": 8,
-      "branch_target": 100667196,
+      "branch_target": 100667208,
       "encoded_hex": "2f06e022a0000009"
     }
   ],
@@ -3661,7 +5929,7 @@
     }
   ],
   "resource_count": 234,
-  "expected_iso_file_count": 241,
+  "expected_iso_file_count": 242,
   "memory": {
     "retained_retail_kernel": [
       100663296,
@@ -3669,7 +5937,7 @@
     ],
     "resident_kernel": [
       100666624,
-      100678900
+      100678844
     ],
     "private_stv_window": [
       100678912,
@@ -3681,7 +5949,7 @@
     ],
     "kernel_stage_transient": [
       2621440,
-      2630632
+      2630576
     ],
     "full_program_stage_after_kernel_installed": [
       2097152,

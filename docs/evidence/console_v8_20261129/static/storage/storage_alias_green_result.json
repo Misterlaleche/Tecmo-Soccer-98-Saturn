@@ -1,0 +1,23 @@
+{
+  "compile_command": [
+    "cc",
+    "-std=c99",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wshadow",
+    "-Werror",
+    "-DTWC_CONSOLE_STORAGE_HOST_TEST",
+    "-DTWC_CONSOLE_STORAGE_WAIT_LIMIT=32",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/test_console_storage.c",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/console_storage.c",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/console_settings.c",
+    "-o",
+    "/tmp/tecmo-console-v8-research/storage/storage_alias_green"
+  ],
+  "compile_exit": 0,
+  "run_exit": 0,
+  "stdout": "console storage: 142 checks, 11/11 cases passed\n",
+  "stderr": "",
+  "test_sha256": "964b7706f2500ba65e42584c9598a157245ce6577f0425fc30fdf4391d5e4e25"
+}

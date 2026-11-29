@@ -27,7 +27,11 @@ static int validate(volatile TwcInputU8 *w, TwcNativeInputState *s)
         w[0x192] != 1u || w[0x193] != 1u)
         return fail(s, TWC_INPUT_UNSUPPORTED_PROFILE);
     if ((s->credit_limit != 9u && s->credit_limit != 24u) ||
+#if TWC_CONSOLE_MODE
+        s->credits != 0u || s->remainder != 0u)
+#else
         s->credits > s->credit_limit || s->remainder != 0u)
+#endif
         return fail(s, TWC_INPUT_BAD_STATE);
     if (w[0x15c] >= 16u || w[0x15d] >= 16u ||
         w[0x15e] >= 16u || w[0x15f] >= 16u)
@@ -49,6 +53,7 @@ static void record(volatile TwcInputU8 *w, unsigned p, TwcInputU32 now)
     put16(w, p + 6u, old & ~now);
 }
 
+#if !TWC_CONSOLE_MODE
 static void ring(volatile TwcInputU8 *w, TwcNativeInputState *s,
                  unsigned read_offset, unsigned base, TwcInputU8 event)
 {
@@ -60,6 +65,7 @@ static void ring(volatile TwcInputU8 *w, TwcNativeInputState *s,
     w[base + write] = event;
     w[read_offset + 1u] = (TwcInputU8)next;
 }
+#endif
 
 int twc_input_init(volatile TwcInputU8 *w, TwcNativeInputState *s,
                    TwcInputU32 region_word)
@@ -102,6 +108,10 @@ int twc_input_poll(volatile TwcInputU8 *w, TwcNativeInputState *s,
     if (twc_read_be32(w, 0x224) & 0x80u)
         return fail(s, TWC_INPUT_UNSUPPORTED_SCSP_LATCH);
     for (i = 0; i < 6u; ++i) s->raw_ports[i] = p[i] & 255u;
+#if TWC_CONSOLE_MODE
+    /* Also reject logical coin input supplied without the Saturn adapter. */
+    s->raw_ports[2] &= ~3u;
+#endif
     c = s->raw_ports[2]; aux = s->raw_ports[4];
     for (i = 0; i < 2u; ++i) {
         TwcInputU32 port = s->raw_ports[i];
@@ -123,10 +133,13 @@ int twc_input_poll(volatile TwcInputU8 *w, TwcNativeInputState *s,
 
 int twc_credit_tick(volatile TwcInputU8 *w, TwcNativeInputState *s)
 {
+#if !TWC_CONSOLE_MODE
     TwcInputU32 released;
     unsigned slot;
+#endif
     int error = validate(w, s);
     if (error) return error;
+#if !TWC_CONSOLE_MODE
     if (s->credited_sequence == s->poll_sequence) return 0;
     released = get16(w, 0x12e);
     /* Original018ac queues coin SWITCH RELEASE edges, not held/repeated input. */
@@ -146,6 +159,7 @@ int twc_credit_tick(volatile TwcInputU8 *w, TwcNativeInputState *s)
         ++w[0x21c]; /* bounded coin-output count, retained as private state */
         w[0x53] = 1u;
     }
+#endif
     s->credited_sequence = s->poll_sequence;
     return 0;
 }
@@ -159,7 +173,11 @@ int twc_state_publish(volatile TwcInputU8 *w, TwcNativeInputState *s)
     w[0x140] = (TwcInputU8)s->credits;
     w[0x141] = (TwcInputU8)s->remainder;
     w[0x142] = w[0x190];
+#if TWC_CONSOLE_MODE
+    status = 2u; /* Both players are eligible; credits remain zero. */
+#else
     status = s->credits ? 2u : 0u;
+#endif
     for (player = 0; player < 2u; ++player) w[0x143 + 4u * player] = status;
     w[0x150] = 8u; w[0x151] = 0x11u;
     return 0;
@@ -172,9 +190,11 @@ int twc_start_consume(volatile TwcInputU8 *w, TwcNativeInputState *s, int player
     if (player == -1 && w[0x13f] != 2u) return 0;
     if (player < 0 || player > 1) return fail(s, TWC_INPUT_BAD_PLAYER);
     if (w[0x143 + 4u * (unsigned)player] != 2u) return 0;
+#if !TWC_CONSOLE_MODE
     /* Profile guard proves a one-credit, shared-bank transaction. */
     if (!s->credits) return fail(s, TWC_INPUT_BAD_STATE);
     --s->credits;
+#endif
     sat_inc(&s->starts[player]);
     if (w[0x228 + (unsigned)player]) sat_inc(&s->continues[player]);
     put16(w, 0x214, 0u); put16(w, 0x216, 0u);

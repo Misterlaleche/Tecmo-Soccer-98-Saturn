@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "scope": "Independent decode of parent-generated cold boot. Capture tool reviewed: new output dir; copy only sav/*.bkr; assert empty mcs and absent config before launching. No emulator run by reviewer.",
+  "run": "/tmp/tecmo-console-v8/c_cold_restore24/run.json",
+  "run_sha256": "aa6da8ce23830602155cc886c608a77cd4637d31b2a731779dea3e54eb0f3d0f",
+  "state": "/tmp/tecmo-console-v8/c_cold_restore24/emulator_state/mcs/game.fba69f59a54c10c181e5b8b10e98d439.mca",
+  "state_sha256": "aa19e99338e444cf081385605cf9458f1fb1a30c9a70617903b34904d812ebd7",
+  "checks": {
+    "frozen_build_input_matches": true,
+    "capture_tool_matches_reviewed_snapshot": true,
+    "source_run_receipt_matches": true,
+    "exactly_one_bkr_copied": true,
+    "copied_backup_hash_still_matches_source": true,
+    "cold_without_mca_or_configuration": true,
+    "state_identity": true,
+    "load_succeeded": true,
+    "fresh_boot_counters": true,
+    "restored_console_and_private_config": true,
+    "restored_crt_xy": true,
+    "derived_native_game_options_match": true,
+    "backup_packet_identical_after_cold_boot": true,
+    "BIOS_table_restored_zero": true,
+    "reset_enable_restored": true,
+    "no_recorded_trap": true
+  },
+  "passed": true,
+  "values": {
+    "config": [
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      0,
+      0
+    ],
+    "private_config": [
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      0,
+      0
+    ],
+    "xy": [
+      4,
+      -3
+    ],
+    "module_loads": 1,
+    "menu_opens": 0,
+    "save_writes": 0,
+    "load_status": 0,
+    "derived": {
+      "difficulty": 2,
+      "play_time": 120,
+      "extra_time": 60,
+      "penalty": 2
+    },
+    "packet20_hex": "5457434f010804fd02020101020200006098f352"
+  }
+}

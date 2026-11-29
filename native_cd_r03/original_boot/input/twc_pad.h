@@ -14,7 +14,8 @@ typedef struct TwcPadState {
 void twc_pad_init(TwcPadState *state);
 
 /* Two standard digital pads, temporary SH2 direct mode. Dpad/A/B/C/Start map
- * naturally to JAMMA; L is the documented home-conversion coin switch.
+ * naturally to JAMMA; L is a coin switch only in the historical arcade
+ * profile. TWC_CONSOLE_MODE disables it, including its logical coin port.
  * X/Y/Z/R are currently unmapped. Six output words are ACTIVE-HIGH logical
  * ports A,B,C,E,F,D in the order consumed by twc_input_poll.
  * Returns0 for a completed sample,1 if SMPC is executing a command (last

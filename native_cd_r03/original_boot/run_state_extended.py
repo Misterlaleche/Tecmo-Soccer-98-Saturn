@@ -66,6 +66,32 @@ def resume_inputs(source, cue, bios, before):
                 copied_resume_files=records)
 
 
+def backup_inputs(source, cue, bios, before):
+    """Copy only the internal 32KiB battery RAM for a real cold-boot test.
+
+    Deliberately excludes MCA, emulator configuration, controller overrides,
+    SMPC clock files and the source's save-backup directory.
+    """
+    source = source.resolve()
+    prior_path = source / "run.json"
+    prior = json.loads(prior_path.read_text())
+    if not prior["inputs_unchanged_during_run"] or prior["exit_code"] != 0:
+        raise ValueError("Backup source did not finish with unchanged verified inputs")
+    if prior.get("resume_requested") and not prior.get("resume_verified"):
+        raise ValueError("Backup source has unverified resume continuity")
+    if (digest(cue) != prior["cue_sha256"] or digest(bios) != prior["bios_sha256"] or
+            not identity(before) or identity(before) != identity(prior["input_images_before_run"])):
+        raise ValueError("Cold backup test must use the same disc and BIOS as its source")
+    home = source / "emulator_state"
+    saves = list((home / "sav").glob("*.bkr"))
+    if len(saves) != 1 or saves[0].stat().st_size != 32768 or not saves[0].name.startswith(cue.stem + "."):
+        raise ValueError("Exactly one matching 32768-byte internal backup file is required")
+    path = saves[0]
+    return dict(backup_source_run=str(source), backup_source_report_sha256=digest(prior_path),
+                copied_persistent_files=[dict(relative_path=str(path.relative_to(home)),
+                    source_path=str(path), bytes=path.stat().st_size, sha256=digest(path))])
+
+
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("cue", type=Path)
@@ -73,6 +99,8 @@ def parse_args(argv=None):
     p.add_argument("--seconds", type=float, default=30)
     p.add_argument("--resume-run", type=Path,
                    help="Resume a verified copy of this earlier run; omit for a fresh boot")
+    p.add_argument("--backup-from", type=Path,
+                   help="Cold boot with only the earlier run's internal backup RAM; never copies a savestate")
     p.add_argument("--bios", type=Path, default=ROOT / "project_sources/02-mpr-17933-2-.bin")
     p.add_argument("--mednafen", type=Path, default=ROOT / "cd_environment/mednafen/AppDir/AppRun")
     p.add_argument("--input-preload", type=Path)
@@ -84,6 +112,8 @@ def parse_args(argv=None):
         p.error("Use 1..180 seconds")
     if bool(a.input_preload) != bool(a.input_script):
         p.error("Provide both --input-preload and --input-script")
+    if a.resume_run and a.backup_from:
+        p.error("--resume-run and --backup-from are mutually exclusive")
     return a
 
 
@@ -123,6 +153,8 @@ def finish_audio_receipt(out, result, *, enabled, seconds):
                        and result.get("inputs_unchanged_during_run")
                        and (not result.get("resume_requested") or result.get("resume_verified"))
                        and (not result.get("input_injection") or result["input_injection"].get("validated")))
+    if result.get("cold_boot_with_backup"):
+        operational = operational and result.get("backup_copy_verified", False)
     if not enabled:
         write_receipt(out, result)
         return operational
@@ -150,12 +182,18 @@ def main():
     a = parse_args()
     tool_hash = digest(Path(__file__))
     cue, out, bios = a.cue.resolve(), a.out_dir.resolve(), a.bios.resolve()
-    validate_output_directory(out, a.resume_run)
+    validate_output_directory(out, a.resume_run or a.backup_from)
     before, cue_hash, bios_hash = disc_inputs(cue), digest(cue), digest(bios)
     resume = None
+    backup = None
     if a.resume_run:
         try:
             resume = resume_inputs(a.resume_run, cue, bios, before)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            raise SystemExit(str(error)) from error
+    if a.backup_from:
+        try:
+            backup = backup_inputs(a.backup_from, cue, bios, before)
         except (OSError, ValueError, KeyError, TypeError) as error:
             raise SystemExit(str(error)) from error
     state = out / "emulator_state"
@@ -171,6 +209,16 @@ def main():
                 raise SystemExit("Resume input changed while copying: " + item["relative_path"])
     for folder in ("mcs", "sav", "b", "pgconfig"):
         (state / folder).mkdir(exist_ok=True)
+    if backup:
+        for item in backup["copied_persistent_files"]:
+            destination = state / item["relative_path"]
+            shutil.copy2(item["source_path"], destination)
+            item["copied_path"] = str(destination)
+            item["copied_sha256_before_run"] = digest(destination)
+            if item["copied_sha256_before_run"] != item["sha256"]:
+                raise SystemExit("Persistent backup changed while copying")
+        if any((state / "mcs").iterdir()) or (state / "mednafen.cfg").exists():
+            raise SystemExit("Cold boot has inherited unexpected emulator state/configuration")
     command = make_command(a, cue, bios, out)
     env = capture_environment(state)
     injected = None
@@ -225,6 +273,16 @@ def main():
                   tool_sha256=tool_hash,
                   scope=("Emulator execution only. Independent state verification is a separate step. "
                          + ("Sound enabled with PCM recording." if a.audio else "Sound disabled.")))
+    if backup:
+        result.update(backup)
+        for item in backup["copied_persistent_files"]:
+            item["source_unchanged_after_run"] = digest(Path(item["source_path"])) == item["sha256"]
+        unchanged = digest(Path(backup["backup_source_run"]) / "run.json") == backup["backup_source_report_sha256"]
+        result.update(cold_boot_with_backup=True, resume_requested=False,
+            source_mca_copied=False, source_configuration_copied=False,
+            backup_source_report_unchanged=unchanged,
+            backup_copy_verified=unchanged and all(r["source_unchanged_after_run"]
+                                for r in backup["copied_persistent_files"]))
     if injected:
         log_path = Path(injected["log"])
         injected["log_sha256"] = digest(log_path) if log_path.exists() else None
@@ -271,6 +329,8 @@ def main():
                    autosaves=len(saves), inputs_unchanged=same)
     if resume:
         summary["resume_verified"] = result["resume_verified"]
+    if backup:
+        summary["cold_boot_with_backup"] = result["backup_copy_verified"]
     if injected:
         summary["input_events_verified"] = injected["validated"]
     if a.audio:

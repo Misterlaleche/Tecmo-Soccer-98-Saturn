@@ -5,6 +5,14 @@
 #include "handoff/twc_retail_handoff.h"
 #include "boot_status.h"
 
+#ifndef TWC_CONSOLE_MODE
+#define TWC_CONSOLE_MODE 0
+#endif
+#if TWC_CONSOLE_MODE
+#include "console/twc_console.h"
+#include "console_generated.h"
+#endif
+
 #ifndef TWC_ENABLE_RETAIL_HANDOFF
 #define TWC_ENABLE_RETAIL_HANDOFF 0
 #endif
@@ -101,6 +109,15 @@ static void stop(u32 error, u32 caller)
     for (;;) __asm__ volatile ("nop");
 }
 
+#if TWC_CONSOLE_MODE
+void twc_console_fault(unsigned code, unsigned detail)
+{
+    TWC_CONSOLE_STATE->last_action = code;
+    TWC_CONSOLE_STATE->reserved = detail;
+    stop(code, (u32)__builtin_return_address(0));
+}
+#endif
+
 #if TWC_ENABLE_NATIVE_INPUT
 static void native_tick_service(void)
 {
@@ -112,6 +129,9 @@ static void native_tick_service(void)
     }
 #if TWC_START_EDGE_LATCH
     twc_start_edges_latch();
+#endif
+#if TWC_CONSOLE_MODE
+    twc_console_crt_apply();
 #endif
 }
 
@@ -207,6 +227,9 @@ unsigned __attribute__((noinline, used, externally_visible)) twc_fs_init(void)
         stop(0x10000000u | twc_cd_status.code, (u32)return_pc);
     twc_kernel_report.fs_ready = 1u;
     twc_kernel_report.phase = TWC_KERNEL_FS_READY;
+#if TWC_CONSOLE_MODE
+    twc_console_boot();
+#endif
     return 0u;
 }
 
@@ -251,6 +274,11 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
     twc_kernel_report.last_size = file.size;
     twc_kernel_report.last_lba = file.lba;
     capacity = destination_capacity(destination);
+#if TWC_CONSOLE_MODE
+    /* The module has a smaller lifetime/ownership reservation than ordinary
+     * game files. Reject an oversized directory entry BEFORE copying bytes. */
+    if (kind == 3u) capacity = TWC_CONSOLE_OVERLAY_LIMIT - TWC_CONSOLE_OVERLAY_ADDRESS;
+#endif
     if (capacity == 0u || file.size > capacity) {
         record->result = TWC_CD_NO_CAPACITY;
         stop(0x13000000u | TWC_CD_NO_CAPACITY, caller);
@@ -272,6 +300,24 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
     twc_kernel_report.phase = TWC_KERNEL_READ_DONE;
     return 0u;
 }
+
+#if TWC_CONSOLE_MODE
+static const char console_filename[] __attribute__((section(".console.name"))) = "CONSOLE.BIN";
+
+unsigned twc_console_call_ui(unsigned mode, unsigned players)
+{
+    unsigned result;
+    read_file(console_filename, (void *)TWC_CONSOLE_OVERLAY_ADDRESS,
+              (u32)__builtin_return_address(0), 3u);
+    if (twc_kernel_report.last_size != TWC_CONSOLE_OVERLAY_BYTES ||
+            twc_kernel_report.last_fnv1a32 != TWC_CONSOLE_OVERLAY_FNV)
+        twc_console_fault(0xc8010010u, twc_kernel_report.last_size);
+    /* The size/FNV cover the entry header, all code and initialized data. */
+    ++TWC_CONSOLE_STATE->module_loads;
+    result = (unsigned)((int (*)(unsigned, unsigned))TWC_CONSOLE_OVERLAY_ENTRY)(mode, players);
+    return result;
+}
+#endif
 
 unsigned __attribute__((noinline, used, externally_visible))
 twc_fs_read(const char *name, void *destination, unsigned ignored)

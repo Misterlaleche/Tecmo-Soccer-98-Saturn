@@ -1,0 +1,158 @@
+{
+  "range": [
+    "06008a9e",
+    "06008ba0"
+  ],
+  "refs": [
+    [
+      "0x600804a",
+      "BRA",
+      "0xa5a2",
+      "0x6008b92"
+    ],
+    [
+      "0x6008536",
+      "BRA",
+      "0xa308",
+      "0x6008b4a"
+    ],
+    [
+      "0x6008912",
+      "BRA",
+      "0xa110",
+      "0x6008b36"
+    ],
+    [
+      "0x6008a22",
+      "MOV.W pc",
+      "0x96bc",
+      "0x6008b9e"
+    ],
+    [
+      "0x6008a26",
+      "MOV.W pc",
+      "0x929a",
+      "0x6008b5e"
+    ],
+    [
+      "0x6008a2e",
+      "MOV.W pc",
+      "0x9d84",
+      "0x6008b3a"
+    ],
+    [
+      "0x6008a5c",
+      "MOV.L pc",
+      "0xd33c",
+      "0x6008b50"
+    ],
+    [
+      "0x6008a6c",
+      "MOV.L pc",
+      "0xd339",
+      "0x6008b54"
+    ],
+    [
+      "0x6008a84",
+      "MOV.L pc",
+      "0xd233",
+      "0x6008b54"
+    ],
+    [
+      "0x6008a94",
+      "MOV.L pc",
+      "0xd330",
+      "0x6008b58"
+    ]
+  ],
+  "pointers": [
+    [
+      "0x60069d8",
+      "0x6008a9e"
+    ],
+    [
+      "0x6006b0c",
+      "0x6008a9e"
+    ],
+    [
+      "0x6006c50",
+      "0x6008a9e"
+    ],
+    [
+      "0x6052e9c",
+      "0x6008a9e"
+    ]
+  ],
+  "sha256": "ac657f18c5d7147415df11b1805114f555f11f1ea534724d9be2f4c07eba2d8d",
+  "live_external_entries": [
+    "060069d8",
+    "06006b0c",
+    "06006c50",
+    "06052e9c"
+  ],
+  "preserved_shared_literals": [
+    {
+      "old": "06008b50",
+      "new": "06008b90",
+      "epr_value": "0600063c",
+      "prepared_value": "06003d3c"
+    },
+    {
+      "old": "06008b54",
+      "new": "06008b94",
+      "epr_value": "06000644",
+      "prepared_value": "06003d44"
+    },
+    {
+      "old": "06008b58",
+      "new": "06008b98",
+      "epr_value": "06004a6c",
+      "prepared_value": "06004a6c"
+    }
+  ],
+  "pc_relative_relocations": [
+    {
+      "address": "06008a5c",
+      "before": "d33c",
+      "after": "d34c"
+    },
+    {
+      "address": "06008a6c",
+      "before": "d339",
+      "after": "d349"
+    },
+    {
+      "address": "06008a84",
+      "before": "d233",
+      "after": "d243"
+    },
+    {
+      "address": "06008a94",
+      "before": "d330",
+      "after": "d340"
+    }
+  ],
+  "allocated_code": [
+    "06008aa0",
+    "06008b90"
+  ],
+  "code_bytes": 240,
+  "padding_spans": [
+    [
+      "06008a9e",
+      "06008aa0"
+    ],
+    [
+      "06008b9c",
+      "06008ba0"
+    ]
+  ],
+  "raw_false_positive_literal_sites": [
+    "06008048",
+    "06008534",
+    "06008910",
+    "06008a20",
+    "06008a24",
+    "06008a2c"
+  ]
+}

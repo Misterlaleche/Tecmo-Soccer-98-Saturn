@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "snapshot_at_utc": "2026-11-29T22:01:38.005016+00:00",
+  "base_commit": "9f5922fdeb747fc736260fb351a4c00cffa9e6dd",
+  "branch": "feat/console-menu-v8-20261129",
+  "scope": "Current uncommitted source snapshot for the static console-v8 handoff. base_commit is not a release commit; inspect per-file SHA256. Root owns subsequent changes, final commit, generated build outputs and runtime evidence.",
+  "generated_build_outputs_included": false,
+  "files": [
+    {
+      "path": "native_cd_r03/original_boot/backup/twc_native_backup.c",
+      "bytes": 3767,
+      "sha256": "41d18bfb78ddc9df46896c70d8c335742a55866078b567b84ef73739e53ba2ab"
+    },
+    {
+      "path": "native_cd_r03/original_boot/backup/twc_native_backup.h",
+      "bytes": 3243,
+      "sha256": "95d9bcc19e5a18ad1447ad0f916ae092c9a0ab64ea51e59347be1bf07eda1b46"
+    },
+    {
+      "path": "native_cd_r03/original_boot/build_original.py",
+      "bytes": 14522,
+      "sha256": "8f8ea8652c1b4aee5a5d20d55fd75a7f04626f1464534e77ee4e8b7ae3783d3c"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/build_overlay.py",
+      "bytes": 1975,
+      "sha256": "9a699697e428a4ed622002c8688609f4bedba39b4e3bdf7777e8e7c2b016b48b"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_crt.c",
+      "bytes": 6394,
+      "sha256": "1850310cda126a3fedd81cded829040f7446bc196f1b55ec7866662e81ab20bf"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_crt_hook.s",
+      "bytes": 649,
+      "sha256": "c270a0836fc9ec355c36f6cf1f2e7d9ff447065b02d23c14c70a05bd831f5fe7"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_gateway.c",
+      "bytes": 4965,
+      "sha256": "f451b2ed1c55ccf2a74934751ec67305783e18794ee03b5be050f2e192bfa92d"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_settings.c",
+      "bytes": 2446,
+      "sha256": "0ad6bcb054142a97aced52b981219651c828ddd7811ad93ad1a7de44241c8945"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_storage.c",
+      "bytes": 12995,
+      "sha256": "aa69883061c73052d50a79119503bf10fda9590ab4cef515f6b8dbd85634bd17"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_storage.h",
+      "bytes": 3452,
+      "sha256": "4879111c3f0b5e03a7b379f882995361e9a7306baf680b4fc32a7bc4f63538d1"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_ui.c",
+      "bytes": 12100,
+      "sha256": "2ce8eb57f4730831da92ec02c807c0152fec962d33263c242036a96e68942b1c"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/attract.json",
+      "bytes": 73550,
+      "sha256": "f3ce6a83b950a2d51c5b12e07636baa17d4ec3beed3826790451fc6c5b485fff"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/crt_runtime.json",
+      "bytes": 4860,
+      "sha256": "7654f29a95408ca98ea06259d25e75aabfe95d44624ba044979890227df78739"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/flow.json",
+      "bytes": 9352,
+      "sha256": "ffa3e84ab8dcddc44968ca5157ac7a0dcb2f6e26fa8a629c22551bd8e6d4ff18"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/poll_region.json",
+      "bytes": 2441,
+      "sha256": "61242a6945f75c8bfd9ac2c36224b789c43837aedcbab499a40dd9db13a1e10d"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/crt_math.c",
+      "bytes": 2876,
+      "sha256": "702f42fed617e0f257b22ea803349eb5048aa477433e423425f3fa191e320a77"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/crt_math.h",
+      "bytes": 2434,
+      "sha256": "008f4b7bb042aa258c01d5dcfe18ca79d7f1967554e06cd5a4e5b959caa8ce64"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/kernel_console.ld",
+      "bytes": 4091,
+      "sha256": "6bc04f293e855b4ccfa6a680a6a350adbf2043b53e0266dbe3d98f8be79d8e3e"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/overlay.ld",
+      "bytes": 877,
+      "sha256": "4e36b757d77c37a340aea6456e49a1fcef73dcdecf9aa7263d5b7880f3598b24"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/overlay_entry.c",
+      "bytes": 510,
+      "sha256": "cff6b90f179c0e00461ffe0695134aeb7fdee5978168cd3987c0e5b29ea8a53c"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/prepare_console.py",
+      "bytes": 8145,
+      "sha256": "e7f9fb6770d95702a6a15f539fa64ca1636540ac4cf82743ad9ce7af82e06ff6"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/test_console_settings.c",
+      "bytes": 5553,
+      "sha256": "d8d117bba9fdb0c483d4bc101c441aee7dc2062664132e7eaf101b6d840a1414"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/test_console_storage.c",
+      "bytes": 19408,
+      "sha256": "453dee946db518a802033162df181accdaa837181458a853c0289ddde4e722c6"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/test_crt_math.c",
+      "bytes": 5384,
+      "sha256": "12ef11c6f762f058e686d3fb9b925d86723b9fd7ef19d3df9e9ba6a9f4cfdc70"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/tests/test_gateway.c",
+      "bytes": 10631,
+      "sha256": "5b0f03995c49707ffb36881d113aeec7a20c04feb83618aa30b5b0d7f3698586"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/tests/test_ui.c",
+      "bytes": 11167,
+      "sha256": "f0edc6a15a69d3cbad5453214bf984df35a1ff8cf5e004f1f304c389ab87693e"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/twc_console.h",
+      "bytes": 2620,
+      "sha256": "ebe57324d11baca209413cbcd134b568220c8c74d7912b5ee98cb119837ddd68"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/bridge_verification.json",
+      "bytes": 2126,
+      "sha256": "88972e37e9b1000aee78d8f93ee9ba014799e6851aede5c9f332da8fbe2c2967"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/native_input_verification.json",
+      "bytes": 2306,
+      "sha256": "1d58c498d8384cfbfcbad5ca0be3a0923ec27bea6231578767829da8badd9649"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/test_console_input.c",
+      "bytes": 14198,
+      "sha256": "4a40f6c9f500c752680cf4f550c36c96291354d03fb012b94faea8b70a8f8c05"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_native_input.c",
+      "bytes": 7131,
+      "sha256": "19e7a7e9c5e324f94ae8ad5b9aafc66216f47d11fc39841c3b0deedd3122e9b0"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_native_input.h",
+      "bytes": 3781,
+      "sha256": "1a43b0d1bb953a3e22a49304364b27daef92a073c5249b03edd317900ebc51c8"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_pad.c",
+      "bytes": 1824,
+      "sha256": "32219f4cd44b3f0f9580b4b785650061b0c91c4dc10f22651595b3dc279a66f0"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_pad.h",
+      "bytes": 1263,
+      "sha256": "751d206c9efd7e07e9152de78446d36986e2331b9d17be6781dad45c4ba4ce97"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_pad_cpu.s",
+      "bytes": 894,
+      "sha256": "eff172368e7f5185606a510d53907aa6ea19b7edbeffc721521769f1ebae6fec"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_pad_hw.c",
+      "bytes": 1891,
+      "sha256": "5375a7aeb990a7173d2973c136abc457d92520bfe4a044b8f5b2a7610673a101"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_stv_bridge.c",
+      "bytes": 2835,
+      "sha256": "300bdae392911eaa907a87d198033a2d577b06e0d5b79ca63564cc8ef21fe4c8"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_stv_bridge.h",
+      "bytes": 2067,
+      "sha256": "730c6c41e193849457f5e619728dd856f59ba83f917ac40aee04a727f9e6eb29"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_stv_clock.c",
+      "bytes": 787,
+      "sha256": "c7793d6ec429798a0dc0923f404258b427e8e802af9b0c300e2182a28842499d"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_stv_clock.h",
+      "bytes": 1369,
+      "sha256": "cb5bec496171363a9b312ed5f32dd706a5845f5d85670bacc167d6a3f41cb20b"
+    },
+    {
+      "path": "native_cd_r03/original_boot/inspect_state.py",
+      "bytes": 5360,
+      "sha256": "1309c7b6d15dc0672649022f641e646a80eaa24edcb859a0a5f3d935cfe29871"
+    },
+    {
+      "path": "native_cd_r03/original_boot/kernel.c",
+      "bytes": 16216,
+      "sha256": "23d690e5c227645f6511b22f45740708c6a97ec326f6441e1c7ec761fbc34adf"
+    },
+    {
+      "path": "native_cd_r03/original_boot/prepare_payload.py",
+      "bytes": 48967,
+      "sha256": "aa1e0a34b0344b40bdc7de7d04e808413ea530f36c2b7ab61aa5955967508b6f"
+    },
+    {
+      "path": "native_cd_r03/original_boot/run_state_extended.py",
+      "bytes": 19016,
+      "sha256": "c62902740eb1324a8c1083758e80338de5bf97588e618bce83f49724999bead4"
+    },
+    {
+      "path": "native_cd_r03/original_boot/services/twc_stv_config.s",
+      "bytes": 892,
+      "sha256": "9c80b4124c9bdcdc175223698024c6373a023acaf2818624cb6f8ebbd3fa461d"
+    },
+    {
+      "path": "native_cd_r03/original_boot/tests/test_build_profiles.py",
+      "bytes": 4631,
+      "sha256": "2e8ae4f956b2dbad2fbf65d21c13f51b30f6948a7522f2f49aae79674b001a17"
+    },
+    {
+      "path": "native_cd_r03/original_boot/tests/test_cold_backup.py",
+      "bytes": 2470,
+      "sha256": "4eb58c41ff02950c1be075987c72b2e80ececd0e3d401fc47d162f9f1ca42236"
+    },
+    {
+      "path": "native_cd_r03/original_boot/tests/test_console_gateway.py",
+      "bytes": 1436,
+      "sha256": "de14277d65ef181efbac4338cf3b9797d8cba0a5f7b271ebe280856598554a69"
+    },
+    {
+      "path": "native_cd_r03/original_boot/tests/test_console_payload.py",
+      "bytes": 6023,
+      "sha256": "0071080ca31d6e39dea436f01dcc099a7439a1939d5ffc0a310db3b2f55f11b4"
+    },
+    {
+      "path": "native_cd_r03/original_boot/tests/test_console_ui.py",
+      "bytes": 1591,
+      "sha256": "77c6036fdbb4ccafdf6ba9fcb012cceaa50389daa7d06353dc2f1b1a0bcdb05f"
+    },
+    {
+      "path": "native_cd_r03/tools/inspect_original.py",
+      "bytes": 8642,
+      "sha256": "d0886deba00c0d0ae470dd42dc61c95a654c46d9e5f451bfcd353562a72fb7a9"
+    },
+    {
+      "path": "tools/check_sources.py",
+      "bytes": 6473,
+      "sha256": "84c44e8f59bc25991d0ced5609f3ba088eec473dad0800bd376cc082e52b545b"
+    }
+  ]
+}

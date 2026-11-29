@@ -61,7 +61,7 @@ def elf_symbols(path):
     return result
 
 
-def verify_boot_layout(elf_path, symbols, kernel, transfer, transient):
+def verify_boot_layout(elf_path, symbols, kernel, transfer, transient, console_resident=None, console_aux=None):
     """Reject mixed, truncated or sparse exports before creating CD payloads."""
     base, limit, transfer_base = 0x06000d00, 0x06003d00, 0x002ff000
     end = symbols["_kernel_end"]["address"]
@@ -80,6 +80,28 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient):
         raise ValueError("TRANSFER prefix differs from the verified 84-byte transition")
     if ("_twc_kernel_entry" in symbols) != transient:
         raise ValueError("Transient boot flag does not match the linked entry layout")
+    if ("_console_state" in symbols) != (console_resident is not None):
+        raise ValueError("Console feature flag does not match the linked persistent state")
+    if console_resident is not None:
+        if (console_aux is None or len(console_aux) != 0x102 or
+                symbols["_console_aux_start"]["address"] != 0x06008a9e or
+                symbols["_console_aux_end"]["address"] != 0x06008ba0 or
+                not 0x06008aa0 <= symbols["_console_aux_code_end"]["address"] <= 0x06008b90 or
+                console_aux[0xf2:0xfe].hex() != "06003d3c06003d4406004a6c" or
+                len(console_resident) != 0x644 or console_resident[:4].hex() != "000b0009" or
+                symbols["_console_resident_start"]["address"] != 0x06008e88 or
+                symbols["_console_resident_end"]["address"] != 0x060094cc or
+                not 0x06008e8c <= symbols["_console_code_end"]["address"] <= 0x06009480 or
+                symbols["_console_state"]["address"] != 0x06009480 or
+                symbols["_console_state_end"]["address"] != 0x060094c0 or
+                any(console_resident[0x5f8:])):
+            raise ValueError("Console code/state exceeds its audited credit-renderer reservation")
+        mutable_start = symbols["_console_crt_mutable_start"]["address"]
+        mutable_end = symbols["_console_crt_mutable_end"]["address"]
+        if not (0x06008e8c <= mutable_start < mutable_end <= 0x06009480 and mutable_end-mutable_start == 64):
+            raise ValueError("CRT command buffers exceed their explicit64-byte reservation")
+    elif console_aux is not None:
+        raise ValueError("Console auxiliary region without console feature")
 
     data = elf_path.read_bytes()
     header = struct.unpack_from(">HHIIIIIHHHHHH", data, 16)
@@ -88,8 +110,12 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient):
     strings = rows[header[12]]
     names = data[strings[4]:strings[4] + strings[5]]
     allowed = {".text", ".data"} | ({".transfer"} if transient else set())
+    if console_resident is not None:
+        allowed.update((".console",".console_aux"))
     expected_kernel = bytearray(len(kernel))
     expected_transfer = None
+    expected_console = None
+    expected_aux = None
     allocated = []
     for row in rows:
         if not (row[2] & 2) or row[5] == 0 or row[1] == 8:
@@ -99,7 +125,15 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient):
             raise ValueError("Unexported initialized ELF section: " + name)
         chunk = data[row[4]:row[4] + row[5]]
         allocated.append({"section": name, "address": row[3], "bytes": row[5]})
-        if name == ".transfer":
+        if name == ".console_aux":
+            if row[3] != 0x06008a9e or row[5] != len(console_aux):
+                raise ValueError("Console auxiliary export does not exactly cover its linked section")
+            expected_aux = chunk
+        elif name == ".console":
+            if row[3] != 0x06008e88 or row[5] != len(console_resident):
+                raise ValueError("Console export does not exactly cover its linked section")
+            expected_console = chunk
+        elif name == ".transfer":
             if row[3] != transfer_base or row[5] != len(transfer):
                 raise ValueError("TRANSFER does not exactly cover its linked section")
             expected_transfer = chunk
@@ -110,6 +144,10 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient):
             expected_kernel[offset:offset + len(chunk)] = chunk
     if kernel != expected_kernel:
         raise ValueError("KERNEL bytes differ from their linked initialized sections")
+    if console_resident != expected_console:
+        raise ValueError("Console bytes differ from their linked initialized section")
+    if console_aux != expected_aux:
+        raise ValueError("Console auxiliary bytes differ from their linked initialized section")
     body = symbols["_twc_kernel_boot"]
     if transient:
         entry = symbols["_twc_kernel_entry"]
@@ -235,7 +273,8 @@ def verify_edge_profile(symbols, kernel, start_enabled, actions_enabled):
 
 
 def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_trace=False,
-            start_edge_latch=False, input_before_intback=False, action_edge_latch=False):
+            start_edge_latch=False, input_before_intback=False, action_edge_latch=False,
+            console_resident=None, console_aux=None):
     if action_edge_latch and not start_edge_latch:
         raise ValueError("Action edge retention requires the START edge profile")
     if len(epr) != 1048576 or sha(epr) != EPR_SHA256:
@@ -463,6 +502,17 @@ def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_tra
                         "unchanged_epilogue_address": 0x0605e784,
                         "preserved_contract": "One native tick per VBlank on both paths; SF guard, IRQ masking, PIO restore, original INTBACK and outer frame unchanged",
                         "review_scope": "Exact-source call-order adaptation; arbitrary dynamic mid-block targets and physical Saturn timing are not proven"})
+    if console_resident is not None:
+        from console.prepare_console import patch_console
+        result, console_patches = patch_console(result, epr, symbols, console_resident, console_aux)
+        superseded = [p for p in patches if 0x8a9e <= p["raw_offset"] < 0x8ba0]
+        if ([p["raw_offset"] for p in superseded] != [0x8b50,0x8b54,0x8b60,0x8b6c] or
+                any(p["kind"] != "instruction_referenced_pointer_literal" for p in superseded)):
+            raise ValueError("Former idle-poll service relocations differ from audited inventory")
+        patches = [p for p in patches if p not in superseded]
+        aux_patch = next(p for p in console_patches if p["kind"] == "console_auxiliary_in_former_idle_poll")
+        aux_patch["superseded_original_service_pointer_patches"] = superseded
+        patches.extend(console_patches)
     covered = set()
     for patch in patches:
         count = len(bytes.fromhex(patch["replacement_hex"])) if "replacement_hex" in patch else 4
@@ -491,6 +541,7 @@ def main():
     ap.add_argument("--timing-full", action="store_true")
     ap.add_argument("--transient-boot", action="store_true")
     ap.add_argument("--input-before-intback", action="store_true")
+    ap.add_argument("--console-mode", action="store_true")
     args = ap.parse_args()
     if args.timing_full and args.timing_begin:
         ap.error("--timing-full and --timing-begin are mutually exclusive")
@@ -531,13 +582,20 @@ def main():
         raise ValueError("START edge retention requires native input and compact diagnostics")
     if args.input_before_intback and not args.native_input:
         raise ValueError("Input-before-INTBACK requires native input")
+    if args.console_mode and not all((args.game_adapters, args.native_input, args.rtc_io_rebase,
+            args.start_edge_latch, args.action_edge_latch, args.timing_full,
+            args.transient_boot, args.input_before_intback)):
+        raise ValueError("Console mode requires the complete native production profile")
+    console_resident = (HERE / "build/console_resident.bin").read_bytes() if args.console_mode else None
+    console_aux = (HERE / "build/console_aux.bin").read_bytes() if args.console_mode else None
     program, patches = prepare(epr, symbols, args.game_adapters, args.native_input,
                                args.rtc_guard_trace, args.start_edge_latch, args.input_before_intback,
-                               args.action_edge_latch)
+                               args.action_edge_latch, console_resident, console_aux)
     kernel = (HERE / "build/kernel.bin").read_bytes()
     edge_profile = verify_edge_profile(symbols, kernel, args.start_edge_latch, args.action_edge_latch)
     transfer = (HERE / "build/transition.bin").read_bytes()
-    boot_layout = verify_boot_layout(HERE / "build/kernel.elf", symbols, kernel, transfer, args.transient_boot)
+    boot_layout = verify_boot_layout(HERE / "build/kernel.elf", symbols, kernel, transfer,
+                                     args.transient_boot, console_resident, console_aux)
     trap_layout, trap_stubs = trap_inventory(symbols, kernel)
     if args.start_edge_latch:
         if symbols["_twc_pending_start_edges"]["address"] != symbols["_twc_kernel_report"]["address"] + 68:
@@ -558,6 +616,16 @@ def main():
         raise ValueError("Transition exceeds last low-RAM page")
     cd = HERE / "cd"
     cd.mkdir(exist_ok=True)
+    console_overlay = None
+    if args.console_mode:
+        console_overlay = (HERE / "build/console_overlay.bin").read_bytes()
+        if (not 16 < len(console_overlay) <= 0x10000 or struct.unpack_from(">4I",console_overlay) !=
+                (0x54434f38,1,len(console_overlay),0x00200010)):
+            raise ValueError("Console overlay header/extent is invalid")
+        (cd / "CONSOLE.BIN").write_bytes(console_overlay)
+    elif (cd / "CONSOLE.BIN").exists():
+        # This is a generated payload, so historical builds must not inherit it.
+        (cd / "CONSOLE.BIN").unlink()
     files = []
     catalog_root = ROOT / "native_cd_r03/assets/filesystem"
     catalog = json.loads((catalog_root / "catalog_manifest.json").read_text())
@@ -589,7 +657,7 @@ def main():
         (cd / name).write_bytes(data)
     for name in ["ABS.TXT", "BIB.TXT", "CPY.TXT"]:
         (cd / name).write_text("TWC98 R03 resident original-entry experiment. Controlled service traps; not a completed game port.\n")
-    if len(files) + 7 > 256:
+    if len(files) + 7 + int(args.console_mode) > 256:
         raise ValueError("Jo root entry capacity exceeded")
     header = ["/* Generated: exact payload identities and disjoint runtime layout. */"]
     for label, data in [("PROGRAM", program), ("KERNEL", kernel), ("TRANSITION", transfer)]:
@@ -602,7 +670,9 @@ def main():
         "kernel_image_bytes": len(kernel), "kernel_symbols": symbols,
         "transition_sha256": sha(transfer), "transition_fnv1a32": f"{fnv(transfer):08x}",
         "transition_bytes": len(transfer), "boot_layout": boot_layout, "patches": patches,
-        "unique_literal_patches": 50, "mov_l_xrefs": 67, "function_entry_patches": 3 + (2 if args.game_adapters else 0),
+        "unique_literal_patches": 46 if args.console_mode else 50, "mov_l_xrefs": 67,
+        "source_literal_inventory": 50, "source_mov_l_inventory": 67,
+        "function_entry_patches": 3 + (2 if args.game_adapters else 0),
         "game_adapters_enabled": args.game_adapters,
         "native_input_enabled": args.native_input,
         "native_input_extra_patches": 1 if args.native_input else 0,
@@ -616,6 +686,20 @@ def main():
         "timing_full_enabled": args.timing_full,
         "transient_boot_enabled": args.transient_boot,
         "input_before_intback_enabled": args.input_before_intback,
+        "console_mode_enabled": args.console_mode,
+        "console": ({"abi": 1, "state_address": 0x06009480, "state_bytes": 64,
+                     "resident_bytes": len(console_resident), "resident_sha256": sha(console_resident),
+                     "auxiliary_bytes": len(console_aux), "auxiliary_sha256": sha(console_aux),
+                     "crt_command_buffers_span": [symbols["_console_crt_mutable_start"]["address"],
+                                                   symbols["_console_crt_mutable_end"]["address"]],
+                     "overlay_bytes": len(console_overlay), "overlay_sha256": sha(console_overlay),
+                     "overlay_fnv1a32": f"{fnv(console_overlay):08x}",
+                     "overlay_span": [0x00200000,0x00210000], "overlay_entry": 0x00200010,
+                     "bios_backup_driver_span": [0x00210000,0x00214000],
+                     "bios_backup_workspace_span": [0x00214000,0x00216078],
+                     "configuration_span": [0x06003e9e,0x06003ea6],
+                     "attract_text_waits": 112, "save_device": "internal_backup_ram",
+                     "save_filename": "TWC98OPTION"} if args.console_mode else None),
         "input_before_intback_extra_patches": 1 if args.input_before_intback else 0,
         "native_vblank_call_pc": 0x0605e74c if args.input_before_intback else 0x0605e780,
         "native_vblank_return_pc": 0x0605e750 if args.input_before_intback else 0x0605e784,
@@ -645,7 +729,7 @@ def main():
         "trap_stubs": trap_stubs,
         "common_retail_slots_left_unchanged": [0x06000248, 0x06000250, 0x06000280, 0x06000300, 0x06000320, 0x06000344],
         "literal_scan_scope": "Only actual MOV.L PC-relative instruction encodings with exact literal XREF addresses are patched; no blanket address-value replacement. The full copy includes later-cleared upper cloned code. Non-PC-relative address construction is outside this patch inventory.",
-        "resources": files, "resource_count": len(files), "expected_iso_file_count": len(files) + 7,
+        "resources": files, "resource_count": len(files), "expected_iso_file_count": len(files) + 7 + int(args.console_mode),
         "memory": {"retained_retail_kernel": [0x06000000, 0x06000B00], "resident_kernel": [0x06000D00, symbols['_kernel_end']['address']],
                    "private_stv_window": [0x06003D00, 0x06004000], "original_program_destination": [0x06004000, 0x060FC000],
                    "kernel_stage_transient": [0x00280000, 0x00280000 + len(kernel)], "full_program_stage_after_kernel_installed": [0x00200000, 0x002F8000],

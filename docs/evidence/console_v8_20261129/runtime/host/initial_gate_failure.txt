@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/tmp/tecmo-title-select-worktree/tools/check_sources.py", line 102, in <module>
+    main()
+  File "/tmp/tecmo-title-select-worktree/tools/check_sources.py", line 95, in main
+    result = subprocess.run(command, cwd=ROOT, check=True, text=True, capture_output=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3', '-m', 'unittest', 'discover', '-s', 'native_cd_r03/tests', '-p', 'test_report_profile.py']' returned non-zero exit status 1.

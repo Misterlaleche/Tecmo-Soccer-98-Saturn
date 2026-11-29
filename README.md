@@ -2,10 +2,97 @@
 
 Port en desarrollo de **Tecmo World Cup '98 de Sega ST-V a Sega Saturn**, con carga desde CD y dispositivos que presentan una unidad de CD, como MODE. El trabajo ejecuta el programa SH-2 original y adapta sus dependencias del cartucho y del hardware arcade.
 
-## Estado actual: incidencia de latencia y candidato B
+## Estado actual — v8, menú de consola sin monedas
 
-**El port todavía no tiene usabilidad ni arranque físico validados.** El usuario
-ha comunicado que Saturn permanece en la pantalla de Jo Engine y que v5 tarda
+V8 adapta el arranque y las opciones al uso de una consola: **Start abre
+New Game / Options**, las partidas comienzan sin monedas y el botón L deja de
+añadir créditos. Tecmo muestra **PRESS START** y el título conserva
+**PRESS START BUTTON** hasta abrir el menú. El texto de créditos desaparece
+también durante el juego. El build C conserva la optimización de carga v7.
+
+La implementación actual está comprobada en **Mednafen**. El usuario confirmó
+que una entrega anterior ya funcionaba en su Saturn; esa confirmación no se
+atribuye a v8. La prueba física de esta imagen sigue pendiente. Este build
+completó JPN–KOR 0–3, el cierre y el regreso visible a TRADITION SYSTEM /
+EUROPE. START desde el título posterior vuelve a abrir el menú, manteniendo
+un único inicio y cero monedas/créditos.
+
+| Identidad v8 comprobada | Valor |
+| --- | --- |
+| Build | C, congelado con sus propios manifiestos y capturas |
+| BIN SHA-256 | `b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15` |
+| Kernel | 9.136 bytes inicializados; fin `0x06003cbc`, 68 bytes libres |
+| Módulo de interfaz | 4.996 bytes inicializados; FNV-1a `0779bc58` |
+
+[Evidencia de ejecución v8](docs/evidence/console_v8_20261129/runtime/README.md) ·
+[Estado y pendientes](docs/ESTADO.md) ·
+[Guía del módulo de consola](native_cd_r03/original_boot/console/README.md) ·
+[English overview](docs/README_EN.md)
+
+### Controles y opciones
+
+| Pantalla | Cruceta | A / Start | B |
+| --- | --- | --- | --- |
+| New Game / Options | Arriba/abajo selecciona | Abre la opción | Vuelve al aviso del título |
+| Options | Arriba/abajo cambia de fila; izquierda/derecha cambia el valor | Avanza un valor o ejecuta la fila | Descarta el borrador |
+| CRT Adjust | Centra la imagen horizontal y verticalmente | Acepta el centrado en el borrador | Restaura el centrado existente al entrar |
+
+La pulsación que abre el menú debe soltarse antes de confirmar New Game.
+Abrirlo o cancelarlo no registra una partida. Start durante el attract deja
+terminar la limpieza de esa escena y abre el menú desde el título.
+
+Options incluye **Difficulty**, **Play Time**, **Extra Time / V-Goal**,
+**Penalty Shootout**, **CRT Adjust**, **Default** y **Save & Exit**. Utiliza los
+valores y reglas originales: Easy/Normal/Hard/Very Hard, 60/90/120/150 segundos,
+V-Goal Off/30/60 y penaltis Off/Sudden Death/5 Kick & SD. CRT permite −16..+16
+pasos en cada eje, con referencias de borde y centro.
+
+Los cambios se editan como borrador. **Default** restaura las opciones y el
+centrado por defecto; **Save & Exit** escribe y verifica `TWC98OPTION` en la
+memoria interna de Saturn antes de aplicar los valores. B descarta los cambios
+de Options y restaura el centrado aplicado. Un error permanece visible en el
+menú y no se presenta como un guardado correcto. El archivo guarda opciones
+y centrado; las puntuaciones y estadísticas del adaptador arcade siguen siendo
+volátiles.
+
+### Pruebas v8 verificadas hasta este punto
+
+Se han observado los avisos de Tecmo/título, el menú sin créditos y la edición
+de Hard, 120 sec, V-Goal 60 sec, 5 Kick & SD y CRT `(4,-3)`. **Save & Exit**
+conserva esos valores y `c_cold_restore24` los recupera desde un arranque nuevo
+copiando sólo el BKR interno, sin savestate. También están comprobadas las
+cuatro esquinas CRT, la cancelación y la sobrescritura del archivo con Default.
+`c_field_controls3` muestra el campo, un inicio P1 y monedas/créditos en cero;
+la verificación CRT incluye VDP1, NBG y los parámetros RBG del campo.
+
+En dos carteles representativos —**NEW POWER! / AFRICA** y
+**ON THE WAY / ASIA N.AMERICA**— el vídeo real del emulador mide **180 fotogramas
+a brillo completo: 3,003 segundos a 59,94 Hz**. Sus esperas pasan de 10 a 184
+periodos, incluidos cuatro de fade-in. El contrato cubre 112 carteles, pero
+esta medición corresponde a esos dos y excluye las cargas y ambos fades; no
+es un cronometraje de Saturn físico. Los recibos y límites están en el
+[índice runtime](docs/evidence/console_v8_20261129/runtime/README.md).
+
+### Carga de selección heredada de v7
+
+V8 conserva los lotes de CD de hasta 96 sectores y las pistas de búsqueda de
+directorio introducidos en v7. La comparación controlada **de v7** redujo la
+transición título → selección de **972 a 794 periodos nativos**: aproximadamente
+**16,2 → 13,2 segundos a 60 Hz**, un 18,3 %, con los mismos once archivos y
+contenido. La carga sigue siendo síncrona; estas cifras no son una medición
+nueva de v8 ni de Saturn físico. La
+[optimización v7](docs/OPTIMIZACION_CARGA_SELECCION.md) y sus
+[entregables históricos](docs/evidence/title_selection_20261129/release_artifacts.json)
+mantienen su identidad propia.
+
+## Historial v6 — incidencia de latencia y candidato B
+
+El registro siguiente corresponde al diagnóstico anterior a la confirmación
+del usuario de que su Saturn ya arrancaba. Sus limitaciones y cifras describen
+ese checkpoint, no el estado actual v8.
+
+**En ese momento el arranque físico y la usabilidad seguían sin validar.** El usuario
+había comunicado que Saturn permanecía en la pantalla de Jo Engine y que v5 tardaba
 demasiado en las transiciones de Mednafen, con crédito operativo y controles
 ordinarios aparentemente sin respuesta. Llegar finalmente a un estado de juego
 no acreditaba tiempos de respuesta aceptables. Las pruebas históricas de v5 se
@@ -21,7 +108,7 @@ en esa operación; no demuestra que todo el juego o el arranque sean dos veces
 más rápidos. La [comparación completa](docs/evidence/cd_latency_20261129/controlled_right_latency_comparison.json)
 verifica el mismo archivo, equipos, contenido en memoria y paso de navegación.
 
-| Identidad actual | Valor |
+| Identidad histórica B/v6 | Valor |
 | --- | --- |
 | BIN B congelado y ejecutado | `fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608` |
 | KERNEL B | `1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c` |
@@ -42,9 +129,9 @@ vueltas del juego, sin lecturas ni comandos CD nuevos: la
 Esto no certifica un partido completo, todas las acciones ni la usabilidad
 general. El panel nuevo localiza etapas del arranque y fallos tempranos de reset.
 Un fixture aislado mostró realmente `RESET 00062801` en Mednafen, con 19
-comprobaciones, pero eso **no resuelve todavía el fallo de Saturn físico**.
+comprobaciones, pero eso **no resolvía por sí solo el fallo de Saturn físico**.
 
-La entrega normal se llama
+La entrega histórica v6 se llama
 `Tecmo_World_Cup_98_V6_MODE_CD_Diagnostico_20261129.zip`; el respaldo de estados
 y medios, `Tecmo_World_Cup_98_V6_Evidencia_20261129.tar.xz`. La
 [identidad de entrega](docs/evidence/cd_latency_20261129/delivery_candidate.json)
@@ -65,7 +152,7 @@ el mismo BIN v5 descrito a continuación.
 
 Un reinicio borró los MCA, BIN y vídeos originales de `run34`–`run48`. Sus informes compactos publicados siguen en Git y conservan el hash anterior, `0ebd82972df54ebcf48a21f9946a4f4a4dd64d8e031abca29f1c68d5bc743906`. Registran las primeras pruebas de A/B/C durante lectura. Los nuevos resultados de la imagen reconstruida se identifican por separado.
 
-### Reconstrucción y verificación nueva
+### Reconstrucción y verificación histórica v5
 
 El arranque nuevo `run50_fresh`, de 180 segundos, acepta moneda y START: un inicio P1 y cero créditos restantes. Los JSON nuevos acreditan 13 comprobaciones de residente, 13 de RTC y 18 de inicio con cinco expectativas, 66 lecturas, 61 ajustes RTC y 9.624 muestras sin ocupado; el kernel está íntegro y el motor activo, sin error.
 
@@ -73,11 +160,11 @@ Las tres pruebas nuevas de A/B/C durante CD pasan 30 condiciones cada una; A/C c
 
 [Estado y pruebas del candidato](docs/RETENCION_ACCIONES.md) · [Reproducción](docs/RECUPERAR.md) · [Continuidad](docs/ESTADO.md)
 
-Saturn/MODE físico, respaldo persistente, partido P2 completo/juego simultáneo y cobertura completa de acciones y modos siguen pendientes. Las ejecuciones documentadas usan Mednafen, BIOS aportada y cartucho RAM desactivado. Las lecturas anteriores de A del portero y rumbo de campo se recogen como observaciones históricas sin estados conservados en [RETENCION_ACCIONES.md](docs/RETENCION_ACCIONES.md).
+En ese checkpoint v5 quedaban pendientes Saturn/MODE físico, respaldo persistente, partido P2 completo/juego simultáneo y cobertura completa de acciones y modos. Las ejecuciones documentadas usan Mednafen, BIOS aportada y cartucho RAM desactivado. Las lecturas anteriores de A del portero y rumbo de campo se recogen como observaciones históricas sin estados conservados en [RETENCION_ACCIONES.md](docs/RETENCION_ACCIONES.md).
 
-## Checkpoint anterior v4: ciclo completo y audio
+## Historial v4 — ciclo completo y audio
 
-**El motor original ya completa el recorrido observado desde el arranque hasta volver a la demostración después del partido.** El nuevo arranque `run26` acepta moneda y START, confirma Brasil con A y alcanza Brasil–Corea. `run28_video` muestra el partido 0–0 con reloj 77; `run30_video` muestra el resultado 0–1. La continuación `run32` conserva **118 lecturas completas, 113 ajustes RTC, los 9.060 bytes inicializados del kernel intactos y cero errores o trampas**. Los efectos de cierre de P1 y de sesión pasan 20 comprobaciones de integridad, seis expectativas específicas y otras 23 comprobaciones independientes de bytes. Después, `run33_video` muestra el campo de demostración con **INSERT COIN(S), CREDIT 0**, 138 lecturas y 133 ajustes, sin error.
+**El checkpoint v4 completó el recorrido observado desde el arranque hasta volver a la demostración después del partido.** Su arranque `run26` acepta moneda y START, confirma Brasil con A y alcanza Brasil–Corea. `run28_video` muestra el partido 0–0 con reloj 77; `run30_video` muestra el resultado 0–1. La continuación `run32` conserva **118 lecturas completas, 113 ajustes RTC, los 9.060 bytes inicializados del kernel intactos y cero errores o trampas**. Los efectos de cierre de P1 y de sesión pasan 20 comprobaciones de integridad, seis expectativas específicas y otras 23 comprobaciones independientes de bytes. Después, `run33_video` muestra el campo de demostración con **INSERT COIN(S), CREDIT 0**, 138 lecturas y 133 ajustes, sin error.
 
 Para incorporar el servicio completo `0x688`, la inicialización de un solo uso se ejecuta desde una zona temporal de 536 bytes. Un trampolín residente de 12 bytes conserva la entrada. Esto recupera 440 bytes; el perfil completo termina en `0x06003c60` y deja **160 bytes libres** antes de la ventana privada. Las fronteras de BIOS, programa y servicios privados permanecen iguales. El servicio soporta `00/01/10/11/20/21`; la ejecución de cierre acreditada hasta aquí corresponde a P1 y sesión, no a P2.
 
@@ -89,8 +176,8 @@ El checkpoint anterior Japón–Escocia ya verificó movimiento y una acción de
 
 ## Resultados históricos por checkpoint
 
-Esta tabla conserva los resultados de cada imagen. No traslada sus estados ni
-sus conclusiones de controles a B, y no constituye una validación de usabilidad.
+Esta tabla conserva los resultados de cada imagen. Sus estados y conclusiones
+de controles pertenecen al checkpoint indicado; no se trasladan a B, v7 o v8.
 
 | Área | Resultado comprobado | Evidencia |
 |---|---|---|
@@ -137,6 +224,7 @@ Para reconstruir los discos, sigue [RECUPERAR.md](docs/RECUPERAR.md). El reposit
 | Directorio | Contenido |
 |---|---|
 | `native_cd_r03/original_boot/` | Lanzador del programa original, kernel residente, parches comprobados y servicios nativos |
+| `native_cd_r03/original_boot/console/` | Menú v8, opciones, BIOS de respaldo, centrado CRT y contratos de parches |
 | `native_cd_r03/runtime/` | Prueba gráfica con los importadores SH-2 originales |
 | `native_cd_r03/asset_tools/` | Extracción, descifrado, lector de CD y contratos de servicios |
 | `native_cd_r03/boot_analysis/` | Ingeniería inversa, reset, entrada, tablas, sonido y respaldo |

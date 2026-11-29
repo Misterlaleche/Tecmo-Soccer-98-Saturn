@@ -36,6 +36,7 @@ def main():
         start = ROOT / "native_cd_r03/boot_analysis/input_injection/edge_retention"
         boot = ROOT / "native_cd_r03/original_boot"
         actions = boot / "action_edges"
+        console = boot / "console"
         bridge = ROOT / "native_cd_r03/asset_tools/stv_services"
         cd = ROOT / "native_cd_r03/asset_tools/cd_backend"
         cases = [
@@ -53,6 +54,16 @@ def main():
                               "-I" + str(boot / "common"), actions / "test_action_edges.c",
                               actions / "twc_action_edges.c", boot / "input/twc_native_input.c",
                               boot / "common/twc_be.c"]),
+            ("console_input", ["-DTWC_CONSOLE_MODE=1", "-I" + str(boot / "input"),
+                               "-I" + str(boot / "common"), boot / "input/test_console_input.c",
+                               boot / "input/twc_native_input.c", boot / "input/twc_pad.c",
+                               boot / "input/twc_stv_bridge.c", boot / "input/twc_stv_clock.c",
+                               boot / "common/twc_be.c"]),
+            ("console_settings", [console / "test_console_settings.c", console / "console_settings.c"]),
+            ("console_storage", ["-DTWC_CONSOLE_STORAGE_HOST_TEST", "-DTWC_CONSOLE_STORAGE_WAIT_LIMIT=32",
+                                 console / "test_console_storage.c", console / "console_storage.c",
+                                 console / "console_settings.c"]),
+            ("console_crt_math", [console / "test_crt_math.c", console / "crt_math.c"]),
             ("cd_reader", [cd / "test_cd_reader.c", cd / "twc_cd_reader.c"]),
             ("cd_hardware_events", ["-DTWC_CD_HW_HOST_TEST", boot / "backend/test_cd_hw.c",
                                      boot / "backend/twc_cd_hw.c"]),
@@ -74,6 +85,9 @@ def main():
             ("build_profiles", "native_cd_r03/original_boot/tests", "test_build_profiles.py"),
             ("boot_status", "native_cd_r03/original_boot/tests", "test_boot_status.py"),
             ("extended_audio", "native_cd_r03/original_boot/tests", "test_extended_audio.py"),
+            ("cold_backup", "native_cd_r03/original_boot/tests", "test_cold_backup.py"),
+            ("console_gateway", "native_cd_r03/original_boot/tests", "test_console_gateway.py"),
+            ("console_ui", "native_cd_r03/original_boot/tests", "test_console_ui.py"),
             ("capture_paths", "native_cd_r03/tests", "test_capture_paths.py"),
             ("repeated_sessions", "native_cd_r03/boot_analysis/native_backup/timing_full_inspection", "test_session_delta.py"),
         ]:

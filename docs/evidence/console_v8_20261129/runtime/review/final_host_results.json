@@ -1,0 +1,789 @@
+{
+  "schema": 1,
+  "scope": "Existing host boundary tests against current v8 production sources. No emulator/SH2 execution, production writes, source-manifest update or full check_sources gate.",
+  "results": [
+    {
+      "name": "console_settings",
+      "kind": "host_C",
+      "compilation": {
+        "command": [
+          "cc",
+          "-std=c99",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Wshadow",
+          "-Werror",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/test_console_settings.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/console_settings.c",
+          "-o",
+          "/tmp/tecmo-console-v8-research/storage/final_host/console_settings"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "runs": [
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_settings"
+          ],
+          "exit_code": 0,
+          "stdout": "console settings: 7344 checks, 4/4 cases passed\n",
+          "stderr": "",
+          "case": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "console_storage",
+      "kind": "host_C",
+      "compilation": {
+        "command": [
+          "cc",
+          "-std=c99",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Wshadow",
+          "-Werror",
+          "-DTWC_CONSOLE_STORAGE_HOST_TEST",
+          "-DTWC_CONSOLE_STORAGE_WAIT_LIMIT=32",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/test_console_storage.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/console_storage.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/console_settings.c",
+          "-o",
+          "/tmp/tecmo-console-v8-research/storage/final_host/console_storage"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "runs": [
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_storage"
+          ],
+          "exit_code": 0,
+          "stdout": "console storage: 142 checks, 11/11 cases passed\n",
+          "stderr": "",
+          "case": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "console_input",
+      "kind": "host_C",
+      "compilation": {
+        "command": [
+          "cc",
+          "-std=c99",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Wshadow",
+          "-Werror",
+          "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input",
+          "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/common",
+          "-DTWC_CONSOLE_MODE=1",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/test_console_input.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_native_input.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_pad.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_stv_bridge.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_stv_clock.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/common/twc_be.c",
+          "-o",
+          "/tmp/tecmo-console-v8-research/storage/final_host/console_input"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "runs": [
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_input"
+          ],
+          "exit_code": 0,
+          "stdout": "console input: 1276 checks, 7/7 cases passed\n",
+          "stderr": "",
+          "case": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "legacy_input_on_v8_source",
+      "kind": "host_C",
+      "compilation": {
+        "command": [
+          "cc",
+          "-std=c99",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Wshadow",
+          "-Werror",
+          "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input",
+          "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/common",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/boot_analysis/native_input/test_native_input.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_native_input.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/common/twc_be.c",
+          "-o",
+          "/tmp/tecmo-console-v8-research/storage/final_host/legacy_input_on_v8_source"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "runs": [
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/legacy_input_on_v8_source"
+          ],
+          "exit_code": 0,
+          "stdout": "{\"status\":\"passed\",\"checks\":362,\"state_bytes\":88,\"cpu_execution\":false}\n",
+          "stderr": "",
+          "case": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "legacy_bridge_on_v8_source",
+      "kind": "host_C",
+      "compilation": {
+        "command": [
+          "cc",
+          "-std=c99",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Wshadow",
+          "-Werror",
+          "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input",
+          "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/common",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/asset_tools/stv_services/test_bridge.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_native_input.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_pad.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_stv_bridge.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_stv_clock.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/common/twc_be.c",
+          "-o",
+          "/tmp/tecmo-console-v8-research/storage/final_host/legacy_bridge_on_v8_source"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "runs": [
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/legacy_bridge_on_v8_source"
+          ],
+          "exit_code": 0,
+          "stdout": "bridge: 128 assertions passed (pad/shadow/credit/start/clock/errors)\n",
+          "stderr": "",
+          "case": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "legacy_pad_on_v8_source",
+      "kind": "host_C",
+      "compilation": {
+        "command": [
+          "cc",
+          "-std=c99",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Wshadow",
+          "-Werror",
+          "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input",
+          "-I/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/common",
+          "-DTWC_PAD_HOST_TEST",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/asset_tools/stv_services/test_pad.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_pad.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/input/twc_pad_hw.c",
+          "-o",
+          "/tmp/tecmo-console-v8-research/storage/final_host/legacy_pad_on_v8_source"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "runs": [
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/legacy_pad_on_v8_source"
+          ],
+          "exit_code": 0,
+          "stdout": "pad protocol/mapping: 12 scenarios passed\n",
+          "stderr": "",
+          "case": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "console_crt_math",
+      "kind": "host_C",
+      "compilation": {
+        "command": [
+          "cc",
+          "-std=c99",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Wshadow",
+          "-Werror",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/test_crt_math.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/crt_math.c",
+          "-o",
+          "/tmp/tecmo-console-v8-research/storage/final_host/console_crt_math"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "runs": [
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_crt_math"
+          ],
+          "exit_code": 0,
+          "stdout": "CRT arithmetic PASS: 1089 XY settings, affine/coefficient identity, bit widths, scroll units and line phase\n",
+          "stderr": "",
+          "case": null
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "console_ui",
+      "kind": "host_C",
+      "compilation": {
+        "command": [
+          "cc",
+          "-std=c99",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Wshadow",
+          "-Werror",
+          "-Wno-unused-function",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/tests/test_ui.c",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/console_settings.c",
+          "-o",
+          "/tmp/tecmo-console-v8-research/storage/final_host/console_ui"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "runs": [
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_ui",
+            "boot_missing"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "boot_missing"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_ui",
+            "boot_load"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "boot_load"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_ui",
+            "boot_bad_packet"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "boot_bad_packet"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_ui",
+            "opening_start_is_not_new_game"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "opening_start_is_not_new_game"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_ui",
+            "p2_new_game"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "p2_new_game"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_ui",
+            "options_cancel"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "options_cancel"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_ui",
+            "options_save"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "options_save"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_ui",
+            "save_error_does_not_apply"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "save_error_does_not_apply"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_ui",
+            "defaults_cancel"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "defaults_cancel"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_ui",
+            "crt_cancel"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "crt_cancel"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_ui",
+            "crt_accept_save_clamps"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "crt_accept_save_clamps"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "console_gateway",
+      "kind": "host_C",
+      "compilation": {
+        "command": [
+          "cc",
+          "-std=c99",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Wshadow",
+          "-Werror",
+          "-Wno-unused-function",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/tests/test_gateway.c",
+          "-o",
+          "/tmp/tecmo-console-v8-research/storage/final_host/console_gateway"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      "runs": [
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_gateway",
+            "boot"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "boot"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_gateway",
+            "title_cancel"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "title_cancel"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_gateway",
+            "attract_request"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "attract_request"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_gateway",
+            "title_auto_p2"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "title_auto_p2"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_gateway",
+            "new_game_both"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "new_game_both"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_gateway",
+            "bad_start"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "bad_start"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_gateway",
+            "invalid_ui"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "invalid_ui"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_gateway",
+            "bad_state"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "bad_state"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_gateway",
+            "dispatch_to_title"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "dispatch_to_title"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_gateway",
+            "dispatch_cancel"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "dispatch_cancel"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_gateway",
+            "dispatch_game_return"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "dispatch_game_return"
+        },
+        {
+          "command": [
+            "/tmp/tecmo-console-v8-research/storage/final_host/console_gateway",
+            "prompt_queue"
+          ],
+          "exit_code": 0,
+          "stdout": "",
+          "stderr": "",
+          "case": "prompt_queue"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "name": "test_console_payload.py",
+      "kind": "host_Python",
+      "execution": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/tests",
+          "-p",
+          "test_console_payload.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "test_bad_cave_size_and_missing_rts_are_rejected (test_console_payload.ConsolePayload.test_bad_cave_size_and_missing_rts_are_rejected) ... ok\ntest_complete_patch_does_not_cross_audited_extents (test_console_payload.ConsolePayload.test_complete_patch_does_not_cross_audited_extents) ... ok\ntest_credit_tail_calls_keep_their_delay_slot_and_reach_one_rts (test_console_payload.ConsolePayload.test_credit_tail_calls_keep_their_delay_slot_and_reach_one_rts) ... ok\ntest_crt_hook_literal_is_aligned_and_original_system_clip_is_retained (test_console_payload.ConsolePayload.test_crt_hook_literal_is_aligned_and_original_system_clip_is_retained) ... ok\ntest_only_classified_card_waits_are_extended (test_console_payload.ConsolePayload.test_only_classified_card_waits_are_extended) ... ok\ntest_shared_literals_are_preserved_at_the_new_pc_relative_destinations (test_console_payload.ConsolePayload.test_shared_literals_are_preserved_at_the_new_pc_relative_destinations) ... ok\ntest_title_still_has_press_start_and_all_poll_routes_use_console_gateway (test_console_payload.ConsolePayload.test_title_still_has_press_start_and_all_poll_routes_use_console_gateway) ... ok\ntest_wrong_epr_and_already_patched_spans_are_rejected (test_console_payload.ConsolePayload.test_wrong_epr_and_already_patched_spans_are_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 0.074s\n\nOK\n"
+      },
+      "passed": true
+    },
+    {
+      "name": "test_cold_backup.py",
+      "kind": "host_Python",
+      "execution": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/tests",
+          "-p",
+          "test_cold_backup.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "test_only_internal_backup_is_selected_even_if_full_state_exists (test_cold_backup.ColdBackup.test_only_internal_backup_is_selected_even_if_full_state_exists) ... ok\ntest_resume_and_cold_backup_are_mutually_exclusive (test_cold_backup.ColdBackup.test_resume_and_cold_backup_are_mutually_exclusive) ... ok\n\n----------------------------------------------------------------------\nRan 2 tests in 0.002s\n\nOK\n"
+      },
+      "passed": true
+    },
+    {
+      "name": "test_build_profiles.py",
+      "kind": "host_Python",
+      "execution": {
+        "command": [
+          "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/tests",
+          "-p",
+          "test_build_profiles.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": "test_actions_cannot_bypass_native_input (test_build_profiles.BuildProfiles.test_actions_cannot_bypass_native_input) ... ok\ntest_actions_cannot_bypass_start_transport (test_build_profiles.BuildProfiles.test_actions_cannot_bypass_start_transport) ... ok\ntest_actions_extend_explicit_native_start_profile (test_build_profiles.BuildProfiles.test_actions_extend_explicit_native_start_profile) ... ok\ntest_begin_and_full_are_mutually_exclusive (test_build_profiles.BuildProfiles.test_begin_and_full_are_mutually_exclusive) ... ok\ntest_console_is_explicit_on_full_native_profile (test_build_profiles.BuildProfiles.test_console_is_explicit_on_full_native_profile) ... ok\ntest_console_requires_complete_production_profile (test_build_profiles.BuildProfiles.test_console_requires_complete_production_profile) ... ok\ntest_default_keeps_original_layout_and_trap (test_build_profiles.BuildProfiles.test_default_keeps_original_layout_and_trap) ... ok\ntest_existing_backup_dependency_is_retained (test_build_profiles.BuildProfiles.test_existing_backup_dependency_is_retained) ... ok\ntest_existing_native_input_dependency_is_retained (test_build_profiles.BuildProfiles.test_existing_native_input_dependency_is_retained) ... ok\ntest_full_profile_is_explicit_and_preserves_start_report (test_build_profiles.BuildProfiles.test_full_profile_is_explicit_and_preserves_start_report) ... ok\ntest_full_requires_actual_backup_profile (test_build_profiles.BuildProfiles.test_full_requires_actual_backup_profile) ... ok\ntest_full_without_transient_defers_capacity_to_linker (test_build_profiles.BuildProfiles.test_full_without_transient_defers_capacity_to_linker) ... ok\ntest_layout_can_change_without_enabling_timing (test_build_profiles.BuildProfiles.test_layout_can_change_without_enabling_timing) ... ok\ntest_old_begin_profile_remains_valid (test_build_profiles.BuildProfiles.test_old_begin_profile_remains_valid) ... ok\ntest_transient_layout_does_not_bypass_backup_dependency (test_build_profiles.BuildProfiles.test_transient_layout_does_not_bypass_backup_dependency) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.008s\n\nOK\n"
+      },
+      "passed": true
+    }
+  ],
+  "source_identities": [
+    {
+      "path": "native_cd_r03/asset_tools/stv_services/test_bridge.c",
+      "sha256": "2fd54bcb8da56954f46547641c63cef9b3fbdcec25f58a3ad43286159f2d4a78",
+      "build_c_snapshot_sha256": null,
+      "matches_build_c_snapshot": null
+    },
+    {
+      "path": "native_cd_r03/asset_tools/stv_services/test_pad.c",
+      "sha256": "4d3073652e4f65e1bb2702595c35c7b1faad261f78bbe67829d83d091c8e895d",
+      "build_c_snapshot_sha256": null,
+      "matches_build_c_snapshot": null
+    },
+    {
+      "path": "native_cd_r03/boot_analysis/native_input/test_native_input.c",
+      "sha256": "2a701ec72c50bb89c8252502fbecbaad6ab7c12e2c5231e58dcf79856be193c3",
+      "build_c_snapshot_sha256": null,
+      "matches_build_c_snapshot": null
+    },
+    {
+      "path": "native_cd_r03/original_boot/common/twc_be.c",
+      "sha256": "3f0eba2342d90334b5991b7c2f926ea669fa47ad2c523bba40deaa3e8c2bd242",
+      "build_c_snapshot_sha256": "3f0eba2342d90334b5991b7c2f926ea669fa47ad2c523bba40deaa3e8c2bd242",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/common/twc_be.h",
+      "sha256": "2bbb267f939c77eda6f841cf4d1af5bf0350eb82cd883c0d53329bdb3ee3f3d1",
+      "build_c_snapshot_sha256": "2bbb267f939c77eda6f841cf4d1af5bf0350eb82cd883c0d53329bdb3ee3f3d1",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/common/twc_smpc.h",
+      "sha256": "504e24e264542ae46df01a7d56490d4f174c3626e49f096c0275a1ce63c6033e",
+      "build_c_snapshot_sha256": "504e24e264542ae46df01a7d56490d4f174c3626e49f096c0275a1ce63c6033e",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_gateway.c",
+      "sha256": "f451b2ed1c55ccf2a74934751ec67305783e18794ee03b5be050f2e192bfa92d",
+      "build_c_snapshot_sha256": "f451b2ed1c55ccf2a74934751ec67305783e18794ee03b5be050f2e192bfa92d",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_settings.c",
+      "sha256": "0ad6bcb054142a97aced52b981219651c828ddd7811ad93ad1a7de44241c8945",
+      "build_c_snapshot_sha256": "0ad6bcb054142a97aced52b981219651c828ddd7811ad93ad1a7de44241c8945",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_storage.c",
+      "sha256": "aa69883061c73052d50a79119503bf10fda9590ab4cef515f6b8dbd85634bd17",
+      "build_c_snapshot_sha256": "aa69883061c73052d50a79119503bf10fda9590ab4cef515f6b8dbd85634bd17",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_storage.h",
+      "sha256": "4879111c3f0b5e03a7b379f882995361e9a7306baf680b4fc32a7bc4f63538d1",
+      "build_c_snapshot_sha256": "4879111c3f0b5e03a7b379f882995361e9a7306baf680b4fc32a7bc4f63538d1",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_ui.c",
+      "sha256": "2ce8eb57f4730831da92ec02c807c0152fec962d33263c242036a96e68942b1c",
+      "build_c_snapshot_sha256": "2ce8eb57f4730831da92ec02c807c0152fec962d33263c242036a96e68942b1c",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/crt_math.c",
+      "sha256": "702f42fed617e0f257b22ea803349eb5048aa477433e423425f3fa191e320a77",
+      "build_c_snapshot_sha256": "702f42fed617e0f257b22ea803349eb5048aa477433e423425f3fa191e320a77",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/crt_math.h",
+      "sha256": "008f4b7bb042aa258c01d5dcfe18ca79d7f1967554e06cd5a4e5b959caa8ce64",
+      "build_c_snapshot_sha256": "008f4b7bb042aa258c01d5dcfe18ca79d7f1967554e06cd5a4e5b959caa8ce64",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/test_console_settings.c",
+      "sha256": "d8d117bba9fdb0c483d4bc101c441aee7dc2062664132e7eaf101b6d840a1414",
+      "build_c_snapshot_sha256": "d8d117bba9fdb0c483d4bc101c441aee7dc2062664132e7eaf101b6d840a1414",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/test_console_storage.c",
+      "sha256": "453dee946db518a802033162df181accdaa837181458a853c0289ddde4e722c6",
+      "build_c_snapshot_sha256": "453dee946db518a802033162df181accdaa837181458a853c0289ddde4e722c6",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/test_crt_math.c",
+      "sha256": "12ef11c6f762f058e686d3fb9b925d86723b9fd7ef19d3df9e9ba6a9f4cfdc70",
+      "build_c_snapshot_sha256": "12ef11c6f762f058e686d3fb9b925d86723b9fd7ef19d3df9e9ba6a9f4cfdc70",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/tests/test_gateway.c",
+      "sha256": "5b0f03995c49707ffb36881d113aeec7a20c04feb83618aa30b5b0d7f3698586",
+      "build_c_snapshot_sha256": "5b0f03995c49707ffb36881d113aeec7a20c04feb83618aa30b5b0d7f3698586",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/tests/test_ui.c",
+      "sha256": "f0edc6a15a69d3cbad5453214bf984df35a1ff8cf5e004f1f304c389ab87693e",
+      "build_c_snapshot_sha256": "f0edc6a15a69d3cbad5453214bf984df35a1ff8cf5e004f1f304c389ab87693e",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/twc_console.h",
+      "sha256": "ebe57324d11baca209413cbcd134b568220c8c74d7912b5ee98cb119837ddd68",
+      "build_c_snapshot_sha256": "ebe57324d11baca209413cbcd134b568220c8c74d7912b5ee98cb119837ddd68",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/test_console_input.c",
+      "sha256": "4a40f6c9f500c752680cf4f550c36c96291354d03fb012b94faea8b70a8f8c05",
+      "build_c_snapshot_sha256": "4a40f6c9f500c752680cf4f550c36c96291354d03fb012b94faea8b70a8f8c05",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_native_input.c",
+      "sha256": "19e7a7e9c5e324f94ae8ad5b9aafc66216f47d11fc39841c3b0deedd3122e9b0",
+      "build_c_snapshot_sha256": "19e7a7e9c5e324f94ae8ad5b9aafc66216f47d11fc39841c3b0deedd3122e9b0",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_native_input.h",
+      "sha256": "1a43b0d1bb953a3e22a49304364b27daef92a073c5249b03edd317900ebc51c8",
+      "build_c_snapshot_sha256": "1a43b0d1bb953a3e22a49304364b27daef92a073c5249b03edd317900ebc51c8",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_pad.c",
+      "sha256": "32219f4cd44b3f0f9580b4b785650061b0c91c4dc10f22651595b3dc279a66f0",
+      "build_c_snapshot_sha256": "32219f4cd44b3f0f9580b4b785650061b0c91c4dc10f22651595b3dc279a66f0",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_pad.h",
+      "sha256": "751d206c9efd7e07e9152de78446d36986e2331b9d17be6781dad45c4ba4ce97",
+      "build_c_snapshot_sha256": "751d206c9efd7e07e9152de78446d36986e2331b9d17be6781dad45c4ba4ce97",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_pad_hw.c",
+      "sha256": "5375a7aeb990a7173d2973c136abc457d92520bfe4a044b8f5b2a7610673a101",
+      "build_c_snapshot_sha256": "5375a7aeb990a7173d2973c136abc457d92520bfe4a044b8f5b2a7610673a101",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_stv_bridge.c",
+      "sha256": "300bdae392911eaa907a87d198033a2d577b06e0d5b79ca63564cc8ef21fe4c8",
+      "build_c_snapshot_sha256": "300bdae392911eaa907a87d198033a2d577b06e0d5b79ca63564cc8ef21fe4c8",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_stv_bridge.h",
+      "sha256": "730c6c41e193849457f5e619728dd856f59ba83f917ac40aee04a727f9e6eb29",
+      "build_c_snapshot_sha256": "730c6c41e193849457f5e619728dd856f59ba83f917ac40aee04a727f9e6eb29",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_stv_clock.c",
+      "sha256": "c7793d6ec429798a0dc0923f404258b427e8e802af9b0c300e2182a28842499d",
+      "build_c_snapshot_sha256": "c7793d6ec429798a0dc0923f404258b427e8e802af9b0c300e2182a28842499d",
+      "matches_build_c_snapshot": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_stv_clock.h",
+      "sha256": "cb5bec496171363a9b312ed5f32dd706a5845f5d85670bacc167d6a3f41cb20b",
+      "build_c_snapshot_sha256": "cb5bec496171363a9b312ed5f32dd706a5845f5d85670bacc167d6a3f41cb20b",
+      "matches_build_c_snapshot": true
+    }
+  ],
+  "all_groups_pass": true,
+  "all_available_build_c_sources_match": true
+}

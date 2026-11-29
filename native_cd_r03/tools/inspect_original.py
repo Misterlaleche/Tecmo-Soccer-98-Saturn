@@ -96,7 +96,24 @@ def main():
             expected = struct.pack(">I", patch["replacement_be32"])
         else:
             continue
-        patch_checks.append(ram[off:off + len(expected)] == expected)
+        if patch.get("kind") == "console_resident_in_former_credit_renderers":
+            # This section includes one explicit mutable64-byte state; only
+            # that ABI block is excluded, never an arbitrary manifest range.
+            console = manifest.get("console") or {}
+            check("console persistent state ABI", console.get("abi") == 1 and
+                  console.get("state_address") == 0x06009480 and console.get("state_bytes") == 64 and
+                  ram[0x9480:0x9484] == b"TCC8" and ram[0x94b0:0x94b4] == b"\0\0\0\1")
+            if off != 0x8e88 or len(expected) != 0x644:
+                patch_checks.append(False)
+            else:
+                lo = symbols["_console_crt_mutable_start"]["address"] - 0x06000000
+                hi = symbols["_console_crt_mutable_end"]["address"] - 0x06000000
+                check("CRT mutable buffer extent", 0x8e8c <= lo < hi <= 0x9480 and hi-lo == 64)
+                patch_checks.extend((ram[off:lo] == expected[:lo-off],
+                                     ram[hi:0x9480] == expected[hi-off:0x5f8],
+                                     ram[0x94c0:0x94cc] == expected[0x638:]))
+        else:
+            patch_checks.append(ram[off:off + len(expected)] == expected)
     check("all initialized-code patch bytes in live game", patch_checks and all(patch_checks), len(patch_checks))
     if a.expect_slot is not None:
         check("expected deliberate unknown-service stop", report["phase"] == 255 and report["error"] == 0 and report["trap_slot"] == a.expect_slot)

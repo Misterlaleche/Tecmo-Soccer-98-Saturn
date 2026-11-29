@@ -1,0 +1,199 @@
+{
+  "scope": "Read-only analysis of root field capture; no additional execution or state edits",
+  "build_bin_sha256": "b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15",
+  "source_run": "/tmp/tecmo-console-v8/c_field_controls3",
+  "state": "/tmp/tecmo-console-v8/c_field_controls3/emulator_state/mcs/game.fba69f59a54c10c181e5b8b10e98d439.mca",
+  "state_sha256": "2389e22c0f7fa58ff1f4ad59b9bcb583069a2b26f3ea7ad296fe2f248f721a62",
+  "frame": "/tmp/tecmo-console-v8/c_field_controls3/frame.png",
+  "frame_sha256": "94e42beb37995b08eb0e80f0a684fd279444e121db07834d33d7ac28d87bc9f1",
+  "console_xy": [
+    4,
+    -3
+  ],
+  "screen": 0,
+  "VDP2_BGON": "0x1013",
+  "VDP1_origin_original": [
+    352,
+    224
+  ],
+  "VDP1_origin_actual": [
+    360,
+    218
+  ],
+  "NBG": [
+    {
+      "layer": 0,
+      "scroll": [
+        {
+          "axis": "x",
+          "source": "00000000",
+          "actual": "07f80000",
+          "expected": "07f80000",
+          "native_offset": 8
+        },
+        {
+          "axis": "y",
+          "source": "00000000",
+          "actual": "00060000",
+          "expected": "00060000",
+          "native_offset": -6
+        }
+      ]
+    },
+    {
+      "layer": 1,
+      "scroll": [
+        {
+          "axis": "x",
+          "source": "00000000",
+          "actual": "07f80000",
+          "expected": "07f80000",
+          "native_offset": 8
+        },
+        {
+          "axis": "y",
+          "source": "00000000",
+          "actual": "00060000",
+          "expected": "00060000",
+          "native_offset": -6
+        }
+      ]
+    }
+  ],
+  "RBG_tables": [
+    {
+      "table": "A",
+      "source_address": "0x60ffe1c",
+      "destination_address": "0x25e3fe00",
+      "fields": [
+        {
+          "name": "Xst",
+          "source": "00000000",
+          "actual": "1ffc0000",
+          "expected": "1ffc0000",
+          "increment_x": 65536,
+          "increment_y": 0,
+          "same_source_at_shifted_output_samples": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "Yst",
+          "source": "00000000",
+          "actual": "00030000",
+          "expected": "00030000",
+          "increment_x": 0,
+          "increment_y": 65536,
+          "same_source_at_shifted_output_samples": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "KAst",
+          "source": "bfbb092d",
+          "actual": "bfc6b76d",
+          "expected": "bfc6b76d",
+          "increment_x": 0,
+          "increment_y": 255168,
+          "same_source_at_shifted_output_samples": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "other_parameters_preserved": true
+    },
+    {
+      "table": "B",
+      "source_address": "0x60ffe84",
+      "destination_address": "0x25e3fe80",
+      "fields": [
+        {
+          "name": "Xst",
+          "source": "00000000",
+          "actual": "1ffc0000",
+          "expected": "1ffc0000",
+          "increment_x": 65536,
+          "increment_y": 0,
+          "same_source_at_shifted_output_samples": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "Yst",
+          "source": "00000000",
+          "actual": "00030000",
+          "expected": "00030000",
+          "increment_x": 0,
+          "increment_y": 65536,
+          "same_source_at_shifted_output_samples": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "KAst",
+          "source": "c1394310",
+          "actual": "c1394310",
+          "expected": "c1394310",
+          "increment_x": 0,
+          "increment_y": 0,
+          "same_source_at_shifted_output_samples": [
+            true,
+            true,
+            true
+          ]
+        }
+      ],
+      "other_parameters_preserved": true
+    }
+  ],
+  "checks": {
+    "kernel_exact": true,
+    "console_aux_exact": true,
+    "console_resident_exact_except_two_audited_64byte_states": true,
+    "run_finished": true,
+    "resume_verified": true,
+    "inputs_unchanged": true,
+    "input_validated": true,
+    "autosave_hash": true,
+    "saved_offset_4_minus3": true,
+    "screen_GAME": true,
+    "RBG0_enabled": true,
+    "original_rotation_publication_enabled": true,
+    "RBG_table0_Xst_correct": true,
+    "RBG_table0_Xst_same_shifted_sampling": true,
+    "RBG_table0_Yst_correct": true,
+    "RBG_table0_Yst_same_shifted_sampling": true,
+    "RBG_table0_KAst_correct": true,
+    "RBG_table0_KAst_same_shifted_sampling": true,
+    "RBG_table0_other_parameters_preserved": true,
+    "RBG_table1_Xst_correct": true,
+    "RBG_table1_Xst_same_shifted_sampling": true,
+    "RBG_table1_Yst_correct": true,
+    "RBG_table1_Yst_same_shifted_sampling": true,
+    "RBG_table1_KAst_correct": true,
+    "RBG_table1_KAst_same_shifted_sampling": true,
+    "RBG_table1_other_parameters_preserved": true,
+    "VDP1_same_logical_offset": true,
+    "VDP1_systemclip_fixed": true,
+    "NBG0_x_same_native_offset": true,
+    "NBG0_y_same_native_offset": true,
+    "NBG1_x_same_native_offset": true,
+    "NBG1_y_same_native_offset": true
+  },
+  "all_checks_pass": true,
+  "limitations": [
+    "Emulator only; not hardware confirmation",
+    "This capture validates one saved offset(+4,-3) during match",
+    "Physical pixel comparison to identical game simulation at(0,0) was not performed; comparison is against original unshifted source shadows and sampling equations"
+  ]
+}

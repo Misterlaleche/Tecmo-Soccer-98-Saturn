@@ -1,0 +1,165 @@
+{
+  "schema": "twc-console-storage-v1",
+  "api": {
+    "load": "int twc_console_storage_load(TwcConsolePreferences*)",
+    "save": "int twc_console_storage_save(const TwcConsolePreferences*)",
+    "success": 0,
+    "missing_load": 1,
+    "failure": "negative; load destination is unchanged including cleanup failure",
+    "touches_console_state": false
+  },
+  "packet": {
+    "bytes": 20,
+    "magic": "TWCO",
+    "version_offset": 4,
+    "version": 1,
+    "count_offset": 5,
+    "count": 8,
+    "crt_signed8_offsets": [
+      6,
+      7
+    ],
+    "config_offsets": [
+      8,
+      15
+    ],
+    "checksum": {
+      "kind": "FNV-1a 32",
+      "basis": 2166136261,
+      "prime": 16777619,
+      "input_offsets": [
+        0,
+        15
+      ],
+      "output_offsets": [
+        16,
+        19
+      ],
+      "byte_order": "big-endian"
+    },
+    "defaults_hex": "5457434f0108000001010101010100004cd45fcd",
+    "config_upper_exclusive": [
+      4,
+      4,
+      4,
+      3,
+      3,
+      3,
+      1,
+      1
+    ],
+    "crt_range": [
+      -16,
+      16
+    ]
+  },
+  "bios": {
+    "init_pointer": "06000358",
+    "table_pointer": "06000354",
+    "library_region": [
+      "00210000",
+      "00214000"
+    ],
+    "work_region": [
+      "00214000",
+      "00216078"
+    ],
+    "work_reserved_end": "00216100",
+    "work_bytes": 8312,
+    "table_location": "00214000 exact physical address; cache-through alias allowed",
+    "table_location_evidence": "BIOS expanded library+0x14 loads06000354, +0x18 storesR4(workspace), as independently disassembled by console_integration_review",
+    "function_offsets": {
+      "Stat": 12,
+      "Write": 16,
+      "Read": 20,
+      "Dir": 28,
+      "Verify": 32
+    },
+    "format_delete_access": false,
+    "device": 0,
+    "partition": "default0 after Init; configuration0 must be unit1/partition1",
+    "function_code_range": [
+      "00210000",
+      "00214000"
+    ],
+    "initializer_code_range": [
+      "00000400",
+      "00080000"
+    ],
+    "allowed_aliases": [
+      "ordinary",
+      "cache-through"
+    ],
+    "restore_original_table_pointer": true,
+    "table_location_evidence_file": "bup_table_audit.json",
+    "verified_bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+    "table_static_checks_passed": 6,
+    "function_targets_verified": {
+      "Stat": "00210672",
+      "Write": "00210a78",
+      "Read": "0021135a",
+      "Dir": "002118b4",
+      "Verify": "00211acc"
+    }
+  },
+  "file": {
+    "name": "TWC98OPTION",
+    "ascii_characters": 11,
+    "metadata_name_bytes": 12,
+    "exact_directory_count": 1,
+    "directory_size_before_read": 20,
+    "create_overwrite_check": 1,
+    "replace_own_valid_file_overwrite_check": 0,
+    "replace_incompatible_or_corrupt_file": false,
+    "verify": [
+      "BIOS Verify",
+      "Dir exactname20B",
+      "BIOS Read",
+      "compare all20bytes"
+    ]
+  },
+  "smpc": {
+    "initial_query": {
+      "command": 16,
+      "ireg": [
+        1,
+        0,
+        240
+      ],
+      "reset_disabled_bit": "OREG0 bit6"
+    },
+    "disable": 26,
+    "enable": 25,
+    "restore_enable_only_if_previously_enabled": true,
+    "idle_predicate": "SFbit0==0 && SRbit5(PDE)==0",
+    "race_protection": "wait with caller interrupts intact, saveSR+mask, recheck; no INTBACK abort",
+    "completion": "bounded SF wait + OREG31==command",
+    "timeout_limit": 16777216,
+    "restore_sr_all_paths": true
+  },
+  "host_final": {
+    "settings": {
+      "cases": 4,
+      "checks": 7344
+    },
+    "storage": {
+      "cases": 11,
+      "checks": 142
+    }
+  },
+  "sh2": {
+    "settings_text": 526,
+    "settings_bss": 0,
+    "storage_text": 1265,
+    "storage_bss": 146,
+    "own_call_chain_stack_conservative": 88,
+    "stack_excludes": "BIOS internals, caller UI/game and interrupt frames"
+  },
+  "limits": [
+    "No direct Saturn physical test or emulator was run by this agent.",
+    "The parent integrator owns combined linking, map/ABI checks and cold-boot persistence execution.",
+    "Explicit Save does not overwrite an incompatible/corrupt existing file; recovery requires the Saturn memory manager.",
+    "A hardware timeout restoring RESET can leave it disabled; the API returns an error and never claims a successful save/load.",
+    "New-file metadata date is0; existing valid file metadata is preserved."
+  ]
+}

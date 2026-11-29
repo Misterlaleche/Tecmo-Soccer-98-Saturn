@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "scope": "Independent decode of existing parent-generated states; no emulation by reviewer. Persistence across a cold boot is a separate remaining check.",
+  "states": [
+    {
+      "capture": "c_crt_zero4",
+      "state": "/tmp/tecmo-console-v8/c_crt_zero4/emulator_state/mcs/game.fba69f59a54c10c181e5b8b10e98d439.mca",
+      "state_sha256": "8aff0fef7d3adf35dddde727e4e0311dae575dc6729f666ca60335a5d4b52e9f",
+      "backup_ram_sha256": "6a0d5bcdf8c8243c4f6b8666e76aa0fc8f4eef56df7993b414f3fa7bb3a3e141",
+      "filename_offset": -1,
+      "packet_offset": -1,
+      "packet_hex": "",
+      "packet_fnv_valid": false,
+      "bios_vector_06000354": "00000000",
+      "reset_nmi_enable": "01"
+    },
+    {
+      "capture": "c_saved3",
+      "state": "/tmp/tecmo-console-v8/c_saved3/emulator_state/mcs/game.fba69f59a54c10c181e5b8b10e98d439.mca",
+      "state_sha256": "c7f082d82c2ac32dc2316213d2d55f6d0412d8ab707eb9b91c78b016cb0d3c2a",
+      "backup_ram_sha256": "aaf8a41fdd55e16aee93144938ff44516d4bbb27d5095471822c6c0e464af85c",
+      "filename_offset": 132,
+      "packet_offset": 164,
+      "packet_hex": "5457434f010804fd02020101020200006098f352",
+      "packet_fnv_valid": true,
+      "bios_vector_06000354": "00000000",
+      "reset_nmi_enable": "01"
+    }
+  ],
+  "checks": {
+    "file_not_present_before_save": true,
+    "file_and_packet_present_after_save": true,
+    "stored_packet_checksum_valid": true,
+    "reset_enabled_restored": true,
+    "bios_driver_vector_restored": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "scope": "Host inspector compatibility correction; no runtime or disc modification",
+  "path": "native_cd_r03/tools/inspect_original.py",
+  "before_sha256": "d0886deba00c0d0ae470dd42dc61c95a654c46d9e5f451bfcd353562a72fb7a9",
+  "after_sha256": "e52444bf64ce49dee8aeacbf7bf1e590b5bf5933e6d9095ecbe41a801d73c716",
+  "observed_failure": "Full source gate stopped at test_report_profile.py; four fixture subtests raised KeyError: kind in inspect_original.py when reading historical patches without optional kind metadata.",
+  "fix": "Use patch.get(\"kind\") for console-region dispatch. Untyped historical patches still receive full byte comparisons in the existing else branch.",
+  "existing_regression_suite": {
+    "tests": 12,
+    "passed": true,
+    "stderr": "report_profile_green.stderr"
+  },
+  "emulator_evidence_revalidated_after_correction": {
+    "captures": 49,
+    "verified": 47,
+    "excluded_known": 2,
+    "unexpected_invalid": 0,
+    "index": "../capture_index.json"
+  },
+  "compiled_build_c_unchanged": true
+}

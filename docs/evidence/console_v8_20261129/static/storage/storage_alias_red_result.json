@@ -1,0 +1,24 @@
+{
+  "compile_command": [
+    "cc",
+    "-std=c99",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wshadow",
+    "-Werror",
+    "-DTWC_CONSOLE_STORAGE_HOST_TEST",
+    "-DTWC_CONSOLE_STORAGE_WAIT_LIMIT=32",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/test_console_storage.c",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/console_storage.c",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/console_settings.c",
+    "-o",
+    "/tmp/tecmo-console-v8-research/storage/storage_alias_red"
+  ],
+  "compile_exit": 0,
+  "run_exit": -6,
+  "stdout": "",
+  "stderr": "storage_alias_red: /tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/test_console_storage.c:114: init: Assertion `entry == 0x12340u && library == 0x00210000u && workspace == 0x00214000u' failed.\n",
+  "test_sha256": "964b7706f2500ba65e42584c9598a157245ce6577f0425fc30fdf4391d5e4e25",
+  "source_sha256": "043e571b792385934a2af8718111122cc2f1741a298d70c1cf2c8646542f4aff"
+}

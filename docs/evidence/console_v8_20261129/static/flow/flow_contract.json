@@ -1,0 +1,411 @@
+{
+  "schema": 1,
+  "source": "/tmp/tecmo-user-bug-worktree/intake_r02/recovered/epr20819.24",
+  "source_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "scope": "Static original-EPR audit; no emulator, production or state mutation",
+  "initialized_span": [
+    "0x06004000",
+    "0x060764d0"
+  ],
+  "startup_clear": [
+    "0x060764d0",
+    "0x06100000"
+  ],
+  "credit_cave": {
+    "span": [
+      "0x06008e88",
+      "0x060094cc"
+    ],
+    "bytes": 1604,
+    "sha256": "528f7f9d55baf544441e857ce952e6c85c0709b1c8185892b16d847102f1fc06",
+    "entries": [
+      {
+        "entry": "0x06008e88",
+        "end": "0x0600902a",
+        "before_16": "2fe6e601d5982fd62fc66c4c2fb62fa6",
+        "stub": "000b0009",
+        "usable_after_stub": 414
+      },
+      {
+        "entry": "0x0600902a",
+        "end": "0x06009270",
+        "before_16": "e601d53d2fe62fd62fc62fb66c4cd730",
+        "stub": "000b0009",
+        "usable_after_stub": 578
+      },
+      {
+        "entry": "0x06009270",
+        "end": "0x060094cc",
+        "before_16": "2fe6e601d5442fd62fc66c4c2fb62fa6",
+        "stub": "000b0009",
+        "usable_after_stub": 600
+      }
+    ],
+    "callers": [
+      {
+        "source": "0x06008ae0",
+        "kind": "BSR",
+        "target": "0x06009270",
+        "before": "b3c6",
+        "single_stub_after": "b1d2"
+      },
+      {
+        "source": "0x06008b22",
+        "kind": "BSR",
+        "target": "0x06008e88",
+        "before": "b1b1",
+        "single_stub_after": "b1b1"
+      },
+      {
+        "source": "0x06008b30",
+        "kind": "BSR",
+        "target": "0x0600902a",
+        "before": "b27b",
+        "single_stub_after": "b1aa"
+      },
+      {
+        "source": "0x06008bf8",
+        "kind": "BSR",
+        "target": "0x0600902a",
+        "before": "b217",
+        "single_stub_after": "b146"
+      },
+      {
+        "source": "0x06008c1c",
+        "kind": "BSR",
+        "target": "0x0600902a",
+        "before": "b205",
+        "single_stub_after": "b134"
+      },
+      {
+        "source": "0x06008c20",
+        "kind": "BSR",
+        "target": "0x06008e88",
+        "before": "b132",
+        "single_stub_after": "b132"
+      },
+      {
+        "source": "0x06008c62",
+        "kind": "BSR",
+        "target": "0x06008e88",
+        "before": "b111",
+        "single_stub_after": "b111"
+      },
+      {
+        "source": "0x06008c72",
+        "kind": "BSR",
+        "target": "0x0600902a",
+        "before": "b1da",
+        "single_stub_after": "b109"
+      },
+      {
+        "source": "0x06008c98",
+        "kind": "BSR",
+        "target": "0x06009270",
+        "before": "b2ea",
+        "single_stub_after": "b0f6"
+      },
+      {
+        "source": "0x06008ca0",
+        "kind": "BSR",
+        "target": "0x06008e88",
+        "before": "b0f2",
+        "single_stub_after": "b0f2"
+      },
+      {
+        "source": "0x06008ca4",
+        "kind": "BSR",
+        "target": "0x0600902a",
+        "before": "b1c1",
+        "single_stub_after": "b0f0"
+      },
+      {
+        "source": "0x06008cec",
+        "kind": "BSR",
+        "target": "0x06008e88",
+        "before": "b0cc",
+        "single_stub_after": "b0cc"
+      },
+      {
+        "source": "0x06008d14",
+        "kind": "BSR",
+        "target": "0x0600902a",
+        "before": "b189",
+        "single_stub_after": "b0b8"
+      },
+      {
+        "source": "0x06008d2e",
+        "kind": "BSR",
+        "target": "0x0600902a",
+        "before": "b17c",
+        "single_stub_after": "b0ab"
+      },
+      {
+        "source": "0x06008d5c",
+        "kind": "BSR",
+        "target": "0x0600902a",
+        "before": "b165",
+        "single_stub_after": "b094"
+      },
+      {
+        "source": "0x06008d60",
+        "kind": "BSR",
+        "target": "0x06008e88",
+        "before": "b092",
+        "single_stub_after": "b092"
+      },
+      {
+        "source": "0x06008d9c",
+        "kind": "BRA",
+        "target": "0x06009270",
+        "before": "a268",
+        "single_stub_after": "a074"
+      },
+      {
+        "source": "0x06008da0",
+        "kind": "BSR",
+        "target": "0x06008e88",
+        "before": "b072",
+        "single_stub_after": "b072"
+      },
+      {
+        "source": "0x06008da6",
+        "kind": "BRA",
+        "target": "0x0600902a",
+        "before": "a140",
+        "single_stub_after": "a06f"
+      }
+    ],
+    "raw_branch_false_positives": [
+      {
+        "source": "0x0600819a",
+        "kind": "BRA",
+        "target": "0x06008eba",
+        "before": "a68e",
+        "classification": "low half of an address literal",
+        "literal_address": "0x06008198",
+        "literal_value": "0x0605a68e"
+      },
+      {
+        "source": "0x060082de",
+        "kind": "BRA",
+        "target": "0x06008fc2",
+        "before": "a670",
+        "classification": "low half of an address literal",
+        "literal_address": "0x060082dc",
+        "literal_value": "0x0605a670"
+      },
+      {
+        "source": "0x060082e2",
+        "kind": "BRA",
+        "target": "0x06009002",
+        "before": "a68e",
+        "classification": "low half of an address literal",
+        "literal_address": "0x060082e0",
+        "literal_value": "0x0605a68e"
+      },
+      {
+        "source": "0x0600851a",
+        "kind": "BRA",
+        "target": "0x060091fe",
+        "before": "a670",
+        "classification": "low half of an address literal",
+        "literal_address": "0x06008518",
+        "literal_value": "0x0605a670"
+      },
+      {
+        "source": "0x0600851e",
+        "kind": "BRA",
+        "target": "0x0600923e",
+        "before": "a68e",
+        "classification": "low half of an address literal",
+        "literal_address": "0x0600851c",
+        "literal_value": "0x0605a68e"
+      }
+    ],
+    "pc_relative_false_positive": {
+      "source": "0x06008e86",
+      "kind": "MOV.W pc",
+      "candidate_target": "0x06008f3a",
+      "before": "9f58",
+      "classification": "low half of literal 06009f58 at06008e84"
+    },
+    "raw_pointer_candidates_in_cleared_bss": [
+      {
+        "source": "0x060e31f8",
+        "target": "0x060093d0",
+        "in_startup_cleared_bss": true
+      },
+      {
+        "source": "0x060e547c",
+        "target": "0x06009116",
+        "in_startup_cleared_bss": true
+      },
+      {
+        "source": "0x060e5480",
+        "target": "0x06009270",
+        "in_startup_cleared_bss": true
+      },
+      {
+        "source": "0x060e5484",
+        "target": "0x060090e0",
+        "in_startup_cleared_bss": true
+      },
+      {
+        "source": "0x060e5488",
+        "target": "0x060090f2",
+        "in_startup_cleared_bss": true
+      },
+      {
+        "source": "0x060e548c",
+        "target": "0x06009104",
+        "in_startup_cleared_bss": true
+      },
+      {
+        "source": "0x060e5794",
+        "target": "0x060094b2",
+        "in_startup_cleared_bss": true
+      }
+    ],
+    "preserve_next_function": "0x060094cc",
+    "single_stub": {
+      "address": "0x06008e88",
+      "before": "2fe6e601",
+      "after": "000b0009",
+      "continuous_code_span": [
+        "0x06008e8c",
+        "0x06009480"
+      ],
+      "state_span": [
+        "0x06009480",
+        "0x060094c0"
+      ]
+    },
+    "tail_call_hazard": "8d9c/8da6 restore PR in delay slots; preserve target RTS stub"
+  },
+  "idle_poll": {
+    "entry": "0x06008a9e",
+    "pointer_literals": [
+      "0x060069d8",
+      "0x06006b0c",
+      "0x06006c50",
+      "0x06052e9c"
+    ],
+    "literal_before": "06008a9e",
+    "scene_byte": "0x060792a5",
+    "pressed_words": [
+      "0x06077f6c",
+      "0x06077f6e"
+    ],
+    "start_mask": "0x0800",
+    "selected_players_u16": "0x06097148",
+    "original_start_service_slot": "0x06000664",
+    "expected_current_relocated_slot": "0x06003d64"
+  },
+  "coordinator_hook": {
+    "span": [
+      "0x06005884",
+      "0x06005894"
+    ],
+    "before": "b10000096403604e880189f3af890009",
+    "replacement_prefix": "d302430b0009402b00090009",
+    "replacement_tail": "big-endian32 HWRAM dispatcher address",
+    "dispatcher_returns": "continuation PC in R0",
+    "game_entry": "0x06005a88",
+    "title_entry": "0x06006bcc",
+    "after_game_result_1": "0x06005878",
+    "other_or_cancel": "0x060057a6",
+    "external_branches": [
+      {
+        "source": "0x0600583a",
+        "kind": "conditional",
+        "target": "0x06005884",
+        "before": "8923"
+      },
+      {
+        "source": "0x06005846",
+        "kind": "conditional",
+        "target": "0x06005884",
+        "before": "891d"
+      },
+      {
+        "source": "0x06005852",
+        "kind": "conditional",
+        "target": "0x06005884",
+        "before": "8917"
+      },
+      {
+        "source": "0x0600585e",
+        "kind": "conditional",
+        "target": "0x06005884",
+        "before": "8911"
+      },
+      {
+        "source": "0x0600586a",
+        "kind": "conditional",
+        "target": "0x06005884",
+        "before": "890b"
+      },
+      {
+        "source": "0x06005876",
+        "kind": "conditional",
+        "target": "0x06005884",
+        "before": "8905"
+      }
+    ]
+  },
+  "title_poll": {
+    "call": "0x06006bf8",
+    "before_16": "d315430b0009600e88018b01a0066cd3",
+    "outer_timeout_literal_u16": "0x06006c30",
+    "timeout": 300,
+    "yield_function": "0x06005634",
+    "yield_argument": 1
+  },
+  "text_abi": {
+    "print": "0x0603e110",
+    "print_args": [
+      "R4=string",
+      "R5=x_cell",
+      "R6=y_cell"
+    ],
+    "clear": "0x06009f58",
+    "clear_args": [
+      "R4=x",
+      "R5=y",
+      "R6=width",
+      "R7=height"
+    ],
+    "font_mode_u8": "0x060764fc",
+    "style_or_u16": "0x06096240",
+    "font_descriptors": "0x06070ad4",
+    "map": "0x25e7c000",
+    "map_row_bytes": 128,
+    "second_horizontal_plane_offset": 8192
+  },
+  "title_staging_handoff": {
+    "original_loader": "0x060051d4",
+    "original_staging": [
+      "0x00200000",
+      "0x00260000"
+    ],
+    "ui_span": [
+      "0x00200000",
+      "0x00210000"
+    ],
+    "bup_workspace_span_selected_by_parent": [
+      "0x00210000",
+      "0x00216100"
+    ],
+    "dma_wait": "0x0605d3cc",
+    "palette_destination": "0x25f00000",
+    "texture_descriptor_destination": "0x06078294",
+    "pixel_destination": "0x25c08000",
+    "title_draw_task": "0x0600528a",
+    "title_task1_stack": [
+      "0x060c7800",
+      "0x060c7c00"
+    ],
+    "lifetime": "After title import + DMA wait until return to resident gateway; no scene load while active"
+  }
+}

@@ -1,6 +1,69 @@
 # Estado de continuidad — 29 de noviembre de 2026
 
-## Punto actual — v7, espera del título a la selección
+## Punto actual — v8, menú de consola y opciones persistentes
+
+El build C de v8 incorpora **New Game / Options**, inicio sin monedas, ajustes
+del juego y centrado CRT guardados en la memoria interna de Saturn. Conserva
+la optimización de carga de v7. La validación actual corresponde a Mednafen;
+la confirmación física anterior del usuario no acredita todavía esta imagen v8.
+
+BIN congelado del build C:
+`b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15`.
+Se ejecuta desde `/tmp/tecmo-console-v8/build_c/`, con sus propios manifiestos.
+La [evidencia de ejecución v8](evidence/console_v8_20261129/runtime/README.md)
+identifica las capturas y sus linajes. Los contratos y recibos de componentes
+están en la [auditoría estática](evidence/console_v8_20261129/static/STATIC_AUDIT.md).
+
+### Resultados v8 ya comprobados
+
+| Prueba | Resultado observado y evidencia |
+| --- | --- |
+| Tecmo y título | Tecmo muestra `PRESS START`. El título muestra `PRESS START BUTTON`; `title_prompt_audit.json` identifica el fotograma 131 de `c_title_ready4`, dentro de su parpadeo normal. |
+| Menú de consola | Start abre New Game / Options, con el aviso anterior retirado y sin texto de créditos. Abrir o cancelar el menú no cuenta un inicio. |
+| Opciones y guardado | `c_custom_options4` y `c_saved3`: Hard, 120 sec, V-Goal 60 sec, 5 Kick & SD y CRT `(4,-3)`; Save & Exit termina con éxito y aplica los valores originales derivados. |
+| Arranque en frío con respaldo | `c_cold_restore24` copia únicamente el BKR interno de 32 KiB de `c_saved3`, sin savestate ni archivo SMPC. Recupera configuración `[2,2,1,1,2,2,0,0]`, CRT `(4,-3)`, `load_status=0` y derivados `2/120/60/2`. |
+| CRT, cancelación y Default | `crt_extremes_report.json` comprueba las cuatro esquinas `(±16,±16)`, cancelación de CRT y descarte del borrador de Options. `overwrite_defaults_report.json` comprueba la segunda escritura del mismo archivo con defaults y checksum correcto. |
+| Entrada al campo | `c_field_controls3` muestra el campo y un inicio P1: `starts=[1,0]`, monedas y créditos en cero. `field_crt_report.json` verifica el desplazamiento guardado `(4,-3)` sobre VDP1, NBG y las dos tablas de rotación RBG. |
+| Carteles del attract | NEW POWER! / AFRICA y ON THE WAY / ASIA N.AMERICA mantienen 180 fotogramas a brillo pleno cada uno: 3,003 s a 60000/1001 Hz. Los 112 operandos también coinciden en memoria con el contrato. |
+| Partido completo y regreso | JPN–KOR termina 0–3; después de CONTINUE, `c_return20` registra un retorno y cierre P1/sesión. `c_postmatch_attract5` muestra TRADITION SYSTEM / EUROPE sin Credits; la rama `c_closed_title_start3` vuelve a New Game / Options al pulsar START desde el título visible. No registra otro inicio. |
+
+Las pruebas CRT usan eventos normales de mando y conservan las identidades del
+build y los estados de origen. La comparación del campo se hace contra sus
+sombras originales y ecuaciones de muestreo; no es una comparación de píxeles
+entre dos simulaciones idénticas. Los recibos y capturas están indexados en
+[runtime/README.md](evidence/console_v8_20261129/runtime/README.md).
+
+El kernel tiene **9.136 bytes inicializados** y termina, incluido su estado,
+en `0x06003cbc`, con **68 bytes libres** antes de la ventana privada. El auxiliar
+ocupa 258 bytes en `0x06008a9e..0x06008ba0`; la región residente de consola ocupa
+1.604 bytes en `0x06008e88..0x060094cc`, incluido su estado de 64 bytes en
+`0x06009480`. El overlay inicializado mide **4.996 bytes**, FNV-1a
+`0779bc58`, y su BSS queda dentro de `0x00200000..0x00210000`. Las fronteras del
+kernel y de la ventana ST-V no se amplían. Véanse
+[ARQUITECTURA.md](ARQUITECTURA.md) y el
+[README del módulo](../native_cd_r03/original_boot/console/README.md).
+
+### Cierre de ejecución y siguiente comprobación
+
+La transición directa `c_result3` → `c_return20` conserva las marcas de inicio
+1.710 y pasa de duraciones cero a **19.878 ticks P1 / 19.881 ticks de sesión**.
+Los cierres reconstruidos 21.588/21.591 están dentro de los relojes capturados
+20.778..21.969; son inferencias a partir de las estadísticas y fuentes, no una
+traza oculta de llamadas. La continuación visible a la demostración conserva
+esas duraciones, un único New Game y cero créditos.
+
+La revisión estática y los contratos de host están en `static/` y en
+`runtime/review/`. La suite completa pasa **26 grupos de host**; el índice
+conserva **49 estados distintos, 47 válidos y dos intentos excluidos conocidos**.
+El cierre independiente pasa 321 condiciones sobre siete estados y conserva
+un control negativo por inversión de la transición. El manifiesto y las
+identidades de publicación se registran junto al empaquetado. El siguiente
+contraste fuera del emulador es probar el **BIN C exacto** en Saturn/MODE,
+comprobar el centrado en la pantalla real y la recuperación de opciones tras
+apagar. No se ha validado una partida simultánea completa de dos jugadores
+en v8 ni una nueva sesión completa con sonido activado.
+
+## Historial v7 — espera del título a la selección
 
 El usuario confirma que la entrega anterior ya funciona en su Saturn. La
 asociación con v6 procede de la continuidad de la conversación; no se recibió
@@ -51,7 +114,7 @@ y transiciones muy lentas en Mednafen, con crédito activo y aparente falta de
 respuesta de los demás controles. La evidencia previa de estados alcanzados,
 servicios y sesiones **no establecía usabilidad ni latencia aceptable**. El
 estado de prueba física estaba abierto en ese análisis. La confirmación
-posterior del usuario está registrada en el punto actual de este documento.
+posterior del usuario está registrada en el historial v7 de este documento.
 El análisis y las fuentes están en [INCIDENCIA_CD_Y_ARRANQUE.md](INCIDENCIA_CD_Y_ARRANQUE.md).
 
 El CD síncrono puede retener el planificador original mientras el servicio
@@ -313,7 +376,30 @@ La compensación comprueba la tarea/continuación conocida y la validez de los s
 
 Las verificaciones de `original_boot` están en `native_cd_r03/original_boot/evidence/runNN/independent_validation.json`. `observed.json` conserva los campos decodificados y `run.json` la identidad del disco/BIOS/estado y los argumentos del emulador. Un verificador aprobado acredita su alcance concreto; no convierte una captura parcial en juego completo.
 
-## Configuración nativa actual
+## Configuración nativa actual — v8
+
+```sh
+python3 native_cd_r03/original_boot/build_original.py \
+  --retail-handoff --game-adapters --native-input --native-backup \
+  --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase \
+  --start-edge-latch --action-edge-latch --timing-full \
+  --transient-boot --input-before-intback --console-mode
+```
+
+`--console-mode` exige el perfil completo y define `TWC_CONSOLE_MODE=1`. Los
+mandos digitales mantienen A/B/C/Start y la cruceta; L no produce monedas.
+La operación real de inicio se llama al aceptar New Game, con créditos en cero.
+El informe del kernel mantiene v5/208; el estado de consola tiene ABI 1 y 64
+bytes propios. Los inspectores deben usar el manifiesto del build C ejecutado.
+
+Las preferencias se guardan en `TWC98OPTION` mediante BIOS BUP interna. Ese
+archivo contiene las opciones y X/Y, no las puntuaciones ni estadísticas del
+adaptador ST-V volátil. La receta de arranque en frío con sólo BKR está en
+[RECUPERAR.md](RECUPERAR.md). Omitir el flag conserva la política histórica de
+entrada; para reproducir una imagen anterior completa siguen siendo necesarias
+sus fuentes y manifiestos exactos.
+
+### Configuración histórica B/v7
 
 ```sh
 python3 native_cd_r03/original_boot/build_original.py \

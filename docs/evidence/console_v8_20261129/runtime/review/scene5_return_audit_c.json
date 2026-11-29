@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "scope": "Static return-path and byte-equivalence review against existing field-state memory. No emulation; not evidence that the match has already ended.",
+  "epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "state": "/tmp/tecmo-console-v8/c_field_controls3/emulator_state/mcs/game.fba69f59a54c10c181e5b8b10e98d439.mca",
+  "state_sha256": "2389e22c0f7fa58ff1f4ad59b9bcb583069a2b26f3ea7ad296fe2f248f721a62",
+  "checks": {
+    "game_initializes_return_flag_to_zero_unchanged_in_field_state": true,
+    "game_sets_nonzero_return_flag_unchanged_in_field_state": true,
+    "game_loads_byte_and_restores_original_stack_unchanged_in_field_state": true,
+    "original_zero_result_continuation_unchanged_in_field_state": true,
+    "original_one_result_continuation_unchanged_in_field_state": true,
+    "hook_uses_jsr_then_jmp_without_stack_adjustment": true,
+    "last_attract_continuation_uses_original_function": true,
+    "last_attract_poll_calls_coinless_gateway": true,
+    "compiled_dispatcher_resident_bytes_match_field_state": true,
+    "field_state_identity": true
+  },
+  "all_checks_pass": true,
+  "spans": [
+    {
+      "name": "game_initializes_return_flag_to_zero",
+      "start": "0x6005a88",
+      "end": "0x6005aaa",
+      "original_hex": "2fe6e305d2822fd62fc6ed00d18160d32fb62fa62f962f864f227ff0da7e80fc2230",
+      "runtime_sha256": "95b00f9191ec976ef75dd8b4e96213befb659ccee9d0093081a24d6a49b022e7"
+    },
+    {
+      "name": "game_sets_nonzero_return_flag",
+      "start": "0x60061a8",
+      "end": "0x60061b4",
+      "original_hex": "d15e6212420be41160b380fc",
+      "runtime_sha256": "55adb04bc9e177de1de41e590d5bcdd547b2f1960f121f5f4d35464afe74557f"
+    },
+    {
+      "name": "game_loads_byte_and_restores_original_stack",
+      "start": "0x6006380",
+      "end": "0x6006396",
+      "original_hex": "84fc7f104f2668f669f66af66bf66cf66df6000b6ef6",
+      "runtime_sha256": "ef144ddb8b77cb4340c087368698bbd49ebcf241ba0d5639ce820df4ca8ed55e"
+    },
+    {
+      "name": "original_zero_result_continuation",
+      "start": "0x60057a6",
+      "end": "0x60057b2",
+      "original_hex": "d21c632023388b36a036e401",
+      "runtime_sha256": "58f22b452a498afac319c82d0755bd07711b58bd5fe15003c1282392be4d13aa"
+    },
+    {
+      "name": "original_one_result_continuation",
+      "start": "0x6005878",
+      "end": "0x6005884",
+      "original_hex": "d278420b0009600e88018bd2",
+      "runtime_sha256": "69ebf4505f46bca765d2dbb6929e58f08a0d9285991bebc2127bb60e4edc0804"
+    }
+  ],
+  "dispatch_symbol": {
+    "address": 100698868,
+    "bytes": 156
+  },
+  "reasoning": [
+    "Original controller initializes a local return byte atSP+12 and later returns it throughR0 after restoring its16-byte frame,PR,R8..R14.",
+    "The compiled resident C dispatcher preserves signed-byte comparison==1. It returns06005878 for1; otherwise060057a6. This matches the original unpatched coordinator.",
+    "The scene!=TITLE guard executes before entering original gamecontroller; it is not rerun after the gamecontroller returns with scene5.",
+    "The patched coordinator JSR dispatcher returns to5888, then JMPs the returned continuation. It adds no persistent stack frame.",
+    "On continuation5878, original52da0 runs its presentation and polls the new gateway through52e9c. START sets requested_players/auto_open; original cleanup completes before dispatcher reroutes through title.",
+    "On continuation57a6, original attract sequence resumes. Console eligibility status2 alone cannot start a game; the idle gateway requires a START edge or explicit pending request and UI NewGame.",
+    "UI code has already returned before the original gamecontroller and lowRAM resource replacement. Return destinations and dispatcher remain in highRAM."
+  ],
+  "coverage": [
+    "Existing host dispatch_game_return mutates scene to5 in the modeled game call, tests0x101 signed-byte result1 and0 result, without calling title on return.",
+    "Existing host dispatch_to_title/dispatch_cancel cover input-request reentry and cancellation without664."
+  ],
+  "runtime_pending": "Integrator must observe actual controller exit and attract/title return from the same build."
+}

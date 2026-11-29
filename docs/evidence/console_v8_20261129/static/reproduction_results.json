@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "created_at_utc": "2026-11-29T22:01:03.040665+00:00",
+  "scope": "Static input-byte contracts and copied-script reproducibility; no emulator, hardware, host C tests or full build executed by this recipe.",
+  "passed": true,
+  "inputs": {
+    "epr": {
+      "path": "/tmp/tecmo-user-bug-worktree/intake_r02/recovered/epr20819.24",
+      "bytes": 1048576,
+      "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+    },
+    "bios": {
+      "path": "/workspace/scratch/8b8901005a7e/project_sources/02-mpr-17933-2-.bin",
+      "bytes": 524288,
+      "sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f"
+    }
+  },
+  "scripts": [
+    {
+      "path": "/tmp/tecmo-title-select-worktree/docs/evidence/console_v8_20261129/static/options/audit_game_options.py",
+      "bytes": 10304,
+      "sha256": "eeb1ff91c1bf6590975791920cef84c000dd90cc36f637746cdbc3fa88c23039"
+    },
+    {
+      "path": "/tmp/tecmo-title-select-worktree/docs/evidence/console_v8_20261129/static/flow/audit_flow.py",
+      "bytes": 9961,
+      "sha256": "a843fb16a933048b06cba809272eb872796cd599ae320d457ab5e78ab7163202"
+    },
+    {
+      "path": "/tmp/tecmo-title-select-worktree/docs/evidence/console_v8_20261129/static/storage/audit_bup_table.py",
+      "bytes": 4670,
+      "sha256": "443f59e7f8f23e523e4004c6ea5925922aed0922f55a0bdbbdc000c28f9dace7"
+    },
+    {
+      "path": "/tmp/tecmo-title-select-worktree/docs/evidence/console_v8_20261129/static/crt_attract/analyze_attract.py",
+      "bytes": 5839,
+      "sha256": "159e45f49b7a4c35d982989741b9d3d9f1688f2c2f71035a1b59105cc459e2c2"
+    }
+  ],
+  "audits": [
+    {
+      "name": "options",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/tmp/tecmo-title-select-worktree/docs/evidence/console_v8_20261129/static/options/audit_game_options.py",
+        "--repo",
+        "/tmp/tecmo-title-select-worktree",
+        "--epr",
+        "/tmp/tecmo-user-bug-worktree/intake_r02/recovered/epr20819.24",
+        "--output",
+        "/tmp/tecmo-console-v8-research/docs_reproduction/options.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"passed\": true, \"checks\": 65, \"output\": \"/tmp/tecmo-console-v8-research/docs_reproduction/options.json\", \"defaults\": \"0101010101010000\"}\n",
+      "stderr": ""
+    },
+    {
+      "name": "flow",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/tmp/tecmo-title-select-worktree/docs/evidence/console_v8_20261129/static/flow/audit_flow.py",
+        "--source",
+        "/tmp/tecmo-user-bug-worktree/intake_r02/recovered/epr20819.24",
+        "--output",
+        "/tmp/tecmo-console-v8-research/docs_reproduction/flow.json"
+      ],
+      "exit": 0,
+      "stdout": "{\"passed\": true, \"output\": \"/tmp/tecmo-console-v8-research/docs_reproduction/flow.json\", \"credit_callers\": 19, \"cave_bytes\": 1604, \"poll_literals\": 4}\n",
+      "stderr": ""
+    },
+    {
+      "name": "bup_table",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/tmp/tecmo-title-select-worktree/docs/evidence/console_v8_20261129/static/storage/audit_bup_table.py",
+        "--bios",
+        "/workspace/scratch/8b8901005a7e/project_sources/02-mpr-17933-2-.bin",
+        "--output",
+        "/tmp/tecmo-console-v8-research/docs_reproduction/bup_table.json"
+      ],
+      "exit": 0,
+      "stdout": "{\n  \"schema\": 1,\n  \"passed\": true,\n  \"checks\": {\n    \"BIOS_wrapper_calls_library_with_workspace_in_R4\": true,\n    \"entry_loads_BIOS_vector_address_into_R14\": true,\n    \"entry_literal_is_06000354\": true,\n    \"entry_stores_R4_workspace_as_BIOS_table\": true,\n    \"entry_loads_table_again_and_stores_block_table_at_plus120\": true,\n    \"internal_device_config_is_unit1_partition1\": true\n  },\n  \"bios_sha256\": \"96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f\",\n  \"initializer_rom_address\": 513536,\n  \"compressed_rom_address\": 513632,\n  \"compressed_prefix_end\": 513938,\n  \"expanded_prefix_bytes\": 336,\n  \"expanded_prefix_sha256\": \"beba910ed8d11ef29cbb082f32116b4b712b38eac3ae90c4f00eb8b2e9b27557\",\n  \"table_address_equals_initializer_workspace_argument\": true,\n  \"selected_table_address\": 2179072,\n  \"function_table_bytes\": 44,\n  \"block_access_table_offset_from_workspace\": 120,\n  \"function_entries\": [\n    {\n      \"name\": \"Stat\",\n      \"table_offset\": 12,\n      \"target_offset_from_library\": 1650,\n      \"target_for_selected_placement\": 2164338\n    },\n    {\n      \"name\": \"Write\",\n      \"table_offset\": 16,\n      \"target_offset_from_library\": 2680,\n      \"target_for_selected_placement\": 2165368\n    },\n    {\n      \"name\": \"Read\",\n      \"table_offset\": 20,\n      \"target_offset_from_library\": 4954,\n      \"target_for_selected_placement\": 2167642\n    },\n    {\n      \"name\": \"Dir\",\n      \"table_offset\": 28,\n      \"target_offset_from_library\": 6324,\n      \"target_for_selected_placement\": 2169012\n    },\n    {\n      \"name\": \"Verify\",\n      \"table_offset\": 32,\n      \"target_offset_from_library\": 6860,\n      \"target_for_selected_placement\": 2169548\n    }\n  ],\n  \"scope\": \"Static expansion and instruction/literal validation only. No SH2 or emulator execution; no ROM file emitted.\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "attract",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/tmp/tecmo-title-select-worktree/docs/evidence/console_v8_20261129/static/crt_attract/analyze_attract.py",
+        "--epr",
+        "/tmp/tecmo-user-bug-worktree/intake_r02/recovered/epr20819.24",
+        "--output-dir",
+        "/tmp/tecmo-console-v8-research/docs_reproduction/attract"
+      ],
+      "exit": 0,
+      "stdout": "{\"sha256\": \"01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c\", \"count\": 112, \"scenes\": [{\"scene_index\": 31, \"start\": \"0x6073c41\", \"end\": \"0x6073fa3\", \"opcodes\": 483, \"cartel_waits\": 28}, {\"scene_index\": 32, \"start\": \"0x6073fa3\", \"end\": \"0x607433c\", \"opcodes\": 506, \"cartel_waits\": 28}, {\"scene_index\": 33, \"start\": \"0x607433c\", \"end\": \"0x60746ad\", \"opcodes\": 489, \"cartel_waits\": 28}, {\"scene_index\": 34, \"start\": \"0x60746ad\", \"end\": \"0x6074a3a\", \"opcodes\": 500, \"cartel_waits\": 28}]}\n",
+      "stderr": ""
+    }
+  ],
+  "checks": [
+    {
+      "name": "options_65_EPR_checks",
+      "passed": true
+    },
+    {
+      "name": "BUP_six_static_checks",
+      "passed": true
+    },
+    {
+      "name": "flow_19_credit_callers",
+      "passed": true
+    },
+    {
+      "name": "flow_four_poll_literals",
+      "passed": true
+    },
+    {
+      "name": "flow_matches_historical_credit_cave",
+      "passed": true
+    },
+    {
+      "name": "flow_matches_historical_idle_poll",
+      "passed": true
+    },
+    {
+      "name": "flow_matches_historical_coordinator_hook",
+      "passed": true
+    },
+    {
+      "name": "flow_matches_historical_text_abi",
+      "passed": true
+    },
+    {
+      "name": "attract_112_guarded_waits",
+      "passed": true
+    },
+    {
+      "name": "attract_exact_original_candidate_records",
+      "passed": true
+    },
+    {
+      "name": "attract_exact_original_script_summary",
+      "passed": true
+    },
+    {
+      "name": "SGL_expected_EPR_identity",
+      "passed": true
+    },
+    {
+      "name": "SGL_bytes_06054110",
+      "passed": true
+    },
+    {
+      "name": "SGL_bytes_0605d918",
+      "passed": true
+    },
+    {
+      "name": "SGL_bytes_060628bc",
+      "passed": true
+    },
+    {
+      "name": "SGL_bytes_06062a94",
+      "passed": true
+    },
+    {
+      "name": "SGL_bytes_06062aa0",
+      "passed": true
+    },
+    {
+      "name": "SGL_bytes_0605417a",
+      "passed": true
+    },
+    {
+      "name": "SGL_bytes_06054186",
+      "passed": true
+    },
+    {
+      "name": "CRT_expected_EPR_identity",
+      "passed": true
+    },
+    {
+      "name": "CRT_bytes_vdp2_publish_gate",
+      "passed": true
+    },
+    {
+      "name": "CRT_bytes_rotation_copy",
+      "passed": true
+    },
+    {
+      "name": "CRT_bytes_dma_completion",
+      "passed": true
+    },
+    {
+      "name": "CRT_bytes_vdp1_first_window_publish",
+      "passed": true
+    },
+    {
+      "name": "CRT_bytes_vdp1_window_literal_pools",
+      "passed": true
+    },
+    {
+      "name": "CRT_bytes_vdp1_window_setter",
+      "passed": true
+    },
+    {
+      "name": "CRT_bytes_original_vblank610",
+      "passed": true
+    },
+    {
+      "name": "CRT_bytes_attract_selector",
+      "passed": true
+    },
+    {
+      "name": "CRT_bytes_attract_cycle",
+      "passed": true
+    },
+    {
+      "name": "CRT_bytes_fade_update",
+      "passed": true
+    }
+  ],
+  "counts": {
+    "options_EPR": 65,
+    "BUP_static": 6,
+    "SGL_byte_spans": 7,
+    "CRT_byte_spans": 10,
+    "attract_operands": 112,
+    "recipe_checks": 30
+  }
+}

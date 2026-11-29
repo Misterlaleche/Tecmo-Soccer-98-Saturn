@@ -1,0 +1,24 @@
+{
+  "compile_command": [
+    "cc",
+    "-std=c99",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Wshadow",
+    "-Werror",
+    "-DTWC_CONSOLE_STORAGE_HOST_TEST",
+    "-DTWC_CONSOLE_STORAGE_WAIT_LIMIT=32",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/test_console_storage.c",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/console_storage.c",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/console_settings.c",
+    "-o",
+    "/tmp/tecmo-console-v8-research/storage/storage_work_table_red"
+  ],
+  "compile_exit": 0,
+  "run_exit": -6,
+  "stdout": "",
+  "stderr": "valid_load_and_layouts:210: twc_console_storage_load(&p) == 0\nabsent_and_bad_loads_keep_destination:222: twc_console_storage_load(&p) == TWC_CONSOLE_STORAGE_MISSING\ndirectory_checks_precede_reads_and_writes:243: twc_console_storage_load(&p) == TWC_CONSOLE_STORAGE_BAD_DIRECTORY\ncreate_and_overwrite_own_file:272: twc_console_storage_save(&p) == 0\nforeign_or_corrupt_existing_data_is_not_replaced:291: twc_console_storage_save(&p) == TWC_CONSOLE_STORAGE_BAD_PACKET\ndriver_errors_never_become_success:306: twc_console_storage_load(&p) == -0x7200 - statuses[i]\nverify_requires_actual_saved_bytes:325: twc_console_storage_save(&p) == TWC_CONSOLE_STORAGE_VERIFY_MISMATCH\nstorage_work_table_red: /tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/test_console_storage.c:86: read32: Assertion `address >= 0x00214000u && address < 0x0021402cu' failed.\n",
+  "test_sha256": "453dee946db518a802033162df181accdaa837181458a853c0289ddde4e722c6",
+  "source_sha256": "e5ee0e2820b49ff7334164c09dc9858b5512c06faf7f714e015bd13e03b2835c"
+}

@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "checks": [
+    {
+      "runtime_address": "06054110",
+      "epr_offset": "54110",
+      "bytes": "dc2be5004c0be40b",
+      "meaning": "original startup calls command dispatcher with index11 RESEN and wait0"
+    },
+    {
+      "runtime_address": "0605d918",
+      "epr_offset": "5d918",
+      "bytes": "190000031a000003",
+      "meaning": "command table indices11/12 are reset enable19 / disable1a"
+    },
+    {
+      "runtime_address": "060628bc",
+      "epr_offset": "628bc",
+      "bytes": "d275d3786020720223007304",
+      "meaning": "SMPC status consumer reads OREG0 and stores it in SGL status cache"
+    },
+    {
+      "runtime_address": "06062a94",
+      "epr_offset": "62a94",
+      "bytes": "20100021",
+      "meaning": "status consumer OREG0 literal"
+    },
+    {
+      "runtime_address": "06062aa0",
+      "epr_offset": "62aa0",
+      "bytes": "0605e158",
+      "meaning": "SGL status cache literal"
+    },
+    {
+      "runtime_address": "0605417a",
+      "epr_offset": "5417a",
+      "bytes": "e5004c0be40d",
+      "meaning": "startup requests system status via dispatcher index13"
+    },
+    {
+      "runtime_address": "06054186",
+      "epr_offset": "54186",
+      "bytes": "e5004c0be40e",
+      "meaning": "startup later requests peripherals via index14"
+    }
+  ],
+  "scope": "Static source evidence; no hardware or emulator execution. Storage does not call or patch these SGL functions.",
+  "smcp_storage_protocol": "Wait SF0/PDE0 with caller IRQ state intact; mask/recheck; issue1/0/F0 INTBACK status; SF0+OREG31=10; readOREG0bit6; restoreIRQ; disable reset; BUP work; enable only if originally enabled.",
+  "primary_sources": {
+    "bup_api": "https://docs.exodusemulator.com/Archives/SSDDV25/segahtml/prgg/sysg/bkup/hon/p02_11.htm",
+    "work8312": "https://docs.exodusemulator.com/Archives/SSDDV25/segahtml/info/hon/stn52.htm",
+    "reset_requirement": "https://www.infochunk.com/saturn/segahtml_en/prgg/sysg/bkup/hon/p01_10.htm",
+    "smcp_issue": "https://www.infochunk.com/saturn/segahtml_en/hard/smpc/hon/p02_20.htm",
+    "smcp_status": "https://www.infochunk.com/saturn/segahtml_en/hard/smpc/hon/p02_40.htm",
+    "bup_capacity": "https://docs.exodusemulator.com/Archives/SSDDV25/segahtml/faq/prog/p05_10.htm"
+  }
+}

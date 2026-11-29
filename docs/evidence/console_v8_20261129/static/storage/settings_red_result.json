@@ -1,0 +1,18 @@
+{
+  "compile_command": [
+    "cc",
+    "-std=c99",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/test_console_settings.c",
+    "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/console/console_settings.c",
+    "-o",
+    "/tmp/tecmo-console-v8-research/storage/settings_red"
+  ],
+  "compile_exit": 0,
+  "run_exit": 1,
+  "stdout": "console settings: 103 checks, 1/4 cases passed\n",
+  "stderr": "defaults_and_known_packet:32: memcmp(p.config, golden + 8, 8) == 0 && p.x == 0 && p.y == 0\nall_field_ranges:50: twc_console_preferences_valid(&p) == (int)(value < limits[field])\nencode_boundaries_and_invalid_input:118: b.packet[6] == 0xf0 && b.packet[7] == 0x10\n"
+}

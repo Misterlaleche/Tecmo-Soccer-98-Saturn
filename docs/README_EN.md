@@ -1,8 +1,107 @@
 # Tecmo World Cup '98: ST-V to Sega Saturn
 
-## Current rebuilt v5 candidate
+This is an in-progress port of **Tecmo World Cup '98 from Sega ST-V to Sega
+Saturn**, targeting CD loading and CD drive replacements such as MODE. It runs
+the original SH-2 game program with verified adaptations for Saturn hardware.
 
-A/B/C/START edge retention is integrated. The current rebuilt BIN is
+## Current status — v8 console menu without coins
+
+V8 adds **New Game / Options**, starts games without coins, and removes the
+credit display and the L-button coin action. Tecmo shows **PRESS START**; the
+title retains **PRESS START BUTTON** until Start opens the menu. The build also
+retains v7's title-to-team-selection loading optimization.
+
+The current implementation has been tested in **Mednafen**. The user confirmed
+that an earlier release worked on their Saturn; that report does not establish
+physical compatibility of v8. This image still needs its own hardware test.
+This build completed JPN–KOR 0–3, player/session closure and a visible return
+to TRADITION SYSTEM / EUROPE. START from the subsequent title opens the menu
+again while retaining one game start and zero coins or credits.
+
+| Verified v8 identity | Value |
+| --- | --- |
+| Build | C, frozen with its own manifests and captures |
+| BIN SHA-256 | `b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15` |
+| Kernel | 9,136 initialized bytes; resident end `0x06003cbc`, 68 bytes free |
+| UI module | 4,996 initialized bytes; FNV-1a `0779bc58` |
+
+[V8 runtime evidence](evidence/console_v8_20261129/runtime/README.md) ·
+[Current status and remaining work](ESTADO.md) ·
+[Console module guide](../native_cd_r03/original_boot/console/README.md) ·
+[Spanish overview](../README.md)
+
+### Controls and settings
+
+| Screen | D-pad | A / Start | B |
+| --- | --- | --- | --- |
+| New Game / Options | Up/down selects | Opens the selected item | Returns to the title prompt |
+| Options | Up/down selects a row; left/right changes its value | Advances a value or runs the selected action | Discards the draft |
+| CRT Adjust | Moves the image horizontally and vertically | Accepts the position into the Options draft | Restores the position present when CRT Adjust was entered |
+
+Release the button used to open the menu before confirming New Game. Opening
+or cancelling the menu does not record a game start. Pressing Start during
+attract lets the current scene finish its normal cleanup, then opens the menu
+at the title.
+
+Options contains **Difficulty**, **Play Time**, **Extra Time / V-Goal**,
+**Penalty Shootout**, **CRT Adjust**, **Default**, and **Save & Exit**. The values
+come from the original program: Easy/Normal/Hard/Very Hard, 60/90/120/150 seconds,
+V-Goal Off/30/60, and penalties Off/Sudden Death/5 Kick & SD. CRT provides a frame
+and center reference, with −16..+16 logical steps on each axis.
+
+Changes remain a draft until **Save & Exit** writes and verifies `TWC98OPTION`
+in Saturn's internal backup memory, then applies the settings. **Default**
+restores the draft's original options and centered image. B from Options
+discards the draft and restores the applied position. Failed saves remain
+visible as errors. The file stores configuration and CRT position; the arcade
+adapter's score and statistics storage remains volatile.
+
+### V8 observations completed so far
+
+The recorded build shows both prompts and the console menu, edits
+Hard / 120 sec / V-Goal 60 sec / 5 Kick & SD with CRT `(4,-3)`, and completes
+Save & Exit. A separate cold boot, `c_cold_restore24`, restores those values
+from only the internal BKR file, without copying a savestate. Tests also cover
+the four CRT corners, cancellation, and replacing the existing settings file
+with Default values. `c_field_controls3` shows the pitch, one P1 start, and
+zero coin/credit counters; its CRT checks include VDP1, NBG, and pitch RBG
+parameters.
+
+Actual emulator video measures two representative attract cards,
+**NEW POWER! / AFRICA** and **ON THE WAY / ASIA N.AMERICA**, at **180 frames of
+full brightness: 3.003 seconds at 59.94 Hz**. Their script waits change from 10
+to 184 periods, including four fade-in periods. The guarded patch covers 112
+cards; this timing measurement covers those two and excludes loading and both
+fades. It is not a physical Saturn timing result. The
+[runtime index](evidence/console_v8_20261129/runtime/README.md) records the
+captures, methods, and limits.
+
+### V7 loading improvement retained
+
+V8 keeps v7's batches of up to 96 CD sectors and directory lookup hints. The
+controlled **v7** comparison reduced title-to-selection loading from **972 to
+794 native periods**, approximately **16.2 to 13.2 seconds at 60 Hz**, an 18.3%
+reduction with the same eleven files and contents. Loading remains synchronous.
+Those figures belong to the v7 experiment, rather than a new measurement of
+v8 or physical hardware. See the
+[v7 loading report](OPTIMIZACION_CARGA_SELECCION.md) and
+[historical release identities](evidence/title_selection_20261129/release_artifacts.json).
+
+### Current engineering focus
+
+Preserve the completed v8 match cycle, preferences and CRT evidence with the
+exact frozen disc. Final host/source checks and package identities are recorded
+with the release. The next external check is the same BIN on physical Saturn:
+image centering and preference recovery after powering off. Full simultaneous
+two-player coverage and a new complete sound-enabled run remain separate tests.
+
+## Historical rebuilt v5 candidate
+
+The following sections preserve the results and open issues of their own
+checkpoints. Their physical-test status, credit behavior, and volatile settings
+describe those older images, not the current v8 implementation.
+
+A/B/C/START edge retention was integrated in v5. Its rebuilt BIN is
 `c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f`.
 KERNEL, TRANSFER and PROGRAM exactly match the first v5 payloads, while the
 complete disc has a new identity. The initialized kernel is 9,096 bytes,
@@ -21,9 +120,9 @@ The source checkpoint is published on `checkpoint/action-edge-v5-20261129`
 at `1f466b1fed141b023e6e90802c8b564736d49f1c`, with the same tree as local
 commit `866f81b5da304bb39b11beee129f9a283fdcc399`. See [the identities,
 evidence and limits](RETENCION_ACCIONES.md). Physical Saturn/MODE execution
-remains untested.
+was untested at that checkpoint.
 
-### Rebuild and new verification
+### Historical v5 rebuild and verification
 
 The new 180-second `run50_fresh` execution accepts one coin and one P1 START,
 leaving zero credits. Its completed JSON reports pass 13 resident checks,
@@ -54,7 +153,7 @@ lost. These remain historical observations, without a claimed 30-check
 verification report. No pass/shot label or distance estimate is assigned;
 the keeper path read held input and did not itself test CD edge retention.
 
-### Rebuilt match and closure
+### Historical v5 rebuilt match and closure
 
 The new `run42_match_video` shows Japan–Korea at 0–0 with 78 on the clock.
 The direct `run46_match_right` → `run48_match_end` continuation passes
@@ -67,12 +166,12 @@ This inconclusive attribution is distinct from the passing A/B/C CD tests.
 
 The final `run53_visible_video` shows **ENGLAND / SUPER COUNTER PASS / CREDIT0** after the close:179 reads,174 RTC rebases,active phase and no recorded error. The black intermediate frames coincide with original fades and loading; a separate visible capture establishes that the scene progresses. A temporary fade reader with wrong offsets/width is explicitly marked invalid and is not visibility evidence. The [32-capture index](evidence/action_v5_rebuilt_run_index.json) pins each state and medium to this disc.
 
-## Earlier v4 checkpoint: full cycle and audio
+## Historical v4 checkpoint — full cycle and audio
 
 
 This is an in-progress native Sega Saturn port targeting CD loading and CD drive replacements such as MODE. It runs original SH-2 game code and replaces verified cartridge and arcade dependencies with bounded native services.
 
-**The original engine now completes the observed cycle from a fresh boot through a match and back to the demonstration scene.** The new `run26` boot accepts a coin and START, then confirms Brazil with A before the timeout. `run28_video` shows Brazil–Korea at 0–0 with 77 on the match clock; `run30_video` shows the 0–1 result. In `run32` the engine remains active, with 118 completed reads, 113 qualified RTC rebases, all 9,060 initialized kernel bytes intact, and no recorded error or trap. A later verified `run33_video` shows the demonstration pitch with **INSERT COIN(S), CREDIT 0**, 138 completed reads and 133 RTC rebases; closing statistics remain intact.
+**The v4 checkpoint completed the observed cycle from a fresh boot through a match and back to the demonstration scene.** Its `run26` boot accepts a coin and START, then confirms Brazil with A before the timeout. `run28_video` shows Brazil–Korea at 0–0 with 77 on the match clock; `run30_video` shows the 0–1 result. In `run32` the engine remains active, with 118 completed reads, 113 qualified RTC rebases, all 9,060 initialized kernel bytes intact, and no recorded error or trap. A later verified `run33_video` shows the demonstration pitch with **INSERT COIN(S), CREDIT 0**, 138 completed reads and 133 RTC rebases; closing statistics remain intact.
 
 The previous image had deliberately stopped at `0x688/0x20` after its Japan–Scotland match. The new image integrates selectors `00/01/10/11/20/21`. To fit them, a 452-byte initialization body moves into the checked temporary TRANSFER page, leaving a 12-byte resident entry stub. TRANSFER is now 536 bytes, including the unchanged 84-byte transition. This reclaims 440 resident bytes; the complete profile ends at `0x06003c60` and leaves 160 bytes before the unchanged private window. A single ELF supplies separately checked resident and temporary exports.
 
@@ -82,7 +181,7 @@ The final integrated image passed 26 independent build checks and a separate 128
 
 Earlier work independently verified P1 direction and one original action in the Japan–Scotland match. A checked 60-byte VBlank reorder samples before SGL queues INTBACK, preserving the busy guard, both branches, FRT wait and later callback. The fresh `run16` recorded 9,631 successful samples in 9,631 interrupts with zero busy results. START retention also remains active. See [the detailed historical controller and match evidence](CONTROLES_Y_PARTIDO.md).
 
-That v4 executable uses report version4/208 and retains START only. A/B/C/START retention was not integrated in that historical image, so it could miss a complete A/B/C press during synchronous CD loading. The current v5 candidate includes the action latch. Backup scores/configuration remain volatile. No physical Saturn/MODE test, full two-player coverage, or complete game-mode certification is claimed.
+That v4 executable uses report version4/208 and retains START only. A/B/C/START retention was not integrated in that historical image, so it could miss a complete A/B/C press during synchronous CD loading. The later v5 candidate includes the action latch. Backup scores/configuration were volatile in those profiles. No physical Saturn/MODE test, full two-player coverage, or complete game-mode certification is claimed for that historical evidence.
 
 ## Reproducibility
 
@@ -94,12 +193,12 @@ Run the source and host checks with Python 3.10+ and a host C compiler:
 python3 tools/check_sources.py
 ```
 
-See [the recovery guide](RECUPERAR.md) for exact preparation and build commands. `tools/prepare_local.py` verifies all five World Cup chips before writing or decoding anything; the World Soccer program variant is not substituted. The current profile uses `--action-edge-latch --start-edge-latch --transient-boot --timing-full` with the existing RTC and input-order flags. The old `--timing-begin` profile remains available and was checked for binary compatibility. Captures must match their exact disc and receipt; matching payload hashes alone does not turn an old state into evidence for a rebuilt disc.
+See [the recovery guide](RECUPERAR.md) for exact preparation and build commands. `tools/prepare_local.py` verifies all five World Cup chips before writing or decoding anything; the World Soccer program variant is not substituted. The v8 profile adds `--console-mode` to the full native profile, including `--action-edge-latch --start-edge-latch --transient-boot --timing-full`, RTC, and input-order flags. `--backup-from` tests a cold boot with only the source run's internal BKR; `--resume-run` resumes a savestate and is a different operation. The old `--timing-begin` profile and its earlier binary-compatibility checks remain historical. Captures must match their exact disc and receipt; matching payload hashes alone does not turn an old state into evidence for a rebuilt disc.
 
 Current source directories mirror the original workspace so existing relative build paths continue to work. Recorded absolute paths in historical evidence identify the original execution and are not prerequisites for a new checkout. New reports are written with the new checkout paths.
 
-## Current engineering focus
+## Historical v5 engineering follow-up
 
-Archive the rebuilt disc together with its new states, receipts and videos, including the repeated CD-action checks, and preserve the passing new P1/session close checks. Preserve the older compact reports as historical evidence with their original identities. Test P2, continue/repeated sessions, action coverage and complete sound-enabled execution before broadening claims. Extend the coverage of the integrated action latch with its explicit event-coalescing and context limitations. Keep the retail BIOS, program layout, private ST-V window, call conventions and memory bounds intact; unimplemented or invalid operations still terminate through a recorded trap.
+The follow-up at the v5 checkpoint was to archive the rebuilt disc together with its new states, receipts and videos, including the repeated CD-action checks, and preserve the passing P1/session close checks. The older compact reports retain their original identities. P2, continue/repeated sessions, action coverage and complete sound-enabled execution were separate tasks. The action latch retained explicit event-coalescing and context limitations. The retail BIOS, program layout, private ST-V window, call conventions and memory bounds remain fixed; unimplemented or invalid operations still terminate through a recorded trap.
 
 Read [current status](ESTADO.md), [temporary boot, closing times and audio](CIERRE_Y_AUDIO.md), [memory architecture](ARQUITECTURA.md), and [third-party provenance](../THIRD_PARTY.md) before changing the resident bridge.

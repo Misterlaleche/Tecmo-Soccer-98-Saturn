@@ -1,0 +1,95 @@
+TECMO WORLD CUP '98 — V8 CONSOLA — SATURN / MODE / CD
+29 de noviembre de 2026
+
+Esta imagen adapta a consola el programa World Cup '98 de ST-V y conserva
+la optimización de carga de la entrega v7.
+
+INSTALACIÓN EN MODE
+
+Extrae la carpeta Tecmo_World_Cup_98_V8. Mantén game.bin y game.cue juntos,
+con esos nombres. Copia la carpeta al almacenamiento de MODE y selecciona
+la imagen correspondiente. No se necesita un cartucho de ampliación RAM.
+
+SHA-256 de game.bin:
+b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15
+
+FLUJO DE CONSOLA
+
+La presentación de Tecmo muestra PRESS START. El título conserva el mensaje
+intermitente PRESS START BUTTON. START abre New Game / Options y retira ese
+mensaje. Entrar en el menú no inicia una partida: New Game es la confirmación
+que lleva a seleccionar equipo. B permite volver desde el menú.
+
+Las monedas y los créditos están desactivados. El antiguo botón de moneda
+(L) ya no añade créditos. El rótulo Credits desaparece del partido. START
+sigue disponible para la entrada del segundo jugador en el flujo original.
+
+OPTIONS / GAME TEST MODE
+
+Arriba/abajo: elegir una fila.
+Izquierda/derecha: cambiar su valor.
+A o START: seleccionar/confirmar.
+B: cancelar y volver.
+
+Difficulty: Easy / Normal / Hard / Very Hard.
+Play Time: 60 / 90 / 120 / 150 segundos.
+Extra Time / V-Goal: Off / 30 / 60 segundos.
+Penalty Shootout: Off / Sudden Death / 5 Kick & SD.
+CRT Adjust: abrir la pantalla de centrado.
+Default: recuperar los valores originales en el borrador del menú.
+Save & Exit: guardar y aplicar los cambios, y volver al menú del título.
+
+Valores originales: Normal, 90 segundos, 30 segundos, Sudden Death, CRT 0/0.
+
+CRT ADJUST
+
+La pantalla incluye un marco, una cruz central y los valores horizontal y
+vertical. La cruceta desplaza la imagen; mantener una dirección repite el
+ajuste. El rango de cada eje es -16 a +16 pasos.
+
+A o START acepta el centrado dentro del borrador de Options. B restaura el
+centrado que había al entrar en CRT Adjust. Para conservar el resultado al
+apagar, vuelve a Options y usa Save & Exit. B desde Options descarta todo
+el borrador y restaura los valores aplicados anteriormente.
+
+El ajuste desplaza sprites, textos, fondos y campo de juego. El recorte en
+el borde físico de la pantalla se mantiene: un desplazamiento grande puede
+ocultar parte del marco. Ajusta mirando tu propia pantalla.
+
+GUARDADO
+
+Las preferencias se guardan en la memoria interna de Saturn, en el archivo
+TWC98OPTION, y se recuperan al arrancar. Save & Exit confirma Settings saved
+solo después de escribir y verificar los datos. Si aparece un error de
+guardado, el menú conserva el borrador para que puedas corregirlo o cancelar.
+Esta función guarda opciones y centrado; no es un guardado de la partida.
+
+DEMOSTRACIÓN
+
+Los carteles del attract tienen ahora una pausa de unos tres segundos a
+brillo pleno, además de sus fundidos, a la frecuencia NTSC probada. Dos
+carteles se midieron en vídeo: 180 fotogramas cada uno (3,003 segundos).
+START durante el attract vuelve al título y abre New Game / Options.
+
+ALCANCE DE LA ENTREGA
+
+La evidencia de esta imagen procede de Mednafen 1.32.1 con la BIOS aportada
+y sin cartucho RAM. Incluye navegación, guardado y restauración tras arranque
+nuevo, CRT y un partido completo JPN-KOR: resultado 0-3, cierre y regreso
+visible a la demostración. También se comprobó que START vuelve a abrir
+New Game / Options desde el título posterior sin iniciar otra partida.
+
+La confirmación anterior de funcionamiento en Saturn física pertenece a una
+entrega anterior. V8 necesita su propia comprobación en la consola, sobre
+todo del centrado y del guardado después de apagar.
+
+La carga de recursos sigue siendo síncrona: v8 conserva la mejora de v7,
+pero la transición a la selección de equipos todavía tiene una espera.
+
+FUENTES Y EVIDENCIA
+
+https://github.com/Misterlaleche/Tecmo-Soccer-98-Saturn
+Documentación: docs/ESTADO.md y docs/evidence/console_v8_20261129/runtime/.
+El respaldo separado conserva el disco exacto, fuentes, estados, vídeos,
+entradas de mando y verificaciones. No reanudes un estado de otra versión
+con este disco.

@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": {
+    "BIOS_wrapper_calls_library_with_workspace_in_R4": true,
+    "entry_loads_BIOS_vector_address_into_R14": true,
+    "entry_literal_is_06000354": true,
+    "entry_stores_R4_workspace_as_BIOS_table": true,
+    "entry_loads_table_again_and_stores_block_table_at_plus120": true,
+    "internal_device_config_is_unit1_partition1": true
+  },
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "initializer_rom_address": 513536,
+  "compressed_rom_address": 513632,
+  "compressed_prefix_end": 513938,
+  "expanded_prefix_bytes": 336,
+  "expanded_prefix_sha256": "beba910ed8d11ef29cbb082f32116b4b712b38eac3ae90c4f00eb8b2e9b27557",
+  "table_address_equals_initializer_workspace_argument": true,
+  "selected_table_address": 2179072,
+  "function_table_bytes": 44,
+  "block_access_table_offset_from_workspace": 120,
+  "function_entries": [
+    {
+      "name": "Stat",
+      "table_offset": 12,
+      "target_offset_from_library": 1650,
+      "target_for_selected_placement": 2164338
+    },
+    {
+      "name": "Write",
+      "table_offset": 16,
+      "target_offset_from_library": 2680,
+      "target_for_selected_placement": 2165368
+    },
+    {
+      "name": "Read",
+      "table_offset": 20,
+      "target_offset_from_library": 4954,
+      "target_for_selected_placement": 2167642
+    },
+    {
+      "name": "Dir",
+      "table_offset": 28,
+      "target_offset_from_library": 6324,
+      "target_for_selected_placement": 2169012
+    },
+    {
+      "name": "Verify",
+      "table_offset": 32,
+      "target_offset_from_library": 6860,
+      "target_for_selected_placement": 2169548
+    }
+  ],
+  "scope": "Static expansion and instruction/literal validation only. No SH2 or emulator execution; no ROM file emitted."
+}

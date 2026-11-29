@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "scope": "Independent read-only integration review. No emulator execution or production mutations by reviewer. Static checks and parent-generated cold state only; this is not a gameplay or hardware completion verdict.",
+  "build": "build_c",
+  "disc_bin_sha256": "b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15",
+  "reviewed_snapshot_sha256": "da75182669728db7d97af199c6df672bd0fa5a493c8925312da70a29648411b4",
+  "kernel_elf_sha256": "9c12f06b0beb469a39d7909f22b1b506ff6267c105ed4e4d48fcf61e9245ca9d",
+  "overlay_sha256": "cf28baf0206db92d743360baac6c450e3a3f5459f007523ce3a5480b5f112d24",
+  "checks": {
+    "fixed_kernel_origin": true,
+    "kernel_before_private_window": true,
+    "aux_before_original_shared_literals": true,
+    "resident_code_before_state": true,
+    "state_fixed_address": true,
+    "resident_preserves_following_original_function": true,
+    "crt_buffers_exact_64_bytes": true,
+    "overlay_bss_within_64k": true,
+    "overlay_entry_fixed": true,
+    "cold_state_uses_frozen_manifest": true,
+    "cold_state_blob_identity": true,
+    "cold_missing_file_expected": true,
+    "cold_no_recorded_trap": true
+  },
+  "all_recorded_checks_pass": true,
+  "memory": {
+    "kernel_end": "0x6003cbc",
+    "kernel_free_bytes": 68,
+    "console_code_end": "0x6009474",
+    "console_free_before_state": 12,
+    "aux_code_end": "0x6008b90",
+    "aux_free_before_literals": 0,
+    "overlay_initialized_bytes": 4996,
+    "overlay_bss_bytes": 148,
+    "overlay_end": "0x201418"
+  },
+  "fixed_blocker": {
+    "location": "console/console_storage.c:153-171 (snapshot C)",
+    "finding": "BIOS function table belongs to WORK at00214000, not LIB at00210000. The earlier LIB-range guard rejected valid initialization with-0x7103.",
+    "minimal_correction": "Require the physical table base equal WORK; continue bounding each callable entry within LIB.",
+    "static_evidence": "bup_table_audit.json",
+    "host_evidence": "storage_work_table_green_result.json:11/11 cases,142 checks",
+    "runtime_evidence": "/tmp/tecmo-console-v8/c_cold24/observations.json",
+    "runtime_result": "load_status1 MISSING, expected before first save; defaults active; no recorded trap."
+  },
+  "reviewed_invariants": [
+    "Overlay exact byte count and FNV checked after pre-copy64KiB capacity bound; initialized data and BSS remain below BIOS driver reservation.",
+    "UI returns to resident gateway before664/New Game and subsequent original game file loads overwrite transient lowRAM.",
+    "VDP1 hook saves PR,R3,R4,R5,MACH,MACL; compilerABI preserves R8..R14; resumes with replayed R4-4 and original R6/R7 values.",
+    "CRT reads uncached shared state/shadows and derives offsets from fresh original values; offsets do not accumulate.",
+    "CRT commands buffers reside in fixed resident region and retain physical system clipping; second-window DMA sources are redirected.",
+    "Storage only names its own internal-memory file; validates exact directory name/size before unbounded BIOS Read; verifies written bytes by BIOS verify plus actual readback.",
+    "SMPC transaction queries fresh status, double-checks idle after IRQ masking, restores previous reset-enabled state, restores original BIOS table pointer.",
+    "Options preview cancels back to applied CRT values; persistence/apply occur only after successful storage transaction.",
+    "Coin inputs and logical credit counters are disabled separately from start eligibility; opening/cancelling the menu does not call664."
+  ],
+  "runtime_still_to_review": [
+    "CRT extremes and cancel/accept on menu then real selection/campo; confirm sprite/background alignment and restore from Options background.",
+    "Actual game start and return; P2join path if tested; no credits text or coin-triggered operation.",
+    "Attract full-bright card duration under scheduler timing; code has112 guarded wait edits but hardware timing still not measured."
+  ],
+  "physical_limits": [
+    "Saturn physical v8 not tested by this reviewer.",
+    "CRT line-scroll transform covers audited original SCRCTL0202, not unobserved modes or active line windows.",
+    "Newly exposed NBG edges can reveal adjacent original map cells; no new clipping window was reserved.",
+    "Kernel/cave space is nearly exhausted; future source/compiler changes must retain map assertions and byte contracts."
+  ],
+  "additional_visual_evidence": {
+    "title_prompt": "/tmp/tecmo-console-v8-research/storage/title_blink_c/title_prompt_audit.json",
+    "menu_layout": {
+      "frame": "/tmp/tecmo-console-v8/c_menu3/frame.png",
+      "observation": "New Game/Options sit above copyright; no text overlap."
+    }
+  },
+  "persistence_evidence": {
+    "save_state": "/tmp/tecmo-console-v8-research/storage/backup_ram_state_audit_c.json",
+    "cold_boot": "/tmp/tecmo-console-v8-research/storage/cold_persistence_audit_c.json",
+    "checks_passed": 16,
+    "checks_total": 16,
+    "runtime_result": "Custom settings and CRT saved to actual BackupRAM, then restored by a cold boot with no MCA/config copied."
+  },
+  "field_start_evidence": {
+    "observations": "/tmp/tecmo-console-v8/c_field_controls3/observations.json",
+    "observations_sha256": "6bbc07ea0a298ca92425d643448a5422a9b240c78b00d61ae461e301582cacbb",
+    "frame": "/tmp/tecmo-console-v8/c_field_controls3/frame.png",
+    "console_new_games": 1,
+    "selected_players": 1,
+    "scene": 5,
+    "starts": [
+      1,
+      0
+    ],
+    "coins": [
+      0,
+      0
+    ],
+    "coins_processed": 0,
+    "credits_awarded": 0,
+    "credits": 0,
+    "remainder": 0,
+    "report_error": 0,
+    "visual_observation": "Field and JPN/KOR HUD visible with120 and no Credits text; lower prompt PRESS START BUTTON. This is field entry, not proof of full match/return."
+  },
+  "final_host_review": {
+    "report": "/tmp/tecmo-console-v8-research/storage/FINAL_REVIEW.md",
+    "host_receipt": "/tmp/tecmo-console-v8-research/storage/final_host/results.json",
+    "all_groups_pass": true,
+    "groups": 12,
+    "all_available_build_c_sources_match": true,
+    "scene_return_receipt": "/tmp/tecmo-console-v8-research/storage/scene5_return_audit_c.json",
+    "scene_return_static_checks_passed": 10,
+    "scene_return_static_checks_total": 10,
+    "no_new_static_or_host_blockers": true,
+    "actual_match_return_observed_by_this_review": false
+  },
+  "crt_field_review_reference": {
+    "report": "/tmp/tecmo-console-v8/crt_validation/field_crt_report.json",
+    "reviewed_report_all_checks_pass": true,
+    "offset": [
+      4,
+      -3
+    ],
+    "evidence_owner": "crt_attract_trace",
+    "scope": "Existing parent-generated field state, agent CRT analysis; one offset; emulator only."
+  }
+}

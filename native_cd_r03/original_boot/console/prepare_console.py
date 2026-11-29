@@ -1,0 +1,135 @@
+"""Guarded adaptations of the original console flow and text-card timing."""
+from pathlib import Path
+import hashlib
+import json
+import struct
+
+HERE = Path(__file__).resolve().parent
+SOURCE_SHA = "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+BASE = 0x06000000
+START, END = 0x4000, 0xfc000
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def patch_console(program, epr, symbols, resident, auxiliary):
+    if len(epr) != 1048576 or sha(epr) != SOURCE_SHA:
+        raise ValueError("Console patches require the verified World Cup98 source")
+    if len(program) != END-START:
+        raise ValueError("Console program extent differs from the initialized image")
+    if len(resident) != 0x644 or resident[:4] != bytes.fromhex("000b0009"):
+        raise ValueError("Console resident export must cover the credit cave and retain its RTS")
+    if any(resident[0x5f8:]):
+        raise ValueError("Console persistent state must start explicitly zeroed")
+    if (len(auxiliary) != 0x102 or auxiliary[:2] != b"\x00\x09" or
+            auxiliary[0xf2:0xfe] != bytes.fromhex("06003d3c06003d4406004a6c")):
+        raise ValueError("Console auxiliary export must preserve the relocated shared literals")
+    flow = json.loads((HERE / "contracts/flow.json").read_text())
+    attract = json.loads((HERE / "contracts/attract.json").read_text())
+    poll_region = json.loads((HERE / "contracts/poll_region.json").read_text())
+    if flow["source_sha256"] != SOURCE_SHA or attract["epr_sha256"] != SOURCE_SHA:
+        raise ValueError("Console research contract uses a different source")
+    output, patches = bytearray(program), []
+
+    def edit(offset, before, after, kind, prepared_before=None, **evidence):
+        if (len(before) != len(after) or not START <= offset < offset+len(after) <= END or
+                epr[offset:offset+len(before)] != before or
+                output[offset-START:offset-START+len(before)] !=
+                    (before if prepared_before is None else prepared_before)):
+            raise ValueError(f"Console patch preimage/extent changed: {kind} at {offset:x}")
+        output[offset-START:offset-START+len(after)] = after
+        patches.append(dict(kind=kind, raw_offset=offset, payload_offset=offset-START,
+                            runtime_address=BASE+offset, bytes=len(after),
+                            original_hex=before.hex(), replacement_hex=after.hex(),
+                            original_sha256=sha(before), replacement_sha256=sha(after), **evidence))
+
+    cave = flow["credit_cave"]
+    before = epr[0x8e88:0x94cc]
+    if sha(before) != cave["sha256"]:
+        raise ValueError("Original credit renderer region differs from its audited hash")
+    edit(0x8e88, before, resident, "console_resident_in_former_credit_renderers",
+         state_address=0x06009480, state_bytes=64, next_original_function=0x060094cc)
+    before = epr[0x8a9e:0x8ba0]
+    if sha(before) != poll_region["sha256"]:
+        raise ValueError("Former idle-poll region differs from its audited hash")
+    prepared = bytearray(before)
+    # The normal service-pointer relocation has already processed these four
+    # cells. Two are shared with preceding code; the other two belonged only
+    # to the now-replaced poll. Preserve/retire them explicitly in the record.
+    for offset in (0x8b50,0x8b54,0x8b60,0x8b6c):
+        value = struct.unpack_from(">I",epr,offset)[0]
+        struct.pack_into(">I",prepared,offset-0x8a9e,value+0x3700)
+    edit(0x8a9e,before,auxiliary,"console_auxiliary_in_former_idle_poll",
+         prepared_before=bytes(prepared),
+         shared_literal_relocations=poll_region["preserved_shared_literals"],
+         retired_internal_literal_cells=[0x06008b60,0x06008b6c])
+    for row in poll_region["pc_relative_relocations"]:
+        edit(int(row["address"],16)-BASE,bytes.fromhex(row["before"]),bytes.fromhex(row["after"]),
+             "console_shared_literal_instruction_relocation")
+    if len(cave["callers"]) != 19:
+        raise ValueError("Incomplete credit caller inventory")
+    for row in cave["callers"]:
+        address = int(row["source"], 16)
+        if 0x06008a9e <= address < 0x06008ba0:
+            continue  # These three call sites were part of the replaced poll.
+        displacement = (0x06008e88 - address - 4)//2
+        if not -2048 <= displacement <= 2047:
+            raise ValueError("Credit no-op branch is out of SH2 range")
+        opcode = (0xb000 if row["kind"] == "BSR" else 0xa000) | (displacement & 0xfff)
+        edit(address-BASE, bytes.fromhex(row["before"]), struct.pack(">H",opcode),
+             "console_credit_renderer_call_to_noop", original_target=int(row["target"],16),
+             replacement_target=0x06008e88, preserves_delay_slot=True)
+    if (not 0x06008e8c <= symbols["_twc_console_poll"]["address"] < 0x06009480 or
+            not 0x06008aa0 <= symbols["_twc_console_dispatch"]["address"] < 0x06008b90):
+        raise ValueError("Console gateway must remain in the audited resident regions")
+    poll = flow["idle_poll"]
+    if len(poll["pointer_literals"]) != 4:
+        raise ValueError("Incomplete idle-poll pointer inventory")
+    for pointer in poll["pointer_literals"]:
+        edit(int(pointer,16)-BASE, bytes.fromhex(poll["literal_before"]),
+             struct.pack(">I", symbols["_twc_console_poll"]["address"]), "console_idle_poll_pointer")
+    hook = flow["coordinator_hook"]
+    edit(0x5884, bytes.fromhex(hook["before"]), bytes.fromhex(hook["replacement_prefix"])+
+         struct.pack(">I",symbols["_twc_console_dispatch"]["address"]), "console_scene_dispatch")
+    # The removed screen is specifically the regional coin/credit statistics
+    # page, not a game-options or match screen. Its delay had no START poll.
+    edit(0x582a, bytes.fromhex("d387430b0009"), bytes.fromhex("000900090009"),
+         "console_skip_obsolete_credit_statistics")
+    for at, original in ((0x648f8,b"INSERT COIN(S)\0"), (0x64908,b"INSERT MORE COIN(S)\0")):
+        replacement = b"PRESS START" + bytes(len(original)-11)
+        edit(at,original,replacement,"console_coin_prompt_to_press_start")
+    if len(attract["entries"]) != 112:
+        raise ValueError("Incomplete text-card wait inventory")
+    seen = set()
+    for row in attract["entries"]:
+        at, guard_at = row["epr_offset"], row["guard_offset"]
+        guard = bytes.fromhex(row["guard_hex"])
+        if (at in seen or epr[guard_at:guard_at+len(guard)] != guard or
+                row["new_scheduler_periods"]-row["fade_in_period_budget"] != 180):
+            raise ValueError("Text-card classification/guard differs from the audited script")
+        seen.add(at)
+        edit(at,bytes.fromhex(row["expected"]),bytes.fromhex(row["replacement"]),
+             "console_attract_text_wait", scene_index=row["scene_index"],
+             original_periods=row["old_scheduler_periods"],
+             periods=row["new_scheduler_periods"], full_brightness_periods=180)
+    crt = json.loads((HERE / "contracts/crt_runtime.json").read_text())
+    if crt["input_epr_sha256"] != SOURCE_SHA or len(crt["patches"]) != 3:
+        raise ValueError("CRT publication contract differs from the audited source")
+    for row in crt["patches"]:
+        before = bytes.fromhex(row["expected_hex"])
+        if "replacement_u32_symbol" in row:
+            address = symbols[row["replacement_u32_symbol"]]["address"]
+            if not 0x06008e8c <= address <= 0x06009460:
+                raise ValueError("CRT DMA command source is outside its persistent reservation")
+            after = struct.pack(">I",address)
+        else:
+            after = bytearray.fromhex(row["replacement_template_hex"])
+            for relocation in row["relocations"]:
+                address = symbols[relocation["symbol"]]["address"]
+                if not 0x06008e8c <= address < 0x06009480:
+                    raise ValueError("CRT publication hook is outside its persistent reservation")
+                struct.pack_into(">I",after,relocation["offset"],address)
+        edit(row["epr_offset"],before,bytes(after),"console_crt_publication", purpose=row["purpose"])
+    return bytes(output), patches

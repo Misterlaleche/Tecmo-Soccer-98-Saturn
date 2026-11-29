@@ -1,0 +1,461 @@
+{
+  "scope": "Frozen C emulator-only ordinary-pad overwrite test, using a copied saved checkpoint; no game RAM or backup bytes edited by host",
+  "build": "/tmp/tecmo-console-v8/build_c",
+  "bin_sha256": "b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15",
+  "before": {
+    "run": "/tmp/tecmo-console-v8/c_saved3",
+    "state": "/tmp/tecmo-console-v8/c_saved3/emulator_state/mcs/game.fba69f59a54c10c181e5b8b10e98d439.mca",
+    "state_sha256": "c7f082d82c2ac32dc2316213d2d55f6d0412d8ab707eb9b91c78b016cb0d3c2a",
+    "frame": "/tmp/tecmo-console-v8/c_saved3/frame.png",
+    "frame_sha256": "ca2e51fd8e06b2c46a561b09a12e24038f4c5732535a3197bcca89dc36b8d862",
+    "video": "/tmp/tecmo-console-v8/c_saved3/capture.mp4",
+    "video_sha256": "8cdd3dfe6fd38e8d6f7c9fa400f513e6d1cb9edfb2fc2c9cf44ebac64b5f90a5",
+    "source": "/tmp/tecmo-console-v8/c_custom_options4",
+    "source_state_sha256": "b26cadff4555d4a24dc7c953d288167d2d13e241c2eae38e7994d8bf949dae16",
+    "input_log_sha256": "d787650faabf8c0635f6b10fbddbecf6b8960c85bd3dcd723126bfc22145ff52",
+    "console": {
+      "auto_open": 0,
+      "module_loads": 2,
+      "menu_opens": 1,
+      "new_games": 0,
+      "save_status": 0,
+      "save_writes": 1,
+      "load_status": 1,
+      "last_action": 3,
+      "version": 1,
+      "scene_returns": 0,
+      "crt_applies": 1328,
+      "reserved": 0,
+      "magic": "TCC8",
+      "config": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        0,
+        0
+      ],
+      "x": 4,
+      "y": -3,
+      "screen": 1,
+      "requested_players": 1,
+      "scene": 1,
+      "private_config": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        0,
+        0
+      ],
+      "derived": {
+        "difficulty": 2,
+        "play_time": 120,
+        "extra_time": 60,
+        "penalty": 2
+      },
+      "selected_players": 0
+    },
+    "native_frames": 1662,
+    "checks": {
+      "kernel_exact": true,
+      "console_aux_exact": true,
+      "console_resident_exact_except_two_audited_64byte_states": true,
+      "run_finished": true,
+      "resume_verified": true,
+      "inputs_unchanged": true,
+      "source_state_unchanged": true,
+      "pad_schedule_validated": true,
+      "state_hash_matches_capture": true,
+      "runtime_error_zero": true,
+      "coin_counters_zero": true,
+      "credit_values_zero": true,
+      "nbg0_scroll_from_original_shadow": true,
+      "nbg0_line_phase": true,
+      "nbg1_scroll_from_original_shadow": true,
+      "nbg1_line_phase": true,
+      "vdp1_origin_from_original_shadow": true,
+      "vdp1_user_clip_from_original_shadow": true,
+      "physical_system_clip_unchanged": true,
+      "window1_clip_buffer_translated": true,
+      "window1_origin_buffer_translated": true,
+      "vdp2_windows_from_original_shadows": true
+    },
+    "all_checks_pass": true,
+    "VDP1": {
+      "local": [
+        360,
+        218
+      ],
+      "original_local": [
+        352,
+        224
+      ],
+      "user_clip": [
+        [
+          8,
+          0
+        ],
+        [
+          703,
+          441
+        ]
+      ],
+      "original_user_clip": [
+        [
+          0,
+          0
+        ],
+        [
+          703,
+          447
+        ]
+      ],
+      "system_clip": [
+        703,
+        447
+      ]
+    },
+    "NBG": [
+      {
+        "layer": 0,
+        "source": [
+          0,
+          0
+        ],
+        "scale": [
+          65536,
+          65536
+        ],
+        "expected": [
+          133693440,
+          393216
+        ],
+        "actual": [
+          133693440,
+          393216
+        ],
+        "line_scroll": {
+          "source": 317912064,
+          "actual": 317912076,
+          "expected": 317912076
+        }
+      },
+      {
+        "layer": 1,
+        "source": [
+          0,
+          0
+        ],
+        "scale": [
+          65536,
+          65536
+        ],
+        "expected": [
+          133693440,
+          393216
+        ],
+        "actual": [
+          133693440,
+          393216
+        ],
+        "line_scroll": {
+          "source": 317913088,
+          "actual": 317913100,
+          "expected": 317913100
+        }
+      }
+    ],
+    "VDP2_windows": [
+      8,
+      0,
+      704,
+      442,
+      8,
+      0,
+      646,
+      440
+    ],
+    "original_VDP2_windows": [
+      0,
+      0,
+      704,
+      448,
+      0,
+      0,
+      638,
+      446
+    ],
+    "RBG_enabled_in_original_shadow": false,
+    "center_cross": null,
+    "original_shadow_sha256": "1fe85ecd6ea026fa08aeb8eeb114a6e9421319d1d2b8a2f7179243b59cc0959d",
+    "backup": {
+      "path": "/tmp/tecmo-console-v8/c_saved3/emulator_state/sav/game.fba69f59a54c10c181e5b8b10e98d439.bkr",
+      "sha256": "aaf8a41fdd55e16aee93144938ff44516d4bbb27d5095471822c6c0e464af85c",
+      "bytes": 32768,
+      "file_name_records": 1,
+      "packet_offset": 164,
+      "packet_hex": "5457434f010804fd02020101020200006098f352",
+      "stored_fnv1a32": "6098f352",
+      "computed_fnv1a32": "6098f352",
+      "checksum_valid": true,
+      "x": 4,
+      "y": -3,
+      "config": [
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        0,
+        0
+      ]
+    }
+  },
+  "after": {
+    "run": "/tmp/tecmo-console-v8/crt_validation/c_overwrite_defaults5",
+    "state": "/tmp/tecmo-console-v8/crt_validation/c_overwrite_defaults5/emulator_state/mcs/game.fba69f59a54c10c181e5b8b10e98d439.mca",
+    "state_sha256": "3a6335af77fa333ebfbcf9af175f0694f345aa39f3c34b3e6bcbb6bf4c2dfbda",
+    "frame": "/tmp/tecmo-console-v8/crt_validation/c_overwrite_defaults5/frame.png",
+    "frame_sha256": "3d25678d67db6bb3d419334c1c7447ad30e4b49512cb1bfb5a6eeafcb113b95b",
+    "video": "/tmp/tecmo-console-v8/crt_validation/c_overwrite_defaults5/capture.mp4",
+    "video_sha256": "38f49c2c1804948d23f210bfa2e8c56ef989e38c1c74a1601e68b5fe66bf44c9",
+    "source": "/tmp/tecmo-console-v8/c_saved3",
+    "source_state_sha256": "c7f082d82c2ac32dc2316213d2d55f6d0412d8ab707eb9b91c78b016cb0d3c2a",
+    "input_log_sha256": "8e169005abcdaaa0d72b565bef567b97e47fcbd34f5a93789a00e7d98bea3057",
+    "console": {
+      "auto_open": 0,
+      "module_loads": 2,
+      "menu_opens": 1,
+      "new_games": 0,
+      "save_status": 0,
+      "save_writes": 2,
+      "load_status": 1,
+      "last_action": 3,
+      "version": 1,
+      "scene_returns": 0,
+      "crt_applies": 1595,
+      "reserved": 0,
+      "magic": "TCC8",
+      "config": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "x": 0,
+      "y": 0,
+      "screen": 1,
+      "requested_players": 1,
+      "scene": 1,
+      "private_config": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "derived": {
+        "difficulty": 1,
+        "play_time": 90,
+        "extra_time": 30,
+        "penalty": 1
+      },
+      "selected_players": 0
+    },
+    "native_frames": 1931,
+    "checks": {
+      "kernel_exact": true,
+      "console_aux_exact": true,
+      "console_resident_exact_except_two_audited_64byte_states": true,
+      "run_finished": true,
+      "resume_verified": true,
+      "inputs_unchanged": true,
+      "source_state_unchanged": true,
+      "pad_schedule_validated": true,
+      "state_hash_matches_capture": true,
+      "runtime_error_zero": true,
+      "coin_counters_zero": true,
+      "credit_values_zero": true,
+      "nbg0_scroll_from_original_shadow": true,
+      "nbg0_line_phase": true,
+      "nbg1_scroll_from_original_shadow": true,
+      "nbg1_line_phase": true,
+      "vdp1_origin_from_original_shadow": true,
+      "vdp1_user_clip_from_original_shadow": true,
+      "physical_system_clip_unchanged": true,
+      "window1_clip_buffer_translated": true,
+      "window1_origin_buffer_translated": true,
+      "vdp2_windows_from_original_shadows": true
+    },
+    "all_checks_pass": true,
+    "VDP1": {
+      "local": [
+        352,
+        224
+      ],
+      "original_local": [
+        352,
+        224
+      ],
+      "user_clip": [
+        [
+          0,
+          0
+        ],
+        [
+          703,
+          447
+        ]
+      ],
+      "original_user_clip": [
+        [
+          0,
+          0
+        ],
+        [
+          703,
+          447
+        ]
+      ],
+      "system_clip": [
+        703,
+        447
+      ]
+    },
+    "NBG": [
+      {
+        "layer": 0,
+        "source": [
+          0,
+          0
+        ],
+        "scale": [
+          65536,
+          65536
+        ],
+        "expected": [
+          0,
+          0
+        ],
+        "actual": [
+          0,
+          0
+        ],
+        "line_scroll": {
+          "source": 317912064,
+          "actual": 317912064,
+          "expected": 317912064
+        }
+      },
+      {
+        "layer": 1,
+        "source": [
+          0,
+          0
+        ],
+        "scale": [
+          65536,
+          65536
+        ],
+        "expected": [
+          0,
+          0
+        ],
+        "actual": [
+          0,
+          0
+        ],
+        "line_scroll": {
+          "source": 317913088,
+          "actual": 317913088,
+          "expected": 317913088
+        }
+      }
+    ],
+    "VDP2_windows": [
+      0,
+      0,
+      704,
+      448,
+      0,
+      0,
+      638,
+      446
+    ],
+    "original_VDP2_windows": [
+      0,
+      0,
+      704,
+      448,
+      0,
+      0,
+      638,
+      446
+    ],
+    "RBG_enabled_in_original_shadow": false,
+    "center_cross": null,
+    "original_shadow_sha256": "1fe85ecd6ea026fa08aeb8eeb114a6e9421319d1d2b8a2f7179243b59cc0959d",
+    "backup": {
+      "path": "/tmp/tecmo-console-v8/crt_validation/c_overwrite_defaults5/emulator_state/sav/game.fba69f59a54c10c181e5b8b10e98d439.bkr",
+      "sha256": "97813940999b4528efac35c6d6c7a19f218f29445587376597f26b6e1505fcae",
+      "bytes": 32768,
+      "file_name_records": 1,
+      "packet_offset": 164,
+      "packet_hex": "5457434f0108000001010101010100004cd45fcd",
+      "stored_fnv1a32": "4cd45fcd",
+      "computed_fnv1a32": "4cd45fcd",
+      "checksum_valid": true,
+      "x": 0,
+      "y": 0,
+      "config": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "changed_backup_byte_offsets": [
+    170,
+    171,
+    172,
+    173,
+    176,
+    177,
+    180,
+    181,
+    182,
+    183
+  ],
+  "checks": {
+    "both_runs_identity_and_MMIO_valid": true,
+    "one_existing_options_file_before_and_after": true,
+    "both_checksums_valid": true,
+    "existing_custom_packet_before": true,
+    "successful_second_save": true,
+    "defaults_applied_and_persisted": true,
+    "returned_to_menu": true,
+    "backup_changed": true,
+    "only_existing_packet_changed": true,
+    "checksum_changed": true
+  },
+  "all_checks_pass": true,
+  "checksum_note": "The project packet uses FNV-1a32, not CRC. BIOS verify and readback execute in the save transaction."
+}

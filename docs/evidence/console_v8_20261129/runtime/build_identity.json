@@ -1,0 +1,275 @@
+{
+  "path": "build_c",
+  "bin_sha256": "b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15",
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "iso_sha256": "ada5acc862666be9c6802247cdd1a5507e41f17cdb0230a0595117b3f60cc4fa",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "manifest_sha256": "62077372abfa2c8a7ce800724bf529380bef4ff761c7c56927196d13f3635546",
+  "build_report_sha256": "e86903cc8319b30cee14fa699397eac124bad092e8cdf086f8737d1a00c84792",
+  "disc_verification_sha256": "98fb055229e31f5c34a22c237c7d829b82c6f6dfbbd3c635fe36d507576fdbb9",
+  "bios_scope": "Audited BIOS hash in execution receipts; no BIOS file required or archived.",
+  "artifacts": [
+    {
+      "path": "build/kernel.elf",
+      "expected_sha256": "9c12f06b0beb469a39d7909f22b1b506ff6267c105ed4e4d48fcf61e9245ca9d",
+      "actual": {
+        "path": "build/kernel.elf",
+        "bytes": 17492,
+        "sha256": "9c12f06b0beb469a39d7909f22b1b506ff6267c105ed4e4d48fcf61e9245ca9d"
+      },
+      "matches": true
+    },
+    {
+      "path": "build/kernel.bin",
+      "expected_sha256": "c4a0d6be5d26bf3b0dee457ff011ae5b30b4122e7afa98d60547319aff162018",
+      "actual": {
+        "path": "build/kernel.bin",
+        "bytes": 9136,
+        "sha256": "c4a0d6be5d26bf3b0dee457ff011ae5b30b4122e7afa98d60547319aff162018"
+      },
+      "matches": true
+    },
+    {
+      "path": "build/transition.bin",
+      "expected_sha256": "09da0e2c13fc4c5c9174d0e6018113eda8c0034d60683390cd8ab5c10f1f4b0f",
+      "actual": {
+        "path": "build/transition.bin",
+        "bytes": 536,
+        "sha256": "09da0e2c13fc4c5c9174d0e6018113eda8c0034d60683390cd8ab5c10f1f4b0f"
+      },
+      "matches": true
+    },
+    {
+      "path": "build/console_overlay.elf",
+      "expected_sha256": "0ef0cdc1b6371e00b23a0b387459b380b54bf1ac8c1b1cc7b2ab6d0f26f22395",
+      "actual": {
+        "path": "build/console_overlay.elf",
+        "bytes": 7088,
+        "sha256": "0ef0cdc1b6371e00b23a0b387459b380b54bf1ac8c1b1cc7b2ab6d0f26f22395"
+      },
+      "matches": true
+    },
+    {
+      "path": "build/console_overlay.bin",
+      "expected_sha256": "cf28baf0206db92d743360baac6c450e3a3f5459f007523ce3a5480b5f112d24",
+      "actual": {
+        "path": "build/console_overlay.bin",
+        "bytes": 4996,
+        "sha256": "cf28baf0206db92d743360baac6c450e3a3f5459f007523ce3a5480b5f112d24"
+      },
+      "matches": true
+    },
+    {
+      "path": "build/console_resident.bin",
+      "expected_sha256": "426d884aeb13f02322a7d5fb05f5fc1fc1e2370b4557538401b06c6f89ba51ae",
+      "actual": {
+        "path": "build/console_resident.bin",
+        "bytes": 1604,
+        "sha256": "426d884aeb13f02322a7d5fb05f5fc1fc1e2370b4557538401b06c6f89ba51ae"
+      },
+      "matches": true
+    },
+    {
+      "path": "game.elf",
+      "expected_sha256": "5a42870e47c8fd17d7db8d9a0db5d66e9a6bef4248126633120c444e6d6a4694",
+      "actual": {
+        "path": "game.elf",
+        "bytes": 46812,
+        "sha256": "5a42870e47c8fd17d7db8d9a0db5d66e9a6bef4248126633120c444e6d6a4694"
+      },
+      "matches": true
+    },
+    {
+      "path": "game.raw",
+      "expected_sha256": "ceccf6660ead5366e076ce495056f133b39bae0ad8e9cd31c264fc7bc8328c85",
+      "actual": {
+        "path": "game.raw",
+        "bytes": 36042,
+        "sha256": "ceccf6660ead5366e076ce495056f133b39bae0ad8e9cd31c264fc7bc8328c85"
+      },
+      "matches": true
+    },
+    {
+      "path": "game.ip.bin",
+      "expected_sha256": "57acc07197def426d102d6f4333a190ab87af876ba40ac498d26913f2676a8b3",
+      "actual": {
+        "path": "game.ip.bin",
+        "bytes": 6144,
+        "sha256": "57acc07197def426d102d6f4333a190ab87af876ba40ac498d26913f2676a8b3"
+      },
+      "matches": true
+    },
+    {
+      "path": "game.iso",
+      "expected_sha256": "ada5acc862666be9c6802247cdd1a5507e41f17cdb0230a0595117b3f60cc4fa",
+      "actual": {
+        "path": "game.iso",
+        "bytes": 16723968,
+        "sha256": "ada5acc862666be9c6802247cdd1a5507e41f17cdb0230a0595117b3f60cc4fa"
+      },
+      "matches": true
+    },
+    {
+      "path": "game.bin",
+      "expected_sha256": "b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15",
+      "actual": {
+        "path": "game.bin",
+        "bytes": 19206432,
+        "sha256": "b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15"
+      },
+      "matches": true
+    },
+    {
+      "path": "game.cue",
+      "expected_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+      "actual": {
+        "path": "game.cue",
+        "bytes": 88,
+        "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+      },
+      "matches": true
+    }
+  ],
+  "inspectors": [
+    {
+      "path": "native_cd_r03/tools/inspect_original.py",
+      "bytes": 8646,
+      "sha256": "e52444bf64ce49dee8aeacbf7bf1e590b5bf5933e6d9095ecbe41a801d73c716"
+    },
+    {
+      "path": "native_cd_r03/original_boot/inspect_state.py",
+      "bytes": 5360,
+      "sha256": "1309c7b6d15dc0672649022f641e646a80eaa24edcb859a0a5f3d935cfe29871"
+    }
+  ],
+  "checks": [
+    {
+      "name": "game.bin is frozen C",
+      "passed": true,
+      "detail": {
+        "expected": "b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15",
+        "actual": "b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15"
+      }
+    },
+    {
+      "name": "game.cue is frozen C",
+      "passed": true,
+      "detail": {
+        "expected": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+        "actual": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+      }
+    },
+    {
+      "name": "game.iso is frozen C",
+      "passed": true,
+      "detail": {
+        "expected": "ada5acc862666be9c6802247cdd1a5507e41f17cdb0230a0595117b3f60cc4fa",
+        "actual": "ada5acc862666be9c6802247cdd1a5507e41f17cdb0230a0595117b3f60cc4fa"
+      }
+    },
+    {
+      "name": "payload_manifest.json is frozen C",
+      "passed": true,
+      "detail": {
+        "expected": "62077372abfa2c8a7ce800724bf529380bef4ff761c7c56927196d13f3635546",
+        "actual": "62077372abfa2c8a7ce800724bf529380bef4ff761c7c56927196d13f3635546"
+      }
+    },
+    {
+      "name": "console ABI and mode",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "historical disc verification passed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "build artifact build/kernel.elf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "build artifact build/kernel.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "build artifact build/transition.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "build artifact build/console_overlay.elf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "build artifact build/console_overlay.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "build artifact build/console_resident.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "build artifact game.elf",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "build artifact game.raw",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "build artifact game.ip.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "build artifact game.iso",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "build artifact game.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "build artifact game.cue",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "console auxiliary image",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "disc-verification identity game.iso",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "disc-verification identity game.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "disc-verification identity game.cue",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "disc-verification identity game.ip.bin",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "passed": true
+}

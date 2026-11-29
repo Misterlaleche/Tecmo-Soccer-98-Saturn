@@ -79,6 +79,23 @@ def main():
             "stats_hex": backup[512:544].hex(),
             "elapsed_total": int.from_bytes(backup[544:548], "big"),
             "last_error": int.from_bytes(backup[548:552], "big")}
+    if manifest.get("console_mode_enabled"):
+        state = high[0x9480:0x94c0]
+        names = ("auto_open module_loads menu_opens new_games save_status save_writes "
+                 "load_status last_action version scene_returns crt_applies reserved").split()
+        observations = dict(zip(names, struct.unpack_from(">12I",state,16)))
+        for name in ("save_status","load_status"):
+            if observations[name] & 0x80000000:
+                observations[name] -= 0x100000000
+        observations.update(magic=state[:4].decode("ascii","replace"),
+            config=list(state[4:12]), x=struct.unpack_from("b",state,12)[0],
+            y=struct.unpack_from("b",state,13)[0], screen=state[14],
+            requested_players=state[15], scene=high[0x792a5],
+            private_config=list(high[0x3e9e:0x3ea6]),
+            derived={"difficulty": high[0x76520], "play_time": int.from_bytes(high[0x76522:0x76524],"big"),
+                     "extra_time": int.from_bytes(high[0x76528:0x7652a],"big"), "penalty":high[0x7652a]},
+            selected_players=int.from_bytes(high[0x97148:0x9714a],"big"))
+        result["console"] = observations
     text = json.dumps(result, indent=2) + "\n"
     if a.output:
         a.output.write_text(text)
