@@ -1,0 +1,141 @@
+{
+  "status": "analysis_tool_checks_passed",
+  "does_not_validate_game_execution": true,
+  "commands": [
+    {
+      "argv": [
+        "g++",
+        "-std=c++17",
+        "-O2",
+        "-I",
+        "/workspace/scratch/9ccfcf27ee46/research_hw/dasm",
+        "/workspace/scratch/9ccfcf27ee46/research_hw/dasm/main.cpp",
+        "/workspace/scratch/9ccfcf27ee46/research_hw/dasm/sh_dasm.cpp",
+        "-o",
+        "/workspace/scratch/9ccfcf27ee46/validation_r00/sh2_dasm"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/9ccfcf27ee46/validation_r00/sh2_dasm"
+      ],
+      "exit_code": 0,
+      "stdout": "NOP\nBRA     $06004000\nRTS\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/protection_audit/scan_protection.py",
+        "--archive",
+        "/workspace/scratch/9ccfcf27ee46/rom_inputs/twcup98.zip",
+        "--manifest",
+        "/workspace/scratch/9ccfcf27ee46/research_hw/manifest.json",
+        "--decoder",
+        "/workspace/scratch/9ccfcf27ee46/validation_r00/sh2_dasm",
+        "--output",
+        "/workspace/scratch/9ccfcf27ee46/validation_r00/protection_audit.json"
+      ],
+      "exit_code": 0,
+      "stdout": "{\"output\": \"/workspace/scratch/9ccfcf27ee46/validation_r00/protection_audit.json\", \"program_matches_manifest\": true, \"archive_stored_bytes\": 7667401, \"literal_matches\": 6, \"pc_relative_loads\": 6, \"static_access_sites\": 9}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/9ccfcf27ee46/research_prior/verify_local_boot_metadata.py",
+        "--game-zip",
+        "/workspace/scratch/9ccfcf27ee46/rom_inputs/twcup98.zip",
+        "--bios-zip",
+        "/workspace/scratch/9ccfcf27ee46/rom_inputs/stvbios.zip"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"status\": \"read_only_metadata_check_passed\",\n  \"full_game_zip_valid\": false,\n  \"does_not_certify_full_rom_set\": true,\n  \"epr\": {\n    \"member\": \"epr20819.24\",\n    \"compressed_data_offset\": 41,\n    \"compressed_bytes\": 289787,\n    \"size\": 1048576,\n    \"sha1\": \"f66cc955181720661a0334fe67fa5750ddf9758b\",\n    \"crc32\": \"d930dfc8\",\n    \"program_copy\": {\n      \"epr_begin\": \"0x4000\",\n      \"epr_end_exclusive\": \"0xfc000\",\n      \"bytes\": 1015808,\n      \"sha256\": \"46fdfae6dc62ddada276969ad72b23f46c607549311b30f1f4c610cec69c79ca\"\n    },\n    \"stack_literal_at_0x06064e7c\": \"0x060ffb00\",\n    \"pure_helper_regions_sha256\": {\n      \"0x0605a670_to_0x0605a6b8_exclusive\": \"957666ff61dee1a832a86dbec5e6ecce62e96acc133d4f20f7d7bc603cfee83e\",\n      \"0x0605ac54_to_0x0605ac6e_exclusive\": \"e321c0d89319c62d7580b3a535a592183761f374af54ca8b769246e385169cf7\"\n    }\n  },\n  \"bios\": {\n    \"member\": \"epr-20091.ic8\",\n    \"size\": 524288,\n    \"raw_sha1\": \"eff0f54c70bce05ff3a289bf30b1027e1c8cd117\",\n    \"raw_sha256\": \"ac778ec04aaa4df296d30743536da3de31281f8ae5c94d7be433dcc84e25d85b\",\n    \"word_swapped_sha256\": \"9163bd0f1727b390c9859dc033454f1ffd56528578d89f27381a3b9421bd8fd1\"\n  },\n  \"not_verified\": [\n    \"Complete cartridge data (game ZIP is truncated)\",\n    \"Resident 16KiB state reconstruction\",\n    \"Execution of either helper or full game on Saturn hardware\",\n    \"Any protection transaction output\"\n  ]\n}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+        "-m2",
+        "-mb",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-nostdlib",
+        "-O2",
+        "-c",
+        "smoke.c",
+        "-o",
+        "smoke.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/joengine-2026.7/Compiler/LINUX/sh-none-elf/bin/as",
+        "--isa=sh2",
+        "--big",
+        "start.s",
+        "-o",
+        "start.o"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/joengine-2026.7/Compiler/LINUX/sh-none-elf/bin/ld",
+        "-EB",
+        "-Ttext=0x06004000",
+        "-e",
+        "_start",
+        "start.o",
+        "smoke.o",
+        "-o",
+        "smoke.elf"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "readelf",
+        "-h",
+        "-s",
+        "smoke.elf"
+      ],
+      "exit_code": 0,
+      "stdout": "ELF Header:\n  Magic:   7f 45 4c 46 01 02 01 00 00 00 00 00 00 00 00 00 \n  Class:                             ELF32\n  Data:                              2's complement, big endian\n  Version:                           1 (current)\n  OS/ABI:                            UNIX - System V\n  ABI Version:                       0\n  Type:                              EXEC (Executable file)\n  Machine:                           Renesas / SuperH SH\n  Version:                           0x1\n  Entry point address:               0x6004000\n  Start of program headers:          52 (bytes into file)\n  Start of section headers:          660 (bytes into file)\n  Flags:                             0x2, sh2\n  Size of this header:               52 (bytes)\n  Size of program headers:           32 (bytes)\n  Number of program headers:         2\n  Size of section headers:           40 (bytes)\n  Number of section headers:         7\n  Section header string table index: 6\n\nSymbol table '.symtab' contains 15 entries:\n   Num:    Value  Size Type    Bind   Vis      Ndx Name\n     0: 00000000     0 NOTYPE  LOCAL  DEFAULT  UND \n     1: 06004000     0 SECTION LOCAL  DEFAULT    1 .text\n     2: 3fffff00     0 SECTION LOCAL  DEFAULT    2 .stack\n     3: 00000000     0 SECTION LOCAL  DEFAULT    3 .comment\n     4: 00000000     0 FILE    LOCAL  DEFAULT  ABS smoke.c\n     5: 06004000     0 FUNC    GLOBAL DEFAULT    1 _start\n     6: 06004090     0 NOTYPE  GLOBAL DEFAULT    2 ___dtors\n     7: 06004090     0 NOTYPE  GLOBAL DEFAULT    1 __bss_start\n     8: 06004090     0 NOTYPE  GLOBAL DEFAULT    2 ___ctors_end\n     9: 06004090     0 NOTYPE  GLOBAL DEFAULT    2 ___ctors\n    10: 06004090     0 NOTYPE  GLOBAL DEFAULT    1 _edata\n    11: 06004090     0 NOTYPE  GLOBAL DEFAULT    1 _end\n    12: 3fffff00     0 NOTYPE  GLOBAL DEFAULT    2 _stack\n    13: 06004008     6 FUNC    GLOBAL DEFAULT    1 _smoke_add\n    14: 06004090     0 NOTYPE  GLOBAL DEFAULT    2 ___dtors_end\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-objcopy",
+        "-O",
+        "binary",
+        "--only-section=.text",
+        "smoke.elf",
+        "smoke.bin"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "full_game_zip_valid": false,
+  "raw_program_verified": true,
+  "artifact_checks": {
+    "json_files_parsed": 10,
+    "exact_mame_source_blob_hashes": true,
+    "static_boot_analysis_repeated_and_identical": true,
+    "four_of_five_roms_verified": true,
+    "missing_chip_is_not_hidden": true,
+    "no_full_rom_bios_or_host_binary_files_packaged": true
+  }
+}

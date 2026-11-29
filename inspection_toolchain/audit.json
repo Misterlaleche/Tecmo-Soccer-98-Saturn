@@ -1,0 +1,247 @@
+{
+  "scope": "Supplied tools and BIOS readiness; original files unchanged; no game boot or full Jo Engine build performed.",
+  "evidence_origin": "Commands executed during this session; audit records those observed results without rerunning them.",
+  "inputs": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/project_sources/03-joengine-2026.7-1-.zip",
+      "size_bytes": 166457630,
+      "sha256": "f3e6de2bb77660daa87d77068de1f6335a96b367373b8c76a302d1b371b46532",
+      "md5": "6aa7f7ab07997d4090e23d08aa8046c4"
+    },
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/project_sources/01-Mednafen_Emulator-1.32.1-anylinux-x86_64-1-.AppImage",
+      "size_bytes": 24208213,
+      "sha256": "954e3b0038b5cc7bd1ca1dd0717075d07e0f0f2f97e82c693f728925589069c1",
+      "md5": "fb58440a42427f7dfd397ed365b4ac3f"
+    },
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+      "size_bytes": 524288,
+      "sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+      "md5": "3240872c70984b6cbfda1586cab68dbe"
+    }
+  ],
+  "host": {
+    "architecture": "x86_64",
+    "kernel": "Linux 6.18.57",
+    "glibc": "2.41"
+  },
+  "joengine": {
+    "archive_entries": 3338,
+    "uncompressed_bytes": 355348922,
+    "root": "joengine-2026.7",
+    "sample_directories": 55,
+    "version_discrepancy": {
+      "archive_label": "2026.7",
+      "internal_file": "joengine-2026.7/jo_engine/jo/core.h",
+      "internal_line": 62,
+      "internal_declaration": "# define JO_ENGINE_VERSION  (2025.1)"
+    },
+    "build_definition": "Compiler/COMMON/jo_engine_makefile",
+    "iso_program": "mkisofs",
+    "default_cd_sector_bytes": 2352
+  },
+  "tools": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+      "command": [
+        "--version"
+      ],
+      "exit_code": 0,
+      "version": "GCC 8.2.0"
+    },
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/joengine-2026.7/Compiler/LINUX/sh-none-elf/bin/as",
+      "command": [
+        "--version"
+      ],
+      "exit_code": 0,
+      "version": "GNU Binutils 2.31",
+      "target": "sh-none-elf"
+    },
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/joengine-2026.7/Compiler/LINUX/sh-none-elf/bin/ld",
+      "command": [
+        "--version"
+      ],
+      "exit_code": 0,
+      "version": "GNU Binutils 2.31"
+    },
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-objcopy",
+      "command": [
+        "--version"
+      ],
+      "exit_code": 0,
+      "version": "GNU Binutils 2.31"
+    }
+  ],
+  "smoke": {
+    "cwd": "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/smoke",
+    "purpose": "Compile/assemble/link/convert tiny SH-2 test only; not Saturn bootable image or game port.",
+    "commands": [
+      {
+        "argv": [
+          "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+          "-m2",
+          "-mb",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-nostdlib",
+          "-O2",
+          "-c",
+          "smoke.c",
+          "-o",
+          "smoke.o"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/joengine-2026.7/Compiler/LINUX/sh-none-elf/bin/as",
+          "--isa=sh2",
+          "--big",
+          "start.s",
+          "-o",
+          "start.o"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/joengine-2026.7/Compiler/LINUX/sh-none-elf/bin/ld",
+          "-EB",
+          "-Ttext=0x06004000",
+          "-e",
+          "_start",
+          "start.o",
+          "smoke.o",
+          "-o",
+          "smoke.elf"
+        ],
+        "exit_code": 0
+      },
+      {
+        "argv": [
+          "readelf",
+          "-h",
+          "-s",
+          "smoke.elf"
+        ],
+        "exit_code": 0,
+        "observed_elf": {
+          "class": "ELF32",
+          "data": "big endian",
+          "machine": "Renesas / SuperH SH",
+          "type": "EXEC",
+          "flags": "0x2, sh2",
+          "entry": "0x06004000"
+        }
+      },
+      {
+        "argv": [
+          "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-objcopy",
+          "-O",
+          "binary",
+          "--only-section=.text",
+          "smoke.elf",
+          "smoke.bin"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "outputs": [
+      {
+        "path": "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/smoke/smoke.elf",
+        "size_bytes": 940
+      },
+      {
+        "path": "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/smoke/smoke.bin",
+        "size_bytes": 16,
+        "hex": "0009affd000900096043000b305c0009"
+      }
+    ]
+  },
+  "mednafen": {
+    "appimage_format": "type 2 x86_64",
+    "appimage_runtime_version": "v0.8.1",
+    "extraction_exit_code": 0,
+    "version_observed": "1.32.1",
+    "build_gcc": "16.2.1 20260810",
+    "sdl_version": "2.32.72",
+    "zlib_version": "1.3.2",
+    "flac_version": "1.5.0",
+    "normal_start": {
+      "argv": [
+        "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/squashfs-root/AppRun",
+        "-help"
+      ],
+      "exit_code": 255,
+      "failure": "Could not initialize SDL: No available video device"
+    },
+    "headless_help": {
+      "argv": [
+        "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/squashfs-root/AppRun",
+        "-help"
+      ],
+      "env": {
+        "MEDNAFEN_HOME": "/workspace/scratch/9ccfcf27ee46/inspection_toolchain/mednafen_state",
+        "SDL_VIDEODRIVER": "dummy",
+        "SDL_AUDIODRIVER": "dummy"
+      },
+      "exit_code": 255,
+      "result": "Reached complete CLI help and emulation module enumeration.",
+      "saturn_module_present": true,
+      "modules": [
+        "apple2",
+        "nes",
+        "snes",
+        "gb",
+        "gba",
+        "pce",
+        "lynx",
+        "md",
+        "pcfx",
+        "ngp",
+        "psx",
+        "ss",
+        "ssfplay",
+        "vb",
+        "wswan",
+        "sms",
+        "gg",
+        "sasplay",
+        "snes_faust",
+        "pce_fast",
+        "demo",
+        "cdplay"
+      ]
+    },
+    "bios_or_game_boot_tested": false
+  },
+  "dependencies": {
+    "make": "/usr/bin/make",
+    "missing_on_path": [
+      "mkisofs",
+      "genisoimage",
+      "xorriso",
+      "Xvfb",
+      "sh-elf-gcc",
+      "sh-none-elf-gcc",
+      "sh-linux-gnu-gcc",
+      "sh-elf-as",
+      "sh-none-elf-as"
+    ],
+    "linux_archive_missing": [
+      "objdump",
+      "readelf",
+      "gdb"
+    ]
+  },
+  "limits": [
+    "Only disposable inspection copies were extracted.",
+    "No dependencies installed.",
+    "No graphical Saturn execution verified.",
+    "Initial toolchain audit preceded the later supply of twcup98.zip and stvbios.zip."
+  ]
+}

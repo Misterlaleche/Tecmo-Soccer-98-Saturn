@@ -1,0 +1,34 @@
+{
+  "checkpoint": "R00",
+  "date": "2026-11-29",
+  "goal": "Native Tecmo World Cup 98 ST-V to Sega Saturn conversion",
+  "stage": "Verified source analysis and tool preparation",
+  "game_booted_on_saturn": false,
+  "gameplay_implemented": false,
+  "fps_measured": false,
+  "bin_cue_delivered": false,
+  "original_inputs_modified": false,
+  "game_rom_chips_verified": 4,
+  "game_rom_chips_expected": 5,
+  "missing_complete_chip": {
+    "filename": "mpr20824.15",
+    "bytes": 4194304,
+    "crc32": "4cf18a25",
+    "sha1": "310961a5f114fea8938a3f514dffd5231e910a5a"
+  },
+  "current_archive_missing_compressed_payload_bytes": 45751,
+  "hardware_target": "pending user choice: SAROO-specific or CD/MODE",
+  "proposed_strategy": "Reuse original SH-2 code; adapt arcade startup, cartridge accesses, protection and I/O.",
+  "verified_static_findings": {
+    "header_entry": "0x06004100",
+    "main_entry": "0x06004000",
+    "main_copy_raw_begin": "0x4000",
+    "main_copy_raw_end_exclusive": "0xfc000",
+    "main_copy_bytes": 1015808,
+    "slave_entry": "0x06062b34",
+    "protection_transfer_function": "0x06009764"
+  },
+  "contains_original_rom_or_bios_bytes_as_files": false,
+  "contains_bounded_original_instruction_evidence": true,
+  "notes": "Recovered full chips remain reconstructible from the original supplied archive using the included audit tool. The missing chip cannot be reconstructed from the available input."
+}

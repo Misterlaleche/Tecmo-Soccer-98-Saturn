@@ -1,0 +1,174 @@
+{
+  "checkpoint": "R01",
+  "date": "2026-11-29",
+  "target": "Saturn MODE/CD",
+  "kind": "Native original-helper diagnostic, not full-game boot",
+  "disc": {
+    "game.iso": {
+      "bytes": 399360,
+      "sha256": "6decf062c6518c0bd7734c69f1445db198ddac9247051564af17116c43c7018e"
+    },
+    "game.bin": {
+      "bytes": 458640,
+      "sha256": "317819e25a2230de1e098717155dce741223314b4521471d239642a818a4bdce"
+    },
+    "game.cue": {
+      "bytes": 88,
+      "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+    },
+    "game.ip.bin": {
+      "bytes": 6144,
+      "sha256": "d33dd46e73a04cdb1bfb110de557371c858180bcce7c3bbd448d43414f68f4df"
+    }
+  },
+  "emulated_execution": {
+    "ok": true,
+    "checks": {
+      "state_byte_order_matches_program_start": true,
+      "two_completed_runs_without_load_error": true,
+      "four_cd_sector_reads": true,
+      "native_report_passes_all_groups": true,
+      "report_identity_and_return": true,
+      "flag_cases_and_signed_return": true,
+      "caller_register_context_restored": true,
+      "original_opcode_bytes_unchanged_in_workspace": true,
+      "actual_matrix_in_ram_is_identity": true,
+      "actual_final_flag_scratch_is_bounded": true,
+      "actual_all_workspace_guards_intact": true
+    },
+    "evidence_kind": "Actual emulator save-state RAM; independently parsed after native execution",
+    "state_sha256": "befa12f05ba1121599465f4fc036470d2641e53aa23f8b7d302213fc19d29822",
+    "elf_sha256": "a1746b949c5bb839ca4863f0e3847a39dd52fce0c4be78a03635df98a03caac4",
+    "raw_sha256": "900956b2a805e0611b00b0f5b1f7b9e2867f1b94298ce345a35bd983a676f066",
+    "symbols": {
+      "runtime": "0x600d180",
+      "report": "0x602116c",
+      "workspace": "0x6021270"
+    },
+    "runtime": {
+      "magic": 1415004977,
+      "version": 1,
+      "phase": 2,
+      "runs": 2,
+      "load_error": 0,
+      "total_original_calls": 10,
+      "cd_bytes": 8192,
+      "cd_files": 4,
+      "cd_vblanks": 21
+    },
+    "report": {
+      "code": 0,
+      "passed_checks": 31,
+      "calls_completed": 5,
+      "failed_case": 4294967295,
+      "failure_offset": 0,
+      "expected": 0,
+      "actual": 0,
+      "matrix_fingerprint": 602390438,
+      "flag_fingerprint": 2948809894,
+      "matrix_return": 1,
+      "matrix_address": 100799212,
+      "matrix_values": [
+        65536,
+        0,
+        0,
+        0,
+        0,
+        65536,
+        0,
+        0,
+        0,
+        0,
+        65536,
+        0
+      ],
+      "flag_before": [
+        0,
+        4660,
+        32769,
+        65535
+      ],
+      "flag_after": [
+        32768,
+        37428,
+        32769,
+        65535
+      ],
+      "flag_return": [
+        4294934528,
+        4294939188,
+        4294934529,
+        4294967295
+      ],
+      "calls": [
+        {
+          "gbr_before": 0,
+          "gbr_after": 0,
+          "sp_before": 101710676,
+          "sp_after": 101710676,
+          "sr_before": 1,
+          "sr_after": 1
+        },
+        {
+          "gbr_before": 0,
+          "gbr_after": 0,
+          "sp_before": 101710676,
+          "sp_after": 101710676,
+          "sr_before": 1,
+          "sr_after": 1
+        },
+        {
+          "gbr_before": 0,
+          "gbr_after": 0,
+          "sp_before": 101710676,
+          "sp_after": 101710676,
+          "sr_before": 1,
+          "sr_after": 1
+        },
+        {
+          "gbr_before": 0,
+          "gbr_after": 0,
+          "sp_before": 101710676,
+          "sp_after": 101710676,
+          "sr_before": 1,
+          "sr_after": 1
+        },
+        {
+          "gbr_before": 0,
+          "gbr_after": 0,
+          "sp_before": 101710676,
+          "sp_after": 101710676,
+          "sr_before": 1,
+          "sr_after": 1
+        }
+      ]
+    },
+    "workspace_hex": "d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7e000c020c719a00ec207c420e21430238d2a7001c020c607e4007030c20724488f126043c607e1014128e20010101024102810211015102910221026101a10231027102b000be001e1014128e2001010102110221023101410251026102710181029102a000b102b000be000000100000000000000000000000000000000000000010000000000000000000000000000000000000001000000000000d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7c5609109201b000bc160c56091052019d102c160000b21018000d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5ffffa5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7d7",
+    "cd_note": "SDK stats count 2048-byte sector transfers: four reads =8192 bytes; two payload pairs contain364 logical bytes.",
+    "scope": "Two self-contained original helpers; not original game initialization, graphics, audio, protection or gameplay.",
+    "hardware_tested": false
+  },
+  "negative_payload_test_passed": true,
+  "host_test_counts": {
+    "payload_preparation": 5,
+    "C_verifier_checks": 18,
+    "catalog": 6
+  },
+  "independent_static_review": "No blocking helper ABI, relocation or loader integration issue found",
+  "physical_saturn_mode_tested": false,
+  "full_game_booted": false,
+  "missing_input": {
+    "name": "mpr20824.15",
+    "bytes": 4194304,
+    "crc32": "4cf18a25",
+    "sha1": "310961a5f114fea8938a3f514dffd5231e910a5a"
+  },
+  "catalog_counts": {
+    "complete": 198,
+    "partial": 1,
+    "missing": 35,
+    "unsized_final_record": 1
+  },
+  "raw_autosaves_included": false,
+  "reproduction_note": "Recreate captures from supplied ROM/BIOS/SDK with documented commands. Selected RAM evidence is included; full machine states and full source chips are excluded."
+}

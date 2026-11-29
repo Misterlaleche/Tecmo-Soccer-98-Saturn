@@ -1,0 +1,1335 @@
+{
+  "schema_version": 1,
+  "scope": "Static, hash-gated program literal/instruction evidence; no patches or runtime emulation.",
+  "archive": {
+    "path": "/workspace/scratch/9ccfcf27ee46/rom_inputs/twcup98.zip",
+    "stored_size_bytes": 7667401,
+    "sha256": "a187af597c2a5a294565a84c5f1e3a6e0f212b38305eab6eadc210be408ba939",
+    "valid_zip_central_directory": false
+  },
+  "program": {
+    "filename": "epr20819.24",
+    "size_bytes": 1048576,
+    "crc32": "d930dfc8",
+    "sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+    "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+    "matches_manifest": true
+  },
+  "extraction": {
+    "method": "complete_local_header_entry_only",
+    "local_header_raw_offset": "0x00000000",
+    "compressed_payload_raw_offset": "0x00000029",
+    "compressed_size_bytes": 289787,
+    "uncompressed_size_bytes": 1048576,
+    "local_crc32": "d930dfc8",
+    "deflate_stream_complete": true,
+    "warning": "Containing archive is incomplete; this validates only the named program entry."
+  },
+  "manifest": {
+    "path": "/workspace/scratch/9ccfcf27ee46/research_hw/manifest.json",
+    "mame_commit": "dc524e15acfddf13d94455a0c59e7a8ae36ee228"
+  },
+  "disassembler": {
+    "path": "/workspace/scratch/9ccfcf27ee46/research_hw/dasm/sh2_dasm",
+    "source": "MAME src/devices/cpu/sh/sh_dasm.cpp and .h",
+    "mame_commit": "dc524e15acfddf13d94455a0c59e7a8ae36ee228",
+    "mode": "SH-2",
+    "host_objdump": "GNU binutils 2.44 objdump -i reports only i386/iamcu, no SH support"
+  },
+  "coordinate_system": {
+    "all_reported_instruction_offsets": "Zero-based raw byte offsets in unswapped epr20819.24.",
+    "instruction_bytes": "Native big-endian 16-bit SH-2 words; no swap applied.",
+    "contiguous_cart_reload_mapping": "CPU = 0x02200000 + raw_offset, or CPU = 0x02300000 + raw_offset (manifest ROM_RELOAD_PLAIN).",
+    "initial_interleaved_mapping": "CPU byte = 0x02000001 + 2 * raw_offset (ROM_LOAD16_BYTE); this is not the contiguous instruction view used here.",
+    "runtime_ram_mapping": {
+      "raw_start_inclusive": "0x00004000",
+      "raw_end_exclusive": "0x000fc000",
+      "runtime_start": "0x06004000",
+      "runtime_end_exclusive": "0x060fc000",
+      "formula": "runtime_pc = raw_offset + 0x06000000 within the initialized main-program copy",
+      "descriptor_raw_offset": "0x00000f20",
+      "descriptor_raw_hex": "22008000060040000003e00006004000",
+      "descriptor_fields": {
+        "cart_source": "0x22008000",
+        "ram_destination": "0x06004000",
+        "longword_count": "0x0003e000",
+        "main_entry": "0x06004000"
+      },
+      "provenance": "Corroborated by hardware_audit's static ST-V BIOS loader analysis; descriptor bytes independently checked by this script.",
+      "loader_analysis": "USA ST-V BIOS pointer at 0x06000694 resolves to 0x00004500; copy routine at 0x00004526 handles the odd-byte cartridge lane. Source 0x22008000 thus corresponds to raw offset 0x4000, not raw offset 0x8000."
+    },
+    "runtime_ram_mapping_status": "Established statically from loader analysis, not observed in a live execution trace. Later RAM initialization can overwrite part of the copied range; reported protection routines and strings are below raw 0x764d0.",
+    "pc_relative_reference_assumption": "Instruction and literal copied together with their four-byte alignment preserved; decoder is fed raw offsets as pseudo-PCs."
+  },
+  "literal_scan": {
+    "scanned_program_bytes": 1048576,
+    "target_ranges_inclusive": [
+      [
+        "0x04fffff0",
+        "0x04ffffff"
+      ],
+      [
+        "0x24fffff0",
+        "0x24ffffff"
+      ]
+    ],
+    "requested_address_counts": {
+      "0x04fffff0": {
+        "native_big_endian": 0,
+        "little_endian": 0,
+        "adjacent_byte_swap_16bit": 0
+      },
+      "0x04fffff8": {
+        "native_big_endian": 2,
+        "little_endian": 0,
+        "adjacent_byte_swap_16bit": 1
+      },
+      "0x04fffffc": {
+        "native_big_endian": 1,
+        "little_endian": 0,
+        "adjacent_byte_swap_16bit": 0
+      },
+      "0x24fffff0": {
+        "native_big_endian": 0,
+        "little_endian": 0,
+        "adjacent_byte_swap_16bit": 0
+      },
+      "0x24fffff8": {
+        "native_big_endian": 0,
+        "little_endian": 0,
+        "adjacent_byte_swap_16bit": 0
+      },
+      "0x24fffffc": {
+        "native_big_endian": 1,
+        "little_endian": 0,
+        "adjacent_byte_swap_16bit": 0
+      }
+    },
+    "nonzero_matches": [
+      {
+        "address": "0x04fffff1",
+        "encoding": "native_big_endian",
+        "raw_signature_hex": "04fffff1",
+        "count": 1,
+        "raw_offsets": [
+          "0x00009870"
+        ],
+        "interpretation": "Native-endian literal candidate; inspect references"
+      },
+      {
+        "address": "0x04fffff8",
+        "encoding": "native_big_endian",
+        "raw_signature_hex": "04fffff8",
+        "count": 2,
+        "raw_offsets": [
+          "0x00009750",
+          "0x00009874"
+        ],
+        "interpretation": "Native-endian literal candidate; inspect references"
+      },
+      {
+        "address": "0x04fffff8",
+        "encoding": "adjacent_byte_swap_16bit",
+        "raw_signature_hex": "ff04f8ff",
+        "count": 1,
+        "raw_offsets": [
+          "0x0006ce55"
+        ],
+        "interpretation": "Uninterpreted alternate-encoding byte match, not established pointer evidence"
+      },
+      {
+        "address": "0x04fffffa",
+        "encoding": "native_big_endian",
+        "raw_signature_hex": "04fffffa",
+        "count": 1,
+        "raw_offsets": [
+          "0x00009878"
+        ],
+        "interpretation": "Native-endian literal candidate; inspect references"
+      },
+      {
+        "address": "0x04fffffc",
+        "encoding": "native_big_endian",
+        "raw_signature_hex": "04fffffc",
+        "count": 1,
+        "raw_offsets": [
+          "0x0000987c"
+        ],
+        "interpretation": "Native-endian literal candidate; inspect references"
+      },
+      {
+        "address": "0x24fffffc",
+        "encoding": "native_big_endian",
+        "raw_signature_hex": "24fffffc",
+        "count": 1,
+        "raw_offsets": [
+          "0x00009880"
+        ],
+        "interpretation": "Native-endian literal candidate; inspect references"
+      }
+    ],
+    "pc_relative_mov_l_load_candidates": [
+      {
+        "address": "0x04fffff1",
+        "literal_raw_offset": "0x00009870",
+        "load_raw_offset": "0x00009800",
+        "destination_register": "R7",
+        "load": {
+          "raw_offset": "0x00009800",
+          "runtime_pc": "0x06009800",
+          "opcode_hex": "d71b",
+          "instruction": "MOV.L   @($006C,PC),R7 [00009870]"
+        }
+      },
+      {
+        "address": "0x04fffff8",
+        "literal_raw_offset": "0x00009750",
+        "load_raw_offset": "0x00009678",
+        "destination_register": "R4",
+        "load": {
+          "raw_offset": "0x00009678",
+          "runtime_pc": "0x06009678",
+          "opcode_hex": "d435",
+          "instruction": "MOV.L   @($00D4,PC),R4 [00009750]"
+        }
+      },
+      {
+        "address": "0x04fffff8",
+        "literal_raw_offset": "0x00009874",
+        "load_raw_offset": "0x00009804",
+        "destination_register": "R2",
+        "load": {
+          "raw_offset": "0x00009804",
+          "runtime_pc": "0x06009804",
+          "opcode_hex": "d21b",
+          "instruction": "MOV.L   @($006C,PC),R2 [00009874]"
+        }
+      },
+      {
+        "address": "0x04fffffa",
+        "literal_raw_offset": "0x00009878",
+        "load_raw_offset": "0x00009808",
+        "destination_register": "R1",
+        "load": {
+          "raw_offset": "0x00009808",
+          "runtime_pc": "0x06009808",
+          "opcode_hex": "d11b",
+          "instruction": "MOV.L   @($006C,PC),R1 [00009878]"
+        }
+      },
+      {
+        "address": "0x04fffffc",
+        "literal_raw_offset": "0x0000987c",
+        "load_raw_offset": "0x0000980c",
+        "destination_register": "R0",
+        "load": {
+          "raw_offset": "0x0000980c",
+          "runtime_pc": "0x0600980c",
+          "opcode_hex": "d01b",
+          "instruction": "MOV.L   @($006C,PC),R0 [0000987C]"
+        }
+      },
+      {
+        "address": "0x24fffffc",
+        "literal_raw_offset": "0x00009880",
+        "load_raw_offset": "0x00009810",
+        "destination_register": "R6",
+        "load": {
+          "raw_offset": "0x00009810",
+          "runtime_pc": "0x06009810",
+          "opcode_hex": "d61b",
+          "instruction": "MOV.L   @($006C,PC),R6 [00009880]"
+        }
+      }
+    ]
+  },
+  "static_accesses": [
+    {
+      "raw_offset": "0x0000967a",
+      "runtime_pc": "0x0600967a",
+      "opcode_hex": "2451",
+      "address": "0x04fffff8",
+      "direction": "write",
+      "width_bits": 16,
+      "data_register": "R5",
+      "address_register": "R4",
+      "value_or_role": "0x1234 from raw literal 0x9728",
+      "instruction": "MOV.W   R5,@R4"
+    },
+    {
+      "raw_offset": "0x0000967c",
+      "runtime_pc": "0x0600967c",
+      "opcode_hex": "6241",
+      "address": "0x04fffff8",
+      "direction": "read",
+      "width_bits": 16,
+      "data_register": "R2",
+      "address_register": "R4",
+      "value_or_role": "Read-back loop compares with 0x1234; BF at raw 0x9682 targets 0x967c",
+      "instruction": "MOV.W   @R4,R2"
+    },
+    {
+      "raw_offset": "0x00009818",
+      "runtime_pc": "0x06009818",
+      "opcode_hex": "27c0",
+      "address": "0x04fffff1",
+      "direction": "write",
+      "width_bits": 8,
+      "data_register": "R12",
+      "address_register": "R7",
+      "value_or_role": "0; R12 initialized at raw 0x976e",
+      "instruction": "MOV.B   R12,@R7"
+    },
+    {
+      "raw_offset": "0x0000981c",
+      "runtime_pc": "0x0600981c",
+      "opcode_hex": "2251",
+      "address": "0x04fffff8",
+      "direction": "write",
+      "width_bits": 16,
+      "data_register": "R5",
+      "address_register": "R2",
+      "value_or_role": "Low word of source-pointer-derived stream address",
+      "instruction": "MOV.W   R5,@R2"
+    },
+    {
+      "raw_offset": "0x00009824",
+      "runtime_pc": "0x06009824",
+      "opcode_hex": "2151",
+      "address": "0x04fffffa",
+      "direction": "write",
+      "width_bits": 16,
+      "data_register": "R5",
+      "address_register": "R1",
+      "value_or_role": "High word after SHLR16 R5 at raw 0x9820",
+      "instruction": "MOV.W   R5,@R1"
+    },
+    {
+      "raw_offset": "0x00009826",
+      "runtime_pc": "0x06009826",
+      "opcode_hex": "2031",
+      "address": "0x04fffffc",
+      "direction": "write",
+      "width_bits": 16,
+      "data_register": "R3",
+      "address_register": "R0",
+      "value_or_role": "0x1212 from raw literal 0x9850, loaded at 0x9814",
+      "instruction": "MOV.W   R3,@R0"
+    },
+    {
+      "raw_offset": "0x00009828",
+      "runtime_pc": "0x06009828",
+      "opcode_hex": "2720",
+      "address": "0x04fffff1",
+      "direction": "write",
+      "width_bits": 8,
+      "data_register": "R2",
+      "address_register": "R7",
+      "value_or_role": "1; R2 initialized at raw 0x9822",
+      "instruction": "MOV.B   R2,@R7"
+    },
+    {
+      "raw_offset": "0x00009834",
+      "runtime_pc": "0x06009834",
+      "opcode_hex": "6362",
+      "address": "0x24fffffc",
+      "direction": "read",
+      "width_bits": 32,
+      "data_register": "R3",
+      "address_register": "R6",
+      "value_or_role": "Loop read; value stored at @R13 by raw 0x9838; BFS at 0x983a targets 0x9832",
+      "instruction": "MOV.L   @R6,R3"
+    },
+    {
+      "raw_offset": "0x0000983e",
+      "runtime_pc": "0x0600983e",
+      "opcode_hex": "27c0",
+      "address": "0x04fffff1",
+      "direction": "write",
+      "width_bits": 8,
+      "data_register": "R12",
+      "address_register": "R7",
+      "value_or_role": "0 after the loop",
+      "instruction": "MOV.B   R12,@R7"
+    }
+  ],
+  "routine": {
+    "entry_raw_offset": "0x00009764",
+    "entry_runtime_pc": "0x06009764",
+    "return_raw_offset": "0x0000984c",
+    "return_runtime_pc": "0x0600984c",
+    "incoming_direct_bsr_candidates": [],
+    "incoming_calls_status": "No direct BSR encoding targets this raw offset. Two literal-load/JSR chains target 0x06009764; this does not prove all callers were found.",
+    "incoming_literal_jsr_calls": [
+      {
+        "routine_pointer": "0x06009764",
+        "literal_raw_offset": "0x000051b0",
+        "literal_signature_hex": "06009764",
+        "load_raw_offset": "0x0000512a",
+        "load_runtime_pc": "0x0600512a",
+        "following_jsr_matches_loaded_register": true,
+        "call_raw_offset": "0x0000512c",
+        "call_runtime_pc": "0x0600512c",
+        "instructions": [
+          {
+            "raw_offset": "0x0000512a",
+            "runtime_pc": "0x0600512a",
+            "opcode_hex": "d321",
+            "instruction": "MOV.L   @($0084,PC),R3 [000051B0]"
+          },
+          {
+            "raw_offset": "0x0000512c",
+            "runtime_pc": "0x0600512c",
+            "opcode_hex": "430b",
+            "instruction": "JSR     R3"
+          },
+          {
+            "raw_offset": "0x0000512e",
+            "runtime_pc": "0x0600512e",
+            "opcode_hex": "0009",
+            "instruction": "NOP"
+          }
+        ]
+      },
+      {
+        "routine_pointer": "0x06009764",
+        "literal_raw_offset": "0x000052f0",
+        "literal_signature_hex": "06009764",
+        "load_raw_offset": "0x000051f2",
+        "load_runtime_pc": "0x060051f2",
+        "following_jsr_matches_loaded_register": true,
+        "call_raw_offset": "0x000051f4",
+        "call_runtime_pc": "0x060051f4",
+        "instructions": [
+          {
+            "raw_offset": "0x000051f2",
+            "runtime_pc": "0x060051f2",
+            "opcode_hex": "d33f",
+            "instruction": "MOV.L   @($00FC,PC),R3 [000052F0]"
+          },
+          {
+            "raw_offset": "0x000051f4",
+            "runtime_pc": "0x060051f4",
+            "opcode_hex": "430b",
+            "instruction": "JSR     R3"
+          },
+          {
+            "raw_offset": "0x000051f6",
+            "runtime_pc": "0x060051f6",
+            "opcode_hex": "0009",
+            "instruction": "NOP"
+          }
+        ]
+      }
+    ],
+    "incoming_name_arguments": [
+      {
+        "call_raw_offset": "0x0000512c",
+        "call_runtime_pc": "0x0600512c",
+        "argument_register": "R4",
+        "pointer_literal_raw_offset": "0x000051ac",
+        "string_pointer": "0x06064880",
+        "string_raw_offset": "0x00064880",
+        "string": "TECMO.DAT",
+        "note": ""
+      },
+      {
+        "call_raw_offset": "0x000051f4",
+        "call_runtime_pc": "0x060051f4",
+        "argument_register": "R4",
+        "pointer_literal_raw_offset": "0x000052e8",
+        "string_pointer": "0x0606488c",
+        "string_raw_offset": "0x0006488c",
+        "string": "TITLE_W.BIN",
+        "note": "The second call site selects between two names via a branch."
+      },
+      {
+        "call_raw_offset": "0x000051f4",
+        "call_runtime_pc": "0x060051f4",
+        "argument_register": "R4",
+        "pointer_literal_raw_offset": "0x000052ec",
+        "string_pointer": "0x06064898",
+        "string_raw_offset": "0x00064898",
+        "string": "TITLE_S.BIN",
+        "note": "The second call site selects between two names via a branch."
+      }
+    ],
+    "nearby_calls": [
+      {
+        "raw_offset": "0x0000979c",
+        "opcode_hex": "bf7c",
+        "kind": "BSR",
+        "target_raw_offset": "0x00009698"
+      },
+      {
+        "raw_offset": "0x000097d6",
+        "opcode_hex": "420b",
+        "kind": "JSR R2",
+        "literal_target": "0x0605d2a8",
+        "literal_raw_offset": "0x00009864"
+      },
+      {
+        "raw_offset": "0x000097f4",
+        "opcode_hex": "420b",
+        "kind": "JSR R2",
+        "literal_target": "0x0605d2a8",
+        "literal_raw_offset": "0x00009864"
+      }
+    ],
+    "stream_address_formula": "At raw 0x9812, R5 = (((R14 & 0x07ffffff) + 0xfe000000) modulo 2^32) >> 1; actual R14 is not known from this static audit.",
+    "sequence": "Write 0 to f1; write source address low/high words to f8/fa; write 0x1212 to fc; write 1 to f1; read longwords through 0x24fffffc into destination; write 0 to f1."
+  },
+  "windows": [
+    {
+      "name": "word_write_readback_loop",
+      "begin_raw_offset": "0x00009670",
+      "end_raw_offset_exclusive": "0x00009698",
+      "raw_signature_hex": "d236e30095582230d43524516241622d32508bfb7f044f2668f669f66af66bf66cf66df6000b6ef6",
+      "instructions": [
+        {
+          "raw_offset": "0x00009670",
+          "runtime_pc": "0x06009670",
+          "opcode_hex": "d236",
+          "instruction": "MOV.L   @($00D8,PC),R2 [0000974C]"
+        },
+        {
+          "raw_offset": "0x00009672",
+          "runtime_pc": "0x06009672",
+          "opcode_hex": "e300",
+          "instruction": "MOV     #$00,R3"
+        },
+        {
+          "raw_offset": "0x00009674",
+          "runtime_pc": "0x06009674",
+          "opcode_hex": "9558",
+          "instruction": "MOV.W   @($00B0,PC),R5 [00009728]"
+        },
+        {
+          "raw_offset": "0x00009676",
+          "runtime_pc": "0x06009676",
+          "opcode_hex": "2230",
+          "instruction": "MOV.B   R3,@R2"
+        },
+        {
+          "raw_offset": "0x00009678",
+          "runtime_pc": "0x06009678",
+          "opcode_hex": "d435",
+          "instruction": "MOV.L   @($00D4,PC),R4 [00009750]"
+        },
+        {
+          "raw_offset": "0x0000967a",
+          "runtime_pc": "0x0600967a",
+          "opcode_hex": "2451",
+          "instruction": "MOV.W   R5,@R4"
+        },
+        {
+          "raw_offset": "0x0000967c",
+          "runtime_pc": "0x0600967c",
+          "opcode_hex": "6241",
+          "instruction": "MOV.W   @R4,R2"
+        },
+        {
+          "raw_offset": "0x0000967e",
+          "runtime_pc": "0x0600967e",
+          "opcode_hex": "622d",
+          "instruction": "EXTU.W  R2,R2"
+        },
+        {
+          "raw_offset": "0x00009680",
+          "runtime_pc": "0x06009680",
+          "opcode_hex": "3250",
+          "instruction": "CMP/EQ  R5,R2"
+        },
+        {
+          "raw_offset": "0x00009682",
+          "runtime_pc": "0x06009682",
+          "opcode_hex": "8bfb",
+          "instruction": "BF      $0000967C"
+        },
+        {
+          "raw_offset": "0x00009684",
+          "runtime_pc": "0x06009684",
+          "opcode_hex": "7f04",
+          "instruction": "ADD     #$04,R15"
+        },
+        {
+          "raw_offset": "0x00009686",
+          "runtime_pc": "0x06009686",
+          "opcode_hex": "4f26",
+          "instruction": "LDS.L   @R15+,PR"
+        },
+        {
+          "raw_offset": "0x00009688",
+          "runtime_pc": "0x06009688",
+          "opcode_hex": "68f6",
+          "instruction": "MOV.L   @R15+,R8"
+        },
+        {
+          "raw_offset": "0x0000968a",
+          "runtime_pc": "0x0600968a",
+          "opcode_hex": "69f6",
+          "instruction": "MOV.L   @R15+,R9"
+        },
+        {
+          "raw_offset": "0x0000968c",
+          "runtime_pc": "0x0600968c",
+          "opcode_hex": "6af6",
+          "instruction": "MOV.L   @R15+,R10"
+        },
+        {
+          "raw_offset": "0x0000968e",
+          "runtime_pc": "0x0600968e",
+          "opcode_hex": "6bf6",
+          "instruction": "MOV.L   @R15+,R11"
+        },
+        {
+          "raw_offset": "0x00009690",
+          "runtime_pc": "0x06009690",
+          "opcode_hex": "6cf6",
+          "instruction": "MOV.L   @R15+,R12"
+        },
+        {
+          "raw_offset": "0x00009692",
+          "runtime_pc": "0x06009692",
+          "opcode_hex": "6df6",
+          "instruction": "MOV.L   @R15+,R13"
+        },
+        {
+          "raw_offset": "0x00009694",
+          "runtime_pc": "0x06009694",
+          "opcode_hex": "000b",
+          "instruction": "RTS"
+        },
+        {
+          "raw_offset": "0x00009696",
+          "runtime_pc": "0x06009696",
+          "opcode_hex": "6ef6",
+          "instruction": "MOV.L   @R15+,R14"
+        }
+      ]
+    },
+    {
+      "name": "protected_read_routine",
+      "begin_raw_offset": "0x00009764",
+      "end_raw_offset_exclusive": "0x00009850",
+      "raw_signature_hex": "2fe6e301d23a2fd62fc6ec002fb62fa64f227ff8d1372f421f5122306a11dd366ed3a0086bc37b0162bd63ad32308f027e106ed36bc365f2bf7c64e3600e20088bf164e3d62d55435347356c363c6e532f625df162e62d2262e67d042d227d046be62db2d2267d0466b346084608460065d3420b64e364b3d2214408440844003e4c3d4c6be62db27d0466b3460865d3420b64e3d51b64b3d31b4408d71b3e4cd21b3d4cd11b25e9d01b353cd61b4501931c64f227c034e8225144094529e201215120312720e30033428d0665c37501636235422d328ffa7d0427c07f084f266af66bf66cf66df6000b6ef6",
+      "instructions": [
+        {
+          "raw_offset": "0x00009764",
+          "runtime_pc": "0x06009764",
+          "opcode_hex": "2fe6",
+          "instruction": "MOV.L   R14,@-R15"
+        },
+        {
+          "raw_offset": "0x00009766",
+          "runtime_pc": "0x06009766",
+          "opcode_hex": "e301",
+          "instruction": "MOV     #$01,R3"
+        },
+        {
+          "raw_offset": "0x00009768",
+          "runtime_pc": "0x06009768",
+          "opcode_hex": "d23a",
+          "instruction": "MOV.L   @($00E8,PC),R2 [00009854]"
+        },
+        {
+          "raw_offset": "0x0000976a",
+          "runtime_pc": "0x0600976a",
+          "opcode_hex": "2fd6",
+          "instruction": "MOV.L   R13,@-R15"
+        },
+        {
+          "raw_offset": "0x0000976c",
+          "runtime_pc": "0x0600976c",
+          "opcode_hex": "2fc6",
+          "instruction": "MOV.L   R12,@-R15"
+        },
+        {
+          "raw_offset": "0x0000976e",
+          "runtime_pc": "0x0600976e",
+          "opcode_hex": "ec00",
+          "instruction": "MOV     #$00,R12"
+        },
+        {
+          "raw_offset": "0x00009770",
+          "runtime_pc": "0x06009770",
+          "opcode_hex": "2fb6",
+          "instruction": "MOV.L   R11,@-R15"
+        },
+        {
+          "raw_offset": "0x00009772",
+          "runtime_pc": "0x06009772",
+          "opcode_hex": "2fa6",
+          "instruction": "MOV.L   R10,@-R15"
+        },
+        {
+          "raw_offset": "0x00009774",
+          "runtime_pc": "0x06009774",
+          "opcode_hex": "4f22",
+          "instruction": "STS.L   PR,@-R15"
+        },
+        {
+          "raw_offset": "0x00009776",
+          "runtime_pc": "0x06009776",
+          "opcode_hex": "7ff8",
+          "instruction": "ADD     #$F8,R15"
+        },
+        {
+          "raw_offset": "0x00009778",
+          "runtime_pc": "0x06009778",
+          "opcode_hex": "d137",
+          "instruction": "MOV.L   @($00DC,PC),R1 [00009858]"
+        },
+        {
+          "raw_offset": "0x0000977a",
+          "runtime_pc": "0x0600977a",
+          "opcode_hex": "2f42",
+          "instruction": "MOV.L   R4,@R15"
+        },
+        {
+          "raw_offset": "0x0000977c",
+          "runtime_pc": "0x0600977c",
+          "opcode_hex": "1f51",
+          "instruction": "MOV.L   R5,@($04,R15)"
+        },
+        {
+          "raw_offset": "0x0000977e",
+          "runtime_pc": "0x0600977e",
+          "opcode_hex": "2230",
+          "instruction": "MOV.B   R3,@R2"
+        },
+        {
+          "raw_offset": "0x00009780",
+          "runtime_pc": "0x06009780",
+          "opcode_hex": "6a11",
+          "instruction": "MOV.W   @R1,R10"
+        },
+        {
+          "raw_offset": "0x00009782",
+          "runtime_pc": "0x06009782",
+          "opcode_hex": "dd36",
+          "instruction": "MOV.L   @($00D8,PC),R13 [0000985C]"
+        },
+        {
+          "raw_offset": "0x00009784",
+          "runtime_pc": "0x06009784",
+          "opcode_hex": "6ed3",
+          "instruction": "MOV     R13,R14"
+        },
+        {
+          "raw_offset": "0x00009786",
+          "runtime_pc": "0x06009786",
+          "opcode_hex": "a008",
+          "instruction": "BRA     $0000979A"
+        },
+        {
+          "raw_offset": "0x00009788",
+          "runtime_pc": "0x06009788",
+          "opcode_hex": "6bc3",
+          "instruction": "MOV     R12,R11"
+        },
+        {
+          "raw_offset": "0x0000978a",
+          "runtime_pc": "0x0600978a",
+          "opcode_hex": "7b01",
+          "instruction": "ADD     #$01,R11"
+        },
+        {
+          "raw_offset": "0x0000978c",
+          "runtime_pc": "0x0600978c",
+          "opcode_hex": "62bd",
+          "instruction": "EXTU.W  R11,R2"
+        },
+        {
+          "raw_offset": "0x0000978e",
+          "runtime_pc": "0x0600978e",
+          "opcode_hex": "63ad",
+          "instruction": "EXTU.W  R10,R3"
+        },
+        {
+          "raw_offset": "0x00009790",
+          "runtime_pc": "0x06009790",
+          "opcode_hex": "3230",
+          "instruction": "CMP/EQ  R3,R2"
+        },
+        {
+          "raw_offset": "0x00009792",
+          "runtime_pc": "0x06009792",
+          "opcode_hex": "8f02",
+          "instruction": "BFS     $0000979A"
+        },
+        {
+          "raw_offset": "0x00009794",
+          "runtime_pc": "0x06009794",
+          "opcode_hex": "7e10",
+          "instruction": "ADD     #$10,R14"
+        },
+        {
+          "raw_offset": "0x00009796",
+          "runtime_pc": "0x06009796",
+          "opcode_hex": "6ed3",
+          "instruction": "MOV     R13,R14"
+        },
+        {
+          "raw_offset": "0x00009798",
+          "runtime_pc": "0x06009798",
+          "opcode_hex": "6bc3",
+          "instruction": "MOV     R12,R11"
+        },
+        {
+          "raw_offset": "0x0000979a",
+          "runtime_pc": "0x0600979a",
+          "opcode_hex": "65f2",
+          "instruction": "MOV.L   @R15,R5"
+        },
+        {
+          "raw_offset": "0x0000979c",
+          "runtime_pc": "0x0600979c",
+          "opcode_hex": "bf7c",
+          "instruction": "BSR     $00009698"
+        },
+        {
+          "raw_offset": "0x0000979e",
+          "runtime_pc": "0x0600979e",
+          "opcode_hex": "64e3",
+          "instruction": "MOV     R14,R4"
+        },
+        {
+          "raw_offset": "0x000097a0",
+          "runtime_pc": "0x060097a0",
+          "opcode_hex": "600e",
+          "instruction": "EXTS.B  R0,R0"
+        },
+        {
+          "raw_offset": "0x000097a2",
+          "runtime_pc": "0x060097a2",
+          "opcode_hex": "2008",
+          "instruction": "TST     R0,R0"
+        },
+        {
+          "raw_offset": "0x000097a4",
+          "runtime_pc": "0x060097a4",
+          "opcode_hex": "8bf1",
+          "instruction": "BF      $0000978A"
+        },
+        {
+          "raw_offset": "0x000097a6",
+          "runtime_pc": "0x060097a6",
+          "opcode_hex": "64e3",
+          "instruction": "MOV     R14,R4"
+        },
+        {
+          "raw_offset": "0x000097a8",
+          "runtime_pc": "0x060097a8",
+          "opcode_hex": "d62d",
+          "instruction": "MOV.L   @($00B4,PC),R6 [00009860]"
+        },
+        {
+          "raw_offset": "0x000097aa",
+          "runtime_pc": "0x060097aa",
+          "opcode_hex": "5543",
+          "instruction": "MOV.L   @($0C,R4),R5"
+        },
+        {
+          "raw_offset": "0x000097ac",
+          "runtime_pc": "0x060097ac",
+          "opcode_hex": "5347",
+          "instruction": "MOV.L   @($1C,R4),R3"
+        },
+        {
+          "raw_offset": "0x000097ae",
+          "runtime_pc": "0x060097ae",
+          "opcode_hex": "356c",
+          "instruction": "ADD     R6,R5"
+        },
+        {
+          "raw_offset": "0x000097b0",
+          "runtime_pc": "0x060097b0",
+          "opcode_hex": "363c",
+          "instruction": "ADD     R3,R6"
+        },
+        {
+          "raw_offset": "0x000097b2",
+          "runtime_pc": "0x060097b2",
+          "opcode_hex": "6e53",
+          "instruction": "MOV     R5,R14"
+        },
+        {
+          "raw_offset": "0x000097b4",
+          "runtime_pc": "0x060097b4",
+          "opcode_hex": "2f62",
+          "instruction": "MOV.L   R6,@R15"
+        },
+        {
+          "raw_offset": "0x000097b6",
+          "runtime_pc": "0x060097b6",
+          "opcode_hex": "5df1",
+          "instruction": "MOV.L   @($04,R15),R13"
+        },
+        {
+          "raw_offset": "0x000097b8",
+          "runtime_pc": "0x060097b8",
+          "opcode_hex": "62e6",
+          "instruction": "MOV.L   @R14+,R2"
+        },
+        {
+          "raw_offset": "0x000097ba",
+          "runtime_pc": "0x060097ba",
+          "opcode_hex": "2d22",
+          "instruction": "MOV.L   R2,@R13"
+        },
+        {
+          "raw_offset": "0x000097bc",
+          "runtime_pc": "0x060097bc",
+          "opcode_hex": "62e6",
+          "instruction": "MOV.L   @R14+,R2"
+        },
+        {
+          "raw_offset": "0x000097be",
+          "runtime_pc": "0x060097be",
+          "opcode_hex": "7d04",
+          "instruction": "ADD     #$04,R13"
+        },
+        {
+          "raw_offset": "0x000097c0",
+          "runtime_pc": "0x060097c0",
+          "opcode_hex": "2d22",
+          "instruction": "MOV.L   R2,@R13"
+        },
+        {
+          "raw_offset": "0x000097c2",
+          "runtime_pc": "0x060097c2",
+          "opcode_hex": "7d04",
+          "instruction": "ADD     #$04,R13"
+        },
+        {
+          "raw_offset": "0x000097c4",
+          "runtime_pc": "0x060097c4",
+          "opcode_hex": "6be6",
+          "instruction": "MOV.L   @R14+,R11"
+        },
+        {
+          "raw_offset": "0x000097c6",
+          "runtime_pc": "0x060097c6",
+          "opcode_hex": "2db2",
+          "instruction": "MOV.L   R11,@R13"
+        },
+        {
+          "raw_offset": "0x000097c8",
+          "runtime_pc": "0x060097c8",
+          "opcode_hex": "d226",
+          "instruction": "MOV.L   @($0098,PC),R2 [00009864]"
+        },
+        {
+          "raw_offset": "0x000097ca",
+          "runtime_pc": "0x060097ca",
+          "opcode_hex": "7d04",
+          "instruction": "ADD     #$04,R13"
+        },
+        {
+          "raw_offset": "0x000097cc",
+          "runtime_pc": "0x060097cc",
+          "opcode_hex": "66b3",
+          "instruction": "MOV     R11,R6"
+        },
+        {
+          "raw_offset": "0x000097ce",
+          "runtime_pc": "0x060097ce",
+          "opcode_hex": "4608",
+          "instruction": "SHLL2   R6"
+        },
+        {
+          "raw_offset": "0x000097d0",
+          "runtime_pc": "0x060097d0",
+          "opcode_hex": "4608",
+          "instruction": "SHLL2   R6"
+        },
+        {
+          "raw_offset": "0x000097d2",
+          "runtime_pc": "0x060097d2",
+          "opcode_hex": "4600",
+          "instruction": "SHLL    R6"
+        },
+        {
+          "raw_offset": "0x000097d4",
+          "runtime_pc": "0x060097d4",
+          "opcode_hex": "65d3",
+          "instruction": "MOV     R13,R5"
+        },
+        {
+          "raw_offset": "0x000097d6",
+          "runtime_pc": "0x060097d6",
+          "opcode_hex": "420b",
+          "instruction": "JSR     R2"
+        },
+        {
+          "raw_offset": "0x000097d8",
+          "runtime_pc": "0x060097d8",
+          "opcode_hex": "64e3",
+          "instruction": "MOV     R14,R4"
+        },
+        {
+          "raw_offset": "0x000097da",
+          "runtime_pc": "0x060097da",
+          "opcode_hex": "64b3",
+          "instruction": "MOV     R11,R4"
+        },
+        {
+          "raw_offset": "0x000097dc",
+          "runtime_pc": "0x060097dc",
+          "opcode_hex": "d221",
+          "instruction": "MOV.L   @($0084,PC),R2 [00009864]"
+        },
+        {
+          "raw_offset": "0x000097de",
+          "runtime_pc": "0x060097de",
+          "opcode_hex": "4408",
+          "instruction": "SHLL2   R4"
+        },
+        {
+          "raw_offset": "0x000097e0",
+          "runtime_pc": "0x060097e0",
+          "opcode_hex": "4408",
+          "instruction": "SHLL2   R4"
+        },
+        {
+          "raw_offset": "0x000097e2",
+          "runtime_pc": "0x060097e2",
+          "opcode_hex": "4400",
+          "instruction": "SHLL    R4"
+        },
+        {
+          "raw_offset": "0x000097e4",
+          "runtime_pc": "0x060097e4",
+          "opcode_hex": "3e4c",
+          "instruction": "ADD     R4,R14"
+        },
+        {
+          "raw_offset": "0x000097e6",
+          "runtime_pc": "0x060097e6",
+          "opcode_hex": "3d4c",
+          "instruction": "ADD     R4,R13"
+        },
+        {
+          "raw_offset": "0x000097e8",
+          "runtime_pc": "0x060097e8",
+          "opcode_hex": "6be6",
+          "instruction": "MOV.L   @R14+,R11"
+        },
+        {
+          "raw_offset": "0x000097ea",
+          "runtime_pc": "0x060097ea",
+          "opcode_hex": "2db2",
+          "instruction": "MOV.L   R11,@R13"
+        },
+        {
+          "raw_offset": "0x000097ec",
+          "runtime_pc": "0x060097ec",
+          "opcode_hex": "7d04",
+          "instruction": "ADD     #$04,R13"
+        },
+        {
+          "raw_offset": "0x000097ee",
+          "runtime_pc": "0x060097ee",
+          "opcode_hex": "66b3",
+          "instruction": "MOV     R11,R6"
+        },
+        {
+          "raw_offset": "0x000097f0",
+          "runtime_pc": "0x060097f0",
+          "opcode_hex": "4608",
+          "instruction": "SHLL2   R6"
+        },
+        {
+          "raw_offset": "0x000097f2",
+          "runtime_pc": "0x060097f2",
+          "opcode_hex": "65d3",
+          "instruction": "MOV     R13,R5"
+        },
+        {
+          "raw_offset": "0x000097f4",
+          "runtime_pc": "0x060097f4",
+          "opcode_hex": "420b",
+          "instruction": "JSR     R2"
+        },
+        {
+          "raw_offset": "0x000097f6",
+          "runtime_pc": "0x060097f6",
+          "opcode_hex": "64e3",
+          "instruction": "MOV     R14,R4"
+        },
+        {
+          "raw_offset": "0x000097f8",
+          "runtime_pc": "0x060097f8",
+          "opcode_hex": "d51b",
+          "instruction": "MOV.L   @($006C,PC),R5 [00009868]"
+        },
+        {
+          "raw_offset": "0x000097fa",
+          "runtime_pc": "0x060097fa",
+          "opcode_hex": "64b3",
+          "instruction": "MOV     R11,R4"
+        },
+        {
+          "raw_offset": "0x000097fc",
+          "runtime_pc": "0x060097fc",
+          "opcode_hex": "d31b",
+          "instruction": "MOV.L   @($006C,PC),R3 [0000986C]"
+        },
+        {
+          "raw_offset": "0x000097fe",
+          "runtime_pc": "0x060097fe",
+          "opcode_hex": "4408",
+          "instruction": "SHLL2   R4"
+        },
+        {
+          "raw_offset": "0x00009800",
+          "runtime_pc": "0x06009800",
+          "opcode_hex": "d71b",
+          "instruction": "MOV.L   @($006C,PC),R7 [00009870]"
+        },
+        {
+          "raw_offset": "0x00009802",
+          "runtime_pc": "0x06009802",
+          "opcode_hex": "3e4c",
+          "instruction": "ADD     R4,R14"
+        },
+        {
+          "raw_offset": "0x00009804",
+          "runtime_pc": "0x06009804",
+          "opcode_hex": "d21b",
+          "instruction": "MOV.L   @($006C,PC),R2 [00009874]"
+        },
+        {
+          "raw_offset": "0x00009806",
+          "runtime_pc": "0x06009806",
+          "opcode_hex": "3d4c",
+          "instruction": "ADD     R4,R13"
+        },
+        {
+          "raw_offset": "0x00009808",
+          "runtime_pc": "0x06009808",
+          "opcode_hex": "d11b",
+          "instruction": "MOV.L   @($006C,PC),R1 [00009878]"
+        },
+        {
+          "raw_offset": "0x0000980a",
+          "runtime_pc": "0x0600980a",
+          "opcode_hex": "25e9",
+          "instruction": "AND     R14,R5"
+        },
+        {
+          "raw_offset": "0x0000980c",
+          "runtime_pc": "0x0600980c",
+          "opcode_hex": "d01b",
+          "instruction": "MOV.L   @($006C,PC),R0 [0000987C]"
+        },
+        {
+          "raw_offset": "0x0000980e",
+          "runtime_pc": "0x0600980e",
+          "opcode_hex": "353c",
+          "instruction": "ADD     R3,R5"
+        },
+        {
+          "raw_offset": "0x00009810",
+          "runtime_pc": "0x06009810",
+          "opcode_hex": "d61b",
+          "instruction": "MOV.L   @($006C,PC),R6 [00009880]"
+        },
+        {
+          "raw_offset": "0x00009812",
+          "runtime_pc": "0x06009812",
+          "opcode_hex": "4501",
+          "instruction": "SHLR    R5"
+        },
+        {
+          "raw_offset": "0x00009814",
+          "runtime_pc": "0x06009814",
+          "opcode_hex": "931c",
+          "instruction": "MOV.W   @($0038,PC),R3 [00009850]"
+        },
+        {
+          "raw_offset": "0x00009816",
+          "runtime_pc": "0x06009816",
+          "opcode_hex": "64f2",
+          "instruction": "MOV.L   @R15,R4"
+        },
+        {
+          "raw_offset": "0x00009818",
+          "runtime_pc": "0x06009818",
+          "opcode_hex": "27c0",
+          "instruction": "MOV.B   R12,@R7"
+        },
+        {
+          "raw_offset": "0x0000981a",
+          "runtime_pc": "0x0600981a",
+          "opcode_hex": "34e8",
+          "instruction": "SUB     R14,R4"
+        },
+        {
+          "raw_offset": "0x0000981c",
+          "runtime_pc": "0x0600981c",
+          "opcode_hex": "2251",
+          "instruction": "MOV.W   R5,@R2"
+        },
+        {
+          "raw_offset": "0x0000981e",
+          "runtime_pc": "0x0600981e",
+          "opcode_hex": "4409",
+          "instruction": "SHLR2   R4"
+        },
+        {
+          "raw_offset": "0x00009820",
+          "runtime_pc": "0x06009820",
+          "opcode_hex": "4529",
+          "instruction": "SHLR16  R5"
+        },
+        {
+          "raw_offset": "0x00009822",
+          "runtime_pc": "0x06009822",
+          "opcode_hex": "e201",
+          "instruction": "MOV     #$01,R2"
+        },
+        {
+          "raw_offset": "0x00009824",
+          "runtime_pc": "0x06009824",
+          "opcode_hex": "2151",
+          "instruction": "MOV.W   R5,@R1"
+        },
+        {
+          "raw_offset": "0x00009826",
+          "runtime_pc": "0x06009826",
+          "opcode_hex": "2031",
+          "instruction": "MOV.W   R3,@R0"
+        },
+        {
+          "raw_offset": "0x00009828",
+          "runtime_pc": "0x06009828",
+          "opcode_hex": "2720",
+          "instruction": "MOV.B   R2,@R7"
+        },
+        {
+          "raw_offset": "0x0000982a",
+          "runtime_pc": "0x0600982a",
+          "opcode_hex": "e300",
+          "instruction": "MOV     #$00,R3"
+        },
+        {
+          "raw_offset": "0x0000982c",
+          "runtime_pc": "0x0600982c",
+          "opcode_hex": "3342",
+          "instruction": "CMP/HS  R4,R3"
+        },
+        {
+          "raw_offset": "0x0000982e",
+          "runtime_pc": "0x0600982e",
+          "opcode_hex": "8d06",
+          "instruction": "BTS     $0000983E"
+        },
+        {
+          "raw_offset": "0x00009830",
+          "runtime_pc": "0x06009830",
+          "opcode_hex": "65c3",
+          "instruction": "MOV     R12,R5"
+        },
+        {
+          "raw_offset": "0x00009832",
+          "runtime_pc": "0x06009832",
+          "opcode_hex": "7501",
+          "instruction": "ADD     #$01,R5"
+        },
+        {
+          "raw_offset": "0x00009834",
+          "runtime_pc": "0x06009834",
+          "opcode_hex": "6362",
+          "instruction": "MOV.L   @R6,R3"
+        },
+        {
+          "raw_offset": "0x00009836",
+          "runtime_pc": "0x06009836",
+          "opcode_hex": "3542",
+          "instruction": "CMP/HS  R4,R5"
+        },
+        {
+          "raw_offset": "0x00009838",
+          "runtime_pc": "0x06009838",
+          "opcode_hex": "2d32",
+          "instruction": "MOV.L   R3,@R13"
+        },
+        {
+          "raw_offset": "0x0000983a",
+          "runtime_pc": "0x0600983a",
+          "opcode_hex": "8ffa",
+          "instruction": "BFS     $00009832"
+        },
+        {
+          "raw_offset": "0x0000983c",
+          "runtime_pc": "0x0600983c",
+          "opcode_hex": "7d04",
+          "instruction": "ADD     #$04,R13"
+        },
+        {
+          "raw_offset": "0x0000983e",
+          "runtime_pc": "0x0600983e",
+          "opcode_hex": "27c0",
+          "instruction": "MOV.B   R12,@R7"
+        },
+        {
+          "raw_offset": "0x00009840",
+          "runtime_pc": "0x06009840",
+          "opcode_hex": "7f08",
+          "instruction": "ADD     #$08,R15"
+        },
+        {
+          "raw_offset": "0x00009842",
+          "runtime_pc": "0x06009842",
+          "opcode_hex": "4f26",
+          "instruction": "LDS.L   @R15+,PR"
+        },
+        {
+          "raw_offset": "0x00009844",
+          "runtime_pc": "0x06009844",
+          "opcode_hex": "6af6",
+          "instruction": "MOV.L   @R15+,R10"
+        },
+        {
+          "raw_offset": "0x00009846",
+          "runtime_pc": "0x06009846",
+          "opcode_hex": "6bf6",
+          "instruction": "MOV.L   @R15+,R11"
+        },
+        {
+          "raw_offset": "0x00009848",
+          "runtime_pc": "0x06009848",
+          "opcode_hex": "6cf6",
+          "instruction": "MOV.L   @R15+,R12"
+        },
+        {
+          "raw_offset": "0x0000984a",
+          "runtime_pc": "0x0600984a",
+          "opcode_hex": "6df6",
+          "instruction": "MOV.L   @R15+,R13"
+        },
+        {
+          "raw_offset": "0x0000984c",
+          "runtime_pc": "0x0600984c",
+          "opcode_hex": "000b",
+          "instruction": "RTS"
+        },
+        {
+          "raw_offset": "0x0000984e",
+          "runtime_pc": "0x0600984e",
+          "opcode_hex": "6ef6",
+          "instruction": "MOV.L   @R15+,R14"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Literal scanning is not complete control-flow or data-flow analysis and does not enumerate all protection uses.",
+    "No exact 0x04fffff0 literal is not evidence of absence: byte-address 0x04fffff1 is explicitly used.",
+    "Static instruction evidence does not prove any instruction executed during a particular game state.",
+    "No missing bytes in the truncated fifth data ROM were recovered, replaced, or assumed valid.",
+    "No ROM files or patches are written by this script; output is metadata and bounded instruction snippets only."
+  ]
+}

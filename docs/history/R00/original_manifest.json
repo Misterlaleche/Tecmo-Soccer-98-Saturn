@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "status": "reference_manifest_verified_against_pinned_mame_source",
+  "set": "twcup98",
+  "title": "Tecmo World Cup '98 (JUET 980410 V1.000)",
+  "manufacturer": "Tecmo",
+  "year": 1998,
+  "provenance": {
+    "repository": "mamedev/mame",
+    "commit": "dc524e15acfddf13d94455a0c59e7a8ae36ee228",
+    "commit_timestamp_utc": "2026-11-28T19:47:02Z",
+    "fetched_date_utc": "2026-11-29",
+    "source_path": "src/mame/sega/stv.cpp",
+    "source_blob_sha": "f0995a90e64139c93c03cde1e135cccd91730463",
+    "manifest_lines": [
+      2845,
+      2859
+    ],
+    "url": "https://github.com/mamedev/mame/blob/dc524e15acfddf13d94455a0c59e7a8ae36ee228/src/mame/sega/stv.cpp#L2845-L2859",
+    "source_license": "LGPL-2.1+",
+    "method": "GitHub connector fetch_file; verified pinned commit returns same blob SHA as default branch",
+    "notes": "Manifest is metadata from MAME; hashes validate raw, unswapped individual ROM files."
+  },
+  "cart_region": {
+    "tag": "cart",
+    "size_bytes": 50331648,
+    "size_hex": "0x03000000",
+    "fill_byte": "0xff",
+    "endianness": "32-bit big-endian",
+    "cpu_base": "0x02000000",
+    "cpu_end_inclusive": "0x04ffffff",
+    "uncached_mirror_base": "0x22000000",
+    "cpu_mapped_region_tag": "abus",
+    "selected_cart_behavior": "MAME copies the selected 48 MiB cart region into the abus region; SMPC PDR1 bits 0-1 select cart.",
+    "unique_rom_bytes": 17825792,
+    "unique_rom_mib": 17,
+    "high_water_region_offset_exclusive": "0x01400000",
+    "remaining_erased_region_interval": [
+      "0x01400000",
+      "0x02ffffff"
+    ],
+    "note": "Region offsets are not CPU addresses. CPU address = 0x02000000 + region offset. The final 16 CPU bytes also have a protection register handler on the master CPU."
+  },
+  "roms": [
+    {
+      "filename": "epr20819.24",
+      "size_bytes": 1048576,
+      "crc32": "d930dfc8",
+      "sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+      "test_socket": "IC13",
+      "physical_label_socket": "24",
+      "load": {
+        "macro": "ROM_LOAD16_BYTE",
+        "region_offset": "0x00000001",
+        "input_byte_stride": 1,
+        "output_byte_stride": 2,
+        "byte_swap": false,
+        "cpu_first_byte": "0x02000001",
+        "cpu_last_byte": "0x021fffff"
+      },
+      "reloads": [
+        {
+          "macro": "ROM_RELOAD_PLAIN",
+          "region_offset": "0x00200000",
+          "size_bytes": 1048576,
+          "output_byte_stride": 1,
+          "cpu_start": "0x02200000",
+          "cpu_end_inclusive": "0x022fffff"
+        },
+        {
+          "macro": "ROM_RELOAD_PLAIN",
+          "region_offset": "0x00300000",
+          "size_bytes": 1048576,
+          "output_byte_stride": 1,
+          "cpu_start": "0x02300000",
+          "cpu_end_inclusive": "0x023fffff"
+        }
+      ],
+      "note": "Even bytes of region offsets 0x00000000-0x001fffff retain 0xff; reloads copy original file bytes contiguously, not the interleaved region image."
+    },
+    {
+      "filename": "mpr20821.12",
+      "size_bytes": 4194304,
+      "crc32": "2d930d23",
+      "sha1": "5fcaf4257f3639cb3aa407d2936f616499a09d97",
+      "test_socket": "IC2",
+      "load": {
+        "macro": "ROM_LOAD16_WORD_SWAP",
+        "region_offset": "0x00400000",
+        "swap_each_16_bit_pair": true,
+        "cpu_start": "0x02400000",
+        "cpu_end_inclusive": "0x027fffff"
+      }
+    },
+    {
+      "filename": "mpr20822.13",
+      "size_bytes": 4194304,
+      "crc32": "8b33a5e2",
+      "sha1": "d5689ac8aad63509febe9aa4077351be09b2d8d4",
+      "test_socket": "IC3",
+      "load": {
+        "macro": "ROM_LOAD16_WORD_SWAP",
+        "region_offset": "0x00800000",
+        "swap_each_16_bit_pair": true,
+        "cpu_start": "0x02800000",
+        "cpu_end_inclusive": "0x02bfffff"
+      }
+    },
+    {
+      "filename": "mpr20823.14",
+      "size_bytes": 4194304,
+      "crc32": "6e6d4e95",
+      "sha1": "c387d03ba27580c62ac0bf780915fdf41552df6f",
+      "test_socket": "IC4",
+      "load": {
+        "macro": "ROM_LOAD16_WORD_SWAP",
+        "region_offset": "0x00c00000",
+        "swap_each_16_bit_pair": true,
+        "cpu_start": "0x02c00000",
+        "cpu_end_inclusive": "0x02ffffff"
+      }
+    },
+    {
+      "filename": "mpr20824.15",
+      "size_bytes": 4194304,
+      "crc32": "4cf18a25",
+      "sha1": "310961a5f114fea8938a3f514dffd5231e910a5a",
+      "test_socket": "IC5",
+      "load": {
+        "macro": "ROM_LOAD16_WORD_SWAP",
+        "region_offset": "0x01000000",
+        "swap_each_16_bit_pair": true,
+        "cpu_start": "0x03000000",
+        "cpu_end_inclusive": "0x033fffff"
+      }
+    }
+  ],
+  "protection": {
+    "device": "Sega 315-5881",
+    "key_hex": "05200913",
+    "module": "317-5039-COM",
+    "cart_number": "610-0374-89",
+    "registers_cpu_range": [
+      "0x04fffff0",
+      "0x04ffffff"
+    ],
+    "documented_uses_in_stv_cpp": [
+      "Tecmo logo",
+      "player movement"
+    ],
+    "source_path": "src/mame/sega/315-5881_crypt.cpp",
+    "source_blob_sha": "3d3d403295e780637d9e5cb40a61720d8edeaeb2",
+    "source_license": "BSD-3-Clause",
+    "boundary_behavior": "enc_start checks buffer_bit2 < 14; if true it takes next header high bits from buffer2a low two bits instead of reading another word. Source comment specifically says twcup98 needs this; twsoc98 title stream expects normal path at 14."
+  },
+  "initialization": {
+    "machine": "stv_5881",
+    "input_ports": "stv",
+    "function": "init_twcup98",
+    "main_pc_flush": "0x0605edde",
+    "slave_pc_flush": "0x06062bca",
+    "steps": [
+      "register main and slave DRC pc flushes",
+      "init_stv",
+      "install_common_protection"
+    ],
+    "note": "The pc flushes are emulator DRC configuration, not game patches or a native loader entry point."
+  },
+  "bios": {
+    "dependency": "STV_BIOS",
+    "size_bytes": 524288,
+    "note": "Separate ST-V BIOS dependency. A retail Saturn BIOS is not the ST-V BIOS; final Saturn port may replace startup/runtime assumptions rather than ship an ST-V BIOS.",
+    "default_japan": {
+      "filename": "epr-23603.ic8",
+      "crc32": "f688ae60",
+      "sha1": "1a31b6b1a4257fcb6ac6a91e67dd798f91505f48"
+    },
+    "europe": {
+      "filename": "epr-17954a.ic8",
+      "crc32": "f7722da3",
+      "sha1": "af79cff317e5b57d49e463af16a9f616ed1eee08"
+    },
+    "usa": {
+      "filename": "epr-17952a.ic8",
+      "crc32": "d1be2adf",
+      "sha1": "eaf1c3e5d602e1139d2090a78d7e19f04f916794"
+    }
+  },
+  "mame_status": {
+    "flags": [
+      "MACHINE_NOT_WORKING",
+      "MACHINE_IMPERFECT_SOUND",
+      "MACHINE_IMPERFECT_GRAPHICS"
+    ],
+    "source_comment": "some situations with the GK result in the game stalling, maybe CPU core bug??",
+    "caution": "Comment is an emulator maintainer hypothesis, not a proven cause. A successful attract mode is not proof of correct gameplay."
+  },
+  "sibling_variant": {
+    "set": "twsoc98",
+    "title": "Tecmo World Soccer '98 (JUET 980410 V1.000)",
+    "program_filename": "epr-20820.ic24",
+    "program_size_bytes": 1048576,
+    "program_crc32": "b10451f9",
+    "program_sha1": "180b5071eaa5d6e9903da3fe4845ee2b6a93ef22",
+    "shared_data_roms": true,
+    "shared_protection_key": true,
+    "note": "Do not treat World Soccer and World Cup program files or compressed streams as identical."
+  },
+  "actual_inputs_status": "See actual_rom_audit.json: four of five chips verified; last chip truncated."
+}
