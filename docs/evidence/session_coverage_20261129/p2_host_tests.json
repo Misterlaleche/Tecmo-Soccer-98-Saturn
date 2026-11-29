@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/tmp/tecmo-continue-recovered/native_cd_r03/boot_analysis/input_injection/test_second_pad.py",
+    "-v"
+  ],
+  "environment": {
+    "TWC_TEST_MEDNAFEN_APPDIR": "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir"
+  },
+  "exit_code": 0,
+  "elapsed_seconds": 3.6337945490085986,
+  "stdout": "",
+  "stderr": "test_base_game_config_directory_is_pinned_to_the_audited_destination (__main__.SecondPadLauncherTests.test_base_game_config_directory_is_pinned_to_the_audited_destination) ... ok\ntest_command_collision_rejects_launch_before_any_override (__main__.SecondPadLauncherTests.test_command_collision_rejects_launch_before_any_override) ... ok\ntest_existing_launch_receipt_is_never_overwritten (__main__.SecondPadLauncherTests.test_existing_launch_receipt_is_never_overwritten) ... ok\ntest_first_pad_collision_rejects_launch (__main__.SecondPadLauncherTests.test_first_pad_collision_rejects_launch) ... ok\ntest_forwarded_audited_game_config_directory_is_allowed (__main__.SecondPadLauncherTests.test_forwarded_audited_game_config_directory_is_allowed) ... ok\ntest_forwarded_command_mapping_cannot_bypass_collision_check (__main__.SecondPadLauncherTests.test_forwarded_command_mapping_cannot_bypass_collision_check) ... ok\ntest_forwarded_controller_mapping_cannot_replace_the_fixed_profile (__main__.SecondPadLauncherTests.test_forwarded_controller_mapping_cannot_replace_the_fixed_profile) ... ok\ntest_forwarded_external_game_config_directory_is_rejected (__main__.SecondPadLauncherTests.test_forwarded_external_game_config_directory_is_rejected) ... ok\ntest_forwarded_game_config_directory_requires_a_value (__main__.SecondPadLauncherTests.test_forwarded_game_config_directory_requires_a_value) ... ok\ntest_forwarded_override_config_cannot_bypass_collision_check (__main__.SecondPadLauncherTests.test_forwarded_override_config_cannot_bypass_collision_check) ... ok\ntest_fresh_destination_copies_explicit_reference_config (__main__.SecondPadLauncherTests.test_fresh_destination_copies_explicit_reference_config) ... ok\ntest_game_overlay_cannot_disable_the_second_pad (__main__.SecondPadLauncherTests.test_game_overlay_cannot_disable_the_second_pad) ... ok\ntest_launcher_passes_fixed_second_pad_mapping_and_preserves_existing_config (__main__.SecondPadLauncherTests.test_launcher_passes_fixed_second_pad_mapping_and_preserves_existing_config) ... ok\ntest_matching_module_overlay_is_allowed (__main__.SecondPadLauncherTests.test_matching_module_overlay_is_allowed) ... ok\ntest_missing_fresh_reference_config_rejects_launch (__main__.SecondPadLauncherTests.test_missing_fresh_reference_config_rejects_launch) ... ok\ntest_module_overlay_cannot_replace_the_independent_second_pad_key (__main__.SecondPadLauncherTests.test_module_overlay_cannot_replace_the_independent_second_pad_key) ... ok\ntest_overlay_cannot_clear_the_second_pad_a_binding (__main__.SecondPadLauncherTests.test_overlay_cannot_clear_the_second_pad_a_binding) ... ok\ntest_overlay_cannot_redirect_to_unchecked_game_configs (__main__.SecondPadLauncherTests.test_overlay_cannot_redirect_to_unchecked_game_configs) ... ok\ntest_all_second_pad_controls_reach_actual_sdl_queue (__main__.SecondPadQueueTests.test_all_second_pad_controls_reach_actual_sdl_queue) ... ok\ntest_existing_first_pad_coin_start_sequence_is_unchanged (__main__.SecondPadQueueTests.test_existing_first_pad_coin_start_sequence_is_unchanged) ... ok\ntest_overlapping_first_and_second_pad_holds_are_distinct (__main__.SecondPadQueueTests.test_overlapping_first_and_second_pad_holds_are_distinct) ... ok\ntest_reset_power_quit_and_debug_keys_are_rejected_before_any_event (__main__.SecondPadQueueTests.test_reset_power_quit_and_debug_keys_are_rejected_before_any_event) ... ok\ntest_second_pad_press_without_release_is_rejected_before_any_event (__main__.SecondPadQueueTests.test_second_pad_press_without_release_is_rejected_before_any_event) ... ok\n\n----------------------------------------------------------------------\nRan 23 tests in 3.555s\n\nOK\n",
+  "source_sha256": {
+    "test_second_pad.py": "89aa3b8b4861b3e64bd37624850b25d73bfb805581ce89923fd2b30dfc174d1b",
+    "mednafen_two_pads.py": "29d50df46a5b3d9ff1cc52b9effbcb69fd7a6b4f251953496680c48ca10c119a",
+    "sdl_event_inject.c": "e1ff2e2ff5b3f8c8e0b4fca7ea57017224285a2c11f8cfe98e95a3fcbe8fba70",
+    "queue_event_probe.c": "d559e5a83d8e8ce3f23e3afd79ab31c5f6a664e0499d58534ceffbd92ccdae1d",
+    "sdl2_event_abi.h": "a25c8f4fc3e66a22aad1cb90ff72735ba3843881de98893165942c37a28a7641"
+  },
+  "scope": "Launcher subprocess boundary tests and real SDL queue tests; no game emulator execution."
+}

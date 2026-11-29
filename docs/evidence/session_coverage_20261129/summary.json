@@ -1,0 +1,295 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "kind": "New recoverable emulator validation after environment restart",
+  "native_image_unchanged": true,
+  "disc_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f",
+  "tools_commit": "1687ec0f6843850831055368c14d7fc230ce0ac2",
+  "tools_tree": "f53eac587701950033230356ce8979882aa51930",
+  "new_capture_count": 12,
+  "historical_parent_sha256": "cfe810a88d65a4a558db535c5879262048bff45d728c9a82cbcf06f07a11fe5c",
+  "runs": [
+    {
+      "run": "p2/p2_a_confirm",
+      "state_sha256": "062a4f50ae67d320cf6d6771671cd6e08e96f7d022c23d288cdcfa8e8bcf5db9",
+      "receipt_sha256": "9c27601f7dadf707f0325aad9bdcf88313583239b1210b549cd032c7c98fc8de",
+      "source_state_sha256": "5318f2736a350f36477c5ce8b39fb47ed77ecc3ae3fbea129ae7cc28aa44be1a",
+      "clean_exit": true,
+      "image_unchanged": true,
+      "continuity_checks_passed": true,
+      "continuity_scope": "Copied-state identity and monotone native-counter consistency. The host-time heuristic does not independently exclude a fresh boot; game-state and transaction claims require separate inspection.",
+      "audio_validated": null,
+      "audio_seconds": null
+    },
+    {
+      "run": "p2/p2_coin_start",
+      "state_sha256": "3bb68d47ddf18304d0d366c5796bbe895540cbc5f794f4d59222cd40bc9b6e0b",
+      "receipt_sha256": "90d8c37d5ce976ac5da2ff7370b58a8394925c30692ab118b862c57c57852ac6",
+      "source_state_sha256": "cfe810a88d65a4a558db535c5879262048bff45d728c9a82cbcf06f07a11fe5c",
+      "clean_exit": true,
+      "image_unchanged": true,
+      "continuity_checks_passed": true,
+      "continuity_scope": "Copied-state identity and monotone native-counter consistency. The host-time heuristic does not independently exclude a fresh boot; game-state and transaction claims require separate inspection.",
+      "audio_validated": null,
+      "audio_seconds": null
+    },
+    {
+      "run": "p2/p2_load_continue",
+      "state_sha256": "cd843918067b578888d9fbb2d562c8fb76ab145b706af1859bd5777d34a48c44",
+      "receipt_sha256": "a2ed46c77d3286a02abec9ebe07a6867564cea80c1b886004c235a8fe9cc3cf1",
+      "source_state_sha256": "3bb68d47ddf18304d0d366c5796bbe895540cbc5f794f4d59222cd40bc9b6e0b",
+      "clean_exit": true,
+      "image_unchanged": true,
+      "continuity_checks_passed": true,
+      "continuity_scope": "Copied-state identity and monotone native-counter consistency. The host-time heuristic does not independently exclude a fresh boot; game-state and transaction claims require separate inspection.",
+      "audio_validated": null,
+      "audio_seconds": null
+    },
+    {
+      "run": "p2/p2_right",
+      "state_sha256": "114fb80946c1ebc194ca8ee995b67b869e5aa9569a307328de3ed456d1d5dbb7",
+      "receipt_sha256": "e528419e9eb84f24160c3cd2bd20a15bb348e6af3f8aff10487411d5f708c477",
+      "source_state_sha256": "5318f2736a350f36477c5ce8b39fb47ed77ecc3ae3fbea129ae7cc28aa44be1a",
+      "clean_exit": true,
+      "image_unchanged": true,
+      "continuity_checks_passed": true,
+      "continuity_scope": "Copied-state identity and monotone native-counter consistency. The host-time heuristic does not independently exclude a fresh boot; game-state and transaction claims require separate inspection.",
+      "audio_validated": null,
+      "audio_seconds": null
+    },
+    {
+      "run": "p2/p2_team_select_visible",
+      "state_sha256": "5318f2736a350f36477c5ce8b39fb47ed77ecc3ae3fbea129ae7cc28aa44be1a",
+      "receipt_sha256": "386a17c1de642c8db6621072ac20c9095fedda1769e1761554cd1e9ee39228b1",
+      "source_state_sha256": "cd843918067b578888d9fbb2d562c8fb76ab145b706af1859bd5777d34a48c44",
+      "clean_exit": true,
+      "image_unchanged": true,
+      "continuity_checks_passed": true,
+      "continuity_scope": "Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound",
+      "audio_validated": null,
+      "audio_seconds": null
+    },
+    {
+      "run": "repeat_close",
+      "state_sha256": "6cd55caf32c23a890ac5309903bd79b3b80a683c39a8f2a8a3ef1d9d78efdd99",
+      "receipt_sha256": "870c09df43f95f24f2fde918e235e17fa9dee082a223591398e578454250e22e",
+      "source_state_sha256": "a1b5307820e0412d92832caf128fa55a295b9c5e7247aa37f771d7c1878b9c88",
+      "clean_exit": true,
+      "image_unchanged": true,
+      "continuity_checks_passed": true,
+      "continuity_scope": "Copied-state identity and monotone native-counter consistency. The host-time heuristic does not independently exclude a fresh boot; game-state and transaction claims require separate inspection.",
+      "audio_validated": true,
+      "audio_seconds": 119.90312925170068
+    },
+    {
+      "run": "repeat_late",
+      "state_sha256": "a1b5307820e0412d92832caf128fa55a295b9c5e7247aa37f771d7c1878b9c88",
+      "receipt_sha256": "8877dd65b8825f5b8b2601f3e111912142d0b495ebd2367a7e5f7856058121be",
+      "source_state_sha256": "7f78169a65316a4a8942993a97a795e4802618505c523eab5c1d80fd83bba4f3",
+      "clean_exit": true,
+      "image_unchanged": true,
+      "continuity_checks_passed": true,
+      "continuity_scope": "Copied-state identity and monotone native-counter consistency. The host-time heuristic does not independently exclude a fresh boot; game-state and transaction claims require separate inspection.",
+      "audio_validated": true,
+      "audio_seconds": 44.86145124716553
+    },
+    {
+      "run": "repeat_match",
+      "state_sha256": "7f78169a65316a4a8942993a97a795e4802618505c523eab5c1d80fd83bba4f3",
+      "receipt_sha256": "b2a70230cc65f4c099b0aa82785b486a6ecd2eec0911a828c804c777685066e5",
+      "source_state_sha256": "1484dd3a292c57af79306f1babef179e1aad8416b6fc5f8c3023e6f9ae44dd10",
+      "clean_exit": true,
+      "image_unchanged": true,
+      "continuity_checks_passed": true,
+      "continuity_scope": "Copied-state identity and monotone native-counter consistency. The host-time heuristic does not independently exclude a fresh boot; game-state and transaction claims require separate inspection.",
+      "audio_validated": true,
+      "audio_seconds": 96.16274376417233
+    },
+    {
+      "run": "repeat_match_picture",
+      "state_sha256": "961bb6fce0d14cb2dac538c3dd92b662df476deea4d796cb9c307a2140d02187",
+      "receipt_sha256": "9b0f9a6454a2e43b501e7e014694839184e17426aad53395dbfa7c299666a3d7",
+      "source_state_sha256": "7f78169a65316a4a8942993a97a795e4802618505c523eab5c1d80fd83bba4f3",
+      "clean_exit": true,
+      "image_unchanged": true,
+      "continuity_checks_passed": true,
+      "continuity_scope": "Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound",
+      "audio_validated": null,
+      "audio_seconds": null
+    },
+    {
+      "run": "repeat_match_visible",
+      "state_sha256": "47daa996fcdd90ab261f09ada78a61367d02abc30365c8002e815df1e74c7405",
+      "receipt_sha256": "657b4fcf6447817f972834d1c45474510ab303311a47063fbd143e639eba9e94",
+      "source_state_sha256": "7f78169a65316a4a8942993a97a795e4802618505c523eab5c1d80fd83bba4f3",
+      "clean_exit": true,
+      "image_unchanged": true,
+      "continuity_checks_passed": true,
+      "continuity_scope": "Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound",
+      "audio_validated": true,
+      "audio_seconds": 1.5014965986394557
+    },
+    {
+      "run": "repeat_menu_confirm",
+      "state_sha256": "1484dd3a292c57af79306f1babef179e1aad8416b6fc5f8c3023e6f9ae44dd10",
+      "receipt_sha256": "a1fd8ffcceed02f8438bd3c0df57e1c6949b6c71e58471d5f6b3ad749ced48f1",
+      "source_state_sha256": "bc4e400b0a355f24dffc511ab697c25a1d4b32cfc44364b432a8f28e919db05a",
+      "clean_exit": true,
+      "image_unchanged": true,
+      "continuity_checks_passed": true,
+      "continuity_scope": "Copied-state identity and monotone native-counter consistency. The host-time heuristic does not independently exclude a fresh boot; game-state and transaction claims require separate inspection.",
+      "audio_validated": true,
+      "audio_seconds": 55.822426303854876
+    },
+    {
+      "run": "repeat_start",
+      "state_sha256": "bc4e400b0a355f24dffc511ab697c25a1d4b32cfc44364b432a8f28e919db05a",
+      "receipt_sha256": "3ea22079cdd7b874ab0e05bc74124d656753e8c2eabe2fad39531b4ac8395f96",
+      "source_state_sha256": "cfe810a88d65a4a558db535c5879262048bff45d728c9a82cbcf06f07a11fe5c",
+      "clean_exit": true,
+      "image_unchanged": true,
+      "continuity_checks_passed": true,
+      "continuity_scope": "Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound",
+      "audio_validated": true,
+      "audio_seconds": 12.81281179138322
+    }
+  ],
+  "p1": {
+    "second_start_passed": true,
+    "start_checks": 16,
+    "close_passed": true,
+    "close_checks": 22,
+    "deltas": {
+      "input": {
+        "coins0": 0,
+        "coins1": 0,
+        "coins_processed": 0,
+        "credits_awarded": 0,
+        "starts0": 0,
+        "starts1": 0,
+        "continues0": 0,
+        "continues1": 0,
+        "credits": 0,
+        "remainder": 0,
+        "dropped_notifications": 0
+      },
+      "statistics": {
+        "maximum_player_duration": 333,
+        "minimum_player_duration": 0,
+        "accumulated_player_duration": 18708,
+        "session_duration": 18711
+      },
+      "clock_modulo_u32": 7206,
+      "frames_modulo_u32": 7187,
+      "completed_reads": 12
+    },
+    "final_stats": {
+      "starts": 0,
+      "continues": 0,
+      "maximum_player_duration": 18708,
+      "minimum_player_duration": 18375,
+      "accumulated_player_duration": 37083,
+      "session_duration": 37092
+    },
+    "global_session_total": 37092,
+    "final_clock": 55743,
+    "completed_reads": 228,
+    "inferences": {
+      "player1": {
+        "available": true,
+        "duration_delta": 18708,
+        "old_total": 18375,
+        "new_total": 37083,
+        "elapsed_at_baseline": 12225,
+        "elapsed_at_capture": 19431,
+        "excludes_two_positive_closes_under_source_model": true,
+        "evidence_kind": "conditional reconstruction from cumulative delta and unchanged begin; not a logged call clock",
+        "inferred_sampled_clock": 55020,
+        "ticks_before_final_capture": 723
+      },
+      "session": {
+        "available": true,
+        "duration_delta": 18711,
+        "old_total": 18381,
+        "new_total": 37092,
+        "elapsed_at_baseline": 12225,
+        "elapsed_at_capture": 19431,
+        "excludes_two_positive_closes_under_source_model": true,
+        "evidence_kind": "conditional reconstruction from cumulative delta and unchanged begin; not a logged call clock",
+        "inferred_sampled_clock": 55023,
+        "ticks_before_final_capture": 720
+      },
+      "alternative_player2": {
+        "candidate_clock_from_same_player_total_delta": 18708,
+        "fits_capture_interval": false
+      }
+    },
+    "visual": "BRA-SCO, 0-0, TIME25, player1 marker; repeat_match_picture/frame.png"
+  },
+  "p2": {
+    "confirmation_passed": true,
+    "confirmation_checks": 19,
+    "chronology": {
+      "timer_calls_observed": 63,
+      "minimum_timer_calls_to_timeout_from_baseline": 532,
+      "postconfirmation_wait_length": 60,
+      "postconfirmation_frames_elapsed": 40,
+      "observed_total_frames": 103
+    },
+    "five_case_controls_passed": true,
+    "cases": [
+      {
+        "case": "p2_confirmed",
+        "passed": true,
+        "expected_acceptance": true
+      },
+      {
+        "case": "wrong_player",
+        "passed": true,
+        "expected_acceptance": false
+      },
+      {
+        "case": "wrong_team",
+        "passed": true,
+        "expected_acceptance": false
+      },
+      {
+        "case": "direction_is_not_confirmation",
+        "passed": true,
+        "expected_acceptance": false
+      },
+      {
+        "case": "reverse_chain",
+        "passed": true,
+        "expected_acceptance": false
+      }
+    ],
+    "visual": "TEAM SELECT09, cyan2P on ARG, CREDIT0; p2_team_select_visible/frame.png"
+  },
+  "host": {
+    "general_groups": 15,
+    "extended_audio": 12,
+    "capture_paths": 6,
+    "session_delta": 23,
+    "p2_profile_and_real_sdl": 27,
+    "combined_new_host_methods": 68,
+    "historical_inference_cases": 11
+  },
+  "source_sha256": {
+    "native_cd_r03/original_boot/run_state_extended.py": "2dd5eb5a4c6afc12b67fa01228dc53c2116595aac7262a3d475eeb17fe0669f2",
+    "native_cd_r03/tools/capture_resume.py": "90ff3673932ef6aa78bf18015e5f544dd695c761e4481619a5433850d01d1698",
+    "native_cd_r03/tools/capture_audio_resume.py": "306e1ecaa41a1baf1b9e4812150ba058c0da51d4312bdb9a178bad370e201b2b",
+    "native_cd_r03/boot_analysis/input_injection/mednafen_two_pads.py": "2de224968477828a9af36c9b0b94e3cb3f8a05fade95b15118f567ab7155e2ef",
+    "native_cd_r03/boot_analysis/input_injection/verify_team_confirm.py": "ae4a0e4d6a3f9ea015d9ba71ec0289455262f885efc19c5833cbfffdeef5f51d",
+    "native_cd_r03/boot_analysis/native_backup/timing_full_inspection/verify_session_delta.py": "f6b2d72b22ede958509acb7d40c5073ae8683ac3d70cb53f8f0098b0fe18b992"
+  },
+  "limits": [
+    "Actual execution is Mednafen; physical Saturn/MODE is untested.",
+    "P2 covers resumed start and selection, not complete match or simultaneous gameplay.",
+    "PCM format/activity does not certify soundtrack correctness.",
+    "State-only resume_verified is identity/counter consistency; wall-time frame bound is a heuristic.",
+    "Timing closing clocks are conditional source-model reconstructions.",
+    "Pre-outage run55-run63/P2 raw files were lost and are not recreated by these new runs.",
+    "Runtime-native persistent backup between boots remains unimplemented."
+  ]
+}

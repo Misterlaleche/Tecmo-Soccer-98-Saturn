@@ -1,0 +1,71 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "p2_confirmed",
+      "passed": true,
+      "expected_acceptance": true,
+      "exit_code": 0,
+      "stderr": "",
+      "report": "/tmp/tecmo-recovered-runs/p2_confirmation_checks/p2_confirmed.json",
+      "failed_checks": []
+    },
+    {
+      "case": "wrong_player",
+      "passed": true,
+      "expected_acceptance": false,
+      "exit_code": 1,
+      "stderr": "",
+      "report": "/tmp/tecmo-recovered-runs/p2_confirmation_checks/wrong_player.json",
+      "failed_checks": [
+        "a complete A-only press/release reached the real SDL path",
+        "same original task and frame remain bound to P1 team selection",
+        "task advanced from unconfirmed wait to the original first postconfirmation wait",
+        "selected team, cursor, player and credit ledger stayed consistent"
+      ]
+    },
+    {
+      "case": "wrong_team",
+      "passed": true,
+      "expected_acceptance": false,
+      "exit_code": 1,
+      "stderr": "",
+      "report": "/tmp/tecmo-recovered-runs/p2_confirmation_checks/wrong_team.json",
+      "failed_checks": [
+        "selected team, cursor, player and credit ledger stayed consistent"
+      ]
+    },
+    {
+      "case": "direction_is_not_confirmation",
+      "passed": true,
+      "expected_acceptance": false,
+      "exit_code": 1,
+      "stderr": "",
+      "report": "/tmp/tecmo-recovered-runs/p2_confirmation_checks/direction_is_not_confirmation.json",
+      "failed_checks": [
+        "a complete A-only press/release reached the real SDL path",
+        "task advanced from unconfirmed wait to the original first postconfirmation wait",
+        "timer progress plus original postconfirmation wait equals actual frame progress",
+        "selected team, cursor, player and credit ledger stayed consistent"
+      ]
+    },
+    {
+      "case": "reverse_chain",
+      "passed": true,
+      "expected_acceptance": false,
+      "exit_code": 1,
+      "stderr": "",
+      "report": "/tmp/tecmo-recovered-runs/p2_confirmation_checks/reverse_chain.json",
+      "failed_checks": [
+        "after is a verified direct resume of the actual baseline",
+        "a complete A-only press/release reached the real SDL path",
+        "normal native samples progressed on every added frame with no input error",
+        "task advanced from unconfirmed wait to the original first postconfirmation wait",
+        "countdown remains positive, excluding the original timeout return",
+        "observed interval is too short for timeout from the captured baseline",
+        "timer progress plus original postconfirmation wait equals actual frame progress"
+      ]
+    }
+  ],
+  "scope": "Existing emulator states with positive and wrong-claim controls; no state modification"
+}

@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "native_disc_unchanged": true,
+  "tools_commit": "1687ec0f6843850831055368c14d7fc230ce0ac2",
+  "artifacts": [
+    {
+      "filename": "TecmoWorldCup98_Saturn_MODE_Candidato_v5_20261129.zip",
+      "bytes": 9569453,
+      "sha256": "47a5827d66c8f4213ab15d396ef28f25135c5e7faf1f820d3635cc892d939aaa",
+      "scope": "Existing unchanged BIN/CUE candidate for MODE testing; physical hardware not tested"
+    },
+    {
+      "filename": "TecmoWorldCup98_v5_Evidencia_20261129.tar.xz",
+      "bytes": 67984028,
+      "sha256": "7373b78529a1ece712c0b5a737b48248be9f72d2e86e5c594f33e8278ae2aba1",
+      "scope": "Original32states with matching v5build and complete initial boot/match/close/attract cycle"
+    },
+    {
+      "filename": "TecmoWorldCup98_v5_Sesiones_P2_Evidencia_20261129.tar.xz",
+      "bytes": 49804328,
+      "sha256": "3ec6168f25bd1cb0af985977486f6f4580404d6f83d6dacb39f7cf0f78109623",
+      "archive_members": 207,
+      "primary_v5_indexed_captures": 13,
+      "new_v5_captures": 12,
+      "historical_v5_parent_captures": 1,
+      "scope": "New P1 repeated session closure and P2 selection controls; exact receipts/configs/audio/previews/negative controls; separate historical v4P1 regression fixture",
+      "all_members_read_back_and_verified": true
+    }
+  ]
+}

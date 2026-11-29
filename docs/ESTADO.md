@@ -1,5 +1,21 @@
 # Estado de continuidad — 29 de noviembre de 2026
 
+## Ampliación actual — sesiones sucesivas y selección P2
+
+La imagen v5 `c412…` conserva ahora evidencia nueva de un segundo inicio y
+cierre P1: 16 comprobaciones de inicio y 22 de cierre, acumulando 18.708 ticks
+de jugador y 18.711 de sesión sin perder el historial anterior. Brasil–Escocia
+se observa en una captura nueva. Una rama independiente verifica moneda/START,
+selección visible, derecha y confirmación A de P2; el positivo pasa 19 condiciones
+y el arnés de cinco casos acepta/rechaza las afirmaciones esperadas.
+
+Las herramientas recuperadas pasan 15 grupos generales de fuente/host, junto
+con la suite P2 de 27 pruebas. El disco y el kernel no se han recompilado.
+Véase [VALIDACION_SESIONES_Y_P2.md](VALIDACION_SESIONES_Y_P2.md) para las parejas
+de estados, límites de la continuidad sin vídeo, pérdida intermedia y pruebas
+repetidas con binarios nuevos conservables. El siguiente trabajo de juego es
+ampliar P2/acciones/modos; Saturn/MODE físico y persistencia siguen pendientes.
+
 ## Punto actual — candidato v5 reconstruido
 
 **A/B/C/START están integrados; el candidato se ha reconstruido después de perder los archivos temporales de su primera ejecución.** El reinicio borró los MCA, BIN y vídeos v5 originales de `run34`–`run48`. Git conserva las fuentes y los informes compactos ya publicados, incluidos los de retención durante CD; esos informes identifican la imagen anterior y no sustituyen sus estados perdidos.

@@ -6,6 +6,16 @@ El código fuente, los scripts, los contratos de hardware, los mapas de memoria,
 
 Los binarios que contienen ROM, BIOS o recursos del juego se reconstruyen con los archivos locales indicados abajo. El checkpoint completo de trabajo R03 también se guardó por separado; su nombre y huella están en `docs/checkpoints.json`. Los informes conservados aquí permiten comprobar la identidad de cada disco y estado original cuando se dispone de ese checkpoint.
 
+La ampliación de [sesiones sucesivas y P2](VALIDACION_SESIONES_Y_P2.md) reutiliza
+el candidato v5 exacto y añade un suplemento de estados. Para revalidar el cierre,
+extrae también el archivo padre de 32 estados, conserva sus manifiestos/kernel
+y usa `verify_session_delta.py close` con `--baseline-run` apuntando a
+`recovered/repeat_late`, el estado final `recovered/repeat_close`, `--build-dir`
+al `native_cd_r03/original_boot` del padre y `--epr` al programa original
+verificado. El informe de salida debe quedar fuera de las capturas. No cambies
+los recibos históricos para adaptar sus rutas; los inspectores reciben las
+ubicaciones actuales y comprueban la relación por hashes.
+
 ## 2. Requisitos
 
 Entorno de referencia: Linux x86-64, Python 3.10 o posterior, `make`, compiladores de host `cc`/`c++`, `readelf` y el SH GCC 8.2.0 incluido en el SDK suministrado. La conversión del disco usa las herramientas del SDK y PyCdlib 1.22.0. Las capturas de vídeo/audio requieren además ffmpeg y ffprobe; las comprobaciones de fuente no los necesitan.

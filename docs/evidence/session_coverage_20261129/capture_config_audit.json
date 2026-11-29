@@ -1,0 +1,85 @@
+{
+  "passed": true,
+  "scope": "Read-only audit after all writers stopped: standard filename templates, no protected destination overrides in copied module/game configs, exact MCA and receipt identities; historical receipts are unchanged",
+  "helper_sha256": "90ff3673932ef6aa78bf18015e5f544dd695c761e4481619a5433850d01d1698",
+  "runs": [
+    {
+      "run": "/tmp/tecmo-recovery-v5/restored/local_runs/action_v5/rebuilt/run53_visible_video",
+      "passed": true,
+      "receipt_sha256": "8565d68e8c5a64753188d7895c9a448913318555bce4052c0458a1fef5b5e47c",
+      "state_sha256": "cfe810a88d65a4a558db535c5879262048bff45d728c9a82cbcf06f07a11fe5c"
+    },
+    {
+      "run": "/tmp/tecmo-recovered-runs/p2/p2_a_confirm",
+      "passed": true,
+      "receipt_sha256": "9c27601f7dadf707f0325aad9bdcf88313583239b1210b549cd032c7c98fc8de",
+      "state_sha256": "062a4f50ae67d320cf6d6771671cd6e08e96f7d022c23d288cdcfa8e8bcf5db9"
+    },
+    {
+      "run": "/tmp/tecmo-recovered-runs/p2/p2_coin_start",
+      "passed": true,
+      "receipt_sha256": "90d8c37d5ce976ac5da2ff7370b58a8394925c30692ab118b862c57c57852ac6",
+      "state_sha256": "3bb68d47ddf18304d0d366c5796bbe895540cbc5f794f4d59222cd40bc9b6e0b"
+    },
+    {
+      "run": "/tmp/tecmo-recovered-runs/p2/p2_load_continue",
+      "passed": true,
+      "receipt_sha256": "a2ed46c77d3286a02abec9ebe07a6867564cea80c1b886004c235a8fe9cc3cf1",
+      "state_sha256": "cd843918067b578888d9fbb2d562c8fb76ab145b706af1859bd5777d34a48c44"
+    },
+    {
+      "run": "/tmp/tecmo-recovered-runs/p2/p2_right",
+      "passed": true,
+      "receipt_sha256": "e528419e9eb84f24160c3cd2bd20a15bb348e6af3f8aff10487411d5f708c477",
+      "state_sha256": "114fb80946c1ebc194ca8ee995b67b869e5aa9569a307328de3ed456d1d5dbb7"
+    },
+    {
+      "run": "/tmp/tecmo-recovered-runs/p2/p2_team_select_visible",
+      "passed": true,
+      "receipt_sha256": "386a17c1de642c8db6621072ac20c9095fedda1769e1761554cd1e9ee39228b1",
+      "state_sha256": "5318f2736a350f36477c5ce8b39fb47ed77ecc3ae3fbea129ae7cc28aa44be1a"
+    },
+    {
+      "run": "/tmp/tecmo-recovered-runs/repeat_close",
+      "passed": true,
+      "receipt_sha256": "870c09df43f95f24f2fde918e235e17fa9dee082a223591398e578454250e22e",
+      "state_sha256": "6cd55caf32c23a890ac5309903bd79b3b80a683c39a8f2a8a3ef1d9d78efdd99"
+    },
+    {
+      "run": "/tmp/tecmo-recovered-runs/repeat_late",
+      "passed": true,
+      "receipt_sha256": "8877dd65b8825f5b8b2601f3e111912142d0b495ebd2367a7e5f7856058121be",
+      "state_sha256": "a1b5307820e0412d92832caf128fa55a295b9c5e7247aa37f771d7c1878b9c88"
+    },
+    {
+      "run": "/tmp/tecmo-recovered-runs/repeat_match",
+      "passed": true,
+      "receipt_sha256": "b2a70230cc65f4c099b0aa82785b486a6ecd2eec0911a828c804c777685066e5",
+      "state_sha256": "7f78169a65316a4a8942993a97a795e4802618505c523eab5c1d80fd83bba4f3"
+    },
+    {
+      "run": "/tmp/tecmo-recovered-runs/repeat_match_picture",
+      "passed": true,
+      "receipt_sha256": "9b0f9a6454a2e43b501e7e014694839184e17426aad53395dbfa7c299666a3d7",
+      "state_sha256": "961bb6fce0d14cb2dac538c3dd92b662df476deea4d796cb9c307a2140d02187"
+    },
+    {
+      "run": "/tmp/tecmo-recovered-runs/repeat_match_visible",
+      "passed": true,
+      "receipt_sha256": "657b4fcf6447817f972834d1c45474510ab303311a47063fbd143e639eba9e94",
+      "state_sha256": "47daa996fcdd90ab261f09ada78a61367d02abc30365c8002e815df1e74c7405"
+    },
+    {
+      "run": "/tmp/tecmo-recovered-runs/repeat_menu_confirm",
+      "passed": true,
+      "receipt_sha256": "a1fd8ffcceed02f8438bd3c0df57e1c6949b6c71e58471d5f6b3ad749ced48f1",
+      "state_sha256": "1484dd3a292c57af79306f1babef179e1aad8416b6fc5f8c3023e6f9ae44dd10"
+    },
+    {
+      "run": "/tmp/tecmo-recovered-runs/repeat_start",
+      "passed": true,
+      "receipt_sha256": "3ea22079cdd7b874ab0e05bc74124d656753e8c2eabe2fad39531b4ac8395f96",
+      "state_sha256": "bc4e400b0a355f24dffc511ab697c25a1d4b32cfc44364b432a8f28e919db05a"
+    }
+  ]
+}

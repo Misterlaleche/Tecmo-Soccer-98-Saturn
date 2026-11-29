@@ -4,6 +4,12 @@ Port en desarrollo de **Tecmo World Cup '98 de Sega ST-V a Sega Saturn**, con ca
 
 ## Candidato actual v5 reconstruido
 
+La [ampliación de validación](docs/VALIDACION_SESIONES_Y_P2.md) verifica una
+segunda partida P1 y su acumulación de tiempos, además de moneda/START,
+selección, derecha y confirmación A de P2. Incluye audio PCM prolongado,
+68 métodos nuevos de host aprobados y evidencia de ejecución nueva. Se utiliza
+el mismo BIN v5 descrito a continuación.
+
 **La retención A/B/C/START está integrada y el candidato se ha reconstruido.** Su BIN actual es `c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f`. KERNEL, TRANSFER y PROGRAM coinciden exactamente con los del primer v5; el disco completo tiene una identidad nueva. El perfil usa reporte v5/208, 9.096 bytes de kernel y deja 124 bytes libres.
 
 Un reinicio borró los MCA, BIN y vídeos originales de `run34`–`run48`. Sus informes compactos publicados siguen en Git y conservan el hash anterior, `0ebd82972df54ebcf48a21f9946a4f4a4dd64d8e031abca29f1c68d5bc743906`. Registran las primeras pruebas de A/B/C durante lectura. Los nuevos resultados de la imagen reconstruida se identifican por separado.
@@ -16,7 +22,7 @@ Las tres pruebas nuevas de A/B/C durante CD pasan 30 condiciones cada una; A/C c
 
 [Estado y pruebas del candidato](docs/RETENCION_ACCIONES.md) · [Reproducción](docs/RECUPERAR.md) · [Continuidad](docs/ESTADO.md)
 
-Saturn/MODE físico, respaldo persistente, P2 y cobertura completa de acciones y modos siguen pendientes. Las ejecuciones documentadas usan Mednafen, BIOS aportada y cartucho RAM desactivado. Las lecturas anteriores de A del portero y rumbo de campo se recogen como observaciones históricas sin estados conservados en [RETENCION_ACCIONES.md](docs/RETENCION_ACCIONES.md).
+Saturn/MODE físico, respaldo persistente, partido P2 completo/juego simultáneo y cobertura completa de acciones y modos siguen pendientes. Las ejecuciones documentadas usan Mednafen, BIOS aportada y cartucho RAM desactivado. Las lecturas anteriores de A del portero y rumbo de campo se recogen como observaciones históricas sin estados conservados en [RETENCION_ACCIONES.md](docs/RETENCION_ACCIONES.md).
 
 ## Checkpoint anterior v4: ciclo completo y audio
 

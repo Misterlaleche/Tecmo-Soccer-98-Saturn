@@ -1,0 +1,55 @@
+{
+  "passed": true,
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "cases": [
+    {
+      "case": "p1_as_p2_source_audit",
+      "expected_acceptance": false,
+      "exit_code": 1,
+      "full_helper_span_expected_match": true,
+      "full_helper_span": {
+        "name": "p2_shared_input_helper",
+        "raw_start": 334008,
+        "raw_end_exclusive": 334400,
+        "sha256": "1962e40a65c1940b48f8320e83a9793633f791c33fc963e88e30e884eecf67b5",
+        "before_matches_source": true,
+        "after_matches_source": true
+      },
+      "failed_checks": [
+        "both captured configurations bind P2 A to the verified independent key",
+        "a complete A-only press/release reached the real SDL path",
+        "same original task and frame remain bound to P2 team selection",
+        "task advanced from unconfirmed wait to the original first postconfirmation wait",
+        "selected team, cursor, player and credit ledger stayed consistent"
+      ],
+      "report": "/tmp/tecmo-recovered-runs/reports/p1_as_p2_source_audit.json",
+      "source_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+    },
+    {
+      "case": "p2_helper_entry_negative",
+      "expected_acceptance": false,
+      "exit_code": 1,
+      "full_helper_span_expected_match": false,
+      "full_helper_span": {
+        "name": "p2_shared_input_helper",
+        "raw_start": 334008,
+        "raw_end_exclusive": 334400,
+        "sha256": "fa87cc99415a7078116f0211f0951cc45eab1d7caaa19fa85a7e1de3d6602254",
+        "before_matches_source": false,
+        "after_matches_source": false
+      },
+      "failed_checks": [
+        "verified supplied EPR is the source",
+        "live confirmation, timer and exit instructions match original source in both states",
+        "both captured configurations bind P2 A to the verified independent key",
+        "a complete A-only press/release reached the real SDL path",
+        "same original task and frame remain bound to P2 team selection",
+        "task advanced from unconfirmed wait to the original first postconfirmation wait",
+        "selected team, cursor, player and credit ledger stayed consistent"
+      ],
+      "report": "/tmp/tecmo-recovered-runs/reports/p2_helper_entry_negative.json",
+      "source_sha256": "c58d142d4e4653379d651e78309b9e99ce2d1699e503419cd792c98cba86e839"
+    }
+  ],
+  "scope": "Retained historical P1 captures reject a P2 attribution while validating the expanded P2 helper; a single-byte changed source copy rejects that live-byte comparison. No emulated state or original source is modified."
+}

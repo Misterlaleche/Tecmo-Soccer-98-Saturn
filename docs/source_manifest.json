@@ -19,8 +19,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 12272,
-      "sha256": "f068e2fd02ed131bbad2f0ff898d92f061204b7916be0cbe257a10ad14f467aa"
+      "bytes": 12659,
+      "sha256": "216ca6597f42401f4f7f31c5d51a80c25205839315453ee17d20f7efeadbc9d8"
     },
     {
       "path": "THIRD_PARTY.md",
@@ -169,8 +169,8 @@
     },
     {
       "path": "docs/ESTADO.md",
-      "bytes": 28844,
-      "sha256": "f2cecd09d5b62ed6fe14eb478158c2fdee9e1239cfa04edc22ae2bdeb638fa69"
+      "bytes": 29854,
+      "sha256": "95c70de45f0eed30926df6ebaff6abbda28c54f161657b82465fd49bd41c291c"
     },
     {
       "path": "docs/README_EN.md",
@@ -184,8 +184,8 @@
     },
     {
       "path": "docs/RECUPERAR.md",
-      "bytes": 18144,
-      "sha256": "7298c8ddcbc2acc2ac58b299fef63cf84b49dc40cecebe501e8d0346d8e35c19"
+      "bytes": 18832,
+      "sha256": "6eb7fe0c00df0b78a085d7458e05bef47266e5e12d85c9787326edb54ab072cc"
     },
     {
       "path": "docs/RETENCION_ACCIONES.md",
@@ -201,6 +201,11 @@
       "path": "docs/VALIDACION.md",
       "bytes": 9708,
       "sha256": "7e4dfe936d8a6e0723f52b0f32c4ef69245d5a99403b30631a0806888a6ce145"
+    },
+    {
+      "path": "docs/VALIDACION_SESIONES_Y_P2.md",
+      "bytes": 8284,
+      "sha256": "3e2a439709b29b2a2984bc56195a8869ce59ef3bd23139c115bfc1d9c45f2b57"
     },
     {
       "path": "docs/checkpoints.json",
@@ -231,6 +236,156 @@
       "path": "docs/evidence/full_timing_run_index.json",
       "bytes": 15876,
       "sha256": "51ddbff9a7d87e85dd05ee71a4ffe3215a4c308e4aedf864c7b7613178ddeb9f"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/artifacts.json",
+      "bytes": 1320,
+      "sha256": "a3057d1dec6261757bf15349e6eff217cf3cbd90eab1a6f2249667667dcd3337"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/capture_config_audit.json",
+      "bytes": 3957,
+      "sha256": "1631d2ae75e064a339f9f59d1d24fc21a69bcc205bd6fc6d9a15e69942f3082d"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/historical_inference.json",
+      "bytes": 3611,
+      "sha256": "17c4c49eebbc6448596219227590064ed0cb93d397311466c4f87edd7a51466b"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/host_contracts.json",
+      "bytes": 2676,
+      "sha256": "713327a27e06251f51cd089590b6aa28e9d420f60b00ad3221699652ea1ac3f8"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/input_queue.json",
+      "bytes": 4690,
+      "sha256": "c1ba8decea1c6c3509227e316becc09259eb4a3813f790f46695f32ef29f2aea"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/p1_as_p2_source_audit.json",
+      "bytes": 19474,
+      "sha256": "e93d3097431097028fd6e72aadcbcb3b2017e60e8b08a5dac65f9f47b039294d"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/p1_default_team_confirmation.json",
+      "bytes": 18936,
+      "sha256": "2dae4b7a931b19432c50b84b9e247a4983be6fe6cbecb78b9ff04e5ead077d41"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/p2_coin_start_observation.json",
+      "bytes": 13754,
+      "sha256": "0ca43f6c6617227cb14c9aae9549adeb7812857cdfcef749a45c85a9adfafedc"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/p2_confirmation_checks/direction_is_not_confirmation.json",
+      "bytes": 19515,
+      "sha256": "712e7df6904c308f91c4555b37294718e4839b24b53d16ed29e26f10d15ace94"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/p2_confirmation_checks/p2_confirmed.json",
+      "bytes": 19500,
+      "sha256": "1b70bd14ccd61e96ebcecf89e819d02757427460647d554121536e313256ca64"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/p2_confirmation_checks/reverse_chain.json",
+      "bytes": 19512,
+      "sha256": "8af485165ca34dca82fa7176cc0675e0dcb79b189db6f3f1f2da77aaca86e90b"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/p2_confirmation_checks/verification.json",
+      "bytes": 2747,
+      "sha256": "cb90c157426d2a316a72fad32391c3eb471505224d0ef642601577295fcac75b"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/p2_confirmation_checks/wrong_player.json",
+      "bytes": 18973,
+      "sha256": "f7700d51df9de2285f3b83b1a3ae1e4068056a26cc850d7be097e866364da0ca"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/p2_confirmation_checks/wrong_team.json",
+      "bytes": 19502,
+      "sha256": "3fe5c4b384e6fd2ca1644be5582de2c1d6379a2ffa9a19199b1bd8356f598918"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/p2_helper_entry_negative.json",
+      "bytes": 19478,
+      "sha256": "fc0a1d105e7600c4ef8d1ea3573f7745da708cdc9900fb685d9f8d451500a45d"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/p2_host_tests.json",
+      "bytes": 4728,
+      "sha256": "962ce76e5398618699309fd898d78a9fe1b4463d27c04c15f3076d641d70926d"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/p2_host_tests_capture_guard.json",
+      "bytes": 5422,
+      "sha256": "d47d771cc87e1563f86105e2d39cca127262719d1f52bed0b9e5a889a6a8b13d"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/p2_host_tests_final.json",
+      "bytes": 4913,
+      "sha256": "107c3119c72590a7a8e41bfbc6b0eaba3664dd55282f815a2ea09d5bdb4ebb84"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/p2_right_observation.json",
+      "bytes": 15525,
+      "sha256": "2ed9a6a290e75dfd3636a81b0e631080be9c4f578255ffc85fc9eb9903dcbdcb"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/p2_runtime_revalidation.json",
+      "bytes": 15962,
+      "sha256": "8b780d883d01576e93208f66ccf8c0c28958b060da8fc092393cc28bc4df6f93"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/p2_source_regression.json",
+      "bytes": 2630,
+      "sha256": "99ffa25756d7b4301d3aa94d477e9ef3f9c29a9d69b16387ab652953fce920c3"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/recovery_summary.json",
+      "bytes": 13635,
+      "sha256": "e1b447d6af54f5259e660f2ca73d61a65e2dff5e79a19208524852f5206a1cf3"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/repeat_close.json",
+      "bytes": 27302,
+      "sha256": "0a12b2b8fc5410059898fa98c8a62224676e9075fd96d729b06aad3cfe5b303e"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/repeat_close_resident.json",
+      "bytes": 5038,
+      "sha256": "940ce00589ec0617684bafa7055903bcd21192999dad2fc6d3b8ebd8d871014b"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/repeat_close_rtc.json",
+      "bytes": 4370,
+      "sha256": "c1ae59fe73d4c1cf70c813ecc7a0a077fb64eb43203bce4a0a625b5e5997ec94"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/repeat_late_timing.json",
+      "bytes": 10025,
+      "sha256": "18f2f85478ff172a4c9d36f0714f29d3ae4db9bd6988497ae7168ffe90f6a945"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/repeat_match_timing.json",
+      "bytes": 10024,
+      "sha256": "33be0d951356526364af9bea5eff31c284ab209f2723ea4ca2338e18f98f68c4"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/repeat_menu_confirm_timing.json",
+      "bytes": 10030,
+      "sha256": "a66e1f1971870b3d0bb0a3f8e43504b2b4a775b2e1640ae6ceef5830e01d7a3a"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/repeat_start.json",
+      "bytes": 24755,
+      "sha256": "4562bf99b0fa39ed24125ae4a2d0a2884ad152bc17054d57f55971ce3acd2886"
+    },
+    {
+      "path": "docs/evidence/session_coverage_20261129/summary.json",
+      "bytes": 13635,
+      "sha256": "e1b447d6af54f5259e660f2ca73d61a65e2dff5e79a19208524852f5206a1cf3"
     },
     {
       "path": "docs/evidence/session_coverage_observations_20261129.json",
@@ -829,8 +984,8 @@
     },
     {
       "path": "native_cd_r03/boot_analysis/input_injection/P2_REVALIDATION_20261129.md",
-      "bytes": 6976,
-      "sha256": "3c6428381adbfbf434fc35197e949a114a2591b9ab0b60fe2dfaf59767523965"
+      "bytes": 14244,
+      "sha256": "19c9032cab52d652276af3a36b776dbb57d7516286f79c3d1c2a9bb69f15ea29"
     },
     {
       "path": "native_cd_r03/boot_analysis/input_injection/README.md",
@@ -5608,6 +5763,6 @@
       "sha256": "48ab2415be0c05b38db9f9650d3e058122c1502230768ee253c24a78813e3cd6"
     }
   ],
-  "file_count": 1121,
-  "bytes": 9993751
+  "file_count": 1152,
+  "bytes": 10367027
 }

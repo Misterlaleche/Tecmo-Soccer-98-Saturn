@@ -1,0 +1,135 @@
+{
+  "schema": 1,
+  "host_event_queue": {
+    "passed": true,
+    "keyboard_events_received": 4,
+    "sdl_device_state_unchanged": true,
+    "game_or_emulator_launched": false
+  },
+  "event_records": [
+    {
+      "type": "injector_started",
+      "pid": 16,
+      "origin_monotonic_ms": 76092028,
+      "events": 4,
+      "event_api": "SDL2_PushEvent"
+    },
+    {
+      "type": "key_event",
+      "index": 0,
+      "scheduled_ms": 20,
+      "monotonic_ms": 76092048,
+      "elapsed_ms": 20,
+      "scancode": 95,
+      "down": 1,
+      "push_result": 1
+    },
+    {
+      "type": "key_event",
+      "index": 1,
+      "scheduled_ms": 70,
+      "monotonic_ms": 76092098,
+      "elapsed_ms": 70,
+      "scancode": 95,
+      "down": 0,
+      "push_result": 1
+    },
+    {
+      "type": "key_event",
+      "index": 2,
+      "scheduled_ms": 120,
+      "monotonic_ms": 76092148,
+      "elapsed_ms": 120,
+      "scancode": 40,
+      "down": 1,
+      "push_result": 1
+    },
+    {
+      "type": "key_event",
+      "index": 3,
+      "scheduled_ms": 170,
+      "monotonic_ms": 76092198,
+      "elapsed_ms": 170,
+      "scancode": 40,
+      "down": 0,
+      "push_result": 1
+    },
+    {
+      "type": "script_complete",
+      "all_scheduled_keys_released": true
+    }
+  ],
+  "compile_commands": [
+    [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-fPIC",
+      "-shared",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "sdl_event_inject.c",
+      "-ldl",
+      "-o",
+      "/tmp/tecmo-continue-recovered/native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so"
+    ],
+    [
+      "cc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "queue_probe.c",
+      "-L",
+      "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/lib",
+      "-l:libSDL2-2.0.so.0.3200.72",
+      "-Wl,--allow-shlib-undefined",
+      "-o",
+      "/tmp/tecmo-continue-recovered/native_cd_r03/boot_analysis/input_injection/build/queue_probe"
+    ]
+  ],
+  "probe_command": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/lib/ld-linux-x86-64.so.2",
+    "--library-path",
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/lib",
+    "/tmp/tecmo-continue-recovered/native_cd_r03/boot_analysis/input_injection/build/queue_probe"
+  ],
+  "source_sha256": {
+    "sdl_event_inject.c": "e1ff2e2ff5b3f8c8e0b4fca7ea57017224285a2c11f8cfe98e95a3fcbe8fba70",
+    "sdl2_event_abi.h": "a25c8f4fc3e66a22aad1cb90ff72735ba3843881de98893165942c37a28a7641",
+    "queue_probe.c": "4b6e5483a68089e9afecf6d245146750466fba955af155c1929dcb20619dae4e",
+    "coin_start_4s.events": "b59fbf3fed7b513626c0fc9729b6dbc36d9b8690a48b982af6c79d933af721f5",
+    "host_probe.events": "00613cce85485c5478298959dd744b2029a0bfea420315489a4548bacc0b8fa6"
+  },
+  "preload_library": {
+    "path": "/tmp/tecmo-continue-recovered/native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so",
+    "bytes": 16520,
+    "sha256": "3458efad45fb17b6a07a184fe13a9363d41f12568832b62431a0c831a7e59bd1"
+  },
+  "supplied_runtime": {
+    "mednafen_binary_sha256": "2a2df36c3a4231b0f9d61c8ebf2ea9fe339fe326ab20a67477170fa4ed8b3242",
+    "sdl2_library_sha256": "e80d16f280777b03987a8ef56d1e52b48ec1f37018c8eb8e3c284a90675329d4",
+    "app_launcher_sha256": "b943527d09894d9e41da18d5d8b37ed4bdc1379ea1cb7f745853106aa61a3d25",
+    "version_from_existing_log": "Mednafen1.32.1 / SDL2.32.72"
+  },
+  "captured_port1_mappings": {},
+  "captured_config_sha256": null,
+  "emulator_game_execution_performed": false,
+  "game_ram_or_native_input_source_modified": false,
+  "scope": "A host SDL queue test plus official source-path audit; not proof the game accepted coin or START.",
+  "clock": "CLOCK_MONOTONIC milliseconds since first intercepted SDL_PollEvent; not emulated frames.",
+  "launcher_requirement": "AppRun requires SHARUN_ALLOW_LD_PRELOAD=1 to preserve the explicit LD_PRELOAD setting.",
+  "independent_review": {
+    "reviewer": "prior_art",
+    "result": "No concrete bounds, queue or logging blocker found in the declared main-SDL-thread contract.",
+    "capture_gate": "Require script_complete, no injector_error, all push_result1, and observed native input/credit/start effects before claiming game acceptance."
+  },
+  "limits": [
+    "script_complete means every event was enqueued, not that the game consumed it.",
+    "The source audit applies to Mednafen1.32.1; the supplied binary reports this version but was not rebuilt from source here.",
+    "Events need actual machine-state observation to prove native pad, coin and START transactions.",
+    "A delayed main event loop can deliver overdue events close together; logs expose actual times."
+  ]
+}

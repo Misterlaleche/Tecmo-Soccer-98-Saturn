@@ -1,0 +1,463 @@
+{
+  "schema": 1,
+  "kind": "Recovery verification of actual P2 captures and configurations; no extra emulator run",
+  "disc_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f",
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "manifest_sha256": "b6f2f6d757bc6b2f7ae419bd9080e4533419fb480bc6d240564e008679338357",
+  "kernel_sha256": "6c20d3bdeef7bb865e10b86cb435d9c4754b208ba1e42d2038ceb5cd6be6ef90",
+  "source_capture_config_sha256": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+  "all_original_and_new_states_still_match_their_receipts": true,
+  "runs": {
+    "run53_visible_video": {
+      "run": "/tmp/tecmo-recovery-v5/restored/local_runs/action_v5/rebuilt/run53_visible_video",
+      "state_sha256": "cfe810a88d65a4a558db535c5879262048bff45d728c9a82cbcf06f07a11fe5c",
+      "receipt_sha256": "8565d68e8c5a64753188d7895c9a448913318555bce4052c0458a1fef5b5e47c",
+      "source_autosave_sha256": "8d0601fc922cfe41907745a884aa78307bb0db2c77e6b610ffc12b3d7b9364f0",
+      "frames": 35834,
+      "samples": 35834,
+      "busy": 0,
+      "phase": 5,
+      "completed_reads": 179,
+      "ledger": {
+        "coins": [
+          1,
+          0
+        ],
+        "awarded": 1,
+        "starts": [
+          1,
+          0
+        ],
+        "continues": [
+          0,
+          0
+        ],
+        "credits": 0
+      },
+      "selected_players": 1,
+      "teams": [
+        2,
+        8
+      ],
+      "state_still_matches_receipt": true
+    },
+    "p2_coin_start": {
+      "run": "/tmp/tecmo-recovered-runs/p2/p2_coin_start",
+      "state_sha256": "3bb68d47ddf18304d0d366c5796bbe895540cbc5f794f4d59222cd40bc9b6e0b",
+      "receipt_sha256": "90d8c37d5ce976ac5da2ff7370b58a8394925c30692ab118b862c57c57852ac6",
+      "source_autosave_sha256": "cfe810a88d65a4a558db535c5879262048bff45d728c9a82cbcf06f07a11fe5c",
+      "frames": 37024,
+      "samples": 37024,
+      "busy": 0,
+      "phase": 4,
+      "completed_reads": 188,
+      "ledger": {
+        "coins": [
+          1,
+          1
+        ],
+        "awarded": 2,
+        "starts": [
+          1,
+          1
+        ],
+        "continues": [
+          0,
+          0
+        ],
+        "credits": 0
+      },
+      "selected_players": 2,
+      "teams": [
+        13,
+        3
+      ],
+      "state_still_matches_receipt": true,
+      "configuration_sha256": "21d38142f1023146c7625017c8d713857b101744973da5d214b577a4421413cd",
+      "launcher_receipt_sha256": "bcce546059cadcb489d8309b51f11a5b195c6998fa1ae92cd0533e40c477b06e",
+      "p1_bindings_unchanged": 13,
+      "p2_settings_match_fixed_profile": true,
+      "both_multitaps_disabled": true,
+      "writable_paths": {
+        "state": "/tmp/tecmo-recovered-runs/p2/p2_coin_start/emulator_state/mcs",
+        "sav": "/tmp/tecmo-recovered-runs/p2/p2_coin_start/emulator_state/sav",
+        "savbackup": "/tmp/tecmo-recovered-runs/p2/p2_coin_start/emulator_state/b",
+        "pgconfig": "/tmp/tecmo-recovered-runs/p2/p2_coin_start/emulator_state/pgconfig"
+      },
+      "resident_checks": 13,
+      "rtc_checks": 13,
+      "rtc_rebases": 183,
+      "input_events.jsonl": {
+        "sha256": "f822ed7f309b4b46a905ec1ad0f67dab6dd7356a7c1cb965827b0d32a80d7612",
+        "bytes": 701
+      },
+      "input_schedule.txt": {
+        "sha256": "62b536e6dab61dd2bf0b51a34db3936e835a50f06d4bc3ca288147e89c0e1798",
+        "bytes": 106
+      }
+    },
+    "p2_load_continue": {
+      "run": "/tmp/tecmo-recovered-runs/p2/p2_load_continue",
+      "state_sha256": "cd843918067b578888d9fbb2d562c8fb76ab145b706af1859bd5777d34a48c44",
+      "receipt_sha256": "a2ed46c77d3286a02abec9ebe07a6867564cea80c1b886004c235a8fe9cc3cf1",
+      "source_autosave_sha256": "3bb68d47ddf18304d0d366c5796bbe895540cbc5f794f4d59222cd40bc9b6e0b",
+      "frames": 38210,
+      "samples": 38210,
+      "busy": 0,
+      "phase": 5,
+      "completed_reads": 193,
+      "ledger": {
+        "coins": [
+          1,
+          1
+        ],
+        "awarded": 2,
+        "starts": [
+          1,
+          1
+        ],
+        "continues": [
+          0,
+          0
+        ],
+        "credits": 0
+      },
+      "selected_players": 2,
+      "teams": [
+        13,
+        3
+      ],
+      "state_still_matches_receipt": true,
+      "configuration_sha256": "77c460c88bdd92d0a6d51ae270901aa0c628dd863c0e6ec43297a8f7b8ee5c02",
+      "launcher_receipt_sha256": "a222e4da7ce090f59292c60f86879e8acd6cece82fd6aaaeb1439cc69cfdc754",
+      "p1_bindings_unchanged": 13,
+      "p2_settings_match_fixed_profile": true,
+      "both_multitaps_disabled": true,
+      "writable_paths": {
+        "state": "/tmp/tecmo-recovered-runs/p2/p2_load_continue/emulator_state/mcs",
+        "sav": "/tmp/tecmo-recovered-runs/p2/p2_load_continue/emulator_state/sav",
+        "savbackup": "/tmp/tecmo-recovered-runs/p2/p2_load_continue/emulator_state/b",
+        "pgconfig": "/tmp/tecmo-recovered-runs/p2/p2_load_continue/emulator_state/pgconfig"
+      },
+      "resident_checks": 13,
+      "rtc_checks": 13,
+      "rtc_rebases": 188
+    },
+    "p2_team_select_visible": {
+      "run": "/tmp/tecmo-recovered-runs/p2/p2_team_select_visible",
+      "state_sha256": "5318f2736a350f36477c5ce8b39fb47ed77ecc3ae3fbea129ae7cc28aa44be1a",
+      "receipt_sha256": "386a17c1de642c8db6621072ac20c9095fedda1769e1761554cd1e9ee39228b1",
+      "source_autosave_sha256": "cd843918067b578888d9fbb2d562c8fb76ab145b706af1859bd5777d34a48c44",
+      "frames": 38371,
+      "samples": 38371,
+      "busy": 0,
+      "phase": 5,
+      "completed_reads": 193,
+      "ledger": {
+        "coins": [
+          1,
+          1
+        ],
+        "awarded": 2,
+        "starts": [
+          1,
+          1
+        ],
+        "continues": [
+          0,
+          0
+        ],
+        "credits": 0
+      },
+      "selected_players": 2,
+      "teams": [
+        13,
+        3
+      ],
+      "state_still_matches_receipt": true,
+      "configuration_sha256": "3522492367f5c80f17bcc3f27d938d7ea701a7f033885a5b53cdc5bcf001f599",
+      "launcher_receipt_sha256": "216d1175a5eba1834de3ee54806c92d3fcbc1734a365d48c31e7c59352f31d8f",
+      "p1_bindings_unchanged": 13,
+      "p2_settings_match_fixed_profile": true,
+      "both_multitaps_disabled": true,
+      "writable_paths": {
+        "state": "/tmp/tecmo-recovered-runs/p2/p2_team_select_visible/emulator_state/mcs",
+        "sav": "/tmp/tecmo-recovered-runs/p2/p2_team_select_visible/emulator_state/sav",
+        "savbackup": "/tmp/tecmo-recovered-runs/p2/p2_team_select_visible/emulator_state/b",
+        "pgconfig": "/tmp/tecmo-recovered-runs/p2/p2_team_select_visible/emulator_state/pgconfig"
+      },
+      "resident_checks": 13,
+      "rtc_checks": 13,
+      "rtc_rebases": 188,
+      "frame.png": {
+        "sha256": "5b14b6f2b8f0f4cd455ec4a464f865b660b44bad68d81e19a097fb12f9a15021",
+        "bytes": 32992
+      },
+      "capture.mp4": {
+        "sha256": "458d0119976a12c0332c680aa965d5c974b51fd8c6c857af5bf5d45d4d751529",
+        "bytes": 2605280
+      }
+    },
+    "p2_right": {
+      "run": "/tmp/tecmo-recovered-runs/p2/p2_right",
+      "state_sha256": "114fb80946c1ebc194ca8ee995b67b869e5aa9569a307328de3ed456d1d5dbb7",
+      "receipt_sha256": "e528419e9eb84f24160c3cd2bd20a15bb348e6af3f8aff10487411d5f708c477",
+      "source_autosave_sha256": "5318f2736a350f36477c5ce8b39fb47ed77ecc3ae3fbea129ae7cc28aa44be1a",
+      "frames": 38482,
+      "samples": 38482,
+      "busy": 0,
+      "phase": 4,
+      "completed_reads": 193,
+      "ledger": {
+        "coins": [
+          1,
+          1
+        ],
+        "awarded": 2,
+        "starts": [
+          1,
+          1
+        ],
+        "continues": [
+          0,
+          0
+        ],
+        "credits": 0
+      },
+      "selected_players": 2,
+      "teams": [
+        13,
+        0
+      ],
+      "state_still_matches_receipt": true,
+      "configuration_sha256": "5e45c723090863288325302ecac82922e7fcfbf4071c1278994cb428d94347a9",
+      "launcher_receipt_sha256": "7e7d69a07d4319a5fb458e8147b5509e232d7c74c184717c6aa9825e68d77326",
+      "p1_bindings_unchanged": 13,
+      "p2_settings_match_fixed_profile": true,
+      "both_multitaps_disabled": true,
+      "writable_paths": {
+        "state": "/tmp/tecmo-recovered-runs/p2/p2_right/emulator_state/mcs",
+        "sav": "/tmp/tecmo-recovered-runs/p2/p2_right/emulator_state/sav",
+        "savbackup": "/tmp/tecmo-recovered-runs/p2/p2_right/emulator_state/b",
+        "pgconfig": "/tmp/tecmo-recovered-runs/p2/p2_right/emulator_state/pgconfig"
+      },
+      "resident_checks": 13,
+      "rtc_checks": 13,
+      "rtc_rebases": 188,
+      "input_events.jsonl": {
+        "sha256": "214f87ed8cbd425810f5de5bb3d902048ed1f9303a9f3d0d4e6ef49b3f25146d",
+        "bytes": 435
+      },
+      "input_schedule.txt": {
+        "sha256": "e80d4b472e95388acfa280d05b23436fb43f8ea8440133d1e00df9d657630f54",
+        "bytes": 59
+      }
+    },
+    "p2_a_confirm": {
+      "run": "/tmp/tecmo-recovered-runs/p2/p2_a_confirm",
+      "state_sha256": "062a4f50ae67d320cf6d6771671cd6e08e96f7d022c23d288cdcfa8e8bcf5db9",
+      "receipt_sha256": "9c27601f7dadf707f0325aad9bdcf88313583239b1210b549cd032c7c98fc8de",
+      "source_autosave_sha256": "5318f2736a350f36477c5ce8b39fb47ed77ecc3ae3fbea129ae7cc28aa44be1a",
+      "frames": 38474,
+      "samples": 38474,
+      "busy": 0,
+      "phase": 5,
+      "completed_reads": 193,
+      "ledger": {
+        "coins": [
+          1,
+          1
+        ],
+        "awarded": 2,
+        "starts": [
+          1,
+          1
+        ],
+        "continues": [
+          0,
+          0
+        ],
+        "credits": 0
+      },
+      "selected_players": 2,
+      "teams": [
+        13,
+        3
+      ],
+      "state_still_matches_receipt": true,
+      "configuration_sha256": "d896c25d0329c4d56043157369d22bd76d1fd29219383119c68f46e8fdd510c0",
+      "launcher_receipt_sha256": "90ee970115b65d790a537086e4609b2465edc867b717a088eee90c42b4b6245d",
+      "p1_bindings_unchanged": 13,
+      "p2_settings_match_fixed_profile": true,
+      "both_multitaps_disabled": true,
+      "writable_paths": {
+        "state": "/tmp/tecmo-recovered-runs/p2/p2_a_confirm/emulator_state/mcs",
+        "sav": "/tmp/tecmo-recovered-runs/p2/p2_a_confirm/emulator_state/sav",
+        "savbackup": "/tmp/tecmo-recovered-runs/p2/p2_a_confirm/emulator_state/b",
+        "pgconfig": "/tmp/tecmo-recovered-runs/p2/p2_a_confirm/emulator_state/pgconfig"
+      },
+      "resident_checks": 13,
+      "rtc_checks": 13,
+      "rtc_rebases": 188,
+      "input_events.jsonl": {
+        "sha256": "4865c1abbd071ed9e07988d2e609c6be8a2d83225270782b651707ec8bbd4baa",
+        "bytes": 435
+      },
+      "input_schedule.txt": {
+        "sha256": "a30c91da2451ae8956907f5976e65ef7f3e3e443eb04e87a0458bc7eb57ce59d",
+        "bytes": 97
+      }
+    }
+  },
+  "confirmation": {
+    "checks": 19,
+    "passed": true,
+    "chronology": {
+      "timer_calls_observed": 63,
+      "minimum_timer_calls_to_timeout_from_baseline": 532,
+      "postconfirmation_wait_length": 60,
+      "postconfirmation_frames_elapsed": 40,
+      "observed_total_frames": 103
+    },
+    "frame_delta": {
+      "frames": 103,
+      "samples": 103,
+      "busy": 0
+    },
+    "expected_team": 3,
+    "expected_cursor": [
+      4,
+      0
+    ],
+    "selector_before": {
+      "task2_address": 101154904,
+      "packed_status_count": 8388609,
+      "remaining_wait": 1,
+      "saved_sp": 101480360,
+      "entry": 100697574,
+      "stack_low": 101479424,
+      "frame": {
+        "pr": 100998448,
+        "r14": 101147988,
+        "r13": 100900696,
+        "r12": 3,
+        "r11": 4294967295,
+        "r10": 0,
+        "r9": 100685364,
+        "r8": 243
+      },
+      "cursor": [
+        4,
+        0
+      ],
+      "countdown_address": 101281988,
+      "countdown": 9,
+      "subcounter_address": 101294038,
+      "subcounter": 26
+    },
+    "selector_after": {
+      "task2_address": 101154904,
+      "packed_status_count": 8388628,
+      "remaining_wait": 20,
+      "saved_sp": 101480360,
+      "entry": 100697574,
+      "stack_low": 101479424,
+      "frame": {
+        "pr": 100998540,
+        "r14": 101147988,
+        "r13": 100900696,
+        "r12": 3,
+        "r11": 0,
+        "r10": 0,
+        "r9": 100685364,
+        "r8": 243
+      },
+      "cursor": [
+        4,
+        0
+      ],
+      "countdown_address": 101281988,
+      "countdown": 8,
+      "subcounter_address": 101294038,
+      "subcounter": 27
+    },
+    "report": "/tmp/tecmo-recovered-runs/p2_confirmation_checks/p2_confirmed.json"
+  },
+  "confirmation_control_cases": {
+    "passed": true,
+    "cases": [
+      {
+        "case": "p2_confirmed",
+        "passed": true,
+        "expected_acceptance": true,
+        "exit_code": 0,
+        "stderr": "",
+        "report": "/tmp/tecmo-recovered-runs/p2_confirmation_checks/p2_confirmed.json",
+        "failed_checks": []
+      },
+      {
+        "case": "wrong_player",
+        "passed": true,
+        "expected_acceptance": false,
+        "exit_code": 1,
+        "stderr": "",
+        "report": "/tmp/tecmo-recovered-runs/p2_confirmation_checks/wrong_player.json",
+        "failed_checks": [
+          "a complete A-only press/release reached the real SDL path",
+          "same original task and frame remain bound to P1 team selection",
+          "task advanced from unconfirmed wait to the original first postconfirmation wait",
+          "selected team, cursor, player and credit ledger stayed consistent"
+        ]
+      },
+      {
+        "case": "wrong_team",
+        "passed": true,
+        "expected_acceptance": false,
+        "exit_code": 1,
+        "stderr": "",
+        "report": "/tmp/tecmo-recovered-runs/p2_confirmation_checks/wrong_team.json",
+        "failed_checks": [
+          "selected team, cursor, player and credit ledger stayed consistent"
+        ]
+      },
+      {
+        "case": "direction_is_not_confirmation",
+        "passed": true,
+        "expected_acceptance": false,
+        "exit_code": 1,
+        "stderr": "",
+        "report": "/tmp/tecmo-recovered-runs/p2_confirmation_checks/direction_is_not_confirmation.json",
+        "failed_checks": [
+          "a complete A-only press/release reached the real SDL path",
+          "task advanced from unconfirmed wait to the original first postconfirmation wait",
+          "timer progress plus original postconfirmation wait equals actual frame progress",
+          "selected team, cursor, player and credit ledger stayed consistent"
+        ]
+      },
+      {
+        "case": "reverse_chain",
+        "passed": true,
+        "expected_acceptance": false,
+        "exit_code": 1,
+        "stderr": "",
+        "report": "/tmp/tecmo-recovered-runs/p2_confirmation_checks/reverse_chain.json",
+        "failed_checks": [
+          "after is a verified direct resume of the actual baseline",
+          "a complete A-only press/release reached the real SDL path",
+          "normal native samples progressed on every added frame with no input error",
+          "task advanced from unconfirmed wait to the original first postconfirmation wait",
+          "countdown remains positive, excluding the original timeout return",
+          "observed interval is too short for timeout from the captured baseline",
+          "timer progress plus original postconfirmation wait equals actual frame progress"
+        ]
+      }
+    ],
+    "scope": "Existing emulator states with positive and wrong-claim controls; no state modification"
+  },
+  "visual_observation": "The viewed actual p2_team_select_visible/frame.png shows TEAM SELECT09, cyan2P on ARG, CREDIT0 and INSERT COIN(S).",
+  "limits": [
+    "This is a resumed P2 session from the archived demo state, not a new boot.",
+    "Right navigation and one A confirmation are covered; no P2 match completion, scoring action, P2 B/C acceptance, physical Saturn/MODE, or audio claim is made.",
+    "The actual new P2 states are distinct from the lost pre-outage P2 captures; no historical raw evidence is reconstructed."
+  ]
+}

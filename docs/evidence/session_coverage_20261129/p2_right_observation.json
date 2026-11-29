@@ -1,0 +1,537 @@
+{
+  "scope": "Actual normal P2 right events with before/after selector observations; no screenshot inference or game-memory edits",
+  "captures": [
+    {
+      "state": {
+        "capture": "p2_team_select_visible",
+        "actual_mca_sha256": "5318f2736a350f36477c5ce8b39fb47ed77ecc3ae3fbea129ae7cc28aa44be1a",
+        "receipt": {
+          "run_receipt_present": true,
+          "exit_code": 0,
+          "state_hash_in_receipt": true,
+          "inputs_unchanged_during_run": true,
+          "resume_requested": true,
+          "resume_verified": true,
+          "source_autosave_sha256": "cd843918067b578888d9fbb2d562c8fb76ab145b706af1859bd5777d34a48c44",
+          "input_injection_validated": null,
+          "executed_disc_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f",
+          "sha256": "386a17c1de642c8db6621072ac20c9095fedda1769e1761554cd1e9ee39228b1"
+        },
+        "vblank_input_block_sha256": "bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a",
+        "frozen_resident_matches": true,
+        "frame": {
+          "raw_p1": 65535,
+          "raw_p2": 65535,
+          "samples": 38371,
+          "busy": 0,
+          "connected": 3,
+          "unsupported": 0,
+          "last_sf": 128,
+          "last_sr": 207,
+          "frames": 38371,
+          "clock": 38478,
+          "last_error": 0,
+          "commits": 8
+        },
+        "native_logical_ports": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "native_input_error": 0,
+        "native_credit_ledger": {
+          "coins": [
+            1,
+            1
+          ],
+          "awarded": 2,
+          "starts": [
+            1,
+            1
+          ],
+          "continues": [
+            0,
+            0
+          ],
+          "credits": 0
+        },
+        "jamma_shadow_address": 100678776,
+        "jamma_shadow_hex": "ffffffffffffffffffffffff",
+        "private_players": [
+          {
+            "address": 100679176,
+            "current": 0,
+            "previous": 0,
+            "pressed": 0,
+            "released": 0
+          },
+          {
+            "address": 100679184,
+            "current": 0,
+            "previous": 0,
+            "pressed": 0,
+            "released": 0
+          }
+        ],
+        "sgl_players": [
+          {
+            "address": 101049196,
+            "id": 2,
+            "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+            "current_active_low": 65535,
+            "press_active_low": 65535,
+            "release_active_low": 65535
+          },
+          {
+            "address": 101049220,
+            "id": 2,
+            "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+            "current_active_low": 65535,
+            "press_active_low": 65535,
+            "release_active_low": 65535
+          }
+        ],
+        "game_inputs": {
+          "held": [
+            0,
+            0
+          ],
+          "pressed": [
+            0,
+            0
+          ],
+          "previous_pressed": [
+            0,
+            0
+          ],
+          "repeat": [
+            0,
+            0
+          ]
+        },
+        "game_input_layout_note": "Original4418..442a copies the previous pressed word77f6c to77f70 before refreshing it;77f70 is not a release word.",
+        "p1_team": 13,
+        "p2_team": 3,
+        "selected_players": 2,
+        "report_profile": {
+          "report_version": 5,
+          "report_bytes": 208,
+          "edge_profile": "actions",
+          "manifest_header_scope": "explicit version/size",
+          "pending_mask": 251662080,
+          "game_mask": 251662080,
+          "pending_report_offset": 68,
+          "pending_value": 0,
+          "terminal": false,
+          "pending_field_scope": "pending game-packed A/B/C/START bits",
+          "observations": {
+            "rtc_rebases": 188,
+            "pending_action_edges": 0
+          }
+        },
+        "pending_start_edges": null,
+        "pending_action_edges": 0,
+        "pending_field_scope": "pending game-packed A/B/C/START bits",
+        "sgl_command_bytes": {
+          "060fffbd": 13,
+          "060fffba": 6,
+          "060fffb9": 0,
+          "060fff98": 0,
+          "060fffbc": 13
+        },
+        "phase": 5,
+        "error": 0,
+        "completed_reads": 193,
+        "smpc": {
+          "SF": {
+            "raw_hex": "01",
+            "serialized_little_endian_unsigned": 1
+          },
+          "SR": {
+            "raw_hex": "6f",
+            "serialized_little_endian_unsigned": 111
+          },
+          "IREG": {
+            "raw_hex": "80f8f000000000"
+          },
+          "OREG": {
+            "raw_hex": "8020260b2915595900047f420000000000000000000000000000000000000010"
+          },
+          "ExecutingCommand": {
+            "raw_hex": "10000000",
+            "serialized_little_endian_unsigned": 16
+          },
+          "PendingCommand": {
+            "raw_hex": "ffffffff",
+            "serialized_little_endian_unsigned": 4294967295
+          },
+          "SubPhase": {
+            "raw_hex": "1d000000",
+            "serialized_little_endian_unsigned": 29
+          },
+          "DirectModeEn": {
+            "raw_hex": "0000",
+            "serialized_little_endian_unsigned": 0
+          },
+          "IOBusState": {
+            "raw_hex": "7c7c",
+            "serialized_little_endian_unsigned": 31868
+          },
+          "&DataOut[0][0]": {
+            "raw_hex": "00600060",
+            "serialized_little_endian_unsigned": 1610637312
+          },
+          "&DataDir[0][0]": {
+            "raw_hex": "00000000",
+            "serialized_little_endian_unsigned": 0
+          },
+          "vb": {
+            "raw_hex": "01",
+            "serialized_little_endian_unsigned": 1
+          },
+          "vsync": {
+            "raw_hex": "00",
+            "serialized_little_endian_unsigned": 0
+          },
+          "PendingVB": {
+            "raw_hex": "00",
+            "serialized_little_endian_unsigned": 0
+          },
+          "IR0WA": {
+            "raw_hex": "00",
+            "serialized_little_endian_unsigned": 0
+          },
+          "IR0WX": {
+            "raw_hex": "00",
+            "serialized_little_endian_unsigned": 0
+          },
+          "JRS.NextContBit": {
+            "raw_hex": "00",
+            "serialized_little_endian_unsigned": 0
+          }
+        },
+        "physical_gamepad_serialization": {
+          "port0": {
+            "serialized_raw_hex": "ffcf",
+            "serialized_little_endian_unsigned": 53247
+          },
+          "port1": {
+            "serialized_raw_hex": "ffcf",
+            "serialized_little_endian_unsigned": 53247
+          }
+        },
+        "events": {
+          "present": false
+        }
+      },
+      "selector": {
+        "task2_address": 101154904,
+        "packed_status_count": 8388609,
+        "remaining_wait": 1,
+        "saved_sp": 101480360,
+        "entry": 100697574,
+        "stack_low": 101479424,
+        "frame": {
+          "pr": 100998448,
+          "r14": 101147988,
+          "r13": 100900696,
+          "r12": 3,
+          "r11": 4294967295,
+          "r10": 0,
+          "r9": 100685364,
+          "r8": 243
+        },
+        "cursor": [
+          4,
+          0
+        ],
+        "countdown_address": 101281988,
+        "countdown": 9,
+        "subcounter_address": 101294038,
+        "subcounter": 26
+      }
+    },
+    {
+      "state": {
+        "capture": "p2_right",
+        "actual_mca_sha256": "114fb80946c1ebc194ca8ee995b67b869e5aa9569a307328de3ed456d1d5dbb7",
+        "receipt": {
+          "run_receipt_present": true,
+          "exit_code": 0,
+          "state_hash_in_receipt": true,
+          "inputs_unchanged_during_run": true,
+          "resume_requested": true,
+          "resume_verified": true,
+          "source_autosave_sha256": "5318f2736a350f36477c5ce8b39fb47ed77ecc3ae3fbea129ae7cc28aa44be1a",
+          "input_injection_validated": true,
+          "executed_disc_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f",
+          "sha256": "e528419e9eb84f24160c3cd2bd20a15bb348e6af3f8aff10487411d5f708c477"
+        },
+        "vblank_input_block_sha256": "bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a",
+        "frozen_resident_matches": true,
+        "frame": {
+          "raw_p1": 65535,
+          "raw_p2": 65535,
+          "samples": 38482,
+          "busy": 0,
+          "connected": 3,
+          "unsupported": 0,
+          "last_sf": 0,
+          "last_sr": 207,
+          "frames": 38482,
+          "clock": 38589,
+          "last_error": 0,
+          "commits": 8
+        },
+        "native_logical_ports": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "native_input_error": 0,
+        "native_credit_ledger": {
+          "coins": [
+            1,
+            1
+          ],
+          "awarded": 2,
+          "starts": [
+            1,
+            1
+          ],
+          "continues": [
+            0,
+            0
+          ],
+          "credits": 0
+        },
+        "jamma_shadow_address": 100678776,
+        "jamma_shadow_hex": "ffffffffffffffffffffffff",
+        "private_players": [
+          {
+            "address": 100679176,
+            "current": 0,
+            "previous": 0,
+            "pressed": 0,
+            "released": 0
+          },
+          {
+            "address": 100679184,
+            "current": 0,
+            "previous": 0,
+            "pressed": 0,
+            "released": 0
+          }
+        ],
+        "sgl_players": [
+          {
+            "address": 101049196,
+            "id": 2,
+            "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+            "current_active_low": 65535,
+            "press_active_low": 65535,
+            "release_active_low": 65535
+          },
+          {
+            "address": 101049220,
+            "id": 2,
+            "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+            "current_active_low": 65535,
+            "press_active_low": 65535,
+            "release_active_low": 65535
+          }
+        ],
+        "game_inputs": {
+          "held": [
+            0,
+            32768
+          ],
+          "pressed": [
+            0,
+            0
+          ],
+          "previous_pressed": [
+            0,
+            32768
+          ],
+          "repeat": [
+            0,
+            0
+          ]
+        },
+        "game_input_layout_note": "Original4418..442a copies the previous pressed word77f6c to77f70 before refreshing it;77f70 is not a release word.",
+        "p1_team": 13,
+        "p2_team": 0,
+        "selected_players": 2,
+        "report_profile": {
+          "report_version": 5,
+          "report_bytes": 208,
+          "edge_profile": "actions",
+          "manifest_header_scope": "explicit version/size",
+          "pending_mask": 251662080,
+          "game_mask": 251662080,
+          "pending_report_offset": 68,
+          "pending_value": 0,
+          "terminal": false,
+          "pending_field_scope": "pending game-packed A/B/C/START bits",
+          "observations": {
+            "rtc_rebases": 188,
+            "pending_action_edges": 0
+          }
+        },
+        "pending_start_edges": null,
+        "pending_action_edges": 0,
+        "pending_field_scope": "pending game-packed A/B/C/START bits",
+        "sgl_command_bytes": {
+          "060fffbd": 13,
+          "060fffba": 6,
+          "060fffb9": 0,
+          "060fff98": 0,
+          "060fffbc": 13
+        },
+        "phase": 4,
+        "error": 0,
+        "completed_reads": 193,
+        "smpc": {
+          "SF": {
+            "raw_hex": "01",
+            "serialized_little_endian_unsigned": 1
+          },
+          "SR": {
+            "raw_hex": "6f",
+            "serialized_little_endian_unsigned": 111
+          },
+          "IREG": {
+            "raw_hex": "80f8f000000000"
+          },
+          "OREG": {
+            "raw_hex": "8020260b2916000100047f420000000000000000000000000000000000000010"
+          },
+          "ExecutingCommand": {
+            "raw_hex": "10000000",
+            "serialized_little_endian_unsigned": 16
+          },
+          "PendingCommand": {
+            "raw_hex": "ffffffff",
+            "serialized_little_endian_unsigned": 4294967295
+          },
+          "SubPhase": {
+            "raw_hex": "1d000000",
+            "serialized_little_endian_unsigned": 29
+          },
+          "DirectModeEn": {
+            "raw_hex": "0000",
+            "serialized_little_endian_unsigned": 0
+          },
+          "IOBusState": {
+            "raw_hex": "7c7c",
+            "serialized_little_endian_unsigned": 31868
+          },
+          "&DataOut[0][0]": {
+            "raw_hex": "00600060",
+            "serialized_little_endian_unsigned": 1610637312
+          },
+          "&DataDir[0][0]": {
+            "raw_hex": "00000000",
+            "serialized_little_endian_unsigned": 0
+          },
+          "vb": {
+            "raw_hex": "01",
+            "serialized_little_endian_unsigned": 1
+          },
+          "vsync": {
+            "raw_hex": "00",
+            "serialized_little_endian_unsigned": 0
+          },
+          "PendingVB": {
+            "raw_hex": "00",
+            "serialized_little_endian_unsigned": 0
+          },
+          "IR0WA": {
+            "raw_hex": "00",
+            "serialized_little_endian_unsigned": 0
+          },
+          "IR0WX": {
+            "raw_hex": "00",
+            "serialized_little_endian_unsigned": 0
+          },
+          "JRS.NextContBit": {
+            "raw_hex": "00",
+            "serialized_little_endian_unsigned": 0
+          }
+        },
+        "physical_gamepad_serialization": {
+          "port0": {
+            "serialized_raw_hex": "ffcf",
+            "serialized_little_endian_unsigned": 53247
+          },
+          "port1": {
+            "serialized_raw_hex": "ffcf",
+            "serialized_little_endian_unsigned": 53247
+          }
+        },
+        "events": {
+          "present": true,
+          "sha256": "214f87ed8cbd425810f5de5bb3d902048ed1f9303a9f3d0d4e6ef49b3f25146d",
+          "events": [
+            {
+              "type": "key_event",
+              "index": 0,
+              "scheduled_ms": 1000,
+              "monotonic_ms": 76939344,
+              "elapsed_ms": 1001,
+              "scancode": 112,
+              "down": 1,
+              "push_result": 1
+            },
+            {
+              "type": "key_event",
+              "index": 1,
+              "scheduled_ms": 1300,
+              "monotonic_ms": 76939643,
+              "elapsed_ms": 1300,
+              "scancode": 112,
+              "down": 0,
+              "push_result": 1
+            }
+          ],
+          "held_scancodes_at_log_end": [],
+          "script_complete": true,
+          "injector_error": false
+        }
+      },
+      "selector": {
+        "task2_address": 101154904,
+        "packed_status_count": 8388609,
+        "remaining_wait": 1,
+        "saved_sp": 101480360,
+        "entry": 100697574,
+        "stack_low": 101479424,
+        "frame": {
+          "pr": 100998448,
+          "r14": 101147988,
+          "r13": 100900696,
+          "r12": 0,
+          "r11": 4294967295,
+          "r10": 0,
+          "r9": 100685364,
+          "r8": 243
+        },
+        "cursor": [
+          1,
+          0
+        ],
+        "countdown_address": 101281988,
+        "countdown": 8,
+        "subcounter_address": 101294038,
+        "subcounter": 28
+      }
+    }
+  ]
+}
