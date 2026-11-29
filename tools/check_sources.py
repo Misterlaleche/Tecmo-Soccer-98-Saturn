@@ -31,6 +31,7 @@ def main():
         native = ROOT / "native_cd_r03/boot_analysis/native_input"
         backup = ROOT / "native_cd_r03/boot_analysis/native_backup"
         rtc = ROOT / "native_cd_r03/boot_analysis/rtc_guard_contract"
+        start = ROOT / "native_cd_r03/boot_analysis/input_injection/edge_retention"
         bridge = ROOT / "native_cd_r03/asset_tools/stv_services"
         cd = ROOT / "native_cd_r03/asset_tools/cd_backend"
         cases = [
@@ -40,6 +41,8 @@ def main():
                            bridge / "twc_stv_clock.c", bridge / "twc_stv_bridge.c", native / "twc_native_input.c"]),
             ("native_backup", [backup / "test_native_backup.c", backup / "twc_native_backup.c"]),
             ("rtc_guard", ["-DTWC_RTC_GUARD_HOST_TEST", rtc / "test_rtc_guard.c", rtc / "twc_rtc_guard.c"]),
+            ("start_edges", ["-DTWC_START_EDGES_HOST_TEST", "-I" + str(native),
+                             start / "test_start_edges.c", start / "twc_start_edges.c", native / "twc_native_input.c"]),
             ("cd_reader", [cd / "test_cd_reader.c", cd / "twc_cd_reader.c"]),
         ]
         with tempfile.TemporaryDirectory(prefix="twc98-contracts-") as temp:

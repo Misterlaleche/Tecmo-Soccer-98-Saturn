@@ -76,7 +76,7 @@ The filesystem replacements retain the observed busy-byte write at `0x0607931c`.
 
 `build_report.json` identifies the exact compiled and mastered images. `disc_verification.json` checks sector encoding and file contents independently. `payload_manifest.json` records input hashes, exact edits, kernel symbols and memory intervals. The linker rejects any resident image whose BSS crosses the private window. `nm -u build/kernel.elf` must remain empty.
 
-`report_schema.json` defines all three supported layouts: version1 has808 bytes and16 file records, version2 has328 bytes and4 records, and compact version3 has208 bytes and1 record. Their first168 bytes share offsets. Version3 omits the separate leaf-call counters. Only while a version3 report is nonterminal, offset64 is the successful RTC I/O rebase count; a terminal trap replaces it with actual trapped R0. The kernel report address is build-dependent; resolve `_twc_kernel_report` from `payload_manifest.json` or `build/kernel.elf`. The bootstrap report remains at `0x002fe000`. Mednafen’s saved Work RAM words must be converted back to SH big-endian byte order before reading either report.
+`report_schema.json` defines four supported layouts: version1 has808 bytes and16 file records, version2 has328 bytes and4 records, and compact versions3/4 have208 bytes and1 record. Their first168 bytes share offsets. Versions3/4 omit the separate leaf-call counters. Only while a version3/4 report is nonterminal, offset64 is the successful RTC I/O rebase count. Version4 additionally uses offset68 for pending START bits0x10/0x20. Terminal reports treat both words as trap fields, never counters or pending input. The kernel report address is build-dependent; resolve `_twc_kernel_report` from `payload_manifest.json` or `build/kernel.elf`. The bootstrap report remains at `0x002fe000`. Mednafen’s saved Work RAM words must be converted back to SH big-endian byte order before reading either report.
 
 For the default build, the expected first stop is original service `0x06000628`, with original JSR at `0x0600402e`, return address `0x06004032`, kernel phase 255, reset disabled and no native filesystem calls. This is a test criterion, not a claim that an emulator capture has passed. Reset-enabled builds must be evaluated against their actual next stop and exact image hashes; reaching a later trap is progress through original code, not gameplay completion.
 
@@ -127,4 +127,26 @@ The independent RTC-progress verifier passed13 checks, and the generic resident 
 python3 native_cd_r03/original_boot/build_original.py \
   --retail-handoff --game-adapters --native-input --native-backup \
   --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase
+```
+
+### START retention profile
+
+`--start-edge-latch` requires native input and enables compact report version4. The native VBlank service retains each fresh P1/P2 START press from the existing private input publisher. A ten-byte, hash-gated patch replaces only the original input snapshot's epilogue at `0x060044e6`. Its resident tail restores the same remaining R11–R14 stack words, then transfers to a small consumer that preserves PR, GBR and the full entry SR. Under a brief interrupt mask, the consumer replaces only the game's two START bits from the pending presses and acknowledges them. All other snapshot bits remain unchanged. Replacing the old START bits, rather than ORing them, suppresses a delayed SGL copy of a press already delivered through this adapter.
+
+The pending word aliases report offset68, so it consumes no new BSS. P1 uses pending bit0x10 and game bit0x08000000; P2 uses pending bit0x20 and game bit0x00000800. Multiple same-player presses before a snapshot coalesce to one pending bit. This is a bounded START adaptation, not a queue of arbitrary controller events; credit processing and the other controls retain their existing paths. The producer runs exactly once after a successful native bridge tick, including the tick's normal refresh of the private press record.
+
+To make room, each controlled-stop stub now has a named, independently discardable section. Only unresolved slots are initialized with stubs. The complete native profile retains `0x630` and `0x688`, with the unchanged shared reporter; older build profiles retain their required slots. Six isolated links verified the exact sets10/9/8/6/2/2, every encoded branch target, and reporter instruction identity. The current manifest records `trap_stub_layout: named_gc` and the retained stub addresses. The RTC rejection diagnostic targets `_twc_trap_630` explicitly; legacy indexed layouts remain supported by the preparer.
+
+The START component passed310 host assertions in15 cases, including the delayed-SGL duplicate regression, and an independent SH2 ABI review. The final linked producer, consumer and tail bytes exactly match the audited native test link. `start_edges/integration_verification.json` records12 static integration checks, including success-only producer placement, the report alias, resident bounds and the exact retained trap set. These source/build checks do not by themselves establish that the original game accepted a START action.
+
+The first integrated build has BIN SHA-256 `9296aa20830fcba87d4d54bdf5105aef29fa91d86982a3ebe5b315e1b3728458` and kernel SHA-256 `c531c98eed5b0589940a83723a1ace2e6499bffb92fe40d3c471beb6008bcb75`. Its9,196-byte initialized kernel and total resident end `0x06003ce8` leave24 bytes before the same private-window boundary. Version4 report address is `0x060030ec`; pending START alias is `0x06003130`. There are61 documented original-program patches. A changed kernel requires a fresh boot; an earlier RTC-only state is not a valid starting checkpoint for this image.
+
+`evidence/run13` is a fresh180-second capture of that image with a validated host SDL schedule: one coin press/release followed by one START press/release through Mednafen's normal input path. The native state records one processed coin, one awarded credit and one accepted P1 start, leaving zero credits. The original engine then reached unresolved timing service `0x06000688`, called at `0x0600589c` with command R4=0 and return `0x060058a0`. This is a deliberate controlled stop with error0 after57 completed reads, not a crash or a playable-match result. The most recent file was `MOJI26.BIN`,37,492 bytes. Native input/frame updates reached7,687; input, backup and table/sound adapter errors remained zero.
+
+The generic independent verifier passed for this exact disc and state. The active-progress criterion correctly fails because the captured phase is255 at the newly reached service boundary. Since the terminal trap overwrote offsets64 and68 with register values, neither is interpreted as an RTC count or pending START word in this capture. The accepted original-engine start is established; implementing the observed timing operation is the next separate dependency.
+
+```sh
+python3 native_cd_r03/original_boot/build_original.py \
+  --retail-handoff --game-adapters --native-input --native-backup \
+  --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase --start-edge-latch
 ```

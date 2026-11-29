@@ -22,6 +22,7 @@ def main():
     ap.add_argument("--rtc-guard-trace", action="store_true", help="diagnostic: stop at original RTC rejection before slave clear submission")
     ap.add_argument("--rtc-io-rebase", action="store_true", help="checked new RTC guard observation after successful synchronous file I/O")
     ap.add_argument("--compact-diagnostics", action="store_true", help="one file-log record and no leaf-call counters")
+    ap.add_argument("--start-edge-latch", action="store_true", help="retain native START press edges until the original input snapshot consumes them")
     ap.add_argument("--region-word", type=lambda v: int(v, 0), default=0x4000,
                     help="source-derived native credit policy: default USA ST-V0x4000; recorded in build report")
     ap.add_argument("--epr", type=Path, default=ROOT / "intake_r02/recovered/epr20819.24")
@@ -30,6 +31,10 @@ def main():
         args.compact_diagnostics = True
         if not args.native_backup:
             ap.error("--rtc-io-rebase requires the complete --native-backup profile")
+    if args.start_edge_latch:
+        args.compact_diagnostics = True
+        if not args.native_input:
+            ap.error("--start-edge-latch requires --native-input")
     if args.native_input and not args.retail_handoff:
         ap.error("--native-input requires --retail-handoff")
     if args.native_backup and not args.native_input:
@@ -62,7 +67,8 @@ def main():
              f"-DTWC_ENABLE_NATIVE_INPUT={int(args.native_input)}", f"-DTWC_NATIVE_REGION_WORD={args.region_word}u",
              f"-DTWC_ENABLE_NATIVE_BACKUP={int(args.native_backup)}",
              f"-DTWC_COMPACT_DIAGNOSTICS={int(args.compact_diagnostics)}",
-             f"-DTWC_RTC_IO_REBASE={int(args.rtc_io_rebase)}"]
+             f"-DTWC_RTC_IO_REBASE={int(args.rtc_io_rebase)}",
+             f"-DTWC_START_EDGE_LATCH={int(args.start_edge_latch)}"]
     sources = ["kernel.c", "backend/twc_cd_reader.c", "backend/twc_cd_hw.c", "handoff/twc_retail_handoff.c",
                "services/twc_stv_leaves.s", "services/twc_stv_config.s", "trap_stubs.s"]
     if args.game_adapters:
@@ -80,6 +86,14 @@ def main():
             obj = build / (source.replace("/", "_").rsplit(".", 1)[0] + ".o")
             run([cc, *flags, "-c", HERE / source, "-o", obj])
             objects.append(obj)
+        if args.start_edge_latch:
+            generated = build / "start_edges_generated.s"
+            combined = build / "start_edges_combined.s"
+            obj = build / "start_edges.o"
+            run([cc, *flags, "-S", HERE / "start_edges/twc_start_edges.c", "-o", generated])
+            combined.write_text(generated.read_text() + "\n" + (HERE / "start_edges/twc_start_edges_tail.s").read_text())
+            run([cc, "-m2", "-mb", "-c", combined, "-o", obj])
+            objects.append(obj)
         run([cc, "-m2", "-mb", "-nostdlib", "-Wl,--gc-sections", "-Wl,-T," + str(HERE / "kernel.ld"),
              "-Wl,-Map," + str(build / "kernel.map"), *objects, "-o", build / "kernel.elf"])
         run([objcopy, "-O", "binary", build / "kernel.elf", build / "kernel.bin"])
@@ -92,7 +106,8 @@ def main():
              *(["--native-input"] if args.native_input else []),
              *(["--rtc-guard-trace"] if args.rtc_guard_trace else []),
              *(["--rtc-io-rebase"] if args.rtc_io_rebase else []),
-             *(["--compact-diagnostics"] if args.compact_diagnostics else [])])
+             *(["--compact-diagnostics"] if args.compact_diagnostics else []),
+             *(["--start-edge-latch"] if args.start_edge_latch else [])])
         run([sys.executable, ROOT / "cd_environment/build_project.py", HERE])
         run([sys.executable, ROOT / "native_cd_r03/tools/verify_disc.py", HERE, "--output", HERE / "disc_verification.json"])
     finally:
@@ -105,6 +120,7 @@ def main():
                   "rtc_guard_trace_enabled": args.rtc_guard_trace,
                   "rtc_io_rebase_enabled": args.rtc_io_rebase,
                   "compact_diagnostics": args.compact_diagnostics,
+                  "start_edge_latch_enabled": args.start_edge_latch,
                   "commands": commands, "diagnostics": [line for line in text.splitlines() if "warning:" in line.lower() or "error:" in line.lower()],
                   "artifacts": []}
         for name in ["build/kernel.elf", "build/kernel.bin", "build/transition.bin", "game.elf", "game.raw", "game.ip.bin", "game.iso", "game.bin", "game.cue"]:
@@ -120,6 +136,7 @@ def main():
                       "rtc_guard_trace": args.rtc_guard_trace,
                       "rtc_io_rebase": args.rtc_io_rebase,
                       "compact_diagnostics": args.compact_diagnostics,
+                      "start_edge_latch": args.start_edge_latch,
                       "diagnostics": report["diagnostics"]}))
 
 

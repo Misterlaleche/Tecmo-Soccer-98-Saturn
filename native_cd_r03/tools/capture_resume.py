@@ -14,6 +14,7 @@ import signal
 import struct
 import subprocess
 import sys
+import tempfile
 import time
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -114,6 +115,8 @@ def main():
                    help="Audited SDL event injector shared library; requires --input-script")
     p.add_argument("--input-script", type=Path,
                    help="Explicit millisecond/scancode/down schedule; requires --input-preload")
+    p.add_argument("--movie-dir", type=Path, default=Path("/tmp"),
+                   help="Temporary raw movie filesystem; final compressed evidence stays in --out-dir")
     a = p.parse_args()
     if not 1 <= a.seconds <= 5:
         p.error("Short resumed captures must be between 1 and 5 seconds")
@@ -160,7 +163,8 @@ def main():
         old = source / "emulator_state" / name
         if old.exists():
             shutil.copy2(old, state / name)
-    movie, frame, clip = out / "capture.mov", out / "frame.png", out / "capture.mp4"
+    movie_folder = Path(tempfile.mkdtemp(prefix="twc_capture_", dir=a.movie_dir.resolve(strict=True)))
+    movie, frame, clip = movie_folder / "capture.mov", out / "frame.png", out / "capture.mp4"
     command = [str(a.mednafen.resolve()), "-video.driver", "softfb", "-sound", "0",
                "-autosave", "1", "-ss.region_autodetect", "0", "-ss.region_default",
                "na", "-ss.bios_na_eu", str(bios), "-ss.cart", "none",
@@ -205,26 +209,36 @@ def main():
     report["inputs_unchanged_during_run"] = (before == report["input_images_after_run"]
                                             and digest(cue) == prior["cue_sha256"]
                                             and digest(bios) == prior["bios_sha256"])
+    report["autosaves"] = [dict(path=str(s), bytes=s.stat().st_size, sha256=digest(s))
+                            for s in state.rglob("*.mca")]
+    # Preserve execution evidence before conversion, which can fail separately.
+    report["capture_finalized"] = False
+    (out / "run.json").write_text(json.dumps(report, indent=2) + "\n")
     if process.returncode == 0 and movie.exists():
-        report["source_movie"] = dict(bytes=movie.stat().st_size, sha256=digest(movie))
-        probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
+        report["source_movie"] = dict(path=str(movie), bytes=movie.stat().st_size,
+                                      sha256=digest(movie), retained=True)
+        try:
+            probe = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
                                 "format=duration:stream=codec_name,width,height,nb_frames",
                                 "-of", "json", str(movie)], capture_output=True,
                                text=True, check=True)
-        report["video_metadata"] = json.loads(probe.stdout)
-        subprocess.run(["ffmpeg", "-v", "error", "-sseof", "-0.1", "-i", str(movie),
+            report["video_metadata"] = json.loads(probe.stdout)
+            subprocess.run(["ffmpeg", "-v", "error", "-sseof", "-0.1", "-i", str(movie),
                         "-frames:v", "1", "-vf", "scale=640:480:flags=neighbor",
                         "-y", str(frame)], check=True)
-        subprocess.run(["ffmpeg", "-v", "error", "-i", str(movie),
+            subprocess.run(["ffmpeg", "-v", "error", "-i", str(movie),
                         "-vf", "scale=640:480:flags=neighbor", "-c:v", "libx264",
                         "-preset", "ultrafast", "-crf", "18", "-pix_fmt", "yuv420p",
                         "-an", "-movflags", "+faststart", "-y", str(clip)], check=True)
-        report["frame"] = dict(path=str(frame), sha256=digest(frame))
-        report["mp4"] = dict(path=str(clip), bytes=clip.stat().st_size, sha256=digest(clip))
-        movie.unlink()
-    report["autosaves"] = [dict(path=str(s), bytes=s.stat().st_size, sha256=digest(s))
-                            for s in state.rglob("*.mca")]
-    if frame.exists() and len(report["autosaves"]) == 1:
+            report["frame"] = dict(path=str(frame), sha256=digest(frame))
+            report["mp4"] = dict(path=str(clip), bytes=clip.stat().st_size, sha256=digest(clip))
+            movie.unlink()
+            movie_folder.rmdir()
+            report["source_movie"]["retained"] = False
+        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+            report["capture_conversion_error"] = str(error)
+    frame_ready = frame.is_file() and frame.stat().st_size > 0
+    if frame_ready and len(report["autosaves"]) == 1:
         try:
             count = int(report["video_metadata"]["streams"][0]["nb_frames"])
             continuity = verify_resume(saved, Path(report["autosaves"][0]["path"]), cue.parent, count)
@@ -234,10 +248,12 @@ def main():
                 report["capture_mode"] = "Actual Mednafen video resumed from a verified copied checkpoint; not a fresh boot"
         except (OSError, ValueError, KeyError, struct.error) as error:
             report["resume_verification_error"] = str(error)
+    report["capture_finalized"] = True
     (out / "run.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(dict(report=str(out / "run.json"), exit_code=process.returncode,
-                          frame=str(frame) if frame.exists() else None)))
-    raise SystemExit(0 if process.returncode == 0 and frame.exists()
+                          frame=str(frame) if frame_ready else None)))
+    raise SystemExit(0 if process.returncode == 0 and frame_ready
+                     and "capture_conversion_error" not in report
                      and report["inputs_unchanged_during_run"]
                      and report["original_autosave_unchanged"]
                      and report["resume_verified"]

@@ -23,7 +23,7 @@ NAMES = ("magic version bytes phase error trap_slot trap_return_pc trap_call_pc 
 # v3 retains the fixed 168-byte prefix and one 40-byte file record. In its
 # active RTC profile, trap_r0 is a rebase counter until a terminal trap replaces
 # the register capture. Older archived states remain readable unchanged.
-REPORT_LAYOUTS = ((1, 808), (2, 328), (3, 208))
+REPORT_LAYOUTS = ((1, 808), (2, 328), (3, 208), (4, 208))
 
 
 def sha(data):
@@ -111,8 +111,10 @@ def main():
         check("original high-RAM BSS clear", not any(ram[0x764d0:]))
 
     extras = {}
-    if report["version"] == 3 and report["phase"] != 255:
+    if report["version"] in (3, 4) and report["phase"] != 255:
         extras["rtc_rebases"] = report["trap_r0"]
+    if report["version"] == 4 and report["phase"] != 255:
+        extras["pending_start_edges"] = report["trap_r1"]
     for symbol, count in (("_twc_stv_call_counts", 4), ("_twc_cd_status", 14), ("_twc_game_adapter_report", 13)):
         if symbol in symbols:
             extras[symbol] = list(struct.unpack(f">{count}I", block(symbol, 4 * count)))

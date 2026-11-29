@@ -28,14 +28,16 @@ def main():
     base = symbols["_twc_kernel_report"]["address"] - 0x06000000
     report_bytes = int.from_bytes(high[base + 8:base + 12], "big")
     report_version = int.from_bytes(high[base + 4:base + 8], "big")
-    versions = {1: (808, 16), 2: (328, 4), 3: (208, 1)}
+    versions = {1: (808, 16), 2: (328, 4), 3: (208, 1), 4: (208, 1)}
     if report_version not in versions or report_bytes != versions[report_version][0]:
         raise ValueError("Unsupported resident report version/length")
     raw = high[base:base + report_bytes]
     report = {f["name"]: int.from_bytes(raw[f["offset"]:f["offset"] + 4], "big")
               for f in schema["fields"]}
-    if report_version == 3 and report["phase"] != 255:
+    if report_version in (3, 4) and report["phase"] != 255:
         report["rtc_rebases"] = report["trap_r0"]
+    if report_version == 4 and report["phase"] != 255:
+        report["pending_start_edges"] = report["trap_r1"]
     records = []
     for i in range(versions[report_version][1]):
         p = schema["files"]["offset"] + i * schema["files"]["stride"]

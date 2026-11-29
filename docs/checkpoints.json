@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "R03 version1 predates native610/backup integration. The separate original-execution companion preserves exact images and states03\u201307; source and compact evidence are versioned in GitHub.",
+  "note": "Each private binary companion pins the matching public source commit and exact disc/state identities. The RTC/intro companion includes a separately labeled partial capture; run12_start is the verified intro/credit video.",
   "archives": [
     {
       "filename": "TecmoWorldCup98_Auditoria_Archivos_R02_20261129.zip",
@@ -41,6 +41,29 @@
         "run06",
         "run07"
       ]
+    },
+    {
+      "filename": "TecmoWorldCup98_R03_RTC_Intro_20261129.zip",
+      "bytes": 43090471,
+      "sha256": "96546db02e262475707e99224c1998b7b5e9972c976ba9d396e293e4152cafda",
+      "member_files": 79,
+      "verified": true,
+      "storage": "Separate private binary evidence companion; source/text evidence stays in Git. No BIOS or SDK.",
+      "source_commit": "a520e5b49a754809b199ba7351ebaf7aebd54031",
+      "captures": [
+        "run08",
+        "run08_video",
+        "run09",
+        "run09_video",
+        "run09_controls",
+        "run10",
+        "run11",
+        "run11_start (partial capture)",
+        "run12",
+        "run12_start"
+      ],
+      "current_disc_sha256": "583541372f92c55d0bc1a1b3de4dcc0fe690b565f96c9c486ab7ce1556061ba6",
+      "trace_disc_sha256": "8de02b7e6ddbeb6c9cf8035d9faffe9dea273a2d5d89072e5f4acfacc475ee23"
     }
   ]
 }

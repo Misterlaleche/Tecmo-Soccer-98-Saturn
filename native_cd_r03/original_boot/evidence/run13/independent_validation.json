@@ -1,0 +1,198 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "clean actual emulator exit with unchanged inputs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "audited retail BIOS and no expansion cartridge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "autosave hash matches execution receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen executed disc identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "resident report header",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kernel image identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "entire live resident initialized image",
+      "passed": true,
+      "detail": {
+        "bytes": 9196,
+        "live_sha256": "c531c98eed5b0589940a83723a1ace2e6499bffb92fe40d3c471beb6008bcb75"
+      }
+    },
+    {
+      "name": "original entry and full-copy checksum recorded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retail BIOS preserved before original entry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "private ST-V window address",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all initialized-code patch bytes in live game",
+      "passed": true,
+      "detail": 46
+    },
+    {
+      "name": "expected deliberate unknown-service stop",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original service call return address",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retail-compatible reset actually completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native independent filesystem init reached",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "execution_receipt": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run13/run.json",
+  "build_manifest": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/payload_manifest.json",
+  "state_sha256": "f4b89317f58470572e3f2ff7067ca9b2deab177d1342a88ba434dce2146ed4e3",
+  "report": {
+    "magic": 1415007028,
+    "version": 4,
+    "bytes": 208,
+    "phase": 255,
+    "error": 0,
+    "trap_slot": 100664968,
+    "trap_return_pc": 100685984,
+    "trap_call_pc": 100685980,
+    "trap_sr": 1,
+    "trap_sp": 101481416,
+    "trap_gbr": 101710848,
+    "trap_vbr": 100663296,
+    "trap_r4": 0,
+    "trap_r5": 101159616,
+    "trap_r6": 8,
+    "trap_r7": 101159683,
+    "trap_r0": 7710,
+    "trap_r1": 100676580,
+    "trap_r2": 100667856,
+    "trap_r3": 100667648,
+    "original_entry": 100679680,
+    "reset_enabled": 1,
+    "reset_calls": 1,
+    "reset_result": 0,
+    "config634_enabled": 1,
+    "fs_init_calls": 1,
+    "fs_ready": 1,
+    "ordinary_reads": 55,
+    "protected_reads": 2,
+    "completed_reads": 57,
+    "log_sequence": 57,
+    "last_destination": 2670592,
+    "last_size": 37492,
+    "last_lba": 1490,
+    "last_fnv1a32": 3937850346,
+    "last_caller": 101001088,
+    "preserved_retail_before": 4070992443,
+    "preserved_retail_before_original": 4070992443,
+    "copied_program_fnv1a32": 2497974498,
+    "window_address": 100678912,
+    "window_bytes": 768,
+    "window_seed": 1
+  },
+  "files": [
+    {
+      "caller": 101001088,
+      "destination": 2670592,
+      "file_bytes": 37492,
+      "lba": 1490,
+      "result": 0,
+      "fnv1a32": 3937850346,
+      "kind": 1,
+      "index": 0,
+      "name": "MOJI26.BIN"
+    }
+  ],
+  "machine": {
+    "PC": 100667736,
+    "registers": [
+      255,
+      100675820,
+      100667856,
+      100667648,
+      0,
+      101159616,
+      8,
+      101159683,
+      101147978,
+      100685240,
+      101147981,
+      128,
+      160,
+      0,
+      100679048,
+      101481404
+    ]
+  },
+  "extras": {
+    "_twc_cd_status": [
+      0,
+      1508,
+      4063,
+      256,
+      5615,
+      2591,
+      414,
+      5306368,
+      4717972,
+      4,
+      59,
+      1536,
+      37492,
+      475136
+    ],
+    "_twc_game_adapter_report": [
+      1415004468,
+      0,
+      4,
+      2,
+      2,
+      0,
+      6,
+      6,
+      2,
+      655360,
+      229376,
+      953439036,
+      2
+    ]
+  },
+  "scope": "Independent verification of a bounded native original-entry execution. A deliberate service stop does not establish a playable port."
+}

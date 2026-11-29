@@ -12,9 +12,13 @@ SECTIONS {
     KEEP(*(.text.twc_load_acct_table))
     KEEP(*(.text.twc_load_capa_table))
     KEEP(*(.text.twc_sound_port_bridge))
+    KEEP(*(.text.twc_start_edges_consume))
     *(.text.stv_wrappers)
     *(.text.twc_stv_leaves)
     *(.text.twc_stv_config)
+    /* Keep branch targets close without KEEP: unused per-slot sections GC. */
+    *(.text.twc_trap_*)
+    *(.text.twc_service_trap)
     *(.text*)
     *(.rodata*)
   }
@@ -31,6 +35,7 @@ SECTIONS {
   }
   _kernel_end = .;
   _twc_stv_window = 0x06003d00;
+  PROVIDE(_twc_pending_start_edges = _twc_kernel_report + 68);
   /DISCARD/ : { *(.comment*) *(.note*) *(.eh_frame*) }
 }
 ASSERT(_twc_kernel_boot == 0x06000d00, "Kernel entry moved")

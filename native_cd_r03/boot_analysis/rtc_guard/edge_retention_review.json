@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "status": "No concrete blocker found for the declared native-input, two-player profile; native execution remains an integration gate.",
+  "reviewer": "prior_art independent read-only review",
+  "image_modified_by_review": false,
+  "reviewed_component_bytes": 108,
+  "host_rerun": {
+    "passed": true,
+    "assertions": 310,
+    "cases": 15
+  },
+  "sh2_independent_compile_link": {
+    "passed": true,
+    "undefined_symbols": "",
+    "linked_sha256": "2d49170ddafe12cdec033f1dec0f7e5f83d97a7a7e45905f55449c1b6275e37d",
+    "symbols": {
+      "_twc_start_edges_latch": {
+        "address": 100675584,
+        "bytes": 28
+      },
+      "_twc_start_edges_consume": {
+        "address": 100675612,
+        "bytes": 68
+      },
+      "_twc_start_edges_tail": {
+        "address": 100675680,
+        "bytes": 12
+      }
+    }
+  },
+  "concrete_correction": {
+    "supersedes": "The OR-only consumer proposal in start_producer_audit.json and the earlier 100-byte candidate.",
+    "cause": "Native poll and latch follow the original SGL decode in VBlank. A fresh physical transition may be delivered from pending before the original decoder emits its delayed copy; OR-only would then permit another edge after acknowledgement.",
+    "required_operation": "Replace only 0x08000800 in the original game edge pair with mapped pending bits, preserving every other bit.",
+    "regression": "Host test sets legacy START pair with pending zero after delivery and requires zero START output; the current 108-byte component passes.",
+    "policy": "The retained physical transition is authoritative for START only. Snapshot publication acknowledges it; actual start eligibility and credit consumption remain original game/service664 decisions."
+  },
+  "source_contract": {
+    "producer": "Exactly one latch after each successful twc_bridge_tick; twc_input_poll unconditionally record(w,0x128,current), including a busy pad poll that retains prior raw input.",
+    "fresh_press_address": "0x06003e2d = private window 0x06003d00 + 0x12d; low byte of BE16 press at 0x12c.",
+    "mapping": {
+      "logical_0x10": "P1 START -> game word 0x06077f6c bit0x0800",
+      "logical_0x20": "P2 START -> game word 0x06077f6e bit0x0800"
+    },
+    "player_order": "Original 0x060042c2 collects the first two ID02 records. JAMMA packer 0x0606293c/6294c supplies the first two ID02 records in physical P1/P2 order. This review covers the existing synthetic JAMMA digital profile.",
+    "busy_hold": "The recorder replaces press with zero for unchanged held input, so stale successful-poll press cannot be relatched on busy ticks.",
+    "pending": "Linker alias report+68, zeroed with report BSS. A bit coalesces multiple same-player presses before the next snapshot; this is a bounded bit latch, not a multi-event queue.",
+    "profile_gate": "Hook requires the native-input producer and its JAMMA shadow patch; it must not be enabled in an unrelated controller profile."
+  },
+  "abi_checks": {
+    "source_epilogue": "Raw 0x44e6..0x44ef = 6bf66cf66df6000b6ef6, SHA256 ebc8e6fa68f66739f491051dc51cd791ac97f392aaf04223c121792c444ea95a.",
+    "patch_alignment": "d001 at 0x060044e6 loads literal0x060044ec; JMP R0/NOP redirects to the reviewed tail.",
+    "tail": "Original already releases scratch and restores R8-R10; linked tail restores R11-R14, then same-section BRA to the consumer with NOP delay. PR and SP are correct for original caller return.",
+    "consumer": "Emitted C leaf uses R0-R3/R5-R7 only, does not touch R8-R14/GBR/PR/SP; saves full SR in R5 and restores it before RTS/NOP.",
+    "callers": "Both original BSR callers 0x0600418e and 0x060041c8 overwrite/test new values before using R0 or T; no return-value dependency found.",
+    "race": "Master-only VBlank producer cannot be preempted by main snapshot. Consumer masks I=15 around pending read, game edge replacement and acknowledgement; an IRQ before masking is included, and one after restoration remains pending for the next snapshot.",
+    "held_and_other_fields": "Game heldwords, history, non-START edge bits, physical input, coin logic and service664 are not written by the new component."
+  },
+  "named_gc": {
+    "source_review": "Bindings use named traps only when the corresponding implementation is disabled;630 and688 remain. Per-stub sections are not KEEP, while the common reporter is reached through linked relocations. All six retained sets and actual branch opcodes/targets rechecked.",
+    "branch_encoding": "R_SH_IND12W relocation with -4 addend; actual BRA target independently decoded as stub address+8+signed12*2.",
+    "profiles": [
+      {
+        "profile": "default",
+        "verified_traps": [
+          "0x610",
+          "0x628",
+          "0x630",
+          "0x634",
+          "0x63c",
+          "0x640",
+          "0x644",
+          "0x664",
+          "0x674",
+          "0x688"
+        ],
+        "kernel_sha256": "acd39693c5b39ba9b099375b4b8052a7d17571fd30a7eae24b2391088f4fc5ee",
+        "end": "0x600258c",
+        "free_before_window": 6004
+      },
+      {
+        "profile": "reset_only",
+        "verified_traps": [
+          "0x610",
+          "0x630",
+          "0x634",
+          "0x63c",
+          "0x640",
+          "0x644",
+          "0x664",
+          "0x674",
+          "0x688"
+        ],
+        "kernel_sha256": "d4466c2b4da10879383ea5b19613a0fd833246b460508bb40149ea9eeb07b808",
+        "end": "0x60028a4",
+        "free_before_window": 5212
+      },
+      {
+        "profile": "reset_config",
+        "verified_traps": [
+          "0x610",
+          "0x630",
+          "0x63c",
+          "0x640",
+          "0x644",
+          "0x664",
+          "0x674",
+          "0x688"
+        ],
+        "kernel_sha256": "c972c8dd54d658f190aecc827cb2b79c964acfed1b01ed5015da544ea077001f",
+        "end": "0x600289c",
+        "free_before_window": 5220
+      },
+      {
+        "profile": "native_input",
+        "verified_traps": [
+          "0x630",
+          "0x63c",
+          "0x640",
+          "0x644",
+          "0x674",
+          "0x688"
+        ],
+        "kernel_sha256": "5c562ba114a1bb1695756c6f3798f472e9ea2cbf10f52561e0b8d9816a54e76e",
+        "end": "0x6003800",
+        "free_before_window": 1280
+      },
+      {
+        "profile": "native_backup",
+        "verified_traps": [
+          "0x630",
+          "0x688"
+        ],
+        "kernel_sha256": "7ad511d2a6a4d5e0899dd305aa2b504c8be7f6ceb64e09c9e017ee564255f606",
+        "end": "0x6003c6c",
+        "free_before_window": 148
+      },
+      {
+        "profile": "rtc_io_rebase",
+        "verified_traps": [
+          "0x630",
+          "0x688"
+        ],
+        "kernel_sha256": "428e7521e4a0eaba143390935a8cc5696d249569ee1071c882eb5dc07d1c54f5",
+        "end": "0x6003c78",
+        "free_before_window": 136
+      }
+    ],
+    "preparer": "Supports legacy indexed13 and named inventories; verifies savedR0, slot index, BRA target and NOP. Existing proof regenerates legacy PROGRAM.BIN byte-for-byte.",
+    "limits": "Reviewed prototype sizes are before the new START call, report and hook integration; final link must retain the existing window-bound ASSERT."
+  },
+  "source_identity": {
+    "epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+    "ranges": {
+      "input_mapper": {
+        "start": "0x42c2",
+        "end_exclusive": "0x430a",
+        "sha256": "3fc60febdabcb40ac9572227dfcb95ec48ad635b548bbb7667def808eddde0af"
+      },
+      "snapshot": {
+        "start": "0x43e4",
+        "end_exclusive": "0x44f0",
+        "sha256": "597d7524678267ca4288f8498ffe2afa60ebcef5ad301621c68db22e9df50b17"
+      },
+      "snapshot_callers": {
+        "start": "0x417c",
+        "end_exclusive": "0x41f2",
+        "sha256": "ab00401ed7845a3055b93505d6d9ab167916056a25786abbc0c2b8d461279a26"
+      },
+      "jamma_packer": {
+        "start": "0x62922",
+        "end_exclusive": "0x629aa",
+        "sha256": "5edc8b786389cc6f5d7cb6be30d7af22f7215a2505c9dd5c01cf84f07d631313"
+      }
+    },
+    "authored_sources": {
+      "native_cd_r03/boot_analysis/input_injection/edge_retention/twc_start_edges.c": "f56e4f81b6516c4df5e48b335e11618ff8899e51ae16fb56cccc8aaca6da36d7",
+      "native_cd_r03/boot_analysis/input_injection/edge_retention/twc_start_edges.h": "b88898c3322529a3baaca3fb60be1107a21587233559e752dcab5f87641736eb",
+      "native_cd_r03/boot_analysis/input_injection/edge_retention/twc_start_edges_tail.s": "b3e1b3d7794ba4970a786b08a6968169c6ca7953da3f972bc0e33d21a5970cf0",
+      "native_cd_r03/boot_analysis/input_injection/edge_retention/test_start_edges.c": "e94059b8e29cd2041de62d9a73668ed105492dab2d68c34218d48351fc6b1dbd",
+      "native_cd_r03/boot_analysis/input_injection/edge_retention/verification.json": "19c44a373baa33f5c6b71bb739ee4addf38b26bdfa25a50209ac730c6716f7e1",
+      "native_cd_r03/original_boot/prototypes/edge_build/kernel.c": "f7336fba0c45fee649293879325c5e856229bdad888759a936dc9417a7fdd048",
+      "native_cd_r03/original_boot/prototypes/edge_build/kernel.h": "448f2863d49cdb3d2774ba2f48ee798da1bff8ab14b62c546be64e2ecb65f8b6",
+      "native_cd_r03/original_boot/prototypes/edge_build/kernel.ld": "5297451e9b5d38ff0c1d5e5b2bd83e9eb17742d45f0bb51045fb5e9ffe2bc8a8",
+      "native_cd_r03/original_boot/prototypes/edge_build/trap_stubs.s": "06a4724e765ddc29db55acde482e15cb67e8c6b13f0b30ef4444651a1d7ff364",
+      "native_cd_r03/original_boot/prototypes/edge_build/prepare_payload.py": "cad82a86d3c6078386a2b828e939f609021df4aa0d23d062f745f2d5265c79b0",
+      "native_cd_r03/original_boot/prototypes/edge_build/measure_profiles.py": "88c81a5378d21eaa7377517a529fa8bbd7b2287d083286feefde998b785f4ede",
+      "native_cd_r03/original_boot/prototypes/edge_build/measurement.json": "f2ff79c49d0ac6595c6d3cdfaa6999d1d07aed55bd28e216da8cc1f2493345ca",
+      "native_cd_r03/original_boot/prototypes/edge_build/preparer_verification.json": "54ff25be43ea9c0701664e7da34ed69d40b100ce86fbe3d8f8a5b2c2fb15aa1d",
+      "native_cd_r03/boot_analysis/native_input/twc_native_input.c": "2d82b02436c5847c83b9a6e94d012b0928c9d2a8cebe94de4db06389cfbdef1c",
+      "native_cd_r03/asset_tools/stv_services/twc_stv_bridge.c": "c6e1257f905c4e438f9c13532d9b2c6c65b70c5ad742cf9ac2865d0cba3005ee",
+      "native_cd_r03/asset_tools/stv_services/twc_pad.c": "2552b2a566ad8e95ec14701191387429905b4d0dc5a7647889ae1c0f873be49e"
+    }
+  },
+  "next_gate": "Integration owner checks final linked tail, alias/report version, producer placement and end<=06003d00, then actual native press/hold/release capture must establish accepted START behavior. This review executes no emulator/game."
+}

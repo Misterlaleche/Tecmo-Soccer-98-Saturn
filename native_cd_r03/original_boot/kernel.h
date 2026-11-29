@@ -12,9 +12,16 @@ typedef unsigned char u8;
 #ifndef TWC_COMPACT_DIAGNOSTICS
 #define TWC_COMPACT_DIAGNOSTICS 0
 #endif
+#ifndef TWC_START_EDGE_LATCH
+#define TWC_START_EDGE_LATCH 0
+#endif
 #if TWC_COMPACT_DIAGNOSTICS
 #define TWC_FS_LOG_COUNT 1u
+#if TWC_START_EDGE_LATCH
+#define TWC_REPORT_VERSION 4u
+#else
 #define TWC_REPORT_VERSION 3u
+#endif
 #else
 #define TWC_FS_LOG_COUNT 4u
 #define TWC_REPORT_VERSION 2u
@@ -86,6 +93,7 @@ typedef struct TwcKernelReport {
 
 typedef char TwcKernelReportSizeCheck[(sizeof(TwcKernelReport) == 168u + 40u * TWC_FS_LOG_COUNT) ? 1 : -1];
 typedef char TwcTrapPrefixOffsetCheck[(__builtin_offsetof(TwcKernelReport, trap_r3) == 76u) ? 1 : -1];
+typedef char TwcPendingStartOffsetCheck[(__builtin_offsetof(TwcKernelReport, trap_r1) == 68u) ? 1 : -1];
 typedef char TwcFileLogOffsetCheck[(__builtin_offsetof(TwcKernelReport, files) == 168u) ? 1 : -1];
 
 extern volatile TwcKernelReport twc_kernel_report;

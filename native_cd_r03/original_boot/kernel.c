@@ -25,6 +25,12 @@
 #if TWC_RTC_IO_REBASE
 #include "rtc/twc_rtc_guard.h"
 #endif
+#if TWC_START_EDGE_LATCH
+#if !TWC_ENABLE_NATIVE_INPUT || !TWC_COMPACT_DIAGNOSTICS
+#error START edge retention requires native input and the compact report
+#endif
+#include "start_edges/twc_start_edges.h"
+#endif
 #if TWC_ENABLE_NATIVE_INPUT
 #include "input/twc_stv_bridge.h"
 TwcNativeInputState twc_native_input_state __attribute__((used, externally_visible));
@@ -42,7 +48,9 @@ volatile TwcKernelReport twc_kernel_report __attribute__((section(".bss.report")
 volatile u32 twc_stv_call_counts[4] __attribute__((used, externally_visible));
 #endif
 extern u32 kernel_bss_start, kernel_bss_end;
-extern const unsigned char twc_service_stubs[];
+extern void twc_trap_610(void), twc_trap_628(void), twc_trap_630(void), twc_trap_634(void);
+extern void twc_trap_63c(void), twc_trap_640(void), twc_trap_644(void), twc_trap_664(void);
+extern void twc_trap_674(void), twc_trap_688(void);
 extern void twc_service660(void), twc_service668(void), twc_service66c(void), twc_service634(void);
 
 static u32 fnv(const volatile u8 *p, u32 bytes)
@@ -79,6 +87,9 @@ static void native_tick_service(void)
         twc_kernel_report.trap_slot = 0x06000610u;
         stop(0x61000000u | (u32)-result, (u32)return_pc);
     }
+#if TWC_START_EDGE_LATCH
+    twc_start_edges_latch();
+#endif
 }
 
 static int native_start_service(int player)
@@ -263,8 +274,6 @@ static unsigned reset_service(void)
 void __attribute__((section(".text.entry"), noinline, used, externally_visible, noreturn))
 twc_kernel_boot(void)
 {
-    static const u8 observed_slots[] = {0x10, 0x28, 0x30, 0x34, 0x3c, 0x40, 0x44,
-                                        0x60, 0x64, 0x68, 0x6c, 0x74, 0x88};
     volatile u32 *p;
     u32 i;
     /* No CRT or GBR-relative runtime is used. Clear only this linked BSS. */
@@ -286,12 +295,24 @@ twc_kernel_boot(void)
     /* Bind only audited program service-pointer loads, plus668-8=>660.
      * 650..65f and6b8..6bf contain state, not a generic service table.
      * All unseeded state is explicitly zero, not fabricated BIOS settings. */
-    for (i = 0u; i < sizeof(observed_slots); ++i) {
-        u32 offset = observed_slots[i];
-        /* trap_stubs.s uses this same audited slot order; only thirteen
-           explicit callable slots consume resident code. */
-        R32(TWC_STV_BASE + offset) = (u32)(twc_service_stubs + i * 8u);
-    }
+    R32(TWC_STV_BASE + 0x30u) = (u32)&twc_trap_630;
+    R32(TWC_STV_BASE + 0x88u) = (u32)&twc_trap_688;
+#if !TWC_ENABLE_RETAIL_HANDOFF
+    R32(TWC_STV_BASE + 0x28u) = (u32)&twc_trap_628;
+#endif
+#if !TWC_ENABLE_CONFIG634
+    R32(TWC_STV_BASE + 0x34u) = (u32)&twc_trap_634;
+#endif
+#if !TWC_ENABLE_NATIVE_INPUT
+    R32(TWC_STV_BASE + 0x10u) = (u32)&twc_trap_610;
+    R32(TWC_STV_BASE + 0x64u) = (u32)&twc_trap_664;
+#endif
+#if !TWC_ENABLE_NATIVE_BACKUP
+    R32(TWC_STV_BASE + 0x3cu) = (u32)&twc_trap_63c;
+    R32(TWC_STV_BASE + 0x40u) = (u32)&twc_trap_640;
+    R32(TWC_STV_BASE + 0x44u) = (u32)&twc_trap_644;
+    R32(TWC_STV_BASE + 0x74u) = (u32)&twc_trap_674;
+#endif
 #if TWC_COMPACT_DIAGNOSTICS
     R32(TWC_STV_BASE + 0x60u) = (u32)&twc_stv_copy20;
     R32(TWC_STV_BASE + 0x68u) = (u32)&twc_stv_queue_pop;

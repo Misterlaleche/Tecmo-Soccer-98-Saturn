@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": {
+    "host_contract": true,
+    "zero_native_bss": true,
+    "fully_resolved_test_link": true,
+    "tail_replays_original_four_pops": true,
+    "tail_is_12_bytes_with_nop_delay": true,
+    "tail_branch_reaches_consumer": true,
+    "game_literal_alignment": true,
+    "two_known_call_sites": true
+  },
+  "host_contract": {
+    "passed": true,
+    "assertions": 310,
+    "cases": 15
+  },
+  "native_code_and_literals_bytes": 108,
+  "native_bss_bytes": 0,
+  "object_sections": [
+    {
+      "name": ".text",
+      "bytes": 0,
+      "address": 0,
+      "offset": 52,
+      "nobits": false
+    },
+    {
+      "name": ".data",
+      "bytes": 0,
+      "address": 0,
+      "offset": 52,
+      "nobits": false
+    },
+    {
+      "name": ".bss",
+      "bytes": 0,
+      "address": 0,
+      "offset": 52,
+      "nobits": true
+    },
+    {
+      "name": ".text.twc_start_edges_latch",
+      "bytes": 28,
+      "address": 0,
+      "offset": 52,
+      "nobits": false
+    },
+    {
+      "name": ".text.twc_start_edges_consume",
+      "bytes": 80,
+      "address": 0,
+      "offset": 80,
+      "nobits": false
+    }
+  ],
+  "native_symbols": {
+    "twc_start_edges.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "_twc_start_edges_latch": {
+      "address": 100675584,
+      "bytes": 28
+    },
+    "_twc_start_edges_tail": {
+      "address": 100675680,
+      "bytes": 12
+    },
+    "_twc_pending_start_edges": {
+      "address": 100675888,
+      "bytes": 0
+    },
+    "_twc_start_edges_consume": {
+      "address": 100675612,
+      "bytes": 68
+    }
+  },
+  "undefined_object_symbols": [
+    "_twc_pending_start_edges"
+  ],
+  "undefined_linked_symbols": [],
+  "host_command": [
+    "cc",
+    "-DTWC_START_EDGES_HOST_TEST",
+    "-std=c99",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_input",
+    "twc_start_edges.c",
+    "test_start_edges.c",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_input/twc_native_input.c",
+    "-o",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/edge_retention/build/test_start_edges"
+  ],
+  "compile_to_assembly_command": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+    "-m2",
+    "-mb",
+    "-Os",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-common",
+    "-fno-pic",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-S",
+    "twc_start_edges.c",
+    "-o",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/edge_retention/build/twc_start_edges_generated.s"
+  ],
+  "assembly_combination": "generated C assembly + newline + twc_start_edges_tail.s; same consume section enables local BRA",
+  "assemble_command": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+    "-m2",
+    "-mb",
+    "-c",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/edge_retention/build/twc_start_edges_combined.s",
+    "-o",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/edge_retention/build/twc_start_edges.o"
+  ],
+  "test_link_command": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+    "-m2",
+    "-mb",
+    "-nostdlib",
+    "-Wl,--build-id=none",
+    "-Wl,-T,/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/edge_retention/build/probe.ld",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/edge_retention/build/twc_start_edges.o",
+    "-o",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/edge_retention/build/twc_start_edges.elf"
+  ],
+  "patch_contract": {
+    "raw_offset": 17638,
+    "runtime_address": "0x060044e6",
+    "bytes": 10,
+    "original_hex": "6bf66cf66df6000b6ef6",
+    "original_sha256": "ebc8e6fa68f66739f491051dc51cd791ac97f392aaf04223c121792c444ea95a",
+    "replacement": "d001402b0009 + BE32(_twc_start_edges_tail)",
+    "literal_address": "0x060044ec",
+    "remaining_pops": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "tail_bytes": 12
+  },
+  "pending_contract": {
+    "linker_alias": "_twc_pending_start_edges = _twc_kernel_report + 68",
+    "valid_bits": "0x10=P1 START,0x20=P2 START",
+    "initial_value": 0,
+    "normal_report_profile": "explicit START-latch profile/version; terminal traps can overwrite this field"
+  },
+  "source_sha256": {
+    "twc_start_edges.c": "f56e4f81b6516c4df5e48b335e11618ff8899e51ae16fb56cccc8aaca6da36d7",
+    "twc_start_edges.h": "b88898c3322529a3baaca3fb60be1107a21587233559e752dcab5f87641736eb",
+    "twc_start_edges_tail.s": "b3e1b3d7794ba4970a786b08a6968169c6ca7953da3f972bc0e33d21a5970cf0",
+    "test_start_edges.c": "e94059b8e29cd2041de62d9a73668ed105492dab2d68c34218d48351fc6b1dbd"
+  },
+  "object_sha256": "eb95434d087738b27fd8d1996adb9c95351fb207dba31b4416e8def44954b621",
+  "linked_test_sha256": "2d49170ddafe12cdec033f1dec0f7e5f83d97a7a7e45905f55449c1b6275e37d",
+  "game_or_disc_modified": false,
+  "native_emulator_or_hardware_execution": false,
+  "regression_evidence": {
+    "old_or_only_consumer": "new delayed-SGL-replay case failed by assertion before the START-mask replacement",
+    "corrected_consumer": "all host cases pass"
+  },
+  "limits": [
+    "Final resident growth includes caller and report changes, measured by the integration owner.",
+    "Same-player multiple presses between snapshots coalesce to one bit; this is not an unbounded event queue.",
+    "Only START is retained. Original A/B/C/direction history and coin handling are untouched.",
+    "Producer must run exactly once after a successful native bridge tick, never on a stale private press word.",
+    "Consumer clears legacy START output to prevent the same physical transition arriving again through delayed SGL.",
+    "A real accepted game start still requires an emulator or hardware capture."
+  ]
+}

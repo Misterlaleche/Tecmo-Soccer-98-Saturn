@@ -1,0 +1,42 @@
+{
+  "epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "epr_sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+  "runtime_bias": "0x06000000",
+  "source_ranges": {
+    "snapshot_leaf": {
+      "raw_start": 17380,
+      "raw_end_exclusive": 17648,
+      "sha256": "597d7524678267ca4288f8498ffe2afa60ebcef5ad301621c68db22e9df50b17"
+    },
+    "mainloop_order": {
+      "raw_start": 16764,
+      "raw_end_exclusive": 16786,
+      "sha256": "bac2345a9264fc6a943100301b8b090e20fe66b4837b4873f85cf77cf112d284"
+    },
+    "second_snapshot_caller": {
+      "raw_start": 16838,
+      "raw_end_exclusive": 16882,
+      "sha256": "8c54aac2402bdf58f94106dfea236c6397afe19074268d61db061a7b9958f1fe"
+    },
+    "start_consumer": {
+      "raw_start": 35486,
+      "raw_end_exclusive": 35730,
+      "sha256": "40ed545845fa40e0555a3f83b866467935313009de68ff03ca8ee1f188596cda"
+    },
+    "intro_start_poll": {
+      "raw_start": 27290,
+      "raw_end_exclusive": 27328,
+      "sha256": "e336f4a5a2d75df1c674a76bf6eae547b750ec4f2e34fc91c071fb4e817b656c"
+    },
+    "intro_resume_predicate": {
+      "raw_start": 27416,
+      "raw_end_exclusive": 27428,
+      "sha256": "11c48921011e7b34ac47d14c9edc19991113088b75e32bd4ff5ac8c5d0c9a6ca"
+    }
+  },
+  "source_files_sha256": {
+    "native_cd_r03/boot_analysis/native_input/twc_native_input.c": "2d82b02436c5847c83b9a6e94d012b0928c9d2a8cebe94de4db06389cfbdef1c",
+    "native_cd_r03/asset_tools/stv_services/twc_pad.c": "2552b2a566ad8e95ec14701191387429905b4d0dc5a7647889ae1c0f873be49e",
+    "native_cd_r03/asset_tools/stv_services/twc_stv_bridge.c": "c6e1257f905c4e438f9c13532d9b2c6c65b70c5ad742cf9ac2865d0cba3005ee"
+  }
+}

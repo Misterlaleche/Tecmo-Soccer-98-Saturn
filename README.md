@@ -2,7 +2,9 @@
 
 Port en desarrollo de **Tecmo World Cup '98 de Sega ST-V a Sega Saturn**, con carga desde CD y dispositivos que presentan una unidad de CD, como MODE. El trabajo se basa en ejecutar el programa SH-2 original y adaptar sus dependencias del cartucho y del hardware arcade.
 
-**Estado: motor original en ejecución con carga desde CD y primera moneda comprobada; todavía no hay un partido jugable.** La corrección acotada del reloj supera el borrado de RAM observado antes: `run09` conserva el kernel intacto tras 110 segundos, completa 38 cargas y registra 33 compensaciones verificadas. Una continuación con entradas normales de SDL registra una moneda y un crédito; START sigue pendiente de aceptación por el programa original. Las pruebas usan Mednafen, BIOS retail y ningún cartucho de expansión. Falta la prueba en Saturn/MODE físico.
+**Estado: el motor original acepta START y consume el crédito; todavía no hay un partido jugable.** En un arranque nuevo (`run13`), las pulsaciones normales de moneda y START producen una moneda, un inicio del jugador 1 y cero créditos restantes. El programa original marca al jugador 1 como seleccionado y alcanza el siguiente servicio pendiente, `0x688`, operación `0x00`. La parada es controlada y conserva el kernel. Las pruebas usan Mednafen, BIOS retail y ningún cartucho de expansión. Falta la prueba en Saturn/MODE físico.
+
+La retención de START conserva el flanco durante las cargas síncronas de CD y lo entrega una sola vez al capturador de entrada original. Las comprobaciones independientes verifican los bytes ejecutados, la contabilidad de créditos y los eventos del mando. La adaptación RTC anterior supera el borrado de RAM observado durante cargas largas y mantiene su traza de diagnóstico.
 
 La guarda original del reloj y su decisión siguen presentes. El adaptador solo establece una nueva referencia de esa observación tras una lectura completada, si el estado ya era válido al entrar y conserva su identidad al salir. El diagnóstico previo, los límites y las evidencias posteriores están en [ESTADO.md](docs/ESTADO.md).
 
@@ -24,6 +26,7 @@ La guarda original del reloj y su decisión siguen presentes. El adaptador solo 
 | Continuidad durante CD | 38 cargas y 33 ajustes comprobados tras 110 s; guarda original presente, sin error ni trampa | `original_boot/evidence/run09/` |
 | Moneda real | L pulsado y soltado mediante SDL: una moneda procesada, un crédito disponible, mando final neutro | `original_boot/evidence/run09_controls/`, `boot_analysis/input_injection/` |
 | Presentación original | 72 lecturas completadas; trofeo/París con PRESS START BUTTON y CREDIT 1 en vídeo verificado | `original_boot/evidence/run12_start/` |
+| Inicio aceptado | Arranque nuevo: moneda 1, inicio P1 1, crédito 0, selección P1; siguiente llamada `0x688/0x00` | `original_boot/evidence/run13/`, `boot_analysis/input_injection/runtime_run13_start_acceptance.json` |
 
 Cada informe distingue análisis estático, pruebas de host, compilación y ejecución real del binario SH-2. La pantalla de título del proyecto gráfico es una prueba de carga y dibujo; el recorrido del motor original se registra por separado.
 

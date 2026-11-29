@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "passed": true,
+  "scope": "Read-only audit of the frozen run13 START-retention native build.\n\nRequires locally rebuilt/private PROGRAM.BIN, kernel ELF/BIN and the verified\nuser-supplied EPR. Produces metadata only; does not execute or patch the game.\n",
+  "checks": {
+    "disc_identity": true,
+    "kernel_identity": true,
+    "epr_identity": true,
+    "program_matches_manifest": true,
+    "kernel_matches_manifest": true,
+    "disc_kernel_copy_matches": true,
+    "manifest_symbols_match_elf": true,
+    "_twc_start_edges_latch_reviewed_code": true,
+    "_twc_start_edges_latch_elf_matches_bin": true,
+    "_twc_start_edges_consume_reviewed_code": true,
+    "_twc_start_edges_consume_elf_matches_bin": true,
+    "_twc_start_edges_tail_reviewed_code": true,
+    "_twc_start_edges_tail_elf_matches_bin": true,
+    "_native_tick_service_reviewed_code": true,
+    "_native_tick_service_elf_matches_bin": true,
+    "profile_is_native_start_v4": true,
+    "exactly_one_new_patch": true,
+    "pending_alias_aligned_inside_report": true,
+    "pending_in_cleared_bss_after_code": true,
+    "resident_window_separation": true,
+    "source_zeroes_linked_bss": true,
+    "source_requires_native_input": true,
+    "tail_pops_and_branch": true,
+    "exact_ten_byte_game_tail_patch": true,
+    "original_snapshot_body_unchanged": true,
+    "following_function_unchanged": true,
+    "both_callers_unchanged": true,
+    "tick_calls_exact_bridge": true,
+    "tick_success_tailcall_restores_pr_r8": true,
+    "consumer_masks_then_restores_full_sr": true,
+    "consumer_alias_game_pair_and_mask": true,
+    "producer_has_exact_native_press_source": true,
+    "reviewed_source_copy_twc_start_edges.c": true,
+    "reviewed_source_copy_twc_start_edges_tail.s": true,
+    "_twc_trap_630_linked_contract": true,
+    "_twc_trap_688_linked_contract": true
+  },
+  "image_sha256": {
+    "disc": "9296aa20830fcba87d4d54bdf5105aef29fa91d86982a3ebe5b315e1b3728458",
+    "kernel": "c531c98eed5b0589940a83723a1ace2e6499bffb92fe40d3c471beb6008bcb75",
+    "epr": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+  },
+  "program_sha256": "f29aa92ca6c8909387a86a69a6917d44250e559c265843797ca566f24b5fbbb2",
+  "symbols": {
+    "_kernel_binary_end": {
+      "address": 100675820,
+      "bytes": 0
+    },
+    "_kernel_bss_end": {
+      "address": 100678888,
+      "bytes": 0
+    },
+    "_kernel_bss_start": {
+      "address": 100675820,
+      "bytes": 0
+    },
+    "_kernel_end": {
+      "address": 100678888,
+      "bytes": 0
+    },
+    "_native_tick_service": {
+      "address": 100668100,
+      "bytes": 84
+    },
+    "_twc_kernel_report": {
+      "address": 100675820,
+      "bytes": 208
+    },
+    "_twc_pending_start_edges": {
+      "address": 100675888,
+      "bytes": 0
+    },
+    "_twc_service_trap": {
+      "address": 100667656,
+      "bytes": 92
+    },
+    "_twc_start_edges_consume": {
+      "address": 100667388,
+      "bytes": 68
+    },
+    "_twc_start_edges_latch": {
+      "address": 100675748,
+      "bytes": 28
+    },
+    "_twc_start_edges_tail": {
+      "address": 100667456,
+      "bytes": 12
+    },
+    "_twc_trap_630": {
+      "address": 100667640,
+      "bytes": 8
+    },
+    "_twc_trap_688": {
+      "address": 100667648,
+      "bytes": 8
+    }
+  },
+  "source_sha256": {
+    "kernel.c": "a3f8f29401f194dc7096f210591d935a0a2fb354f900db67ff2c7b8fdace06f4",
+    "kernel.h": "92ae1fb395788c4be75795e63d03f044d4fd96d807a19339939d0b2e4d3b52b6",
+    "kernel.ld": "abfde9f3929effa4f0c75af9151868914efb842f51f76ec4da8f8f2cba37873e",
+    "trap_stubs.s": "06a4724e765ddc29db55acde482e15cb67e8c6b13f0b30ef4444651a1d7ff364",
+    "prepare_payload.py": "cfa2aaba835d7615b2f506070a02d13bd89f15d4b02d949dd95777442add1822",
+    "start_edges/twc_start_edges.c": "f56e4f81b6516c4df5e48b335e11618ff8899e51ae16fb56cccc8aaca6da36d7",
+    "start_edges/twc_start_edges_tail.s": "b3e1b3d7794ba4970a786b08a6968169c6ca7953da3f972bc0e33d21a5970cf0"
+  },
+  "conclusions": [
+    "Successful native610 restores its original PR and R8 before tail-calling the fresh-edge producer exactly once; its error path is terminal.",
+    "The ten-byte original tail replacement restores the remaining R11-R14 and preserves the original caller return address.",
+    "The consumer masks master interrupts across read, START-only replacement and acknowledgement, then restores full entry SR before RTS/NOP.",
+    "Pending is the aligned report+68 word; report+64 rebase counter and neighboring fields are not overlapped. BSS initialization zeros it before original entry.",
+    "The final resident ends 24 bytes before the private STV window; the integrated build retains the linker boundary assertion."
+  ],
+  "limits": [
+    "This is linked-image/source validation, not an emulator or hardware run.",
+    "A pending bit acknowledges snapshot publication; original game eligibility and credit consumption are still required for accepted START.",
+    "Multiple same-player presses before a snapshot coalesce into one bit."
+  ]
+}

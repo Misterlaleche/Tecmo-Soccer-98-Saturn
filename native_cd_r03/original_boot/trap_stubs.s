@@ -1,18 +1,40 @@
-    .section .text.traps,"ax"
+    /* Each named section can be discarded when that slot has a real binding.
+       The reporter still receives (original address - 06000600) / 4. */
+    .macro service_stub name,index
+    .section .text.twc_trap_\name,"ax"
     .align 2
-    .global _twc_service_stubs
-_twc_service_stubs:
-    /* Same order as kernel.c observed_slots. Slot indices are the original
-       (address-06000600)/4, so terminal records retain original slot identity. */
-    .irp index,4,10,12,13,15,16,17,24,25,26,27,29,34
+    .global _twc_trap_\name
+    .type _twc_trap_\name,@function
+_twc_trap_\name:
     mov.l r0,@-r15
     mov #\index,r0
-    bra .Lservice_trap
+    /* SH gas rejects its BRA mnemonic across input sections. The native
+       relocation is relative to this word; BRA uses PC+4, hence addend -4.
+       Every linked opcode/target is verified by the preparer. */
+    .reloc ., R_SH_IND12W, _twc_service_trap-4
+    .word 0xa000
     nop
-    .endr
-    .global _twc_service_stubs_end
-_twc_service_stubs_end:
-.Lservice_trap:
+    .size _twc_trap_\name,.-_twc_trap_\name
+    .endm
+    service_stub 610,4
+    service_stub 628,10
+    service_stub 630,12
+    service_stub 634,13
+    service_stub 63c,15
+    service_stub 640,16
+    service_stub 644,17
+    service_stub 660,24
+    service_stub 664,25
+    service_stub 668,26
+    service_stub 66c,27
+    service_stub 674,29
+    service_stub 688,34
+
+    .section .text.twc_service_trap,"ax"
+    .align 2
+    .global _twc_service_trap
+    .type _twc_service_trap,@function
+_twc_service_trap:
     mov.l r1,@-r15
     mov.l r2,@-r15
     mov.l .Lreport,r1
@@ -59,6 +81,7 @@ _twc_service_terminal:
     .align 2
 .Lreport: .long _twc_kernel_report
 .Loriginal_base: .long 0x06000600
+    .size _twc_service_trap,.-_twc_service_trap
 
     .section .text.stv_wrappers,"ax"
     .align 2

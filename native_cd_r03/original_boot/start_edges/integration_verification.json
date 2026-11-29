@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": {
+    "correct_v4_compact_profile": true,
+    "no_new_pending_allocation": true,
+    "resident_bound_unchanged": true,
+    "producer_jumps_to_native_bridge_first": true,
+    "success_tests_nonnegative_bridge_result": true,
+    "success_tailcall_restores_pr_and_r8": true,
+    "error_path_calls_noreturn_stop": true,
+    "compiled_component_equals_audited_test": true,
+    "correct_copied_component_source": true,
+    "exact_named_trap_set": true,
+    "one_documented_start_patch": true,
+    "no_compiler_diagnostics": true
+  },
+  "components": {
+    "_twc_start_edges_latch": {
+      "address": "0x060030a4",
+      "bytes": 28,
+      "sha256": "7e674e0c93224aa6076180106fcb579e0580f3911ba23d27c24cf980ccdc60e1",
+      "matches_audited_native_test_bytes": true
+    },
+    "_twc_start_edges_consume": {
+      "address": "0x06000ffc",
+      "bytes": 68,
+      "sha256": "cbc0067adef06511b394aabc9b2a106db56264367b0207613e3bed4e85e8f5b7",
+      "matches_audited_native_test_bytes": true
+    },
+    "_twc_start_edges_tail": {
+      "address": "0x06001040",
+      "bytes": 12,
+      "sha256": "9f787d2b7a8c0e3f05d7dad576a5d1b820da8b26d4159efe718f39a3fc89fbfb",
+      "matches_audited_native_test_bytes": true
+    }
+  },
+  "native_tick_entry": "0x060012c4",
+  "native_bridge_call": "0x060012d2",
+  "success_only_tailcall": "0x060012f0",
+  "kernel_sha256": "c531c98eed5b0589940a83723a1ace2e6499bffb92fe40d3c471beb6008bcb75",
+  "image_sha256": "9296aa20830fcba87d4d54bdf5105aef29fa91d86982a3ebe5b315e1b3728458",
+  "scope": "Static final-link integration checks; actual emulator/input outcome is separate.",
+  "source_review": "../boot_analysis/rtc_guard/edge_retention_review.json"
+}

@@ -1,0 +1,550 @@
+{
+  "profiles": [
+    {
+      "profile": "default",
+      "flags": {
+        "ENABLE_RETAIL_HANDOFF": 0,
+        "ENABLE_CONFIG634": 0,
+        "ENABLE_NATIVE_INPUT": 0,
+        "ENABLE_NATIVE_BACKUP": 0,
+        "COMPACT_DIAGNOSTICS": 0,
+        "RTC_IO_REBASE": 0,
+        "NATIVE_REGION_WORD": 16384
+      },
+      "initialized_bytes": 3832,
+      "resident_end": "0x0600258c",
+      "remaining_bytes": 6004,
+      "retained_trap_count": 10,
+      "retained_stubs": [
+        {
+          "slot": "610",
+          "address": 100667388,
+          "branch_target": 100667468,
+          "encoded_words": [
+            12038,
+            57348,
+            40996,
+            9
+          ]
+        },
+        {
+          "slot": "628",
+          "address": 100667396,
+          "branch_target": 100667468,
+          "encoded_words": [
+            12038,
+            57354,
+            40992,
+            9
+          ]
+        },
+        {
+          "slot": "630",
+          "address": 100667404,
+          "branch_target": 100667468,
+          "encoded_words": [
+            12038,
+            57356,
+            40988,
+            9
+          ]
+        },
+        {
+          "slot": "634",
+          "address": 100667412,
+          "branch_target": 100667468,
+          "encoded_words": [
+            12038,
+            57357,
+            40984,
+            9
+          ]
+        },
+        {
+          "slot": "63c",
+          "address": 100667420,
+          "branch_target": 100667468,
+          "encoded_words": [
+            12038,
+            57359,
+            40980,
+            9
+          ]
+        },
+        {
+          "slot": "640",
+          "address": 100667428,
+          "branch_target": 100667468,
+          "encoded_words": [
+            12038,
+            57360,
+            40976,
+            9
+          ]
+        },
+        {
+          "slot": "644",
+          "address": 100667436,
+          "branch_target": 100667468,
+          "encoded_words": [
+            12038,
+            57361,
+            40972,
+            9
+          ]
+        },
+        {
+          "slot": "664",
+          "address": 100667444,
+          "branch_target": 100667468,
+          "encoded_words": [
+            12038,
+            57369,
+            40968,
+            9
+          ]
+        },
+        {
+          "slot": "674",
+          "address": 100667452,
+          "branch_target": 100667468,
+          "encoded_words": [
+            12038,
+            57373,
+            40964,
+            9
+          ]
+        },
+        {
+          "slot": "688",
+          "address": 100667460,
+          "branch_target": 100667468,
+          "encoded_words": [
+            12038,
+            57378,
+            40960,
+            9
+          ]
+        }
+      ],
+      "reporter_bytes": 92,
+      "binary_sha256": "acd39693c5b39ba9b099375b4b8052a7d17571fd30a7eae24b2391088f4fc5ee",
+      "reporter_instructions_match_frozen": true,
+      "no_undefined_symbols": true,
+      "report_bytes": 328
+    },
+    {
+      "profile": "reset_only",
+      "flags": {
+        "ENABLE_RETAIL_HANDOFF": 1,
+        "ENABLE_CONFIG634": 0,
+        "ENABLE_NATIVE_INPUT": 0,
+        "ENABLE_NATIVE_BACKUP": 0,
+        "COMPACT_DIAGNOSTICS": 0,
+        "RTC_IO_REBASE": 0,
+        "NATIVE_REGION_WORD": 16384
+      },
+      "initialized_bytes": 4624,
+      "resident_end": "0x060028a4",
+      "remaining_bytes": 5212,
+      "retained_trap_count": 9,
+      "retained_stubs": [
+        {
+          "slot": "610",
+          "address": 100667388,
+          "branch_target": 100667460,
+          "encoded_words": [
+            12038,
+            57348,
+            40992,
+            9
+          ]
+        },
+        {
+          "slot": "630",
+          "address": 100667396,
+          "branch_target": 100667460,
+          "encoded_words": [
+            12038,
+            57356,
+            40988,
+            9
+          ]
+        },
+        {
+          "slot": "634",
+          "address": 100667404,
+          "branch_target": 100667460,
+          "encoded_words": [
+            12038,
+            57357,
+            40984,
+            9
+          ]
+        },
+        {
+          "slot": "63c",
+          "address": 100667412,
+          "branch_target": 100667460,
+          "encoded_words": [
+            12038,
+            57359,
+            40980,
+            9
+          ]
+        },
+        {
+          "slot": "640",
+          "address": 100667420,
+          "branch_target": 100667460,
+          "encoded_words": [
+            12038,
+            57360,
+            40976,
+            9
+          ]
+        },
+        {
+          "slot": "644",
+          "address": 100667428,
+          "branch_target": 100667460,
+          "encoded_words": [
+            12038,
+            57361,
+            40972,
+            9
+          ]
+        },
+        {
+          "slot": "664",
+          "address": 100667436,
+          "branch_target": 100667460,
+          "encoded_words": [
+            12038,
+            57369,
+            40968,
+            9
+          ]
+        },
+        {
+          "slot": "674",
+          "address": 100667444,
+          "branch_target": 100667460,
+          "encoded_words": [
+            12038,
+            57373,
+            40964,
+            9
+          ]
+        },
+        {
+          "slot": "688",
+          "address": 100667452,
+          "branch_target": 100667460,
+          "encoded_words": [
+            12038,
+            57378,
+            40960,
+            9
+          ]
+        }
+      ],
+      "reporter_bytes": 92,
+      "binary_sha256": "d4466c2b4da10879383ea5b19613a0fd833246b460508bb40149ea9eeb07b808",
+      "reporter_instructions_match_frozen": true,
+      "no_undefined_symbols": true,
+      "report_bytes": 328
+    },
+    {
+      "profile": "reset_config",
+      "flags": {
+        "ENABLE_RETAIL_HANDOFF": 1,
+        "ENABLE_CONFIG634": 1,
+        "ENABLE_NATIVE_INPUT": 0,
+        "ENABLE_NATIVE_BACKUP": 0,
+        "COMPACT_DIAGNOSTICS": 0,
+        "RTC_IO_REBASE": 0,
+        "NATIVE_REGION_WORD": 16384
+      },
+      "initialized_bytes": 4616,
+      "resident_end": "0x0600289c",
+      "remaining_bytes": 5220,
+      "retained_trap_count": 8,
+      "retained_stubs": [
+        {
+          "slot": "610",
+          "address": 100667388,
+          "branch_target": 100667452,
+          "encoded_words": [
+            12038,
+            57348,
+            40988,
+            9
+          ]
+        },
+        {
+          "slot": "630",
+          "address": 100667396,
+          "branch_target": 100667452,
+          "encoded_words": [
+            12038,
+            57356,
+            40984,
+            9
+          ]
+        },
+        {
+          "slot": "63c",
+          "address": 100667404,
+          "branch_target": 100667452,
+          "encoded_words": [
+            12038,
+            57359,
+            40980,
+            9
+          ]
+        },
+        {
+          "slot": "640",
+          "address": 100667412,
+          "branch_target": 100667452,
+          "encoded_words": [
+            12038,
+            57360,
+            40976,
+            9
+          ]
+        },
+        {
+          "slot": "644",
+          "address": 100667420,
+          "branch_target": 100667452,
+          "encoded_words": [
+            12038,
+            57361,
+            40972,
+            9
+          ]
+        },
+        {
+          "slot": "664",
+          "address": 100667428,
+          "branch_target": 100667452,
+          "encoded_words": [
+            12038,
+            57369,
+            40968,
+            9
+          ]
+        },
+        {
+          "slot": "674",
+          "address": 100667436,
+          "branch_target": 100667452,
+          "encoded_words": [
+            12038,
+            57373,
+            40964,
+            9
+          ]
+        },
+        {
+          "slot": "688",
+          "address": 100667444,
+          "branch_target": 100667452,
+          "encoded_words": [
+            12038,
+            57378,
+            40960,
+            9
+          ]
+        }
+      ],
+      "reporter_bytes": 92,
+      "binary_sha256": "c972c8dd54d658f190aecc827cb2b79c964acfed1b01ed5015da544ea077001f",
+      "reporter_instructions_match_frozen": true,
+      "no_undefined_symbols": true,
+      "report_bytes": 328
+    },
+    {
+      "profile": "native_input",
+      "flags": {
+        "ENABLE_RETAIL_HANDOFF": 1,
+        "ENABLE_CONFIG634": 1,
+        "ENABLE_NATIVE_INPUT": 1,
+        "ENABLE_NATIVE_BACKUP": 0,
+        "COMPACT_DIAGNOSTICS": 0,
+        "RTC_IO_REBASE": 0,
+        "NATIVE_REGION_WORD": 16384
+      },
+      "initialized_bytes": 8356,
+      "resident_end": "0x06003800",
+      "remaining_bytes": 1280,
+      "retained_trap_count": 6,
+      "retained_stubs": [
+        {
+          "slot": "630",
+          "address": 100667624,
+          "branch_target": 100667672,
+          "encoded_words": [
+            12038,
+            57356,
+            40980,
+            9
+          ]
+        },
+        {
+          "slot": "63c",
+          "address": 100667632,
+          "branch_target": 100667672,
+          "encoded_words": [
+            12038,
+            57359,
+            40976,
+            9
+          ]
+        },
+        {
+          "slot": "640",
+          "address": 100667640,
+          "branch_target": 100667672,
+          "encoded_words": [
+            12038,
+            57360,
+            40972,
+            9
+          ]
+        },
+        {
+          "slot": "644",
+          "address": 100667648,
+          "branch_target": 100667672,
+          "encoded_words": [
+            12038,
+            57361,
+            40968,
+            9
+          ]
+        },
+        {
+          "slot": "674",
+          "address": 100667656,
+          "branch_target": 100667672,
+          "encoded_words": [
+            12038,
+            57373,
+            40964,
+            9
+          ]
+        },
+        {
+          "slot": "688",
+          "address": 100667664,
+          "branch_target": 100667672,
+          "encoded_words": [
+            12038,
+            57378,
+            40960,
+            9
+          ]
+        }
+      ],
+      "reporter_bytes": 92,
+      "binary_sha256": "5c562ba114a1bb1695756c6f3798f472e9ea2cbf10f52561e0b8d9816a54e76e",
+      "reporter_instructions_match_frozen": true,
+      "no_undefined_symbols": true,
+      "report_bytes": 328
+    },
+    {
+      "profile": "native_backup",
+      "flags": {
+        "ENABLE_RETAIL_HANDOFF": 1,
+        "ENABLE_CONFIG634": 1,
+        "ENABLE_NATIVE_INPUT": 1,
+        "ENABLE_NATIVE_BACKUP": 1,
+        "COMPACT_DIAGNOSTICS": 0,
+        "RTC_IO_REBASE": 0,
+        "NATIVE_REGION_WORD": 16384
+      },
+      "initialized_bytes": 8936,
+      "resident_end": "0x06003c6c",
+      "remaining_bytes": 148,
+      "retained_trap_count": 2,
+      "retained_stubs": [
+        {
+          "slot": "630",
+          "address": 100667672,
+          "branch_target": 100667688,
+          "encoded_words": [
+            12038,
+            57356,
+            40964,
+            9
+          ]
+        },
+        {
+          "slot": "688",
+          "address": 100667680,
+          "branch_target": 100667688,
+          "encoded_words": [
+            12038,
+            57378,
+            40960,
+            9
+          ]
+        }
+      ],
+      "reporter_bytes": 92,
+      "binary_sha256": "7ad511d2a6a4d5e0899dd305aa2b504c8be7f6ceb64e09c9e017ee564255f606",
+      "reporter_instructions_match_frozen": true,
+      "no_undefined_symbols": true,
+      "report_bytes": 328
+    },
+    {
+      "profile": "rtc_io_rebase",
+      "flags": {
+        "ENABLE_RETAIL_HANDOFF": 1,
+        "ENABLE_CONFIG634": 1,
+        "ENABLE_NATIVE_INPUT": 1,
+        "ENABLE_NATIVE_BACKUP": 1,
+        "COMPACT_DIAGNOSTICS": 1,
+        "RTC_IO_REBASE": 1,
+        "NATIVE_REGION_WORD": 16384
+      },
+      "initialized_bytes": 9084,
+      "resident_end": "0x06003c78",
+      "remaining_bytes": 136,
+      "retained_trap_count": 2,
+      "retained_stubs": [
+        {
+          "slot": "630",
+          "address": 100667560,
+          "branch_target": 100667576,
+          "encoded_words": [
+            12038,
+            57356,
+            40964,
+            9
+          ]
+        },
+        {
+          "slot": "688",
+          "address": 100667568,
+          "branch_target": 100667576,
+          "encoded_words": [
+            12038,
+            57378,
+            40960,
+            9
+          ]
+        }
+      ],
+      "reporter_bytes": 92,
+      "binary_sha256": "428e7521e4a0eaba143390935a8cc5696d249569ee1071c882eb5dc07d1c54f5",
+      "reporter_instructions_match_frozen": true,
+      "no_undefined_symbols": true,
+      "report_bytes": 208
+    }
+  ],
+  "frozen_inputs_unchanged": true
+}

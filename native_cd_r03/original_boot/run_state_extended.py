@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "cd_environment"))
 from run_headless import disc_inputs
 sys.path.insert(0, str(ROOT / "native_cd_r03/tools"))
-from capture_resume import identity, verify_resume
+from capture_resume import identity, verify_resume, validate_injection
 
 
 def digest(path):
@@ -72,9 +72,13 @@ def main():
                    help="Resume a verified copy of this earlier run; omit for a fresh boot")
     p.add_argument("--bios", type=Path, default=ROOT / "project_sources/02-mpr-17933-2-.bin")
     p.add_argument("--mednafen", type=Path, default=ROOT / "cd_environment/mednafen/AppDir/AppRun")
+    p.add_argument("--input-preload", type=Path)
+    p.add_argument("--input-script", type=Path)
     a = p.parse_args()
     if not 1 <= a.seconds <= 180:
         p.error("Use 1..180 seconds")
+    if bool(a.input_preload) != bool(a.input_script):
+        p.error("Provide both --input-preload and --input-script")
     cue, out, bios = a.cue.resolve(), a.out_dir.resolve(), a.bios.resolve()
     before, cue_hash, bios_hash = disc_inputs(cue), digest(cue), digest(bios)
     resume = None
@@ -100,6 +104,20 @@ def main():
                "-ss.region_autodetect", "0", "-ss.region_default", "na", "-ss.bios_na_eu", str(bios),
                "-ss.cart", "none", str(cue)]
     env = dict(os.environ, MEDNAFEN_HOME=str(state), SDL_VIDEODRIVER="dummy", SDL_AUDIODRIVER="dummy")
+    injected = None
+    if a.input_preload:
+        preload = a.input_preload.resolve(strict=True)
+        script = a.input_script.resolve(strict=True)
+        copied_script = out / "input_schedule.txt"
+        shutil.copy2(script, copied_script)
+        injected = dict(preload=str(preload), preload_sha256=digest(preload),
+                        script=str(copied_script), script_sha256=digest(copied_script),
+                        log=str(out / "input_events.jsonl"),
+                        launcher_env={"SHARUN_ALLOW_LD_PRELOAD": "1"},
+                        mechanism="SDL keyboard events consumed by Mednafen's normal input path; no game RAM writes")
+        env.update(SHARUN_ALLOW_LD_PRELOAD="1", LD_PRELOAD=str(preload),
+                   TWC_SDL_EVENT_SCRIPT=str(copied_script),
+                   TWC_SDL_EVENT_LOG=injected["log"])
     start = time.monotonic()
     reason = "exited"
     with (out / "mednafen.log").open("w") as log:
@@ -134,6 +152,13 @@ def main():
                   inputs_unchanged_during_run=same, autosaves=saves,
                   capture_mode="Actual Mednafen machine-state capture, no video recorder",
                   scope="Emulator execution only. Independent state verification is a separate step. Sound disabled.")
+    if injected:
+        log_path = Path(injected["log"])
+        injected["log_sha256"] = digest(log_path) if log_path.exists() else None
+        injected["inputs_unchanged"] = (digest(Path(injected["preload"])) == injected["preload_sha256"]
+                                        and digest(Path(injected["script"])) == injected["script_sha256"])
+        validate_injection(injected)
+        result["input_injection"] = injected
     if resume:
         result.update(resume)
         result.update(resume_requested=True, resume_verified=False,
@@ -167,9 +192,12 @@ def main():
                    autosaves=len(saves), inputs_unchanged=same)
     if resume:
         summary["resume_verified"] = result["resume_verified"]
+    if injected:
+        summary["input_events_verified"] = injected["validated"]
     print(json.dumps(summary))
     raise SystemExit(0 if process.returncode == 0 and saves and same
-                     and (not resume or result["resume_verified"]) else 1)
+                     and (not resume or result["resume_verified"])
+                     and (not injected or injected["validated"]) else 1)
 
 
 if __name__ == "__main__":

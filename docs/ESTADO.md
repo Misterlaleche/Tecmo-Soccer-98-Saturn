@@ -2,15 +2,23 @@
 
 ## Punto actual
 
+**El programa original ya ha aceptado START.** `run13` es un arranque nuevo de 180 segundos con una moneda y una pulsación de START entregadas mediante SDL. El estado registra una moneda procesada, un crédito concedido, **un inicio P1, cero créditos restantes y la máscara original de jugadores en 1**. Después de 57 lecturas completas llega a una parada controlada en el servicio `0x688`, selector `0x00`, desde `0x0600589c` (retorno `0x060058a0`). Ese servicio de tiempo es la siguiente dependencia real.
+
+La retención de flancos añade 108 bytes de código y cero BSS. Después de cada `0x610` correcto conserva únicamente los bits nuevos de START; el final de la captura original de entrada consume esos bits una vez y sustituye solo los dos flancos START del paquete. No se modifica el saldo ni la decisión del juego. Las pruebas de host cubren 310 aserciones; la integración final pasa 36 comprobaciones independientes. El estado real pasa 15 comprobaciones del residente y 18 de integridad más ocho resultados explícitos de aceptación. El verificador de progreso activo falla correctamente en esta captura porque el siguiente servicio ha detenido la ejecución.
+
+Disco ejecutado: `9296aa20830fcba87d4d54bdf5105aef29fa91d86982a3ebe5b315e1b3728458`. Kernel: `c531c98eed5b0589940a83723a1ace2e6499bffb92fe40d3c471beb6008bcb75`. Estado: `f4b89317f58470572e3f2ff7067ca9b2deab177d1342a88ba434dce2146ed4e3`.
+
+### Continuidad RTC y presentación verificadas antes de START
+
 La adaptación del reloj ya se ha ejecutado: `original_boot/run09`, un arranque de 110 segundos, termina con el motor original activo, **38 lecturas completas, 33 ajustes de la observación RTC, kernel intacto y cero errores registrados**. El verificador residente pasa 13 comprobaciones y el específico de continuidad otras 13. Una continuación neutral de dos segundos conserva el mismo estado y avanza 104 frames y una lectura adicional.
 
-La captura `run09_controls` envía L y START como eventos normales de teclado SDL que Mednafen transforma en mando Saturn. La pulsación y liberación de L añade **una moneda procesada, un crédito concedido y un crédito disponible**; la publicación privada del crédito coincide y ambos mandos terminan neutros. Los eventos de pulsación y liberación de START llegaron a SDL, pero **no hay todavía una transacción de inicio aceptada**. En esa captura el motor sigue en una lectura de CD; las pulsaciones no prueban un fallo del servicio START. Las continuaciones conservan ese crédito y alcanzan 72 lecturas y 67 ajustes RTC (`run12`).
+La captura histórica `run09_controls` envía L y START como eventos normales de teclado SDL que Mednafen transforma en mando Saturn. La pulsación y liberación de L añade **una moneda procesada, un crédito concedido y un crédito disponible**; la publicación privada del crédito coincide y ambos mandos terminan neutros. START no fue aceptado en esa captura, anterior al latch; el motor seguía en una lectura de CD. La investigación posterior identificó el flanco transitorio perdido entre la actualización VBlank y la captura del bucle principal. Las continuaciones conservan ese crédito y alcanzan 72 lecturas y 67 ajustes RTC (`run12`).
 
 El fallo anterior quedó aislado en `run08`: la guarda original seleccionó el callback que borra ambas RAM con segundos guardados `45` y actuales `22`, después de 24 lecturas. La traza se detuvo antes de enviarlo al esclavo y conservó el kernel. El código inspeccionado demuestra que el lector de CD es síncrono y no reanuda el planificador cooperativo, mientras las interrupciones sí pueden actualizar el reloj.
 
 La compensación comprueba la tarea/continuación conocida y la validez de los segundos antes de cargar. Solo una operación completada puede actualizar el R13 guardado, después de volver a comprobar la identidad y que ese R13 no cambió. Un rechazo previo, datos BCD inválidos, fallo de lectura o contexto cambiado no se perdonan. La regla no verifica el tiempo transcurrido con un segundo reloj: un cambio válido del RTC durante la propia carga puede quedar absorbido por esta política explícita.
 
-**Todavía no se ha verificado un partido jugable, un START aceptado, el audio audible o Saturn/MODE físico.** La captura verificada `run12_start` muestra la escena original del trofeo/París con «PRESS START BUTTON» y «CREDIT 1». Los períodos negros intermedios corresponden a un fundido del guion de escenas, comprobado por sus opcodes y registros de color; la pantalla VDP2 sigue activada. Los vídeos son capturas del emulador y no imágenes reconstruidas.
+**Todavía no se ha verificado un partido jugable, el audio audible o Saturn/MODE físico.** La captura verificada `run12_start` muestra la escena original del trofeo/París con «PRESS START BUTTON» y «CREDIT 1». Los períodos negros intermedios corresponden a un fundido del guion de escenas, comprobado por sus opcodes y registros de color; la pantalla VDP2 sigue activada. Los vídeos son capturas del emulador y no imágenes reconstruidas.
 
 ## Evidencia acumulada
 
@@ -35,6 +43,7 @@ La compensación comprueba la tarea/continuación conocida y la validez de los s
 | `original_boot/run11` | Continuación de 40 s: 69 lecturas y 64 ajustes RTC | 13+13 comprobaciones |
 | `original_boot/run12` | Continuación de 4 s: 72 lecturas y 67 ajustes RTC | 13+13 comprobaciones |
 | `run12_start` | Vídeo breve verificado: trofeo, PRESS START BUTTON y CREDIT 1; inicio aún no consumido | 13+13 comprobaciones y recibo SDL completo |
+| `original_boot/run13` | Arranque nuevo: moneda 1, inicio P1 1, crédito 0; siguiente servicio `0x688/0x00` | 15 del residente; 18 de integridad y ocho resultados esperados de START |
 
 Las verificaciones de `original_boot` están en `native_cd_r03/original_boot/evidence/runNN/independent_validation.json`. `observed.json` conserva los campos decodificados y `run.json` la identidad del disco/BIOS/estado y los argumentos del emulador. Un verificador aprobado acredita su alcance concreto; no convierte una captura parcial en juego completo.
 
@@ -43,16 +52,16 @@ Las verificaciones de `original_boot` están en `native_cd_r03/original_boot/evi
 ```sh
 python3 native_cd_r03/original_boot/build_original.py \
   --retail-handoff --game-adapters --native-input --native-backup \
-  --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase
+  --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase --start-edge-latch
 ```
 
-Se usa el perfil explícito USA ST-V (`0x4000`, límite de 24 créditos), un slot 0 nuevo, mandos digitales y respaldo volátil. La región de ejecución del emulador se fija aparte. La inyección por SDL ya demuestra una moneda y su crédito en el estado nativo. START aceptado y movimiento en el juego siguen pendientes.
+Se usa el perfil explícito USA ST-V (`0x4000`, límite de 24 créditos), un slot 0 nuevo, mandos digitales y respaldo volátil. La región de ejecución del emulador se fija aparte. La inyección por SDL demuestra moneda, crédito e inicio aceptado. El movimiento durante un partido sigue pendiente.
 
-El mapa de esta configuración termina en `0x06003ce8`, a **24 bytes** del límite `0x06003d00`. El helper RTC ocupa 336 bytes de código y cero BSS. Para integrarlo se eliminaron contadores opcionales de llamadas y se redujo el anillo de archivos de cuatro a un registro, manteniendo el FNV de cada lectura. No se movieron las fronteras de BIOS, programa ni ventana privada. El informe es versión 3, 208 bytes: el campo `trap_r0` cuenta ajustes RTC solo mientras no sea terminal; una trampa lo reemplaza por el registro capturado.
+El mapa de esta configuración termina en `0x06003ce8`, a **24 bytes** del límite `0x06003d00`. El helper RTC ocupa 336 bytes de código y cero BSS. Para integrarlo se eliminaron contadores opcionales de llamadas y se redujo el anillo de archivos de cuatro a un registro, manteniendo el FNV de cada lectura. La incorporación de START recupera 112 bytes de stubs y arranque que no eran necesarios en el perfil completo. Los stubs se enlazan por nombre en secciones independientes y se comprueba cada destino de salto. No se movieron las fronteras de BIOS, programa ni ventana privada. El informe es versión 4, 208 bytes: `trap_r0` cuenta ajustes RTC y `trap_r1` conserva flancos START solo mientras no sea terminal; una trampa reemplaza ambos por los registros capturados.
 
 El adaptador de tablas CAPA/ACCT tiene una ruta directa distinta. CAPA inicial ocurre antes de la primera muestra de la guarda. ACCT (224 KiB) sigue sin envolver; se completó en `run09` sin provocar un rechazo, pero eso no demuestra que todos sus futuros tiempos de carga queden cubiertos. La cobertura está documentada en `boot_analysis/rtc_guard/cd_boundary_coverage.json`.
 
-Los servicios opcionales de tiempo `0x688` están implementados y comprobados en host, pero todavía no están enlazados. Si se alcanza ese servicio, habrá que resolver su coste residente antes de integrarlo. El reloj compartido es `frame.clock_counter`; no crear un segundo reloj.
+Los servicios opcionales de tiempo `0x688` están implementados y comprobados en host, pero todavía no están enlazados. `run13` alcanza su selector `0x00`: debe guardar el reloj canónico en el comienzo de la sesión y marcar el bloque modificado. El flujo original llama inmediatamente después a `0x10` para P1 (`0x11` para P2), que guarda la marca individual. El código completo requiere más espacio que los 24 bytes disponibles; la siguiente integración debe medir el coste y conservar una trampa para toda operación todavía no cubierta. El reloj compartido es `frame.clock_counter`; no crear un segundo reloj.
 
 ## Resultados concretos de run05
 
@@ -69,8 +78,8 @@ Los cuatro últimos registros del informe residente forman un anillo; un registr
 
 ## Siguiente trabajo
 
-1. Dejar concluir las cargas actuales y probar START con el crédito ya registrado; contrastar el estado del servicio original, la selección de equipos y la imagen.
-2. Llegar al inicio de partido y probar movimiento/acciones; atender el siguiente servicio o acceso arcade que realmente aparezca.
+1. Adaptar las operaciones observadas `0x688/0x00` y `0x10/0x11`, con el reloj compartido y un tamaño residente comprobado; repetir el arranque desde el nuevo disco.
+2. Seguir el inicio ya aceptado hasta la selección de equipos y el partido; probar movimiento/acciones y atender el siguiente servicio o acceso arcade que realmente aparezca.
 3. Confirmar sonido, memoria y nuevas cargas durante ese recorrido. Ampliar la frontera RTC de ACCT solo con evidencia que lo requiera.
 4. Probar el BIN/CUE en Saturn con MODE/CD y registrar hardware/configuración.
 5. Diseñar la persistencia de puntuaciones/configuración cuando el flujo normal esté validado.

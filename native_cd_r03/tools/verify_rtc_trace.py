@@ -41,6 +41,16 @@ def original_rejects(old, current):
     return next_tens != current_tens
 
 
+def rtc_trap_target(manifest):
+    """Only the two audited layouts for the borrowed630 trap are accepted."""
+    symbols = manifest["kernel_symbols"]
+    if "_twc_trap_630" in symbols:
+        if symbols["_twc_trap_630"]["bytes"] != 8:
+            raise ValueError("Named630 trap must be exactly eight bytes")
+        return symbols["_twc_trap_630"]["address"]
+    return symbols["_twc_service_stubs"]["address"] + 16
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run_dir", type=Path)
@@ -64,7 +74,7 @@ def main():
     regs = list(struct.unpack("<16I", fields[("SH2-M", "R")][1]))
     current = high[0x5e162]
     old = regs[13] & 255
-    target = symbols["_twc_service_stubs"]["address"] + 16
+    target = rtc_trap_target(manifest)
     patches = [x for x in manifest["patches"] if x["raw_offset"] == 0x36ca8]
     kernel = (a.build_dir / "build/kernel.bin").read_bytes()
     checks = []

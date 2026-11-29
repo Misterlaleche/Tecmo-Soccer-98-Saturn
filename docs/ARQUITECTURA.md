@@ -41,9 +41,11 @@ Dos adaptadores cargan `ACCT_TBL` y `CAPA_TBL` desde los fragmentos intactos del
 
 La tarea original de continuidad del reloj es cooperativa. El lector síncrono mantiene bloqueado su proceso mientras las interrupciones actualizan el RTC; el adaptador comprueba la identidad de esa continuación y el predicado original antes de leer y solo permite actualizar el R13 guardado tras completar lectura y FNV. Revalida identidad y antiguo R13 a la salida. La guarda original y su decisión permanecen; el perfil de diagnóstico redirige únicamente su envío destructivo a una trampa.
 
-El perfil RTC actual termina en `0x06003ce8` (24 bytes libres). Reduce instrumentación opcional y usa un registro de archivo con informe v3/208, conservando checksums. ACCT tiene una ruta CD independiente aún sin envolver; la primera CAPA ocurre antes de que la guarda haya tomado su muestra inicial.
+El perfil RTC con START termina en `0x06003ce8` (24 bytes libres). Reduce instrumentación opcional y usa un registro de archivo con informe v4/208, conservando checksums. El campo de R0 sirve de contador RTC y el de R1 de latch START hasta que una trampa los reemplaza por registros reales. ACCT tiene una ruta CD independiente aún sin envolver; la primera CAPA ocurre antes de que la guarda haya tomado su muestra inicial.
 
-La entrada presenta otra diferencia temporal en investigación: SGL calcula flancos cada VBlank y el juego copia esos flancos después de que vuelva su planificador. Una espera CD puede consumir la duración del flanco de START. El mando y la moneda ya están demostrados; no se debe confundir una pulsación entregada con un inicio aceptado.
+SGL calcula flancos cada VBlank y el juego copia esos flancos después de que vuelva su planificador. Una espera CD podía consumir el flanco de START. El productor añadido tras `0x610` retiene los bits frescos P1/P2 de la entrada nativa; el consumidor al final de la captura original sustituye únicamente la máscara `0x08000800` del paquete de flancos. El consumo conserva SR y se ejecuta con interrupciones enmascaradas. La sustitución evita una segunda entrega por la copia SGL retrasada. `run13` demuestra un inicio aceptado y el descuento exacto del crédito.
+
+Para recuperar espacio se enlaza cada stub de servicio desconocido en su propia sección. El perfil completo conserva `0x630` (traza RTC) y `0x688` (siguiente dependencia de tiempo); cada destino de salto se comprueba sobre el binario enlazado. El preparador sigue admitiendo manifiestos antiguos con la tabla indexada.
 
 ## Evidencia
 

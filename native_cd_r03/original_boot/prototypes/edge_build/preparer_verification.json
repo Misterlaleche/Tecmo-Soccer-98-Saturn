@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "passed": true,
+  "scope": "Host-only patch preparation and linked branch validation; no disc build or emulator execution",
+  "profiles": [
+    {
+      "profile": "frozen_legacy",
+      "layout": "legacy_indexed_13",
+      "retained_slots": [
+        "0x6000610",
+        "0x6000628",
+        "0x6000630",
+        "0x6000634",
+        "0x600063c",
+        "0x6000640",
+        "0x6000644",
+        "0x6000660",
+        "0x6000664",
+        "0x6000668",
+        "0x600066c",
+        "0x6000674",
+        "0x6000688"
+      ],
+      "patch_count": 60,
+      "diagnostic_patch": {
+        "kind": "rtc_rejection_diagnostic_literal",
+        "raw_offset": 224424,
+        "payload_offset": 208040,
+        "runtime_address": 100887720,
+        "original_be32": 101033200,
+        "replacement_be32": 100671576,
+        "target_symbol": "_twc_service_stubs",
+        "target_symbol_offset": 16,
+        "diagnostic_alias": "630 identifies this trace trap; it is not an original BIOS630 invocation",
+        "expected_trap_call_pc": 100887500,
+        "expected_trap_return_pc": 100887504,
+        "preserved_old_seconds_register": "R13",
+        "current_rtc_seconds_address": 101048674,
+        "unchanged_rejection_instructions_hex": "d53a490b6453afdb0009",
+        "xrefs": [
+          {
+            "raw_instruction_offset": 224128,
+            "runtime_pc": 100887424,
+            "opcode": "d949",
+            "destination_register": 9,
+            "literal_runtime_address": 100887720,
+            "instruction": "MOV.L @(disp,PC),R9"
+          }
+        ],
+        "bytes": 4
+      },
+      "kernel_sha256": "ef36229a2578b464c06397bf67c476287793a4ed0b8d8178ff8c6985914e1282"
+    },
+    {
+      "profile": "isolated_named",
+      "layout": "named_gc",
+      "retained_slots": [
+        "0x6000630",
+        "0x6000688"
+      ],
+      "patch_count": 60,
+      "diagnostic_patch": {
+        "kind": "rtc_rejection_diagnostic_literal",
+        "raw_offset": 224424,
+        "payload_offset": 208040,
+        "runtime_address": 100887720,
+        "original_be32": 101033200,
+        "replacement_be32": 100667560,
+        "target_symbol": "_twc_trap_630",
+        "target_symbol_offset": 0,
+        "diagnostic_alias": "630 identifies this trace trap; it is not an original BIOS630 invocation",
+        "expected_trap_call_pc": 100887500,
+        "expected_trap_return_pc": 100887504,
+        "preserved_old_seconds_register": "R13",
+        "current_rtc_seconds_address": 101048674,
+        "unchanged_rejection_instructions_hex": "d53a490b6453afdb0009",
+        "xrefs": [
+          {
+            "raw_instruction_offset": 224128,
+            "runtime_pc": 100887424,
+            "opcode": "d949",
+            "destination_register": 9,
+            "literal_runtime_address": 100887720,
+            "instruction": "MOV.L @(disp,PC),R9"
+          }
+        ],
+        "bytes": 4
+      },
+      "kernel_sha256": "428e7521e4a0eaba143390935a8cc5696d249569ee1071c882eb5dc07d1c54f5"
+    }
+  ],
+  "source_sha256": "cad82a86d3c6078386a2b828e939f609021df4aa0d23d062f745f2d5265c79b0"
+}

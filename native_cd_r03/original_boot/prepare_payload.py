@@ -52,7 +52,60 @@ def elf_symbols(path):
     return result
 
 
-def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_trace=False):
+def trap_target(symbols, slot):
+    """Resolve a named GC stub or an explicitly supported legacy table slot."""
+    name = f"_twc_trap_{0x600 + slot:03x}"
+    if name in symbols:
+        if symbols[name]["bytes"] != 8:
+            raise ValueError("Named trap stub is not exactly eight bytes")
+        return symbols[name]["address"], name, 0
+    if "_twc_service_stubs" not in symbols or slot not in TRAP_SLOT_OFFSETS:
+        raise ValueError("Requested trap slot is not retained in this kernel")
+    offset = TRAP_SLOT_OFFSETS.index(slot) * 8
+    address = symbols["_twc_service_stubs"]["address"] + offset
+    if address + 8 > symbols["_twc_service_stubs_end"]["address"]:
+        raise ValueError("Requested trap slot exceeds the legacy table")
+    return address, "_twc_service_stubs", offset
+
+
+def trap_inventory(symbols, kernel):
+    """Verify slot identity, saved R0, delay slot and exact linked BRA target."""
+    if "_twc_trap_630" in symbols:
+        layout = "named_gc"
+        retained = sorted(int(name.rsplit("_", 1)[1], 16) - 0x600
+                          for name in symbols if name.startswith("_twc_trap_"))
+        if not {0x30, 0x88} <= set(retained) <= set(TRAP_SLOT_OFFSETS):
+            raise ValueError("Unexpected named trap inventory")
+        reporter = symbols["_twc_service_trap"]["address"]
+    else:
+        layout = "legacy_indexed_13"
+        retained = TRAP_SLOT_OFFSETS
+        reporter = symbols["_twc_service_stubs_end"]["address"]
+        if reporter - symbols["_twc_service_stubs"]["address"] != 8 * len(retained):
+            raise ValueError("Unexpected legacy trap table size")
+    records = []
+    for slot in retained:
+        address, name, offset = trap_target(symbols, slot)
+        at = address - 0x06000d00
+        if address & 3 or at < 0 or at + 8 > len(kernel):
+            raise ValueError("Trap address is misaligned or outside the kernel image")
+        push, index, branch, delay = struct.unpack_from(">4H", kernel, at)
+        displacement = branch & 0xfff
+        if displacement & 0x800:
+            displacement -= 0x1000
+        target = address + 8 + displacement * 2
+        if (push != 0x2f06 or index != 0xe000 | (slot >> 2)
+                or branch >> 12 != 0xa or delay != 9 or target != reporter):
+            raise ValueError("Trap stub register/slot/branch contract failed")
+        records.append(dict(slot_offset=slot, original_slot=0x06000600 + slot,
+                            symbol=name, symbol_offset=offset, address=address,
+                            bytes=8, branch_target=target,
+                            encoded_hex=kernel[at:at + 8].hex()))
+    return layout, records
+
+
+def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_trace=False,
+            start_edge_latch=False):
     if len(epr) != 1048576 or sha(epr) != EPR_SHA256:
         raise ValueError("Refusing an unverified or variant program chip")
     refs = collections.defaultdict(list)
@@ -188,14 +241,12 @@ def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_tra
                 all_xrefs.append(pc)
         if all_xrefs != [instruction]:
             raise ValueError("RTC submitter cell must have exactly the independently audited MOV.L XREF")
-        target = symbols["_twc_service_stubs"]["address"] + TRAP_SLOT_OFFSETS.index(0x30) * 8
-        if target + 8 > symbols["_twc_service_stubs_end"]["address"]:
-            raise ValueError("RTC diagnostic alias is outside the compact trap table")
+        target, target_symbol, target_offset = trap_target(symbols, 0x30)
         struct.pack_into(">I", result, at - START, target)
         patches.append({"kind": "rtc_rejection_diagnostic_literal", "raw_offset": at,
                         "payload_offset": at - START, "runtime_address": at + 0x06000000,
                         "original_be32": before, "replacement_be32": target,
-                        "target_symbol": "_twc_service_stubs", "target_symbol_offset": target - symbols["_twc_service_stubs"]["address"],
+                        "target_symbol": target_symbol, "target_symbol_offset": target_offset,
                         "diagnostic_alias": "630 identifies this trace trap; it is not an original BIOS630 invocation",
                         "expected_trap_call_pc": 0x06036bcc, "expected_trap_return_pc": 0x06036bd0,
                         "preserved_old_seconds_register": "R13", "current_rtc_seconds_address": 0x0605e162,
@@ -204,6 +255,32 @@ def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_tra
                                    "opcode": "d949", "destination_register": 9,
                                    "literal_runtime_address": at + 0x06000000,
                                    "instruction": "MOV.L @(disp,PC),R9"}]})
+    if start_edge_latch:
+        if not native_input:
+            raise ValueError("START edge retention requires the native input publisher")
+        at = 0x44e6
+        expected = bytes.fromhex("6bf66cf66df6000b6ef6")
+        if epr[at:at + len(expected)] != expected:
+            raise ValueError("Original input snapshot epilogue differs from the audited source")
+        if epr[0x418e:0x4192].hex() != "b1290009" or epr[0x41c8:0x41cc].hex() != "b10c0009":
+            raise ValueError("Original input snapshot caller contracts differ")
+        target = symbols["_twc_start_edges_tail"]["address"]
+        if target & 1 or symbols["_twc_start_edges_tail"]["bytes"] != 12:
+            raise ValueError("START consumer tail has an invalid SH2 entry")
+        replacement = bytes.fromhex("d001402b0009") + struct.pack(">I", target)
+        result[at - START:at - START + len(expected)] = replacement
+        patches.append({"kind": "start_edge_snapshot_tail", "raw_offset": at,
+                        "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                        "original_hex": expected.hex(), "replacement_hex": replacement.hex(),
+                        "target_symbol": "_twc_start_edges_tail", "target_address": target,
+                        "literal_runtime_address": 0x060044ec,
+                        "snapshot_entry": 0x060043e4,
+                        "snapshot_callers": [0x0600418e, 0x060041c8],
+                        "replayed_original_pops": [11, 12, 13, 14],
+                        "preserved_next_function_entry": 0x060044f0,
+                        "pending_report_offset": 68, "pending_valid_mask": 0x30,
+                        "game_start_mask": 0x08000800,
+                        "delivery_policy": "replace only START bits from retained native presses; acknowledge atomically"})
     covered = set()
     for patch in patches:
         count = len(bytes.fromhex(patch["replacement_hex"])) if "replacement_hex" in patch else 4
@@ -226,6 +303,7 @@ def main():
     ap.add_argument("--rtc-guard-trace", action="store_true")
     ap.add_argument("--rtc-io-rebase", action="store_true")
     ap.add_argument("--compact-diagnostics", action="store_true")
+    ap.add_argument("--start-edge-latch", action="store_true")
     args = ap.parse_args()
     epr = args.epr.read_bytes()
     symbols = elf_symbols(HERE / "build/kernel.elf")
@@ -236,17 +314,28 @@ def main():
         raise ValueError("Requested diagnostic profile does not match the linked leaf-call counters")
     if ("_twc_rtc_guard_begin" in symbols) != args.rtc_io_rebase:
         raise ValueError("RTC I/O rebase flag does not match the linked kernel helper")
-    program, patches = prepare(epr, symbols, args.game_adapters, args.native_input, args.rtc_guard_trace)
+    if ("_twc_start_edges_latch" in symbols) != args.start_edge_latch:
+        raise ValueError("START edge flag does not match the linked kernel producer")
+    if args.start_edge_latch and not (args.native_input and args.compact_diagnostics):
+        raise ValueError("START edge retention requires native input and compact diagnostics")
+    program, patches = prepare(epr, symbols, args.game_adapters, args.native_input,
+                               args.rtc_guard_trace, args.start_edge_latch)
     kernel = (HERE / "build/kernel.bin").read_bytes()
     transfer = (HERE / "build/transition.bin").read_bytes()
-    trap_slots = TRAP_SLOT_OFFSETS
-    trap_start = symbols["_twc_service_stubs"]["address"] - 0x06000D00
-    if symbols["_twc_service_stubs_end"]["address"] - symbols["_twc_service_stubs"]["address"] != 8 * len(trap_slots):
-        raise ValueError("Unexpected compact trap table size")
-    for i, slot in enumerate(trap_slots):
-        push, index, branch, delay = struct.unpack_from(">4H", kernel, trap_start + i * 8)
-        if push != 0x2f06 or index != 0xe000 | (slot >> 2) or branch >> 12 != 0xa or delay != 9:
-            raise ValueError("Compact trap stub no longer preserves R0 and identifies its original service slot")
+    trap_layout, trap_stubs = trap_inventory(symbols, kernel)
+    if args.start_edge_latch:
+        if symbols["_twc_pending_start_edges"]["address"] != symbols["_twc_kernel_report"]["address"] + 68:
+            raise ValueError("Pending START word is outside its declared report field")
+        tail = symbols["_twc_start_edges_tail"]["address"]
+        at = tail - 0x06000d00
+        words = struct.unpack_from(">6H", kernel, at)
+        displacement = words[4] & 0xfff
+        if displacement & 0x800:
+            displacement -= 0x1000
+        if (words[:4] != (0x6bf6, 0x6cf6, 0x6df6, 0x6ef6)
+                or words[4] >> 12 != 0xa or words[5] != 9
+                or tail + 12 + 2 * displacement != symbols["_twc_start_edges_consume"]["address"]):
+            raise ValueError("START tail does not replay the original pops and reach its consumer")
     if symbols["_kernel_end"]["address"] > 0x06003D00 or len(kernel) > 0x3000:
         raise ValueError("Resident kernel exceeds reservation")
     if len(transfer) > 4096:
@@ -302,13 +391,19 @@ def main():
         "rtc_guard_trace_enabled": args.rtc_guard_trace,
         "rtc_guard_trace_extra_patches": 1 if args.rtc_guard_trace else 0,
         "rtc_io_rebase_enabled": args.rtc_io_rebase,
+        "start_edge_latch_enabled": args.start_edge_latch,
+        "start_edge_extra_patches": 1 if args.start_edge_latch else 0,
+        "pending_start_report_offset": 68 if args.start_edge_latch else None,
         "compact_diagnostics": args.compact_diagnostics,
         "leaf_call_counters_enabled": not args.compact_diagnostics,
-        "report_version": 3 if args.compact_diagnostics else 2,
+        "report_version": 4 if args.start_edge_latch else (3 if args.compact_diagnostics else 2),
         "report_bytes": expected_report_bytes,
         "file_log_records": 1 if args.compact_diagnostics else 4,
         "game_adapter_extra_patches": 5 if args.game_adapters else 0,
-        "explicit_trap_slot_offsets": trap_slots,
+        "explicit_trap_slot_offsets": TRAP_SLOT_OFFSETS,
+        "trap_stub_layout": trap_layout,
+        "retained_trap_slot_offsets": [stub["slot_offset"] for stub in trap_stubs],
+        "trap_stubs": trap_stubs,
         "common_retail_slots_left_unchanged": [0x06000248, 0x06000250, 0x06000280, 0x06000300, 0x06000320, 0x06000344],
         "literal_scan_scope": "Only actual MOV.L PC-relative instruction encodings with exact literal XREF addresses are patched; no blanket address-value replacement. The full copy includes later-cleared upper cloned code. Non-PC-relative address construction is outside this patch inventory.",
         "resources": files, "resource_count": len(files), "expected_iso_file_count": len(files) + 7,

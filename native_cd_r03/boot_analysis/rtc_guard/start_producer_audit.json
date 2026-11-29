@@ -1,0 +1,381 @@
+{
+  "schema": 1,
+  "scope": "Read-only producer/consumer-boundary audit and proposed hook contract. No port mutation or emulator run.",
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "native_source_sha256": {
+    "native_cd_r03/asset_tools/stv_services/twc_pad.c": "2552b2a566ad8e95ec14701191387429905b4d0dc5a7647889ae1c0f873be49e",
+    "native_cd_r03/asset_tools/stv_services/twc_stv_bridge.c": "c6e1257f905c4e438f9c13532d9b2c6c65b70c5ad742cf9ac2865d0cba3005ee"
+  },
+  "mapping_cases": [
+    {
+      "logical_port_C": 0,
+      "shadow_byte": 255,
+      "decoded_active_low": [
+        65535,
+        65535
+      ],
+      "active_high_START_bits": [
+        0,
+        0
+      ]
+    },
+    {
+      "logical_port_C": 16,
+      "shadow_byte": 239,
+      "decoded_active_low": [
+        63487,
+        65535
+      ],
+      "active_high_START_bits": [
+        2048,
+        0
+      ]
+    },
+    {
+      "logical_port_C": 32,
+      "shadow_byte": 223,
+      "decoded_active_low": [
+        65535,
+        63487
+      ],
+      "active_high_START_bits": [
+        0,
+        2048
+      ]
+    },
+    {
+      "logical_port_C": 48,
+      "shadow_byte": 207,
+      "decoded_active_low": [
+        63487,
+        63487
+      ],
+      "active_high_START_bits": [
+        2048,
+        2048
+      ]
+    }
+  ],
+  "edge_cases": [
+    {
+      "case": "new_press",
+      "old_word": 65535,
+      "new_word": 63487,
+      "active_high_held": 2048,
+      "active_high_press": 2048,
+      "active_high_release": 0
+    },
+    {
+      "case": "held_next_sample",
+      "old_word": 63487,
+      "new_word": 63487,
+      "active_high_held": 2048,
+      "active_high_press": 0,
+      "active_high_release": 0
+    },
+    {
+      "case": "release",
+      "old_word": 63487,
+      "new_word": 65535,
+      "active_high_held": 0,
+      "active_high_press": 0,
+      "active_high_release": 2048
+    }
+  ],
+  "captures": [
+    {
+      "run": "run11",
+      "state_sha256": "6d4cd342a1c7fc66d3d53ee99958031ed323511045901647a234888401530307",
+      "scope": "Raw valid MCA comparison; run11_start was a failed/salvaged video capture, not reclassified as a verified completed capture here.",
+      "current_tcb": 101154984,
+      "current_tcb_words": [
+        9437184,
+        101475196,
+        100758156,
+        101474304
+      ],
+      "script_start": 101137473,
+      "script_next": 101137867,
+      "game_held_words": [
+        0,
+        0
+      ],
+      "game_press_words": [
+        0,
+        0
+      ],
+      "pad_base": 101049196,
+      "player1_mapping_index": 0,
+      "player1_pad_object_address": 101049196,
+      "player1_pad_object_hex": "0200ffffffffffff00000000000000000000000000000000",
+      "process1_saved_sp": 101481404,
+      "process1_saved_frame_words": [
+        100690716,
+        448,
+        704,
+        100704528,
+        100704582,
+        100685364,
+        100682248,
+        100685176
+      ],
+      "process7_stack_program_addresses": [
+        {
+          "address": 101475100,
+          "word": 101001062
+        },
+        {
+          "address": 101475140,
+          "word": 101077186
+        },
+        {
+          "address": 101475152,
+          "word": 101001062
+        },
+        {
+          "address": 101475160,
+          "word": 100900696
+        },
+        {
+          "address": 101475164,
+          "word": 100911072
+        },
+        {
+          "address": 101475168,
+          "word": 100912574
+        },
+        {
+          "address": 101475172,
+          "word": 100693710
+        },
+        {
+          "address": 101475196,
+          "word": 100760348
+        },
+        {
+          "address": 101475208,
+          "word": 100704370
+        },
+        {
+          "address": 101475232,
+          "word": 101118904
+        },
+        {
+          "address": 101475292,
+          "word": 100758172
+        },
+        {
+          "address": 101475300,
+          "word": 100685240
+        },
+        {
+          "address": 101475304,
+          "word": 100685312
+        },
+        {
+          "address": 101475324,
+          "word": 100685272
+        }
+      ]
+    },
+    {
+      "run": "run11_start",
+      "state_sha256": "98c7209e378ba73eb03b4ea0c1fe414ff3182409ac5aaefba6717575a2b59652",
+      "scope": "Raw valid MCA comparison; run11_start was a failed/salvaged video capture, not reclassified as a verified completed capture here.",
+      "current_tcb": 101154984,
+      "current_tcb_words": [
+        9437184,
+        101475196,
+        100758156,
+        101474304
+      ],
+      "script_start": 101137473,
+      "script_next": 101137888,
+      "game_held_words": [
+        2048,
+        0
+      ],
+      "game_press_words": [
+        0,
+        0
+      ],
+      "pad_base": 101049196,
+      "player1_mapping_index": 0,
+      "player1_pad_object_address": 101049196,
+      "player1_pad_object_hex": "0200ffffffffffff00000000000000000000000000000000",
+      "process1_saved_sp": 101481404,
+      "process1_saved_frame_words": [
+        100690716,
+        448,
+        704,
+        100704528,
+        100704582,
+        100685364,
+        100682248,
+        100685176
+      ],
+      "process7_stack_program_addresses": [
+        {
+          "address": 101475132,
+          "word": 101077162
+        },
+        {
+          "address": 101475148,
+          "word": 100692962
+        },
+        {
+          "address": 101475176,
+          "word": 101077162
+        },
+        {
+          "address": 101475180,
+          "word": 101075180
+        },
+        {
+          "address": 101475188,
+          "word": 100692962
+        },
+        {
+          "address": 101475208,
+          "word": 100704370
+        },
+        {
+          "address": 101475220,
+          "word": 100760574
+        },
+        {
+          "address": 101475232,
+          "word": 101118904
+        },
+        {
+          "address": 101475292,
+          "word": 100758172
+        },
+        {
+          "address": 101475300,
+          "word": 100685240
+        },
+        {
+          "address": 101475304,
+          "word": 100685312
+        },
+        {
+          "address": 101475324,
+          "word": 100685272
+        }
+      ]
+    }
+  ],
+  "source_ranges": [
+    {
+      "raw_start": 403704,
+      "raw_end_exclusive": 403876,
+      "purpose": "Patched MMIO packer",
+      "sha256": "f7a17c01efbb6e787bea4f5a99012b2b7886f1c95dd038dcba8cd51842815200"
+    },
+    {
+      "raw_start": 403888,
+      "raw_end_exclusive": 403956,
+      "purpose": "Two-byte pad bit packing",
+      "sha256": "da043f96445c3adef5e75efb634118e06738b430fe99511a906dfe99cd3395e1"
+    },
+    {
+      "raw_start": 402712,
+      "raw_end_exclusive": 402756,
+      "purpose": "DigitalID02 decoder",
+      "sha256": "caf278931bc21445cd02e59d32d5a74fb4cb815505ab06bd68566b632911d6c7"
+    },
+    {
+      "raw_start": 402598,
+      "raw_end_exclusive": 402622,
+      "purpose": "Current/press/release updater",
+      "sha256": "c52ba7fdc20b9c4773f5d653555c0dee48d7f321e61f123d0bee8fbc732316a4"
+    },
+    {
+      "raw_start": 386928,
+      "raw_end_exclusive": 386948,
+      "purpose": "VBlank decoder-before610 calls",
+      "sha256": "10c8da7b57e50f364e5d3bf7e074fca7ed0768e59c16a70e724ddc5652031812"
+    },
+    {
+      "raw_start": 384356,
+      "raw_end_exclusive": 384400,
+      "purpose": "VBlank peripheral decoder gate",
+      "sha256": "ff80302537575c8bd2b28cacfc382a1fa36a317a4697ebc2e4ce4172f1b60df1"
+    },
+    {
+      "raw_start": 384060,
+      "raw_end_exclusive": 384158,
+      "purpose": "Peripheral decode orchestration",
+      "sha256": "0d9c7de85bfad23178a3f19f274926775088e4b1d26e8dccd174a65046bfdf60"
+    },
+    {
+      "raw_start": 383876,
+      "raw_end_exclusive": 384038,
+      "purpose": "Descriptor handler dispatch",
+      "sha256": "2c9b04e1c8e08a1ff99bc937bc5453501437dc74dad592f6dac2f6a5f1d4b65c"
+    },
+    {
+      "raw_start": 17380,
+      "raw_end_exclusive": 17648,
+      "purpose": "Game snapshot function",
+      "sha256": "597d7524678267ca4288f8498ffe2afa60ebcef5ad301621c68db22e9df50b17"
+    },
+    {
+      "raw_start": 16744,
+      "raw_end_exclusive": 16882,
+      "purpose": "Main scheduler and snapshot callsites",
+      "sha256": "f041fcdbd282a79d6a3f8196d5d01b603f7eddc22c6e83341643599bb37c5e9b"
+    }
+  ],
+  "producer_chain": [
+    "Native raw START0x0800 -> logical portC0x10/0x20 -> active-low shadow[4].",
+    "62948/6295c pass the appropriately shifted C byte to629b0; output START clears bit3 in the first serialized byte.",
+    "DigitalID02 selects handler62518 via627dc[2]=04 and6287c+4=62518.",
+    "62534 shifts the first byte left8,62536 assembles the second;62538 calls624a6. START is active-lowf7ff.",
+    "624a6 stores current atpad+2, press atpad+4, release atpad+6. New press sets only one update of active-low pressbit0800."
+  ],
+  "update_timing": [
+    "Original VBlank5e772 calls5dd14, whose5dd8c call reaches5dc3c and5db84 descriptor dispatch; this updates SGL peripheral edges before native610 at5e780.",
+    "Game main0417c calls the cooperative scheduler; game snapshot043e4 is called only afterward at0418e. A second original caller exists at041c8.",
+    "While a process blocks in CD, VBlank continues to update and replace peripheral press edges while the cooperative game snapshot cannot run.",
+    "This is a concrete edge-loss mechanism. The exact press instant is not available in the final state; producer mapping is also independently supported by run11_start game-held0800."
+  ],
+  "scene_context": {
+    "run11": "Process7 script, next06073dcb, stackreturn06017b1c from opcode2c loader.",
+    "run11_start": "Process7 script, next06073de0, stackreturn06017bfe from opcode31 loader.",
+    "polling_context": "Process1 remains a separately suspended coroutine. Hardware audit independently identifies resumePR06006b1c with START polling via6a9a ->8a9e; the active scene does not by itself prove that START is intentionally ignored."
+  },
+  "hook_proposal": {
+    "status": "Read-only proposal only; current image must remain frozen until owner checkpoints it.",
+    "function": 100680676,
+    "function_contract": "No arguments/meaningful return consumed by scanned callers. Leaf preservesR8..R14, allocates4bytes after seven register pushes, does not modifyPR. Both scanned callers overwrite/test values before consuming flags or any returnR0.",
+    "callsites": [
+      100680078,
+      100680136
+    ],
+    "patch_raw_start": 17638,
+    "patch_raw_end_exclusive": 17648,
+    "expected_bytes": "6bf66cf66df6000b6ef6",
+    "expected_sha256": "ebc8e6fa68f66739f491051dc51cd791ac97f392aaf04223c121792c444ea95a",
+    "replacement_template": "d001402b0009 + 4-byte big-endian resident-wrapper address",
+    "literal_runtime_address": 100680940,
+    "patch_explanation": "MOV.L @(1,PC),R0 at044e6 resolves aligned044ec; JMP R0 at044e8 with NOP delay044ea. The original last10bytes contain POPR11/12/13,RTS,POPR14delay.",
+    "wrapper_instructions": [
+      "MOV.L @R15+,R11",
+      "MOV.L @R15+,R12",
+      "MOV.L @R15+,R13",
+      "MOV.L @R15+,R14",
+      "BRA consumer; NOP if linker-proven in range, else MOV.L literal,R0; JMP R0; NOP; aligned consumer literal"
+    ],
+    "wrapper_bytes": "12 with in-range BRA to adjacent C consumer;20 with absolute consumer literal.",
+    "abi_reason": "R8-R10 have already been restored by original44e0/44e2/44e4. Restore remaining four registers and tailcall C without changingPR, so ordinary C return reaches original caller.",
+    "consumer_requirements": [
+      "Atomically exchange/clear pendingSTART edges against VBlank producer using the existing savedSR/IRQ-mask primitives.",
+      "OR only actual pending0800 bits into game edge words06077f6c/6e after the original snapshot.",
+      "Do not write game heldwords, force flow variables, call credit/start service664, or synthesize repeated edges while held.",
+      "Treat acknowledgment as publication into the original game snapshot; whether original game consumes a credit remains its own gated transaction."
+    ],
+    "remaining_gate": "Owner must hash-gate exact source slice, link within resident budget, verify emitted wrapper and validate actual press/hold/release behavior."
+  }
+}

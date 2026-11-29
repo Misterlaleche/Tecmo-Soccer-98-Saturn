@@ -1,0 +1,275 @@
+{
+  "schema": 1,
+  "scope": "Independent read-only START delivery diagnosis; no emulator launch or image modification.",
+  "manifest_sha256": "943f14067ce62f1766d2a8ae505eeb1edcad239a3dd3bc1ecc5065482c721cf2",
+  "epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "before": {
+    "run": "run11",
+    "state": "native_cd_r03/original_boot/evidence/run11/emulator_state/mcs/game.31f5203da569c07b3ea95ae65e52a08e.mca",
+    "state_sha256": "6d4cd342a1c7fc66d3d53ee99958031ed323511045901647a234888401530307",
+    "state_bytes": 1648349,
+    "kernel_sha256": "ef36229a2578b464c06397bf67c476287793a4ed0b8d8178ff8c6985914e1282",
+    "input": {
+      "magic": 1414090289,
+      "poll_sequence": 9238,
+      "credited_sequence": 9238,
+      "last_error": 0,
+      "raw_port0": 0,
+      "raw_port1": 0,
+      "raw_port2": 0,
+      "raw_port3": 0,
+      "raw_port4": 0,
+      "raw_port5": 0,
+      "coins0": 1,
+      "coins1": 0,
+      "coins_processed": 1,
+      "credits_awarded": 1,
+      "starts0": 0,
+      "starts1": 0,
+      "continues0": 0,
+      "continues1": 0,
+      "dropped_notifications": 0,
+      "credit_limit": 24,
+      "credits": 1,
+      "remainder": 0
+    },
+    "frame": {
+      "pad_raw0": 65535,
+      "pad_raw1": 65535,
+      "pad_samples": 3460,
+      "pad_busy": 5778,
+      "pad_connected": 3,
+      "pad_unsupported": 0,
+      "pad_last_sf": 128,
+      "pad_last_sr": 207,
+      "frames": 9238,
+      "clock_counter": 9264,
+      "last_error": 0,
+      "private_commits": 1
+    },
+    "original_game": {
+      "held_p1": 0,
+      "held_p2": 0,
+      "press_p1": 0,
+      "press_p2": 0,
+      "selected_players": 0,
+      "intro_running_flag": 1,
+      "sgl_pad_base": 101049196,
+      "sgl_pad0_hex": "0200ffffffffffff00000000000000000000000000000000",
+      "sgl_pad1_hex": "0200ffffffffffff00000000000000000000000000000000",
+      "player_record_indices_hex": "0001"
+    },
+    "scheduler": {
+      "current_tcb": 101154984,
+      "current_words": [
+        9437184,
+        101475196,
+        100758156,
+        101474304
+      ],
+      "process1_tcb": 101154888,
+      "process1_saved_sp": 101481404,
+      "process1_saved_frame": [
+        100690716,
+        448,
+        704,
+        100704528,
+        100704582,
+        100685364,
+        100682248,
+        100685176
+      ]
+    },
+    "kernel_report": {
+      "phase": 4,
+      "error": 0,
+      "trap_slot": 0,
+      "completed_reads": 69,
+      "sequence": 70,
+      "last_caller": 101001062
+    },
+    "last_file": "MOJI21.BIN",
+    "master_pc": 100670048,
+    "capture_status": {
+      "label": "Existing normal execution receipt",
+      "receipt_sha256": "930605a2f125020247774a394a374dc3f4d3fbeefef23195aec85888ed53510e",
+      "receipt_state_sha256": "6d4cd342a1c7fc66d3d53ee99958031ed323511045901647a234888401530307"
+    }
+  },
+  "after": {
+    "run": "run11_start",
+    "state": "native_cd_r03/original_boot/evidence/run11_start/emulator_state/mcs/game.31f5203da569c07b3ea95ae65e52a08e.mca",
+    "state_sha256": "98c7209e378ba73eb03b4ea0c1fe414ff3182409ac5aaefba6717575a2b59652",
+    "state_bytes": 1692774,
+    "kernel_sha256": "ef36229a2578b464c06397bf67c476287793a4ed0b8d8178ff8c6985914e1282",
+    "input": {
+      "magic": 1414090289,
+      "poll_sequence": 9518,
+      "credited_sequence": 9518,
+      "last_error": 0,
+      "raw_port0": 0,
+      "raw_port1": 0,
+      "raw_port2": 0,
+      "raw_port3": 0,
+      "raw_port4": 0,
+      "raw_port5": 0,
+      "coins0": 1,
+      "coins1": 0,
+      "coins_processed": 1,
+      "credits_awarded": 1,
+      "starts0": 0,
+      "starts1": 0,
+      "continues0": 0,
+      "continues1": 0,
+      "dropped_notifications": 0,
+      "credit_limit": 24,
+      "credits": 1,
+      "remainder": 0
+    },
+    "frame": {
+      "pad_raw0": 65535,
+      "pad_raw1": 65535,
+      "pad_samples": 3563,
+      "pad_busy": 5955,
+      "pad_connected": 3,
+      "pad_unsupported": 0,
+      "pad_last_sf": 128,
+      "pad_last_sr": 207,
+      "frames": 9518,
+      "clock_counter": 9546,
+      "last_error": 0,
+      "private_commits": 1
+    },
+    "original_game": {
+      "held_p1": 2048,
+      "held_p2": 0,
+      "press_p1": 0,
+      "press_p2": 0,
+      "selected_players": 0,
+      "intro_running_flag": 1,
+      "sgl_pad_base": 101049196,
+      "sgl_pad0_hex": "0200ffffffffffff00000000000000000000000000000000",
+      "sgl_pad1_hex": "0200ffffffffffff00000000000000000000000000000000",
+      "player_record_indices_hex": "0001"
+    },
+    "scheduler": {
+      "current_tcb": 101154984,
+      "current_words": [
+        9437184,
+        101475196,
+        100758156,
+        101474304
+      ],
+      "process1_tcb": 101154888,
+      "process1_saved_sp": 101481404,
+      "process1_saved_frame": [
+        100690716,
+        448,
+        704,
+        100704528,
+        100704582,
+        100685364,
+        100682248,
+        100685176
+      ]
+    },
+    "kernel_report": {
+      "phase": 4,
+      "error": 0,
+      "trap_slot": 0,
+      "completed_reads": 72,
+      "sequence": 73,
+      "last_caller": 100692962
+    },
+    "last_file": "TEXGK1.DAT",
+    "master_pc": 100670050,
+    "capture_status": {
+      "complete": false,
+      "label": "Failed video capture with valid MCA and salvaged partial video; no run.json exists",
+      "failure_receipt_sha256": "eac6c2efec7d26757840e996a704d295e807407becf0c358c883f5f1d71decee",
+      "receipt_state_sha256": "98c7209e378ba73eb03b4ea0c1fe414ff3182409ac5aaefba6717575a2b59652"
+    }
+  },
+  "host_events": [
+    {
+      "type": "injector_started",
+      "pid": 5,
+      "origin_monotonic_ms": 46962655,
+      "events": 2,
+      "event_api": "SDL2_PushEvent"
+    },
+    {
+      "type": "key_event",
+      "index": 0,
+      "scheduled_ms": 700,
+      "monotonic_ms": 46963355,
+      "elapsed_ms": 700,
+      "scancode": 40,
+      "down": 1,
+      "push_result": 1
+    },
+    {
+      "type": "key_event",
+      "index": 1,
+      "scheduled_ms": 3700,
+      "monotonic_ms": 46966355,
+      "elapsed_ms": 3700,
+      "scancode": 40,
+      "down": 0,
+      "push_result": 1
+    },
+    {
+      "type": "script_complete",
+      "all_scheduled_keys_released": true
+    }
+  ],
+  "host_event_log_sha256": "7c16f66b2523d94ffc1374bc75deae78232f40f5a02ae4bb857ce2f5c15bc048",
+  "verified_observations": {
+    "both_state_hashes_match_available_receipts": true,
+    "both_frozen_resident_hashes_match": true,
+    "start_reached_original_held_representation": true,
+    "no_retained_original_press_edge": true,
+    "no_start_consumed": true,
+    "credit_retained": true,
+    "start_polling_coroutine_waiting_at_known_loop": true
+  },
+  "deltas": {
+    "native_frames": 280,
+    "pad_samples": 103,
+    "completed_reads": 3
+  },
+  "source_findings": [
+    {
+      "pc": "0x0600417c",
+      "finding": "Main scheduler runs before input snapshot call at0600418e; a synchronous read in process7 delays both the waiting process1 and the next snapshot."
+    },
+    {
+      "pc": "0x060043e4",
+      "finding": "Original leaf inverts SGL current+2 into game held7f68/6a and press+4 into game press7f6c/6e."
+    },
+    {
+      "pc": "0x060624a6",
+      "finding": "SGL computes pressed = ~(old & ~current) in active-low form. Continuing a held input removes its new-press edge."
+    },
+    {
+      "pc": "0x0605e772",
+      "finding": "Original VBlank calls the SGL input path before the native610 service at5e780."
+    },
+    {
+      "pc": "0x06006b1c",
+      "finding": "Saved process1 continuation checks B06095684==1 and branches6a9a, which calls the START consumer8a9e."
+    },
+    {
+      "pc": "0x06008ae4",
+      "finding": "The initial-start consumer gates original664 call8af0 on game press bit0800, not the held bit."
+    }
+  ],
+  "assessment": "The physical-to-game START mapping works. The current intro contains an active START polling loop. A press edge lost during synchronous CD/main-loop delay is consistent with the states and has an exact source mechanism; the captures do not provide an instruction-by-instruction timeline of the original missed press.",
+  "independent_review_file": "native_cd_r03/boot_analysis/rtc_guard/start_producer_audit.json",
+  "implementation_candidate": "native_cd_r03/boot_analysis/input_injection/edge_retention/README.md",
+  "limits": [
+    "run11_start remains an incomplete/failed video capture; this report does not create a successful execution receipt.",
+    "A START transaction has not been observed in these states.",
+    "No audible audio, match gameplay, or real Saturn hardware claim is made."
+  ]
+}

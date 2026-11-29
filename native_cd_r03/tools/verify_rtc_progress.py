@@ -16,7 +16,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "cd_environment"))
 from read_state_memory import load_state, memory_bytes
-from verify_rtc_trace import EPR_SHA256, original_rejects
+from verify_rtc_trace import EPR_SHA256, original_rejects, rtc_trap_target
 
 
 def sha(data):
@@ -77,7 +77,7 @@ def main():
           report["phase"] in (4, 5) and report["error"] == 0
           and report["trap_slot"] == 0)
     check("versioned rebase counter records qualified updates",
-          report["version"] == 3 and report["bytes"] == 208
+          report["version"] in (3, 4) and report["bytes"] == 208
           and 0 < report["trap_r0"] <= report["completed_reads"], report["trap_r0"])
     check("initial resource workload completed",
           report["completed_reads"] >= a.minimum_reads, report["completed_reads"])
@@ -99,7 +99,7 @@ def main():
     check("diagnostic rejection hook remains installed",
           build.get("rtc_guard_trace_enabled")
           and int.from_bytes(high[0x36ca8:0x36cac], "big")
-          == symbols["_twc_service_stubs"]["address"] + 16)
+          == rtc_trap_target(manifest))
     check("master PC remains within resident or original program",
           0x06000d00 <= generic["machine"].get("PC", 0) < 0x060764d0,
           f"{generic['machine'].get('PC', 0):08x}")

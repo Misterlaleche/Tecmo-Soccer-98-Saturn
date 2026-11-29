@@ -180,6 +180,31 @@
       "source": "native_cd_r03/boot_analysis/rtc_guard_contract/README.md",
       "target": "rtc/README.md",
       "sha256": "c146939976b4e173b643d3cca238d6005224bfb5303729ae717d6bd45f276861"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/input_injection/edge_retention/twc_start_edges.c",
+      "target": "start_edges/twc_start_edges.c",
+      "sha256": "f56e4f81b6516c4df5e48b335e11618ff8899e51ae16fb56cccc8aaca6da36d7"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/input_injection/edge_retention/twc_start_edges.h",
+      "target": "start_edges/twc_start_edges.h",
+      "sha256": "b88898c3322529a3baaca3fb60be1107a21587233559e752dcab5f87641736eb"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/input_injection/edge_retention/twc_start_edges_tail.s",
+      "target": "start_edges/twc_start_edges_tail.s",
+      "sha256": "b3e1b3d7794ba4970a786b08a6968169c6ca7953da3f972bc0e33d21a5970cf0"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/input_injection/edge_retention/verification.json",
+      "target": "start_edges/verification.json",
+      "sha256": "19c44a373baa33f5c6b71bb739ee4addf38b26bdfa25a50209ac730c6716f7e1"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/input_injection/edge_retention/source_provenance.json",
+      "target": "start_edges/source_provenance.json",
+      "sha256": "a8272c05e18d742f22cc14a98035cb0c369d526d7a5f101baca6cd047b3f36e1"
     }
   ]
 }
