@@ -1,6 +1,93 @@
 # Estado de continuidad — 29 de noviembre de 2026
 
-## Ampliación actual — sesiones sucesivas y selección P2
+## Punto actual — incidencia reportada y candidato B de CD/arranque
+
+El usuario ha comunicado un bloqueo en la pantalla Jo Engine de Saturn físico
+y transiciones muy lentas en Mednafen, con crédito activo y aparente falta de
+respuesta de los demás controles. La evidencia previa de estados alcanzados,
+servicios y sesiones **no establecía usabilidad ni latencia aceptable**. El
+estado de prueba física sigue abierto; no se registra como arranque aprobado.
+El análisis y las fuentes están en [INCIDENCIA_CD_Y_ARRANQUE.md](INCIDENCIA_CD_Y_ARRANQUE.md).
+
+El CD síncrono puede retener el planificador original mientras el servicio
+VBlank sigue muestreando entradas y crédito. En v5 se conservaron 112 entradas
+nativas consecutivas sin una vuelta nueva del juego. El nuevo B usa eventos
+CSCT, una sección protegida de comando/respuesta, limpieza explícita DRDY/EHST
+y una caché de metadatos raíz de 12 bytes. También incorpora etapas visibles de
+arranque y un impresor acotado a los fallos de la primera llamada de reset.
+
+| Identidad | SHA-256 |
+| --- | --- |
+| B congelado ejecutado, `game.bin` | `fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608` |
+| B, KERNEL inicializado de 9.168 bytes | `1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c` |
+| Disco regenerado después, identidad distinta | `375ef20fa7894b8d14eda31b9bf75d1489798de8a20a1b7174632c3345884019` |
+| v5 usado por la evidencia anterior | `c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f` |
+
+Los cinco ejecutables/payloads comprobados del disco regenerado coinciden con
+B, pero el BIN completo cambia. Se conserva B `fabd…` para las ejecuciones
+publicadas; los recibos no se reetiquetan con `375…`. El mapa B termina en
+`0x06003cd8`, a **40 bytes** del límite. Véanse los
+[metadatos congelados](evidence/cd_latency_20261129/build_b/build_report.json) y
+la [comparación de reconstrucción](evidence/cd_latency_20261129/after_t_clobber_binary_comparison.json).
+
+La entrega se identifica como **v6 CD Diagnóstico**, conservando el formato de
+informe v5/208. Los nombres son
+`Tecmo_World_Cup_98_V6_MODE_CD_Diagnostico_20261129.zip` para el candidato normal
+y `Tecmo_World_Cup_98_V6_Evidencia_20261129.tar.xz` para la evidencia. Su
+[identidad y exclusiones](evidence/cd_latency_20261129/delivery_candidate.json)
+y la [recuperación](RECUPERAR.md) distinguen el disco B de los controles v5,
+del experimento A y del fixture inválido.
+
+### Resultados cerrados de esta incidencia
+
+- Arranque nuevo B de 60 s, crédito/START, selector propio y navegación Right
+  observados; reset 0 y sin error terminal en esas capturas.
+- Salida del selector tras A y llegada posterior a JPN–USA observadas. La
+  [aceptación de acciones B](evidence/cd_latency_20261129/csct_cache_gameplay_acceptance.json)
+  pasa 25 comprobaciones: A entra en la acción de saque antes del timeout
+  (`149 < 300`) y Right produce rumbo solicitado `0x4000` en el mismo actor
+  humano 8 con posesión. Cada ventana termina liberada, suma 160 entradas
+  nativas/160 vueltas del juego y no añade comandos ni lecturas CD. Son dos
+  ventanas breves; no una validación de todas las acciones ni de un partido
+  completo. La espera del saque admite A/B/C, sin atribuir a A un tiro o pase
+  exclusivo.
+- [Comparación controlada](evidence/cd_latency_20261129/controlled_right_latency_comparison.json):
+  el mismo `TEXTM1.DAT` de 55.668 bytes, equipos `[0,15]` → `[1,15]`, contenido
+  en destino idéntico y una lectura completada por versión. v5 suma 172 entradas
+  y 68 vueltas; B suma 171 y 119. El déficit baja **104 → 52 (50 %)** y los
+  comandos **102 → 51**. La conclusión se limita a ese trabajo; el intervalo
+  histórico de dos archivos con déficit 196 no es su denominador.
+- [Control negativo de reset](evidence/cd_latency_20261129/fault62801_fresh20/verification.json):
+  19 comprobaciones, fase 255/error `62801`, una llamada de reset y PNG final
+  real con `RESET 00062801`. El fixture está marcado NOT FOR HARDWARE y no es
+  un candidato de entrega. No prueba la causa del bloqueo físico reportado.
+- [Modelo de CD](evidence/cd_latency_20261129/cd_protocol_review.json): 120
+  comprobaciones sin fallos. [Lector/directorio](evidence/cd_latency_20261129/cd_directory_cache_host.json):
+  35 comprobaciones nuevas y 24 del contrato previo. Son pruebas de host,
+  separadas del comportamiento temporal del dispositivo.
+
+### Alcance y siguiente observación física
+
+La primera captura de partido sin actor humano se localizó en la secuencia
+original posterior a un gol, con marcador 0–1 y reloj 79. La continuación sin
+botones volvió al saque con actor humano 10; después de A se recuperó juego
+activo y el reloj avanzó. Una puerta de selección a cero también puede ser
+válida durante ese saque. La fase 5 del informe ordinario de archivos no
+excluye otras lecturas de adaptadores ni demuestra disponibilidad de control
+humano. Por eso las pruebas de acciones contrastan tareas, actor y llamadas
+originales además de los contadores de entrada.
+
+Al probar el candidato normal identificado, la siguiente observación
+física útil es una foto completa de la pantalla que permanezca visible y el
+modelo/región de Saturn y método de carga. Si aparece el panel nuevo, debe
+incluir etapas, errores y palabras BIOS; si aparece solo el SDK, su mensaje
+exacto. No enviar al usuario el fixture forzado. La rapidez global, todas las
+acciones, P2 completo, persistencia y audio físico mantienen su alcance pendiente.
+
+## Historial v5 — sesiones sucesivas y selección P2
+
+Las secciones históricas siguientes conservan sus propios discos y estados;
+sus cifras de memoria y resultados no describen el candidato B.
 
 La imagen v5 `c412…` conserva ahora evidencia nueva de un segundo inicio y
 cierre P1: 16 comprobaciones de inicio y 22 de cierre, acumulando 18.708 ticks
@@ -16,13 +103,13 @@ de estados, límites de la continuidad sin vídeo, pérdida intermedia y pruebas
 repetidas con binarios nuevos conservables. El siguiente trabajo de juego es
 ampliar P2/acciones/modos; Saturn/MODE físico y persistencia siguen pendientes.
 
-## Punto actual — candidato v5 reconstruido
+## Checkpoint histórico — candidato v5 reconstruido
 
 **A/B/C/START están integrados; el candidato se ha reconstruido después de perder los archivos temporales de su primera ejecución.** El reinicio borró los MCA, BIN y vídeos v5 originales de `run34`–`run48`. Git conserva las fuentes y los informes compactos ya publicados, incluidos los de retención durante CD; esos informes identifican la imagen anterior y no sustituyen sus estados perdidos.
 
 | Identidad del disco v5 | SHA-256 |
 |---|---|
-| BIN reconstruido actual | `c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f` |
+| BIN reconstruido de este checkpoint | `c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f` |
 | BIN de las capturas anteriores, perdido | `0ebd82972df54ebcf48a21f9946a4f4a4dd64d8e031abca29f1c68d5bc743906` |
 
 La comparación de reconstrucción acredita que KERNEL, TRANSFER y PROGRAM son idénticos a los del primer v5; el BIN completo tiene una identidad distinta. El reporte sigue siendo v5/208, KERNEL mide 9.096 bytes y la reserva termina en `06003c84`, con 124 bytes libres. Se mantienen 62 parches, 234 recursos y las fronteras originales. La compatibilidad de los payloads v4 con la opción nueva desactivada está documentada por separado.
@@ -181,11 +268,29 @@ python3 native_cd_r03/original_boot/build_original.py \
 
 Se usa el perfil explícito USA ST-V (`0x4000`, límite de 24 créditos), un slot 0 nuevo, mandos digitales y respaldo volátil. La región de ejecución del emulador se fija aparte. La inyección de botones usa eventos SDL normales; la aceptación por el juego se comprueba en el estado original y no se deduce solo del recibo de eventos.
 
-El mapa v5 termina en `0x06003c84`, a **124 bytes** del límite `0x06003d00`. El helper RTC ocupa 336 bytes y cero BSS; el productor, consumidor y cola de retorno de acciones ocupan 84, 48 y 12 bytes, sin BSS nueva. El servicio de tiempo completo usa el espacio recuperado por el arranque temporal. No cambian los tamaños del estado de entrada, frame ni respaldo. La inicialización temporal y los servicios residentes proceden del mismo enlace, con exportaciones separadas y comprobadas.
+La orden anterior, aplicada a las fuentes B, incluye el controlador por eventos,
+la caché raíz y el diagnóstico visible; no requiere flags nuevos para ellos.
+KERNEL tiene 9.168 bytes inicializados y el residente termina en `0x06003cd8`,
+con **40 bytes libres**. El v5 `c412…` anterior terminaba en `0x06003c84` y
+dejaba 124 bytes. El helper RTC de ese perfil ocupa 336 bytes y cero BSS; el
+productor, consumidor y cola de retorno de acciones ocupan 84, 48 y 12 bytes.
+B no amplía el estado de entrada, frame o respaldo; la caché raíz añade 12 bytes
+propios y el impresor de reset añade 64 bytes de código sin BSS. La inicialización
+temporal y los servicios residentes siguen saliendo del mismo enlace, con
+exportaciones separadas y comprobadas.
 
-El informe v5 mide 208 bytes, con un registro de archivo y su FNV. Mientras no sea terminal, `trap_r0` cuenta ajustes RTC y `trap_r1` conserva los flancos A/B/C/START en formato `0x0f000f00`; una trampa reemplaza esos campos por los registros capturados. La dirección actual del informe es `0x06003088`. Los verificadores resuelven las direcciones y el perfil desde el manifiesto del mismo build; las de los estados antiguos no se trasladan por suposición.
+El informe conserva formato v5 y 208 bytes, con un registro de archivo y su FNV.
+Mientras no sea terminal, `trap_r0` cuenta ajustes RTC y `trap_r1` conserva los
+flancos A/B/C/START en formato `0x0f000f00`; una trampa reemplaza esos campos.
+En B su dirección es `0x060030d0`; en el v5 anterior era `0x06003088`. Los
+verificadores resuelven dirección y perfil desde el manifiesto de cada build.
 
-`--timing-full` exige respaldo nativo y es incompatible con `--timing-begin`. El perfil anterior y la construcción sin las nuevas opciones siguen disponibles y se compararon byte a byte. La aserción del enlazador sigue rechazando combinaciones que excedan el residente. Se necesita un arranque nuevo para probar este mapa; un estado del disco anterior no demuestra su ejecución.
+`--timing-full` exige respaldo nativo y es incompatible con `--timing-begin`.
+Las comparaciones byte a byte con perfiles previos se realizaron antes de los
+cambios B. Omitir un flag en las fuentes actuales no restaura su controlador
+antiguo ni autoriza reanudar sus estados. Para ello se necesita su checkpoint
+exacto. La aserción del enlazador sigue rechazando combinaciones que excedan
+el residente; el mapa B debe probarse desde su propio arranque nuevo.
 
 El adaptador de tablas CAPA/ACCT mantiene una ruta directa distinta. CAPA inicial ocurre antes de la primera muestra de la guarda. ACCT (224 KiB) sigue sin envolver; atravesar esa carga en las ejecuciones observadas no demuestra que todos sus futuros tiempos queden cubiertos. Véase `boot_analysis/rtc_guard/cd_boundary_coverage.json`.
 
@@ -202,7 +307,10 @@ El adaptador de tablas CAPA/ACCT mantiene una ruta directa distinta. CAPA inicia
 
 Los cuatro últimos registros del informe residente forman un anillo; un registro ausente del final no implica que nunca se haya leído. Las capturas de 25 y 50 segundos sobre la misma imagen demuestran progreso de lectura y descartan atribuir la primera captura parcial a un bloqueo.
 
-## Siguiente trabajo
+## Plan histórico anterior a la incidencia de latencia
+
+Se conserva el plan de este checkpoint; las prioridades actuales aparecen al
+principio del documento y deben cerrar la incidencia antes de ampliar cobertura.
 
 1. Conservar el candidato BIN/CUE y el checkpoint de 32 capturas nuevas, incluidos A/B/C durante CD, cierre P1/sesión y regreso visible a la demostración. Probar el mismo BIN en Saturn/MODE físico y registrar el modelo/región y la versión de MODE. Mantener separados los informes antiguos cuyos estados se perdieron.
 2. Verificar P2, continuaciones y sesiones repetidas. Los selectores correspondientes están implementados, pero el cierre acreditado aquí es el primer intervalo P1 y su sesión.

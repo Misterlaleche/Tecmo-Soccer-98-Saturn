@@ -1,0 +1,51 @@
+{
+  "build": "frozen B, normal candidate",
+  "passed": true,
+  "checks": [
+    {
+      "artifact": "build/kernel.elf",
+      "size_matches": true,
+      "sha256_matches": true
+    },
+    {
+      "artifact": "build/kernel.bin",
+      "size_matches": true,
+      "sha256_matches": true
+    },
+    {
+      "artifact": "build/transition.bin",
+      "size_matches": true,
+      "sha256_matches": true
+    },
+    {
+      "artifact": "game.elf",
+      "size_matches": true,
+      "sha256_matches": true
+    },
+    {
+      "artifact": "game.raw",
+      "size_matches": true,
+      "sha256_matches": true
+    },
+    {
+      "artifact": "game.ip.bin",
+      "size_matches": true,
+      "sha256_matches": true
+    },
+    {
+      "artifact": "game.iso",
+      "size_matches": true,
+      "sha256_matches": true
+    },
+    {
+      "artifact": "game.bin",
+      "size_matches": true,
+      "sha256_matches": true
+    },
+    {
+      "artifact": "game.cue",
+      "size_matches": true,
+      "sha256_matches": true
+    }
+  ]
+}

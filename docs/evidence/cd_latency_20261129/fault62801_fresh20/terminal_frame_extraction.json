@@ -1,0 +1,18 @@
+{
+  "command": [
+    "ffmpeg",
+    "-v",
+    "error",
+    "-sseof",
+    "-0.1",
+    "-i",
+    "/tmp/tecmo-user-bug/fault62801_fresh20/capture.mov",
+    "-vf",
+    "scale=640:480:flags=neighbor",
+    "-update",
+    "1",
+    "-y",
+    "/tmp/tecmo-user-bug/fault62801_fresh20/terminal_frame.png"
+  ],
+  "selection": "last decoded frame in final0.1seconds of original fresh movie; no emulator resume"
+}

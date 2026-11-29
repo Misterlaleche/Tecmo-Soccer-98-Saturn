@@ -1,0 +1,43 @@
+{
+  "scope": "Independent read-only source/register-model review; no emulator or physical hardware exercise.",
+  "source_sha256": {
+    "/tmp/tecmo-user-bug-worktree/native_cd_r03/original_boot/backend/twc_cd_hw.c": "17e60ebe2c85a90fc5bfbf12090e4a9379d37bea5fe72a0c6ef7db0bb318e0ef",
+    "/tmp/tecmo-user-bug-worktree/native_cd_r03/original_boot/backend/twc_cd_io.h": "dd92ba40f3c7edca559d06099d5956f98cb0d1084f04fa5bd365112852084edc",
+    "/tmp/tecmo-user-bug-worktree/native_cd_r03/original_boot/backend/test_cd_hw.c": "b4a2520988a5716a845f27268a6059827d822cfba09d9654883e33801da902cf"
+  },
+  "source_unchanged_during_host_run": true,
+  "host_result": "120 checks, 0 failures (register model, not physical hardware)",
+  "review_result": "No blocking ordering defect found in the reviewed CSCT loop. Timing and physical behavior remain runtime gates.",
+  "confirmed": [
+    "CSCT is cleared before GetSectorNumber; a final event during response remains pending for the next loop, while coalesced earlier arrivals are included in the returned count.",
+    "Only exact requested sector count authorizes GET/FIFO; false/discarded CSCT does not imply data ready; too many sectors fail.",
+    "Command/response SR lock is restored on success, rejection and CMOK timeout; sector wait, data-ready wait, FIFO and end wait are outside the lock.",
+    "DRDY cleared before GET and then after observing ready; EHST cleared before DataEnd and waited afterward. Newer Sega function specs explicitly assign EHST completion after DataEnd for GET/GET+DELETE.",
+    "Periodic responses do not replace a command response before it is read, per Sega communication manual; command() consumes CR1..CR4 before restoring interrupts.",
+    "Queries are paced by CD events. Under normal double-speed sector timing this is approximately150 queries/second at most, not an explicit150Hz software timer limiter.",
+    "Both ldc-SR inline assembly blocks now declare memory and T-register clobbers.",
+    "The independently executed120-check model includes all32 requested sectors coalescing during PLAY; the production driver completes using one count query."
+  ],
+  "nonblocking_or_followup": [
+    "The model synthesizes device events from register reads and does not establish a physical response-time bound, command/sec measurement, sector latency or Saturn/MODE compatibility.",
+    "The finite1201-query cap now counts sector events, not video frames; do not retain old timeout-in-seconds descriptions.",
+    "On errors the production caller stops. This review does not establish automatic transfer-abort/retry recovery."
+  ],
+  "primary_sources": [
+    {
+      "url": "https://antime.kapsi.fi/sega/files/ST-162-062094.pdf",
+      "sections": "3.2,3.3,3.4",
+      "supports": "Interrupt exclusion, command rate ceilings, event/periodic-response polling, response update and transfer sequence."
+    },
+    {
+      "url": "https://docs.exodusemulator.com/Archives/SSDDV25/segahtml/prgg/sysg/cdif/hon/p03_10.htm",
+      "sections": "3.1..3.4",
+      "supports": "1997 communication rules and HIRQ semantics, including periodic-response suspension during command/response."
+    },
+    {
+      "url": "https://docs.exodusemulator.com/Archives/SSDDV25/segahtml/prgg/sysg/cdif/hon/p08_17.htm",
+      "sections": "8.2.7",
+      "supports": "GET/GET+DELETE EHST becomes1 after CDC_DataEnd; resolves earlier generic-table ambiguity."
+    }
+  ]
+}

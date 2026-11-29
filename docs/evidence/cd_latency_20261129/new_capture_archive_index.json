@@ -1,0 +1,1480 @@
+{
+  "schema": 1,
+  "kind": "actual top-level new experiment capture inventory; no gameplay reanalysis",
+  "archive_member_relative_root": "/tmp/tecmo-user-bug",
+  "scope": "Only immediate directories under this root with run.json. Nested source repositories, including fault_fixture_src, are excluded. Forced62801 capture is included and explicitly classified as a diagnostic fixture.",
+  "counts": {
+    "capture_directories": 23,
+    "autosave_member_files": 23,
+    "distinct_autosave_sha256s": 23,
+    "manual_mc0_member_files": 4,
+    "distinct_manual_mc0_sha256s": 4,
+    "retained_media_files": 32,
+    "retained_media_by_extension": {
+      "png": 14,
+      "wav": 8,
+      "mp4": 9,
+      "mov": 1
+    },
+    "raw_MOV_intentionally_not_retained": 8,
+    "raw_MOV_retained": 1,
+    "captures_by_disc_classification": {
+      "normal_B": 13,
+      "old_v5": 8,
+      "forced_62801_fixture": 1,
+      "experimental_A": 1
+    },
+    "parent_mappings_by_kind": {
+      "new_capture_in_this_index": 15,
+      "fresh_boot": 5,
+      "separate_preverified_legacy_index": 3
+    },
+    "new_autosave_bytes": 35271271,
+    "manual_mc0_bytes": 7306703,
+    "retained_media_bytes": 266189585
+  },
+  "disc_identities": [
+    {
+      "classification": "normal_B",
+      "receipt_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+      "recorded_path": "/tmp/tecmo-user-bug/build_b/game.bin",
+      "member_relative_path": "build_b/game.bin",
+      "actual_file_present": true,
+      "actual_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+      "actual_matches_receipt": true,
+      "normal_MODE_candidate": true
+    },
+    {
+      "classification": "old_v5",
+      "receipt_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f",
+      "recorded_path": "/tmp/tecmo-recovery-v5/restored/native_cd_r03/original_boot/game.bin",
+      "member_relative_path": null,
+      "actual_file_present": true,
+      "actual_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f",
+      "actual_matches_receipt": true,
+      "normal_MODE_candidate": false
+    },
+    {
+      "classification": "forced_62801_fixture",
+      "receipt_sha256": "acccb3ed8a2e4d972d531aff661389f93de13fa66ba9c9f3146dee8ba866b991",
+      "recorded_path": "/tmp/tecmo-user-bug/fault_fixture_src/native_cd_r03/original_boot/game.bin",
+      "member_relative_path": "fault_fixture_src/native_cd_r03/original_boot/game.bin",
+      "actual_file_present": true,
+      "actual_sha256": "acccb3ed8a2e4d972d531aff661389f93de13fa66ba9c9f3146dee8ba866b991",
+      "actual_matches_receipt": true,
+      "normal_MODE_candidate": false
+    },
+    {
+      "classification": "experimental_A",
+      "receipt_sha256": "11c1122ba48bcf0358f0934b160d6b1f837aec0b588b4732dbd43a7cc341da33",
+      "recorded_path": "/tmp/tecmo-user-bug/build_a/game.bin",
+      "member_relative_path": "build_a/game.bin",
+      "actual_file_present": true,
+      "actual_sha256": "11c1122ba48bcf0358f0934b160d6b1f837aec0b588b4732dbd43a7cc341da33",
+      "actual_matches_receipt": true,
+      "normal_MODE_candidate": false
+    }
+  ],
+  "normal_MODE_identity_boundary": {
+    "normal_B_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+    "forced_fixture_sha256": "acccb3ed8a2e4d972d531aff661389f93de13fa66ba9c9f3146dee8ba866b991",
+    "normal_and_forced_disc_are_distinct": true,
+    "fixture_source_tree_indexed_as_capture": false,
+    "scope": "The frozen normal-B disc actual bytes match its normal capture receipts and differ from the forced fixture. This inventory does not inspect a future packaged archive."
+  },
+  "legacy_separately_preverified": {
+    "member_relative_path": "legacy_archive_sources.json",
+    "sha256": "386ce8525f52997f03d092afac8ae9b9a60610039aba02d02e8d131df1f36ceb",
+    "source_entries": 44,
+    "all_recorded_checks_true": true,
+    "declared_autosaves_from_legacy_receipts": 44,
+    "distinct_declared_legacy_autosave_sha256s": 44,
+    "new_legacy_hash_overlap": 0,
+    "combined_distinct_autosave_sha256s": 67,
+    "scope": "Uses prior root verification and legacy receipt hashes; does not reanalyze historical game or rehash all legacy MCA files."
+  },
+  "runs": [
+    {
+      "directory": "b_a_held_manual",
+      "disc_classification": "normal_B",
+      "executed_disc_sha256s": [
+        "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      ],
+      "receipt": {
+        "member_relative_path": "b_a_held_manual/run.json",
+        "bytes": 7801,
+        "sha256": "ed0860561326c8b4d0d97e3dbc957a69ffdbb184b016af0987f9a32e418ac8e1"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-user-bug/csct_cache_active_video",
+        "source_autosave_sha256": "0fd4b2eab7e55a06eeee9f6a47c6590f130e365800383f9f6faf47609331cfdc",
+        "kind": "new_capture_in_this_index",
+        "matches_source_parent": true,
+        "member_relative_path": "csct_cache_active_video",
+        "actual_source_autosave_match": true
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "b_a_held_manual/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1670681,
+          "sha256": "b96cdcbdf6b1d35a335c22cb324e6e9ff5da98388e418374ecd28b815dade4ac",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/b_a_held_manual/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [
+        {
+          "member_relative_path": "b_a_held_manual/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mc0",
+          "bytes": 1812904,
+          "sha256": "1a9053fa9081ec93915f503618a11bc77336fc81b092c01d31c2bd6eba91bfda",
+          "autosave_receipt_entry": false,
+          "kind": "manual .mc0; separate artifact, no inferred capture success",
+          "copied_source_sha256s": [],
+          "differs_from_any_copied_manual": null
+        }
+      ],
+      "media": [
+        {
+          "member_relative_path": "b_a_held_manual/mid_hold_preview.png",
+          "bytes": 126739,
+          "sha256": "5730060b243b1a72c1eb0c60e31d7f9ac7c632e86c09ca8fa02205c45118b096",
+          "kind": "png",
+          "retained": true,
+          "receipt_field": null
+        }
+      ],
+      "raw_movie": {
+        "requested": false,
+        "raw_MOV_retained": false,
+        "receipt_retained": null,
+        "missing_error": false
+      },
+      "issues": []
+    },
+    {
+      "directory": "b_right_held_manual",
+      "disc_classification": "normal_B",
+      "executed_disc_sha256s": [
+        "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      ],
+      "receipt": {
+        "member_relative_path": "b_right_held_manual/run.json",
+        "bytes": 8379,
+        "sha256": "48de01df23e3bc3a92c0459dccaf819ff2e13ed7b370dbdcd1c0904031274cf9"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-user-bug/b_a_held_manual",
+        "source_autosave_sha256": "b96cdcbdf6b1d35a335c22cb324e6e9ff5da98388e418374ecd28b815dade4ac",
+        "kind": "new_capture_in_this_index",
+        "matches_source_parent": true,
+        "member_relative_path": "b_a_held_manual",
+        "actual_source_autosave_match": true
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "b_right_held_manual/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1672730,
+          "sha256": "6096dfad3bbb9fce94b518e2a13b8e7565eb96040c11667a327303fbde2dcac4",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/b_right_held_manual/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [
+        {
+          "member_relative_path": "b_right_held_manual/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mc0",
+          "bytes": 1818191,
+          "sha256": "b20b301cdf1b451e704614b76b94be04c44641ab1d6a99dcda26ddd4cf42b7b6",
+          "autosave_receipt_entry": false,
+          "kind": "manual .mc0; separate artifact, no inferred capture success",
+          "copied_source_sha256s": [
+            "1a9053fa9081ec93915f503618a11bc77336fc81b092c01d31c2bd6eba91bfda"
+          ],
+          "differs_from_any_copied_manual": true
+        }
+      ],
+      "media": [
+        {
+          "member_relative_path": "b_right_held_manual/mid_hold_preview.png",
+          "bytes": 124617,
+          "sha256": "ad6b7e4b3147e520a49e63c97d903355e2f30522f12dabd15202c8086d25595e",
+          "kind": "png",
+          "retained": true,
+          "receipt_field": null
+        }
+      ],
+      "raw_movie": {
+        "requested": false,
+        "raw_MOV_retained": false,
+        "receipt_retained": null,
+        "missing_error": false
+      },
+      "issues": []
+    },
+    {
+      "directory": "baseline_boot20",
+      "disc_classification": "old_v5",
+      "executed_disc_sha256s": [
+        "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+      ],
+      "receipt": {
+        "member_relative_path": "baseline_boot20/run.json",
+        "bytes": 4720,
+        "sha256": "ec4a67c3f119aaa8b42100b387e8fb04ec541d5e6eafec3056e1cead213eb156"
+      },
+      "exit_code": 0,
+      "resume_requested": null,
+      "resume_verified": null,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "kind": "fresh_boot",
+        "source_run": null,
+        "source_autosave_sha256": null,
+        "matches_source_parent": null
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "baseline_boot20/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "bytes": 686438,
+          "sha256": "5f2188473b41caa4662b275d0ceff771ea59755387e91665828a2ebcc12048e2",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/baseline_boot20/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "baseline_boot20/capture.wav",
+          "bytes": 3971040,
+          "sha256": "549d1963a4f0269d6426c511a5dc693aae60997e120df1227a5e826630703c34",
+          "kind": "wav",
+          "retained": true,
+          "receipt_field": "audio",
+          "matches_receipt_hash": true
+        }
+      ],
+      "raw_movie": {
+        "requested": false,
+        "raw_MOV_retained": false,
+        "receipt_retained": null,
+        "missing_error": false
+      },
+      "issues": []
+    },
+    {
+      "directory": "baseline_boot60",
+      "disc_classification": "old_v5",
+      "executed_disc_sha256s": [
+        "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+      ],
+      "receipt": {
+        "member_relative_path": "baseline_boot60/run.json",
+        "bytes": 4728,
+        "sha256": "50b27d6bd6b884710a8371d4c457ba5ee55936608eac34ba76b2bba78c386f17"
+      },
+      "exit_code": 0,
+      "resume_requested": null,
+      "resume_verified": null,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "kind": "fresh_boot",
+        "source_run": null,
+        "source_autosave_sha256": null,
+        "matches_source_parent": null
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "baseline_boot60/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "bytes": 1290080,
+          "sha256": "d7d9342ac77d85d5c79db355411290bdc1a6bb4f2d1c14c3c2f77097d6df99e6",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/baseline_boot60/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "baseline_boot60/capture.wav",
+          "bytes": 11572656,
+          "sha256": "8b8817134f230f16bfd74b8d3cde1f795ad9b9b778ca17190b34e737cbe47cec",
+          "kind": "wav",
+          "retained": true,
+          "receipt_field": "audio",
+          "matches_receipt_hash": true
+        }
+      ],
+      "raw_movie": {
+        "requested": false,
+        "raw_MOV_retained": false,
+        "receipt_retained": null,
+        "missing_error": false
+      },
+      "issues": []
+    },
+    {
+      "directory": "csct_cache_active_video",
+      "disc_classification": "normal_B",
+      "executed_disc_sha256s": [
+        "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      ],
+      "receipt": {
+        "member_relative_path": "csct_cache_active_video/run.json",
+        "bytes": 4561,
+        "sha256": "dd8449c25857b7fabcb47f2bdb146fee5f7d9bd311a7618956f272de3864a9b7"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-user-bug/csct_cache_post_goal15",
+        "source_autosave_sha256": "7d8e2e297ba8587242368b198951b91bcf0ff385578254cc6d124a362de5f92b",
+        "kind": "new_capture_in_this_index",
+        "matches_source_parent": true,
+        "member_relative_path": "csct_cache_post_goal15",
+        "actual_source_autosave_match": true
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "csct_cache_active_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1675451,
+          "sha256": "0fd4b2eab7e55a06eeee9f6a47c6590f130e365800383f9f6faf47609331cfdc",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/csct_cache_active_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "csct_cache_active_video/capture.mp4",
+          "bytes": 854975,
+          "sha256": "738165f9e7af007f2720fe36bccc5d42a1e159da3f2942fabb13c38774cf1d7e",
+          "kind": "mp4",
+          "retained": true,
+          "receipt_field": "mp4",
+          "matches_receipt_hash": true
+        },
+        {
+          "member_relative_path": "csct_cache_active_video/frame.png",
+          "bytes": 83417,
+          "sha256": "70754b6246f12b45e4d3abe955ccc487c1510acb2055f5acd9d9099c0dfa4b00",
+          "kind": "png",
+          "retained": true,
+          "receipt_field": "frame",
+          "matches_receipt_hash": true
+        }
+      ],
+      "raw_movie": {
+        "requested": true,
+        "raw_MOV_retained": false,
+        "receipt_retained": false,
+        "missing_error": false,
+        "recorded_path": "/tmp/twc_capture_elb9wkt5/capture.mov",
+        "recorded_bytes": 66526597,
+        "recorded_sha256": "aebbc6a056f67193ff963c905bc63a8df85a7eb4235031079c26130d736dae16",
+        "note": "Temporary raw MOV intentionally not retained; compressed MP4/frame are indexed separately. This is not a missing-file error."
+      },
+      "issues": []
+    },
+    {
+      "directory": "csct_cache_boot60",
+      "disc_classification": "normal_B",
+      "executed_disc_sha256s": [
+        "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      ],
+      "receipt": {
+        "member_relative_path": "csct_cache_boot60/run.json",
+        "bytes": 5175,
+        "sha256": "be72daf35119547f09ed9abe79ae4cd8cdea664390ae9f5a3e19636410ad61be"
+      },
+      "exit_code": 0,
+      "resume_requested": null,
+      "resume_verified": null,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "kind": "fresh_boot",
+        "source_run": null,
+        "source_autosave_sha256": null,
+        "matches_source_parent": null
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "csct_cache_boot60/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1551740,
+          "sha256": "b620d092e4a26252d7ac5dceee492907a20a41a7bf98cdd95d9c39dbed745202",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/csct_cache_boot60/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "csct_cache_boot60/capture.wav",
+          "bytes": 11556864,
+          "sha256": "8280a9808838a28df85054e2c167af9f228ab76e96b4f127a0e222b703e19461",
+          "kind": "wav",
+          "retained": true,
+          "receipt_field": "audio",
+          "matches_receipt_hash": true
+        }
+      ],
+      "raw_movie": {
+        "requested": false,
+        "raw_MOV_retained": false,
+        "receipt_retained": null,
+        "missing_error": false
+      },
+      "issues": []
+    },
+    {
+      "directory": "csct_cache_confirm_video",
+      "disc_classification": "normal_B",
+      "executed_disc_sha256s": [
+        "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      ],
+      "receipt": {
+        "member_relative_path": "csct_cache_confirm_video/run.json",
+        "bytes": 5750,
+        "sha256": "403358ecd51e65e6ac8a91bbea68f28afcf72da1ac5c78b85775d4166efdb7e3"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-user-bug/csct_cache_right_video",
+        "source_autosave_sha256": "619736da90a63d78e077c125588d1d4e5486b4c2c806870150886fdf64cee627",
+        "kind": "new_capture_in_this_index",
+        "matches_source_parent": true,
+        "member_relative_path": "csct_cache_right_video",
+        "actual_source_autosave_match": true
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "csct_cache_confirm_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1587556,
+          "sha256": "baa23b117362afb27c8ee5ed667e6e474abf2da3077e9c6607327581c92bf22c",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/csct_cache_confirm_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "csct_cache_confirm_video/capture.mp4",
+          "bytes": 2595075,
+          "sha256": "f9a723c56a3a1905744de6d3da3c3aa97b7cc4c795e6df3d346e71cd381628ad",
+          "kind": "mp4",
+          "retained": true,
+          "receipt_field": "mp4",
+          "matches_receipt_hash": true
+        },
+        {
+          "member_relative_path": "csct_cache_confirm_video/frame.png",
+          "bytes": 993,
+          "sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f",
+          "kind": "png",
+          "retained": true,
+          "receipt_field": "frame",
+          "matches_receipt_hash": true
+        }
+      ],
+      "raw_movie": {
+        "requested": true,
+        "raw_MOV_retained": false,
+        "receipt_retained": false,
+        "missing_error": false,
+        "recorded_path": "/tmp/twc_capture_auqt__br/capture.mov",
+        "recorded_bytes": 30485007,
+        "recorded_sha256": "16ef60c0fa59787577732b9171b2bb0cd50ec8923fad300b08a6bd15d2c420c7",
+        "note": "Temporary raw MOV intentionally not retained; compressed MP4/frame are indexed separately. This is not a missing-file error."
+      },
+      "issues": []
+    },
+    {
+      "directory": "csct_cache_field_video",
+      "disc_classification": "normal_B",
+      "executed_disc_sha256s": [
+        "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      ],
+      "receipt": {
+        "member_relative_path": "csct_cache_field_video/run.json",
+        "bytes": 4549,
+        "sha256": "2131af18d9367a7c31457c7da05e71cf800119584ef71c9a9771d372d1861b97"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-user-bug/csct_cache_match60",
+        "source_autosave_sha256": "40606278fad6e7ab7348c093dd7ade9c38f563da74e61bbaa9b0ef1a59060c84",
+        "kind": "new_capture_in_this_index",
+        "matches_source_parent": true,
+        "member_relative_path": "csct_cache_match60",
+        "actual_source_autosave_match": true
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "csct_cache_field_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1674842,
+          "sha256": "f84803308e7f31bbc28d25eb9d74a3a2836696741c427007dd9852a8571249ec",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/csct_cache_field_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "csct_cache_field_video/capture.mp4",
+          "bytes": 4572568,
+          "sha256": "95a3e2cab8e3fb5d47e014f15877abe2325a421a2501a601f77df14633abc0a6",
+          "kind": "mp4",
+          "retained": true,
+          "receipt_field": "mp4",
+          "matches_receipt_hash": true
+        },
+        {
+          "member_relative_path": "csct_cache_field_video/frame.png",
+          "bytes": 118399,
+          "sha256": "606fd6695c476bccd6d41d3a2c1dd637d1211f7499ad783d739e8468a79fbd99",
+          "kind": "png",
+          "retained": true,
+          "receipt_field": "frame",
+          "matches_receipt_hash": true
+        }
+      ],
+      "raw_movie": {
+        "requested": true,
+        "raw_MOV_retained": false,
+        "receipt_retained": false,
+        "missing_error": false,
+        "recorded_path": "/tmp/twc_capture_nfwd1ml9/capture.mov",
+        "recorded_bytes": 44001056,
+        "recorded_sha256": "64d5607b4c1e7a3c1417c7ffa1281aa2821fd33311ab1b03110ef47de6c43dc1",
+        "note": "Temporary raw MOV intentionally not retained; compressed MP4/frame are indexed separately. This is not a missing-file error."
+      },
+      "issues": []
+    },
+    {
+      "directory": "csct_cache_match35",
+      "disc_classification": "normal_B",
+      "executed_disc_sha256s": [
+        "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      ],
+      "receipt": {
+        "member_relative_path": "csct_cache_match35/run.json",
+        "bytes": 9080,
+        "sha256": "9ced1849f5e9addc51ec1c25eee814cc841d690da4c428b06ccb041ead7eab00"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-user-bug/csct_cache_confirm_video",
+        "source_autosave_sha256": "baa23b117362afb27c8ee5ed667e6e474abf2da3077e9c6607327581c92bf22c",
+        "kind": "new_capture_in_this_index",
+        "matches_source_parent": true,
+        "member_relative_path": "csct_cache_confirm_video",
+        "actual_source_autosave_match": true
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "csct_cache_match35/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1393982,
+          "sha256": "b4f615ebd54a9ded8e4d180fd9d7c4da94cd51df429ef07566eb143a8e38ddee",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/csct_cache_match35/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "csct_cache_match35/capture.wav",
+          "bytes": 6927724,
+          "sha256": "6a53132f19c7c926f5c8117270181e06af5dcecb6c535af47aa56c780d58c6ee",
+          "kind": "wav",
+          "retained": true,
+          "receipt_field": "audio",
+          "matches_receipt_hash": true
+        }
+      ],
+      "raw_movie": {
+        "requested": false,
+        "raw_MOV_retained": false,
+        "receipt_retained": null,
+        "missing_error": false
+      },
+      "issues": []
+    },
+    {
+      "directory": "csct_cache_match60",
+      "disc_classification": "normal_B",
+      "executed_disc_sha256s": [
+        "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      ],
+      "receipt": {
+        "member_relative_path": "csct_cache_match60/run.json",
+        "bytes": 9028,
+        "sha256": "94d2fc12fccf10345188e2053d5984658fd3afb46ecba7709da18d945039a0d4"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-user-bug/csct_cache_match35",
+        "source_autosave_sha256": "b4f615ebd54a9ded8e4d180fd9d7c4da94cd51df429ef07566eb143a8e38ddee",
+        "kind": "new_capture_in_this_index",
+        "matches_source_parent": true,
+        "member_relative_path": "csct_cache_match35",
+        "actual_source_autosave_match": true
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "csct_cache_match60/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1675110,
+          "sha256": "40606278fad6e7ab7348c093dd7ade9c38f563da74e61bbaa9b0ef1a59060c84",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/csct_cache_match60/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "csct_cache_match60/capture.wav",
+          "bytes": 4970664,
+          "sha256": "65399b45c503bd68b5e56efd687d0db280f03a41c3055cf731434ac7ec812450",
+          "kind": "wav",
+          "retained": true,
+          "receipt_field": "audio",
+          "matches_receipt_hash": true
+        }
+      ],
+      "raw_movie": {
+        "requested": false,
+        "raw_MOV_retained": false,
+        "receipt_retained": null,
+        "missing_error": false
+      },
+      "issues": []
+    },
+    {
+      "directory": "csct_cache_post_goal10",
+      "disc_classification": "normal_B",
+      "executed_disc_sha256s": [
+        "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      ],
+      "receipt": {
+        "member_relative_path": "csct_cache_post_goal10/run.json",
+        "bytes": 6699,
+        "sha256": "63374e60db529434ac41f94ff0fee92a6dd66baa1b0fdab86fd0b9542cdfdf76"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-user-bug/csct_cache_field_video",
+        "source_autosave_sha256": "f84803308e7f31bbc28d25eb9d74a3a2836696741c427007dd9852a8571249ec",
+        "kind": "new_capture_in_this_index",
+        "matches_source_parent": true,
+        "member_relative_path": "csct_cache_field_video",
+        "actual_source_autosave_match": true
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "csct_cache_post_goal10/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1666199,
+          "sha256": "de9e106117d00c2fd254f1fb3e5dad978d0670187f92c88d73d445c084d253e5",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/csct_cache_post_goal10/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [],
+      "raw_movie": {
+        "requested": false,
+        "raw_MOV_retained": false,
+        "receipt_retained": null,
+        "missing_error": false
+      },
+      "issues": []
+    },
+    {
+      "directory": "csct_cache_post_goal15",
+      "disc_classification": "normal_B",
+      "executed_disc_sha256s": [
+        "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      ],
+      "receipt": {
+        "member_relative_path": "csct_cache_post_goal15/run.json",
+        "bytes": 6696,
+        "sha256": "287d023c041b94502275d1886f6a1492f114ece7eb85b1a51e5c3ee4edfe4188"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-user-bug/csct_cache_post_goal10",
+        "source_autosave_sha256": "de9e106117d00c2fd254f1fb3e5dad978d0670187f92c88d73d445c084d253e5",
+        "kind": "new_capture_in_this_index",
+        "matches_source_parent": true,
+        "member_relative_path": "csct_cache_post_goal10",
+        "actual_source_autosave_match": true
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "csct_cache_post_goal15/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1675327,
+          "sha256": "7d8e2e297ba8587242368b198951b91bcf0ff385578254cc6d124a362de5f92b",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/csct_cache_post_goal15/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [],
+      "raw_movie": {
+        "requested": false,
+        "raw_MOV_retained": false,
+        "receipt_retained": null,
+        "missing_error": false
+      },
+      "issues": []
+    },
+    {
+      "directory": "csct_cache_right_video",
+      "disc_classification": "normal_B",
+      "executed_disc_sha256s": [
+        "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      ],
+      "receipt": {
+        "member_relative_path": "csct_cache_right_video/run.json",
+        "bytes": 5731,
+        "sha256": "16066767176a3a80556b73d2aeeb55ac3a5c86873064b683286d250e51f4726c"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-user-bug/csct_cache_selector21",
+        "source_autosave_sha256": "232c21ced48d75e7c1fbe2090f4d23ae56b83483d62f55c7bfbaef4649cee3a7",
+        "kind": "new_capture_in_this_index",
+        "matches_source_parent": true,
+        "member_relative_path": "csct_cache_selector21",
+        "actual_source_autosave_match": true
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "csct_cache_right_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1586832,
+          "sha256": "619736da90a63d78e077c125588d1d4e5486b4c2c806870150886fdf64cee627",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/csct_cache_right_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "csct_cache_right_video/capture.mp4",
+          "bytes": 2053706,
+          "sha256": "a815b4a3f780d13f28f5a40814dee7734fdb92aefe0743a27cda76b50e517681",
+          "kind": "mp4",
+          "retained": true,
+          "receipt_field": "mp4",
+          "matches_receipt_hash": true
+        },
+        {
+          "member_relative_path": "csct_cache_right_video/frame.png",
+          "bytes": 33428,
+          "sha256": "9b8d35c603fc7e5f5e6b0729297e62cc086669db5cb12c3d9231835b5df48985",
+          "kind": "png",
+          "retained": true,
+          "receipt_field": "frame",
+          "matches_receipt_hash": true
+        }
+      ],
+      "raw_movie": {
+        "requested": true,
+        "raw_MOV_retained": false,
+        "receipt_retained": false,
+        "missing_error": false,
+        "recorded_path": "/tmp/twc_capture_rwa41dvd/capture.mov",
+        "recorded_bytes": 34565409,
+        "recorded_sha256": "44cd642504cca5a64e1909cb8a319fef72f77523b74f9f43692acacce252ae65",
+        "note": "Temporary raw MOV intentionally not retained; compressed MP4/frame are indexed separately. This is not a missing-file error."
+      },
+      "issues": []
+    },
+    {
+      "directory": "csct_cache_selector21",
+      "disc_classification": "normal_B",
+      "executed_disc_sha256s": [
+        "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      ],
+      "receipt": {
+        "member_relative_path": "csct_cache_selector21/run.json",
+        "bytes": 10254,
+        "sha256": "6b8ce28de84fd85c04521eb543ff79b586f04c9d5d199bdf7541c2195b2e1954"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-user-bug/csct_cache_boot60",
+        "source_autosave_sha256": "b620d092e4a26252d7ac5dceee492907a20a41a7bf98cdd95d9c39dbed745202",
+        "kind": "new_capture_in_this_index",
+        "matches_source_parent": true,
+        "member_relative_path": "csct_cache_boot60",
+        "actual_source_autosave_match": true
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "csct_cache_selector21/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1602157,
+          "sha256": "232c21ced48d75e7c1fbe2090f4d23ae56b83483d62f55c7bfbaef4649cee3a7",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/csct_cache_selector21/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "csct_cache_selector21/capture.wav",
+          "bytes": 4105452,
+          "sha256": "9d41836305be21a23bbf68d57b6c7bb5b897ab6656dcc140e45e3bccc2b18bea",
+          "kind": "wav",
+          "retained": true,
+          "receipt_field": "audio",
+          "matches_receipt_hash": true
+        }
+      ],
+      "raw_movie": {
+        "requested": false,
+        "raw_MOV_retained": false,
+        "receipt_retained": null,
+        "missing_error": false
+      },
+      "issues": []
+    },
+    {
+      "directory": "csct_cache_start",
+      "disc_classification": "normal_B",
+      "executed_disc_sha256s": [
+        "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      ],
+      "receipt": {
+        "member_relative_path": "csct_cache_start/run.json",
+        "bytes": 10193,
+        "sha256": "decba75a3bc0adb4d09a84bd6b7a66bb9a58d6c9b6eb9c4717691e4afa33ac1d"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-user-bug/csct_cache_boot60",
+        "source_autosave_sha256": "b620d092e4a26252d7ac5dceee492907a20a41a7bf98cdd95d9c39dbed745202",
+        "kind": "new_capture_in_this_index",
+        "matches_source_parent": true,
+        "member_relative_path": "csct_cache_boot60",
+        "actual_source_autosave_match": true
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "csct_cache_start/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1601314,
+          "sha256": "7514b328f3d714225877daf37c478c5d09b70ba73ffe839412980e57057f4d2c",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/csct_cache_start/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "csct_cache_start/capture.wav",
+          "bytes": 6948332,
+          "sha256": "f918c02d15de988fda63e2ddd558324765156d34333d497e07ae2a384e51e86e",
+          "kind": "wav",
+          "retained": true,
+          "receipt_field": "audio",
+          "matches_receipt_hash": true
+        }
+      ],
+      "raw_movie": {
+        "requested": false,
+        "raw_MOV_retained": false,
+        "receipt_retained": null,
+        "missing_error": false
+      },
+      "issues": []
+    },
+    {
+      "directory": "fault62801_fresh20",
+      "disc_classification": "forced_62801_fixture",
+      "executed_disc_sha256s": [
+        "acccb3ed8a2e4d972d531aff661389f93de13fa66ba9c9f3146dee8ba866b991"
+      ],
+      "receipt": {
+        "member_relative_path": "fault62801_fresh20/run.json",
+        "bytes": 3805,
+        "sha256": "51fecceb26079f479bdbdce3d188dc786cce740b25ab0ce78b656995fccbb2b0"
+      },
+      "exit_code": 0,
+      "resume_requested": null,
+      "resume_verified": null,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "kind": "fresh_boot",
+        "source_run": null,
+        "source_autosave_sha256": null,
+        "matches_source_parent": null
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "fault62801_fresh20/emulator_state/mcs/game.9b40577f0323e5e02aab83746e55bde7.mca",
+          "bytes": 666633,
+          "sha256": "906db931679b7de0ad144834472bdb299276d22054bdc23fe6e669c693ebd3b3",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/fault62801_fresh20/emulator_state/mcs/game.9b40577f0323e5e02aab83746e55bde7.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "fault62801_fresh20/capture.mov",
+          "bytes": 186637375,
+          "sha256": "94195bcb3cd6cdab9393477d9266498f598239adf2c878fabac9722506a6513c",
+          "kind": "mov",
+          "retained": true,
+          "receipt_field": "source_movie",
+          "matches_receipt_hash": true
+        },
+        {
+          "member_relative_path": "fault62801_fresh20/capture.mp4",
+          "bytes": 3081664,
+          "sha256": "e584d15d40af198fa2edab7e10b934403a7785a412955e0bc55436265abb5a9b",
+          "kind": "mp4",
+          "retained": true,
+          "receipt_field": "mp4",
+          "matches_receipt_hash": true
+        },
+        {
+          "member_relative_path": "fault62801_fresh20/frame.png",
+          "bytes": 14186,
+          "sha256": "17c2be75bd6cf048ae7353d4a91eb245883324f70ac850285ed1638c684f7d37",
+          "kind": "png",
+          "retained": true,
+          "receipt_field": "frame",
+          "matches_receipt_hash": true
+        },
+        {
+          "member_relative_path": "fault62801_fresh20/terminal_frame.png",
+          "bytes": 14277,
+          "sha256": "cf20ccf2a7fe7713adb99e247af47359007e73359fed304ec944bc24388effd9",
+          "kind": "png",
+          "retained": true,
+          "receipt_field": null
+        }
+      ],
+      "raw_movie": {
+        "requested": true,
+        "raw_MOV_retained": true,
+        "receipt_retained": true,
+        "missing_error": false,
+        "recorded_path": null,
+        "recorded_bytes": 186637375,
+        "recorded_sha256": "94195bcb3cd6cdab9393477d9266498f598239adf2c878fabac9722506a6513c"
+      },
+      "issues": []
+    },
+    {
+      "directory": "pace_poll_boot60",
+      "disc_classification": "experimental_A",
+      "executed_disc_sha256s": [
+        "11c1122ba48bcf0358f0934b160d6b1f837aec0b588b4732dbd43a7cc341da33"
+      ],
+      "receipt": {
+        "member_relative_path": "pace_poll_boot60/run.json",
+        "bytes": 5170,
+        "sha256": "a4b38d92ccb4dbab4deb91236cf109e811b94a99f195a6be604731e68d1cc457"
+      },
+      "exit_code": 0,
+      "resume_requested": null,
+      "resume_verified": null,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "kind": "fresh_boot",
+        "source_run": null,
+        "source_autosave_sha256": null,
+        "matches_source_parent": null
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "pace_poll_boot60/emulator_state/mcs/game.038ecdc891f487069856cd68f72506e7.mca",
+          "bytes": 1537992,
+          "sha256": "896222bf52eff8cc281729e8ade82d8069643cb380e49150b6dda142565a7f39",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/pace_poll_boot60/emulator_state/mcs/game.038ecdc891f487069856cd68f72506e7.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "pace_poll_boot60/capture.wav",
+          "bytes": 11989460,
+          "sha256": "6490055238acd0b531abf23f806038aeb897481fd6b5ee91680dac46434ca51d",
+          "kind": "wav",
+          "retained": true,
+          "receipt_field": "audio",
+          "matches_receipt_hash": true
+        }
+      ],
+      "raw_movie": {
+        "requested": false,
+        "raw_MOV_retained": false,
+        "receipt_retained": null,
+        "missing_error": false
+      },
+      "issues": []
+    },
+    {
+      "directory": "v5_a_held_manual",
+      "disc_classification": "old_v5",
+      "executed_disc_sha256s": [
+        "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+      ],
+      "receipt": {
+        "member_relative_path": "v5_a_held_manual/run.json",
+        "bytes": 7592,
+        "sha256": "720e5256e8f4f1acde61dda85dccad2d610c2455f78f9c19235db2466fa0aeae"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-recovery-v5/restored/local_runs/action_v5/rebuilt/run42_match_video",
+        "source_autosave_sha256": "4141630c5cd090744c41254cf65e63d2cb25007d50332021dbaf3cb407ab3f6f",
+        "kind": "separate_preverified_legacy_index",
+        "matches_source_parent": true,
+        "legacy_index_entry": 21,
+        "legacy_state_path": "/tmp/tecmo-recovery-v5/restored/local_runs/action_v5/rebuilt/run42_match_video/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+        "legacy_checks": {
+          "receipt_exists": true,
+          "state_exists": true,
+          "receipt_hash": true,
+          "state_hash": true
+        }
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "v5_a_held_manual/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "bytes": 1685284,
+          "sha256": "e727053ac63e5358d4f0a32a4ffd77d020e24123fd2f7bc5210f5794001a6808",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/v5_a_held_manual/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [
+        {
+          "member_relative_path": "v5_a_held_manual/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mc0",
+          "bytes": 1835905,
+          "sha256": "06ed36532d2763d1b5296a0b9274929b9a5f8b7a5b64fde80f16b3634f86431e",
+          "autosave_receipt_entry": false,
+          "kind": "manual .mc0; separate artifact, no inferred capture success",
+          "copied_source_sha256s": [],
+          "differs_from_any_copied_manual": null
+        }
+      ],
+      "media": [
+        {
+          "member_relative_path": "v5_a_held_manual/mid_hold_preview.png",
+          "bytes": 126677,
+          "sha256": "37c313b704a45cf66296e79ade7f87a8bda9a79aac53211c0f9eb424f71af5ca",
+          "kind": "png",
+          "retained": true,
+          "receipt_field": null
+        }
+      ],
+      "raw_movie": {
+        "requested": false,
+        "raw_MOV_retained": false,
+        "receipt_retained": null,
+        "missing_error": false
+      },
+      "issues": []
+    },
+    {
+      "directory": "v5_left_prep_control",
+      "disc_classification": "old_v5",
+      "executed_disc_sha256s": [
+        "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+      ],
+      "receipt": {
+        "member_relative_path": "v5_left_prep_control/run.json",
+        "bytes": 5290,
+        "sha256": "65cad8098a00617d537b19d5616c5c2f811a7ac98d0ac39617dd0ebd1d09b461"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-user-bug/v5_right_video_control_finish",
+        "source_autosave_sha256": "c3a5a6951647b44443a498760f12e0e8d2d7e4af3683ba9167cf620e0368c4ad",
+        "kind": "new_capture_in_this_index",
+        "matches_source_parent": true,
+        "member_relative_path": "v5_right_video_control_finish",
+        "actual_source_autosave_match": true
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "v5_left_prep_control/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "bytes": 1669836,
+          "sha256": "9fac7fc1ff1cbbd5be56dd5f8aea9888b1909f8f33b667cea12bedcfd0fccbbb",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/v5_left_prep_control/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "v5_left_prep_control/capture.mp4",
+          "bytes": 1059257,
+          "sha256": "76094906e132c6f93ee41de9dae439a5aeee23896b799fba2b439565a74a0255",
+          "kind": "mp4",
+          "retained": true,
+          "receipt_field": "mp4",
+          "matches_receipt_hash": true
+        },
+        {
+          "member_relative_path": "v5_left_prep_control/frame.png",
+          "bytes": 33384,
+          "sha256": "556ffc05bdbdc29f75c9d7332ea328820790f6d95554335b84f4681dd9cbdf21",
+          "kind": "png",
+          "retained": true,
+          "receipt_field": "frame",
+          "matches_receipt_hash": true
+        }
+      ],
+      "raw_movie": {
+        "requested": true,
+        "raw_MOV_retained": false,
+        "receipt_retained": false,
+        "missing_error": false,
+        "recorded_path": "/tmp/twc_capture_p4kbeh8z/capture.mov",
+        "recorded_bytes": 32942789,
+        "recorded_sha256": "32f772b434f00114c828f77ec6a1d66869b18520124284ae89919eaa3c6d66fe",
+        "note": "Temporary raw MOV intentionally not retained; compressed MP4/frame are indexed separately. This is not a missing-file error."
+      },
+      "issues": []
+    },
+    {
+      "directory": "v5_right_held_manual",
+      "disc_classification": "old_v5",
+      "executed_disc_sha256s": [
+        "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+      ],
+      "receipt": {
+        "member_relative_path": "v5_right_held_manual/run.json",
+        "bytes": 7635,
+        "sha256": "9aaf8de4af52197d13f28b85f98d628d3ecaadf978175a387dc542da9a0bd635"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-recovery-v5/restored/local_runs/action_v5/rebuilt/run42_match_video",
+        "source_autosave_sha256": "4141630c5cd090744c41254cf65e63d2cb25007d50332021dbaf3cb407ab3f6f",
+        "kind": "separate_preverified_legacy_index",
+        "matches_source_parent": true,
+        "legacy_index_entry": 21,
+        "legacy_state_path": "/tmp/tecmo-recovery-v5/restored/local_runs/action_v5/rebuilt/run42_match_video/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+        "legacy_checks": {
+          "receipt_exists": true,
+          "state_exists": true,
+          "receipt_hash": true,
+          "state_hash": true
+        }
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "v5_right_held_manual/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "bytes": 1685349,
+          "sha256": "af813b1ebb7f2bd10a52ba80450ee7ed5468fcf4e12332c56264f867e10f55e7",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/v5_right_held_manual/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [
+        {
+          "member_relative_path": "v5_right_held_manual/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mc0",
+          "bytes": 1839703,
+          "sha256": "77ace4234883b07caa6aecf84f044b04a57486f9a167d66bd093885b3485593f",
+          "autosave_receipt_entry": false,
+          "kind": "manual .mc0; separate artifact, no inferred capture success",
+          "copied_source_sha256s": [],
+          "differs_from_any_copied_manual": null
+        }
+      ],
+      "media": [
+        {
+          "member_relative_path": "v5_right_held_manual/mid_hold_preview.png",
+          "bytes": 124817,
+          "sha256": "188adff411019cf4f6d3744b41875db24fc57f2fbbcee6228066d7253866075a",
+          "kind": "png",
+          "retained": true,
+          "receipt_field": null
+        }
+      ],
+      "raw_movie": {
+        "requested": false,
+        "raw_MOV_retained": false,
+        "receipt_retained": null,
+        "missing_error": false
+      },
+      "issues": []
+    },
+    {
+      "directory": "v5_right_single_file_control",
+      "disc_classification": "old_v5",
+      "executed_disc_sha256s": [
+        "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+      ],
+      "receipt": {
+        "member_relative_path": "v5_right_single_file_control/run.json",
+        "bytes": 5354,
+        "sha256": "4a57c9dbaac62ed96116a71567c764f5157e3546456f66f864468f6db3057dd1"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-user-bug/v5_left_prep_control",
+        "source_autosave_sha256": "9fac7fc1ff1cbbd5be56dd5f8aea9888b1909f8f33b667cea12bedcfd0fccbbb",
+        "kind": "new_capture_in_this_index",
+        "matches_source_parent": true,
+        "member_relative_path": "v5_left_prep_control",
+        "actual_source_autosave_match": true
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "v5_right_single_file_control/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "bytes": 1671511,
+          "sha256": "8b38e930aa7b040447aae43fffcdae91f8237a43b1e64cf17e9a2b63e24bccc6",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/v5_right_single_file_control/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "v5_right_single_file_control/capture.mp4",
+          "bytes": 1229139,
+          "sha256": "38137363c32a9d8bc77f4511fd996142b672fbcd813c93c5626684fbffce366c",
+          "kind": "mp4",
+          "retained": true,
+          "receipt_field": "mp4",
+          "matches_receipt_hash": true
+        },
+        {
+          "member_relative_path": "v5_right_single_file_control/frame.png",
+          "bytes": 33903,
+          "sha256": "811d7aae2449a1e0aec4424a14305589e50757e8582af5e64228c1877daf3f4c",
+          "kind": "png",
+          "retained": true,
+          "receipt_field": "frame",
+          "matches_receipt_hash": true
+        }
+      ],
+      "raw_movie": {
+        "requested": true,
+        "raw_MOV_retained": false,
+        "receipt_retained": false,
+        "missing_error": false,
+        "recorded_path": "/tmp/twc_capture_85n0ryv0/capture.mov",
+        "recorded_bytes": 34669588,
+        "recorded_sha256": "bcb3e5ff423738d56c4ee2427e9ce03dcbf5f3acaf3c5d6828f4188d9d65869f",
+        "note": "Temporary raw MOV intentionally not retained; compressed MP4/frame are indexed separately. This is not a missing-file error."
+      },
+      "issues": []
+    },
+    {
+      "directory": "v5_right_video_control",
+      "disc_classification": "old_v5",
+      "executed_disc_sha256s": [
+        "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+      ],
+      "receipt": {
+        "member_relative_path": "v5_right_video_control/run.json",
+        "bytes": 5328,
+        "sha256": "ead85afec47743f3c8571a3c3b3a1df40a7f0f2b9fc1e1e3bbb443677ad9f3a6"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-recovery-v5/restored/local_runs/action_v5/rebuilt/run34_menu",
+        "source_autosave_sha256": "8fea3103ec2806f5662c877e928f3948dafd8f1c651ea4a5b857de42535dfeec",
+        "kind": "separate_preverified_legacy_index",
+        "matches_source_parent": true,
+        "legacy_index_entry": 12,
+        "legacy_state_path": "/tmp/tecmo-recovery-v5/restored/local_runs/action_v5/rebuilt/run34_menu/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+        "legacy_checks": {
+          "receipt_exists": true,
+          "state_exists": true,
+          "receipt_hash": true,
+          "state_hash": true
+        }
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "v5_right_video_control/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "bytes": 1674262,
+          "sha256": "81baff8e943cac68b0ef7c8a71d83e04e87ca8270607b416245fe5bb2e97de9c",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/v5_right_video_control/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "v5_right_video_control/capture.mp4",
+          "bytes": 320036,
+          "sha256": "b11c3070b29d6c7dd88dcf06265e4c20f767a7e8553ff087897b4924239b7e84",
+          "kind": "mp4",
+          "retained": true,
+          "receipt_field": "mp4",
+          "matches_receipt_hash": true
+        },
+        {
+          "member_relative_path": "v5_right_video_control/frame.png",
+          "bytes": 32232,
+          "sha256": "f0aedc2cbd89647d0bb8c72a9c416fd4b851893e0f6318cf69d6b0dc508693cb",
+          "kind": "png",
+          "retained": true,
+          "receipt_field": "frame",
+          "matches_receipt_hash": true
+        }
+      ],
+      "raw_movie": {
+        "requested": true,
+        "raw_MOV_retained": false,
+        "receipt_retained": false,
+        "missing_error": false,
+        "recorded_path": "/tmp/twc_capture_r40nyqe1/capture.mov",
+        "recorded_bytes": 33328577,
+        "recorded_sha256": "6a5b3ca3efd311deaa078e66e244af9683b69d5ebe162206486036f8503b03a1",
+        "note": "Temporary raw MOV intentionally not retained; compressed MP4/frame are indexed separately. This is not a missing-file error."
+      },
+      "issues": []
+    },
+    {
+      "directory": "v5_right_video_control_finish",
+      "disc_classification": "old_v5",
+      "executed_disc_sha256s": [
+        "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+      ],
+      "receipt": {
+        "member_relative_path": "v5_right_video_control_finish/run.json",
+        "bytes": 4169,
+        "sha256": "0482583f3c09dfd3172e3134d96c3452787b438f968e0c12bab00220e08f70da"
+      },
+      "exit_code": 0,
+      "resume_requested": true,
+      "resume_verified": true,
+      "inputs_unchanged_during_run": true,
+      "parent": {
+        "source_run": "/tmp/tecmo-user-bug/v5_right_video_control",
+        "source_autosave_sha256": "81baff8e943cac68b0ef7c8a71d83e04e87ca8270607b416245fe5bb2e97de9c",
+        "kind": "new_capture_in_this_index",
+        "matches_source_parent": true,
+        "member_relative_path": "v5_right_video_control",
+        "actual_source_autosave_match": true
+      },
+      "autosaves": [
+        {
+          "member_relative_path": "v5_right_video_control_finish/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "bytes": 1669965,
+          "sha256": "c3a5a6951647b44443a498760f12e0e8d2d7e4af3683ba9167cf620e0368c4ad",
+          "receipt_match": true,
+          "receipt_path": "/tmp/tecmo-user-bug/v5_right_video_control_finish/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "receipt_bytes_match": true
+        }
+      ],
+      "manual_mc0": [],
+      "media": [
+        {
+          "member_relative_path": "v5_right_video_control_finish/capture.mp4",
+          "bytes": 843073,
+          "sha256": "b68ce25d4d12add54a5e7be6475d2736982146ed01bfbf572cc61c4b0a22808d",
+          "kind": "mp4",
+          "retained": true,
+          "receipt_field": "mp4",
+          "matches_receipt_hash": true
+        },
+        {
+          "member_relative_path": "v5_right_video_control_finish/frame.png",
+          "bytes": 33456,
+          "sha256": "e4b3b6ca4e92bc84d8e9d6a1017ae55b8b85b1f6e2288c78cd774f6e67c848e0",
+          "kind": "png",
+          "retained": true,
+          "receipt_field": "frame",
+          "matches_receipt_hash": true
+        }
+      ],
+      "raw_movie": {
+        "requested": true,
+        "raw_MOV_retained": false,
+        "receipt_retained": false,
+        "missing_error": false,
+        "recorded_path": "/tmp/twc_capture_nelsandq/capture.mov",
+        "recorded_bytes": 19739545,
+        "recorded_sha256": "037f1b19553ecb49d2af6217e637a4cb8ac1d81ddb0956726a2073c1774c1649",
+        "note": "Temporary raw MOV intentionally not retained; compressed MP4/frame are indexed separately. This is not a missing-file error."
+      },
+      "issues": []
+    }
+  ],
+  "all_actual_autosaves_match_receipts": true,
+  "all_source_parent_mappings_verified": true,
+  "issues": [],
+  "original_receipts_unchanged": true
+}

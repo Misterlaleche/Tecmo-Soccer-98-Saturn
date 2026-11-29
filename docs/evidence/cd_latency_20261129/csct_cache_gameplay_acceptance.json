@@ -1,0 +1,1617 @@
+{
+  "schema": 1,
+  "kind": "captured frozen-B original gameplay input acceptance",
+  "checks": {
+    "all actual captured state identities match this experiment": true,
+    "all captures executed the exact frozen B disc": true,
+    "goal progression uses direct verified resumes without injected keys": true,
+    "original goal/cinematic chain and suspended gameplay tasks are observed": true,
+    "goal gate and cinematic instruction spans remain original": true,
+    "human kickoff actor restored while temporary selection gate is still zero": true,
+    "A: exact autosave resume and all source files remain unchanged": true,
+    "A: diagnostic save binding preserves all pad and other command bindings": true,
+    "A: exact four events completed and all keys released": true,
+    "A: new manual snapshot lies inside continuous frame/main interval": true,
+    "A: held input reaches all native and original layers then releases": true,
+    "A: no CD work or recorded errors in the active interval": true,
+    "A: manual save is newly generated or overwrote a different copied manual": true,
+    "Right: exact autosave resume and all source files remain unchanged": true,
+    "Right: diagnostic save binding preserves all pad and other command bindings": true,
+    "Right: exact four events completed and all keys released": true,
+    "Right: new manual snapshot lies inside continuous frame/main interval": true,
+    "Right: held input reaches all native and original layers then releases": true,
+    "Right: no CD work or recorded errors in the active interval": true,
+    "Right: manual save is newly generated or overwrote a different copied manual": true,
+    "A: human kickoff action caller observed before its natural timeout": true,
+    "A: exact original wait/action instruction spans match": true,
+    "A: released state returned to active human play and timer progressed": true,
+    "Right: same human actor with possession consumes direct direction branch": true,
+    "Right: exact original direction consumer and table spans match": true
+  },
+  "all_checks_pass": true,
+  "build": {
+    "directory": "/tmp/tecmo-user-bug/build_b",
+    "manifest_sha256": "8a97c477da2f3b3fd38a857851e7eb316780eb3a80d8220c0f56eb3f9e4ed7d5",
+    "elf_path": "/tmp/tecmo-user-bug/build_b/build/kernel.elf",
+    "elf_sha256": "0f5bdf5b3611106e3a5a4fe4dd2078ad97673d614c77d398557216174be3bd29",
+    "kernel_sha256": "1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c",
+    "kernel_bytes": 9168,
+    "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+    "resolved_symbols": {
+      "_twc_native_frame_state": {
+        "address": 100676552,
+        "bytes": 48
+      },
+      "_twc_native_input_state": {
+        "address": 100676600,
+        "bytes": 88
+      },
+      "_twc_kernel_report": {
+        "address": 100675792,
+        "bytes": 208
+      },
+      "_twc_cd_status": {
+        "address": 100678748,
+        "bytes": 56
+      },
+      "_twc_jamma_mmio_shadow": {
+        "address": 100678860,
+        "bytes": 12
+      },
+      "_twc_stv_window": {
+        "address": 100678912,
+        "bytes": 0
+      }
+    }
+  },
+  "disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+  "states": {
+    "csct_cache_match60": {
+      "state": "/tmp/tecmo-user-bug/csct_cache_match60/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+      "actual_mca_sha256": "40606278fad6e7ab7348c093dd7ade9c38f563da74e61bbaa9b0ef1a59060c84",
+      "state_kind": "autosave_no_preview",
+      "receipt": {
+        "present": true,
+        "exit_code": 0,
+        "resume_requested": true,
+        "resume_verified": true,
+        "source_autosave_sha256": "b4f615ebd54a9ded8e4d180fd9d7c4da94cd51df429ef07566eb143a8e38ddee",
+        "inputs_unchanged_during_run": true,
+        "requested_seconds": 25.0,
+        "wall_seconds": 25.322,
+        "sha256": "94d2fc12fccf10345188e2053d5984658fd3afb46ecba7709da18d945039a0d4",
+        "state_hash_in_receipt": true,
+        "input_injection_validated": null,
+        "executed_disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      },
+      "events": {
+        "present": false
+      },
+      "master": {
+        "pc": 101051876,
+        "pc_hex": "0x0605ede4",
+        "native_symbol": null
+      },
+      "native_frames": 8547,
+      "native_samples": 8547,
+      "native_busy": 0,
+      "game": {
+        "held": [
+          0,
+          0
+        ],
+        "pressed": [
+          0,
+          0
+        ],
+        "previous_pressed": [
+          0,
+          0
+        ],
+        "repeat": [
+          0,
+          0
+        ],
+        "main_iterations": 3574,
+        "input_ring_index": 14,
+        "input_player_count": 2,
+        "input_player_map_bytes": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "active_task_word": 2424832,
+        "active_task_index": 37,
+        "selected_players": 1,
+        "teams": [
+          1,
+          15
+        ],
+        "match_timer": 79,
+        "selector_countdown": 79,
+        "selector_subcounter": 0,
+        "p1_port_assignment": 0,
+        "selection_gate": 0,
+        "camera_heading": 0,
+        "possession_word": 20
+      },
+      "actor_p1": {
+        "index": 2,
+        "available": true,
+        "address": 101150888,
+        "flags": 32768,
+        "human_flag": false,
+        "port": 0,
+        "state_byte2": 0,
+        "state_byte4": 0,
+        "heading08": 9649,
+        "heading0a": 9649,
+        "requested_heading94": 55365,
+        "coordinate_fields_14_18_1c": [
+          -73425702,
+          17363613,
+          0
+        ],
+        "task": {
+          "index": 16,
+          "address": 101155128,
+          "packed_status_count": 4194305,
+          "saved_sp": 101466000,
+          "entry": 100764672,
+          "stack_low": 101465088,
+          "frame_available": true,
+          "frame": {
+            "pr": 100786712,
+            "r14": 100765824,
+            "r13": 100685364,
+            "r12": 101150888,
+            "r11": 0,
+            "r10": 100809220,
+            "r9": 101150530,
+            "r8": 101150530
+          }
+        }
+      },
+      "score_words7655a_7655c": [
+        0,
+        1
+      ],
+      "human_actor_indices": [],
+      "phase": 5,
+      "error": 0,
+      "completed_reads": 65,
+      "cd_commands": 5378
+    },
+    "csct_cache_field_video": {
+      "state": "/tmp/tecmo-user-bug/csct_cache_field_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+      "actual_mca_sha256": "f84803308e7f31bbc28d25eb9d74a3a2836696741c427007dd9852a8571249ec",
+      "state_kind": "autosave_no_preview",
+      "receipt": {
+        "present": true,
+        "exit_code": 0,
+        "resume_requested": true,
+        "resume_verified": true,
+        "source_autosave_sha256": "40606278fad6e7ab7348c093dd7ade9c38f563da74e61bbaa9b0ef1a59060c84",
+        "inputs_unchanged_during_run": true,
+        "requested_seconds": null,
+        "wall_seconds": 2.215,
+        "sha256": "2131af18d9367a7c31457c7da05e71cf800119584ef71c9a9771d372d1861b97",
+        "state_hash_in_receipt": true,
+        "input_injection_validated": null,
+        "executed_disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      },
+      "events": {
+        "present": false
+      },
+      "master": {
+        "pc": 101051878,
+        "pc_hex": "0x0605ede6",
+        "native_symbol": null
+      },
+      "native_frames": 8627,
+      "native_samples": 8627,
+      "native_busy": 0,
+      "game": {
+        "held": [
+          0,
+          0
+        ],
+        "pressed": [
+          0,
+          0
+        ],
+        "previous_pressed": [
+          0,
+          0
+        ],
+        "repeat": [
+          0,
+          0
+        ],
+        "main_iterations": 3654,
+        "input_ring_index": 14,
+        "input_player_count": 2,
+        "input_player_map_bytes": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "active_task_word": 2424832,
+        "active_task_index": 37,
+        "selected_players": 1,
+        "teams": [
+          1,
+          15
+        ],
+        "match_timer": 79,
+        "selector_countdown": 79,
+        "selector_subcounter": 0,
+        "p1_port_assignment": 0,
+        "selection_gate": 0,
+        "camera_heading": 0,
+        "possession_word": 20
+      },
+      "actor_p1": {
+        "index": 2,
+        "available": true,
+        "address": 101150888,
+        "flags": 32768,
+        "human_flag": false,
+        "port": 0,
+        "state_byte2": 0,
+        "state_byte4": 0,
+        "heading08": 9649,
+        "heading0a": 9649,
+        "requested_heading94": 55365,
+        "coordinate_fields_14_18_1c": [
+          -69238662,
+          14208253,
+          0
+        ],
+        "task": {
+          "index": 16,
+          "address": 101155128,
+          "packed_status_count": 4194305,
+          "saved_sp": 101466000,
+          "entry": 100764672,
+          "stack_low": 101465088,
+          "frame_available": true,
+          "frame": {
+            "pr": 100786712,
+            "r14": 100765824,
+            "r13": 100685364,
+            "r12": 101150888,
+            "r11": 0,
+            "r10": 100809220,
+            "r9": 101150530,
+            "r8": 101150530
+          }
+        }
+      },
+      "score_words7655a_7655c": [
+        0,
+        1
+      ],
+      "human_actor_indices": [],
+      "phase": 5,
+      "error": 0,
+      "completed_reads": 65,
+      "cd_commands": 5378
+    },
+    "csct_cache_post_goal10": {
+      "state": "/tmp/tecmo-user-bug/csct_cache_post_goal10/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+      "actual_mca_sha256": "de9e106117d00c2fd254f1fb3e5dad978d0670187f92c88d73d445c084d253e5",
+      "state_kind": "autosave_no_preview",
+      "receipt": {
+        "present": true,
+        "exit_code": 0,
+        "resume_requested": true,
+        "resume_verified": true,
+        "source_autosave_sha256": "f84803308e7f31bbc28d25eb9d74a3a2836696741c427007dd9852a8571249ec",
+        "inputs_unchanged_during_run": true,
+        "requested_seconds": 10.0,
+        "wall_seconds": 10.267,
+        "sha256": "63374e60db529434ac41f94ff0fee92a6dd66baa1b0fdab86fd0b9542cdfdf76",
+        "state_hash_in_receipt": true,
+        "input_injection_validated": null,
+        "executed_disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      },
+      "events": {
+        "present": false
+      },
+      "master": {
+        "pc": 101051878,
+        "pc_hex": "0x0605ede6",
+        "native_symbol": null
+      },
+      "native_frames": 9213,
+      "native_samples": 9213,
+      "native_busy": 0,
+      "game": {
+        "held": [
+          0,
+          0
+        ],
+        "pressed": [
+          0,
+          0
+        ],
+        "previous_pressed": [
+          0,
+          0
+        ],
+        "repeat": [
+          0,
+          0
+        ],
+        "main_iterations": 4238,
+        "input_ring_index": 18,
+        "input_player_count": 2,
+        "input_player_map_bytes": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "active_task_word": 2424832,
+        "active_task_index": 37,
+        "selected_players": 1,
+        "teams": [
+          1,
+          15
+        ],
+        "match_timer": 79,
+        "selector_countdown": 79,
+        "selector_subcounter": 0,
+        "p1_port_assignment": 0,
+        "selection_gate": 0,
+        "camera_heading": 0,
+        "possession_word": 20
+      },
+      "actor_p1": {
+        "index": 2,
+        "available": true,
+        "address": 101150888,
+        "flags": 32768,
+        "human_flag": false,
+        "port": 0,
+        "state_byte2": 2,
+        "state_byte4": 2,
+        "heading08": 59073,
+        "heading0a": 59645,
+        "requested_heading94": 55365,
+        "coordinate_fields_14_18_1c": [
+          -79067687,
+          17062481,
+          0
+        ],
+        "task": {
+          "index": 16,
+          "address": 101155128,
+          "packed_status_count": 1,
+          "saved_sp": 101466000,
+          "entry": 100764672,
+          "stack_low": 101465088,
+          "frame_available": true,
+          "frame": {
+            "pr": 100786712,
+            "r14": 100765824,
+            "r13": 100685364,
+            "r12": 101150888,
+            "r11": 0,
+            "r10": 100809220,
+            "r9": 101150530,
+            "r8": 101150530
+          }
+        }
+      },
+      "score_words7655a_7655c": [
+        0,
+        1
+      ],
+      "human_actor_indices": [],
+      "phase": 5,
+      "error": 0,
+      "completed_reads": 65,
+      "cd_commands": 5378
+    },
+    "csct_cache_post_goal15": {
+      "state": "/tmp/tecmo-user-bug/csct_cache_post_goal15/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+      "actual_mca_sha256": "7d8e2e297ba8587242368b198951b91bcf0ff385578254cc6d124a362de5f92b",
+      "state_kind": "autosave_no_preview",
+      "receipt": {
+        "present": true,
+        "exit_code": 0,
+        "resume_requested": true,
+        "resume_verified": true,
+        "source_autosave_sha256": "de9e106117d00c2fd254f1fb3e5dad978d0670187f92c88d73d445c084d253e5",
+        "inputs_unchanged_during_run": true,
+        "requested_seconds": 5.0,
+        "wall_seconds": 5.257,
+        "sha256": "287d023c041b94502275d1886f6a1492f114ece7eb85b1a51e5c3ee4edfe4188",
+        "state_hash_in_receipt": true,
+        "input_injection_validated": null,
+        "executed_disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      },
+      "events": {
+        "present": false
+      },
+      "master": {
+        "pc": 101051872,
+        "pc_hex": "0x0605ede0",
+        "native_symbol": null
+      },
+      "native_frames": 9506,
+      "native_samples": 9506,
+      "native_busy": 0,
+      "game": {
+        "held": [
+          0,
+          0
+        ],
+        "pressed": [
+          0,
+          0
+        ],
+        "previous_pressed": [
+          0,
+          0
+        ],
+        "repeat": [
+          0,
+          0
+        ],
+        "main_iterations": 4531,
+        "input_ring_index": 11,
+        "input_player_count": 2,
+        "input_player_map_bytes": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "active_task_word": 2424832,
+        "active_task_index": 37,
+        "selected_players": 1,
+        "teams": [
+          1,
+          15
+        ],
+        "match_timer": 79,
+        "selector_countdown": 79,
+        "selector_subcounter": 0,
+        "p1_port_assignment": 0,
+        "selection_gate": 0,
+        "camera_heading": 0,
+        "possession_word": 10
+      },
+      "actor_p1": {
+        "index": 10,
+        "available": true,
+        "address": 101152296,
+        "flags": 32772,
+        "human_flag": true,
+        "port": 0,
+        "state_byte2": 1,
+        "state_byte4": 1,
+        "heading08": 16384,
+        "heading0a": 16384,
+        "requested_heading94": 9562,
+        "coordinate_fields_14_18_1c": [
+          -720896,
+          0,
+          0
+        ],
+        "task": {
+          "index": 24,
+          "address": 101155256,
+          "packed_status_count": 8388609,
+          "saved_sp": 101457832,
+          "entry": 100764672,
+          "stack_low": 101456896,
+          "frame_available": true,
+          "frame": {
+            "pr": 100780318,
+            "r14": 100685364,
+            "r13": 101152296,
+            "r12": 101150530,
+            "r11": 101148034,
+            "r10": 100685312,
+            "r9": 100685240,
+            "r8": 101150530
+          }
+        }
+      },
+      "score_words7655a_7655c": [
+        0,
+        1
+      ],
+      "human_actor_indices": [
+        10
+      ],
+      "phase": 5,
+      "error": 0,
+      "completed_reads": 65,
+      "cd_commands": 5378
+    },
+    "csct_cache_active_video": {
+      "state": "/tmp/tecmo-user-bug/csct_cache_active_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+      "actual_mca_sha256": "0fd4b2eab7e55a06eeee9f6a47c6590f130e365800383f9f6faf47609331cfdc",
+      "state_kind": "autosave_no_preview",
+      "receipt": {
+        "present": true,
+        "exit_code": 0,
+        "resume_requested": true,
+        "resume_verified": true,
+        "source_autosave_sha256": "7d8e2e297ba8587242368b198951b91bcf0ff385578254cc6d124a362de5f92b",
+        "inputs_unchanged_during_run": true,
+        "requested_seconds": null,
+        "wall_seconds": 3.215,
+        "sha256": "dd8449c25857b7fabcb47f2bdb146fee5f7d9bd311a7618956f272de3864a9b7",
+        "state_hash_in_receipt": true,
+        "input_injection_validated": null,
+        "executed_disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      },
+      "events": {
+        "present": false
+      },
+      "master": {
+        "pc": 101051868,
+        "pc_hex": "0x0605eddc",
+        "native_symbol": null
+      },
+      "native_frames": 9637,
+      "native_samples": 9637,
+      "native_busy": 0,
+      "game": {
+        "held": [
+          0,
+          0
+        ],
+        "pressed": [
+          0,
+          0
+        ],
+        "previous_pressed": [
+          0,
+          0
+        ],
+        "repeat": [
+          0,
+          0
+        ],
+        "main_iterations": 4662,
+        "input_ring_index": 2,
+        "input_player_count": 2,
+        "input_player_map_bytes": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "active_task_word": 2424832,
+        "active_task_index": 37,
+        "selected_players": 1,
+        "teams": [
+          1,
+          15
+        ],
+        "match_timer": 79,
+        "selector_countdown": 79,
+        "selector_subcounter": 0,
+        "p1_port_assignment": 0,
+        "selection_gate": 0,
+        "camera_heading": 0,
+        "possession_word": 10
+      },
+      "actor_p1": {
+        "index": 10,
+        "available": true,
+        "address": 101152296,
+        "flags": 32772,
+        "human_flag": true,
+        "port": 0,
+        "state_byte2": 1,
+        "state_byte4": 1,
+        "heading08": 16384,
+        "heading0a": 16384,
+        "requested_heading94": 9562,
+        "coordinate_fields_14_18_1c": [
+          -720896,
+          0,
+          0
+        ],
+        "task": {
+          "index": 24,
+          "address": 101155256,
+          "packed_status_count": 8388609,
+          "saved_sp": 101457832,
+          "entry": 100764672,
+          "stack_low": 101456896,
+          "frame_available": true,
+          "frame": {
+            "pr": 100780368,
+            "r14": 100685364,
+            "r13": 101152296,
+            "r12": 101150530,
+            "r11": 116,
+            "r10": 1792,
+            "r9": 300,
+            "r8": 101154668
+          }
+        }
+      },
+      "score_words7655a_7655c": [
+        0,
+        1
+      ],
+      "human_actor_indices": [
+        10
+      ],
+      "phase": 5,
+      "error": 0,
+      "completed_reads": 65,
+      "cd_commands": 5378
+    },
+    "b_a_held_manual": {
+      "state": "/tmp/tecmo-user-bug/b_a_held_manual/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+      "actual_mca_sha256": "b96cdcbdf6b1d35a335c22cb324e6e9ff5da98388e418374ecd28b815dade4ac",
+      "state_kind": "autosave_no_preview",
+      "receipt": {
+        "present": true,
+        "exit_code": 0,
+        "resume_requested": true,
+        "resume_verified": true,
+        "source_autosave_sha256": "0fd4b2eab7e55a06eeee9f6a47c6590f130e365800383f9f6faf47609331cfdc",
+        "inputs_unchanged_during_run": true,
+        "requested_seconds": 3.0,
+        "wall_seconds": 3.265,
+        "sha256": "ed0860561326c8b4d0d97e3dbc957a69ffdbb184b016af0987f9a32e418ac8e1",
+        "state_hash_in_receipt": true,
+        "input_injection_validated": true,
+        "executed_disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      },
+      "events": {
+        "present": true,
+        "sha256": "dc7648b6be6da349dab44cb4b42261810fcf90404db61614c6439432202f820c",
+        "key_events": [
+          {
+            "type": "key_event",
+            "index": 0,
+            "scheduled_ms": 500,
+            "monotonic_ms": 82428467,
+            "elapsed_ms": 500,
+            "scancode": 89,
+            "down": 1,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 1,
+            "scheduled_ms": 650,
+            "monotonic_ms": 82428617,
+            "elapsed_ms": 650,
+            "scancode": 104,
+            "down": 1,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 2,
+            "scheduled_ms": 750,
+            "monotonic_ms": 82428717,
+            "elapsed_ms": 750,
+            "scancode": 104,
+            "down": 0,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 3,
+            "scheduled_ms": 1000,
+            "monotonic_ms": 82428967,
+            "elapsed_ms": 1000,
+            "scancode": 89,
+            "down": 0,
+            "push_result": 1
+          }
+        ],
+        "held_scancodes_at_log_end": [],
+        "script_complete": true,
+        "injector_error": false
+      },
+      "master": {
+        "pc": 101050866,
+        "pc_hex": "0x0605e9f2",
+        "native_symbol": null
+      },
+      "native_frames": 9797,
+      "native_samples": 9797,
+      "native_busy": 0,
+      "game": {
+        "held": [
+          0,
+          0
+        ],
+        "pressed": [
+          0,
+          0
+        ],
+        "previous_pressed": [
+          0,
+          0
+        ],
+        "repeat": [
+          0,
+          0
+        ],
+        "main_iterations": 4822,
+        "input_ring_index": 2,
+        "input_player_count": 2,
+        "input_player_map_bytes": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "active_task_word": 2424832,
+        "active_task_index": 37,
+        "selected_players": 1,
+        "teams": [
+          1,
+          15
+        ],
+        "match_timer": 78,
+        "selector_countdown": 78,
+        "selector_subcounter": 0,
+        "p1_port_assignment": 0,
+        "selection_gate": 1,
+        "camera_heading": 0,
+        "possession_word": 8
+      },
+      "actor_p1": {
+        "index": 8,
+        "available": true,
+        "address": 101151944,
+        "flags": 32772,
+        "human_flag": true,
+        "port": 0,
+        "state_byte2": 6,
+        "state_byte4": 6,
+        "heading08": 15542,
+        "heading0a": 15542,
+        "requested_heading94": 0,
+        "coordinate_fields_14_18_1c": [
+          3995242,
+          -4531027,
+          0
+        ],
+        "task": {
+          "index": 22,
+          "address": 101155224,
+          "packed_status_count": 8388609,
+          "saved_sp": 101459860,
+          "entry": 100764672,
+          "stack_low": 101458944,
+          "frame_available": true,
+          "frame": {
+            "pr": 100773434,
+            "r14": 101151944,
+            "r13": 0,
+            "r12": 8,
+            "r11": 61440,
+            "r10": 101154664,
+            "r9": 100685364,
+            "r8": 100808316
+          }
+        }
+      },
+      "score_words7655a_7655c": [
+        0,
+        1
+      ],
+      "human_actor_indices": [
+        8
+      ],
+      "phase": 5,
+      "error": 0,
+      "completed_reads": 65,
+      "cd_commands": 5378
+    },
+    "b_right_held_manual": {
+      "state": "/tmp/tecmo-user-bug/b_right_held_manual/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+      "actual_mca_sha256": "6096dfad3bbb9fce94b518e2a13b8e7565eb96040c11667a327303fbde2dcac4",
+      "state_kind": "autosave_no_preview",
+      "receipt": {
+        "present": true,
+        "exit_code": 0,
+        "resume_requested": true,
+        "resume_verified": true,
+        "source_autosave_sha256": "b96cdcbdf6b1d35a335c22cb324e6e9ff5da98388e418374ecd28b815dade4ac",
+        "inputs_unchanged_during_run": true,
+        "requested_seconds": 3.0,
+        "wall_seconds": 3.272,
+        "sha256": "48de01df23e3bc3a92c0459dccaf819ff2e13ed7b370dbdcd1c0904031274cf9",
+        "state_hash_in_receipt": true,
+        "input_injection_validated": true,
+        "executed_disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      },
+      "events": {
+        "present": true,
+        "sha256": "474321050d5bb7c271d5486d6635667faffac44f0249cbe89c42e8bb0a6c38e9",
+        "key_events": [
+          {
+            "type": "key_event",
+            "index": 0,
+            "scheduled_ms": 500,
+            "monotonic_ms": 82469360,
+            "elapsed_ms": 500,
+            "scancode": 7,
+            "down": 1,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 1,
+            "scheduled_ms": 1200,
+            "monotonic_ms": 82470060,
+            "elapsed_ms": 1200,
+            "scancode": 104,
+            "down": 1,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 2,
+            "scheduled_ms": 1300,
+            "monotonic_ms": 82470160,
+            "elapsed_ms": 1300,
+            "scancode": 104,
+            "down": 0,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 3,
+            "scheduled_ms": 1800,
+            "monotonic_ms": 82470660,
+            "elapsed_ms": 1800,
+            "scancode": 7,
+            "down": 0,
+            "push_result": 1
+          }
+        ],
+        "held_scancodes_at_log_end": [],
+        "script_complete": true,
+        "injector_error": false
+      },
+      "master": {
+        "pc": 101051874,
+        "pc_hex": "0x0605ede2",
+        "native_symbol": null
+      },
+      "native_frames": 9957,
+      "native_samples": 9957,
+      "native_busy": 0,
+      "game": {
+        "held": [
+          0,
+          0
+        ],
+        "pressed": [
+          0,
+          0
+        ],
+        "previous_pressed": [
+          0,
+          0
+        ],
+        "repeat": [
+          0,
+          0
+        ],
+        "main_iterations": 4982,
+        "input_ring_index": 2,
+        "input_player_count": 2,
+        "input_player_map_bytes": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "active_task_word": 2424832,
+        "active_task_index": 37,
+        "selected_players": 1,
+        "teams": [
+          1,
+          15
+        ],
+        "match_timer": 75,
+        "selector_countdown": 75,
+        "selector_subcounter": 0,
+        "p1_port_assignment": 0,
+        "selection_gate": 1,
+        "camera_heading": 0,
+        "possession_word": 12
+      },
+      "actor_p1": {
+        "index": 5,
+        "available": true,
+        "address": 101151416,
+        "flags": 32772,
+        "human_flag": true,
+        "port": 0,
+        "state_byte2": 6,
+        "state_byte4": 6,
+        "heading08": 17617,
+        "heading0a": 18162,
+        "requested_heading94": 37774,
+        "coordinate_fields_14_18_1c": [
+          3237196,
+          -8384686,
+          0
+        ],
+        "task": {
+          "index": 19,
+          "address": 101155176,
+          "packed_status_count": 8388609,
+          "saved_sp": 101462940,
+          "entry": 100764672,
+          "stack_low": 101462016,
+          "frame_available": true,
+          "frame": {
+            "pr": 100774044,
+            "r14": 101151416,
+            "r13": 0,
+            "r12": 5,
+            "r11": 100685364,
+            "r10": 100685312,
+            "r9": 100685240,
+            "r8": 101150530
+          }
+        }
+      },
+      "score_words7655a_7655c": [
+        0,
+        1
+      ],
+      "human_actor_indices": [
+        5
+      ],
+      "phase": 5,
+      "error": 0,
+      "completed_reads": 65,
+      "cd_commands": 5378
+    },
+    "a_mid": {
+      "state": "/tmp/tecmo-user-bug/b_a_held_manual/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mc0",
+      "actual_mca_sha256": "1a9053fa9081ec93915f503618a11bc77336fc81b092c01d31c2bd6eba91bfda",
+      "state_kind": "manual_with_preview",
+      "receipt": {
+        "present": true,
+        "exit_code": 0,
+        "resume_requested": true,
+        "resume_verified": true,
+        "source_autosave_sha256": "0fd4b2eab7e55a06eeee9f6a47c6590f130e365800383f9f6faf47609331cfdc",
+        "inputs_unchanged_during_run": true,
+        "requested_seconds": 3.0,
+        "wall_seconds": 3.265,
+        "sha256": "ed0860561326c8b4d0d97e3dbc957a69ffdbb184b016af0987f9a32e418ac8e1",
+        "state_hash_in_receipt": false,
+        "input_injection_validated": true,
+        "executed_disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      },
+      "events": {
+        "present": true,
+        "sha256": "dc7648b6be6da349dab44cb4b42261810fcf90404db61614c6439432202f820c",
+        "key_events": [
+          {
+            "type": "key_event",
+            "index": 0,
+            "scheduled_ms": 500,
+            "monotonic_ms": 82428467,
+            "elapsed_ms": 500,
+            "scancode": 89,
+            "down": 1,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 1,
+            "scheduled_ms": 650,
+            "monotonic_ms": 82428617,
+            "elapsed_ms": 650,
+            "scancode": 104,
+            "down": 1,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 2,
+            "scheduled_ms": 750,
+            "monotonic_ms": 82428717,
+            "elapsed_ms": 750,
+            "scancode": 104,
+            "down": 0,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 3,
+            "scheduled_ms": 1000,
+            "monotonic_ms": 82428967,
+            "elapsed_ms": 1000,
+            "scancode": 89,
+            "down": 0,
+            "push_result": 1
+          }
+        ],
+        "held_scancodes_at_log_end": [],
+        "script_complete": true,
+        "injector_error": false
+      },
+      "master": {
+        "pc": 101051868,
+        "pc_hex": "0x0605eddc",
+        "native_symbol": null
+      },
+      "native_frames": 9678,
+      "native_samples": 9678,
+      "native_busy": 0,
+      "game": {
+        "held": [
+          1024,
+          0
+        ],
+        "pressed": [
+          0,
+          0
+        ],
+        "previous_pressed": [
+          0,
+          0
+        ],
+        "repeat": [
+          0,
+          0
+        ],
+        "main_iterations": 4703,
+        "input_ring_index": 3,
+        "input_player_count": 2,
+        "input_player_map_bytes": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "active_task_word": 2424832,
+        "active_task_index": 37,
+        "selected_players": 1,
+        "teams": [
+          1,
+          15
+        ],
+        "match_timer": 79,
+        "selector_countdown": 79,
+        "selector_subcounter": 0,
+        "p1_port_assignment": 0,
+        "selection_gate": 0,
+        "camera_heading": 0,
+        "possession_word": 10
+      },
+      "actor_p1": {
+        "index": 10,
+        "available": true,
+        "address": 101152296,
+        "flags": 32772,
+        "human_flag": true,
+        "port": 0,
+        "state_byte2": 1,
+        "state_byte4": 1,
+        "heading08": 5244,
+        "heading0a": 5244,
+        "requested_heading94": 9562,
+        "coordinate_fields_14_18_1c": [
+          -720896,
+          0,
+          0
+        ],
+        "task": {
+          "index": 24,
+          "address": 101155256,
+          "packed_status_count": 8388609,
+          "saved_sp": 101457800,
+          "entry": 100764672,
+          "stack_low": 101456896,
+          "frame_available": true,
+          "frame": {
+            "pr": 100812494,
+            "r14": 101152296,
+            "r13": 8,
+            "r12": 10,
+            "r11": 18,
+            "r10": 100685364,
+            "r9": 300,
+            "r8": 101154668
+          }
+        }
+      },
+      "score_words7655a_7655c": [
+        0,
+        1
+      ],
+      "human_actor_indices": [
+        10
+      ],
+      "phase": 5,
+      "error": 0,
+      "completed_reads": 65,
+      "cd_commands": 5378
+    },
+    "right_mid": {
+      "state": "/tmp/tecmo-user-bug/b_right_held_manual/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mc0",
+      "actual_mca_sha256": "b20b301cdf1b451e704614b76b94be04c44641ab1d6a99dcda26ddd4cf42b7b6",
+      "state_kind": "manual_with_preview",
+      "receipt": {
+        "present": true,
+        "exit_code": 0,
+        "resume_requested": true,
+        "resume_verified": true,
+        "source_autosave_sha256": "b96cdcbdf6b1d35a335c22cb324e6e9ff5da98388e418374ecd28b815dade4ac",
+        "inputs_unchanged_during_run": true,
+        "requested_seconds": 3.0,
+        "wall_seconds": 3.272,
+        "sha256": "48de01df23e3bc3a92c0459dccaf819ff2e13ed7b370dbdcd1c0904031274cf9",
+        "state_hash_in_receipt": false,
+        "input_injection_validated": true,
+        "executed_disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+      },
+      "events": {
+        "present": true,
+        "sha256": "474321050d5bb7c271d5486d6635667faffac44f0249cbe89c42e8bb0a6c38e9",
+        "key_events": [
+          {
+            "type": "key_event",
+            "index": 0,
+            "scheduled_ms": 500,
+            "monotonic_ms": 82469360,
+            "elapsed_ms": 500,
+            "scancode": 7,
+            "down": 1,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 1,
+            "scheduled_ms": 1200,
+            "monotonic_ms": 82470060,
+            "elapsed_ms": 1200,
+            "scancode": 104,
+            "down": 1,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 2,
+            "scheduled_ms": 1300,
+            "monotonic_ms": 82470160,
+            "elapsed_ms": 1300,
+            "scancode": 104,
+            "down": 0,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 3,
+            "scheduled_ms": 1800,
+            "monotonic_ms": 82470660,
+            "elapsed_ms": 1800,
+            "scancode": 7,
+            "down": 0,
+            "push_result": 1
+          }
+        ],
+        "held_scancodes_at_log_end": [],
+        "script_complete": true,
+        "injector_error": false
+      },
+      "master": {
+        "pc": 101051876,
+        "pc_hex": "0x0605ede4",
+        "native_symbol": null
+      },
+      "native_frames": 9870,
+      "native_samples": 9870,
+      "native_busy": 0,
+      "game": {
+        "held": [
+          32768,
+          0
+        ],
+        "pressed": [
+          0,
+          0
+        ],
+        "previous_pressed": [
+          0,
+          0
+        ],
+        "repeat": [
+          0,
+          0
+        ],
+        "main_iterations": 4895,
+        "input_ring_index": 15,
+        "input_player_count": 2,
+        "input_player_map_bytes": [
+          0,
+          1,
+          2,
+          0
+        ],
+        "active_task_word": 2424832,
+        "active_task_index": 37,
+        "selected_players": 1,
+        "teams": [
+          1,
+          15
+        ],
+        "match_timer": 76,
+        "selector_countdown": 76,
+        "selector_subcounter": 0,
+        "p1_port_assignment": 0,
+        "selection_gate": 1,
+        "camera_heading": 0,
+        "possession_word": 8
+      },
+      "actor_p1": {
+        "index": 8,
+        "available": true,
+        "address": 101151944,
+        "flags": 32772,
+        "human_flag": true,
+        "port": 0,
+        "state_byte2": 6,
+        "state_byte4": 6,
+        "heading08": 15415,
+        "heading0a": 15415,
+        "requested_heading94": 16384,
+        "coordinate_fields_14_18_1c": [
+          9223022,
+          -4147239,
+          0
+        ],
+        "task": {
+          "index": 22,
+          "address": 101155224,
+          "packed_status_count": 8388609,
+          "saved_sp": 101459840,
+          "entry": 100764672,
+          "stack_low": 101458944,
+          "frame_available": true,
+          "frame": {
+            "pr": 100776290,
+            "r14": 101151944,
+            "r13": 8,
+            "r12": 0,
+            "r11": 61440,
+            "r10": 101154664,
+            "r9": 100685364,
+            "r8": 100808316
+          }
+        }
+      },
+      "score_words7655a_7655c": [
+        0,
+        1
+      ],
+      "human_actor_indices": [
+        8
+      ],
+      "phase": 5,
+      "error": 0,
+      "completed_reads": 65,
+      "cd_commands": 5378
+    }
+  },
+  "records": {
+    "A": {
+      "source": "csct_cache_active_video",
+      "manual": "a_mid",
+      "released": "b_a_held_manual",
+      "source_to_manual": {
+        "native_frames": 41,
+        "main_iterations": 41
+      },
+      "source_to_released": {
+        "native_frames": 160,
+        "native_samples": 160,
+        "native_busy": 0,
+        "native_clock": 162,
+        "from": "csct_cache_active_video",
+        "to": "b_a_held_manual",
+        "game_main_iterations": 160,
+        "completed_reads": 0,
+        "cd_commands": 0,
+        "direct_resume_receipt_consistent": true,
+        "original_loop_did_not_advance": false,
+        "main_iterations_per_native_frame": 1.0,
+        "scope": "Observed counters over a receipt-consistent direct resume; native frames are emulated VBlank entries, not wall-clock seconds. Receipt continuity is not an independent frame recorder."
+      },
+      "copied_manual_states": [],
+      "mid_hold_preview_png": "/tmp/tecmo-user-bug/b_a_held_manual/mid_hold_preview.png",
+      "preview_sha256": "5730060b243b1a72c1eb0c60e31d7f9ac7c632e86c09ca8fa02205c45118b096",
+      "original_action_chain": {
+        "yield_return": 100812494,
+        "action_return_to_kickoff": 100780444,
+        "saved_kickoff_action_mask": 1792,
+        "saved_kickoff_wait_counter": 149,
+        "saved_kickoff_actor": 101152296,
+        "source_wait_counter": 116,
+        "wait_limit": 300,
+        "max_counter_if_no_input_before_manual": 157
+      },
+      "source_spans": [
+        {
+          "raw_start": 117028,
+          "raw_end_exclusive": 117256,
+          "source_sha256": "f3fd68b7e63234e384f2bfa566d588b66260ac77a8b6a801bde0bc8d4b8f2f28",
+          "live_sha256": "f3fd68b7e63234e384f2bfa566d588b66260ac77a8b6a801bde0bc8d4b8f2f28",
+          "live_equals_source": true
+        },
+        {
+          "raw_start": 149056,
+          "raw_end_exclusive": 149364,
+          "source_sha256": "48f7669d2ca7006b6dc2b2884065844f48af873337fa7f7fb28ad9508701ab46",
+          "live_sha256": "48f7669d2ca7006b6dc2b2884065844f48af873337fa7f7fb28ad9508701ab46",
+          "live_equals_source": true
+        }
+      ],
+      "scope": "A entered the original kickoff action before timeout. The wait accepts mask0700 (A/B/C); this is not a claim of an A-exclusive named shot/pass."
+    },
+    "Right": {
+      "source": "b_a_held_manual",
+      "manual": "right_mid",
+      "released": "b_right_held_manual",
+      "source_to_manual": {
+        "native_frames": 73,
+        "main_iterations": 73
+      },
+      "source_to_released": {
+        "native_frames": 160,
+        "native_samples": 160,
+        "native_busy": 0,
+        "native_clock": 159,
+        "from": "b_a_held_manual",
+        "to": "b_right_held_manual",
+        "game_main_iterations": 160,
+        "completed_reads": 0,
+        "cd_commands": 0,
+        "direct_resume_receipt_consistent": true,
+        "original_loop_did_not_advance": false,
+        "main_iterations_per_native_frame": 1.0,
+        "scope": "Observed counters over a receipt-consistent direct resume; native frames are emulated VBlank entries, not wall-clock seconds. Receipt continuity is not an independent frame recorder."
+      },
+      "copied_manual_states": [
+        {
+          "relative_path": "mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mc0",
+          "source_path": "/tmp/tecmo-user-bug/b_a_held_manual/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mc0",
+          "bytes": 1812904,
+          "sha256": "1a9053fa9081ec93915f503618a11bc77336fc81b092c01d31c2bd6eba91bfda",
+          "copied_path": "/tmp/tecmo-user-bug/b_right_held_manual/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mc0",
+          "copied_sha256_before_run": "1a9053fa9081ec93915f503618a11bc77336fc81b092c01d31c2bd6eba91bfda",
+          "source_unchanged_after_run": true
+        }
+      ],
+      "mid_hold_preview_png": "/tmp/tecmo-user-bug/b_right_held_manual/mid_hold_preview.png",
+      "preview_sha256": "ad6b7e4b3147e520a49e63c97d903355e2f30522f12dabd15202c8086d25595e",
+      "original_direction_chain": {
+        "yield_return": 100776290,
+        "return_to_human_direction_caller": 100773510,
+        "saved_human_actor": 101151944,
+        "decoder_address": 100808316,
+        "held_base": 101154664,
+        "port": 0,
+        "direction_table_right": 16384,
+        "camera_heading": 0,
+        "requested_heading": 16384,
+        "same_actor_coordinate_delta": [
+          5227780,
+          383788,
+          0
+        ]
+      },
+      "source_spans": [
+        {
+          "raw_start": 110142,
+          "raw_end_exclusive": 110256,
+          "source_sha256": "aabdd27086875f771644ef076d64debb35b51a8c38993f60786ff0cd346535da",
+          "live_sha256": "aabdd27086875f771644ef076d64debb35b51a8c38993f60786ff0cd346535da",
+          "live_equals_source": true
+        },
+        {
+          "raw_start": 112712,
+          "raw_end_exclusive": 113008,
+          "source_sha256": "32a588dfb0a177dee9ad0a63501025d644d636852c5e5ff1099156cf945b6d9a",
+          "live_sha256": "32a588dfb0a177dee9ad0a63501025d644d636852c5e5ff1099156cf945b6d9a",
+          "live_equals_source": true
+        },
+        {
+          "raw_start": 145020,
+          "raw_end_exclusive": 145042,
+          "source_sha256": "a5aef7984a0b4ba1301e9b6bc606b2569e966aec70ee7b798b7d767c2969e55b",
+          "live_sha256": "a5aef7984a0b4ba1301e9b6bc606b2569e966aec70ee7b798b7d767c2969e55b",
+          "live_equals_source": true
+        },
+        {
+          "raw_start": 145112,
+          "raw_end_exclusive": 145120,
+          "source_sha256": "aa39aa82470397174733911f04da12d5bd55510acf7ef6a2bfd8687408816bed",
+          "live_sha256": "aa39aa82470397174733911f04da12d5bd55510acf7ef6a2bfd8687408816bed",
+          "live_equals_source": true
+        },
+        {
+          "raw_start": 415364,
+          "raw_end_exclusive": 415396,
+          "source_sha256": "cc6f92db179e163dceea9ea183f4897e058bd6c707aeb5edb6dcf41ce227bbe2",
+          "live_sha256": "cc6f92db179e163dceea9ea183f4897e058bd6c707aeb5edb6dcf41ce227bbe2",
+          "live_equals_source": true
+        }
+      ],
+      "scope": "Original human direction branch reads held8000, writes requested heading4000 and calls movement helper1b848 for actor8 in possession. Coordinates changed; no neutral branch or isolated movement distance is claimed."
+    }
+  },
+  "goal_cinematic": {
+    "chain": {
+      "task3_sp": 101479328,
+      "yield_return": 100757900,
+      "return_from_cinematic": 100727724,
+      "return_from_goal_presentation": 100723422
+    },
+    "source_spans": [
+      {
+        "raw_start": 60104,
+        "raw_end_exclusive": 60134,
+        "source_sha256": "da1fd2fdb2693b26226d127785065fc541e64f1de486c31b6e94b681684d2d4c",
+        "live_sha256": "da1fd2fdb2693b26226d127785065fc541e64f1de486c31b6e94b681684d2d4c",
+        "live_equals_source": true
+      },
+      {
+        "raw_start": 60284,
+        "raw_end_exclusive": 60392,
+        "source_sha256": "d2fcd42260d40203325024c93a937229fcfbb5d1f4d8f5ab426440fa41d4ff31",
+        "live_sha256": "d2fcd42260d40203325024c93a937229fcfbb5d1f4d8f5ab426440fa41d4ff31",
+        "live_equals_source": true
+      },
+      {
+        "raw_start": 60436,
+        "raw_end_exclusive": 60480,
+        "source_sha256": "45632eaa73a4bad3e3c13a091e484afaa16651e5a73902194f25627d795076fc",
+        "live_sha256": "45632eaa73a4bad3e3c13a091e484afaa16651e5a73902194f25627d795076fc",
+        "live_equals_source": true
+      },
+      {
+        "raw_start": 60952,
+        "raw_end_exclusive": 60980,
+        "source_sha256": "18ebf4624c95357adc4194afdde87e230812b83564a41b0aed390c89cc1039bf",
+        "live_sha256": "18ebf4624c95357adc4194afdde87e230812b83564a41b0aed390c89cc1039bf",
+        "live_equals_source": true
+      },
+      {
+        "raw_start": 64196,
+        "raw_end_exclusive": 64488,
+        "source_sha256": "87e21fb87ea02d4bdbe1d95febff970c4c3b50979dac1febe147d478ba55862e",
+        "live_sha256": "87e21fb87ea02d4bdbe1d95febff970c4c3b50979dac1febe147d478ba55862e",
+        "live_equals_source": true
+      },
+      {
+        "raw_start": 64512,
+        "raw_end_exclusive": 64584,
+        "source_sha256": "e870f5b747483ef20ed07c96b7c819f781d8db0810d6479bc434e827cb5f2592",
+        "live_sha256": "e870f5b747483ef20ed07c96b7c819f781d8db0810d6479bc434e827cb5f2592",
+        "live_equals_source": true
+      },
+      {
+        "raw_start": 94084,
+        "raw_end_exclusive": 94678,
+        "source_sha256": "5c1d05dd9922c729f255d97f880d654535fea4d384d8ba575fc54fbc29c63cf4",
+        "live_sha256": "5c1d05dd9922c729f255d97f880d654535fea4d384d8ba575fc54fbc29c63cf4",
+        "live_equals_source": true
+      },
+      {
+        "raw_start": 87826,
+        "raw_end_exclusive": 87860,
+        "source_sha256": "542ad1d386d42470a57803e3d16c781a3f768761ae8e539b802fb7782d5e3061",
+        "live_sha256": "542ad1d386d42470a57803e3d16c781a3f768761ae8e539b802fb7782d5e3061",
+        "live_equals_source": true
+      },
+      {
+        "raw_start": 87888,
+        "raw_end_exclusive": 87892,
+        "source_sha256": "76535db7d84fee204d8b1ad71532365d905e2bdd0a9d2d572fc522f001780f8a",
+        "live_sha256": "76535db7d84fee204d8b1ad71532365d905e2bdd0a9d2d572fc522f001780f8a",
+        "live_equals_source": true
+      }
+    ],
+    "neutral_continuation_deltas": [
+      {
+        "native_frames": 80,
+        "native_samples": 80,
+        "native_busy": 0,
+        "native_clock": 81,
+        "from": "csct_cache_match60",
+        "to": "csct_cache_field_video",
+        "game_main_iterations": 80,
+        "completed_reads": 0,
+        "cd_commands": 0,
+        "direct_resume_receipt_consistent": true,
+        "original_loop_did_not_advance": false,
+        "main_iterations_per_native_frame": 1.0,
+        "scope": "Observed counters over a receipt-consistent direct resume; native frames are emulated VBlank entries, not wall-clock seconds. Receipt continuity is not an independent frame recorder."
+      },
+      {
+        "native_frames": 586,
+        "native_samples": 586,
+        "native_busy": 0,
+        "native_clock": 588,
+        "from": "csct_cache_field_video",
+        "to": "csct_cache_post_goal10",
+        "game_main_iterations": 584,
+        "completed_reads": 0,
+        "cd_commands": 0,
+        "direct_resume_receipt_consistent": true,
+        "original_loop_did_not_advance": false,
+        "main_iterations_per_native_frame": 0.9965870307167235,
+        "scope": "Observed counters over a receipt-consistent direct resume; native frames are emulated VBlank entries, not wall-clock seconds. Receipt continuity is not an independent frame recorder."
+      },
+      {
+        "native_frames": 293,
+        "native_samples": 293,
+        "native_busy": 0,
+        "native_clock": 294,
+        "from": "csct_cache_post_goal10",
+        "to": "csct_cache_post_goal15",
+        "game_main_iterations": 293,
+        "completed_reads": 0,
+        "cd_commands": 0,
+        "direct_resume_receipt_consistent": true,
+        "original_loop_did_not_advance": false,
+        "main_iterations_per_native_frame": 1.0,
+        "scope": "Observed counters over a receipt-consistent direct resume; native frames are emulated VBlank entries, not wall-clock seconds. Receipt continuity is not an independent frame recorder."
+      },
+      {
+        "native_frames": 131,
+        "native_samples": 131,
+        "native_busy": 0,
+        "native_clock": 129,
+        "from": "csct_cache_post_goal15",
+        "to": "csct_cache_active_video",
+        "game_main_iterations": 131,
+        "completed_reads": 0,
+        "cd_commands": 0,
+        "direct_resume_receipt_consistent": true,
+        "original_loop_did_not_advance": false,
+        "main_iterations_per_native_frame": 1.0,
+        "scope": "Observed counters over a receipt-consistent direct resume; native frames are emulated VBlank entries, not wall-clock seconds. Receipt continuity is not an independent frame recorder."
+      }
+    ],
+    "interpretation": "Gate0/no human actor in match60 belongs to the original goal cinematic. Humanactor10 later exists with gate0 at kickoff, then ordinary active play restores gate1. The gate is contextual, not a session/playability verdict."
+  },
+  "tools_sha256": {
+    "verifier": "65557009c250fd0784d20ca3f6b2c1c7dd0670240cfa2fe9e5f536928d8953d3",
+    "inspector": "e679adc9272b35c627a9f2b3a2330fe80649cc36fb19394f62064c2d3aa32764",
+    "save_launcher": "fbff2b8d170a410e71ac2a64bf2dc07cc65acf7adef0a2199feec6621580bfae",
+    "A_schedule": "02750f5f3ffc9ffe677592ae620ad0afd0af56b73e0b651a086951aafe2f6249",
+    "right_schedule": "82b9f1bae320fac7d32dbb9ad2e824f66d14334b5d017c1f4bd8bee3376dff96"
+  },
+  "limits": [
+    "The two input runs are short resumed emulator branches of this exact B build, not a complete-match or hardware certification.",
+    "Native frames are emulated VBlank entries; requested host seconds do not define emulated duration.",
+    "Manual mc0 files are separately observed artifacts, not autosave receipt entries. The Right run copied the A mc0 and then replaced its destination copy with a new successful save.",
+    "Frame-bounded manual identity, actual held layers and source-defined actor call chains support the game-consumption claims; host SDL acceptance alone does not.",
+    "The goal/active-video frames and manual previews were visually inspected. Right movement distance and every action/context remain outside the claim.",
+    "Resident report phase5 alone does not exclude adapter CD I/O; these two measured input intervals additionally have zero CD command/read deltas."
+  ]
+}

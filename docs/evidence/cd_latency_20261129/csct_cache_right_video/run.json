@@ -1,0 +1,155 @@
+{
+  "capture_mode": "Actual Mednafen video resumed from a verified copied checkpoint; not a fresh boot",
+  "resume_requested": true,
+  "resume_verified": true,
+  "source_run": "/tmp/tecmo-user-bug/csct_cache_selector21",
+  "source_autosave_sha256": "232c21ced48d75e7c1fbe2090f4d23ae56b83483d62f55c7bfbaef4649cee3a7",
+  "argv": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+    "-video.driver",
+    "softfb",
+    "-sound",
+    "0",
+    "-autosave",
+    "1",
+    "-ss.region_autodetect",
+    "0",
+    "-ss.region_default",
+    "na",
+    "-ss.bios_na_eu",
+    "/workspace/scratch/8b8901005a7e/project_sources/02-mpr-17933-2-.bin",
+    "-ss.cart",
+    "none",
+    "-filesys.path_state",
+    "/tmp/tecmo-user-bug/csct_cache_right_video/emulator_state/mcs",
+    "-filesys.path_sav",
+    "/tmp/tecmo-user-bug/csct_cache_right_video/emulator_state/sav",
+    "-filesys.path_savbackup",
+    "/tmp/tecmo-user-bug/csct_cache_right_video/emulator_state/b",
+    "-filesys.path_pgconfig",
+    "/tmp/tecmo-user-bug/csct_cache_right_video/emulator_state/pgconfig",
+    "-qtrecord.vcodec",
+    "cscd",
+    "-qtrecord",
+    "/tmp/twc_capture_rwa41dvd/capture.mov",
+    "/tmp/tecmo-user-bug/build_b/game.cue"
+  ],
+  "wall_seconds": 3.218,
+  "exit_code": 0,
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "input_images_before_run": [
+    {
+      "path": "/tmp/tecmo-user-bug/build_b/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19199376,
+      "sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+    },
+    {
+      "path": "/tmp/tecmo-user-bug/build_b/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 16717824,
+      "sha256": "2dae008033e46a955de91cd84a94666a59035d9dccfb6cff278a6255f39926eb"
+    }
+  ],
+  "input_images_after_run": [
+    {
+      "path": "/tmp/tecmo-user-bug/build_b/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19199376,
+      "sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+    },
+    {
+      "path": "/tmp/tecmo-user-bug/build_b/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 16717824,
+      "sha256": "2dae008033e46a955de91cd84a94666a59035d9dccfb6cff278a6255f39926eb"
+    }
+  ],
+  "original_autosave_unchanged": true,
+  "input_injection": {
+    "preload": "/tmp/tecmo-continue-recovered/native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so",
+    "preload_sha256": "3458efad45fb17b6a07a184fe13a9363d41f12568832b62431a0c831a7e59bd1",
+    "script": "/tmp/tecmo-user-bug/csct_cache_right_video/input_schedule.txt",
+    "script_sha256": "2c850e4f28fe9d89d0b520a82775f9fc743bbe905fef5f027239b7a717d257b6",
+    "log": "/tmp/tecmo-user-bug/csct_cache_right_video/input_events.jsonl",
+    "mechanism": "SDL keyboard events consumed by Mednafen's normal input path; no game RAM writes",
+    "launcher_env": {
+      "SHARUN_ALLOW_LD_PRELOAD": "1"
+    },
+    "log_sha256": "4a9adfb65f5138478b2f54c9392ee7bb5311b151b16bb32090a1e5bc37dca729",
+    "inputs_unchanged": true,
+    "validation": {
+      "one_injector_started": true,
+      "no_injector_errors": true,
+      "exact_schedule_submitted": true,
+      "ordered_successful_SDL_queue_events": true,
+      "script_completed_with_keys_released": true,
+      "injector_and_script_unchanged": true
+    },
+    "validated": true,
+    "validation_scope": "Requested host events entered SDL's queue; emulated game response requires separate state/video verification"
+  },
+  "limitations": "Emulator only; sound disabled; resumed execution",
+  "inputs_unchanged_during_run": true,
+  "autosaves": [
+    {
+      "path": "/tmp/tecmo-user-bug/csct_cache_right_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+      "bytes": 1586832,
+      "sha256": "619736da90a63d78e077c125588d1d4e5486b4c2c806870150886fdf64cee627"
+    }
+  ],
+  "capture_finalized": true,
+  "source_movie": {
+    "path": "/tmp/twc_capture_rwa41dvd/capture.mov",
+    "bytes": 34565409,
+    "sha256": "44cd642504cca5a64e1909cb8a319fef72f77523b74f9f43692acacce252ae65",
+    "retained": false
+  },
+  "video_metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "cscd",
+        "width": 10560,
+        "height": 480,
+        "nb_frames": "171",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "2.852800"
+    }
+  },
+  "frame": {
+    "path": "/tmp/tecmo-user-bug/csct_cache_right_video/frame.png",
+    "sha256": "9b8d35c603fc7e5f5e6b0729297e62cc086669db5cb12c3d9231835b5df48985"
+  },
+  "mp4": {
+    "path": "/tmp/tecmo-user-bug/csct_cache_right_video/capture.mp4",
+    "bytes": 2053706,
+    "sha256": "a815b4a3f780d13f28f5a40814dee7734fdb92aefe0743a27cda76b50e517681"
+  },
+  "resume_continuity": {
+    "verified": true,
+    "checks": {
+      "new_autosave_replaced_the_copied_source": true,
+      "same_initialized_kernel_in_both_states": true,
+      "same_resident_report_identity": true,
+      "retained_completed_read_baseline": true,
+      "native_frames_continue_consistently": true,
+      "source_frame_count_exceeds_short_fresh_boot": true
+    },
+    "source_native_frames": 4174,
+    "final_native_frames": 4345,
+    "source_completed_reads": 41,
+    "final_completed_reads": 42,
+    "recorded_video_frames": 171,
+    "scope": "Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound"
+  }
+}

@@ -1,8 +1,8 @@
 JO_SDK_DIR ?= ../../cd_environment/sdk/joengine-2026.7
 JO_ENGINE_SRC_DIR ?= $(JO_SDK_DIR)/jo_engine
 COMPILER_DIR ?= $(JO_SDK_DIR)/Compiler
-JO_GAME_TITLE = TWC98 RESIDENT BRIDGE R03
-JO_GAME_VERSION = V0.032
+JO_GAME_TITLE = TWC98 CD V6 DIAGNOSTIC
+JO_GAME_VERSION = V0.033
 JO_GAME_RELEASE_DATE = 20261129
 JO_GAME_MAKER_ID = TWC98 PORT
 JO_GAME_PRODUCT_NUMBER = TWC98-O03
@@ -20,5 +20,5 @@ JO_GLOBAL_MEMORY_SIZE_FOR_MALLOC = 32768
 SRCS = main.c
 include $(COMPILER_DIR)/COMMON/jo_engine_makefile
 
-main.o: payload_generated.h
+main.o: payload_generated.h boot_status.h
 game.iso: cd/PROGRAM.BIN cd/KERNEL.BIN cd/TRANSFER.BIN $(wildcard cd/*.DAT cd/*.BIN cd/*.SEQ)

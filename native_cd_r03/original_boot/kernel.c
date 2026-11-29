@@ -3,6 +3,7 @@
 #include "services/twc_stv_leaves.h"
 #include "services/twc_stv_config.h"
 #include "handoff/twc_retail_handoff.h"
+#include "boot_status.h"
 
 #ifndef TWC_ENABLE_RETAIL_HANDOFF
 #define TWC_ENABLE_RETAIL_HANDOFF 0
@@ -298,7 +299,11 @@ static unsigned reset_service(void)
     ++twc_kernel_report.reset_calls;
     result = twc_retail_handoff_reset();
     twc_kernel_report.reset_result = result;
-    if (result != 0u) stop(result, (u32)return_pc);
+    if (result != 0u) {
+        twc_boot_status_reset(TWC_BOOT_STATUS_RESET,
+                              twc_kernel_report.reset_calls, result);
+        stop(result, (u32)return_pc);
+    }
     return result;
 }
 #endif

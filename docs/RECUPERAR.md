@@ -6,8 +6,28 @@ El código fuente, los scripts, los contratos de hardware, los mapas de memoria,
 
 Los binarios que contienen ROM, BIOS o recursos del juego se reconstruyen con los archivos locales indicados abajo. El checkpoint completo de trabajo R03 también se guardó por separado; su nombre y huella están en `docs/checkpoints.json`. Los informes conservados aquí permiten comprobar la identidad de cada disco y estado original cuando se dispone de ese checkpoint.
 
+### Elegir la identidad antes de reconstruir
+
+El candidato actual B incorpora cambios de CD y diagnóstico visible a raíz de
+la incidencia descrita en [INCIDENCIA_CD_Y_ARRANQUE.md](INCIDENCIA_CD_Y_ARRANQUE.md).
+No sustituye retrospectivamente las imágenes de los estados históricos.
+
+| Imagen | SHA-256 de `game.bin` | Uso |
+| --- | --- | --- |
+| v5 histórico | `c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f` | Sesiones/P2 y estados anteriores a los cambios de CD |
+| B congelado y ejecutado | `fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608` | Capturas `csct_cache_*` y comparación controlada de navegación |
+| Reconstrucción posterior de B | `375ef20fa7894b8d14eda31b9bf75d1489798de8a20a1b7174632c3345884019` | Cinco ejecutables/payloads iguales, imagen ISO con identidad distinta |
+
+La [comparación de reconstrucción](evidence/cd_latency_20261129/after_t_clobber_binary_comparison.json)
+no reasigna los recibos de `fabd…` a `375…`. Las marcas de tiempo del CD pueden
+dar otro hash en una reconstrucción futura. Para inspeccionar o continuar una
+captura, conserva su disco exacto, su ELF/kernel y sus manifiestos; el nombre de
+la carpeta o el formato v5/208 del informe no bastan. Los metadatos del B
+ejecutado están en [build_b/](evidence/cd_latency_20261129/build_b/build_report.json).
+Para validar una imagen nueva, inicia una captura nueva desde su propio disco.
+
 La ampliación de [sesiones sucesivas y P2](VALIDACION_SESIONES_Y_P2.md) reutiliza
-el candidato v5 exacto y añade un suplemento de estados. Para revalidar el cierre,
+el candidato histórico v5 exacto y añade un suplemento de estados. Para revalidar el cierre,
 extrae también el archivo padre de 32 estados, conserva sus manifiestos/kernel
 y usa `verify_session_delta.py close` con `--baseline-run` apuntando a
 `recovered/repeat_late`, el estado final `recovered/repeat_close`, `--build-dir`
@@ -15,6 +35,40 @@ al `native_cd_r03/original_boot` del padre y `--epr` al programa original
 verificado. El informe de salida debe quedar fuera de las capturas. No cambies
 los recibos históricos para adaptar sus rutas; los inspectores reciben las
 ubicaciones actuales y comprueban la relación por hashes.
+
+### Entrega v6 CD Diagnóstico y respaldo de la incidencia
+
+La [identidad de entrega](evidence/cd_latency_20261129/delivery_candidate.json)
+fija el B ejecutado `fabd…`, su KERNEL y sus límites. «v6» es el nombre de esta
+entrega, mientras el formato del informe residente sigue siendo v5/208.
+
+- `Tecmo_World_Cup_98_V6_MODE_CD_Diagnostico_20261129.zip`: carpeta
+  `Tecmo_World_Cup_98_V6_CD_Diagnostico/` con `game.bin`, `game.cue`, LEEME y
+  SHA256. Es el candidato normal; no contiene el fixture `62801`, la imagen
+  experimental A, el baseline v5 ni estados del emulador.
+- `Tecmo_World_Cup_98_V6_Evidencia_20261129.tar.xz`: raíz
+  `Tecmo_World_Cup_98_V6_Evidencia_20261129/`, con `experiment/` para las
+  capturas nuevas y `build_b`, `builds/v5/` para el build de comparación y
+  `legacy_states/` para los estados anteriores. Su `MANIFEST.json` registra
+  la identidad de los miembros. Esta copia de análisis contiene controles y
+  fallos deliberados que no forman parte de la entrega MODE.
+
+El [índice de capturas](evidence/cd_latency_20261129/new_capture_archive_index.json)
+coteja 23 autosaves nuevos y registra por separado cuatro guardados manuales.
+Referencia además 44 autosaves históricos, verificados en su propio índice,
+sin solapamiento de hashes: 67 autosaves distintos y cuatro manuales en total.
+No todos ejecutan B; el índice distingue cada disco y cada padre. Los manuales
+no se hacen pasar por entradas del recibo automático.
+
+Extrae el respaldo en un directorio nuevo y verifica `MANIFEST.json` antes de
+continuar. Para cada captura bajo `experiment/`, usa `build_b` si el índice la
+clasifica como B y `builds/v5` si corresponde al v5 histórico. Para padres fuera
+del experimento, sigue `legacy_index_entry` hasta
+`experiment/legacy_archive_sources.json` y su miembro bajo `legacy_states/`:
+las ramas `v5_a_held_manual` y `v5_right_held_manual` proceden de la entrada 21,
+`run42_match_video`; `v5_right_video_control`, de la entrada 12, `run34_menu`.
+El hash de padre debe coincidir antes de reanudar. Los recibos conservan sus
+rutas originales; no necesitan reescribirse para esta recuperación.
 
 ## 2. Requisitos
 
@@ -59,7 +113,10 @@ Con el SDK ya preparado, bastan `--rom-zip` y, si hace falta, `--bios`. El scrip
 
 ## 4. Compilar el lanzador del programa original
 
-La configuración actual combina el arranque temporal, el servicio de tiempo completo, la adaptación RTC, la retención de A/B/C/START y el muestreo previo a INTBACK:
+La configuración B combina el arranque temporal, el servicio de tiempo completo,
+la adaptación RTC, la retención de A/B/C/START y el muestreo previo a INTBACK.
+Las fuentes actuales incluyen el controlador CD por eventos CSCT, la caché de
+metadatos raíz y el panel de arranque sin flags nuevos para esas tres funciones:
 
 ```sh
 python3 native_cd_r03/original_boot/build_original.py \
@@ -70,13 +127,24 @@ python3 native_cd_r03/original_boot/build_original.py \
 
 `--timing-full` exige respaldo nativo y es incompatible con `--timing-begin`. Implementa `0x688/00/01/10/11/20/21` sobre el reloj canónico y el estado existente del respaldo. `--transient-boot` mueve la inicialización de un solo uso a TRANSFER y conserva un stub residente; las exportaciones proceden del mismo ELF y se comprueban por separado. El perfil completo actual necesita ese espacio recuperado. La aserción de memoria sigue rechazando cualquier combinación que no quepa.
 
-Este build produce un TRANSFER de 536 bytes, un kernel inicializado de 9.096 bytes y un fin residente en `0x06003c84`, con 124 bytes libres antes de la ventana privada. La inicialización debe probarse desde un **arranque nuevo**. No reanudes estados de una imagen anterior para validar la distribución nueva.
+El B comprobado produce un TRANSFER de 536 bytes, un kernel inicializado de
+9.168 bytes y un fin residente en `0x06003cd8`, con **40 bytes libres** antes de
+la ventana privada. Su KERNEL tiene SHA-256
+`1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c`.
+Los 9.096 bytes y el margen de 124 pertenecen al v5 anterior. La inicialización
+de cada nueva compilación debe probarse desde un **arranque nuevo**. No reanudes
+estados de una imagen anterior para validar la distribución nueva.
 
 `--rtc-io-rebase` activa automáticamente los diagnósticos compactos y exige respaldo nativo. Sin latch usa v3/208. `--start-edge-latch` exige entrada nativa, activa diagnósticos compactos y usa v4/208; no exige RTC por sí mismo. Los campos R0/R1 del informe cuentan ajustes RTC y flancos START pendientes hasta una parada terminal. `--action-edge-latch` exige el perfil START y selecciona v5/208, con A/B/C/START en formato de juego y máscara `0x0f000f00` en el mismo offset 68. En fase terminal R0/R1 vuelven a ser registros. Sin la opción nueva se conserva v4. Los inspectores rechazan las mezclas. Véase [RETENCION_ACCIONES.md](RETENCION_ACCIONES.md).
 
 `--input-before-intback` exige entrada nativa y reordena solo un bloque verificado de 60 bytes del programa original. No añade código al kernel ni exige por sí mismo RTC o START. Los stubs de servicios se enlazan por nombre y solo permanecen los necesarios; los manifiestos históricos con tabla indexada siguen siendo legibles.
 
-La compatibilidad anterior permanece disponible: omitir `--action-edge-latch` reproduce KERNEL/TRANSFER/PROGRAM del checkpoint v4. El perfil de los primeros partidos también omite esa opción y usa la misma orden, sustituyendo `--timing-full --transient-boot` por `--timing-begin`. Se comprobó que su kernel y transición siguen coincidiendo byte a byte con la versión previa. Las configuraciones tempranas son:
+Las comparaciones históricas de compatibilidad se hicieron antes de B: en
+aquellas fuentes, omitir `--action-edge-latch` reprodujo los payloads v4 y el
+perfil `--timing-begin` conservó su kernel/transición. Omitir esas opciones en
+las fuentes actuales no revierte el controlador CD ni el diagnóstico nuevo.
+Para reconstruir exactamente un perfil histórico, recupera primero sus fuentes
+y entradas del checkpoint correspondiente. Sus configuraciones tempranas eran:
 
 ```sh
 # Run03 histórico: entrada nativa, sin respaldo ni adaptación RTC.
@@ -120,7 +188,14 @@ python3 native_cd_r03/boot_analysis/native_backup/timing_full_inspection/inspect
 
 El recibo SDL prueba entrega de eventos al emulador; la aceptación del juego se verifica por separado. La inyección y los verificadores de moneda, START, equipo y acciones se documentan en `native_cd_r03/boot_analysis/input_injection/README.md`. El horario anterior no elige un equipo ni acredita un partido por sí solo.
 
-Una continuación conserva disco/BIOS/estado y comprueba que se reanudó el checkpoint:
+La fase 5 del informe de archivos tampoco acredita por sí sola ausencia de E/S
+ni disponibilidad de control humano. Los adaptadores tienen rutas de lectura
+adicionales y el juego puede estar en una secuencia de gol o saque inicial.
+Comprueba también la tarea original, los contadores de juego y el actor de la
+escena, como se explica en el [informe de la incidencia](INCIDENCIA_CD_Y_ARRANQUE.md).
+
+Una continuación conserva disco/BIOS/estado y comprueba su identidad y la
+consistencia de contadores con el checkpoint de origen:
 
 ```sh
 python3 native_cd_r03/original_boot/run_state_extended.py \
@@ -130,6 +205,30 @@ python3 native_cd_r03/original_boot/run_state_extended.py \
 ```
 
 El comando no equivale a un arranque nuevo. Cada directorio conserva su recibo, estado y verificaciones. No reanudes entre builds distintos aunque el nombre del CUE coincida.
+
+En una captura solo de estado, la cota basada en segundos del host es una
+heurística: no aporta un recuento independiente de fotogramas emulados ni
+demuestra por sí sola la exclusión estricta de un arranque nuevo. Conserva el
+linaje exacto y respeta el alcance declarado en el recibo; las comparaciones de
+latencia con vídeo cuentan sus fotogramas reales por separado.
+
+### Diagnóstico de una parada de arranque
+
+El panel aparece después de que `jo_core_init` devuelva y muestra etapas antes
+de las operaciones bloqueantes, contador de callbacks, errores y palabras
+reales de BIOS. Los fallos `62801..62803` de la primera llamada de reset se
+dibujan sobre el mapa conservado sin volver a llamar a Jo. El contrato y la
+tabla de etapas están en [BOOT_DIAGNOSTICS.md](../native_cd_r03/original_boot/BOOT_DIAGNOSTICS.md).
+Una pantalla del SDK sin panel es una observación diferente y debe conservarse
+con su texto exacto.
+
+Una parada temprana puede ocurrir antes del primer frame nativo; no la fuerces
+a pasar un verificador de continuación positiva. El control negativo aislado
+de `62801` conserva un arranque nuevo y el último fotograma real de su película,
+con [extracción e identidad registradas](evidence/cd_latency_20261129/fault62801_fresh20/terminal_frame_extraction.json).
+Ese fixture está marcado NOT FOR HARDWARE y queda excluido del candidato normal.
+No prueba el arranque en Saturn físico. Para la prueba física posterior del B
+normal, registra modelo/región, método de carga y foto completa de la pantalla.
 
 ### Verificar un cierre de tiempos
 
@@ -228,7 +327,7 @@ python3 native_cd_r03/boot_analysis/rtc_guard/diagnose.py
 
 El primer comando comprueba la identidad del kernel, el disco y los parches observados; el segundo reconstruye la condición RTC desde la ROM verificada y los estados capturados. El fallo run06 se conserva para diagnóstico y no debe presentarse como una prueba aprobada. Las capturas se hicieron en arranques independientes de la misma imagen; no forman una única sesión reanudada.
 
-## 8. Restaurar el candidato v5 ya ejecutado
+## 9. Restaurar el candidato histórico v5 ya ejecutado
 
 `TecmoWorldCup98_Saturn_MODE_Candidato_v5_20261129.zip` contiene únicamente
 la carpeta de juego `Saturn/TecmoWorldCup98_v5`, las instrucciones y hashes.

@@ -2,7 +2,58 @@
 
 Port en desarrollo de **Tecmo World Cup '98 de Sega ST-V a Sega Saturn**, con carga desde CD y dispositivos que presentan una unidad de CD, como MODE. El trabajo ejecuta el programa SH-2 original y adapta sus dependencias del cartucho y del hardware arcade.
 
-## Candidato actual v5 reconstruido
+## Estado actual: incidencia de latencia y candidato B
+
+**El port todavía no tiene usabilidad ni arranque físico validados.** El usuario
+ha comunicado que Saturn permanece en la pantalla de Jo Engine y que v5 tarda
+demasiado en las transiciones de Mednafen, con crédito operativo y controles
+ordinarios aparentemente sin respuesta. Llegar finalmente a un estado de juego
+no acreditaba tiempos de respuesta aceptables. Las pruebas históricas de v5 se
+conservan más abajo, con sus propias identidades.
+
+El candidato experimental **B**, identificado para entrega como **v6 CD
+Diagnóstico**, cambia el controlador de CD: espera eventos
+CSCT para consultar sectores, protege la transacción comando/respuesta y
+conserva metadatos validados del directorio. En una comparación controlada de la
+misma carga `TEXTM1.DAT`, el déficit entre entradas nativas y vueltas del juego
+baja de **104 a 52**, y los comandos de **102 a 51**. Es una reducción del 50 %
+en esa operación; no demuestra que todo el juego o el arranque sean dos veces
+más rápidos. La [comparación completa](docs/evidence/cd_latency_20261129/controlled_right_latency_comparison.json)
+verifica el mismo archivo, equipos, contenido en memoria y paso de navegación.
+
+| Identidad actual | Valor |
+| --- | --- |
+| BIN B congelado y ejecutado | `fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608` |
+| KERNEL B | `1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c` |
+| Reserva residente | 9.168 bytes inicializados; fin `0x06003cd8`, **40 bytes libres** |
+| BIN regenerado, identidad distinta | `375ef20fa7894b8d14eda31b9bf75d1489798de8a20a1b7174632c3345884019` |
+
+La reconstrucción `375…` mantiene los mismos cinco ejecutables/payloads
+comprobados, pero cambia la imagen completa y sus metadatos ISO. Los recibos de
+B siguen vinculados a `fabd…`. Ningún estado antiguo v5 se atribuye a B ni se
+reanuda bajo él.
+
+El arranque B, crédito/START, navegación y salida del selector tras A están
+observados. Después de una secuencia original de gol y saque, dos ventanas
+cortas verifican A antes del timeout y Right aplicado al rumbo solicitado del
+mismo actor humano con posesión. Cada una suma 160 entradas nativas y 160
+vueltas del juego, sin lecturas ni comandos CD nuevos: la
+[aceptación pasa 25 comprobaciones](docs/evidence/cd_latency_20261129/csct_cache_gameplay_acceptance.json).
+Esto no certifica un partido completo, todas las acciones ni la usabilidad
+general. El panel nuevo localiza etapas del arranque y fallos tempranos de reset.
+Un fixture aislado mostró realmente `RESET 00062801` en Mednafen, con 19
+comprobaciones, pero eso **no resuelve todavía el fallo de Saturn físico**.
+
+La entrega normal se llama
+`Tecmo_World_Cup_98_V6_MODE_CD_Diagnostico_20261129.zip`; el respaldo de estados
+y medios, `Tecmo_World_Cup_98_V6_Evidencia_20261129.tar.xz`. La
+[identidad de entrega](docs/evidence/cd_latency_20261129/delivery_candidate.json)
+conserva el disco B ejecutado. «v6» identifica la entrega; el informe residente
+sigue usando el formato v5/208.
+
+[Incidencia y resultados](docs/INCIDENCIA_CD_Y_ARRANQUE.md) · [Estado y siguiente paso](docs/ESTADO.md) · [Recuperación por identidad](docs/RECUPERAR.md) · [Arquitectura](docs/ARQUITECTURA.md)
+
+## Checkpoint histórico v5 reconstruido
 
 La [ampliación de validación](docs/VALIDACION_SESIONES_Y_P2.md) verifica una
 segunda partida P1 y su acumulación de tiempos, además de moneda/START,
@@ -10,7 +61,7 @@ selección, derecha y confirmación A de P2. Incluye audio PCM prolongado,
 68 métodos nuevos de host aprobados y evidencia de ejecución nueva. Se utiliza
 el mismo BIN v5 descrito a continuación.
 
-**La retención A/B/C/START está integrada y el candidato se ha reconstruido.** Su BIN actual es `c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f`. KERNEL, TRANSFER y PROGRAM coinciden exactamente con los del primer v5; el disco completo tiene una identidad nueva. El perfil usa reporte v5/208, 9.096 bytes de kernel y deja 124 bytes libres.
+**La retención A/B/C/START quedó integrada en el candidato reconstruido v5.** El BIN de este checkpoint es `c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f`. KERNEL, TRANSFER y PROGRAM coinciden exactamente con los del primer v5; el disco completo tiene una identidad nueva. Ese perfil usa reporte v5/208, 9.096 bytes de kernel y deja 124 bytes libres.
 
 Un reinicio borró los MCA, BIN y vídeos originales de `run34`–`run48`. Sus informes compactos publicados siguen en Git y conservan el hash anterior, `0ebd82972df54ebcf48a21f9946a4f4a4dd64d8e031abca29f1c68d5bc743906`. Registran las primeras pruebas de A/B/C durante lectura. Los nuevos resultados de la imagen reconstruida se identifican por separado.
 
@@ -36,7 +87,10 @@ El checkpoint anterior Japón–Escocia ya verificó movimiento y una acción de
 
 [English overview](docs/README_EN.md) · [Reconstruir el entorno](docs/RECUPERAR.md) · [Estado y siguiente paso](docs/ESTADO.md) · [Cierre, arranque temporal y audio](docs/CIERRE_Y_AUDIO.md) · [Arquitectura](docs/ARQUITECTURA.md)
 
-## Qué está conseguido
+## Resultados históricos por checkpoint
+
+Esta tabla conserva los resultados de cada imagen. No traslada sus estados ni
+sus conclusiones de controles a B, y no constituye una validación de usabilidad.
 
 | Área | Resultado comprobado | Evidencia |
 |---|---|---|

@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "date": "2026-11-29",
+  "label": "v6 CD diagnostic candidate, frozen build B",
+  "mode_zip": "Tecmo_World_Cup_98_V6_MODE_CD_Diagnostico_20261129.zip",
+  "normal_bin": {
+    "filename": "game.bin",
+    "bytes": 19199376,
+    "sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+  },
+  "normal_cue": {
+    "filename": "game.cue",
+    "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+  },
+  "kernel": {
+    "bytes": 9168,
+    "sha256": "1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c",
+    "resident_end": "0x06003cd8",
+    "bytes_before_fixed_limit": 40
+  },
+  "runtime_report_profile": "v5/208 retained; v6 identifies the new delivery, not a changed report ABI",
+  "rebuilt_current_bin_sha256": "375ef20fa7894b8d14eda31b9bf75d1489798de8a20a1b7174632c3345884019",
+  "rebuild_distinction": "The current generated build report identifies the later rebuild; B runtime receipts identify frozen B. Executable payloads match, but complete disc hashes differ. Neither identity is rewritten.",
+  "verified": [
+    "Fresh boot and normal coin/START reach P1 team selector in Mednafen 1.32.1.",
+    "Matched Brazil-to-Japan selection loads identical TEXTM1.DAT; observed main-loop deficit104 to52 native frames; CD commands102 to51.",
+    "Human kickoff A is consumed before wait timeout149<300; Right reaches the original direction branch for the same human actor8 with possession and requests heading4000.",
+    "A and Right released intervals each advance160 game loops for160 native frames, without CD commands or completed reads.",
+    "Separately invalid forced-reset fixture visibly displays RESET00062801; it is not the MODE candidate."
+  ],
+  "not_established": [
+    "Physical Saturn/MODE startup; reported launcher halt is still unlocalized.",
+    "Latency and responsiveness of every transition, all controls/modes or a complete B match.",
+    "Full audiovisual accuracy or persistent backup."
+  ],
+  "acceptance_reports": {
+    "navigation_latency": "controlled_right_latency_comparison.json",
+    "gameplay_input": "csct_cache_gameplay_acceptance.json",
+    "early_failure_display": "fault62801_fresh20/verification.json",
+    "native_review": "final_independent_native_review.json",
+    "input_regression_review": "native_input_regression_review.json",
+    "frozen_artifacts": "frozen_b_delivery_identity_check.json"
+  },
+  "exclusions_from_mode_zip": [
+    "v5 baseline disc",
+    "experiment A disc",
+    "invalid62801 fixture",
+    "rejected retained-root partition prototype",
+    "emulator savestates"
+  ],
+  "next_hardware_observation": "Cold boot the normal candidate. If stalled, capture the complete screen, STAGE/FLAGS/ERR/RESET/BIOS/FRAMES if visible, and Saturn model/region plus loading method."
+}

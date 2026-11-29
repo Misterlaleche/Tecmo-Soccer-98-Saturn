@@ -1,0 +1,155 @@
+{
+  "schema": 1,
+  "purpose": "NOT FOR HARDWARE: forced62801 reset-renderer negative control",
+  "passed": true,
+  "checks": {
+    "emulator_clean_exit": true,
+    "fresh_capture_no_resume_or_injection": true,
+    "exact_fixture_bin": true,
+    "inputs_unchanged": true,
+    "single_autosave": true,
+    "state_digest_matches_receipt": true,
+    "resident_kernel_matches_frozen_fixture": true,
+    "terminal_phase255": true,
+    "error62801": true,
+    "first_reset_only": true,
+    "reset_result62801": true,
+    "vdp2_reset_text62801": true,
+    "vdp2_expected_console_mode": true,
+    "takeover_stage_and_flags": true,
+    "original_rom_value_observed": true,
+    "actual_final_png_created": true,
+    "normal_build_and_worktree_critical_files_preserved": true,
+    "production_guard_preserved": true,
+    "mednafen1321": true
+  },
+  "fixture_source_root": "/tmp/tecmo-user-bug/fault_fixture_src",
+  "fixture_bin_sha256": "acccb3ed8a2e4d972d531aff661389f93de13fa66ba9c9f3146dee8ba866b991",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "state_path": "/tmp/tecmo-user-bug/fault62801_fresh20/emulator_state/mcs/game.9b40577f0323e5e02aab83746e55bde7.mca",
+  "state_sha256": "906db931679b7de0ad144834472bdb299276d22054bdc23fe6e669c693ebd3b3",
+  "kernel_report": {
+    "version": 5,
+    "phase": 255,
+    "error": 403457,
+    "reset_calls": 1,
+    "reset_result": 403457
+  },
+  "vdp2_panel": {
+    "stage": "00000057",
+    "flags": "0000003F",
+    "loader_error": "00000000",
+    "reset": "00062801",
+    "frames": "00000078",
+    "ROM00": "20000200",
+    "ROM04": "06002000",
+    "ROM600": "0600094A",
+    "ROMA00": "0600094A",
+    "API280": "06000810",
+    "API300": "06000794",
+    "API340": "060007B0"
+  },
+  "vdp2_PNCN0": "0xc00c",
+  "vdp2_display_on": true,
+  "visual_inspection": {
+    "image": "/tmp/tecmo-user-bug/fault62801_fresh20/terminal_frame.png",
+    "observed_reset_line": "RESET 00062801",
+    "observed_stage_line": "STAGE 00000057 ENTER TRANSFER",
+    "method": "Direct inspection of actual final PNG extracted by ffmpeg from fresh movie; no generated rendering or state mutation"
+  },
+  "frame_selection_note": "Original run.json/frame.png remains unchanged: the generic runner extracts one second before end and that frame still has RESET00000000. terminal_frame.png is the actual final decoded frame from the same movie and shows the later terminal error. No additional emulator execution or resume was used.",
+  "video_metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "cscd",
+        "width": 10560,
+        "height": 480,
+        "avg_frame_rate": "200000/3343",
+        "nb_frames": "1180",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "19.723700"
+    }
+  },
+  "requested_host_seconds": 20,
+  "wall_seconds": 20.211,
+  "artifacts": {
+    "run.json": {
+      "path": "/tmp/tecmo-user-bug/fault62801_fresh20/run.json",
+      "bytes": 3805,
+      "sha256": "51fecceb26079f479bdbdce3d188dc786cce740b25ab0ce78b656995fccbb2b0"
+    },
+    "fixture_execution.json": {
+      "path": "/tmp/tecmo-user-bug/fault62801_fresh20/fixture_execution.json",
+      "bytes": 1272,
+      "sha256": "094e4715a0dbed837420b3c315414f89890528121d5bf3ae7f53b1b72c5ae1d1"
+    },
+    "diagnostic.json": {
+      "path": "/tmp/tecmo-user-bug/fault62801_fresh20/diagnostic.json",
+      "bytes": 5505,
+      "sha256": "80984f3f13d48f7197d78ddca32ece09aedc3d36d54abc3b518b7a7630487c21"
+    },
+    "frame.png": {
+      "path": "/tmp/tecmo-user-bug/fault62801_fresh20/frame.png",
+      "bytes": 14186,
+      "sha256": "17c2be75bd6cf048ae7353d4a91eb245883324f70ac850285ed1638c684f7d37"
+    },
+    "terminal_frame.png": {
+      "path": "/tmp/tecmo-user-bug/fault62801_fresh20/terminal_frame.png",
+      "bytes": 14277,
+      "sha256": "cf20ccf2a7fe7713adb99e247af47359007e73359fed304ec944bc24388effd9"
+    },
+    "terminal_frame_extraction.json": {
+      "path": "/tmp/tecmo-user-bug/fault62801_fresh20/terminal_frame_extraction.json",
+      "bytes": 399,
+      "sha256": "96fa5496005bb66c273841cbb27214b03f115cf70e75acfdfe0558a79a345d54"
+    },
+    "capture.mov": {
+      "path": "/tmp/tecmo-user-bug/fault62801_fresh20/capture.mov",
+      "bytes": 186637375,
+      "sha256": "94195bcb3cd6cdab9393477d9266498f598239adf2c878fabac9722506a6513c"
+    },
+    "capture.mp4": {
+      "path": "/tmp/tecmo-user-bug/fault62801_fresh20/capture.mp4",
+      "bytes": 3081664,
+      "sha256": "e584d15d40af198fa2edab7e10b934403a7785a412955e0bc55436265abb5a9b"
+    }
+  },
+  "protected_critical_files": {
+    "normal_build_b": {
+      "build/kernel.elf": true,
+      "build/kernel.bin": true,
+      "build/transition.bin": true,
+      "game.elf": true,
+      "game.raw": true,
+      "game.ip.bin": true,
+      "game.iso": true,
+      "game.bin": true,
+      "game.cue": true,
+      "cd/PROGRAM.BIN": true,
+      "cd/KERNEL.BIN": true,
+      "cd/TRANSFER.BIN": true
+    },
+    "worktree": {
+      "build/kernel.elf": true,
+      "build/kernel.bin": true,
+      "build/transition.bin": true,
+      "game.elf": true,
+      "game.raw": true,
+      "game.ip.bin": true,
+      "game.iso": true,
+      "game.bin": true,
+      "game.cue": true,
+      "cd/PROGRAM.BIN": true,
+      "cd/KERNEL.BIN": true,
+      "cd/TRANSFER.BIN": true
+    }
+  },
+  "scope": "Emulator negative control of visible early reset failure only. No physical Saturn observation, later-reset rendering certification, general gameplay verdict, state patch, or copied-state continuity claim."
+}

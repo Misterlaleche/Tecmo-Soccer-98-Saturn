@@ -1,0 +1,290 @@
+{
+  "schema": 1,
+  "reviewed_utc": "2026-11-29T18:07:05.652341+00:00",
+  "reviewer": "independent next_step_review agent",
+  "result": "No concrete blocking defect found in the reviewed handwritten native and diagnostic changes",
+  "scope": "Read-only review of active sources and preserved artifacts, host tests, one independent SH-2 object compile. No emulator, source mutation, capture mutation, memory-boundary change or physical-hardware test.",
+  "source_files": [
+    {
+      "path": "native_cd_r03/original_boot/backend/twc_cd_hw.c",
+      "bytes": 4315,
+      "sha256": "17e60ebe2c85a90fc5bfbf12090e4a9379d37bea5fe72a0c6ef7db0bb318e0ef"
+    },
+    {
+      "path": "native_cd_r03/original_boot/backend/twc_cd_io.h",
+      "bytes": 1302,
+      "sha256": "dd92ba40f3c7edca559d06099d5956f98cb0d1084f04fa5bd365112852084edc"
+    },
+    {
+      "path": "native_cd_r03/original_boot/backend/twc_cd_internal.h",
+      "bytes": 326,
+      "sha256": "9a1ebac6aec11f38c00560241a9b37b000debb2deb7a6e13380e3d9d6e3d6421"
+    },
+    {
+      "path": "native_cd_r03/original_boot/backend/twc_cd_reader.c",
+      "bytes": 6499,
+      "sha256": "e372451d8912bf05b13bef3809aefd320cfd3710ac9b3253873c3b5f6df5acdc"
+    },
+    {
+      "path": "native_cd_r03/original_boot/backend/test_cd_hw.c",
+      "bytes": 8208,
+      "sha256": "b4a2520988a5716a845f27268a6059827d822cfba09d9654883e33801da902cf"
+    },
+    {
+      "path": "native_cd_r03/original_boot/backend/test_cd_directory_cache.c",
+      "bytes": 9888,
+      "sha256": "121565d9b5bd4bd23d99934ac11d03eb27f7cacfa167d77a07d5f40a9ce80709"
+    },
+    {
+      "path": "native_cd_r03/original_boot/main.c",
+      "bytes": 10375,
+      "sha256": "e9f47a2a1c3032808f97dd96a9af040fb864310389c85e3a4db9fa9c5fd6b86d"
+    },
+    {
+      "path": "native_cd_r03/original_boot/kernel.c",
+      "bytes": 14684,
+      "sha256": "cebf5541efbae625eaee7d3a13a2daf7a6ca1c8e429ae909a7fb68317405d011"
+    },
+    {
+      "path": "native_cd_r03/original_boot/boot_status.h",
+      "bytes": 2122,
+      "sha256": "f9052b4091935586a7c2502541e77251d712f1a1de2e380748ddde607b9842ae"
+    },
+    {
+      "path": "native_cd_r03/original_boot/makefile",
+      "bytes": 794,
+      "sha256": "7ec5341fb9d32d00cf477c52009b091fa20d113c64e413ecabafe5b03bf00f58"
+    },
+    {
+      "path": "native_cd_r03/original_boot/tests/test_boot_status.py",
+      "bytes": 3958,
+      "sha256": "45b0226c2ebbbdf90a7fa38e35ed0de1826715221ad43ba442cab688e51b27d8"
+    },
+    {
+      "path": "native_cd_r03/original_boot/diagnostics/inspect_input_progress.py",
+      "bytes": 21448,
+      "sha256": "e679adc9272b35c627a9f2b3a2330fe80649cc36fb19394f62064c2d3aa32764"
+    },
+    {
+      "path": "native_cd_r03/original_boot/diagnostics/README.md",
+      "bytes": 6551,
+      "sha256": "2828eaddfe6e9c7e08566946f45de2d45c69dcae29daec20d879258f713306d2"
+    },
+    {
+      "path": "native_cd_r03/original_boot/BOOT_DIAGNOSTICS.md",
+      "bytes": 7425,
+      "sha256": "396b41af449dd3900f99f112fb67d231ee25dcc5459b462fa4097af6386dd86c"
+    },
+    {
+      "path": "tools/check_sources.py",
+      "bytes": 5126,
+      "sha256": "61d941a96f859b050327f586f5276b3b6c047640d9930feaac5ace01f472e36b"
+    }
+  ],
+  "checks": [
+    {
+      "name": "actual CD register/event model",
+      "result": "120 checks, 0 failures",
+      "limits": "Checks include repeated SR assertions; not 120 independent scenarios and not physical timing."
+    },
+    {
+      "name": "actual ISO directory cache",
+      "result": "35 checks, 0 failures",
+      "limits": "Host bounded-sector transport; not optical timing."
+    },
+    {
+      "name": "actual boot cell renderer",
+      "result": "3 unittest cases pass",
+      "limits": "Host buffer behavior; does not establish visibility on VDP2."
+    },
+    {
+      "name": "actual repository diagnostic with preserved real states",
+      "result": "7 unittest cases pass",
+      "fixture_suite": "/tmp/tecmo-user-bug/test_inspect_input_progress.py",
+      "fixture_suite_sha256": "1824e5d494a0dafe0d3bd7e9abda691e855a86bd87c9145e98fcf71c93e4c3b3",
+      "limits": "Existing captured states only; no new runtime evidence."
+    },
+    {
+      "name": "current CD source plus T clobbers, production SH-2 command",
+      "result": "compile success; object equals current and frozen B",
+      "object_sha256": "fbb94eaf736404b7c46095c017a51a0fa793e8076f9e002fb0ebe2713b1a9746"
+    }
+  ],
+  "native_findings": [
+    "Every CD response transaction masks interrupts and restores the complete saved SR on normal, rejected-response and CMOK-timeout paths. Long sector and FIFO paths remain outside the newly introduced critical section.",
+    "CSCT is cleared before count queries; a final sector arriving during the previous response remains observable. Count, not CSCT alone, authorizes exact bounded data transfer. Stale DRDY and EHST are cleared before requesting their new completion.",
+    "Root metadata cache adds 12 B, resets on twc_cd_init, retains no scratch contents, performs a bounded cyclic scan of the complete validated root span, and preserves explicit unknown-name/invalid-record/transport failures.",
+    "Boot diagnostics preserve the existing loader operations and failures. Direct stores match the supplied SDK map/font/ASCII pattern layout. Kernel display use is restricted to first-reset errors 0x62801..0x62803, which return before VDP2 disable.",
+    "No input/timing/backup ABI, patch precondition, unknown-service policy, retail reset location or memory reservation was relaxed."
+  ],
+  "layout": {
+    "kernel_initialized_bytes": 9168,
+    "kernel_end": "0x06003cd8",
+    "resident_limit": "0x06003d00",
+    "remaining_resident_bytes": 40,
+    "private_window_end": "0x06004000",
+    "transfer_start": "0x002ff000",
+    "transfer_bytes": 536,
+    "temporary_body_bytes": 452,
+    "boundaries_changed": false
+  },
+  "build_verification": {
+    "frozen_B": {
+      "build_dir": "/tmp/tecmo-user-bug/build_b",
+      "build_report_sha256": "0ef460169a6f77c5ce7650df68cb4224fa95dd337e066c55d233355fd5a61db7",
+      "disc_report_sha256": "610174b45088a4dbc84c94532dd9363631954136ecf2a51c02fd85d1b2744745",
+      "artifact_count": 9,
+      "all_artifacts_match_report": true,
+      "iso_payload_extent_count": 241,
+      "mismatching_extent_count": 0,
+      "stored_disc_checks_all_true": true
+    },
+    "regenerated_current": {
+      "build_dir": "/tmp/tecmo-user-bug-worktree/native_cd_r03/original_boot",
+      "build_report_sha256": "e6ba19b2b3c67f3b8eac3701bd63b09d65df5e3f0198fb14cfe580e7e59dacdc",
+      "disc_report_sha256": "d8a19327632874d0851d53df75c545af88e6070c3779e8ae9fcb3aaf43a2fcb6",
+      "artifact_count": 9,
+      "all_artifacts_match_report": true,
+      "iso_payload_extent_count": 241,
+      "mismatching_extent_count": 0,
+      "stored_disc_checks_all_true": true
+    }
+  },
+  "artifacts": {
+    "frozen_B": [
+      {
+        "path": "build/kernel.elf",
+        "bytes": 14272,
+        "sha256": "0f5bdf5b3611106e3a5a4fe4dd2078ad97673d614c77d398557216174be3bd29",
+        "matches_build_report": true
+      },
+      {
+        "path": "build/kernel.bin",
+        "bytes": 9168,
+        "sha256": "1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c",
+        "matches_build_report": true
+      },
+      {
+        "path": "build/transition.bin",
+        "bytes": 536,
+        "sha256": "1967e7062e36ce197c690fd63d5330ba2547cc9f3157ac053e22a9add428eca1",
+        "matches_build_report": true
+      },
+      {
+        "path": "game.elf",
+        "bytes": 46812,
+        "sha256": "a80220909e7c0a89957ce28d7b1030473c6e05aa90357cd37a1b101d4a89a163",
+        "matches_build_report": true
+      },
+      {
+        "path": "game.raw",
+        "bytes": 36042,
+        "sha256": "5365a9de1b0e2b40a0cda8eaf2fc1282c6f14c911fdf23e4eb72b89a458f67b6",
+        "matches_build_report": true
+      },
+      {
+        "path": "game.ip.bin",
+        "bytes": 6144,
+        "sha256": "57acc07197def426d102d6f4333a190ab87af876ba40ac498d26913f2676a8b3",
+        "matches_build_report": true
+      },
+      {
+        "path": "game.iso",
+        "bytes": 16717824,
+        "sha256": "2dae008033e46a955de91cd84a94666a59035d9dccfb6cff278a6255f39926eb",
+        "matches_build_report": true
+      },
+      {
+        "path": "game.bin",
+        "bytes": 19199376,
+        "sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+        "matches_build_report": true
+      },
+      {
+        "path": "game.cue",
+        "bytes": 88,
+        "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+        "matches_build_report": true
+      }
+    ],
+    "regenerated_current": [
+      {
+        "path": "build/kernel.elf",
+        "bytes": 14272,
+        "sha256": "0f5bdf5b3611106e3a5a4fe4dd2078ad97673d614c77d398557216174be3bd29",
+        "matches_build_report": true
+      },
+      {
+        "path": "build/kernel.bin",
+        "bytes": 9168,
+        "sha256": "1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c",
+        "matches_build_report": true
+      },
+      {
+        "path": "build/transition.bin",
+        "bytes": 536,
+        "sha256": "1967e7062e36ce197c690fd63d5330ba2547cc9f3157ac053e22a9add428eca1",
+        "matches_build_report": true
+      },
+      {
+        "path": "game.elf",
+        "bytes": 46812,
+        "sha256": "a80220909e7c0a89957ce28d7b1030473c6e05aa90357cd37a1b101d4a89a163",
+        "matches_build_report": true
+      },
+      {
+        "path": "game.raw",
+        "bytes": 36042,
+        "sha256": "5365a9de1b0e2b40a0cda8eaf2fc1282c6f14c911fdf23e4eb72b89a458f67b6",
+        "matches_build_report": true
+      },
+      {
+        "path": "game.ip.bin",
+        "bytes": 6144,
+        "sha256": "57acc07197def426d102d6f4333a190ab87af876ba40ac498d26913f2676a8b3",
+        "matches_build_report": true
+      },
+      {
+        "path": "game.iso",
+        "bytes": 16717824,
+        "sha256": "f4fd752ee099417d1e8fd8e5d3c1c2afa092be41a447287ec8e1db14fc6adb78",
+        "matches_build_report": true
+      },
+      {
+        "path": "game.bin",
+        "bytes": 19199376,
+        "sha256": "375ef20fa7894b8d14eda31b9bf75d1489798de8a20a1b7174632c3345884019",
+        "matches_build_report": true
+      },
+      {
+        "path": "game.cue",
+        "bytes": 88,
+        "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+        "matches_build_report": true
+      }
+    ]
+  },
+  "frozen_vs_regenerated": {
+    "payload_manifest_identical": true,
+    "all_241_iso_payload_records_identical": true,
+    "runtime_source_difference": "Only added T clobbers in CD I/O header; independent production compile yields identical object. Test source additionally adds coalesced-arrival case.",
+    "payloads_and_launcher_identical": true,
+    "disc_images_identical": false,
+    "required_claim_boundary": "Frozen B runtime receipts must retain B disc hash. Regenerated current reports correctly identify a different disc; equal executable/file payloads do not make the disc hashes equal."
+  },
+  "remaining_acceptance_risks": [
+    "Physical Saturn/MODE boot and command timing remain unverified. The register model does not prove real-time command-rate limits or electrical/ODE behavior.",
+    "Diagnostic panel starts after jo_core_init returns. A stop inside SDK initialization is not diagnosed by this panel; later pre-video stalls remain localized only to the displayed stage.",
+    "CD loading remains synchronous. Parent reports a controlled 104 to 52 VBlank/main-loop deficit improvement, but this review does not independently rerun that experiment or equate eventual states with responsive gameplay.",
+    "Only 40 bytes remain in the fixed resident reservation; further native changes require the full link/map gate."
+  ],
+  "publication_gate_at_review": {
+    "manifest_only_returncode": 1,
+    "output": "Source manifest mismatch: native_cd_r03/original_boot/backend/twc_cd_hw.c, native_cd_r03/original_boot/backend/twc_cd_internal.h, native_cd_r03/original_boot/backend/twc_cd_reader.c, native_cd_r03/original_boot/build_report.json, native_cd_r03/original_boot/disc_verification.json, native_cd_r03/original_boot/game.map, native_cd_r03/original_boot/kernel.c, native_cd_r03/original_boot/main.c, native_cd_r03/original_boot/makefile, native_cd_r03/original_boot/payload_generated.h, native_cd_r03/original_boot/payload_manifest.json, tools/check_sources.py",
+    "interpretation": "Expected pending root documentation/manifest regeneration. Do not present the source gate as green until regenerated and rerun."
+  },
+  "excluded_prototype": {
+    "path": "/tmp/tecmo-user-bug/root_cache_prototype",
+    "result": "Stopped at +268 B net, end 0x06003de4 (228 B over boundary). No source from prototype entered active worktree."
+  }
+}

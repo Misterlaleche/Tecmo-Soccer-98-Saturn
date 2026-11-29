@@ -3,8 +3,14 @@
 
 TwcCdReport twc_cd_status;
 twc_cd_u8 twc_cd_scratch[TWC_CD_SECTOR_BYTES] __attribute__((aligned(4)));
+static twc_cd_u32 cached_root, cached_bytes, root_hint;
 typedef char cd_type_check[(sizeof(twc_cd_u32) == 4 && sizeof(twc_cd_u16) == 2
     && sizeof(TwcCdIndexEntry) == 20) ? 1 : -1];
+
+void twc_cd_reader_reset(void)
+{
+    cached_root = cached_bytes = root_hint = 0;
+}
 
 int twc_cd_fail(twc_cd_u32 code)
 {
@@ -104,24 +110,30 @@ int twc_cd_find(const TwcCdIndexEntry *entries, twc_cd_u32 count,
 
 int twc_cd_find_root(const char *name, TwcCdFile *file)
 {
-    twc_cd_u32 root, bytes, sectors, s, n = name_size(name);
+    twc_cd_u32 root = cached_root, bytes = cached_bytes, sectors, s, scan;
+    const twc_cd_u32 n = name_size(name);
     twc_cd_status.code = 0;
     if (!n || !file) return twc_cd_fail(TWC_CD_BAD_NAME);
-    if (sector(16)) return -1;
-    if (twc_cd_scratch[0] != 1 || twc_cd_scratch[1] != 'C'
-        || twc_cd_scratch[2] != 'D' || twc_cd_scratch[3] != '0'
-        || twc_cd_scratch[4] != '0' || twc_cd_scratch[5] != '1'
-        || twc_cd_scratch[6] != 1 || twc_cd_scratch[156] < 34
-        || twc_cd_scratch[157] || !(twc_cd_scratch[181] & 2))
-        return twc_cd_fail(TWC_CD_BAD_PVD);
-    root = le32(twc_cd_scratch + 158);
-    bytes = le32(twc_cd_scratch + 166);
-    if (!root || !bytes || bytes > 65536 || root != be32(twc_cd_scratch + 162)
-        || bytes != be32(twc_cd_scratch + 170)) return twc_cd_fail(TWC_CD_BAD_ROOT);
+    if (!root) {
+        if (sector(16)) return -1;
+        if (twc_cd_scratch[0] != 1 || twc_cd_scratch[1] != 'C'
+            || twc_cd_scratch[2] != 'D' || twc_cd_scratch[3] != '0'
+            || twc_cd_scratch[4] != '0' || twc_cd_scratch[5] != '1'
+            || twc_cd_scratch[6] != 1 || twc_cd_scratch[156] < 34
+            || twc_cd_scratch[157] || !(twc_cd_scratch[181] & 2))
+            return twc_cd_fail(TWC_CD_BAD_PVD);
+        root = le32(twc_cd_scratch + 158);
+        bytes = le32(twc_cd_scratch + 166);
+        if (!root || !bytes || bytes > 65536 || root != be32(twc_cd_scratch + 162)
+            || bytes != be32(twc_cd_scratch + 170)) return twc_cd_fail(TWC_CD_BAD_ROOT);
+    }
     sectors = (bytes + 2047) >> 11;
     if (root > TWC_CD_MAX_LBA || sectors - 1 > TWC_CD_MAX_LBA - root)
         return twc_cd_fail(TWC_CD_BAD_LBA);
-    for (s = 0; s < sectors; ++s) {
+    /* Cache only validated mounted-disc metadata, never scratch contents. */
+    cached_root = root; cached_bytes = bytes;
+    s = root_hint;
+    for (scan = 0; scan < sectors; ++scan) {
         twc_cd_u32 pos = 0, remaining = bytes - (s << 11);
         if (sector(root + s)) return -1;
         while (pos < 2048 && pos < remaining && twc_cd_scratch[pos]) {
@@ -138,11 +150,13 @@ int twc_cd_find_root(const char *name, TwcCdFile *file)
                     file->lba = le32(p + 2); file->size = le32(p + 10);
                     if (file->lba != be32(p + 6) || file->size != be32(p + 14))
                         return twc_cd_fail(TWC_CD_BAD_DIRECTORY);
+                    root_hint = s;
                     return 0;
                 }
             }
             pos += p[0];
         }
+        if (++s == sectors) s = 0;
     }
     return twc_cd_fail(TWC_CD_NOT_FOUND);
 }

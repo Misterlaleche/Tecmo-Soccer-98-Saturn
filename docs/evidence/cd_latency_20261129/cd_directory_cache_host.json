@@ -1,0 +1,35 @@
+{
+  "scope": "Production reader host transport tests only; no CD-block timing or emulator claims.",
+  "new_test": {
+    "red": "34 checks,10 failures with original reader",
+    "green": "35 checks,0 failures"
+  },
+  "existing_contract": {
+    "source": "/tmp/tecmo-user-bug-worktree/native_cd_r03/asset_tools/cd_backend/test_cd_reader.c",
+    "adapted_fixture": "/tmp/tecmo-user-bug/test_cd_reader_with_cache_reset.c",
+    "adaptation": "Only fixture reset calls the new production twc_cd_reader_reset; original assertions unchanged.",
+    "result": "24 checks, 0 failures"
+  },
+  "sh2_object_delta": {
+    "find_root_text_before": 628,
+    "find_root_text_after": 696,
+    "reset_text": 28,
+    "additional_bss": 12,
+    "total_object_allocatable_delta": 108,
+    "linked_footprint": "Parent must verify final map including callsites/alignment."
+  },
+  "sources": [
+    {
+      "path": "/tmp/tecmo-user-bug-worktree/native_cd_r03/original_boot/backend/twc_cd_reader.c",
+      "sha256": "e372451d8912bf05b13bef3809aefd320cfd3710ac9b3253873c3b5f6df5acdc"
+    },
+    {
+      "path": "/tmp/tecmo-user-bug-worktree/native_cd_r03/original_boot/backend/twc_cd_internal.h",
+      "sha256": "9a1ebac6aec11f38c00560241a9b37b000debb2deb7a6e13380e3d9d6e3d6421"
+    },
+    {
+      "path": "/tmp/tecmo-user-bug-worktree/native_cd_r03/original_boot/backend/test_cd_directory_cache.c",
+      "sha256": "121565d9b5bd4bd23d99934ac11d03eb27f7cacfa167d77a07d5f40a9ce80709"
+    }
+  ]
+}

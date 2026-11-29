@@ -2,6 +2,13 @@
 
 El lanzador Jo Engine arranca desde CD y prepara el traspaso. Después, un kernel pequeño mantiene los servicios requeridos por el programa SH-2 original. El motor conserva su distribución de código y datos; los parches se aplican sobre bytes y referencias verificados.
 
+Esta descripción incorpora el candidato B de CD/arranque. Los resultados
+históricos mantienen sus propios discos y mapas. La incidencia de latencia y
+el bloqueo físico reportado se delimitan en
+[INCIDENCIA_CD_Y_ARRANQUE.md](INCIDENCIA_CD_Y_ARRANQUE.md); la integridad del
+kernel y la llegada a una escena no equivalen a validar toda la usabilidad.
+La entrega B se denomina v6 CD Diagnóstico; conserva el ABI del informe v5/208.
+
 ## Memoria y vida de la inicialización
 
 | Rango | Uso |
@@ -20,7 +27,15 @@ El lanzador Jo Engine arranca desde CD y prepara el traspaso. Después, un kerne
 
 Se emite un único ELF con secciones residentes y temporales. Las exportaciones de KERNEL y TRANSFER se realizan por separado, se comparan con esas secciones y se verifican por tamaño/FNV antes del traspaso. La preparación conserva el orden que permite instalar KERNEL antes de que PROGRAM reutilice su staging.
 
-Mover el cuerpo y dejar el trampolín recupera 440 bytes; el servicio de tiempo completo añade 320 frente al subconjunto anterior. El perfil actual tiene 9.096 bytes inicializados y termina, incluido su estado, en `0x06003c84`: quedan 124 bytes. Las fronteras de la BIOS, la ventana privada y el programa no cambian. El camino anterior sin la opción temporal sigue disponible; el enlazador siempre exige que el residente quepa.
+Mover el cuerpo y dejar el trampolín recuperó 440 bytes; el servicio de tiempo
+completo añadió 320 frente al subconjunto anterior. El candidato B tiene
+**9.168 bytes inicializados** y termina, incluido su estado, en
+`0x06003cd8`: quedan **40 bytes**. Los 9.096 bytes, fin `0x06003c84` y margen
+de 124 corresponden al v5 anterior. Las fronteras de BIOS, ventana privada y
+programa no cambian. El enlazador rechaza cualquier combinación que no quepa;
+los perfiles históricos deben recuperarse con sus propias fuentes. El
+[manifiesto B congelado](evidence/cd_latency_20261129/build_b/payload_manifest.json)
+fija las direcciones que deben usar sus inspectores.
 
 El arranque original borra `0x060764d0..0x06100000` como BSS y prepara VDP1. La copia completa inicial y la identidad posterior de las regiones persistentes se verifican en fases distintas. La liberación de TRANSFER se basa en su vida terminada, no en suponer que el arranque borra inmediatamente LWRAM.
 
@@ -34,9 +49,47 @@ Las tres salidas protegidas demostradas, `TECMO.DAT`, `TITLE_W.BIN` y `TITLE_S.B
 
 Los stubs desconocidos se enlazan en secciones independientes. El perfil actual mantiene `0x630` para el rechazo RTC y `0x688` como destino de errores del adaptador de tiempos. No devuelve un éxito simulado a un selector desconocido. Cada rama y binding se comprueba sobre el ELF/BIN real; los manifiestos antiguos con tabla indexada siguen siendo legibles.
 
+## CD síncrono y progreso del juego
+
+El controlador B espera `CSCT` antes de consultar cuántos sectores hay; limpia
+el evento antes de emitir la consulta y exige la cantidad exacta solicitada.
+La sección de comando/respuesta guarda SR, enmascara interrupciones, consume
+CR1..CR4 y restaura el valor previo también en los fallos. Las esperas de
+sectores, DRDY y EHST y la lectura FIFO quedan fuera de esa sección. DRDY se
+limpia antes de GET y después de observarlo; EHST, antes de DataEnd. Se
+conservan límites y errores explícitos. El ensamblador de `ldc` declara efectos
+sobre memoria y el bit T. El protocolo y las fuentes Sega están enlazados en
+el [informe de la incidencia](INCIDENCIA_CD_Y_ARRANQUE.md).
+
+El lector conserva 12 bytes de metadatos validados: LBA raíz, tamaño y sector
+de la última coincidencia. Busca desde esa pista y permite una sola vuelta
+acotada del directorio; `twc_cd_reader_reset` invalida la caché al inicializar.
+El búfer reutilizable sigue siendo de 2 KiB. Se mantienen las comprobaciones
+de PVD, endianidad, rango, nombre y estructura de registros. La propuesta de
+retener sectores en otra partición del CD no forma parte de B.
+
+La lectura sigue siendo síncrona. El servicio VBlank puede muestrear botones y
+procesar crédito mientras el planificador original espera CD. La toma de
+entrada del juego ocurre después de ese planificador; la retención de flancos
+ayuda a entregarlos al volver, pero no hace avanzar sus consumidores durante
+la espera. En la comparación de una misma carga, B reduce el déficit de vueltas
+del juego de 104 a 52. Ese resultado no mide todas las cargas ni el arranque
+completo, y no separa la contribución de cada cambio B.
+
 ## Reset, entrada y respaldo
 
 `0x628` reconstruye el estado retail necesario después del cargador, restaura vectores/callbacks y verifica sus precondiciones. El programa instala después su pila, GBR y bucle propios.
+
+El cargador muestra etapas, errores y siete palabras de BIOS desde que vuelve
+`jo_core_init`, antes de las cargas y de cada parte del takeover. Su diagnóstico
+usa el mapa de texto Jo en `0x25e76000..0x25e78000`, de 64×64 celdas de una
+palabra, y la fuente de 8×8/4 bpp en `0x25e60000..0x25e62000`, con
+`PNCN0 = 0xc00c`. Son supuestos fijos del SDK suministrado. Después del takeover
+solo se escriben celdas directamente; no se invocan callbacks ni servicios Jo.
+El helper residente añade 64 bytes de código y cero BSS, y solo imprime
+`62801..62803` en la primera llamada de reset, mientras ese mapa sigue siendo
+válido. No se usa para trampas genéricas ni errores posteriores del juego.
+Véase [BOOT_DIAGNOSTICS.md](../native_cd_r03/original_boot/BOOT_DIAGNOSTICS.md).
 
 `0x610` lee mandos digitales Saturn, procesa entradas/créditos y publica una sombra JAMMA activa baja de 12 bytes para el empaquetador SGL original. `--input-before-intback` adelanta este servicio a la petición asíncrona de SGL dentro del VBlank. La modificación de 60 bytes conserva ambas rutas, la espera FRT y el callback posterior; mantiene el guard SMPC y la restauración PIO. El arranque fresco `run16` verificó 9.631 muestras en 9.631 interrupciones, sin ocupado.
 
@@ -58,10 +111,22 @@ ACCT y CAPA se cargan desde fragmentos intactos del programa en CD, se comprueba
 
 La guarda original RTC es cooperativa. El lector síncrono impide reanudar esa tarea mientras las interrupciones actualizan el reloj. La adaptación verifica su identidad y predicado antes de leer y solo establece una nueva observación tras lectura/FNV completados y una segunda comprobación de identidad/R13. La guarda y su decisión permanecen; la traza solo redirige el envío destructivo a una parada.
 
-Esta política no mide el tiempo transcurrido con otro reloj. ACCT sigue teniendo una ruta CD independiente sin envolver; la primera CAPA ocurre antes de la muestra inicial de la guarda. Los éxitos observados no amplían por sí solos esa cobertura.
+Esta política no mide el tiempo transcurrido con otro reloj. ACCT sigue teniendo una ruta CD independiente sin envolver; la primera CAPA ocurre antes de la muestra inicial de la guarda. Los éxitos observados no amplían por sí solos esa cobertura. Una fase 5 en el informe de la última lectura ordinaria no excluye trabajo de esas rutas ni acredita que la escena esté atendiendo acciones humanas.
 
 El informe actual v5/208 conserva un registro de archivo con FNV. R0 cuenta ajustes RTC y R1 almacena acciones pendientes en formato de juego, P1 alto/P2 bajo, máscara `0x0f000f00`. El histórico v4 mantiene la representación START `0x30`. En fase terminal, ambas palabras son registros atrapados; el parser valida perfil, tamaño, flags, máscaras y alias antes de interpretarlas. Se resuelven todas las direcciones desde el manifiesto correspondiente.
 
 ## Evidencia
 
-`run.json` identifica disco, firmware, estado fuente y argumentos; los estados Mednafen contienen la memoria observada. Los inspectores cotejan kernel, programa parcheado, bindings y reportes con el mismo build. El índice [full_timing_run_index.json](evidence/full_timing_run_index.json) conserva las capturas del nuevo perfil y sus linajes. Los datos binarios permanecen en los checkpoints de trabajo o se reconstruyen; el repositorio conserva fuentes y evidencia textual.
+`run.json` identifica disco, firmware, estado fuente y argumentos; los estados
+Mednafen contienen la memoria observada. Los inspectores cotejan kernel,
+programa parcheado, bindings y reportes con el mismo build. El índice histórico
+[full_timing_run_index.json](evidence/full_timing_run_index.json) conserva sus
+capturas y linajes. La evidencia actual de CD está en
+[la comparación controlada](evidence/cd_latency_20261129/controlled_right_latency_comparison.json)
+y el índice del [informe de la incidencia](INCIDENCIA_CD_Y_ARRANQUE.md).
+Sus capturas B pertenecen al disco `fabd1b…`; la reconstrucción `375ef2…`
+conserva los payloads, pero tiene una identidad de disco distinta. El informe
+residente sigue siendo v5/208 y está en `0x060030d0` para B; el inspector debe
+resolverlo desde su manifiesto, no reutilizar la dirección del v5 anterior.
+Los binarios permanecen fuera de Git; el repositorio conserva fuentes y
+evidencia textual sin reetiquetar recibos históricos.

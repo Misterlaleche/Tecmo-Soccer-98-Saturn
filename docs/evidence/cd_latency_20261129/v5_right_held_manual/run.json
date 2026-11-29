@@ -1,0 +1,154 @@
+{
+  "argv": [
+    "/tmp/tecmo-user-bug/save_hold_launcher.py",
+    "-video.driver",
+    "softfb",
+    "-sound",
+    "0",
+    "-autosave",
+    "1",
+    "-ss.region_autodetect",
+    "0",
+    "-ss.region_default",
+    "na",
+    "-ss.bios_na_eu",
+    "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+    "-ss.cart",
+    "none",
+    "-filesys.path_state",
+    "/tmp/tecmo-user-bug/v5_right_held_manual/emulator_state/mcs",
+    "-filesys.path_sav",
+    "/tmp/tecmo-user-bug/v5_right_held_manual/emulator_state/sav",
+    "-filesys.path_savbackup",
+    "/tmp/tecmo-user-bug/v5_right_held_manual/emulator_state/b",
+    "-filesys.path_pgconfig",
+    "/tmp/tecmo-user-bug/v5_right_held_manual/emulator_state/pgconfig",
+    "/tmp/tecmo-recovery-v5/restored/native_cd_r03/original_boot/game.cue"
+  ],
+  "wall_seconds": 3.26,
+  "exit_code": 0,
+  "end_reason": "SIGINT after 3 seconds",
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "input_images_before_run": [
+    {
+      "path": "/tmp/tecmo-recovery-v5/restored/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+    }
+  ],
+  "input_images_after_run": [
+    {
+      "path": "/tmp/tecmo-recovery-v5/restored/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+    }
+  ],
+  "inputs_unchanged_during_run": true,
+  "autosaves": [
+    {
+      "path": "/tmp/tecmo-user-bug/v5_right_held_manual/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+      "bytes": 1685349,
+      "sha256": "af813b1ebb7f2bd10a52ba80450ee7ed5468fcf4e12332c56264f867e10f55e7"
+    }
+  ],
+  "capture_mode": "Actual Mednafen state-only execution consistent with the verified copied checkpoint; see continuity scope",
+  "requested_seconds": 3.0,
+  "sound_enabled": false,
+  "tool_sha256": "2dd5eb5a4c6afc12b67fa01228dc53c2116595aac7262a3d475eeb17fe0669f2",
+  "scope": "Emulator execution only. Independent state verification is a separate step. Sound disabled.",
+  "input_injection": {
+    "preload": "/tmp/tecmo-continue-recovered/native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so",
+    "preload_sha256": "3458efad45fb17b6a07a184fe13a9363d41f12568832b62431a0c831a7e59bd1",
+    "script": "/tmp/tecmo-user-bug/v5_right_held_manual/input_schedule.txt",
+    "script_sha256": "82b9f1bae320fac7d32dbb9ad2e824f66d14334b5d017c1f4bd8bee3376dff96",
+    "log": "/tmp/tecmo-user-bug/v5_right_held_manual/input_events.jsonl",
+    "launcher_env": {
+      "SHARUN_ALLOW_LD_PRELOAD": "1"
+    },
+    "mechanism": "SDL keyboard events consumed by Mednafen's normal input path; no game RAM writes",
+    "log_sha256": "a68a76f474f019f356786839c96bcd00ea32aa8a099dd29c7f50fede730a92e1",
+    "inputs_unchanged": true,
+    "validation": {
+      "one_injector_started": true,
+      "no_injector_errors": true,
+      "exact_schedule_submitted": true,
+      "ordered_successful_SDL_queue_events": true,
+      "script_completed_with_keys_released": true,
+      "injector_and_script_unchanged": true
+    },
+    "validated": true,
+    "validation_scope": "Requested host events entered SDL's queue; emulated game response requires separate state/video verification"
+  },
+  "source_run": "/tmp/tecmo-recovery-v5/restored/local_runs/action_v5/rebuilt/run42_match_video",
+  "source_run_report_sha256": "7941d6e47a64ab5d2f937bd091b1641ec56f61f722cea6d20f94f7cd4e44b147",
+  "source_autosave_path": "/tmp/tecmo-recovery-v5/restored/local_runs/action_v5/rebuilt/run42_match_video/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+  "source_autosave_sha256": "4141630c5cd090744c41254cf65e63d2cb25007d50332021dbaf3cb407ab3f6f",
+  "copied_resume_files": [
+    {
+      "relative_path": "mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+      "source_path": "/tmp/tecmo-recovery-v5/restored/local_runs/action_v5/rebuilt/run42_match_video/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+      "bytes": 1684161,
+      "sha256": "4141630c5cd090744c41254cf65e63d2cb25007d50332021dbaf3cb407ab3f6f",
+      "copied_path": "/tmp/tecmo-user-bug/v5_right_held_manual/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+      "copied_sha256_before_run": "4141630c5cd090744c41254cf65e63d2cb25007d50332021dbaf3cb407ab3f6f",
+      "source_unchanged_after_run": true
+    },
+    {
+      "relative_path": "mednafen.cfg",
+      "source_path": "/tmp/tecmo-recovery-v5/restored/local_runs/action_v5/rebuilt/run42_match_video/emulator_state/mednafen.cfg",
+      "bytes": 652805,
+      "sha256": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+      "copied_path": "/tmp/tecmo-user-bug/v5_right_held_manual/emulator_state/mednafen.cfg",
+      "copied_sha256_before_run": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+      "source_unchanged_after_run": true
+    },
+    {
+      "relative_path": "sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.bkr",
+      "source_path": "/tmp/tecmo-recovery-v5/restored/local_runs/action_v5/rebuilt/run42_match_video/emulator_state/sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.bkr",
+      "bytes": 32768,
+      "sha256": "6a0d5bcdf8c8243c4f6b8666e76aa0fc8f4eef56df7993b414f3fa7bb3a3e141",
+      "copied_path": "/tmp/tecmo-user-bug/v5_right_held_manual/emulator_state/sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.bkr",
+      "copied_sha256_before_run": "6a0d5bcdf8c8243c4f6b8666e76aa0fc8f4eef56df7993b414f3fa7bb3a3e141",
+      "source_unchanged_after_run": true
+    },
+    {
+      "relative_path": "sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.smpc",
+      "source_path": "/tmp/tecmo-recovery-v5/restored/local_runs/action_v5/rebuilt/run42_match_video/emulator_state/sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.smpc",
+      "bytes": 12,
+      "sha256": "222fbd0388ddce2e6bb5f1c64fa13bc4fdc055cb14dcb05d4f506cee41afcacb",
+      "copied_path": "/tmp/tecmo-user-bug/v5_right_held_manual/emulator_state/sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.smpc",
+      "copied_sha256_before_run": "222fbd0388ddce2e6bb5f1c64fa13bc4fdc055cb14dcb05d4f506cee41afcacb",
+      "source_unchanged_after_run": true
+    }
+  ],
+  "resume_requested": true,
+  "resume_verified": true,
+  "original_autosave_unchanged": true,
+  "source_resume_files_unchanged": true,
+  "source_run_report_unchanged": true,
+  "resume_continuity": {
+    "verified": true,
+    "checks": {
+      "new_autosave_replaced_the_copied_source": true,
+      "same_initialized_kernel_in_both_states": true,
+      "same_resident_report_identity": true,
+      "retained_completed_read_baseline": true,
+      "native_frames_continue_consistently": true,
+      "source_frame_count_exceeds_short_fresh_boot": true
+    },
+    "source_native_frames": 14821,
+    "final_native_frames": 14973,
+    "source_completed_reads": 91,
+    "final_completed_reads": 91,
+    "scope": "Copied-state identity and monotone native-counter consistency. The host-time heuristic does not independently exclude a fresh boot; game-state and transaction claims require separate inspection.",
+    "state_only_fresh_boot_frame_bound": 183,
+    "frame_bound_basis": "ceil(requested wall seconds * 61); host-time heuristic, not an independent emulated-frame bound",
+    "independent_emulated_frame_count_available": false,
+    "fresh_boot_exclusion_proven": false
+  }
+}

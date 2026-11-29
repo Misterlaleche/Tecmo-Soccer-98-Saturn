@@ -1,0 +1,1808 @@
+{
+  "schema": 1,
+  "scope": "Controlled actual single-resource P1 selector transition, old v5 versus exact frozen experimental build B",
+  "passed": true,
+  "cross_checks": {
+    "all_pair_checks_pass": true,
+    "same_emulator_injector_script_BIOS": true,
+    "all_effective_settings_identical_with_sound_disabled": true,
+    "all_resource_role_hashes_equal_across_builds": true
+  },
+  "groups": {
+    "old_v5": {
+      "build": {
+        "directory": "/tmp/tecmo-recovery-v5/restored/native_cd_r03/original_boot",
+        "manifest_sha256": "b6f2f6d757bc6b2f7ae419bd9080e4533419fb480bc6d240564e008679338357",
+        "elf_path": "/tmp/tecmo-recovery-v5/restored/native_cd_r03/original_boot/build/kernel.elf",
+        "elf_sha256": "87abe41ce380cea92a81970173186b447bc6e4ef309b0661efdd27413ed58dae",
+        "kernel_sha256": "6c20d3bdeef7bb865e10b86cb435d9c4754b208ba1e42d2038ceb5cd6be6ef90",
+        "kernel_bytes": 9096,
+        "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+        "resolved_symbols": {
+          "_twc_native_frame_state": {
+            "address": 100676480,
+            "bytes": 48
+          },
+          "_twc_native_input_state": {
+            "address": 100676528,
+            "bytes": 88
+          },
+          "_twc_kernel_report": {
+            "address": 100675720,
+            "bytes": 208
+          },
+          "_twc_cd_status": {
+            "address": 100678664,
+            "bytes": 56
+          },
+          "_twc_jamma_mmio_shadow": {
+            "address": 100678776,
+            "bytes": 12
+          },
+          "_twc_stv_window": {
+            "address": 100678912,
+            "bytes": 0
+          }
+        }
+      },
+      "source": {
+        "capture": "v5_left_prep_control",
+        "state": "/tmp/tecmo-user-bug/v5_left_prep_control/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+        "actual_mca_sha256": "9fac7fc1ff1cbbd5be56dd5f8aea9888b1909f8f33b667cea12bedcfd0fccbbb",
+        "state_kind": "autosave_no_preview",
+        "preview": {
+          "width": 0,
+          "height": 0,
+          "rgb24_bytes": 0,
+          "rgb24_sha256": null
+        },
+        "kernel_sha256": "6c20d3bdeef7bb865e10b86cb435d9c4754b208ba1e42d2038ceb5cd6be6ef90",
+        "frozen_resident_matches": true,
+        "original_instruction_spans": [
+          {
+            "name": "main_order_and_counter",
+            "address": 100680060,
+            "bytes": 40,
+            "sha256": "10d355e16765b4a88a93dce9882db5036ef055812bcaf74e22c14052f6404796"
+          },
+          {
+            "name": "input_snapshot_before_patched_tail",
+            "address": 100680676,
+            "bytes": 258,
+            "sha256": "0218ab6cd4e042eb5fd122a4def3f65ae2bbf33ae7698be6c00bfe7826bb4b99"
+          },
+          {
+            "name": "direction_lookup",
+            "address": 100808316,
+            "bytes": 22,
+            "sha256": "a5aef7984a0b4ba1301e9b6bc606b2569e966aec70ee7b798b7d767c2969e55b"
+          }
+        ],
+        "receipt": {
+          "present": true,
+          "exit_code": 0,
+          "resume_requested": true,
+          "resume_verified": true,
+          "source_autosave_sha256": "c3a5a6951647b44443a498760f12e0e8d2d7e4af3683ba9167cf620e0368c4ad",
+          "inputs_unchanged_during_run": true,
+          "requested_seconds": null,
+          "wall_seconds": 3.165,
+          "sha256": "65cad8098a00617d537b19d5616c5c2f811a7ac98d0ac39617dd0ebd1d09b461",
+          "state_hash_in_receipt": true,
+          "input_injection_validated": true,
+          "executed_disc_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+        },
+        "events": {
+          "present": true,
+          "sha256": "55aed10089433c9310bb23e48cead78432d10ea87b847b1877fdfb7279a3285b",
+          "key_events": [
+            {
+              "type": "key_event",
+              "index": 0,
+              "scheduled_ms": 100,
+              "monotonic_ms": 81568555,
+              "elapsed_ms": 100,
+              "scancode": 4,
+              "down": 1,
+              "push_result": 1
+            },
+            {
+              "type": "key_event",
+              "index": 1,
+              "scheduled_ms": 350,
+              "monotonic_ms": 81568805,
+              "elapsed_ms": 350,
+              "scancode": 4,
+              "down": 0,
+              "push_result": 1
+            }
+          ],
+          "held_scancodes_at_log_end": [],
+          "script_complete": true,
+          "injector_error": false
+        },
+        "master": {
+          "pc": 101051878,
+          "pc_hex": "0x0605ede6",
+          "native_symbol": null
+        },
+        "frame": {
+          "raw_p1": 65535,
+          "raw_p2": 65535,
+          "samples": 10131,
+          "busy": 0,
+          "connected": 3,
+          "unsupported": 0,
+          "last_sf": 128,
+          "last_sr": 207,
+          "frames": 10131,
+          "clock": 10158,
+          "last_error": 0,
+          "commits": 3
+        },
+        "native_input": {
+          "magic": 1414090289,
+          "poll_sequence": 10131,
+          "credited_sequence": 10131,
+          "last_error": 0,
+          "raw_port0": 0,
+          "raw_port1": 0,
+          "raw_port2": 0,
+          "raw_port3": 0,
+          "raw_port4": 0,
+          "raw_port5": 0,
+          "coins0": 1,
+          "coins1": 0,
+          "coins_processed": 1,
+          "credits_awarded": 1,
+          "starts0": 1,
+          "starts1": 0,
+          "continues0": 0,
+          "continues1": 0,
+          "dropped_notifications": 0,
+          "credit_limit": 24,
+          "credits": 0,
+          "remainder": 0
+        },
+        "report": {
+          "magic": 1415007028,
+          "version": 5,
+          "bytes": 208,
+          "phase": 5,
+          "error": 0,
+          "trap_slot": 0,
+          "trap_return_pc": 0,
+          "trap_call_pc": 0,
+          "trap_sr": 0,
+          "trap_sp": 0,
+          "trap_gbr": 0,
+          "trap_vbr": 0,
+          "trap_r4": 0,
+          "trap_r5": 0,
+          "trap_r6": 0,
+          "trap_r7": 0,
+          "trap_r0": 64,
+          "trap_r1": 0,
+          "trap_r2": 0,
+          "trap_r3": 0,
+          "original_entry": 100679680,
+          "reset_enabled": 1,
+          "reset_calls": 1,
+          "reset_result": 0,
+          "config634_enabled": 1,
+          "fs_init_calls": 1,
+          "fs_ready": 1,
+          "ordinary_reads": 67,
+          "protected_reads": 2,
+          "completed_reads": 69,
+          "log_sequence": 69,
+          "last_destination": 2670592,
+          "last_size": 55668,
+          "last_lba": 6107,
+          "last_fnv1a32": 2421369926,
+          "last_caller": 100692708,
+          "preserved_retail_before": 4070992443,
+          "preserved_retail_before_original": 4070992443,
+          "copied_program_fnv1a32": 2781231624,
+          "window_address": 100678912,
+          "window_bytes": 768,
+          "window_seed": 1
+        },
+        "report_profile": {
+          "report_version": 5,
+          "report_bytes": 208,
+          "edge_profile": "actions",
+          "manifest_header_scope": "explicit version/size",
+          "pending_mask": 251662080,
+          "game_mask": 251662080,
+          "pending_report_offset": 68,
+          "pending_value": 0,
+          "terminal": false,
+          "pending_field_scope": "pending game-packed A/B/C/START bits",
+          "observations": {
+            "rtc_rebases": 64,
+            "pending_action_edges": 0
+          }
+        },
+        "cd_status": {
+          "code": 0,
+          "last_lba": 6134,
+          "hirq": 4063,
+          "response": 256,
+          "commands": 7096,
+          "sectors_read": 3444,
+          "batches": 517,
+          "fifo_bytes": 7053312,
+          "bytes_copied": 6323116,
+          "display_off_paces": 4,
+          "read_calls": 71,
+          "last_command": 1536,
+          "requested_bytes": 55668,
+          "capacity": 475136
+        },
+        "jamma_shadow_hex": "ffffffffffffffffffffffff",
+        "private_players": [
+          {
+            "address": 100679176,
+            "current": 0,
+            "previous": 0,
+            "pressed": 0,
+            "released": 0
+          },
+          {
+            "address": 100679184,
+            "current": 0,
+            "previous": 0,
+            "pressed": 0,
+            "released": 0
+          }
+        ],
+        "sgl_base_pointer": 101049196,
+        "sgl_players": [
+          {
+            "address": 101049196,
+            "available": true,
+            "id": 2,
+            "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+            "current_active_low": 65535,
+            "pressed_active_low": 65535,
+            "released_active_low": 65535
+          },
+          {
+            "address": 101049220,
+            "available": true,
+            "id": 2,
+            "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+            "current_active_low": 65535,
+            "pressed_active_low": 65535,
+            "released_active_low": 65535
+          }
+        ],
+        "physical_gamepad_serialization": {
+          "0": {
+            "serialized_raw_hex": "ffcf",
+            "serialized_little_endian_unsigned": 53247
+          },
+          "1": {
+            "serialized_raw_hex": "ffcf",
+            "serialized_little_endian_unsigned": 53247
+          }
+        },
+        "game": {
+          "held": [
+            0,
+            0
+          ],
+          "pressed": [
+            0,
+            0
+          ],
+          "previous_pressed": [
+            0,
+            0
+          ],
+          "repeat": [
+            0,
+            0
+          ],
+          "main_iterations": 2600,
+          "input_ring_index": 0,
+          "input_player_count": 2,
+          "input_player_map_bytes": [
+            0,
+            1,
+            2,
+            0
+          ],
+          "active_task_word": 2424832,
+          "active_task_index": 37,
+          "selected_players": 1,
+          "teams": [
+            0,
+            15
+          ],
+          "match_timer": 90,
+          "selector_countdown": 7,
+          "selector_subcounter": 8,
+          "p1_port_assignment": 0,
+          "selection_gate": 0,
+          "camera_heading": 0,
+          "possession_word": 22
+        },
+        "actors": {
+          "p1": {
+            "index": 63,
+            "available": false,
+            "reason": "Outside audited 23-entry actor array"
+          },
+          "p2": {
+            "index": 63,
+            "available": false,
+            "reason": "Outside audited 23-entry actor array"
+          }
+        },
+        "task2": {
+          "index": 2,
+          "address": 101154904,
+          "packed_status_count": 8388609,
+          "saved_sp": 101480360,
+          "entry": 100697574,
+          "stack_low": 101479424,
+          "frame_available": true,
+          "frame": {
+            "pr": 100998072,
+            "r14": 101147986,
+            "r13": 100900696,
+            "r12": 0,
+            "r11": 4294967295,
+            "r10": 0,
+            "r9": 100685364,
+            "r8": 243
+          }
+        },
+        "last_file_log": {
+          "caller": 100692708,
+          "destination": 2670592,
+          "bytes": 55668,
+          "lba": 6107,
+          "result": 0,
+          "fnv1a32": 2421369926,
+          "kind": 1,
+          "name": "TEXTM0.DAT"
+        }
+      },
+      "target": {
+        "capture": "v5_right_single_file_control",
+        "state": "/tmp/tecmo-user-bug/v5_right_single_file_control/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+        "actual_mca_sha256": "8b38e930aa7b040447aae43fffcdae91f8237a43b1e64cf17e9a2b63e24bccc6",
+        "state_kind": "autosave_no_preview",
+        "preview": {
+          "width": 0,
+          "height": 0,
+          "rgb24_bytes": 0,
+          "rgb24_sha256": null
+        },
+        "kernel_sha256": "6c20d3bdeef7bb865e10b86cb435d9c4754b208ba1e42d2038ceb5cd6be6ef90",
+        "frozen_resident_matches": true,
+        "original_instruction_spans": [
+          {
+            "name": "main_order_and_counter",
+            "address": 100680060,
+            "bytes": 40,
+            "sha256": "10d355e16765b4a88a93dce9882db5036ef055812bcaf74e22c14052f6404796"
+          },
+          {
+            "name": "input_snapshot_before_patched_tail",
+            "address": 100680676,
+            "bytes": 258,
+            "sha256": "0218ab6cd4e042eb5fd122a4def3f65ae2bbf33ae7698be6c00bfe7826bb4b99"
+          },
+          {
+            "name": "direction_lookup",
+            "address": 100808316,
+            "bytes": 22,
+            "sha256": "a5aef7984a0b4ba1301e9b6bc606b2569e966aec70ee7b798b7d767c2969e55b"
+          }
+        ],
+        "receipt": {
+          "present": true,
+          "exit_code": 0,
+          "resume_requested": true,
+          "resume_verified": true,
+          "source_autosave_sha256": "9fac7fc1ff1cbbd5be56dd5f8aea9888b1909f8f33b667cea12bedcfd0fccbbb",
+          "inputs_unchanged_during_run": true,
+          "requested_seconds": null,
+          "wall_seconds": 3.216,
+          "sha256": "4a57c9dbaac62ed96116a71567c764f5157e3546456f66f864468f6db3057dd1",
+          "state_hash_in_receipt": true,
+          "input_injection_validated": true,
+          "executed_disc_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+        },
+        "events": {
+          "present": true,
+          "sha256": "928f164e755b7731be223f453f27f9e6341ec559145e4ecc7d2c2cc62455ccc6",
+          "key_events": [
+            {
+              "type": "key_event",
+              "index": 0,
+              "scheduled_ms": 100,
+              "monotonic_ms": 81601505,
+              "elapsed_ms": 100,
+              "scancode": 7,
+              "down": 1,
+              "push_result": 1
+            },
+            {
+              "type": "key_event",
+              "index": 1,
+              "scheduled_ms": 350,
+              "monotonic_ms": 81601755,
+              "elapsed_ms": 350,
+              "scancode": 7,
+              "down": 0,
+              "push_result": 1
+            }
+          ],
+          "held_scancodes_at_log_end": [],
+          "script_complete": true,
+          "injector_error": false
+        },
+        "master": {
+          "pc": 101051872,
+          "pc_hex": "0x0605ede0",
+          "native_symbol": null
+        },
+        "frame": {
+          "raw_p1": 65535,
+          "raw_p2": 65535,
+          "samples": 10303,
+          "busy": 0,
+          "connected": 3,
+          "unsupported": 0,
+          "last_sf": 128,
+          "last_sr": 207,
+          "frames": 10303,
+          "clock": 10332,
+          "last_error": 0,
+          "commits": 3
+        },
+        "native_input": {
+          "magic": 1414090289,
+          "poll_sequence": 10303,
+          "credited_sequence": 10303,
+          "last_error": 0,
+          "raw_port0": 0,
+          "raw_port1": 0,
+          "raw_port2": 0,
+          "raw_port3": 0,
+          "raw_port4": 0,
+          "raw_port5": 0,
+          "coins0": 1,
+          "coins1": 0,
+          "coins_processed": 1,
+          "credits_awarded": 1,
+          "starts0": 1,
+          "starts1": 0,
+          "continues0": 0,
+          "continues1": 0,
+          "dropped_notifications": 0,
+          "credit_limit": 24,
+          "credits": 0,
+          "remainder": 0
+        },
+        "report": {
+          "magic": 1415007028,
+          "version": 5,
+          "bytes": 208,
+          "phase": 5,
+          "error": 0,
+          "trap_slot": 0,
+          "trap_return_pc": 0,
+          "trap_call_pc": 0,
+          "trap_sr": 0,
+          "trap_sp": 0,
+          "trap_gbr": 0,
+          "trap_vbr": 0,
+          "trap_r4": 0,
+          "trap_r5": 0,
+          "trap_r6": 0,
+          "trap_r7": 0,
+          "trap_r0": 65,
+          "trap_r1": 0,
+          "trap_r2": 0,
+          "trap_r3": 0,
+          "original_entry": 100679680,
+          "reset_enabled": 1,
+          "reset_calls": 1,
+          "reset_result": 0,
+          "config634_enabled": 1,
+          "fs_init_calls": 1,
+          "fs_ready": 1,
+          "ordinary_reads": 68,
+          "protected_reads": 2,
+          "completed_reads": 70,
+          "log_sequence": 70,
+          "last_destination": 2670592,
+          "last_size": 55668,
+          "last_lba": 6135,
+          "last_fnv1a32": 1156023179,
+          "last_caller": 100692708,
+          "preserved_retail_before": 4070992443,
+          "preserved_retail_before_original": 4070992443,
+          "copied_program_fnv1a32": 2781231624,
+          "window_address": 100678912,
+          "window_bytes": 768,
+          "window_seed": 1
+        },
+        "report_profile": {
+          "report_version": 5,
+          "report_bytes": 208,
+          "edge_profile": "actions",
+          "manifest_header_scope": "explicit version/size",
+          "pending_mask": 251662080,
+          "game_mask": 251662080,
+          "pending_report_offset": 68,
+          "pending_value": 0,
+          "terminal": false,
+          "pending_field_scope": "pending game-packed A/B/C/START bits",
+          "observations": {
+            "rtc_rebases": 65,
+            "pending_action_edges": 0
+          }
+        },
+        "cd_status": {
+          "code": 0,
+          "last_lba": 6162,
+          "hirq": 4063,
+          "response": 256,
+          "commands": 7198,
+          "sectors_read": 3478,
+          "batches": 525,
+          "fifo_bytes": 7122944,
+          "bytes_copied": 6378784,
+          "display_off_paces": 4,
+          "read_calls": 72,
+          "last_command": 1536,
+          "requested_bytes": 55668,
+          "capacity": 475136
+        },
+        "jamma_shadow_hex": "ffffffffffffffffffffffff",
+        "private_players": [
+          {
+            "address": 100679176,
+            "current": 0,
+            "previous": 0,
+            "pressed": 0,
+            "released": 0
+          },
+          {
+            "address": 100679184,
+            "current": 0,
+            "previous": 0,
+            "pressed": 0,
+            "released": 0
+          }
+        ],
+        "sgl_base_pointer": 101049196,
+        "sgl_players": [
+          {
+            "address": 101049196,
+            "available": true,
+            "id": 2,
+            "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+            "current_active_low": 65535,
+            "pressed_active_low": 65535,
+            "released_active_low": 65535
+          },
+          {
+            "address": 101049220,
+            "available": true,
+            "id": 2,
+            "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+            "current_active_low": 65535,
+            "pressed_active_low": 65535,
+            "released_active_low": 65535
+          }
+        ],
+        "physical_gamepad_serialization": {
+          "0": {
+            "serialized_raw_hex": "ffcf",
+            "serialized_little_endian_unsigned": 53247
+          },
+          "1": {
+            "serialized_raw_hex": "ffcf",
+            "serialized_little_endian_unsigned": 53247
+          }
+        },
+        "game": {
+          "held": [
+            0,
+            0
+          ],
+          "pressed": [
+            0,
+            0
+          ],
+          "previous_pressed": [
+            0,
+            0
+          ],
+          "repeat": [
+            0,
+            0
+          ],
+          "main_iterations": 2668,
+          "input_ring_index": 8,
+          "input_player_count": 2,
+          "input_player_map_bytes": [
+            0,
+            1,
+            2,
+            0
+          ],
+          "active_task_word": 2424832,
+          "active_task_index": 37,
+          "selected_players": 1,
+          "teams": [
+            1,
+            15
+          ],
+          "match_timer": 90,
+          "selector_countdown": 6,
+          "selector_subcounter": 14,
+          "p1_port_assignment": 0,
+          "selection_gate": 0,
+          "camera_heading": 0,
+          "possession_word": 22
+        },
+        "actors": {
+          "p1": {
+            "index": 63,
+            "available": false,
+            "reason": "Outside audited 23-entry actor array"
+          },
+          "p2": {
+            "index": 63,
+            "available": false,
+            "reason": "Outside audited 23-entry actor array"
+          }
+        },
+        "task2": {
+          "index": 2,
+          "address": 101154904,
+          "packed_status_count": 8388609,
+          "saved_sp": 101480360,
+          "entry": 100697574,
+          "stack_low": 101479424,
+          "frame_available": true,
+          "frame": {
+            "pr": 100998072,
+            "r14": 101147986,
+            "r13": 100900696,
+            "r12": 1,
+            "r11": 4294967295,
+            "r10": 0,
+            "r9": 100685364,
+            "r8": 243
+          }
+        },
+        "last_file_log": {
+          "caller": 100692708,
+          "destination": 2670592,
+          "bytes": 55668,
+          "lba": 6135,
+          "result": 0,
+          "fnv1a32": 1156023179,
+          "kind": 1,
+          "name": "TEXTM1.DAT"
+        }
+      },
+      "selectors": [
+        {
+          "task2_address": 101154904,
+          "packed_status_count": 8388609,
+          "remaining_wait": 1,
+          "saved_sp": 101480360,
+          "entry": 100697574,
+          "stack_low": 101479424,
+          "frame": {
+            "pr": 100998072,
+            "r14": 101147986,
+            "r13": 100900696,
+            "r12": 0,
+            "r11": 4294967295,
+            "r10": 0,
+            "r9": 100685364,
+            "r8": 243
+          },
+          "cursor": [
+            1,
+            0
+          ],
+          "countdown_address": 101281988,
+          "countdown": 7,
+          "subcounter_address": 101294038,
+          "subcounter": 8,
+          "live_grid_matches_original_epr": true
+        },
+        {
+          "task2_address": 101154904,
+          "packed_status_count": 8388609,
+          "remaining_wait": 1,
+          "saved_sp": 101480360,
+          "entry": 100697574,
+          "stack_low": 101479424,
+          "frame": {
+            "pr": 100998072,
+            "r14": 101147986,
+            "r13": 100900696,
+            "r12": 1,
+            "r11": 4294967295,
+            "r10": 0,
+            "r9": 100685364,
+            "r8": 243
+          },
+          "cursor": [
+            2,
+            0
+          ],
+          "countdown_address": 101281988,
+          "countdown": 6,
+          "subcounter_address": 101294038,
+          "subcounter": 14,
+          "live_grid_matches_original_epr": true
+        }
+      ],
+      "resource_roles_before_after": [
+        {
+          "P1_selected_team_texture": {
+            "name": "TEXTM0.DAT",
+            "address": 2670592,
+            "bytes": 55668,
+            "manifest_sha256": "ce15cea47917c5574de0260255a07471b0a3b3965e90a959d2b4d6858cd120b4",
+            "live_lwram_sha256": "ce15cea47917c5574de0260255a07471b0a3b3965e90a959d2b4d6858cd120b4",
+            "matches_manifest": true
+          },
+          "inactive_opponent_texture": {
+            "name": "TEXTM15.DAT",
+            "address": 2727936,
+            "bytes": 55668,
+            "manifest_sha256": "23cd5ed2999e4a3c4a05925a3be7d0e65f381cc02f99881114e087cd43409b0c",
+            "live_lwram_sha256": "23cd5ed2999e4a3c4a05925a3be7d0e65f381cc02f99881114e087cd43409b0c",
+            "matches_manifest": true
+          }
+        },
+        {
+          "P1_selected_team_texture": {
+            "name": "TEXTM1.DAT",
+            "address": 2670592,
+            "bytes": 55668,
+            "manifest_sha256": "77d2d0f463704bff389940622eaad58caf1bb4d91ab779ded2db6bfcb92368b5",
+            "live_lwram_sha256": "77d2d0f463704bff389940622eaad58caf1bb4d91ab779ded2db6bfcb92368b5",
+            "matches_manifest": true
+          },
+          "inactive_opponent_texture": {
+            "name": "TEXTM15.DAT",
+            "address": 2727936,
+            "bytes": 55668,
+            "manifest_sha256": "23cd5ed2999e4a3c4a05925a3be7d0e65f381cc02f99881114e087cd43409b0c",
+            "live_lwram_sha256": "23cd5ed2999e4a3c4a05925a3be7d0e65f381cc02f99881114e087cd43409b0c",
+            "matches_manifest": true
+          }
+        }
+      ],
+      "delta": {
+        "native_frames": 172,
+        "native_samples": 172,
+        "native_busy": 0,
+        "native_clock": 174,
+        "from": "v5_left_prep_control",
+        "to": "v5_right_single_file_control",
+        "game_main_iterations": 68,
+        "completed_reads": 1,
+        "cd_commands": 102,
+        "direct_resume_receipt_consistent": true,
+        "original_loop_did_not_advance": false,
+        "main_iterations_per_native_frame": 0.3953488372093023,
+        "scope": "Observed counters over a receipt-consistent direct resume; native frames are emulated VBlank entries, not wall-clock seconds. Receipt continuity is not an independent frame recorder.",
+        "native_minus_main_iterations": 104,
+        "original_selector_timer_calls": 68,
+        "backend_file_read_calls": 1,
+        "asset_bytes_copied": 55668
+      },
+      "checks": {
+        "direct_resume_receipt_and_exact_live_build": true,
+        "both_endpoints_original_P1_selector": true,
+        "strict_equal_player_opponent_transition": true,
+        "one_column_right_on_original_grid": true,
+        "both_endpoints_phase5_without_errors": true,
+        "one_completed_file_and_one_backend_file_call": true,
+        "exact_single_TEXTM1_request_completed": true,
+        "same_selected_and_opponent_asset_bytes_at_all_endpoints": true,
+        "copied_exactly_one_asset_payload": true,
+        "one_native_sample_per_frame_without_busy": true,
+        "timer_calls_equal_observed_main_progress_before_timeout": true,
+        "independently_decoded_video_frames_equal_native_delta": true,
+        "exact_completed_100_350ms_D_only_events": true,
+        "native_SGL_and_game_inputs_released": true,
+        "P1_credit_and_start_ledger_unchanged": true
+      },
+      "all_checks_pass": true,
+      "input_preload_sha256": "3458efad45fb17b6a07a184fe13a9363d41f12568832b62431a0c831a7e59bd1",
+      "input_script_sha256": "2c850e4f28fe9d89d0b520a82775f9fc743bbe905fef5f027239b7a717d257b6",
+      "emulator_path": "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+      "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+      "video": {
+        "path": "/tmp/tecmo-user-bug/v5_right_single_file_control/capture.mp4",
+        "sha256": "38137363c32a9d8bc77f4511fd996142b672fbcd813c93c5626684fbffce366c",
+        "ffprobe_argv": [
+          "ffprobe",
+          "-v",
+          "error",
+          "-count_frames",
+          "-select_streams",
+          "v:0",
+          "-show_entries",
+          "stream=nb_frames,nb_read_frames,codec_name,width,height",
+          "-of",
+          "json",
+          "/tmp/tecmo-user-bug/v5_right_single_file_control/capture.mp4"
+        ],
+        "actual_ffprobe": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "width": 640,
+              "height": 480,
+              "nb_frames": "172",
+              "nb_read_frames": "172"
+            }
+          ]
+        },
+        "receipt_recorded_frames": 172
+      },
+      "frame": {
+        "path": "/tmp/tecmo-user-bug/v5_right_single_file_control/frame.png",
+        "sha256": "811d7aae2449a1e0aec4424a14305589e50757e8582af5e64228c1877daf3f4c"
+      }
+    },
+    "build_b": {
+      "build": {
+        "directory": "/tmp/tecmo-user-bug/build_b",
+        "manifest_sha256": "8a97c477da2f3b3fd38a857851e7eb316780eb3a80d8220c0f56eb3f9e4ed7d5",
+        "elf_path": "/tmp/tecmo-user-bug/build_b/build/kernel.elf",
+        "elf_sha256": "0f5bdf5b3611106e3a5a4fe4dd2078ad97673d614c77d398557216174be3bd29",
+        "kernel_sha256": "1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c",
+        "kernel_bytes": 9168,
+        "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+        "resolved_symbols": {
+          "_twc_native_frame_state": {
+            "address": 100676552,
+            "bytes": 48
+          },
+          "_twc_native_input_state": {
+            "address": 100676600,
+            "bytes": 88
+          },
+          "_twc_kernel_report": {
+            "address": 100675792,
+            "bytes": 208
+          },
+          "_twc_cd_status": {
+            "address": 100678748,
+            "bytes": 56
+          },
+          "_twc_jamma_mmio_shadow": {
+            "address": 100678860,
+            "bytes": 12
+          },
+          "_twc_stv_window": {
+            "address": 100678912,
+            "bytes": 0
+          }
+        }
+      },
+      "source": {
+        "capture": "csct_cache_selector21",
+        "state": "/tmp/tecmo-user-bug/csct_cache_selector21/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+        "actual_mca_sha256": "232c21ced48d75e7c1fbe2090f4d23ae56b83483d62f55c7bfbaef4649cee3a7",
+        "state_kind": "autosave_no_preview",
+        "preview": {
+          "width": 0,
+          "height": 0,
+          "rgb24_bytes": 0,
+          "rgb24_sha256": null
+        },
+        "kernel_sha256": "1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c",
+        "frozen_resident_matches": true,
+        "original_instruction_spans": [
+          {
+            "name": "main_order_and_counter",
+            "address": 100680060,
+            "bytes": 40,
+            "sha256": "10d355e16765b4a88a93dce9882db5036ef055812bcaf74e22c14052f6404796"
+          },
+          {
+            "name": "input_snapshot_before_patched_tail",
+            "address": 100680676,
+            "bytes": 258,
+            "sha256": "0218ab6cd4e042eb5fd122a4def3f65ae2bbf33ae7698be6c00bfe7826bb4b99"
+          },
+          {
+            "name": "direction_lookup",
+            "address": 100808316,
+            "bytes": 22,
+            "sha256": "a5aef7984a0b4ba1301e9b6bc606b2569e966aec70ee7b798b7d767c2969e55b"
+          }
+        ],
+        "receipt": {
+          "present": true,
+          "exit_code": 0,
+          "resume_requested": true,
+          "resume_verified": true,
+          "source_autosave_sha256": "b620d092e4a26252d7ac5dceee492907a20a41a7bf98cdd95d9c39dbed745202",
+          "inputs_unchanged_during_run": true,
+          "requested_seconds": 21.0,
+          "wall_seconds": 21.316,
+          "sha256": "6b8ce28de84fd85c04521eb543ff79b586f04c9d5d199bdf7541c2195b2e1954",
+          "state_hash_in_receipt": true,
+          "input_injection_validated": true,
+          "executed_disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+        },
+        "events": {
+          "present": true,
+          "sha256": "ad6e5cb4b68fa9ba022b4bf08294f1a9278badd48b4ee81940c18ce99e74201d",
+          "key_events": [
+            {
+              "type": "key_event",
+              "index": 0,
+              "scheduled_ms": 1000,
+              "monotonic_ms": 81087022,
+              "elapsed_ms": 1001,
+              "scancode": 95,
+              "down": 1,
+              "push_result": 1
+            },
+            {
+              "type": "key_event",
+              "index": 1,
+              "scheduled_ms": 1300,
+              "monotonic_ms": 81087323,
+              "elapsed_ms": 1302,
+              "scancode": 95,
+              "down": 0,
+              "push_result": 1
+            },
+            {
+              "type": "key_event",
+              "index": 2,
+              "scheduled_ms": 3000,
+              "monotonic_ms": 81089021,
+              "elapsed_ms": 3000,
+              "scancode": 40,
+              "down": 1,
+              "push_result": 1
+            },
+            {
+              "type": "key_event",
+              "index": 3,
+              "scheduled_ms": 3300,
+              "monotonic_ms": 81089323,
+              "elapsed_ms": 3302,
+              "scancode": 40,
+              "down": 0,
+              "push_result": 1
+            }
+          ],
+          "held_scancodes_at_log_end": [],
+          "script_complete": true,
+          "injector_error": false
+        },
+        "master": {
+          "pc": 101051868,
+          "pc_hex": "0x0605eddc",
+          "native_symbol": null
+        },
+        "frame": {
+          "raw_p1": 65535,
+          "raw_p2": 65535,
+          "samples": 4174,
+          "busy": 0,
+          "connected": 3,
+          "unsupported": 0,
+          "last_sf": 128,
+          "last_sr": 207,
+          "frames": 4174,
+          "clock": 4185,
+          "last_error": 0,
+          "commits": 3
+        },
+        "native_input": {
+          "magic": 1414090289,
+          "poll_sequence": 4174,
+          "credited_sequence": 4174,
+          "last_error": 0,
+          "raw_port0": 0,
+          "raw_port1": 0,
+          "raw_port2": 0,
+          "raw_port3": 0,
+          "raw_port4": 0,
+          "raw_port5": 0,
+          "coins0": 1,
+          "coins1": 0,
+          "coins_processed": 1,
+          "credits_awarded": 1,
+          "starts0": 1,
+          "starts1": 0,
+          "continues0": 0,
+          "continues1": 0,
+          "dropped_notifications": 0,
+          "credit_limit": 24,
+          "credits": 0,
+          "remainder": 0
+        },
+        "report": {
+          "magic": 1415007028,
+          "version": 5,
+          "bytes": 208,
+          "phase": 5,
+          "error": 0,
+          "trap_slot": 0,
+          "trap_return_pc": 0,
+          "trap_call_pc": 0,
+          "trap_sr": 0,
+          "trap_sp": 0,
+          "trap_gbr": 0,
+          "trap_vbr": 0,
+          "trap_r4": 0,
+          "trap_r5": 0,
+          "trap_r6": 0,
+          "trap_r7": 0,
+          "trap_r0": 36,
+          "trap_r1": 0,
+          "trap_r2": 0,
+          "trap_r3": 0,
+          "original_entry": 100679680,
+          "reset_enabled": 1,
+          "reset_calls": 1,
+          "reset_result": 0,
+          "config634_enabled": 1,
+          "fs_init_calls": 1,
+          "fs_ready": 1,
+          "ordinary_reads": 39,
+          "protected_reads": 2,
+          "completed_reads": 41,
+          "log_sequence": 41,
+          "last_destination": 2785280,
+          "last_size": 5912,
+          "last_lba": 2105,
+          "last_fnv1a32": 1493928232,
+          "last_caller": 100698432,
+          "preserved_retail_before": 4109265384,
+          "preserved_retail_before_original": 4109265384,
+          "copied_program_fnv1a32": 12198444,
+          "window_address": 100678912,
+          "window_bytes": 768,
+          "window_seed": 1
+        },
+        "report_profile": {
+          "report_version": 5,
+          "report_bytes": 208,
+          "edge_profile": "actions",
+          "manifest_header_scope": "explicit version/size",
+          "pending_mask": 251662080,
+          "game_mask": 251662080,
+          "pending_report_offset": 68,
+          "pending_value": 0,
+          "terminal": false,
+          "pending_field_scope": "pending game-packed A/B/C/START bits",
+          "observations": {
+            "rtc_rebases": 36,
+            "pending_action_edges": 0
+          }
+        },
+        "cd_status": {
+          "code": 0,
+          "last_lba": 2107,
+          "hirq": 3913,
+          "response": 1024,
+          "commands": 3561,
+          "sectors_read": 2497,
+          "batches": 265,
+          "fifo_bytes": 5113856,
+          "bytes_copied": 4810612,
+          "display_off_paces": 0,
+          "read_calls": 43,
+          "last_command": 1536,
+          "requested_bytes": 5912,
+          "capacity": 360448
+        },
+        "jamma_shadow_hex": "ffffffffffffffffffffffff",
+        "private_players": [
+          {
+            "address": 100679176,
+            "current": 0,
+            "previous": 0,
+            "pressed": 0,
+            "released": 0
+          },
+          {
+            "address": 100679184,
+            "current": 0,
+            "previous": 0,
+            "pressed": 0,
+            "released": 0
+          }
+        ],
+        "sgl_base_pointer": 101049196,
+        "sgl_players": [
+          {
+            "address": 101049196,
+            "available": true,
+            "id": 2,
+            "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+            "current_active_low": 65535,
+            "pressed_active_low": 65535,
+            "released_active_low": 65535
+          },
+          {
+            "address": 101049220,
+            "available": true,
+            "id": 2,
+            "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+            "current_active_low": 65535,
+            "pressed_active_low": 65535,
+            "released_active_low": 65535
+          }
+        ],
+        "physical_gamepad_serialization": {
+          "0": {
+            "serialized_raw_hex": "ffcf",
+            "serialized_little_endian_unsigned": 53247
+          },
+          "1": {
+            "serialized_raw_hex": "ffcf",
+            "serialized_little_endian_unsigned": 53247
+          }
+        },
+        "game": {
+          "held": [
+            0,
+            0
+          ],
+          "pressed": [
+            0,
+            0
+          ],
+          "previous_pressed": [
+            0,
+            0
+          ],
+          "repeat": [
+            0,
+            0
+          ],
+          "main_iterations": 915,
+          "input_ring_index": 15,
+          "input_player_count": 2,
+          "input_player_map_bytes": [
+            0,
+            1,
+            2,
+            0
+          ],
+          "active_task_word": 2424832,
+          "active_task_index": 37,
+          "selected_players": 1,
+          "teams": [
+            0,
+            15
+          ],
+          "match_timer": 90,
+          "selector_countdown": 17,
+          "selector_subcounter": 2,
+          "p1_port_assignment": 0,
+          "selection_gate": 0,
+          "camera_heading": 0,
+          "possession_word": 22
+        },
+        "actors": {
+          "p1": {
+            "index": 63,
+            "available": false,
+            "reason": "Outside audited 23-entry actor array"
+          },
+          "p2": {
+            "index": 63,
+            "available": false,
+            "reason": "Outside audited 23-entry actor array"
+          }
+        },
+        "task2": {
+          "index": 2,
+          "address": 101154904,
+          "packed_status_count": 8388609,
+          "saved_sp": 101480360,
+          "entry": 100697574,
+          "stack_low": 101479424,
+          "frame_available": true,
+          "frame": {
+            "pr": 100998072,
+            "r14": 101147986,
+            "r13": 100900696,
+            "r12": 0,
+            "r11": 4294967295,
+            "r10": 0,
+            "r9": 100685364,
+            "r8": 243
+          }
+        },
+        "last_file_log": {
+          "caller": 100698432,
+          "destination": 2785280,
+          "bytes": 5912,
+          "lba": 2105,
+          "result": 0,
+          "fnv1a32": 1493928232,
+          "kind": 1,
+          "name": "POL_CUP.DAT"
+        }
+      },
+      "target": {
+        "capture": "csct_cache_right_video",
+        "state": "/tmp/tecmo-user-bug/csct_cache_right_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+        "actual_mca_sha256": "619736da90a63d78e077c125588d1d4e5486b4c2c806870150886fdf64cee627",
+        "state_kind": "autosave_no_preview",
+        "preview": {
+          "width": 0,
+          "height": 0,
+          "rgb24_bytes": 0,
+          "rgb24_sha256": null
+        },
+        "kernel_sha256": "1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c",
+        "frozen_resident_matches": true,
+        "original_instruction_spans": [
+          {
+            "name": "main_order_and_counter",
+            "address": 100680060,
+            "bytes": 40,
+            "sha256": "10d355e16765b4a88a93dce9882db5036ef055812bcaf74e22c14052f6404796"
+          },
+          {
+            "name": "input_snapshot_before_patched_tail",
+            "address": 100680676,
+            "bytes": 258,
+            "sha256": "0218ab6cd4e042eb5fd122a4def3f65ae2bbf33ae7698be6c00bfe7826bb4b99"
+          },
+          {
+            "name": "direction_lookup",
+            "address": 100808316,
+            "bytes": 22,
+            "sha256": "a5aef7984a0b4ba1301e9b6bc606b2569e966aec70ee7b798b7d767c2969e55b"
+          }
+        ],
+        "receipt": {
+          "present": true,
+          "exit_code": 0,
+          "resume_requested": true,
+          "resume_verified": true,
+          "source_autosave_sha256": "232c21ced48d75e7c1fbe2090f4d23ae56b83483d62f55c7bfbaef4649cee3a7",
+          "inputs_unchanged_during_run": true,
+          "requested_seconds": null,
+          "wall_seconds": 3.218,
+          "sha256": "16066767176a3a80556b73d2aeeb55ac3a5c86873064b683286d250e51f4726c",
+          "state_hash_in_receipt": true,
+          "input_injection_validated": true,
+          "executed_disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+        },
+        "events": {
+          "present": true,
+          "sha256": "4a9adfb65f5138478b2f54c9392ee7bb5311b151b16bb32090a1e5bc37dca729",
+          "key_events": [
+            {
+              "type": "key_event",
+              "index": 0,
+              "scheduled_ms": 100,
+              "monotonic_ms": 81123275,
+              "elapsed_ms": 100,
+              "scancode": 7,
+              "down": 1,
+              "push_result": 1
+            },
+            {
+              "type": "key_event",
+              "index": 1,
+              "scheduled_ms": 350,
+              "monotonic_ms": 81123525,
+              "elapsed_ms": 350,
+              "scancode": 7,
+              "down": 0,
+              "push_result": 1
+            }
+          ],
+          "held_scancodes_at_log_end": [],
+          "script_complete": true,
+          "injector_error": false
+        },
+        "master": {
+          "pc": 101051868,
+          "pc_hex": "0x0605eddc",
+          "native_symbol": null
+        },
+        "frame": {
+          "raw_p1": 65535,
+          "raw_p2": 65535,
+          "samples": 4345,
+          "busy": 0,
+          "connected": 3,
+          "unsupported": 0,
+          "last_sf": 128,
+          "last_sr": 207,
+          "frames": 4345,
+          "clock": 4356,
+          "last_error": 0,
+          "commits": 3
+        },
+        "native_input": {
+          "magic": 1414090289,
+          "poll_sequence": 4345,
+          "credited_sequence": 4345,
+          "last_error": 0,
+          "raw_port0": 0,
+          "raw_port1": 0,
+          "raw_port2": 0,
+          "raw_port3": 0,
+          "raw_port4": 0,
+          "raw_port5": 0,
+          "coins0": 1,
+          "coins1": 0,
+          "coins_processed": 1,
+          "credits_awarded": 1,
+          "starts0": 1,
+          "starts1": 0,
+          "continues0": 0,
+          "continues1": 0,
+          "dropped_notifications": 0,
+          "credit_limit": 24,
+          "credits": 0,
+          "remainder": 0
+        },
+        "report": {
+          "magic": 1415007028,
+          "version": 5,
+          "bytes": 208,
+          "phase": 5,
+          "error": 0,
+          "trap_slot": 0,
+          "trap_return_pc": 0,
+          "trap_call_pc": 0,
+          "trap_sr": 0,
+          "trap_sp": 0,
+          "trap_gbr": 0,
+          "trap_vbr": 0,
+          "trap_r4": 0,
+          "trap_r5": 0,
+          "trap_r6": 0,
+          "trap_r7": 0,
+          "trap_r0": 37,
+          "trap_r1": 0,
+          "trap_r2": 0,
+          "trap_r3": 0,
+          "original_entry": 100679680,
+          "reset_enabled": 1,
+          "reset_calls": 1,
+          "reset_result": 0,
+          "config634_enabled": 1,
+          "fs_init_calls": 1,
+          "fs_ready": 1,
+          "ordinary_reads": 40,
+          "protected_reads": 2,
+          "completed_reads": 42,
+          "log_sequence": 42,
+          "last_destination": 2670592,
+          "last_size": 55668,
+          "last_lba": 6136,
+          "last_fnv1a32": 1156023179,
+          "last_caller": 100692708,
+          "preserved_retail_before": 4109265384,
+          "preserved_retail_before_original": 4109265384,
+          "copied_program_fnv1a32": 12198444,
+          "window_address": 100678912,
+          "window_bytes": 768,
+          "window_seed": 1
+        },
+        "report_profile": {
+          "report_version": 5,
+          "report_bytes": 208,
+          "edge_profile": "actions",
+          "manifest_header_scope": "explicit version/size",
+          "pending_mask": 251662080,
+          "game_mask": 251662080,
+          "pending_report_offset": 68,
+          "pending_value": 0,
+          "terminal": false,
+          "pending_field_scope": "pending game-packed A/B/C/START bits",
+          "observations": {
+            "rtc_rebases": 37,
+            "pending_action_edges": 0
+          }
+        },
+        "cd_status": {
+          "code": 0,
+          "last_lba": 6163,
+          "hirq": 3913,
+          "response": 1024,
+          "commands": 3612,
+          "sectors_read": 2528,
+          "batches": 270,
+          "fifo_bytes": 5177344,
+          "bytes_copied": 4866280,
+          "display_off_paces": 0,
+          "read_calls": 44,
+          "last_command": 1536,
+          "requested_bytes": 55668,
+          "capacity": 475136
+        },
+        "jamma_shadow_hex": "ffffffffffffffffffffffff",
+        "private_players": [
+          {
+            "address": 100679176,
+            "current": 0,
+            "previous": 0,
+            "pressed": 0,
+            "released": 0
+          },
+          {
+            "address": 100679184,
+            "current": 0,
+            "previous": 0,
+            "pressed": 0,
+            "released": 0
+          }
+        ],
+        "sgl_base_pointer": 101049196,
+        "sgl_players": [
+          {
+            "address": 101049196,
+            "available": true,
+            "id": 2,
+            "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+            "current_active_low": 65535,
+            "pressed_active_low": 65535,
+            "released_active_low": 65535
+          },
+          {
+            "address": 101049220,
+            "available": true,
+            "id": 2,
+            "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+            "current_active_low": 65535,
+            "pressed_active_low": 65535,
+            "released_active_low": 65535
+          }
+        ],
+        "physical_gamepad_serialization": {
+          "0": {
+            "serialized_raw_hex": "ffcf",
+            "serialized_little_endian_unsigned": 53247
+          },
+          "1": {
+            "serialized_raw_hex": "ffcf",
+            "serialized_little_endian_unsigned": 53247
+          }
+        },
+        "game": {
+          "held": [
+            0,
+            0
+          ],
+          "pressed": [
+            0,
+            0
+          ],
+          "previous_pressed": [
+            0,
+            0
+          ],
+          "repeat": [
+            0,
+            0
+          ],
+          "main_iterations": 1034,
+          "input_ring_index": 14,
+          "input_player_count": 2,
+          "input_player_map_bytes": [
+            0,
+            1,
+            2,
+            0
+          ],
+          "active_task_word": 2424832,
+          "active_task_index": 37,
+          "selected_players": 1,
+          "teams": [
+            1,
+            15
+          ],
+          "match_timer": 90,
+          "selector_countdown": 16,
+          "selector_subcounter": 59,
+          "p1_port_assignment": 0,
+          "selection_gate": 0,
+          "camera_heading": 0,
+          "possession_word": 22
+        },
+        "actors": {
+          "p1": {
+            "index": 63,
+            "available": false,
+            "reason": "Outside audited 23-entry actor array"
+          },
+          "p2": {
+            "index": 63,
+            "available": false,
+            "reason": "Outside audited 23-entry actor array"
+          }
+        },
+        "task2": {
+          "index": 2,
+          "address": 101154904,
+          "packed_status_count": 8388609,
+          "saved_sp": 101480360,
+          "entry": 100697574,
+          "stack_low": 101479424,
+          "frame_available": true,
+          "frame": {
+            "pr": 100998072,
+            "r14": 101147986,
+            "r13": 100900696,
+            "r12": 1,
+            "r11": 4294967295,
+            "r10": 0,
+            "r9": 100685364,
+            "r8": 243
+          }
+        },
+        "last_file_log": {
+          "caller": 100692708,
+          "destination": 2670592,
+          "bytes": 55668,
+          "lba": 6136,
+          "result": 0,
+          "fnv1a32": 1156023179,
+          "kind": 1,
+          "name": "TEXTM1.DAT"
+        }
+      },
+      "selectors": [
+        {
+          "task2_address": 101154904,
+          "packed_status_count": 8388609,
+          "remaining_wait": 1,
+          "saved_sp": 101480360,
+          "entry": 100697574,
+          "stack_low": 101479424,
+          "frame": {
+            "pr": 100998072,
+            "r14": 101147986,
+            "r13": 100900696,
+            "r12": 0,
+            "r11": 4294967295,
+            "r10": 0,
+            "r9": 100685364,
+            "r8": 243
+          },
+          "cursor": [
+            1,
+            0
+          ],
+          "countdown_address": 101281988,
+          "countdown": 17,
+          "subcounter_address": 101294038,
+          "subcounter": 2,
+          "live_grid_matches_original_epr": true
+        },
+        {
+          "task2_address": 101154904,
+          "packed_status_count": 8388609,
+          "remaining_wait": 1,
+          "saved_sp": 101480360,
+          "entry": 100697574,
+          "stack_low": 101479424,
+          "frame": {
+            "pr": 100998072,
+            "r14": 101147986,
+            "r13": 100900696,
+            "r12": 1,
+            "r11": 4294967295,
+            "r10": 0,
+            "r9": 100685364,
+            "r8": 243
+          },
+          "cursor": [
+            2,
+            0
+          ],
+          "countdown_address": 101281988,
+          "countdown": 16,
+          "subcounter_address": 101294038,
+          "subcounter": 59,
+          "live_grid_matches_original_epr": true
+        }
+      ],
+      "resource_roles_before_after": [
+        {
+          "P1_selected_team_texture": {
+            "name": "TEXTM0.DAT",
+            "address": 2670592,
+            "bytes": 55668,
+            "manifest_sha256": "ce15cea47917c5574de0260255a07471b0a3b3965e90a959d2b4d6858cd120b4",
+            "live_lwram_sha256": "ce15cea47917c5574de0260255a07471b0a3b3965e90a959d2b4d6858cd120b4",
+            "matches_manifest": true
+          },
+          "inactive_opponent_texture": {
+            "name": "TEXTM15.DAT",
+            "address": 2727936,
+            "bytes": 55668,
+            "manifest_sha256": "23cd5ed2999e4a3c4a05925a3be7d0e65f381cc02f99881114e087cd43409b0c",
+            "live_lwram_sha256": "23cd5ed2999e4a3c4a05925a3be7d0e65f381cc02f99881114e087cd43409b0c",
+            "matches_manifest": true
+          }
+        },
+        {
+          "P1_selected_team_texture": {
+            "name": "TEXTM1.DAT",
+            "address": 2670592,
+            "bytes": 55668,
+            "manifest_sha256": "77d2d0f463704bff389940622eaad58caf1bb4d91ab779ded2db6bfcb92368b5",
+            "live_lwram_sha256": "77d2d0f463704bff389940622eaad58caf1bb4d91ab779ded2db6bfcb92368b5",
+            "matches_manifest": true
+          },
+          "inactive_opponent_texture": {
+            "name": "TEXTM15.DAT",
+            "address": 2727936,
+            "bytes": 55668,
+            "manifest_sha256": "23cd5ed2999e4a3c4a05925a3be7d0e65f381cc02f99881114e087cd43409b0c",
+            "live_lwram_sha256": "23cd5ed2999e4a3c4a05925a3be7d0e65f381cc02f99881114e087cd43409b0c",
+            "matches_manifest": true
+          }
+        }
+      ],
+      "delta": {
+        "native_frames": 171,
+        "native_samples": 171,
+        "native_busy": 0,
+        "native_clock": 171,
+        "from": "csct_cache_selector21",
+        "to": "csct_cache_right_video",
+        "game_main_iterations": 119,
+        "completed_reads": 1,
+        "cd_commands": 51,
+        "direct_resume_receipt_consistent": true,
+        "original_loop_did_not_advance": false,
+        "main_iterations_per_native_frame": 0.695906432748538,
+        "scope": "Observed counters over a receipt-consistent direct resume; native frames are emulated VBlank entries, not wall-clock seconds. Receipt continuity is not an independent frame recorder.",
+        "native_minus_main_iterations": 52,
+        "original_selector_timer_calls": 119,
+        "backend_file_read_calls": 1,
+        "asset_bytes_copied": 55668
+      },
+      "checks": {
+        "direct_resume_receipt_and_exact_live_build": true,
+        "both_endpoints_original_P1_selector": true,
+        "strict_equal_player_opponent_transition": true,
+        "one_column_right_on_original_grid": true,
+        "both_endpoints_phase5_without_errors": true,
+        "one_completed_file_and_one_backend_file_call": true,
+        "exact_single_TEXTM1_request_completed": true,
+        "same_selected_and_opponent_asset_bytes_at_all_endpoints": true,
+        "copied_exactly_one_asset_payload": true,
+        "one_native_sample_per_frame_without_busy": true,
+        "timer_calls_equal_observed_main_progress_before_timeout": true,
+        "independently_decoded_video_frames_equal_native_delta": true,
+        "exact_completed_100_350ms_D_only_events": true,
+        "native_SGL_and_game_inputs_released": true,
+        "P1_credit_and_start_ledger_unchanged": true
+      },
+      "all_checks_pass": true,
+      "input_preload_sha256": "3458efad45fb17b6a07a184fe13a9363d41f12568832b62431a0c831a7e59bd1",
+      "input_script_sha256": "2c850e4f28fe9d89d0b520a82775f9fc743bbe905fef5f027239b7a717d257b6",
+      "emulator_path": "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+      "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+      "video": {
+        "path": "/tmp/tecmo-user-bug/csct_cache_right_video/capture.mp4",
+        "sha256": "a815b4a3f780d13f28f5a40814dee7734fdb92aefe0743a27cda76b50e517681",
+        "ffprobe_argv": [
+          "ffprobe",
+          "-v",
+          "error",
+          "-count_frames",
+          "-select_streams",
+          "v:0",
+          "-show_entries",
+          "stream=nb_frames,nb_read_frames,codec_name,width,height",
+          "-of",
+          "json",
+          "/tmp/tecmo-user-bug/csct_cache_right_video/capture.mp4"
+        ],
+        "actual_ffprobe": {
+          "programs": [],
+          "stream_groups": [],
+          "streams": [
+            {
+              "codec_name": "h264",
+              "width": 640,
+              "height": 480,
+              "nb_frames": "171",
+              "nb_read_frames": "171"
+            }
+          ]
+        },
+        "receipt_recorded_frames": 171
+      },
+      "frame": {
+        "path": "/tmp/tecmo-user-bug/csct_cache_right_video/frame.png",
+        "sha256": "9b8d35c603fc7e5f5e6b0729297e62cc086669db5cb12c3d9231835b5df48985"
+      }
+    }
+  },
+  "configuration_differences": {
+    "filesys.path_pgconfig": [
+      "/tmp/tecmo-user-bug/v5_right_single_file_control/emulator_state/pgconfig",
+      "/tmp/tecmo-user-bug/csct_cache_right_video/emulator_state/pgconfig"
+    ],
+    "filesys.path_sav": [
+      "/tmp/tecmo-user-bug/v5_right_single_file_control/emulator_state/sav",
+      "/tmp/tecmo-user-bug/csct_cache_right_video/emulator_state/sav"
+    ],
+    "filesys.path_savbackup": [
+      "/tmp/tecmo-user-bug/v5_right_single_file_control/emulator_state/b",
+      "/tmp/tecmo-user-bug/csct_cache_right_video/emulator_state/b"
+    ],
+    "filesys.path_state": [
+      "/tmp/tecmo-user-bug/v5_right_single_file_control/emulator_state/mcs",
+      "/tmp/tecmo-user-bug/csct_cache_right_video/emulator_state/mcs"
+    ],
+    "sound.driver": [
+      "default",
+      "sdl"
+    ],
+    "sound.rate": [
+      "48000",
+      "44100"
+    ]
+  },
+  "original_team_table": {
+    "raw_start": 482108,
+    "bytes_hex": "ff00010203ff0405060708090a0b0c0d0e0f",
+    "sha256": "d00d3a37d9005479cb12e34bc319e0e37d5f745bb7ade8ae7a24bc86e330b7f0"
+  },
+  "measurement": {
+    "definition": "Observed native VBlank delta minus observed original main-loop iteration delta across the exact transition.",
+    "old_native_minus_main": 104,
+    "new_native_minus_main": 52,
+    "reduction_native_frames": 52,
+    "reduction_fraction": 0.5,
+    "old_commands": 102,
+    "new_commands": 51,
+    "bounded_claim": "For this same completed55,668-byte TEXTM1 transition, the measured native-minus-main deficit falls104\u219252 frames (50%); CD commands fall102\u219251. No overall game, boot-time or physical-hardware speed claim follows."
+  },
+  "excluded_initial_trial": {
+    "source": "/tmp/tecmo-recovery-v5/restored/local_runs/action_v5/rebuilt/run34_menu",
+    "first_run": "/tmp/tecmo-user-bug/v5_right_video_control",
+    "neutral_finish": "/tmp/tecmo-user-bug/v5_right_video_control_finish",
+    "reason": "Initial old opponent1 conflicted with newly chosen P1team1, causing a second TEXTM15 load. Its two-file deficit is excluded.",
+    "natural_preparation": "/tmp/tecmo-user-bug/v5_left_prep_control",
+    "method": "Finish the actual second load, then ordinary LEFT toBrazil before the final right comparison. No RAM edits."
+  },
+  "limits": [
+    "The actual video windows differ by one recorded frame (172 versus171); the main-loop deficit is measured within each own window.",
+    "Selector timers differ initially, remain positive and account exactly for each observed main-loop delta.",
+    "The directory-cache treatment and other native differences are the experiment; original-game teams, texture content and input step are controlled.",
+    "Only this scene and resource are compared. Match completion, physical Saturn and the final later build remain separate validation.",
+    "All scripts, states, receipts, resource bytes and media are read-only; no emulator is launched by this report producer."
+  ],
+  "reporter_sha256": "125f789ebe3e21aa95b9b0aaf8e235866f6981b7a7a264f1484c8066d2c9a93f"
+}

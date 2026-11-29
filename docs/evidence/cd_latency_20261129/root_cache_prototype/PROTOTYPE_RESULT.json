@@ -1,0 +1,108 @@
+{
+  "status": "stopped: full resident link exceeds unchanged reservation",
+  "scope": "isolated source/object/link prototype; no emulator, no active worktree changes",
+  "baseline": {
+    "source": "/tmp/tecmo-user-bug-worktree/native_cd_r03/original_boot",
+    "identity_file": "baseline_identity.json",
+    "kernel_end": "0x06003cd8",
+    "free_bytes": 40
+  },
+  "prototype": {
+    "kernel_end": "0x06003de4",
+    "boundary": "0x06003d00",
+    "overlap_bytes": 228,
+    "net_resident_growth_bytes": 268,
+    "hardware_object_growth_bytes": 336,
+    "reader_object_reduction_bytes": 68,
+    "reader_cache_bss_bytes": 8
+  },
+  "host_model": {
+    "returncode": 0,
+    "stdout": "18016 checks, 0 failures (register model only)",
+    "scope": "actual prototype hardware driver with partition/register model; assertion count includes per-FIFO-word assertions, not independent scenarios",
+    "negative_control": "old driver lacks retained-root APIs and reports FAIL retained root APIs exist",
+    "scenarios": [
+      "root prefetch six sectors into partition 1",
+      "restore filter only after PEND",
+      "GET exact partition-1 offset preserves cached sectors",
+      "repeat GET requires no PLAY",
+      "payload reset and GETDELETE in partition 0 preserve partition 1",
+      "one local delay for each retained-sector GET",
+      "invalid count/span/index rejected",
+      "PEND/sector timeout refuses unsafe continuation"
+    ]
+  },
+  "protocol_design": {
+    "root_partition": 1,
+    "payload_partition": 0,
+    "retained_get": "0x6100",
+    "payload_get_delete": "0x6300",
+    "root_completion": "finite PLAY count exact plus PEND before filter route restore",
+    "delay_iterations": 32768,
+    "rate_bound": "not completed; host model does not measure physical time"
+  },
+  "limitations": [
+    "No complete ISO parser integration test for the prototype",
+    "No successful resident link, kernel, disc or emulator run",
+    "FIFO-sector counters must not be described as optical reads with retained GET",
+    "No relocation of service 0x628 or relaxation of linker limits"
+  ],
+  "reset_628_lifetime": {
+    "body_bytes": 704,
+    "single_direct_retained_callsite": "0x0600402e; pointer literal at 0x0600404c",
+    "repeat_route": "original helper 0x060041c6 can JMP 0x06004000 at 0x060041e8; retained file-error path calls helper at 0x06009a72",
+    "conclusion": "one direct callsite is not proof of one execution; do not move reset body into reusable TRANSFER without new lifetime guard/semantics/audits"
+  },
+  "files": [
+    {
+      "path": "backend/twc_cd_hw.c",
+      "bytes": 5549,
+      "sha256": "5ed6c86cd94363154721b6169639b15b574c7f93d5f27a4c29d09867cf84e8dd"
+    },
+    {
+      "path": "backend/twc_cd_reader.c",
+      "bytes": 6442,
+      "sha256": "c9bd0b5afd3bc3b4d3b11c8d239d15d6afae9a54d43b835c02a00ecedf6b8754"
+    },
+    {
+      "path": "backend/twc_cd_internal.h",
+      "bytes": 464,
+      "sha256": "a74566688343f402ff1a86511fd03690187be78a5febe194dd1f6949d7042417"
+    },
+    {
+      "path": "backend/twc_cd_io.h",
+      "bytes": 1790,
+      "sha256": "afeaf071f839037d4f91cc849652feed1d5a0e70432d4717b8dffda2c0943f5e"
+    },
+    {
+      "path": "backend/test_root_partition.c",
+      "bytes": 6256,
+      "sha256": "730f3cde85a324c1122749c350523ce57fe3ffdd58901c2804b85a1b6683616b"
+    },
+    {
+      "path": "prototype.diff",
+      "bytes": 7180,
+      "sha256": "91243b9cf9211249f33126be6a81648bf45fd7fc3e266998291984bf9b1ae540"
+    },
+    {
+      "path": "host_test_green.txt",
+      "bytes": 47,
+      "sha256": "5c8978ccd01c94921be4ea806d3357d9b27d9767c42c8dd5209287693049f485"
+    },
+    {
+      "path": "link.log",
+      "bytes": 245,
+      "sha256": "8bde63d43466c9bdd553c0d2ae0d0d8fb8892b8a478b240b887f7a2604a908bb"
+    },
+    {
+      "path": "build/kernel.map",
+      "bytes": 34278,
+      "sha256": "bb780b71a50776286af8e0a13cce814796d8261bc0b8e42178a246b056b98233"
+    },
+    {
+      "path": "baseline_identity.json",
+      "bytes": 4614,
+      "sha256": "26de3c12cf2e5b5344bda67f12bb6a49cff8610ab17d24afd633f87ac722b4d9"
+    }
+  ]
+}

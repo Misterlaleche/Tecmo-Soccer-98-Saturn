@@ -1,0 +1,109 @@
+{
+  "argv": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+    "-video.driver",
+    "softfb",
+    "-sound",
+    "0",
+    "-autosave",
+    "1",
+    "-ss.region_autodetect",
+    "0",
+    "-ss.region_default",
+    "na",
+    "-ss.bios_na_eu",
+    "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+    "-ss.cart",
+    "none",
+    "-qtrecord",
+    "/tmp/tecmo-user-bug/fault62801_fresh20/capture.mov",
+    "/tmp/tecmo-user-bug/fault_fixture_src/native_cd_r03/original_boot/game.cue"
+  ],
+  "env_overrides": {
+    "MEDNAFEN_HOME": "/tmp/tecmo-user-bug/fault62801_fresh20/emulator_state",
+    "SDL_VIDEODRIVER": "dummy",
+    "SDL_AUDIODRIVER": "dummy"
+  },
+  "cue": "/tmp/tecmo-user-bug/fault_fixture_src/native_cd_r03/original_boot/game.cue",
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "input_images_before_run": [
+    {
+      "path": "/tmp/tecmo-user-bug/fault_fixture_src/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19199376,
+      "sha256": "acccb3ed8a2e4d972d531aff661389f93de13fa66ba9c9f3146dee8ba866b991"
+    },
+    {
+      "path": "/tmp/tecmo-user-bug/fault_fixture_src/native_cd_r03/original_boot/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 16717824,
+      "sha256": "74c4efe1777d3dbe1f7ac7de38ea1dddfa7f3de143fce4defbb8ecde6a6c6f39"
+    }
+  ],
+  "input_images_after_run": [
+    {
+      "path": "/tmp/tecmo-user-bug/fault_fixture_src/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19199376,
+      "sha256": "acccb3ed8a2e4d972d531aff661389f93de13fa66ba9c9f3146dee8ba866b991"
+    },
+    {
+      "path": "/tmp/tecmo-user-bug/fault_fixture_src/native_cd_r03/original_boot/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 16717824,
+      "sha256": "74c4efe1777d3dbe1f7ac7de38ea1dddfa7f3de143fce4defbb8ecde6a6c6f39"
+    }
+  ],
+  "inputs_unchanged_during_run": true,
+  "exit_code": 0,
+  "end_reason": "SIGINT after 20 seconds",
+  "wall_seconds": 20.211,
+  "log": "/tmp/tecmo-user-bug/fault62801_fresh20/mednafen.log",
+  "capture_mode": "Actual Mednafen software-framebuffer video; display normalized to 640x480 for inspection",
+  "emulator_limitations": "Emulation evidence, not a real Saturn/MODE hardware test; sound disabled; default data-only CPU cache emulation",
+  "source_movie": {
+    "bytes": 186637375,
+    "sha256": "94195bcb3cd6cdab9393477d9266498f598239adf2c878fabac9722506a6513c",
+    "retained": true
+  },
+  "video_metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "cscd",
+        "width": 10560,
+        "height": 480,
+        "avg_frame_rate": "200000/3343",
+        "nb_frames": "1180",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "19.723700"
+    }
+  },
+  "frame": {
+    "path": "/tmp/tecmo-user-bug/fault62801_fresh20/frame.png",
+    "width": 640,
+    "height": 480,
+    "sha256": "17c2be75bd6cf048ae7353d4a91eb245883324f70ac850285ed1638c684f7d37"
+  },
+  "mp4": {
+    "path": "/tmp/tecmo-user-bug/fault62801_fresh20/capture.mp4",
+    "bytes": 3081664,
+    "sha256": "e584d15d40af198fa2edab7e10b934403a7785a412955e0bc55436265abb5a9b"
+  },
+  "autosaves": [
+    {
+      "path": "/tmp/tecmo-user-bug/fault62801_fresh20/emulator_state/mcs/game.9b40577f0323e5e02aab83746e55bde7.mca",
+      "bytes": 666633,
+      "sha256": "906db931679b7de0ad144834472bdb299276d22054bdc23fe6e669c693ebd3b3"
+    }
+  ]
+}

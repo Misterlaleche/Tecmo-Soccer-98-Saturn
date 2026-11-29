@@ -54,6 +54,10 @@ def main():
                               actions / "twc_action_edges.c", boot / "input/twc_native_input.c",
                               boot / "common/twc_be.c"]),
             ("cd_reader", [cd / "test_cd_reader.c", cd / "twc_cd_reader.c"]),
+            ("cd_hardware_events", ["-DTWC_CD_HW_HOST_TEST", boot / "backend/test_cd_hw.c",
+                                     boot / "backend/twc_cd_hw.c"]),
+            ("cd_directory_cache", [boot / "backend/test_cd_directory_cache.c",
+                                     boot / "backend/twc_cd_reader.c"]),
         ]
         with tempfile.TemporaryDirectory(prefix="twc98-contracts-") as temp:
             for name, sources in cases:
@@ -66,6 +70,7 @@ def main():
             ("report_profiles", "native_cd_r03/tests", "test_report_profile.py"),
             ("capture_output", "native_cd_r03/tests", "test_capture_output.py"),
             ("build_profiles", "native_cd_r03/original_boot/tests", "test_build_profiles.py"),
+            ("boot_status", "native_cd_r03/original_boot/tests", "test_boot_status.py"),
             ("extended_audio", "native_cd_r03/original_boot/tests", "test_extended_audio.py"),
             ("capture_paths", "native_cd_r03/tests", "test_capture_paths.py"),
             ("repeated_sessions", "native_cd_r03/boot_analysis/native_backup/timing_full_inspection", "test_session_delta.py"),

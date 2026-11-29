@@ -1,0 +1,794 @@
+{
+  "scope": "Read-only native input/IRQ/START regression audit; no emulator or game control-gate disassembly",
+  "old_build": "/tmp/tecmo-recovery-v5/restored/native_cd_r03/original_boot",
+  "new_build": "/tmp/tecmo-user-bug/build_b",
+  "old_kernel_sha256": "6c20d3bdeef7bb865e10b86cb435d9c4754b208ba1e42d2038ceb5cd6be6ef90",
+  "new_kernel_sha256": "1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c",
+  "original_program_changed_byte_addresses": [
+    "0x60629af"
+  ],
+  "original_program_change": "One changed byte inside the JAMMA-shadow pointer at 0x060629ac; old 0x06003c78, new 0x06003ccc",
+  "native_functions": [
+    {
+      "symbol": "_native_start_service",
+      "old_address": "0x60010ac",
+      "new_address": "0x60010ac",
+      "bytes": 76,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [
+        {
+          "offset": 48,
+          "old_word": "0x600290c",
+          "new_word": "0x6002954",
+          "target_symbols": [
+            "_twc_bridge_start"
+          ]
+        },
+        {
+          "offset": 52,
+          "old_word": "0x60033b0",
+          "new_word": "0x60033f8",
+          "target_symbols": [
+            "_twc_native_input_state"
+          ]
+        },
+        {
+          "offset": 60,
+          "old_word": "0x6003088",
+          "new_word": "0x60030d0",
+          "target_symbols": [
+            "_kernel_bss_start",
+            "_kernel_binary_end",
+            "_twc_kernel_report"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "symbol": "_native_tick_service",
+      "old_address": "0x60010f8",
+      "new_address": "0x60010f8",
+      "bytes": 84,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [
+        {
+          "offset": 48,
+          "old_word": "0x60027d8",
+          "new_word": "0x6002820",
+          "target_symbols": [
+            "_twc_bridge_tick"
+          ]
+        },
+        {
+          "offset": 52,
+          "old_word": "0x6003380",
+          "new_word": "0x60033c8",
+          "target_symbols": [
+            "_twc_native_frame_state"
+          ]
+        },
+        {
+          "offset": 56,
+          "old_word": "0x60033b0",
+          "new_word": "0x60033f8",
+          "target_symbols": [
+            "_twc_native_input_state"
+          ]
+        },
+        {
+          "offset": 64,
+          "old_word": "0x6003088",
+          "new_word": "0x60030d0",
+          "target_symbols": [
+            "_kernel_bss_start",
+            "_kernel_binary_end",
+            "_twc_kernel_report"
+          ]
+        },
+        {
+          "offset": 80,
+          "old_word": "0x6003008",
+          "new_word": "0x6003050",
+          "target_symbols": [
+            "_twc_action_edges_profile",
+            "_twc_start_edges_latch"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_start_edges_tail",
+      "old_address": "0x6000e74",
+      "new_address": "0x6000e74",
+      "bytes": 12,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_start_edges_consume",
+      "old_address": "0x6000e44",
+      "new_address": "0x6000e44",
+      "bytes": 48,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [
+        {
+          "offset": 36,
+          "old_word": "0x60030cc",
+          "new_word": "0x6003114",
+          "target_symbols": [
+            "_twc_pending_start_edges"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_start_edges_latch",
+      "old_address": "0x6003008",
+      "new_address": "0x6003050",
+      "bytes": 84,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [
+        {
+          "offset": 76,
+          "old_word": "0x60030cc",
+          "new_word": "0x6003114",
+          "target_symbols": [
+            "_twc_pending_start_edges"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_action_edges_profile",
+      "old_address": "0x6003008",
+      "new_address": "0x6003050",
+      "bytes": 84,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [
+        {
+          "offset": 76,
+          "old_word": "0x60030cc",
+          "new_word": "0x6003114",
+          "target_symbols": [
+            "_twc_pending_start_edges"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_bridge_init",
+      "old_address": "0x600275c",
+      "new_address": "0x60027a4",
+      "bytes": 124,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [
+        {
+          "offset": 112,
+          "old_word": "0x600294c",
+          "new_word": "0x6002994",
+          "target_symbols": [
+            "_twc_pad_init"
+          ]
+        },
+        {
+          "offset": 116,
+          "old_word": "0x6003c78",
+          "new_word": "0x6003ccc",
+          "target_symbols": [
+            "_twc_jamma_mmio_shadow"
+          ]
+        },
+        {
+          "offset": 120,
+          "old_word": "0x60025ac",
+          "new_word": "0x60025f4",
+          "target_symbols": [
+            "_twc_input_init"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_bridge_tick",
+      "old_address": "0x60027d8",
+      "new_address": "0x6002820",
+      "bytes": 308,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [
+        {
+          "offset": 280,
+          "old_word": "0x6002968",
+          "new_word": "0x60029b0",
+          "target_symbols": [
+            "_twc_pad_poll"
+          ]
+        },
+        {
+          "offset": 284,
+          "old_word": "0x6003c78",
+          "new_word": "0x6003ccc",
+          "target_symbols": [
+            "_twc_jamma_mmio_shadow"
+          ]
+        },
+        {
+          "offset": 288,
+          "old_word": "0x6002290",
+          "new_word": "0x60022d8",
+          "target_symbols": [
+            "_twc_input_poll"
+          ]
+        },
+        {
+          "offset": 292,
+          "old_word": "0x6001f70",
+          "new_word": "0x6001fb8",
+          "target_symbols": [
+            "_twc_read_be32"
+          ]
+        },
+        {
+          "offset": 296,
+          "old_word": "0x6002bd0",
+          "new_word": "0x6002c18",
+          "target_symbols": [
+            "_twc_stv_clock_advance"
+          ]
+        },
+        {
+          "offset": 300,
+          "old_word": "0x6002404",
+          "new_word": "0x600244c",
+          "target_symbols": [
+            "_twc_credit_tick"
+          ]
+        },
+        {
+          "offset": 304,
+          "old_word": "0x600254c",
+          "new_word": "0x6002594",
+          "target_symbols": [
+            "_twc_state_publish"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_bridge_start",
+      "old_address": "0x600290c",
+      "new_address": "0x6002954",
+      "bytes": 64,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [
+        {
+          "offset": 52,
+          "old_word": "0x6002bb0",
+          "new_word": "0x6002bf8",
+          "target_symbols": [
+            "_twc_pad_irq_lock"
+          ]
+        },
+        {
+          "offset": 56,
+          "old_word": "0x6002694",
+          "new_word": "0x60026dc",
+          "target_symbols": [
+            "_twc_start_consume"
+          ]
+        },
+        {
+          "offset": 60,
+          "old_word": "0x6002bc0",
+          "new_word": "0x6002c08",
+          "target_symbols": [
+            "_twc_pad_irq_restore"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_input_init",
+      "old_address": "0x60025ac",
+      "new_address": "0x60025f4",
+      "bytes": 232,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [
+        {
+          "offset": 220,
+          "old_word": "0x6003074",
+          "new_word": "0x60030bc",
+          "target_symbols": [
+            "_system_config.1009"
+          ]
+        },
+        {
+          "offset": 224,
+          "old_word": "0x6003068",
+          "new_word": "0x60030b0",
+          "target_symbols": [
+            "_game_profile.1010"
+          ]
+        },
+        {
+          "offset": 228,
+          "old_word": "0x600254c",
+          "new_word": "0x6002594",
+          "target_symbols": [
+            "_twc_state_publish"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_input_poll",
+      "old_address": "0x6002290",
+      "new_address": "0x60022d8",
+      "bytes": 372,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [
+        {
+          "offset": 360,
+          "old_word": "0x6002158",
+          "new_word": "0x60021a0",
+          "target_symbols": [
+            "_validate"
+          ]
+        },
+        {
+          "offset": 364,
+          "old_word": "0x6001f70",
+          "new_word": "0x6001fb8",
+          "target_symbols": [
+            "_twc_read_be32"
+          ]
+        },
+        {
+          "offset": 368,
+          "old_word": "0x6002230",
+          "new_word": "0x6002278",
+          "target_symbols": [
+            "_record"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_credit_tick",
+      "old_address": "0x6002404",
+      "new_address": "0x600244c",
+      "bytes": 328,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [
+        {
+          "offset": 320,
+          "old_word": "0x6002158",
+          "new_word": "0x60021a0",
+          "target_symbols": [
+            "_validate"
+          ]
+        },
+        {
+          "offset": 324,
+          "old_word": "0x6002148",
+          "new_word": "0x6002190",
+          "target_symbols": [
+            "_sat_inc"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_state_publish",
+      "old_address": "0x600254c",
+      "new_address": "0x6002594",
+      "bytes": 96,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [
+        {
+          "offset": 92,
+          "old_word": "0x6002158",
+          "new_word": "0x60021a0",
+          "target_symbols": [
+            "_validate"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_start_consume",
+      "old_address": "0x6002694",
+      "new_address": "0x60026dc",
+      "bytes": 200,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [
+        {
+          "offset": 192,
+          "old_word": "0x600254c",
+          "new_word": "0x6002594",
+          "target_symbols": [
+            "_twc_state_publish"
+          ]
+        },
+        {
+          "offset": 196,
+          "old_word": "0x6002148",
+          "new_word": "0x6002190",
+          "target_symbols": [
+            "_sat_inc"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_pad_init",
+      "old_address": "0x600294c",
+      "new_address": "0x6002994",
+      "bytes": 28,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_pad_poll",
+      "old_address": "0x6002968",
+      "new_address": "0x60029b0",
+      "bytes": 364,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [
+        {
+          "offset": 356,
+          "old_word": "0x6002ad4",
+          "new_word": "0x6002b1c",
+          "target_symbols": [
+            "_twc_pad_hw_sample"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_pad_hw_sample",
+      "old_address": "0x6002ad4",
+      "new_address": "0x6002b1c",
+      "bytes": 220,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [
+        {
+          "offset": 176,
+          "old_word": "0x6002bb0",
+          "new_word": "0x6002bf8",
+          "target_symbols": [
+            "_twc_pad_irq_lock"
+          ]
+        },
+        {
+          "offset": 188,
+          "old_word": "0x6002bc0",
+          "new_word": "0x6002c08",
+          "target_symbols": [
+            "_twc_pad_irq_restore"
+          ]
+        },
+        {
+          "offset": 208,
+          "old_word": "0x6003084",
+          "new_word": "0x60030cc",
+          "target_symbols": [
+            "_select.947"
+          ]
+        },
+        {
+          "offset": 212,
+          "old_word": "0x6002bc6",
+          "new_word": "0x6002c0e",
+          "target_symbols": [
+            "_twc_pad_settle"
+          ]
+        }
+      ],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_pad_irq_lock",
+      "old_address": "0x6002bb0",
+      "new_address": "0x6002bf8",
+      "bytes": 16,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_pad_irq_restore",
+      "old_address": "0x6002bc0",
+      "new_address": "0x6002c08",
+      "bytes": 6,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_pad_settle",
+      "old_address": "0x6002bc6",
+      "new_address": "0x6002c0e",
+      "bytes": 10,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [],
+      "unresolved": []
+    },
+    {
+      "symbol": "_twc_stv_clock_advance",
+      "old_address": "0x6002bd0",
+      "new_address": "0x6002c18",
+      "bytes": 44,
+      "equal_size": true,
+      "unchanged_except_matched_symbol_literals": true,
+      "relocations": [],
+      "unresolved": []
+    }
+  ],
+  "source_identities": [
+    {
+      "path": "native_cd_r03/original_boot/input/twc_stv_clock.h",
+      "original_v5_source_exists": true,
+      "unchanged_from_original_v5_source": true,
+      "sha256": "cb5bec496171363a9b312ed5f32dd706a5845f5d85670bacc167d6a3f41cb20b"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_stv_clock.c",
+      "original_v5_source_exists": true,
+      "unchanged_from_original_v5_source": true,
+      "sha256": "c7793d6ec429798a0dc0923f404258b427e8e802af9b0c300e2182a28842499d"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_stv_bridge.h",
+      "original_v5_source_exists": true,
+      "unchanged_from_original_v5_source": true,
+      "sha256": "730c6c41e193849457f5e619728dd856f59ba83f917ac40aee04a727f9e6eb29"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_stv_bridge.c",
+      "original_v5_source_exists": true,
+      "unchanged_from_original_v5_source": true,
+      "sha256": "300bdae392911eaa907a87d198033a2d577b06e0d5b79ca63564cc8ef21fe4c8"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_pad_hw.c",
+      "original_v5_source_exists": true,
+      "unchanged_from_original_v5_source": true,
+      "sha256": "5375a7aeb990a7173d2973c136abc457d92520bfe4a044b8f5b2a7610673a101"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_pad.h",
+      "original_v5_source_exists": true,
+      "unchanged_from_original_v5_source": true,
+      "sha256": "59fa50efab71960434cb930d422e24998b85e686435dad14fd6369314867383f"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_pad.c",
+      "original_v5_source_exists": true,
+      "unchanged_from_original_v5_source": true,
+      "sha256": "2552b2a566ad8e95ec14701191387429905b4d0dc5a7647889ae1c0f873be49e"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_native_input.h",
+      "original_v5_source_exists": true,
+      "unchanged_from_original_v5_source": true,
+      "sha256": "eb9e9131c80f0aa6cb1c2a99e5f89660d967fa10a43a9d0f2fa69e5afe76109b"
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_native_input.c",
+      "original_v5_source_exists": true,
+      "unchanged_from_original_v5_source": true,
+      "sha256": "225a8e6e57116625ac8b3f0a1ef92d528340ae45b51c621626d79256eedc3f35"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/twc_action_edges.c",
+      "original_v5_source_exists": true,
+      "unchanged_from_original_v5_source": true,
+      "sha256": "14ce86360c4ca7821fbaf565ef65f27d2b5e51b784e571e3590664168ca7f052"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/test_action_edges.c",
+      "original_v5_source_exists": true,
+      "unchanged_from_original_v5_source": true,
+      "sha256": "b13a0a34aeb0df8aee85535b39be0f4a8c50ce6a93fba26e3e853e241e50a2f6"
+    }
+  ],
+  "all_21_functions_unchanged_except_exact_symbol_relocations": true,
+  "native_mechanism_findings": [],
+  "acceptance_boundary": "An accepted native start consumes a credit at an original game request. It does not itself set the original human actor flag or assert that a cinematic/control gate is open. The action latch preserves next-snapshot edges without scene expiry, unchanged from v5.",
+  "start_schedule_observation": "B coin/START script begins from boot60 at phase4, completed_reads25, PC0x0600191e. Host START down at+3000ms was not gated on an observed title-ready frame. The exact emulated scene at that instant is not recorded.",
+  "runtime_observation_source": "Existing parent diagnostic JSON; independently retained executable identity is checked above.",
+  "runtime_observations": [
+    {
+      "path": "/tmp/tecmo-user-bug/csct_cache_boot60_diagnostic.json",
+      "sha256": "c359e07950c1efe6efae884ef6d848733fb8dc7ce58616f8e2c9d28343f0705d",
+      "state": "/tmp/tecmo-user-bug/csct_cache_boot60/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+      "state_sha256": "b620d092e4a26252d7ac5dceee492907a20a41a7bf98cdd95d9c39dbed745202",
+      "frames": 2779,
+      "samples": 2779,
+      "native_frame_error": 0,
+      "input_error": 0,
+      "coins": [
+        0,
+        0
+      ],
+      "starts": [
+        0,
+        0
+      ],
+      "continues": [
+        0,
+        0
+      ],
+      "drops": 0,
+      "credits": 0,
+      "selected_players": 0,
+      "gate": 0
+    },
+    {
+      "path": "/tmp/tecmo-user-bug/csct_cache_selector21_diagnostic.json",
+      "sha256": "13b6e28839a74b37ea10cc85777a781a222b5b7416df57c3766f7ab85987f649",
+      "state": "/tmp/tecmo-user-bug/csct_cache_selector21/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+      "state_sha256": "232c21ced48d75e7c1fbe2090f4d23ae56b83483d62f55c7bfbaef4649cee3a7",
+      "frames": 4174,
+      "samples": 4174,
+      "native_frame_error": 0,
+      "input_error": 0,
+      "coins": [
+        1,
+        0
+      ],
+      "starts": [
+        1,
+        0
+      ],
+      "continues": [
+        0,
+        0
+      ],
+      "drops": 0,
+      "credits": 0,
+      "selected_players": 1,
+      "gate": 0
+    },
+    {
+      "path": "/tmp/tecmo-user-bug/csct_cache_right_video_diagnostic.json",
+      "sha256": "77f315c9ce962f67335611b59cbfbcae2b287d4611b319695847944a3be39040",
+      "state": "/tmp/tecmo-user-bug/csct_cache_right_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+      "state_sha256": "619736da90a63d78e077c125588d1d4e5486b4c2c806870150886fdf64cee627",
+      "frames": 4345,
+      "samples": 4345,
+      "native_frame_error": 0,
+      "input_error": 0,
+      "coins": [
+        1,
+        0
+      ],
+      "starts": [
+        1,
+        0
+      ],
+      "continues": [
+        0,
+        0
+      ],
+      "drops": 0,
+      "credits": 0,
+      "selected_players": 1,
+      "gate": 0
+    },
+    {
+      "path": "/tmp/tecmo-user-bug/csct_cache_confirm_diagnostic.json",
+      "sha256": "d22f69bd282f81c86fb8e60d6d8f9991799a3e6240725954cab7bf6ec2f33a7a",
+      "state": "/tmp/tecmo-user-bug/csct_cache_confirm_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+      "state_sha256": "baa23b117362afb27c8ee5ed667e6e474abf2da3077e9c6607327581c92bf22c",
+      "frames": 4504,
+      "samples": 4504,
+      "native_frame_error": 0,
+      "input_error": 0,
+      "coins": [
+        1,
+        0
+      ],
+      "starts": [
+        1,
+        0
+      ],
+      "continues": [
+        0,
+        0
+      ],
+      "drops": 0,
+      "credits": 0,
+      "selected_players": 1,
+      "gate": 0
+    },
+    {
+      "path": "/tmp/tecmo-user-bug/csct_cache_match35_diagnostic.json",
+      "sha256": "db38728fb2fc3c1c0246d4785e44344b0b5069398691e812ef096a6eca628063",
+      "state": "/tmp/tecmo-user-bug/csct_cache_match35/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+      "state_sha256": "b4f615ebd54a9ded8e4d180fd9d7c4da94cd51df429ef07566eb143a8e38ddee",
+      "frames": 6858,
+      "samples": 6858,
+      "native_frame_error": 0,
+      "input_error": 0,
+      "coins": [
+        1,
+        0
+      ],
+      "starts": [
+        1,
+        0
+      ],
+      "continues": [
+        0,
+        0
+      ],
+      "drops": 0,
+      "credits": 0,
+      "selected_players": 1,
+      "gate": 0
+    },
+    {
+      "path": "/tmp/tecmo-user-bug/csct_cache_match60_diagnostic.json",
+      "sha256": "1be5228fbb00eb822c5bed5593e5fc33add10d330be9981c27b172e02a7f3406",
+      "state": "/tmp/tecmo-user-bug/csct_cache_match60/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+      "state_sha256": "40606278fad6e7ab7348c093dd7ade9c38f563da74e61bbaa9b0ef1a59060c84",
+      "frames": 8547,
+      "samples": 8547,
+      "native_frame_error": 0,
+      "input_error": 0,
+      "coins": [
+        1,
+        0
+      ],
+      "starts": [
+        1,
+        0
+      ],
+      "continues": [
+        0,
+        0
+      ],
+      "drops": 0,
+      "credits": 0,
+      "selected_players": 1,
+      "gate": 0
+    }
+  ]
+}
