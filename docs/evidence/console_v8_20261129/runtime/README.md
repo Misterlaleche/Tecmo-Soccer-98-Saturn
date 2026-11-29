@@ -171,14 +171,17 @@ sobre la tabla BIOS BUP: la tabla vive en WORK, mientras sus funciones viven
 en LIB. El build C corrige esa comprobación. A y B no se entregan como imagen
 MODE y sus estados no se usan para demostrar el comportamiento de C.
 
-El respaldo conserva el disco exacto, fuentes del commit, estado de cada
-captura, configuración, eventos, vídeos y verificaciones. `MANIFEST.json`
-permite verificar cada miembro. Para comprobar una extracción en otra ruta
-sin ejecutar el emulador ni modificar la evidencia:
+El respaldo conserva el disco exacto, estado de cada captura, configuración,
+eventos, vídeos y verificaciones. Las fuentes y los verificadores se recuperan
+del commit Git fijado en `MANIFEST.json` y `RECUPERAR.txt`, sin duplicar el
+repositorio dentro del respaldo binario. `source_snapshot.json` permite
+contrastar los 96 archivos que produjeron C con ese checkout. Para comprobar
+una extracción en otra ruta sin ejecutar el emulador ni modificar la evidencia,
+usa un checkout limpio del commit indicado:
 
 ```sh
-python3 RUTA_EXTRAIDA/source/docs/evidence/console_v8_20261129/reverify_archive.py \
-  RUTA_EXTRAIDA --output NUEVO_INFORME.json
+python3 RUTA_REPO/docs/evidence/console_v8_20261129/reverify_archive.py \
+  RUTA_EXTRAIDA --repo RUTA_REPO --output NUEVO_INFORME.json
 ```
 
 Para los contratos de host, desde el checkout de fuentes:

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Package and fully verify the frozen v8 MODE disc and companion evidence.
 
-Sources, LEEME and the capture index come only from the supplied full Git
-commit. Work files are streamed from build_c and the indexed captures. No raw
-TAR or extracted verification tree is written. Both final artifacts and the
-report are published without replacement only after all verification passes.
+LEEME, the capture index and the running helper are pinned to the supplied
+full Git commit. Source code is recovered from that commit, not duplicated
+in the evidence archive. Work files are streamed from build_c and the indexed
+captures. No raw TAR or extracted verification tree is written. Both final
+artifacts and the report are published without replacement only after all
+verification passes.
 
 Example (run only after the release sources/index/LEEME are committed):
   python3 -B docs/evidence/console_v8_20261129/package_release.py \
@@ -38,6 +40,7 @@ EVIDENCE = "docs/evidence/console_v8_20261129"
 INDEX = EVIDENCE + "/runtime/capture_index.json"
 LEEME = EVIDENCE + "/LEEME_V8.txt"
 HELPER = EVIDENCE + "/package_release.py"
+SOURCE_REPOSITORY = "https://github.com/Misterlaleche/Tecmo-Soccer-98-Saturn"
 BIN_SHA = "b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15"
 PROHIBITED_INPUT_HASHES = {
     "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
@@ -47,7 +50,7 @@ MODE_ROOT = "Tecmo_World_Cup_98_V8"
 MODE_NAME = "Tecmo_World_Cup_98_V8_MODE_Consola_20261129.zip"
 COMPANION_ROOT = "Tecmo_World_Cup_98_V8_Evidencia_Consola_20261129"
 COMPANION_NAME = COMPANION_ROOT + ".tar.xz"
-TEXT_SUFFIXES = {".py", ".json", ".jsonl", ".txt", ".md", ".csv", ".tsv", ".log"}
+TEXT_SUFFIXES = {".json", ".jsonl", ".txt", ".md", ".csv", ".tsv", ".log"}
 EXTRA_SUFFIXES = TEXT_SUFFIXES | {".png", ".mp4"}
 
 
@@ -274,6 +277,8 @@ class WorkInputs:
                 if (self.root / child).is_symlink():
                     raise ValueError("Symbolic input directory: " + child)
                 if child in skip_roots:
+                    if child == "build_c/source_snapshot":
+                        self.excluded[child + "/"] = "Source copy recovered from pinned Git commit; source_snapshot.json retained"
                     continue
                 if name == "__pycache__":
                     self.excluded[child + "/"] = "Python bytecode cache"
@@ -290,7 +295,7 @@ class WorkInputs:
                     self.excluded[path] = "BIOS/SDK/original input or previous build"
                     continue
                 if extras and Path(name).suffix.lower() not in EXTRA_SUFFIXES:
-                    self.excluded[path] = "Not a validation text/script/PNG/MP4 extra"
+                    self.excluded[path] = "Not a validation text/PNG/MP4 extra; Python scripts recovered from Git"
                     continue
                 content = self.content(path)
                 with content.open() as stream:
@@ -314,10 +319,10 @@ def source_tree(repo, commit):
         name = safe_name(name.decode("utf-8"))
         if kind != b"blob" or mode not in (b"100644", b"100755"):
             raise ValueError("Git source must contain only regular files: " + name)
-        # The exact Git tree includes legitimate historical text reports under
-        # names such as docs/evidence/.../build_b. Work-directory exclusions
-        # must not filter those committed sources. Blob readers still reject
-        # host executables and the original BIOS/EPR by content identity.
+        # Catalogue the immutable Git tree to read pinned release metadata.
+        # Work exclusions must not reject historical committed build_b reports.
+        # These sources are not added to the evidence archive. Required blob
+        # readers reject host executables and original BIOS/EPR identities.
         entries[name] = Entry("source/" + name,
             Content(int(size), repo=repo, oid=oid.decode("ascii")), int(mode, 8) & 0o777)
     return entries
@@ -379,7 +384,7 @@ def write_companion(path, entries, metadata, timestamp):
                         archive.addfile(tar_info(COMPANION_ROOT + "/" + entry.path,
                                                 entry.content.size, timestamp, entry.mode), reader)
                         records.append(reader.finish())
-                value = manifest(records, metadata, "Source and emulator evidence")
+                value = manifest(records, metadata, "Build and emulator evidence; source recovered from Git")
                 data = json_bytes(value)
                 archive.addfile(tar_info(COMPANION_ROOT + "/MANIFEST.json", len(data), timestamp), io.BytesIO(data))
     return value, data
@@ -488,6 +493,29 @@ def publish_without_replacement(pairs):
         raise
 
 
+def recovery_text(commit, tree):
+    return ("TECMO WORLD CUP 98 V8 - RECUPERACION Y VERIFICACION\n\n"
+            "Este archivo conserva los resultados de compilacion y las pruebas\n"
+            "del emulador. El codigo y los verificadores se recuperan desde Git.\n"
+            "source_commit: " + commit + "\n"
+            "source_tree: " + tree + "\n"
+            "Commit: " + SOURCE_REPOSITORY + "/commit/" + commit + "\n\n"
+            "1. Extraer el TAR.XZ. RUTA_ARCHIVO debe apuntar a su carpeta raiz\n"
+            "   " + COMPANION_ROOT + ", que contiene MANIFEST.json y work/.\n"
+            "2. Recuperar el commit exacto en una carpeta nueva:\n\n"
+            "   git clone " + SOURCE_REPOSITORY + ".git RUTA_CLONE\n"
+            "   git -C RUTA_CLONE checkout --detach " + commit + "\n\n"
+            "3. Verificar con Python 3. NUEVO.json debe ser una ruta nueva:\n\n"
+            "   python3 RUTA_CLONE/" + EVIDENCE + "/reverify_archive.py "
+            "RUTA_ARCHIVO --repo RUTA_CLONE --output NUEVO.json\n\n"
+            "El verificador comprueba el commit y el arbol, las huellas de\n"
+            "work/build_c/source_snapshot.json contra el codigo recuperado,\n"
+            "el indice work/capture_index.json y la evidencia archivada.\n"
+            "Los scripts adicionales de CRT, attract y cierre estan en\n" +
+            EVIDENCE + "/runtime/{crt,attract,cycle}/ del mismo commit.\n"
+            "No se necesita una BIOS para esta reverificacion de evidencias.\n").encode("utf-8")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", type=Path, required=True)
@@ -516,9 +544,10 @@ def main():
     if not isinstance(captures, list) or not captures:
         raise ValueError("Committed capture index is empty")
     inputs, companion = WorkInputs(work), Plan()
-    for entry in source.values():
-        companion.add(entry.path, entry.content, entry.mode)
-    inputs.tree("build_c", companion)
+    companion.add("work/capture_index.json", source[INDEX].content)
+    recovery = recovery_text(commit, tree)
+    companion.add("RECUPERAR.txt", Content(len(recovery), data=recovery))
+    inputs.tree("build_c", companion, skip_roots={"build_c/source_snapshot"})
     disc, cue = inputs.content("build_c/game.bin"), inputs.content("build_c/game.cue")
     disc.expected_sha256 = BIN_SHA
     cue_data = small_bytes(cue, "build_c/game.cue")
@@ -556,9 +585,11 @@ def main():
     for path in sorted(schedules.glob("*.txt")):
         relative = path.relative_to(work).as_posix()
         companion.add("work/" + relative, inputs.content(relative))
-    for folder in ("crt_validation", "attract_validation"):
+    for folder in ("crt_validation", "attract_validation", "cycle_validation"):
         inputs.tree(folder, companion, skip_roots=set(capture_paths), extras=True)
     metadata = dict(source_commit=commit, source_tree=tree, source_commit_timestamp=timestamp,
+                    source_repository=SOURCE_REPOSITORY, source_commit_url=SOURCE_REPOSITORY + "/commit/" + commit,
+                    source_recovery="Pinned Git commit; repository and build_c/source_snapshot source copies are not archived",
                     build_bin_sha256=BIN_SHA, capture_index_sha256=hashlib.sha256(index_data).hexdigest(),
                     captures_total=len(captures), captures_in_verified_results=verified_count,
                     captures_excluded_from_verified_results=len(captures) - verified_count,

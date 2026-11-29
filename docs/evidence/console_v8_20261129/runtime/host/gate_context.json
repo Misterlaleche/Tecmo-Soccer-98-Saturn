@@ -4,7 +4,7 @@
   "host_groups": 26,
   "source_manifest_sha256_at_full_suite": "801e436ffacbcff3c2f296c26c1ce9383dc090e9a3c14b5046401e4e9a452a3c",
   "source_manifest_files_at_full_suite": 1658,
-  "post_suite_changes": "Only documentation, audit receipts, and the separately executed close verifier were added. No Saturn runtime source or host contract implementation changed. The final source manifest is checked again before publication.",
+  "post_suite_changes": "Documentation, audit receipts, the separately executed close verifier, and archive packaging/reverification helpers. No Saturn runtime source or host contract implementation changed. The final source manifest is checked again before publication; package helpers are validated by actual archive creation and relocated reinspection.",
   "compiled_source_snapshot_files": 96,
   "compiled_source_snapshot_matches_current": true,
   "verified_states": 47,

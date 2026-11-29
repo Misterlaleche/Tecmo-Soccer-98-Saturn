@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Recheck a relocated v8 companion without modifying its historical evidence.
 
-The archive must first be extracted into a new directory. This checks every
-member against MANIFEST.json, then invokes the frozen source verifier on a
-temporary copy of each included valid capture. It does not run an emulator.
+The archive must first be extracted into a new directory. Source code is
+recovered from its pinned Git commit, not duplicated in the binary companion.
+This checks every member against MANIFEST.json, then invokes that source
+verifier on a temporary copy of each included valid capture. No emulation.
 """
 import argparse
 import hashlib
@@ -26,12 +27,20 @@ def sha(path):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive_root", type=Path)
+    parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     root = args.archive_root.resolve()
     if args.output.exists():
         raise ValueError("Use a new output file; historical reports are immutable")
     manifest = json.loads((root / "MANIFEST.json").read_text())
+    repo = args.repo.resolve()
+    commit = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
+    tree = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD^{tree}"], text=True).strip()
+    if commit != manifest["source_commit"] or tree != manifest["source_tree"]:
+        raise ValueError("Check out the exact source commit recorded in MANIFEST.json")
+    if subprocess.run(["git", "-C", str(repo), "diff", "--quiet", "HEAD", "--"]).returncode:
+        raise ValueError("Source checkout has tracked modifications")
     checked = []
     names = set()
     for item in manifest["files"]:
@@ -46,9 +55,13 @@ def main():
     actual = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
     if actual != names | {"MANIFEST.json"}:
         raise ValueError("Unlisted or missing archive files")
-    repo = root / "source"
     build = root / "work/build_c"
-    index = json.loads((repo / "docs/evidence/console_v8_20261129/runtime/capture_index.json").read_text())
+    index = json.loads((root / "work/capture_index.json").read_text())
+    compiled_sources = json.loads((build / "source_snapshot.json").read_text())
+    for item in compiled_sources:
+        path = repo / item["path"]
+        if path.is_symlink() or not path.resolve().is_relative_to(repo) or sha(path) != item["sha256"]:
+            raise ValueError("Compiled source differs from frozen C: " + item["path"])
     results = []
     for item in index["captures"]:
         if not item["included_in_verified_results"]:
@@ -73,6 +86,8 @@ def main():
     output = {"schema": 1, "passed": all(r["passed"] for r in results) and bool(results),
               "scope": "Relocated archive/member identities and existing emulator-state integrity; no new execution",
               "archive_root": str(root), "manifest_sha256": sha(root / "MANIFEST.json"),
+              "source_commit": commit, "source_tree": tree,
+              "compiled_source_files_verified": len(compiled_sources),
               "verified_member_files": len(checked), "verified_captures": len(results),
               "captures": results}
     args.output.write_text(json.dumps(output, indent=2) + "\n")
