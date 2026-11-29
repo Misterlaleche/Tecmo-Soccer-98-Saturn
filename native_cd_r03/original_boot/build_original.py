@@ -23,6 +23,7 @@ def parse_args(argv=None):
     ap.add_argument("--rtc-io-rebase", action="store_true", help="checked new RTC guard observation after successful synchronous file I/O")
     ap.add_argument("--compact-diagnostics", action="store_true", help="one file-log record and no leaf-call counters")
     ap.add_argument("--start-edge-latch", action="store_true", help="retain native START press edges until the original input snapshot consumes them")
+    ap.add_argument("--action-edge-latch", action="store_true", help="extend --start-edge-latch to A/B/C/START for both players; report v5")
     ap.add_argument("--timing-begin", action="store_true", help="bind guarded688 timestamp commands00/10/11; retain a trap for other commands")
     ap.add_argument("--timing-full", action="store_true", help="bind verified688 timestamp/accounting commands00/01/10/11/20/21")
     ap.add_argument("--transient-boot", action="store_true", help="move one-shot initialization into the checked TRANSFER page; keep the resident entry")
@@ -34,6 +35,8 @@ def parse_args(argv=None):
     args = ap.parse_args(argv)
     if args.timing_full and args.timing_begin:
         ap.error("--timing-full and --timing-begin are mutually exclusive")
+    if args.action_edge_latch and not args.start_edge_latch:
+        ap.error("--action-edge-latch requires --start-edge-latch")
     if args.rtc_io_rebase:
         args.compact_diagnostics = True
         if not args.native_backup:
@@ -88,6 +91,7 @@ def main():
              f"-DTWC_COMPACT_DIAGNOSTICS={int(args.compact_diagnostics)}",
              f"-DTWC_RTC_IO_REBASE={int(args.rtc_io_rebase)}",
              f"-DTWC_START_EDGE_LATCH={int(args.start_edge_latch)}",
+             f"-DTWC_ACTION_EDGE_LATCH={int(args.action_edge_latch)}",
              f"-DTWC_TIMING_BEGIN={int(args.timing_begin)}",
              f"-DTWC_TIMING_FULL={int(args.timing_full)}",
              f"-DTWC_TRANSIENT_BOOT={int(args.transient_boot)}"]
@@ -115,7 +119,8 @@ def main():
             generated = build / "start_edges_generated.s"
             combined = build / "start_edges_combined.s"
             obj = build / "start_edges.o"
-            run([cc, *flags, "-S", HERE / "start_edges/twc_start_edges.c", "-o", generated])
+            component = "action_edges/twc_action_edges.c" if args.action_edge_latch else "start_edges/twc_start_edges.c"
+            run([cc, *flags, "-S", HERE / component, "-o", generated])
             combined.write_text(generated.read_text() + "\n" + (HERE / "start_edges/twc_start_edges_tail.s").read_text())
             run([cc, "-m2", "-mb", "-c", combined, "-o", obj])
             objects.append(obj)
@@ -147,6 +152,7 @@ def main():
              *(["--rtc-io-rebase"] if args.rtc_io_rebase else []),
              *(["--compact-diagnostics"] if args.compact_diagnostics else []),
              *(["--start-edge-latch"] if args.start_edge_latch else []),
+             *(["--action-edge-latch"] if args.action_edge_latch else []),
              *(["--timing-begin"] if args.timing_begin else []),
              *(["--timing-full"] if args.timing_full else []),
              *(["--transient-boot"] if args.transient_boot else []),
@@ -164,6 +170,7 @@ def main():
                   "rtc_io_rebase_enabled": args.rtc_io_rebase,
                   "compact_diagnostics": args.compact_diagnostics,
                   "start_edge_latch_enabled": args.start_edge_latch,
+                  "action_edge_latch_enabled": args.action_edge_latch,
                   "timing_begin_enabled": args.timing_begin,
                   "timing_full_enabled": args.timing_full,
                   "transient_boot_enabled": args.transient_boot,
@@ -184,6 +191,7 @@ def main():
                       "rtc_io_rebase": args.rtc_io_rebase,
                       "compact_diagnostics": args.compact_diagnostics,
                       "start_edge_latch": args.start_edge_latch,
+                      "action_edge_latch": args.action_edge_latch,
                       "timing_begin": args.timing_begin,
                       "timing_full": args.timing_full,
                       "transient_boot": args.transient_boot,

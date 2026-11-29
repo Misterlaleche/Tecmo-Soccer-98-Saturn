@@ -49,24 +49,24 @@ Con el SDK ya preparado, bastan `--rom-zip` y, si hace falta, `--bios`. El scrip
 
 ## 4. Compilar el lanzador del programa original
 
-La configuración actual combina el arranque temporal, el servicio de tiempo completo, la adaptación RTC, la retención de START y el muestreo previo a INTBACK:
+La configuración actual combina el arranque temporal, el servicio de tiempo completo, la adaptación RTC, la retención de A/B/C/START y el muestreo previo a INTBACK:
 
 ```sh
 python3 native_cd_r03/original_boot/build_original.py \
   --retail-handoff --game-adapters --native-input --native-backup \
   --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase \
-  --start-edge-latch --timing-full --transient-boot --input-before-intback
+  --start-edge-latch --action-edge-latch --timing-full --transient-boot --input-before-intback
 ```
 
 `--timing-full` exige respaldo nativo y es incompatible con `--timing-begin`. Implementa `0x688/00/01/10/11/20/21` sobre el reloj canónico y el estado existente del respaldo. `--transient-boot` mueve la inicialización de un solo uso a TRANSFER y conserva un stub residente; las exportaciones proceden del mismo ELF y se comprueban por separado. El perfil completo actual necesita ese espacio recuperado. La aserción de memoria sigue rechazando cualquier combinación que no quepa.
 
-Este build produce un TRANSFER de 536 bytes, un kernel inicializado de 9.060 bytes y un fin residente en `0x06003c60`, con 160 bytes libres antes de la ventana privada. La inicialización debe probarse desde un **arranque nuevo**. No reanudes estados de una imagen anterior para validar la distribución nueva.
+Este build produce un TRANSFER de 536 bytes, un kernel inicializado de 9.096 bytes y un fin residente en `0x06003c84`, con 124 bytes libres antes de la ventana privada. La inicialización debe probarse desde un **arranque nuevo**. No reanudes estados de una imagen anterior para validar la distribución nueva.
 
-`--rtc-io-rebase` activa automáticamente los diagnósticos compactos y exige respaldo nativo. Sin latch usa v3/208. `--start-edge-latch` exige entrada nativa, activa diagnósticos compactos y usa v4/208; no exige RTC por sí mismo. Los campos R0/R1 del informe cuentan ajustes RTC y flancos START pendientes hasta una parada terminal. El perfil actual mantiene v4, sin retención de A/B/C.
+`--rtc-io-rebase` activa automáticamente los diagnósticos compactos y exige respaldo nativo. Sin latch usa v3/208. `--start-edge-latch` exige entrada nativa, activa diagnósticos compactos y usa v4/208; no exige RTC por sí mismo. Los campos R0/R1 del informe cuentan ajustes RTC y flancos START pendientes hasta una parada terminal. `--action-edge-latch` exige el perfil START y selecciona v5/208, con A/B/C/START en formato de juego y máscara `0x0f000f00` en el mismo offset 68. En fase terminal R0/R1 vuelven a ser registros. Sin la opción nueva se conserva v4. Los inspectores rechazan las mezclas. Véase [RETENCION_ACCIONES.md](RETENCION_ACCIONES.md).
 
 `--input-before-intback` exige entrada nativa y reordena solo un bloque verificado de 60 bytes del programa original. No añade código al kernel ni exige por sí mismo RTC o START. Los stubs de servicios se enlazan por nombre y solo permanecen los necesarios; los manifiestos históricos con tabla indexada siguen siendo legibles.
 
-La compatibilidad anterior permanece disponible. El perfil de los primeros partidos usa la misma orden, sustituyendo `--timing-full --transient-boot` por `--timing-begin`. Se comprobó que su kernel y transición siguen coincidiendo byte a byte con la versión previa. Las configuraciones tempranas son:
+La compatibilidad anterior permanece disponible: omitir `--action-edge-latch` reproduce KERNEL/TRANSFER/PROGRAM del checkpoint v4. El perfil de los primeros partidos también omite esa opción y usa la misma orden, sustituyendo `--timing-full --transient-boot` por `--timing-begin`. Se comprobó que su kernel y transición siguen coincidiendo byte a byte con la versión previa. Las configuraciones tempranas son:
 
 ```sh
 # Run03 histórico: entrada nativa, sin respaldo ni adaptación RTC.
@@ -200,7 +200,7 @@ Las auditorías del archivo truncado y del ZIP auxiliar conservan sus entradas y
 
 ## 8. Recuperar estados exactos e históricos
 
-El complemento actual `TecmoWorldCup98_R03_Cierre_Audio_20261129.zip` corresponde a las fuentes `c153e2f16feb3a26b38e9232896645df898e9178`. Usa ese checkout y extrae el ZIP dentro de `native_cd_r03/`; conserva antes cualquier build propio. Sus 152 entradas incluyen el disco exacto, payloads/ELF, estados de las 17 capturas nuevas y medios originales. `RECUPERAR.md` dentro del ZIP detalla la restauración; su `MANIFEST.json` permite comprobar cada binario. Los recibos de ejecución y las fuentes permanecen en Git.
+El complemento v4 `TecmoWorldCup98_R03_Cierre_Audio_20261129.zip` corresponde a las fuentes `c153e2f16feb3a26b38e9232896645df898e9178`. Usa ese checkout y extrae el ZIP dentro de `native_cd_r03/`; conserva antes cualquier build propio. Sus 152 entradas incluyen el disco exacto, payloads/ELF, estados de las 17 capturas nuevas y medios originales. `RECUPERAR.md` dentro del ZIP detalla la restauración; su `MANIFEST.json` permite comprobar cada binario. Los recibos de ejecución y las fuentes permanecen en Git.
 
 Consulta primero `docs/checkpoints.json` para identificar la imagen, fuentes y capturas del complemento que vas a recuperar. El índice `docs/evidence/full_timing_run_index.json` conserva el linaje del perfil nuevo. No mezcles sus estados con kernels o payloads de otro checkpoint.
 

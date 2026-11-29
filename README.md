@@ -2,6 +2,16 @@
 
 Port en desarrollo de **Tecmo World Cup '98 de Sega ST-V a Sega Saturn**, con carga desde CD y dispositivos que presentan una unidad de CD, como MODE. El trabajo ejecuta el programa SH-2 original y adapta sus dependencias del cartucho y del hardware arcade.
 
+## Candidato actual v5
+
+**A/B/C/START ya se conservan durante las cargas del CD.** Un arranque nuevo acepta moneda/START y muestra Japón–Corea; las pruebas reales de A, B y C durante lectura pasan 30 comprobaciones cada una. A/C confirman antes del timeout y B mantiene el selector abierto. El perfil nuevo usa reporte v5, 9.096 bytes de kernel y deja 124 bytes libres. El perfil anterior sigue siendo reproducible.
+
+[Estado y pruebas del candidato](docs/RETENCION_ACCIONES.md) · [Reproducción](docs/RECUPERAR.md) · [Continuidad](docs/ESTADO.md)
+
+Saturn/MODE físico, respaldo persistente, P2 y cobertura completa de acciones y modos siguen pendientes. Las pruebas nuevas se hicieron en Mednafen, con BIOS aportada y cartucho RAM desactivado.
+
+## Checkpoint anterior v4: ciclo completo y audio
+
 **El motor original ya completa el recorrido observado desde el arranque hasta volver a la demostración después del partido.** El nuevo arranque `run26` acepta moneda y START, confirma Brasil con A y alcanza Brasil–Corea. `run28_video` muestra el partido 0–0 con reloj 77; `run30_video` muestra el resultado 0–1. La continuación `run32` conserva **118 lecturas completas, 113 ajustes RTC, los 9.060 bytes inicializados del kernel intactos y cero errores o trampas**. Los efectos de cierre de P1 y de sesión pasan 20 comprobaciones de integridad, seis expectativas específicas y otras 23 comprobaciones independientes de bytes. Después, `run33_video` muestra el campo de demostración con **INSERT COIN(S), CREDIT 0**, 138 lecturas y 133 ajustes, sin error.
 
 Para incorporar el servicio completo `0x688`, la inicialización de un solo uso se ejecuta desde una zona temporal de 536 bytes. Un trampolín residente de 12 bytes conserva la entrada. Esto recupera 440 bytes; el perfil completo termina en `0x06003c60` y deja **160 bytes libres** antes de la ventana privada. Las fronteras de BIOS, programa y servicios privados permanecen iguales. El servicio soporta `00/01/10/11/20/21`; la ejecución de cierre acreditada hasta aquí corresponde a P1 y sesión, no a P2.

@@ -10,7 +10,9 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "cd_environment"))
+sys.path.insert(0, str(ROOT / "native_cd_r03"))
 from read_state_memory import load_state, memory_bytes
+from report_profile import decode_report
 
 
 def main():
@@ -26,20 +28,16 @@ def main():
     schema = json.loads((HERE / "report_schema.json").read_text())
     symbols = manifest["kernel_symbols"]
     base = symbols["_twc_kernel_report"]["address"] - 0x06000000
-    report_bytes = int.from_bytes(high[base + 8:base + 12], "big")
-    report_version = int.from_bytes(high[base + 4:base + 8], "big")
-    versions = {1: (808, 16), 2: (328, 4), 3: (208, 1), 4: (208, 1)}
-    if report_version not in versions or report_bytes != versions[report_version][0]:
-        raise ValueError("Unsupported resident report version/length")
+    report_bytes = symbols["_twc_kernel_report"]["bytes"]
+    if base < 0 or base + report_bytes > len(high):
+        raise ValueError("Resident report is outside high work RAM")
     raw = high[base:base + report_bytes]
+    _, profile = decode_report(raw, manifest)
     report = {f["name"]: int.from_bytes(raw[f["offset"]:f["offset"] + 4], "big")
               for f in schema["fields"]}
-    if report_version in (3, 4) and report["phase"] != 255:
-        report["rtc_rebases"] = report["trap_r0"]
-    if report_version == 4 and report["phase"] != 255:
-        report["pending_start_edges"] = report["trap_r1"]
+    report.update(profile["observations"])
     records = []
-    for i in range(versions[report_version][1]):
+    for i in range((report_bytes - 168) // 40):
         p = schema["files"]["offset"] + i * schema["files"]["stride"]
         record = {}
         for f in schema["files"]["fields"]:
@@ -61,7 +59,7 @@ def main():
               "manifest": str(a.manifest.resolve()),
               "manifest_sha256": hashlib.sha256(a.manifest.read_bytes()).hexdigest(),
               "report_address": f"0x{base + 0x06000000:08x}",
-              "report": report,
+              "report": report, "report_profile": profile,
               "leaf_call_counts": words("_twc_stv_call_counts") if "_twc_stv_call_counts" in symbols else None,
               "cd_status_u32": words("_twc_cd_status"),
               "loader_report_u32": list(struct.unpack(">64I", low[0xfe000:0xfe100])),

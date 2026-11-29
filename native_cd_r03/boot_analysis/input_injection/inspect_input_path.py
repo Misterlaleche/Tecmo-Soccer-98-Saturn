@@ -14,7 +14,9 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "cd_environment"))
+sys.path.insert(0, str(ROOT / "native_cd_r03"))
 from read_state_memory import load_state, memory_bytes
+from report_profile import decode_report
 
 FRAME = ("raw_p1 raw_p2 samples busy connected unsupported last_sf last_sr frames clock last_error commits").split()
 
@@ -49,6 +51,7 @@ def snapshot(run_dir, manifest, kernel):
     frame = dict(zip(FRAME, struct.unpack(">12I", memory(address("_twc_native_frame_state"), 48))))
     native = struct.unpack(">22I", memory(address("_twc_native_input_state"), 88))
     report = address("_twc_kernel_report")
+    report_words, profile = decode_report(memory(report, symbols["_twc_kernel_report"]["bytes"]), manifest)
     sgl_base = u32(0x0605e130)
     sgl = []
     private = []
@@ -103,7 +106,7 @@ def snapshot(run_dir, manifest, kernel):
                                 "executed_disc_sha256": next((x["sha256"] for x in receipt.get("input_images_before_run", [])
                                                               if x["role"] == "CUE-referenced emulator input"), None),
                                 "sha256": digest(receipt_path.read_bytes())})
-    phase = u32(report + 12)
+    phase = report_words["phase"]
     return {"capture": run_dir.name, "actual_mca_sha256": digest(stored), "receipt": receipt_summary,
             "vblank_input_block_sha256": digest(memory(0x0605e748, 60)),
             "frozen_resident_matches": digest(kernel) == manifest["kernel_sha256"] and memory(0x06000d00, len(kernel)) == kernel,
@@ -119,7 +122,10 @@ def snapshot(run_dir, manifest, kernel):
             "game_input_layout_note": "Original4418..442a copies the previous pressed word77f6c to77f70 before refreshing it;77f70 is not a release word.",
             "p1_team": u16(0x06076552), "p2_team": u16(0x06076554),
             "selected_players": u16(0x06097148),
-            "pending_start_edges": None if phase == 255 else u32(address("_twc_pending_start_edges")),
+            "report_profile": profile,
+            "pending_start_edges": profile["observations"].get("pending_start_edges"),
+            "pending_action_edges": profile["observations"].get("pending_action_edges"),
+            "pending_field_scope": profile["pending_field_scope"],
             "sgl_command_bytes": {f"{p:08x}": memory(p, 1)[0] for p in
                                   (0x060fffbd, 0x060fffba, 0x060fffb9, 0x060fff98, 0x060fffbc)},
             "phase": phase, "error": u32(report + 16), "completed_reads": u32(report + 29 * 4),

@@ -37,6 +37,20 @@ class BuildProfiles(unittest.TestCase):
         self.assertTrue(args.transient_boot and args.timing_full)
         self.assertTrue(args.compact_diagnostics and args.start_edge_latch)
         self.assertFalse(args.timing_begin)
+        self.assertFalse(args.action_edge_latch)
+
+    def test_actions_extend_explicit_native_start_profile(self):
+        args = self.parse(NATIVE + ["--start-edge-latch", "--action-edge-latch"])
+        self.assertTrue(args.action_edge_latch and args.start_edge_latch)
+        self.assertTrue(args.native_input and args.compact_diagnostics)
+
+    def test_actions_cannot_bypass_start_transport(self):
+        self.rejected(NATIVE + ["--action-edge-latch"],
+                      "--action-edge-latch requires --start-edge-latch")
+
+    def test_actions_cannot_bypass_native_input(self):
+        self.rejected(["--start-edge-latch", "--action-edge-latch"],
+                      "--start-edge-latch requires --native-input")
 
     def test_layout_can_change_without_enabling_timing(self):
         args = self.parse(["--transient-boot"])

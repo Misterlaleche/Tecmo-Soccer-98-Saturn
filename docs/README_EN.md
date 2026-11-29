@@ -1,5 +1,10 @@
 # Tecmo World Cup '98: ST-V to Sega Saturn
 
+## Current v5 candidate
+
+A/B/C/START edge retention is now integrated. Fresh v5 execution accepts coin/START, reaches Japan–Korea, and passes separate real CD-loading tests for A, B and C (30 checks each, plus three rejecting controls). A/C confirm while the timer remains positive; B is acknowledged without confirming. The initialized kernel is 9,096 bytes with 124 bytes left in the fixed resident reservation. The old v4 payloads remain reproducible. See [the current evidence and limits](RETENCION_ACCIONES.md). Physical Saturn/MODE execution remains untested. The sections below preserve earlier checkpoints.
+
+
 This is an in-progress native Sega Saturn port targeting CD loading and CD drive replacements such as MODE. It runs original SH-2 game code and replaces verified cartridge and arcade dependencies with bounded native services.
 
 **The original engine now completes the observed cycle from a fresh boot through a match and back to the demonstration scene.** The new `run26` boot accepts a coin and START, then confirms Brazil with A before the timeout. `run28_video` shows Brazil–Korea at 0–0 with 77 on the match clock; `run30_video` shows the 0–1 result. In `run32` the engine remains active, with 118 completed reads, 113 qualified RTC rebases, all 9,060 initialized kernel bytes intact, and no recorded error or trap. A later verified `run33_video` shows the demonstration pitch with **INSERT COIN(S), CREDIT 0**, 138 completed reads and 133 RTC rebases; closing statistics remain intact.

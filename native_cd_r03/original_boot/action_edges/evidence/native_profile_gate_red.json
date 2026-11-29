@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "passed": false,
+  "checks": [
+    {
+      "name": "actual v5 object accepted with its own profile",
+      "passed": true
+    },
+    {
+      "name": "v5 object cannot masquerade as v4",
+      "passed": true,
+      "rejection": "Action edge flag does not match the linked producer profile"
+    },
+    {
+      "name": "actions cannot omit START transport",
+      "passed": true,
+      "rejection": "Action edge retention requires the START edge profile"
+    },
+    {
+      "name": "v5 requires its source-specific producer marker",
+      "passed": true,
+      "rejection": "Action edge flag does not match the linked producer profile"
+    },
+    {
+      "name": "marker must alias the actual producer",
+      "passed": true,
+      "rejection": "Action profile marker is not the producer alias"
+    },
+    {
+      "name": "P1 private press address is checked",
+      "passed": true,
+      "rejection": "Action producer does not reference the private player presses"
+    },
+    {
+      "name": "P2 private press address is checked",
+      "passed": false
+    },
+    {
+      "name": "consumer destination is checked",
+      "passed": false
+    },
+    {
+      "name": "consumer action mask is checked",
+      "passed": true,
+      "rejection": "Action consumer does not contain its declared game mask"
+    },
+    {
+      "name": "on-disk kernel left unchanged",
+      "passed": true
+    }
+  ],
+  "kernel_sha256": "6c20d3bdeef7bb865e10b86cb435d9c4754b208ba1e42d2038ceb5cd6be6ef90",
+  "scope": "Real linked-object identity and rejection tests; no emulator execution"
+}

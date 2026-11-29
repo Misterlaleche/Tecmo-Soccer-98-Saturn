@@ -15,7 +15,9 @@ import sys
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[2]
 sys.path.insert(0,str(ROOT/"cd_environment"))
+sys.path.insert(0,str(ROOT/"native_cd_r03"))
 from read_state_memory import load_state,memory_bytes
+from report_profile import decode_report
 
 INPUT_NAMES=("magic poll_sequence credited_sequence last_error raw_port0 raw_port1 raw_port2 raw_port3 raw_port4 raw_port5 "
              "coins0 coins1 coins_processed credits_awarded starts0 starts1 continues0 continues1 "
@@ -72,7 +74,8 @@ def main():
         return dict(zip(names,struct.unpack(">"+str(len(names))+"I",memory(s["address"],4*len(names)))))
     inp=block("_twc_native_input_state",INPUT_NAMES)
     frame=block("_twc_native_frame_state",FRAME_NAMES)
-    report=block("_twc_kernel_report",REPORT_NAMES)
+    report,profile=decode_report(memory(symbols["_twc_kernel_report"]["address"],
+                                       symbols["_twc_kernel_report"]["bytes"]),m)
     checks=[]
     def check(name,ok,detail=None): checks.append(dict(name=name,passed=bool(ok),detail=detail))
     check("fresh execution receipt, not a resumed transaction tally",
@@ -106,19 +109,19 @@ def main():
     kernel=(a.build_dir/"build/kernel.bin").read_bytes();live_kernel=memory(0x06000d00,len(kernel))
     check("entire initialized resident matches frozen native code",sha(kernel)==m["kernel_sha256"] and live_kernel==kernel,
           {"bytes":len(kernel),"live_sha256":sha(live_kernel)})
-    check("explicit enabled START-latch v4 profile",m.get("start_edge_latch_enabled") and report["magic"]==0x54574b34
-          and report["version"]==m["report_version"]==4 and report["bytes"]==m["report_bytes"]==208)
+    check("explicit enabled START-capable profile agrees with resident report",m.get("start_edge_latch_enabled")
+          and report["version"] in (4,5) and report["bytes"]==208,profile)
     pending_address=symbols["_twc_pending_start_edges"]["address"]
     check("pending word aliases the versioned report field",pending_address==symbols["_twc_kernel_report"]["address"]+68
-          and m["pending_start_report_offset"]==68)
+          and profile["pending_report_offset"]==68)
     start_patches=[x for x in m["patches"] if x["kind"]=="start_edge_snapshot_tail"]
     check("exact original snapshot tail hook",len(start_patches)==1 and start_patches[0]["raw_offset"]==0x44e6
           and start_patches[0]["replacement_hex"]=="d001402b0009"+symbols["_twc_start_edges_tail"]["address"].to_bytes(4,"big").hex())
     check("live private tick and start services point to native functions",word(0x06003d10)==symbols["_native_tick_service"]["address"]
           and word(0x06003d64)==symbols["_native_start_service"]["address"])
     terminal=report["phase"]==255
-    pending=None if terminal else word(pending_address)
-    check("pending mask valid when field is not a trap register",terminal or not (pending&~0x30),
+    pending=profile["pending_value"]
+    check("pending mask valid when field is not a trap register",terminal or not (pending&~profile["pending_mask"]),
           "Terminal trap overwrote this field with R1; it is not pending input" if terminal else pending)
     check("native input and frame states valid without input error",inp["magic"]==0x54494e31 and inp["last_error"]==frame["last_error"]==0
           and inp["poll_sequence"]==inp["credited_sequence"]==frame["frames"] and frame["pad_samples"]>0)
@@ -164,7 +167,9 @@ def main():
             "core":core,"source_patch_count":len(m["patches"]),"live_patch_count":len(live_patch_checks),
             "input":inp,"frame":frame,"report":report,"host_events":events,"selected_players":selected,
             "injector_identity":injector_identity,"resolved_log":str(log_path),"resolved_schedule":str(script_path),
-            "pending_start_edges":pending,"pending_field_scope":"trap R1" if terminal else "pending logical START bits10/20",
+            "report_profile":profile,"pending_start_edges":profile["observations"].get("pending_start_edges"),
+            "pending_action_edges":profile["observations"].get("pending_action_edges"),
+            "pending_field_scope":profile["pending_field_scope"],
             "private_published_credit":memory(0x06003e40,1)[0],
             "publication_note":"Original start contract publishes before decrement; the next tick refreshes the publication, so an immediate trap may leave it one credit behind the ledger.",
             "terminal_boundary":{"present":terminal,"slot":report["trap_slot"],"error":report["error"],

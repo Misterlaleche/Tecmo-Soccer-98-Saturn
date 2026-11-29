@@ -1,6 +1,14 @@
 # Estado de continuidad — 29 de noviembre de 2026
 
-## Punto actual
+## Punto actual — candidato v5
+
+**A/B/C ya están integrados y probados durante cargas reales del CD emulado.** El arranque nuevo `run34_fresh` acepta moneda y START y llega al selector. Desde una misma carga al cambiar Brasil por Japón, las tres ramas conservan el botón ya liberado: A=`04000000`, B=`01000000`, C=`02000000`. La continuación neutral reconoce cada pendiente; A/C confirman con contador 8 y B mantiene el menú abierto. Cada caso pasa 30 condiciones y los tres controles negativos se rechazan.
+
+El BIN actual es `0ebd82972df54ebcf48a21f9946a4f4a4dd64d8e031abca29f1c68d5bc743906`. El reporte es v5/208; KERNEL mide 9.096 bytes y la reserva termina en `06003c84`, con 124 bytes libres. Se mantienen 62 parches, 234 recursos y las fronteras originales. El perfil v4 sigue reproduciendo sus tres payloads exactos al omitir `--action-edge-latch`.
+
+La nueva sesión alcanza Japón–Corea: `run42_match_video` muestra 0–0 y reloj 77. La retención tiene contrato explícito hasta el siguiente snapshot; no conserva orden ni detecta escenas. P2, persistencia, todas las acciones/modos y Saturn/MODE físico siguen pendientes de cobertura equivalente. Véase [RETENCION_ACCIONES.md](RETENCION_ACCIONES.md) para pruebas, hashes, reproducción y prueba física.
+
+## Checkpoint anterior v4 — cierre y audio preservados
 
 **El motor original ha completado el recorrido observado desde un arranque nuevo hasta volver a la demostración después del partido.** `run26` acepta moneda y START; `run26_confirm_a` confirma Brasil con A antes del timeout. `run28_video` muestra Brasil–Corea, 0–0 y reloj 77; `run30_video` muestra el resultado 0–1. Tras el cierre de tiempos y nuevas cargas, `run33_video` muestra de nuevo el campo de demostración con **INSERT COIN(S), CREDIT 0**, 138 lecturas completas, 133 ajustes RTC, fase activa y error cero.
 
@@ -130,7 +138,7 @@ Los comandos de captura breve y continuación sin vídeo están en [RECUPERAR.md
 
 ## Reglas para no perder el punto
 
-El complemento actual es `TecmoWorldCup98_R03_Cierre_Audio_20261129.zip`: 91.593.953 bytes, 152 entradas, SHA-256 `2c96339c908e9b38a572bf20f854fbf33d5a66b02c5f08e58018c183729d3034`. Está vinculado al commit de fuentes `c153e2f16feb3a26b38e9232896645df898e9178`. Conserva la imagen ejecutada y los estados de las 17 capturas nuevas, los vídeos, el WAV y el MOV originales del audio, además del MP4 de vista. La identidad y el índice están en `checkpoints.json`; no contiene las distribuciones de BIOS, SDK o emulador.
+El complemento v4 preservado es `TecmoWorldCup98_R03_Cierre_Audio_20261129.zip`: 91.593.953 bytes, 152 entradas, SHA-256 `2c96339c908e9b38a572bf20f854fbf33d5a66b02c5f08e58018c183729d3034`. Está vinculado al commit de fuentes `c153e2f16feb3a26b38e9232896645df898e9178`. Conserva la imagen ejecutada y los estados de las 17 capturas nuevas, los vídeos, el WAV y el MOV originales del audio, además del MP4 de vista. La identidad y el índice están en `checkpoints.json`; no contiene las distribuciones de BIOS, SDK o emulador.
 
 Conserva los manifests y las evidencias históricas. Antes de cambiar el disco, congela el build correspondiente a cualquier estado que vaya a verificarse después. Mantén separados los informes de host y los de ejecución SH-2. Actualiza este archivo con la dependencia realmente observada y guarda el código junto con los contratos que justifican cada parche.
 

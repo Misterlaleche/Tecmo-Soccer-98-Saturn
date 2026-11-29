@@ -19,8 +19,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 9749,
-      "sha256": "72d1857a207cfaf2b46ad1274a8b2cced90f1e08f4620391ecae53e922a97969"
+      "bytes": 10550,
+      "sha256": "0f8d3a713f95fc6733ef1ace1d644f90b976d95d7937aca430f9ea8057efde20"
     },
     {
       "path": "THIRD_PARTY.md",
@@ -169,23 +169,28 @@
     },
     {
       "path": "docs/ESTADO.md",
-      "bytes": 21712,
-      "sha256": "05ea1d104ce65130a081d2849917642db4bacc7c9f217ede85d295fe2019ba8d"
+      "bytes": 23036,
+      "sha256": "11fa952bf56ed80058c4e293bcabcc0c091bc630d4db28d1796ad6a117c53cc3"
     },
     {
       "path": "docs/README_EN.md",
-      "bytes": 5962,
-      "sha256": "3ebe4d8aa9994ff6d284d4d074af921ba070d142d617308a8cf25376cb2d8fdb"
+      "bytes": 6581,
+      "sha256": "782422bb9aec91e103c981645608ff88a0b72e21e2c8570e3a9828ebee781229"
     },
     {
       "path": "docs/RECUPERAR.md",
-      "bytes": 16105,
-      "sha256": "b6eaa8349298f080a494f41f7fbc4f5a75d8115370b7fc6e895f073c0658d842"
+      "bytes": 16509,
+      "sha256": "5b3ed06ad8daf1ce1fe5271b3228a1a5c9496d2a47fbb2845d6cf986d78d7709"
+    },
+    {
+      "path": "docs/RETENCION_ACCIONES.md",
+      "bytes": 7046,
+      "sha256": "9956f96e2dae3fc03c9695587b907178bdee9eb2d5f66a1f613a6d0e296a2ae4"
     },
     {
       "path": "docs/VALIDACION.md",
-      "bytes": 8247,
-      "sha256": "9360e1932520c94718b0fd812bd3b8079581b7888d325179ac3112052f371e06"
+      "bytes": 8992,
+      "sha256": "333a39b895f4d386464c268ba89c02d8084d2df8ffc0f21929cd9c074ecded48"
     },
     {
       "path": "docs/checkpoints.json",
@@ -281,6 +286,11 @@
       "path": "docs/input_manifest.json",
       "bytes": 1466,
       "sha256": "097385c9036029ac430c2e176db4bc8b5edbef26e0db979d86a8c5620f84848d"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-29-action-edge-retention.md",
+      "bytes": 4344,
+      "sha256": "ec1e825602ea2a8bf56c573faa71febb747822e0dbc1d468db5d90580ff3a797"
     },
     {
       "path": "inspection_toolchain/audit.json",
@@ -904,8 +914,8 @@
     },
     {
       "path": "native_cd_r03/boot_analysis/input_injection/inspect_input_path.py",
-      "bytes": 9547,
-      "sha256": "ff427413201fc6a40aa82f0b861bbc831493c96410ef3585bc8786e50bf0fd29"
+      "bytes": 9928,
+      "sha256": "dd22dd5327cc4088682c8b7da611f87e018f9d4f23b4105d260860dae4861b3e"
     },
     {
       "path": "native_cd_r03/boot_analysis/input_injection/launcher_help_verification.json",
@@ -1114,8 +1124,8 @@
     },
     {
       "path": "native_cd_r03/boot_analysis/input_injection/verify_start_acceptance.py",
-      "bytes": 14380,
-      "sha256": "95044613de5416ca4ca11a22a32ac7cb254b1a4432d8fcdeb429ca98323471ee"
+      "bytes": 14686,
+      "sha256": "876daa8d922efe32b7ff9d46900f1d80f96dd33f74acfa1d7faa05c38f1f7a0b"
     },
     {
       "path": "native_cd_r03/boot_analysis/input_injection/verify_team_confirm.py",
@@ -1269,8 +1279,8 @@
     },
     {
       "path": "native_cd_r03/boot_analysis/native_backup/timing_full_inspection/inspect_capture.py",
-      "bytes": 19588,
-      "sha256": "2e9947e39b78f362241796d669c8ce738f808284fd95b71068882e32c7f7ca23"
+      "bytes": 19783,
+      "sha256": "14eb9b7aa2bc861589642e4b9448f949aa757f1e2e8f0d56880d64e7d20237c1"
     },
     {
       "path": "native_cd_r03/boot_analysis/native_backup/timing_full_inspection/negative_legacy_run25.json",
@@ -2018,6 +2028,126 @@
       "sha256": "7bbb4b4177758a9fb240b9ad216016d364cd437800d507279714ec8b561db16c"
     },
     {
+      "path": "native_cd_r03/original_boot/action_edges/README.md",
+      "bytes": 3525,
+      "sha256": "6c5f23a5a9b57551d5077854f18cd0fe2c7307a195925680a170605288a7ad4b"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/button_b.events",
+      "bytes": 92,
+      "sha256": "2fa727552d2513c0cabbd1a630eb273940f0800e2079741e229935501ffcc05b"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/button_c.events",
+      "bytes": 92,
+      "sha256": "309aeaf37bfdbae40bd72a089866e0e8cfe2bfd8af9de2bb8757c278a6320ff6"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/baseline_compatibility.json",
+      "bytes": 381,
+      "sha256": "c3dd69e53a16a99535757daa05f0a46eb647c990ebc3d1f587bd9da86df2d84c"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/candidate_identity.json",
+      "bytes": 466,
+      "sha256": "f8ede60b4a715257861f0c7eceb20e30086512723ad10d81abb897f372764e1c"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/cd_A.json",
+      "bytes": 63420,
+      "sha256": "6709960f5121bc1f9a11875d8ba0319953252bbf0dc95f568feffce293b37dd7"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/cd_B.json",
+      "bytes": 63449,
+      "sha256": "219f30664b4345a24a73b6d03c2f7c0b7178392cc1ef87106eae4e717d614b75"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/cd_C.json",
+      "bytes": 63430,
+      "sha256": "9455c12ae4c8dfe800350a41ed056b7432331e2aa6dd7e6d5e35758e0ab15943"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/cd_no_delivery.json",
+      "bytes": 65561,
+      "sha256": "778679f4fdb455879d45377ab1bb50bca0f86ccae320ea98fad2361bd4b0acf0"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/cd_reverse_chain.json",
+      "bytes": 63449,
+      "sha256": "91818ce30619295f6c23a7bcb3f82f9ee3ccf686c61a7fad4a70ec8fce28a0d1"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/cd_verification.json",
+      "bytes": 2713,
+      "sha256": "06dec33e8eba17dee1f8dd9496b03386d7842d49bbe9cb0ac4f63ef37299d265"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/cd_wrong_button.json",
+      "bytes": 63425,
+      "sha256": "06a09ff06b38ca2230829190ea3e3b8f546cc4e3351d629addb1ac6f9507a4f0"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/host_action_contract.json",
+      "bytes": 229,
+      "sha256": "065d303e411ab462a78b667f8b4e5ee9d978330828179d389830f5862c7a2850"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/host_negative_control.json",
+      "bytes": 1181,
+      "sha256": "6f5eb2d78ce99aba983e1f22fa00bc5c725449cc7f5d6459d68f16daedf4d7be"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/native_link_review.json",
+      "bytes": 11135,
+      "sha256": "337e9b3538f2b363cae40b2b7b937cc26789772f7810115f006c152bc8a931fb"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/native_profile_gate.json",
+      "bytes": 1745,
+      "sha256": "b1e828028b5706f39e901544eb8ca210008a183eb2ccd8c33856a3f3e5b06dff"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/native_profile_gate_red.json",
+      "bytes": 1580,
+      "sha256": "3e438fa3b7770bcf0731e7b3d5a029d338f253b450fb1001ef62849d4d05d565"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/native_source_identity.json",
+      "bytes": 8748,
+      "sha256": "62ed46429276eb4aa4d8947516788780e14d42dbda9f0bffa1b162a960dad2dc"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/test_action_edges.c",
+      "bytes": 5093,
+      "sha256": "b13a0a34aeb0df8aee85535b39be0f4a8c50ce6a93fba26e3e853e241e50a2f6"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/test_cd_delivery.py",
+      "bytes": 3605,
+      "sha256": "ae75461e57e9b999fd52d3b96108125a4de8eac68c1d11a9c704a79a6724fe3d"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/twc_action_edges.c",
+      "bytes": 2343,
+      "sha256": "14ce86360c4ca7821fbaf565ef65f27d2b5e51b784e571e3590664168ca7f052"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/twc_action_edges.h",
+      "bytes": 622,
+      "sha256": "5e70c2cfa93cd6529a77efde8b1f896854e4f71c6e5ce6f24aeffee4fd47dc0d"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/verify_cd_delivery.py",
+      "bytes": 21203,
+      "sha256": "f72ef1d878e2f864b622f41add967df86c9552fd19f97d0c2da4f47e97b31542"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/verify_native_profile.py",
+      "bytes": 3268,
+      "sha256": "6a24104fe1adb609efbac685ce99c2d78dac8ef17665c5ca0b2b365a04f1acb9"
+    },
+    {
       "path": "native_cd_r03/original_boot/adapters/adapter_contract.json",
       "bytes": 2600,
       "sha256": "6ab6ca7df55285a15800a6a0565a05978b28111b1db6251f9dacb8539f415f8d"
@@ -2084,13 +2214,13 @@
     },
     {
       "path": "native_cd_r03/original_boot/build_original.py",
-      "bytes": 11990,
-      "sha256": "5df99e1d6b45464d721c4df1bbee06e2e7a350ce44a12eeb995fedd215068921"
+      "bytes": 12643,
+      "sha256": "b25dd47271972410896dc958bd1f53ca58a2cd5862ce37b3556a786fe4622c99"
     },
     {
       "path": "native_cd_r03/original_boot/build_report.json",
-      "bytes": 36211,
-      "sha256": "1c6a20c34f6d220cade66547175dd650125b1765064b11319f37627d133e4106"
+      "bytes": 37789,
+      "sha256": "8525894ccef8dd9aef66a7cba4f02f51803d6f0aede160a0278433230c5b17ef"
     },
     {
       "path": "native_cd_r03/original_boot/cd_metadata/ABS.TXT",
@@ -2129,8 +2259,8 @@
     },
     {
       "path": "native_cd_r03/original_boot/disc_verification.json",
-      "bytes": 79487,
-      "sha256": "98a42b2d60cca8aa96c634f4f112063115c92fa7be024276a607571a95c68d76"
+      "bytes": 79497,
+      "sha256": "cb7f2b365e746613f39db7183f15f5d39e44a169a53c8c153532e29e2a043c98"
     },
     {
       "path": "native_cd_r03/original_boot/entry_stub.s",
@@ -3380,7 +3510,7 @@
     {
       "path": "native_cd_r03/original_boot/game.map",
       "bytes": 43075,
-      "sha256": "f2f2dea6f6c78d6ea9a2aa591375f6f57af42fa6180d93ce02c1e6e1f8c04f13"
+      "sha256": "c05f12f6ee3a0da9ad00c4beed2bfa8b3ee06a6c201056aef1b2483835478fb5"
     },
     {
       "path": "native_cd_r03/original_boot/handoff/twc_retail_handoff.c",
@@ -3454,18 +3584,18 @@
     },
     {
       "path": "native_cd_r03/original_boot/inspect_state.py",
-      "bytes": 4409,
-      "sha256": "3e7fa810c59ca3462ad539dbdb9b087df90609fe1088c079894797782e064b13"
+      "bytes": 4208,
+      "sha256": "915ada2711a0b2f98d010863bc074db6b88fbf3c47f8151a74e24c52897c3b7e"
     },
     {
       "path": "native_cd_r03/original_boot/kernel.c",
-      "bytes": 14438,
-      "sha256": "5eaec00b446d1f46dfede0c1f74a8630caf7bd1dec2a923edb3379fc47f1288a"
+      "bytes": 14520,
+      "sha256": "9375783efe3f43a4b276889ae9cc9d847b7f8b5d65c05bda7def029d3fee5457"
     },
     {
       "path": "native_cd_r03/original_boot/kernel.h",
-      "bytes": 2837,
-      "sha256": "92ae1fb395788c4be75795e63d03f044d4fd96d807a19339939d0b2e4d3b52b6"
+      "bytes": 3083,
+      "sha256": "b8c1663b730e6485df285ad9ee9601c86f20f7b6abfb6b344a2d70c7ca458fdc"
     },
     {
       "path": "native_cd_r03/original_boot/kernel.ld",
@@ -3490,17 +3620,17 @@
     {
       "path": "native_cd_r03/original_boot/payload_generated.h",
       "bytes": 316,
-      "sha256": "18b4b663dc50f655fbe08e09576e4e03dbea7d4602607016a7770fd19b6fa6bd"
+      "sha256": "24477ecff74ac4d69aba99b9d647050a57d57654674bbf661bbaa14788d5f02d"
     },
     {
       "path": "native_cd_r03/original_boot/payload_manifest.json",
-      "bytes": 124735,
-      "sha256": "e71e7c7d97b5c2aaa534cf30819d86b0d7af50c85deabfa493642a88aae110d1"
+      "bytes": 125582,
+      "sha256": "b6f2f6d757bc6b2f7ae419bd9080e4533419fb480bc6d240564e008679338357"
     },
     {
       "path": "native_cd_r03/original_boot/prepare_payload.py",
-      "bytes": 39570,
-      "sha256": "3596beac865fbc5b5e7ccbabf953cac93fe9f34de825ef6c3e312bd6804f6ad5"
+      "bytes": 42867,
+      "sha256": "486fd688085379a81f270e31d545d99e370b4fe3059142cc779b0723efdd5848"
     },
     {
       "path": "native_cd_r03/original_boot/prototypes/boot_transfer/README.md",
@@ -3654,8 +3784,8 @@
     },
     {
       "path": "native_cd_r03/original_boot/prototypes/input_buttons/README.md",
-      "bytes": 5098,
-      "sha256": "5587911290625c10649daf750c72eb925382e57fe9e93fd7025002484def7314"
+      "bytes": 5296,
+      "sha256": "2c5b7acb7f3ca237ef07b0643f744cd19ea441340b32d976b96bef650e627cff"
     },
     {
       "path": "native_cd_r03/original_boot/prototypes/input_buttons/baseline_failure.json",
@@ -3834,8 +3964,8 @@
     },
     {
       "path": "native_cd_r03/original_boot/report_schema.json",
-      "bytes": 15764,
-      "sha256": "f8580dc8549c8e4b677d6f6057ee38500ebba8e156e655d4b43a2f6cbaa22a05"
+      "bytes": 17780,
+      "sha256": "47c1573f187e2e74ed4b019f52f30a4898438c86303031429ebf3c8f9171f740"
     },
     {
       "path": "native_cd_r03/original_boot/rtc/README.md",
@@ -4409,8 +4539,8 @@
     },
     {
       "path": "native_cd_r03/original_boot/tests/test_build_profiles.py",
-      "bytes": 3315,
-      "sha256": "79432ab6cfa47cf189ef5e293b3def4f0b7eccb377b63525c552c3bcee803834"
+      "bytes": 4039,
+      "sha256": "11c4fa84a52a62f3a64cd5afe88ffe22cd31b8c56816d218806f24fa53c33f46"
     },
     {
       "path": "native_cd_r03/original_boot/tests/test_payload_layout.py",
@@ -4548,6 +4678,11 @@
       "sha256": "f8b23302d986fa4ce1abc49f3ff310d3878cc22cf8ab47bc43c09fc1e5957943"
     },
     {
+      "path": "native_cd_r03/report_profile.py",
+      "bytes": 6171,
+      "sha256": "7f3b92d9c886374f16daa39512f6afb050b2172e16960a25f77c673894cebc40"
+    },
+    {
       "path": "native_cd_r03/runtime/README.md",
       "bytes": 10635,
       "sha256": "c5ca9d0760229c85ad8ddcd948450d7b551e5b48cd49b004479a478d58b3455a"
@@ -4643,6 +4778,11 @@
       "sha256": "abe542eea970c41f614ffd604b26833f8085cfc6684c8d51a18ca972937fcff6"
     },
     {
+      "path": "native_cd_r03/tests/test_report_profile.py",
+      "bytes": 15701,
+      "sha256": "c5c9a7d1db66f05578deb3f582ce16dd5ae474bcbea41228aa85eab61e12e8fa"
+    },
+    {
       "path": "native_cd_r03/tools/capture_audio_resume.py",
       "bytes": 16930,
       "sha256": "8ce254bdeab984d41e5c7ff2a93bbf05ad3fe7c742eb63d9453e0601d534cb93"
@@ -4654,8 +4794,8 @@
     },
     {
       "path": "native_cd_r03/tools/inspect_original.py",
-      "bytes": 7770,
-      "sha256": "6d38d11122ea2eca387e7ea74a9e42e4479542f41ceac07fb5ade071ca4d2422"
+      "bytes": 7472,
+      "sha256": "b73c17765930572939c7719093d168cd1b3188b2847632c6ab4dd5876866c9c6"
     },
     {
       "path": "native_cd_r03/tools/package_checkpoint.py",
@@ -4689,8 +4829,8 @@
     },
     {
       "path": "native_cd_r03/tools/verify_rtc_progress.py",
-      "bytes": 6316,
-      "sha256": "2def7aadeb7812cad6024168d6082c29092b7aae69618fc696e18051d390684e"
+      "bytes": 6550,
+      "sha256": "8d19defa763cf45d33f9341891507eb571dc0d54c3a0ecd0513c350dd374a81c"
     },
     {
       "path": "native_cd_r03/tools/verify_rtc_trace.py",
@@ -4979,8 +5119,8 @@
     },
     {
       "path": "tools/check_sources.py",
-      "bytes": 3385,
-      "sha256": "46e1e152c06e8bbedbb03879ec03a67d1795c7ada9a3c4f68ccf482c14bd1602"
+      "bytes": 4340,
+      "sha256": "aa540e8e5d7059284083efd3c6b6d4f679e213da9068b1e734359047abc8f69d"
     },
     {
       "path": "tools/prepare_local.py",
@@ -5008,6 +5148,6 @@
       "sha256": "48ab2415be0c05b38db9f9650d3e058122c1502230768ee253c24a78813e3cd6"
     }
   ],
-  "file_count": 1001,
-  "bytes": 8475262
+  "file_count": 1029,
+  "bytes": 8974395
 }

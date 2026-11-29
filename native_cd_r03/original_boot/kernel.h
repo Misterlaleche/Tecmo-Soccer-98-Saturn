@@ -15,9 +15,17 @@ typedef unsigned char u8;
 #ifndef TWC_START_EDGE_LATCH
 #define TWC_START_EDGE_LATCH 0
 #endif
+#ifndef TWC_ACTION_EDGE_LATCH
+#define TWC_ACTION_EDGE_LATCH 0
+#endif
+#if TWC_ACTION_EDGE_LATCH && !TWC_START_EDGE_LATCH
+#error Action edge retention requires the START edge profile
+#endif
 #if TWC_COMPACT_DIAGNOSTICS
 #define TWC_FS_LOG_COUNT 1u
-#if TWC_START_EDGE_LATCH
+#if TWC_ACTION_EDGE_LATCH
+#define TWC_REPORT_VERSION 5u
+#elif TWC_START_EDGE_LATCH
 #define TWC_REPORT_VERSION 4u
 #else
 #define TWC_REPORT_VERSION 3u

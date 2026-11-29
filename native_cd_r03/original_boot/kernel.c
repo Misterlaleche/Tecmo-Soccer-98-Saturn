@@ -47,7 +47,11 @@
 #if !TWC_ENABLE_NATIVE_INPUT || !TWC_COMPACT_DIAGNOSTICS
 #error START edge retention requires native input and the compact report
 #endif
+#if TWC_ACTION_EDGE_LATCH
+#include "action_edges/twc_action_edges.h"
+#else
 #include "start_edges/twc_start_edges.h"
+#endif
 #endif
 #if TWC_ENABLE_NATIVE_INPUT
 #include "input/twc_stv_bridge.h"

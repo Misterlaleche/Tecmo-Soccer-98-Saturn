@@ -1,0 +1,334 @@
+{
+  "schema": 1,
+  "reviewer": "hardware_audit",
+  "scope": "Read-only independent review of actual linked v5 action-edge candidate. No emulator, compilation, image rebuild or source mutation. Only this report written with parent authorization.",
+  "passed": true,
+  "checks_passed": 25,
+  "check_count": 25,
+  "checks": [
+    {
+      "name": "text export equals actual ELF section",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "temporary export equals actual ELF section",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "9096 initialized bytes with unchanged3068-byte BSS",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "resident ends3c84 leaving124 bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no undefined named symbols",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "action profile is an exact producer alias with no allocated storage",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "_twc_start_edges_latch matches manifest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "_twc_start_edges_consume matches manifest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "_twc_start_edges_tail matches manifest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "_twc_kernel_report matches manifest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "_native_tick_service matches manifest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "_twc_kernel_boot matches manifest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "_full_timing_service matches manifest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pending alias equals report+68",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "no additional BSS",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "producer consumer tail have84+48+12 bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "linked producer contains both aligned private-press operands",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "linked consumer contains exact game mask and destination",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "linked tail replays four pops then branches to actual consumer",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original ten-byte epilogue is the audited signature",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "prepared program jumps to the linked tail exactly",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "next original function remains untouched",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "disabled profile actual bytes KERNEL.BIN",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "disabled profile actual bytes TRANSFER.BIN",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "disabled profile actual bytes PROGRAM.BIN",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "artifacts": {
+    "ELF": {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/build/kernel.elf",
+      "bytes": 14076,
+      "sha256": "87abe41ce380cea92a81970173186b447bc6e4ef309b0661efdd27413ed58dae"
+    },
+    "KERNEL": {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/build/kernel.bin",
+      "bytes": 9096,
+      "sha256": "6c20d3bdeef7bb865e10b86cb435d9c4754b208ba1e42d2038ceb5cd6be6ef90"
+    },
+    "TRANSFER": {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/build/transition.bin",
+      "bytes": 536,
+      "sha256": "5cb254e9706bd8c656b71f227ac22d11f9691098a057e8a23bddb88048fcabc0"
+    },
+    "PROGRAM": {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/cd/PROGRAM.BIN",
+      "bytes": 1015808,
+      "sha256": "0e45c9a3d7625f2ed141bb1891fe105eb1dc48bac8685cf1a0b655c2d0546bb4"
+    },
+    "payload_manifest": {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/payload_manifest.json",
+      "bytes": 125582,
+      "sha256": "b6f2f6d757bc6b2f7ae419bd9080e4533419fb480bc6d240564e008679338357"
+    },
+    "report_schema": {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/report_schema.json",
+      "bytes": 17780,
+      "sha256": "47c1573f187e2e74ed4b019f52f30a4898438c86303031429ebf3c8f9171f740"
+    },
+    "action_source": {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/action_edges/twc_action_edges.c",
+      "bytes": 2343,
+      "sha256": "14ce86360c4ca7821fbaf565ef65f27d2b5e51b784e571e3590664168ca7f052"
+    },
+    "action_header": {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/action_edges/twc_action_edges.h",
+      "bytes": 622,
+      "sha256": "5e70c2cfa93cd6529a77efde8b1f896854e4f71c6e5ce6f24aeffee4fd47dc0d"
+    },
+    "generated_assembly": {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/build/start_edges_generated.s",
+      "bytes": 1649,
+      "sha256": "699d674f6b82041c76645b8f98dd8020dcc77e3b04849285c4207c4bcf629ff6"
+    },
+    "combined_assembly": {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/build/start_edges_combined.s",
+      "bytes": 2281,
+      "sha256": "ce4fa58e91c0140f958c7e02cf90cef965214d2c13f4fe5e4b78be99e46275e2"
+    },
+    "kernel_map": {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/build/kernel.map",
+      "bytes": 38326,
+      "sha256": "aa48d80fed78f186c2ffd9ad8b6bb7e4708162c00f2ed03171ef9778e0b2d2e3"
+    }
+  },
+  "disabled_profile": {
+    "KERNEL.BIN": {
+      "sha256": "37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41",
+      "matches_frozen_v4": true
+    },
+    "TRANSFER.BIN": {
+      "sha256": "ae36fed6a2103eb7af84fc687d724e2423a4ab8d80b03da7753b33ef6d338072",
+      "matches_frozen_v4": true
+    },
+    "PROGRAM.BIN": {
+      "sha256": "b1ac9777ea75d3e53ae74c8858ef0fef784a6072d837fc66847b61ed323ae20c",
+      "matches_frozen_v4": true
+    }
+  },
+  "linked_abi_review": {
+    "consumer": {
+      "entry": "0x6000e44",
+      "executable_end_exclusive": "0x06000e68",
+      "executed_instruction_words": "06026063cbf0400ed206d30761226732d506217a2159217a2312e1002212460e000b0009",
+      "pool_hex": "060030cc06077f6c0f000f00",
+      "sr_saved_in": "R6",
+      "modified_volatile_registers": [
+        "R0",
+        "R1",
+        "R2",
+        "R3",
+        "R5",
+        "R6",
+        "R7"
+      ],
+      "preserved": [
+        "PR",
+        "GBR",
+        "VBR",
+        "R8",
+        "R9",
+        "R10",
+        "R11",
+        "R12",
+        "R13",
+        "R14",
+        "R15",
+        "MACH",
+        "MACL"
+      ],
+      "SR": "Entire entry SR restored after store and acknowledgement; only I raised inside critical section"
+    },
+    "tail": {
+      "entry": "0x6000e74",
+      "instruction_words": "6bf66cf66df66ef6afe20009",
+      "branch_target": "0x6000e44",
+      "original_callers": [
+        "0x0600418e",
+        "0x060041c8"
+      ],
+      "original_callers_have_no_R0_or_T_result_dependency": true
+    },
+    "producer": {
+      "entry": "0x6003008",
+      "bytes": 84,
+      "source_words": [
+        "0x06003e0c",
+        "0x06003e14"
+      ],
+      "destination": "0x60030cc",
+      "no_call_or_stack_allocation": true
+    },
+    "native_tick": {
+      "entry": "0x60010f8",
+      "result_test_pc": "0x0600110a",
+      "success_target": "0x06001120",
+      "tail_jump_pc": "0x06001124",
+      "tail_jump_target": "0x6003008",
+      "preservation": "Restores original PR before JMP, restores R8 in delay slot; negative bridge result enters existing terminal stop instead of producer"
+    },
+    "temporary_boot": {
+      "entry": "0x2ff054",
+      "bytes": 452,
+      "version_instruction_pc": "0x002ff072",
+      "version_store_pc": "0x002ff074",
+      "version_instruction_bytes": "e2051121",
+      "actual_report_address": "0x6003088",
+      "report_bytes": 208,
+      "report_magic": "0x54574b34"
+    },
+    "profile_gate": {
+      "marker_is_required_exact_producer_alias": true,
+      "actions_without_start_rejected_in_parser_and_header": true,
+      "wrong_flag_rejected_by_marker_presence": true,
+      "consumer_game_mask_and_producer_base_literal_checked_by_preparer": true,
+      "scope": "The preparer fingerprint is bounded; this independent linked-byte review also inspected the second player operand, actual tail target and emitted version store."
+    }
+  },
+  "memory": {
+    "initialized_bytes": 9096,
+    "bss_bytes": 3068,
+    "resident_end": "0x6003c84",
+    "remaining_bytes": 124,
+    "private_base": "0x06003d00",
+    "report_address": "0x6003088",
+    "pending_alias": "0x60030cc",
+    "transfer_bytes": 536
+  },
+  "schema_fields_reviewed": {
+    "64": {
+      "name": "trap_r0",
+      "offset": 64,
+      "bytes": 4,
+      "type": "u32",
+      "interpretation": "For versions3/4/5 and phase != 255, this word is the completed RTC I/O rebase count. At terminal phase255 it is a trap field, never interpreted as a counter.",
+      "nonterminal_alias": {
+        "name": "rtc_rebases",
+        "condition": "version in (3,4,5) and phase != 255"
+      }
+    },
+    "68": {
+      "name": "trap_r1",
+      "offset": 68,
+      "bytes": 4,
+      "type": "u32",
+      "interpretation": "In nonterminal version4 this word retains native START bits0x10=P1/0x20=P2. In nonterminal version5 it retains game-format A/B/C/START, P1 high16/P2 low16, mask0x0f000f00; see action_edge_pending. At terminal255 it is trapped R1 in every version, never pending input.",
+      "nonterminal_alias": {
+        "name": "pending_start_edges",
+        "condition": "version == 4 and phase != 255",
+        "valid_mask": 48
+      },
+      "nonterminal_action_alias": {
+        "name": "pending_action_edges",
+        "condition": "version == 5 and phase != 255",
+        "valid_mask": 251662080
+      }
+    }
+  },
+  "documentation_followup": "Resolved before this report was frozen: parent updated field64 to include v5 and field68 to describe the v5 action alias. Both exact fields and schema SHA256 are included. No binary was changed for that correction.",
+  "limits": [
+    "Static/linked review does not claim actual v5 execution or A/B/C gameplay acceptance.",
+    "Input coalesces same-button transitions and preserves no order or scene expiry; this is explicit in source/profile metadata.",
+    "Old v4 autosaves cannot validate the new v5 code or relocated state. A fresh boot is required.",
+    "Host schedules alone do not prove delivery by the original game; retained-A during CD requires its own before/after native state evidence.",
+    "The general team-confirm timing equality was audited for an unblocked menu; do not silently relax or apply it to a CD-blocked retained edge."
+  ],
+  "documentation_schema_followup_resolved": true
+}

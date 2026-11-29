@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import json
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,6 +34,8 @@ def main():
         timing = backup / "timing_begin"
         rtc = ROOT / "native_cd_r03/boot_analysis/rtc_guard_contract"
         start = ROOT / "native_cd_r03/boot_analysis/input_injection/edge_retention"
+        boot = ROOT / "native_cd_r03/original_boot"
+        actions = boot / "action_edges"
         bridge = ROOT / "native_cd_r03/asset_tools/stv_services"
         cd = ROOT / "native_cd_r03/asset_tools/cd_backend"
         cases = [
@@ -46,6 +49,10 @@ def main():
             ("rtc_guard", ["-DTWC_RTC_GUARD_HOST_TEST", rtc / "test_rtc_guard.c", rtc / "twc_rtc_guard.c"]),
             ("start_edges", ["-DTWC_START_EDGES_HOST_TEST", "-I" + str(native),
                              start / "test_start_edges.c", start / "twc_start_edges.c", native / "twc_native_input.c"]),
+            ("action_edges", ["-DTWC_START_EDGES_HOST_TEST", "-I" + str(boot / "input"),
+                              "-I" + str(boot / "common"), actions / "test_action_edges.c",
+                              actions / "twc_action_edges.c", boot / "input/twc_native_input.c",
+                              boot / "common/twc_be.c"]),
             ("cd_reader", [cd / "test_cd_reader.c", cd / "twc_cd_reader.c"]),
         ]
         with tempfile.TemporaryDirectory(prefix="twc98-contracts-") as temp:
@@ -55,6 +62,13 @@ def main():
                 subprocess.run([str(x) for x in command], check=True, cwd=ROOT)
                 result = subprocess.run([str(exe)], check=True, text=True, capture_output=True)
                 results.append({"name": name, "passed": True, "output": result.stdout.strip()})
+        for name, folder, pattern in [
+            ("report_profiles", "native_cd_r03/tests", "test_report_profile.py"),
+            ("build_profiles", "native_cd_r03/original_boot/tests", "test_build_profiles.py"),
+        ]:
+            command = [sys.executable, "-m", "unittest", "discover", "-s", folder, "-p", pattern]
+            result = subprocess.run(command, cwd=ROOT, check=True, text=True, capture_output=True)
+            results.append({"name": name, "passed": True, "output": result.stderr.strip()})
     print(json.dumps({"passed": True, "manifest_files": len(manifest["files"]), "host_contracts": results,
                       "scope": "Source integrity and host contracts; not native game execution"}, indent=2))
 

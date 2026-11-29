@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "negative_control": "current production START-only component against expanded action contract",
+  "exit_code": -6,
+  "stderr": "twc_action_baseline_test: /dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/prototypes/input_buttons/test_action_edges.c:16: eq: Assertion `actual == expected' failed.",
+  "command": [
+    "cc",
+    "-DTWC_START_EDGES_HOST_TEST",
+    "-std=c99",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/prototypes/input_buttons",
+    "-I/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/input",
+    "-I/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/common",
+    "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/start_edges/twc_start_edges.c",
+    "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/prototypes/input_buttons/test_action_edges.c",
+    "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/input/twc_native_input.c",
+    "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/common/twc_be.c",
+    "-o",
+    "/tmp/twc_action_baseline_test"
+  ]
+}

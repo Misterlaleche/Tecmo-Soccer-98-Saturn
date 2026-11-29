@@ -1,5 +1,9 @@
 # A/B/C/START retention — isolated measurement
 
+Historical measurement checkpoint. The later production integration is in
+`../../action_edges/`; the identities and measurements below describe this
+archived experiment and are retained unchanged.
+
 This directory measures a bounded extension of the existing START adapter. It
 does not modify the live disc, kernel or payload manifest and has not been run
 in Mednafen or on Saturn. The production image remains BIN SHA-256

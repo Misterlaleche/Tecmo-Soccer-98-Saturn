@@ -16,7 +16,9 @@ import sys
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[3]
 sys.path.insert(0, str(ROOT / "cd_environment"))
+sys.path.insert(0, str(ROOT / "native_cd_r03"))
 from read_state_memory import load_state, memory_bytes
+from report_profile import decode_report
 _layout_spec = importlib.util.spec_from_file_location(
     "timing_begin_capture_layout", HERE.parent / "timing_begin/inspect_capture.py")
 _layout = importlib.util.module_from_spec(_layout_spec)
@@ -86,7 +88,8 @@ def read_capture(run_dir, manifest, kernel):
 
     frame = block("_twc_native_frame_state", FRAME_NAMES)
     inp = block("_twc_native_input_state", INPUT_NAMES)
-    report = block("_twc_kernel_report", REPORT_NAMES)
+    report, profile = decode_report(memory(symbols["_twc_kernel_report"]["address"],
+                                          symbols["_twc_kernel_report"]["bytes"]), manifest)
     backup_address = symbols["_twc_native_backup_state"]["address"]
     stats_address = backup_address + 512
     stats = {name: u32(stats_address + offset) for name, offset in STATS.items()}
@@ -111,7 +114,7 @@ def read_capture(run_dir, manifest, kernel):
         "source_autosave_sha256": receipt.get("source_autosave_sha256"),
         "live_kernel_sha256": sha(memory(0x06000d00, len(kernel))),
         "live_kernel_matches": memory(0x06000d00, len(kernel)) == kernel,
-        "report": report, "frame": frame, "input": inp, "cpu": cpu,
+        "report": report, "report_profile": profile, "frame": frame, "input": inp, "cpu": cpu,
         "backup_address": backup_address, "stats_address": stats_address,
         "stats_hex": memory(stats_address, 32).hex(), "stats": stats,
         "stats_id": memory(stats_address, 2).hex(), "game_scores_sha256": sha(memory(backup_address, 512)),
@@ -151,9 +154,8 @@ def inspect(args):
     check("resident and private boundaries remain fixed", symbols["_kernel_binary_end"]["address"]
           <= symbols["_kernel_end"]["address"] <= 0x06003d00
           and report["window_address"] == 0x06003d00 and report["window_bytes"] == 0x300)
-    check("report remains version4 with208 bytes", report["magic"] == 0x54574b34
-          and report["version"] == manifest["report_version"] == 4
-          and report["bytes"] == manifest["report_bytes"] == 208)
+    check("versioned input report agrees with manifest and retains208 bytes",
+          report["version"] in (4, 5) and report["bytes"] == 208, sample["report_profile"])
     clock = symbols["_twc_native_frame_state"]["address"] + 36
     error = symbols["_twc_native_backup_state"]["address"] + 548
     check("canonical state layouts are unchanged", symbols["_twc_native_frame_state"]["bytes"] == 48

@@ -108,10 +108,10 @@
       "offset": 64,
       "bytes": 4,
       "type": "u32",
-      "interpretation": "For version3 or4 and phase != 255, this word is the completed RTC I/O rebase count. At terminal phase255 it is a trap field, never interpreted as a counter.",
+      "interpretation": "For versions3/4/5 and phase != 255, this word is the completed RTC I/O rebase count. At terminal phase255 it is a trap field, never interpreted as a counter.",
       "nonterminal_alias": {
         "name": "rtc_rebases",
-        "condition": "version in (3,4) and phase != 255"
+        "condition": "version in (3,4,5) and phase != 255"
       }
     },
     {
@@ -119,11 +119,16 @@
       "offset": 68,
       "bytes": 4,
       "type": "u32",
-      "interpretation": "For version4 and phase != 255, this word retains pending native START edges: bit0x10=P1 and0x20=P2. At terminal phase255 it is a trap field, never interpreted as pending input.",
+      "interpretation": "In nonterminal version4 this word retains native START bits0x10=P1/0x20=P2. In nonterminal version5 it retains game-format A/B/C/START, P1 high16/P2 low16, mask0x0f000f00; see action_edge_pending. At terminal255 it is trapped R1 in every version, never pending input.",
       "nonterminal_alias": {
         "name": "pending_start_edges",
         "condition": "version == 4 and phase != 255",
         "valid_mask": 48
+      },
+      "nonterminal_action_alias": {
+        "name": "pending_action_edges",
+        "condition": "version == 5 and phase != 255",
+        "valid_mask": 251662080
       }
     },
     {
@@ -275,7 +280,7 @@
     "offset": 168,
     "count": 1,
     "stride": 40,
-    "order": "Ring index = (log_sequence before increment) & (file_count - 1); version3 retains only the most recent record",
+    "order": "Ring index = (log_sequence before increment) & (file_count - 1); versions3/4/5 retain only the most recent record",
     "fields": [
       {
         "name": "caller",
@@ -328,7 +333,7 @@
     ]
   },
   "magic": "54574b34",
-  "version": 4,
+  "version": 5,
   "phases": {
     "1": "kernel starting",
     "2": "original entry",
@@ -477,24 +482,27 @@
       "optional": true,
       "bytes": 4,
       "allocation": "Alias of _twc_kernel_report + 68; no additional BSS",
-      "valid_mask": 48,
-      "availability": "START-edge profile only"
+      "availability": "START or action edge profiles; terminal255 stores trap R1 instead",
+      "valid_masks_by_version": {
+        "4": 48,
+        "5": 251662080
+      }
     },
     "_twc_start_edges_latch": {
       "optional": true,
       "kind": "function",
-      "reference_build_bytes": 28,
       "address_source": "payload_manifest.json:kernel_symbols",
-      "availability": "start_edge_latch_enabled profile",
-      "header": "start_edges/twc_start_edges.h"
+      "availability": "start_edge_latch_enabled; implementation selected by action_edge_latch_enabled",
+      "header": "start_edges/twc_start_edges.h or action_edges/twc_action_edges.h",
+      "reference_build_bytes_v4": 28
     },
     "_twc_start_edges_consume": {
       "optional": true,
       "kind": "function",
-      "reference_build_bytes": 68,
       "address_source": "payload_manifest.json:kernel_symbols",
-      "availability": "start_edge_latch_enabled profile",
-      "header": "start_edges/twc_start_edges.h"
+      "availability": "start_edge_latch_enabled; implementation selected by action_edge_latch_enabled",
+      "header": "start_edges/twc_start_edges.h or action_edges/twc_action_edges.h",
+      "reference_build_bytes_v4": 68
     },
     "_twc_start_edges_tail": {
       "optional": true,
@@ -527,6 +535,12 @@
       ],
       "header": "timing_begin/twc_timing_begin.h",
       "fallback_symbol": "_twc_trap_688"
+    },
+    "_twc_action_edges_profile": {
+      "optional": true,
+      "kind": "function alias",
+      "allocation": "Same address and size as _twc_start_edges_latch; no additional code or BSS",
+      "availability": "action_edge_latch_enabled only"
     }
   },
   "default_trap_criteria": {
@@ -545,11 +559,12 @@
     "preserved_retail hashes are taken before original entry and do not prohibit later deliberate vector reset",
     "copied_program_fnv is taken before the original startup clear overwrites upper initialized bytes",
     "last result alone does not establish that complete gameplay works",
-    "In versions3/4 the leaf-call counters are absent and the file log contains one record.",
-    "rtc_rebases is valid only for versions3/4 with phase != 255; terminal capture overwrites offset64 with actual trapped R0.",
+    "In versions3/4/5 the leaf-call counters are absent and the file log contains one record.",
+    "rtc_rebases is valid only for versions3/4/5 with phase != 255; terminal capture overwrites offset64 with actual trapped R0.",
     "Version4 pending_start_edges shares offset68 with trap_r1; only bits0x10/0x20 are input, and only while phase != 255. Multiple same-player presses before consumption coalesce.",
     "With input_before_intback_enabled, native610 is called at0605e74c and returns to0605e750; the prior profile calls at0605e780/returns0605e784. Resolve the active program profile from its paired manifest.",
-    "With transient_boot_enabled, _twc_kernel_boot is temporary low-RAM code; the resident entry is _twc_kernel_entry. Resolve all report/service addresses from the exact paired manifest and boot this layout fresh."
+    "With transient_boot_enabled, _twc_kernel_boot is temporary low-RAM code; the resident entry is _twc_kernel_entry. Resolve all report/service addresses from the exact paired manifest and boot this layout fresh.",
+    "Version5 pending_action_edges shares offset68 with trap_r1 only while phase != 255. P1 high/P2 low; mask0x0f000f00. Same-button transitions coalesce; neither order nor scene expiry is implemented. Version4 retains its earlier0x30 representation."
   ],
   "versions": {
     "1": {
@@ -572,6 +587,14 @@
       "compact_diagnostics": true,
       "leaf_call_counters": false,
       "start_edge_latch": true
+    },
+    "5": {
+      "bytes": 208,
+      "file_count": 1,
+      "compact_diagnostics": true,
+      "leaf_call_counters": false,
+      "start_edge_latch": true,
+      "action_edge_latch": true
     }
   },
   "window_seed_values": {
@@ -593,15 +616,36 @@
       "version": 4,
       "bytes": 208,
       "file_count": 1
+    },
+    "action_edge_latch": {
+      "version": 5,
+      "bytes": 208,
+      "file_count": 1
     }
   },
   "profile_flags": {
-    "start_edge_latch_enabled": "requires native_input_enabled; forces compact_diagnostics and version4",
-    "rtc_io_rebase_enabled": "counts at offset64 only in nonterminal versions3/4",
+    "start_edge_latch_enabled": "requires native_input_enabled; forces compact_diagnostics and version4 unless action_edge_latch_enabled selects version5",
+    "rtc_io_rebase_enabled": "counts at offset64 only in nonterminal versions3/4/5",
     "trap_stub_layout": "named_gc or legacy_indexed_13; use explicit retained stub metadata, never infer a named stub by table index",
     "timing_begin_enabled": "Requires native-backup and therefore native-input; supports00/10/11, retains688 fallback for all other selectors; report layout unchanged.",
     "input_before_intback_enabled": "Requires native_input_enabled. Reorders the original60-byte VBlank block so native610 runs before optional SGL INTBACK submission on both branches; no report/layout/kernel allocation change.",
     "transient_boot_enabled": "One-shot boot body resides only in checked TRANSFER; high-RAM entry stub remains06000d00. Report layout unchanged, addresses relink. The body is not a runtime callback.",
-    "timing_full_enabled": "Requires native backup and excludes timing_begin_enabled; supports00/01/10/11/20/21 with existing canonical frame clock and packed backup state. Retains688 fallback; report layout unchanged."
+    "timing_full_enabled": "Requires native backup and excludes timing_begin_enabled; supports00/01/10/11/20/21 with existing canonical frame clock and packed backup state. Retains688 fallback; report layout unchanged.",
+    "action_edge_latch_enabled": "Requires start_edge_latch_enabled. Version5 keeps report+68 but stores game-format P1/P2 A/B/C/START mask0x0f000f00, replaces only these bits at the original snapshot, and atomically clears pending. Equal edges coalesce; order and scene boundaries are not retained."
+  },
+  "action_edge_pending": {
+    "version": 5,
+    "offset": 68,
+    "bytes": 4,
+    "valid_mask": 251662080,
+    "player_layout": "P1 high16, P2 low16",
+    "bits_per_player": {
+      "A": 1024,
+      "B": 256,
+      "C": 512,
+      "START": 2048
+    },
+    "condition": "phase != 255",
+    "terminal_meaning": "trap_r1"
   }
 }

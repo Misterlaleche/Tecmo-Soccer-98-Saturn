@@ -197,8 +197,47 @@ def trap_inventory(symbols, kernel):
     return layout, records
 
 
+def verify_edge_profile(symbols, kernel, start_enabled, actions_enabled):
+    """Distinguish the linked producer, without allocating a profile word."""
+    if actions_enabled and not start_enabled:
+        raise ValueError("Action edge retention requires the START edge profile")
+    marker = symbols.get("_twc_action_edges_profile")
+    if bool(marker) != actions_enabled:
+        raise ValueError("Action edge flag does not match the linked producer profile")
+    if not start_enabled:
+        return None
+    producer = symbols["_twc_start_edges_latch"]
+    consumer = symbols["_twc_start_edges_consume"]
+    mask = 0x0f000f00 if actions_enabled else 0x08000800
+    if actions_enabled:
+        if marker != producer:
+            raise ValueError("Action profile marker is not the producer alias")
+        def body(item):
+            offset = item["address"] - 0x06000d00
+            if offset < 0 or offset + item["bytes"] > len(kernel):
+                raise ValueError("Edge helper is outside the initialized resident")
+            return kernel[offset:offset + item["bytes"]]
+        if struct.pack(">I", mask) not in body(consumer):
+            raise ValueError("Action consumer does not contain its declared game mask")
+        if struct.pack(">I", 0x06077f6c) not in body(consumer):
+            raise ValueError("Action consumer does not reference the original game snapshot")
+        if not all(struct.pack(">I", address) in body(producer)
+                   for address in (0x06003e0c, 0x06003e14)):
+            raise ValueError("Action producer does not reference the private player presses")
+    return {"name": "actions" if actions_enabled else "start",
+            "report_version": 5 if actions_enabled else 4,
+            "pending_mask": mask if actions_enabled else 0x30,
+            "game_mask": mask, "pending_report_offset": 68,
+            "producer": producer, "consumer": consumer,
+            "marker": marker,
+            "private_press_addresses": [0x06003e0c, 0x06003e14] if actions_enabled else [0x06003e2c],
+            "policy": "next original snapshot; equal edges coalesce; no ordering or scene expiry"}
+
+
 def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_trace=False,
-            start_edge_latch=False, input_before_intback=False):
+            start_edge_latch=False, input_before_intback=False, action_edge_latch=False):
+    if action_edge_latch and not start_edge_latch:
+        raise ValueError("Action edge retention requires the START edge profile")
     if len(epr) != 1048576 or sha(epr) != EPR_SHA256:
         raise ValueError("Refusing an unverified or variant program chip")
     refs = collections.defaultdict(list)
@@ -371,9 +410,12 @@ def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_tra
                         "snapshot_callers": [0x0600418e, 0x060041c8],
                         "replayed_original_pops": [11, 12, 13, 14],
                         "preserved_next_function_entry": 0x060044f0,
-                        "pending_report_offset": 68, "pending_valid_mask": 0x30,
+                        "pending_report_offset": 68, "pending_valid_mask": 0x0f000f00 if action_edge_latch else 0x30,
                         "game_start_mask": 0x08000800,
-                        "delivery_policy": "replace only START bits from retained native presses; acknowledge atomically"})
+                        "action_edge_latch_enabled": action_edge_latch,
+                        "game_action_mask": 0x0f000f00 if action_edge_latch else None,
+                        "delivery_policy": ("replace only A/B/C/START bits from retained native presses; acknowledge atomically; equal edges coalesce; no ordering or scene expiry"
+                                            if action_edge_latch else "replace only START bits from retained native presses; acknowledge atomically")})
     if input_before_intback:
         if not native_input:
             raise ValueError("Input-before-INTBACK requires the native610 service")
@@ -444,6 +486,7 @@ def main():
     ap.add_argument("--rtc-io-rebase", action="store_true")
     ap.add_argument("--compact-diagnostics", action="store_true")
     ap.add_argument("--start-edge-latch", action="store_true")
+    ap.add_argument("--action-edge-latch", action="store_true")
     ap.add_argument("--timing-begin", action="store_true")
     ap.add_argument("--timing-full", action="store_true")
     ap.add_argument("--transient-boot", action="store_true")
@@ -451,6 +494,8 @@ def main():
     args = ap.parse_args()
     if args.timing_full and args.timing_begin:
         ap.error("--timing-full and --timing-begin are mutually exclusive")
+    if args.action_edge_latch and not args.start_edge_latch:
+        ap.error("--action-edge-latch requires --start-edge-latch")
     epr = args.epr.read_bytes()
     symbols = elf_symbols(HERE / "build/kernel.elf")
     expected_report_bytes = 208 if args.compact_diagnostics else 328
@@ -487,8 +532,10 @@ def main():
     if args.input_before_intback and not args.native_input:
         raise ValueError("Input-before-INTBACK requires native input")
     program, patches = prepare(epr, symbols, args.game_adapters, args.native_input,
-                               args.rtc_guard_trace, args.start_edge_latch, args.input_before_intback)
+                               args.rtc_guard_trace, args.start_edge_latch, args.input_before_intback,
+                               args.action_edge_latch)
     kernel = (HERE / "build/kernel.bin").read_bytes()
+    edge_profile = verify_edge_profile(symbols, kernel, args.start_edge_latch, args.action_edge_latch)
     transfer = (HERE / "build/transition.bin").read_bytes()
     boot_layout = verify_boot_layout(HERE / "build/kernel.elf", symbols, kernel, transfer, args.transient_boot)
     trap_layout, trap_stubs = trap_inventory(symbols, kernel)
@@ -563,6 +610,8 @@ def main():
         "rtc_guard_trace_extra_patches": 1 if args.rtc_guard_trace else 0,
         "rtc_io_rebase_enabled": args.rtc_io_rebase,
         "start_edge_latch_enabled": args.start_edge_latch,
+        "action_edge_latch_enabled": args.action_edge_latch,
+        "edge_profile": edge_profile,
         "timing_begin_enabled": args.timing_begin,
         "timing_full_enabled": args.timing_full,
         "transient_boot_enabled": args.transient_boot,
@@ -582,10 +631,11 @@ def main():
         "timing_full_backup_error_address": symbols["_twc_native_backup_state"]["address"] + 548 if args.timing_full else None,
         "timing_record_start_enabled": False,
         "start_edge_extra_patches": 1 if args.start_edge_latch else 0,
-        "pending_start_report_offset": 68 if args.start_edge_latch else None,
+        "pending_start_report_offset": 68 if args.start_edge_latch and not args.action_edge_latch else None,
+        "pending_action_report_offset": 68 if args.action_edge_latch else None,
         "compact_diagnostics": args.compact_diagnostics,
         "leaf_call_counters_enabled": not args.compact_diagnostics,
-        "report_version": 4 if args.start_edge_latch else (3 if args.compact_diagnostics else 2),
+        "report_version": 5 if args.action_edge_latch else (4 if args.start_edge_latch else (3 if args.compact_diagnostics else 2)),
         "report_bytes": expected_report_bytes,
         "file_log_records": 1 if args.compact_diagnostics else 4,
         "game_adapter_extra_patches": 5 if args.game_adapters else 0,

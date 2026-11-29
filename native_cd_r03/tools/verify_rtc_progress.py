@@ -15,7 +15,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "cd_environment"))
+sys.path.insert(0, str(ROOT / "native_cd_r03"))
 from read_state_memory import load_state, memory_bytes
+from report_profile import validate_report_profile
 from verify_rtc_trace import EPR_SHA256, original_rejects, rtc_trap_target
 
 
@@ -53,6 +55,7 @@ def main():
                                        symbols[symbol]["address"] - 0x06000000))
 
     report = generic["report"]
+    profile = validate_report_profile(report, manifest)
     frame = words("_twc_native_frame_state", 12)
     inputs = words("_twc_native_input_state", 22)
     adapters = words("_twc_game_adapter_report", 13)
@@ -77,8 +80,9 @@ def main():
           report["phase"] in (4, 5) and report["error"] == 0
           and report["trap_slot"] == 0)
     check("versioned rebase counter records qualified updates",
-          report["version"] in (3, 4) and report["bytes"] == 208
-          and 0 < report["trap_r0"] <= report["completed_reads"], report["trap_r0"])
+          report["version"] in (3, 4, 5) and report["bytes"] == 208
+          and 0 < profile["observations"].get("rtc_rebases", 0) <= report["completed_reads"],
+          profile["observations"].get("rtc_rebases"))
     check("initial resource workload completed",
           report["completed_reads"] >= a.minimum_reads, report["completed_reads"])
     check("native input and interrupt frame state records activity without errors",
@@ -105,7 +109,7 @@ def main():
           f"{generic['machine'].get('PC', 0):08x}")
     result = dict(schema=1, passed=all(x["passed"] for x in checks), checks=checks,
                   state_sha256=sha(stored), kernel_sha256=manifest["kernel_sha256"],
-                  rebase_count=report["trap_r0"] if report["phase"] != 255 else None,
+                  rebase_count=profile["observations"].get("rtc_rebases"), report_profile=profile,
                   completed_reads=report["completed_reads"], report=report,
                   task=[f"{x:08x}" for x in task],
                   saved_frame=[f"{x:08x}" for x in saved],

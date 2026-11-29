@@ -1,5 +1,12 @@
 # Validación del repositorio de recuperación
 
+## Perfil actual v5
+
+El contrato de acciones pasa 7.155 aserciones/268 casos y falla contra el componente START anterior. Los perfiles de build pasan 13 pruebas y los lectores v1–v5 otras 12, con rechazo de mezclas y terminales. La revisión del enlace real pasa 25 condiciones y el gate del objeto otras diez. La opción desactivada conserva los tres payloads v4 exactos.
+
+En ejecución real, un arranque fresco v5 acepta un inicio P1. Las cadenas A/B/C durante CD pasan 30 comprobaciones cada una; tres usos deliberadamente incorrectos del verificador se rechazan. El juego alcanza Japón–Corea. Los detalles y límites están en [RETENCION_ACCIONES.md](RETENCION_ACCIONES.md); los bloques siguientes conservan sus perfiles históricos.
+
+
 Se preparó un árbol de fuentes y evidencia textual conservando la estructura relativa del trabajo original. La revisión independiente comprobó 23 dependencias críticas del build y que 147 archivos de código/build del SDK instalado coincidían con el ZIP suministrado: no existe un parche oculto del SDK necesario para compilar.
 
 El comando `tools/prepare_local.py --verify-only` se ejecutó con los archivos reales. Se verificaron los cinco chips World Cup, el SDK, el AppImage, la BIOS Saturn y las dos BIOS ST-V opcionales de auditoría. La entrada anterior truncada fue rechazada. También se comprobó la ejecución desde otro directorio.
