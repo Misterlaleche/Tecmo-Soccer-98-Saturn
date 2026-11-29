@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "scope": "Focused read-only review of capture/verification evidence labeling; no emulator run or source modification by reviewer.",
+  "reviewed_sha256": {
+    "tools/capture_resume.py": "5cd6f898183de1816fad7ef308481536e95ef8b1392aa8b05b3a7254782455a4",
+    "tools/verify_rtc_progress.py": "be7b9d9cc91a3444c050efe6f315caed78434d832c2921ea6fca5797ceab3b49",
+    "tools/inspect_original.py": "a465c02f0197fb96e67f8410d357845072d414d8590ffeac3a7e6c495d619f42",
+    "boot_analysis/input_injection/sdl_event_inject.c": "47981270680c1b58ad68190a882ee23bf0ef4b5da8eb8c940d391086317252d0",
+    "boot_analysis/input_injection/sdl2_event_abi.h": "a25c8f4fc3e66a22aad1cb90ff72735ba3843881de98893165942c37a28a7641"
+  },
+  "findings": [
+    {
+      "tool": "capture_resume.py",
+      "finding": "Initial version accepted a capture despite missing/failed/incomplete event injection or changed injector inputs.",
+      "status": "Corrected by owner during review. validate_injection now checks started count, exact scheduled events, successful queue pushes, complete releases and unchanged inputs; final success depends on validation."
+    },
+    {
+      "tool": "capture_resume.py",
+      "finding": "The source-state copy is hash-verified, but the tool labels actual resumed execution without verifying that the emulator loaded the copied state. A rejected save followed by fresh boot may still produce a successful video.",
+      "status": "Resolved by owner. Actual source/result kernel and report identity, retained completed reads, frame-counter continuity and a bounded fresh-boot exclusion now gate resume_verified and successful exit. Actual run09_video has strict counter progress and passed both independent verifiers.",
+      "resolution_scope": "This conclusion applies to actual mature active checkpoint run09_video. A narrow unchanged-output-copy case in the non-strict frame gate was separately reported for tightening."
+    },
+    {
+      "tool": "verify_rtc_progress.py",
+      "finding": "No concrete false-success identity/ABI issue found in the bounded current checks. Independent resident verification runs first and the state hash is checked again; EPR, original guard and rebase build/report are gated.",
+      "status": "Review passed for snapshot scope."
+    },
+    {
+      "tool": "verify_rtc_progress.py",
+      "finding": "Fixed suspended-frame and immediately acceptable RTC checks may fail while the guard is executing or while a compensatable CD operation is still in flight.",
+      "status": "Conservative/inconclusive capture possibility; not by itself proof that adaptation failed."
+    },
+    {
+      "tool": "verify_rtc_progress.py",
+      "finding": "A single positive frame/clock counter establishes prior activity, not continued liveness or response to injected input.",
+      "status": "Keep claims to a nonterminal intact snapshot and completed read/rebase counts. Use source-to-result counter deltas for input/gameplay progress."
+    },
+    {
+      "tool": "sdl_event_inject.c",
+      "finding": "No concrete bounds or queue-submission blocker found for declared main-SDL-thread use. Several overdue events may be queued in one frame after a delay.",
+      "status": "Complete SDL log proves submission, not game consumption; native credit/start/input state must independently establish the game response."
+    }
+  ],
+  "focused_receipt_validation": {
+    "passed": true,
+    "cases": [
+      {
+        "case": "actual supplied SDL host queue log",
+        "expected_validated": true
+      },
+      {
+        "case": "script_complete omitted",
+        "expected_validated": false
+      },
+      {
+        "case": "injector_error appended",
+        "expected_validated": false
+      },
+      {
+        "case": "injector or schedule changed",
+        "expected_validated": false
+      }
+    ],
+    "scope": "Four calls to owner validate_injection using the already captured host probe receipt; no injected game execution."
+  },
+  "reviewer_mutations": "Only this report; temporary receipt-test directory removed automatically.",
+  "review_history": [
+    {
+      "tool": "tools/capture_resume.py",
+      "previous_sha256": "5cd6f898183de1816fad7ef308481536e95ef8b1392aa8b05b3a7254782455a4",
+      "updated_sha256": "5cd6f898183de1816fad7ef308481536e95ef8b1392aa8b05b3a7254782455a4",
+      "change": "Owner added actual source/result state continuity checks and explicit resume_requested/resume_verified classification."
+    }
+  ],
+  "actual_resumed_capture_review": {
+    "capture": "original_boot/evidence/run09_video",
+    "receipt_sha256": "6adf5184b22db47a3718a253168eed5c218ab599829f6a203e9c5c6789ee1b72",
+    "resume_continuity": {
+      "verified": true,
+      "checks": {
+        "same_initialized_kernel_in_both_states": true,
+        "same_resident_report_identity": true,
+        "retained_completed_read_baseline": true,
+        "native_frames_preserved_or_advanced": true,
+        "source_frame_count_exceeds_short_fresh_boot": true
+      },
+      "source_native_frames": 5436,
+      "final_native_frames": 5540,
+      "source_completed_reads": 38,
+      "final_completed_reads": 39,
+      "recorded_video_frames": 104,
+      "scope": "Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound"
+    },
+    "same_verified_state_sha256": "80c1fffcacdb3011d564c9be27bbd70779faf8706e23cb19944bf9816d2e54bd",
+    "generic_checks_passed": 13,
+    "rtc_progress_checks_passed": 13,
+    "review_scope": "Read actual receipt and both verification results; reviewer did not rerun emulator."
+  },
+  "followup_tightening": {
+    "finding": "A non-strict final frame >= source frame gate can accept the untouched copied source autosave if the emulator failed to write a final autosave.",
+    "requested_change": "For these active checkpoints, require final_native_frames > source_native_frames; optional distinct state digest is additional evidence.",
+    "actual_capture_affected": false,
+    "status": "Reported to owner during the follow-up read."
+  },
+  "owner_followup_untouched_copy": {
+    "resolved": true,
+    "tool_sha256": "b666e17fa245885e01798c1e8d2c0a3a6160e784ce588c4ffc564748e1c9904e",
+    "change": "Require distinct state contents; require strict frame advancement for active source checkpoints; terminal sources may retain native count but must produce a different state.",
+    "actual_captures_reverified": [
+      "run09_video",
+      "run09_controls"
+    ],
+    "unchanged_copy_negative_rejected": true
+  }
+}

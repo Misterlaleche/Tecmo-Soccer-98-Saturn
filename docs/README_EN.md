@@ -2,11 +2,11 @@
 
 This is an in-progress native Sega Saturn port targeting CD loading and CD drive replacements such as MODE. It runs original SH-2 game code and replaces verified cartridge and arcade dependencies with bounded native services.
 
-**There is no playable match yet.** The consolidated original-engine run05 completes reset, native input and backup initialization, then loads the logo/title resources through original game call sites. Its 50-second capture ends during a later audio-file read without a recorded error. Captures use Mednafen with a retail Saturn BIOS and no expansion cartridge. Physical Saturn/MODE testing remains outstanding.
+**There is no playable match yet.** The checked RTC adaptation now passes a 110-second original-engine run: 38 completed resource loads, 33 qualified rebases, intact resident code and no recorded error or service trap. The original continuity predicate remains present. A previously captured rejected branch proved the whole-RAM erase decision before its slave callback was submitted.
 
-The independent graphics project has displayed the original logo and title through original SH-2 texture and palette importers. The original-engine launcher is a separate experiment; its current progress is established from captured machine state, not from that graphics screenshot.
+A resumed SDL controller test records one real coin release and one available credit in native and published state. START events reached SDL, but the original game has not accepted a start transaction in that capture; it was still loading. Brief video and state-only continuations are explicitly distinguished from fresh boots and verify source-state continuity. Captures use Mednafen with a retail Saturn BIOS and no expansion cartridge. Physical Saturn/MODE testing and audible sound remain outstanding.
 
-The later 100-second run06 wipes work RAM and ends outside the expected game code. A subsequent 70-second capture, run07, confirms 17 completed resource loads and intact resident code. Its original RTC guard has saved BCD seconds `31` while the current value is `54`, a pending failing continuity condition that schedules the original whole-RAM erase routine. Adapting that assumption to blocking CD loads is the next task; no correction has been claimed or tested. Both the successful intermediate progress and the later failure are preserved with a reproducible diagnosis.
+The independent graphics project previously displayed the original logo/title with original texture and palette importers. Separately, the original-engine diagnostic stop displayed “S. AMERICA” and “CREDIT 0”; a later verified resumed capture displays the original trophy/Paris intro, “PRESS START BUTTON” and “CREDIT 1”. Intermediate black frames match the source script’s fade-out/loading sequence; VDP2 display remains enabled. These are separate, bounded results.
 
 ## Reproducibility
 
@@ -24,6 +24,6 @@ Current source directories mirror the original workspace so existing relative bu
 
 ## Current engineering focus
 
-Complete the original startup path with the bounded backup services, then follow each observed dependency into the original resource loading, sound driver and main loop. Preserve retail BIOS functionality, the original program layout, the private ST-V state window, exact call conventions and memory bounds. Keep static analysis, host tests, successful linking and actual native execution as separate levels of evidence.
+Finish the observed asset-loading path, obtain an accepted original START transaction with the retained credit, and follow the engine into team selection and a controllable match. Preserve retail BIOS functionality, the original program layout, the private ST-V state window, exact call conventions and memory bounds. Keep static analysis, host tests, successful linking and actual native execution as separate levels of evidence.
 
 Read [current status](ESTADO.md), [memory architecture](ARQUITECTURA.md), and [third-party provenance](../THIRD_PARTY.md) before changing the resident bridge.

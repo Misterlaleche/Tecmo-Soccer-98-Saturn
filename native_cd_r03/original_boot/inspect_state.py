@@ -28,12 +28,14 @@ def main():
     base = symbols["_twc_kernel_report"]["address"] - 0x06000000
     report_bytes = int.from_bytes(high[base + 8:base + 12], "big")
     report_version = int.from_bytes(high[base + 4:base + 8], "big")
-    versions = {1: (808, 16), 2: (328, 4)}
+    versions = {1: (808, 16), 2: (328, 4), 3: (208, 1)}
     if report_version not in versions or report_bytes != versions[report_version][0]:
         raise ValueError("Unsupported resident report version/length")
     raw = high[base:base + report_bytes]
     report = {f["name"]: int.from_bytes(raw[f["offset"]:f["offset"] + 4], "big")
               for f in schema["fields"]}
+    if report_version == 3 and report["phase"] != 255:
+        report["rtc_rebases"] = report["trap_r0"]
     records = []
     for i in range(versions[report_version][1]):
         p = schema["files"]["offset"] + i * schema["files"]["stride"]
@@ -57,7 +59,8 @@ def main():
               "manifest": str(a.manifest.resolve()),
               "manifest_sha256": hashlib.sha256(a.manifest.read_bytes()).hexdigest(),
               "report_address": f"0x{base + 0x06000000:08x}",
-              "report": report, "leaf_call_counts": words("_twc_stv_call_counts"),
+              "report": report,
+              "leaf_call_counts": words("_twc_stv_call_counts") if "_twc_stv_call_counts" in symbols else None,
               "cd_status_u32": words("_twc_cd_status"),
               "loader_report_u32": list(struct.unpack(">64I", low[0xfe000:0xfe100])),
               "master_cpu_saved_u32": cpu,

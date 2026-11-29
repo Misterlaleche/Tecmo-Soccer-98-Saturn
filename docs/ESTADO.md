@@ -2,11 +2,15 @@
 
 ## Punto actual
 
-El último estado válido consolidado es `original_boot/run07`, de 70 segundos: el motor SH-2 original supera reset, entrada y respaldo y completa 17 lecturas. En la captura previa de 50 segundos ya había procesado las solicitudes originales de `TECMO.DAT` y `TITLE_W.BIN`; a los 70 segundos ha cargado también recursos del estadio, con el kernel intacto y sin error registrado.
+La adaptación del reloj ya se ha ejecutado: `original_boot/run09`, un arranque de 110 segundos, termina con el motor original activo, **38 lecturas completas, 33 ajustes de la observación RTC, kernel intacto y cero errores registrados**. El verificador residente pasa 13 comprobaciones y el específico de continuidad otras 13. Una continuación neutral de dos segundos conserva el mismo estado y avanza 104 frames y una lectura adicional.
 
-**Bloqueo actual: la ruta original de una comprobación del reloj puede programar el borrado de ambas RAM.** La captura intacta de 70 segundos conserva en la tarea los segundos BCD `0x31`, frente a `0x54` en el reloj actual: la condición original de continuidad no permite ese salto y seleccionaría el borrado si persiste al reanudarse. La captura de 100 segundos (`run06`), obtenida en otro arranque de la misma imagen, muestra la RAM sobrescrita y los registros DMA coherentes con esa rutina. La relación con las esperas bloqueantes de CD es una hipótesis fuerte, pendiente de aislar con una traza antes de la comparación; todavía no se ha parcheado ni se ha ejecutado una corrección.
+La captura `run09_controls` envía L y START como eventos normales de teclado SDL que Mednafen transforma en mando Saturn. La pulsación y liberación de L añade **una moneda procesada, un crédito concedido y un crédito disponible**; la publicación privada del crédito coincide y ambos mandos terminan neutros. Los eventos de pulsación y liberación de START llegaron a SDL, pero **no hay todavía una transacción de inicio aceptada**. En esa captura el motor sigue en una lectura de CD; las pulsaciones no prueban un fallo del servicio START. Las continuaciones conservan ese crédito y alcanzan 72 lecturas y 67 ajustes RTC (`run12`).
 
-**Todavía no se ha verificado un partido jugable, la respuesta a botones durante el juego, el audio audible o el funcionamiento en Saturn/MODE físico.** La carga de los archivos de título en el motor original ya está demostrada; la presentación visual de ese motor debe comprobarse por separado.
+El fallo anterior quedó aislado en `run08`: la guarda original seleccionó el callback que borra ambas RAM con segundos guardados `45` y actuales `22`, después de 24 lecturas. La traza se detuvo antes de enviarlo al esclavo y conservó el kernel. El código inspeccionado demuestra que el lector de CD es síncrono y no reanuda el planificador cooperativo, mientras las interrupciones sí pueden actualizar el reloj.
+
+La compensación comprueba la tarea/continuación conocida y la validez de los segundos antes de cargar. Solo una operación completada puede actualizar el R13 guardado, después de volver a comprobar la identidad y que ese R13 no cambió. Un rechazo previo, datos BCD inválidos, fallo de lectura o contexto cambiado no se perdonan. La regla no verifica el tiempo transcurrido con un segundo reloj: un cambio válido del RTC durante la propia carga puede quedar absorbido por esta política explícita.
+
+**Todavía no se ha verificado un partido jugable, un START aceptado, el audio audible o Saturn/MODE físico.** La captura verificada `run12_start` muestra la escena original del trofeo/París con «PRESS START BUTTON» y «CREDIT 1». Los períodos negros intermedios corresponden a un fundido del guion de escenas, comprobado por sus opcodes y registros de color; la pantalla VDP2 sigue activada. Los vídeos son capturas del emulador y no imágenes reconstruidas.
 
 ## Evidencia acumulada
 
@@ -23,6 +27,14 @@ El último estado válido consolidado es `original_boot/run07`, de 70 segundos: 
 | `original_boot/run05` | Siete lecturas completas; logo y título solicitados por el motor original; siguiente audio en carga | 13 comprobaciones |
 | `original_boot/run06` | Fallo: memoria del kernel/informe sobrescrita, PC fuera del programa | `raw_observed.json`; no pasa como ejecución correcta |
 | `original_boot/run07` | 70 s: 17 lecturas completas, kernel intacto; condición RTC de borrado pendiente | 13 comprobaciones; diagnóstico de tarea/reloj separado |
+| `original_boot/run08` | 100 s: 24 lecturas; traza de rechazo antes del borrado, segundos `45`→`22` | 15 del residente y 14 de la traza |
+| `original_boot/run09` | 110 s: 38 lecturas, 33 ajustes RTC, sin trampa/error, kernel intacto | 13 del residente y 13 de progreso |
+| `run09_video` | Continuación neutral: 104 frames, 38→39 lecturas | Continuidad del estado y 13+13 comprobaciones |
+| `run09_controls` | Cuatro eventos SDL; moneda y crédito 0→1; START aún no aceptado | 13 del control; 13+13 residente/RTC |
+| `original_boot/run10` | Continuación de 20 s: 50 lecturas; crédito conservado | 13+13 comprobaciones |
+| `original_boot/run11` | Continuación de 40 s: 69 lecturas y 64 ajustes RTC | 13+13 comprobaciones |
+| `original_boot/run12` | Continuación de 4 s: 72 lecturas y 67 ajustes RTC | 13+13 comprobaciones |
+| `run12_start` | Vídeo breve verificado: trofeo, PRESS START BUTTON y CREDIT 1; inicio aún no consumido | 13+13 comprobaciones y recibo SDL completo |
 
 Las verificaciones de `original_boot` están en `native_cd_r03/original_boot/evidence/runNN/independent_validation.json`. `observed.json` conserva los campos decodificados y `run.json` la identidad del disco/BIOS/estado y los argumentos del emulador. Un verificador aprobado acredita su alcance concreto; no convierte una captura parcial en juego completo.
 
@@ -31,12 +43,14 @@ Las verificaciones de `original_boot` están en `native_cd_r03/original_boot/evi
 ```sh
 python3 native_cd_r03/original_boot/build_original.py \
   --retail-handoff --game-adapters --native-input --native-backup \
-  --region-word 0x4000
+  --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase
 ```
 
-Se usa el perfil explícito USA ST-V (`0x4000`, límite de 24 créditos), un slot 0 nuevo, mandos digitales y respaldo volátil. La región de ejecución del emulador se fija aparte. Los botones de host/mandos aún no se han inyectado para probar monedas, START y movimiento real en el motor.
+Se usa el perfil explícito USA ST-V (`0x4000`, límite de 24 créditos), un slot 0 nuevo, mandos digitales y respaldo volátil. La región de ejecución del emulador se fija aparte. La inyección por SDL ya demuestra una moneda y su crédito en el estado nativo. START aceptado y movimiento en el juego siguen pendientes.
 
-El mapa enlazado de esta configuración termina en `0x06003cdc`, a **36 bytes** del límite `0x06003d00`. Hubo un enlace rechazado al exceder el límite por 52 bytes; compartir la ruta de error de los wrappers y retirar contadores opcionales recuperó el espacio. No se movieron las fronteras de BIOS, programa ni ventana privada.
+El mapa de esta configuración termina en `0x06003ce8`, a **24 bytes** del límite `0x06003d00`. El helper RTC ocupa 336 bytes de código y cero BSS. Para integrarlo se eliminaron contadores opcionales de llamadas y se redujo el anillo de archivos de cuatro a un registro, manteniendo el FNV de cada lectura. No se movieron las fronteras de BIOS, programa ni ventana privada. El informe es versión 3, 208 bytes: el campo `trap_r0` cuenta ajustes RTC solo mientras no sea terminal; una trampa lo reemplaza por el registro capturado.
+
+El adaptador de tablas CAPA/ACCT tiene una ruta directa distinta. CAPA inicial ocurre antes de la primera muestra de la guarda. ACCT (224 KiB) sigue sin envolver; se completó en `run09` sin provocar un rechazo, pero eso no demuestra que todos sus futuros tiempos de carga queden cubiertos. La cobertura está documentada en `boot_analysis/rtc_guard/cd_boundary_coverage.json`.
 
 Los servicios opcionales de tiempo `0x688` están implementados y comprobados en host, pero todavía no están enlazados. Si se alcanza ese servicio, habrá que resolver su coste residente antes de integrarlo. El reloj compartido es `frame.clock_counter`; no crear un segundo reloj.
 
@@ -55,12 +69,13 @@ Los cuatro últimos registros del informe residente forman un anillo; un registr
 
 ## Siguiente trabajo
 
-1. Registrar la comparación RTC justo antes del rechazo y correlacionarla con entrada/salida de lecturas CD y envío del callback al esclavo. Con esa causa aislada, adaptar de forma acotada la continuidad del reloj a las lecturas bloqueantes, conservando la detección de estados inválidos.
-2. Confirmar visualmente el título/bucle original y probar moneda/START y mandos con entradas reales.
-3. Atender los servicios o accesos arcade que aparezcan, usando los contratos documentados y el presupuesto residente.
-4. Llegar a selección de equipos, inicio de partido y juego controlable; verificar los recursos adicionales, sonido y memoria durante ese recorrido.
-5. Probar el BIN/CUE en Saturn con MODE/CD y registrar el hardware/configuración usados.
-6. Diseñar la persistencia de puntuaciones/configuración cuando el flujo normal esté validado.
+1. Dejar concluir las cargas actuales y probar START con el crédito ya registrado; contrastar el estado del servicio original, la selección de equipos y la imagen.
+2. Llegar al inicio de partido y probar movimiento/acciones; atender el siguiente servicio o acceso arcade que realmente aparezca.
+3. Confirmar sonido, memoria y nuevas cargas durante ese recorrido. Ampliar la frontera RTC de ACCT solo con evidencia que lo requiera.
+4. Probar el BIN/CUE en Saturn con MODE/CD y registrar hardware/configuración.
+5. Diseñar la persistencia de puntuaciones/configuración cuando el flujo normal esté validado.
+
+Los comandos de captura breve y continuación sin vídeo están documentados en `original_boot/README.md` y `boot_analysis/input_injection/README.md`. Cada continuación conserva y verifica el estado fuente; no equivale a un nuevo arranque.
 
 ## Reglas para no perder el punto
 
@@ -78,6 +93,10 @@ Registros capturados: PC `0x00000183`, SP `0x03542e44`, PR `0x0605edde`, GBR `0x
 
 El proceso `0x0d`, instalado desde `0x06005782`, ejecuta la guarda de segundos en `0x06036b78`. El callback `0x06036bd4` borra un MiB de LWRAM y otro de HWRAM mediante el helper DMA `0x06009bfe`. En run06, el DMA del esclavo termina con origen `0x06000000`, destino `0x06100000` y `CHCR=0x4a03`, coherente con la segunda operación. La reconstrucción, los checks de bytes fuente y el extractor reproducible están en `native_cd_r03/boot_analysis/rtc_guard/`.
 
-## Último estado íntegro: run07
+## Estado histórico íntegro: run07
 
 La captura de 70 segundos tiene cero diferencias en los 9.048 bytes inicializados del kernel, 3.033 ticks de entrada y 17 lecturas terminadas. Los registros finales incluyen `SORA0.DAT` (27.108 bytes), `TEXGK1.DAT` (30.044) y `TEXSTDM1.DAT` (52.000). La búsqueda/lectura siguiente de `STDM1.DAT` a `0x060bc000` está en curso. El lector y sus errores permanecen íntegros; la guarda RTC pendiente se analiza por separado y no queda cubierta por el resultado general del verificador de kernel.
+
+## Incidencia de captura conservada
+
+`run11_start` solicitó cinco segundos de vídeo y agotó el espacio al escribir el MOV. Se conservaron el log, el estado y un vídeo parcial recuperado de 3,9039 s, con hashes en `capture_failure_and_salvage.json`. No tiene el recibo automático completo `run.json` y no se clasifica como captura verificada. La imagen del trofeo se volvió a obtener en `run12_start`, una captura posterior completa, con continuidad y entradas verificadas.

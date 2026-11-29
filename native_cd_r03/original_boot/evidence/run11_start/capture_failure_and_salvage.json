@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "capture_completed": false,
+  "reason": "MOV writing exhausted local storage; automatic postprocessing failed before run.json was written. This salvaged video is a partial diagnostic, not a successful capture receipt.",
+  "partial_movie_sha256": "39c30857cf7f61281dc6fe126b7f8a4f9599921ccedf7513a663d751c7abecc5",
+  "partial_movie_bytes": 35389440,
+  "source_checkpoint": "run11",
+  "requested_wall_seconds": 5,
+  "input_schedule": "700 40 1\n3700 40 0\n",
+  "ffprobe_exit": 0,
+  "video_metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "cscd",
+        "width": 10560,
+        "height": 480,
+        "nb_frames": "234",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "3.903900"
+    }
+  },
+  "conversion": [
+    {
+      "output": "native_cd_r03/original_boot/evidence/run11_start/frame.png",
+      "exit_code": 0,
+      "diagnostics": ""
+    },
+    {
+      "output": "native_cd_r03/original_boot/evidence/run11_start/partial_capture.mp4",
+      "exit_code": 0,
+      "diagnostics": ""
+    }
+  ],
+  "frame.png": {
+    "bytes": 101550,
+    "sha256": "ca2d24f0a97774c2100beec47470aa78f481abcec7c6cda65282ddea64cc64f0"
+  },
+  "partial_capture.mp4": {
+    "bytes": 2813672,
+    "sha256": "ce7161ee236fadb7906012e6f4ba2d70aea93a2de2019f8d73c735fdb323ead6"
+  },
+  "autosaves": [
+    {
+      "name": "game.31f5203da569c07b3ea95ae65e52a08e.mca",
+      "bytes": 1692774,
+      "sha256": "98c7209e378ba73eb03b4ea0c1fe414ff3182409ac5aaefba6717575a2b59652"
+    }
+  ]
+}

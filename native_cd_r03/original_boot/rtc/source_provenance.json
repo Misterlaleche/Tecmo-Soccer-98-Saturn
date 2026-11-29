@@ -1,0 +1,58 @@
+{
+  "source": "user-supplied, hash-verified epr20819.24; no game bytes embedded here",
+  "file_bytes": 1048576,
+  "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "sha1": "f66cc955181720661a0334fe67fa5750ddf9758b",
+  "file_byte_order": "CPU big endian",
+  "runtime_pc_bias": "0x06000000",
+  "raw_ranges": {
+    "rtc_guard_entry_and_predicate": {
+      "start": 224120,
+      "end_exclusive": 224212,
+      "sha256": "97e79a49742531b4c324d3965dd01cbe9ae9d6c6aabc41b387cb562ba049dde0"
+    },
+    "cooperative_scheduler": {
+      "start": 21472,
+      "end_exclusive": 21570,
+      "sha256": "16c7013eb75fac3c075c0f97fed7629a1abc131591403d80f069776b9dfba4f2"
+    },
+    "coroutine_resume_and_yield": {
+      "start": 22016,
+      "end_exclusive": 22148,
+      "sha256": "a12bdc3ff385a5c9d1f666dec716e897ec17d2e14a8b0a8c1c637a4748847a31"
+    },
+    "guard_stack_top_and_lower_bound": {
+      "start": 413688,
+      "end_exclusive": 413696,
+      "sha256": "14aaed26af90b0814984602e13a8ce8ec758752cc2cc81f2a9133df050e74d2a"
+    },
+    "smpc_rtc_status_copy": {
+      "start": 403644,
+      "end_exclusive": 403670,
+      "sha256": "9dc75639df1d81c49c14e7e91e11ac9822fcc5a48a092e733a1cf528a9927bd8"
+    }
+  },
+  "fixed_addresses": {
+    "tcb": "0x06078108",
+    "expected_status": "0x0080",
+    "expected_saved_sp": "0x060c4be0",
+    "expected_entry": "0x06036b78",
+    "expected_stack_lower_bound": "0x060c4800",
+    "saved_pr": "0x06036b9a",
+    "saved_r14": "0x0607651c",
+    "saved_r13_write_address": "0x060c4be8",
+    "rtc_pointer_value": "0x0605e15c",
+    "rtc_seconds": "0x0605e162"
+  },
+  "source_path_argument": "../rtc_guard/CAUSAL_REVIEW.md",
+  "prior_actual_trace": {
+    "run": "original_boot/evidence/run08",
+    "previous_bcd": "0x45",
+    "capture_seconds_bcd": "0x22",
+    "compared_current_tens": "0x20",
+    "call_pc": "0x06036bcc",
+    "return_pc": "0x06036bd0",
+    "state_sha256": "6b462ba71d416d11837919815739d53f14a1fc2704f9b14def723760ba0b52ea",
+    "limits": "The rejected guard branch was observed; per-read elapsed time was not recorded by run08."
+  }
+}

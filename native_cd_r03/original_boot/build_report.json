@@ -6,6 +6,9 @@
   "native_input_enabled": true,
   "native_input_region_word": 16384,
   "native_backup_enabled": true,
+  "rtc_guard_trace_enabled": true,
+  "rtc_io_rebase_enabled": true,
+  "compact_diagnostics": true,
   "commands": [
     [
       "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
@@ -34,6 +37,8 @@
       "-DTWC_ENABLE_NATIVE_INPUT=1",
       "-DTWC_NATIVE_REGION_WORD=16384u",
       "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
       "-c",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/kernel.c",
       "-o",
@@ -66,6 +71,8 @@
       "-DTWC_ENABLE_NATIVE_INPUT=1",
       "-DTWC_NATIVE_REGION_WORD=16384u",
       "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
       "-c",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/backend/twc_cd_reader.c",
       "-o",
@@ -98,6 +105,8 @@
       "-DTWC_ENABLE_NATIVE_INPUT=1",
       "-DTWC_NATIVE_REGION_WORD=16384u",
       "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
       "-c",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/backend/twc_cd_hw.c",
       "-o",
@@ -130,6 +139,8 @@
       "-DTWC_ENABLE_NATIVE_INPUT=1",
       "-DTWC_NATIVE_REGION_WORD=16384u",
       "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
       "-c",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/handoff/twc_retail_handoff.c",
       "-o",
@@ -162,6 +173,8 @@
       "-DTWC_ENABLE_NATIVE_INPUT=1",
       "-DTWC_NATIVE_REGION_WORD=16384u",
       "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
       "-c",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/services/twc_stv_leaves.s",
       "-o",
@@ -194,6 +207,8 @@
       "-DTWC_ENABLE_NATIVE_INPUT=1",
       "-DTWC_NATIVE_REGION_WORD=16384u",
       "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
       "-c",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/services/twc_stv_config.s",
       "-o",
@@ -226,6 +241,8 @@
       "-DTWC_ENABLE_NATIVE_INPUT=1",
       "-DTWC_NATIVE_REGION_WORD=16384u",
       "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
       "-c",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/trap_stubs.s",
       "-o",
@@ -258,6 +275,8 @@
       "-DTWC_ENABLE_NATIVE_INPUT=1",
       "-DTWC_NATIVE_REGION_WORD=16384u",
       "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
       "-c",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/adapters/twc_game_adapters.c",
       "-o",
@@ -290,6 +309,8 @@
       "-DTWC_ENABLE_NATIVE_INPUT=1",
       "-DTWC_NATIVE_REGION_WORD=16384u",
       "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
       "-c",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/adapters/twc_sound_port.s",
       "-o",
@@ -322,6 +343,8 @@
       "-DTWC_ENABLE_NATIVE_INPUT=1",
       "-DTWC_NATIVE_REGION_WORD=16384u",
       "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
       "-c",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input/twc_native_input.c",
       "-o",
@@ -354,6 +377,8 @@
       "-DTWC_ENABLE_NATIVE_INPUT=1",
       "-DTWC_NATIVE_REGION_WORD=16384u",
       "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
       "-c",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input/twc_stv_bridge.c",
       "-o",
@@ -386,6 +411,8 @@
       "-DTWC_ENABLE_NATIVE_INPUT=1",
       "-DTWC_NATIVE_REGION_WORD=16384u",
       "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
       "-c",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input/twc_pad.c",
       "-o",
@@ -418,6 +445,8 @@
       "-DTWC_ENABLE_NATIVE_INPUT=1",
       "-DTWC_NATIVE_REGION_WORD=16384u",
       "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
       "-c",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input/twc_pad_hw.c",
       "-o",
@@ -450,6 +479,8 @@
       "-DTWC_ENABLE_NATIVE_INPUT=1",
       "-DTWC_NATIVE_REGION_WORD=16384u",
       "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
       "-c",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input/twc_pad_cpu.s",
       "-o",
@@ -482,6 +513,8 @@
       "-DTWC_ENABLE_NATIVE_INPUT=1",
       "-DTWC_NATIVE_REGION_WORD=16384u",
       "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
       "-c",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input/twc_stv_clock.c",
       "-o",
@@ -514,10 +547,46 @@
       "-DTWC_ENABLE_NATIVE_INPUT=1",
       "-DTWC_NATIVE_REGION_WORD=16384u",
       "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
       "-c",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/backup/twc_native_backup.c",
       "-o",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backup_twc_native_backup.o"
+    ],
+    [
+      "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+      "-m2",
+      "-mb",
+      "-Os",
+      "-std=gnu99",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-common",
+      "-fno-pic",
+      "-fno-tree-loop-distribute-patterns",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Werror=incompatible-pointer-types",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/backend",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/adapters",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input",
+      "-DTWC_ENABLE_RETAIL_HANDOFF=1",
+      "-DTWC_ENABLE_CONFIG634=1",
+      "-DTWC_ENABLE_NATIVE_INPUT=1",
+      "-DTWC_NATIVE_REGION_WORD=16384u",
+      "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
+      "-c",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/rtc/twc_rtc_guard.c",
+      "-o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/rtc_twc_rtc_guard.o"
     ],
     [
       "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
@@ -543,6 +612,7 @@
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/input_twc_pad_cpu.o",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/input_twc_stv_clock.o",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backup_twc_native_backup.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/rtc_twc_rtc_guard.o",
       "-o",
       "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/kernel.elf"
     ],
@@ -585,7 +655,8 @@
       "--epr",
       "/workspace/scratch/9ccfcf27ee46/intake_r02/recovered/epr20819.24",
       "--game-adapters",
-      "--native-input"
+      "--native-input",
+      "--rtc-guard-trace"
     ],
     [
       "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
@@ -604,13 +675,13 @@
   "artifacts": [
     {
       "name": "build/kernel.elf",
-      "bytes": 12836,
-      "sha256": "474b91078925634013ce34b74a992f0538c141c44657c1b2cb41fced835aa43b"
+      "bytes": 12952,
+      "sha256": "af4c0e37afb62ecaad78b178e0be11de030394968cce0afa268f0098eb362673"
     },
     {
       "name": "build/kernel.bin",
-      "bytes": 9048,
-      "sha256": "11369d053a94eba743f43aa912bfe45b0eb1e97b4baa5fc421c2c741e9b9127b"
+      "bytes": 9196,
+      "sha256": "ef36229a2578b464c06397bf67c476287793a4ed0b8d8178ff8c6985914e1282"
     },
     {
       "name": "build/transition.bin",
@@ -620,12 +691,12 @@
     {
       "name": "game.elf",
       "bytes": 45088,
-      "sha256": "925a4c010921e0d75019e2ce83d326f61630f5812094810a39679fa510edce09"
+      "sha256": "023f2c2be770d07bb241709008683a40cd8c310333998f6695466b2d6be06cd2"
     },
     {
       "name": "game.raw",
       "bytes": 34346,
-      "sha256": "f44c09c250f2a9c3ed7914b02239314d0ede672694e09c7a8aebfcbe4272eade"
+      "sha256": "bc9811781eedc2aa0a78dd4ddeb765bd8e25f5fea16350ae9faae3b3fcd96a58"
     },
     {
       "name": "game.ip.bin",
@@ -635,12 +706,12 @@
     {
       "name": "game.iso",
       "bytes": 16715776,
-      "sha256": "4843b8ee536faeb82ded905360d0ad45a9898982bc010ac625b5084ed45fff68"
+      "sha256": "ca39a8683578fad0d6e55056cdf016e2a4a3db94b35e9d38219d9962d939c164"
     },
     {
       "name": "game.bin",
       "bytes": 19197024,
-      "sha256": "2c4d5af306dd7cc3e97474944531c2d7d2cd2473df8ad6185f70fe2ff8fe62b0"
+      "sha256": "583541372f92c55d0bc1a1b3de4dcc0fe690b565f96c9c486ab7ce1556061ba6"
     },
     {
       "name": "game.cue",

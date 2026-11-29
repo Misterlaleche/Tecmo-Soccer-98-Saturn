@@ -1,0 +1,90 @@
+{
+  "capture_mode": "Actual Mednafen video resumed from a copied state; not a fresh boot",
+  "source_run": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run08",
+  "source_autosave_sha256": "6b462ba71d416d11837919815739d53f14a1fc2704f9b14def723760ba0b52ea",
+  "argv": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+    "-video.driver",
+    "softfb",
+    "-sound",
+    "0",
+    "-autosave",
+    "1",
+    "-ss.region_autodetect",
+    "0",
+    "-ss.region_default",
+    "na",
+    "-ss.bios_na_eu",
+    "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+    "-ss.cart",
+    "none",
+    "-qtrecord.vcodec",
+    "cscd",
+    "-qtrecord",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run08_video/capture.mov",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/snapshots/rtc_reject_trace/game.cue"
+  ],
+  "wall_seconds": 2.166,
+  "exit_code": 0,
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "input_images_before_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/snapshots/rtc_reject_trace/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "8de02b7e6ddbeb6c9cf8035d9faffe9dea273a2d5d89072e5f4acfacc475ee23"
+    }
+  ],
+  "input_images_after_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/snapshots/rtc_reject_trace/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "8de02b7e6ddbeb6c9cf8035d9faffe9dea273a2d5d89072e5f4acfacc475ee23"
+    }
+  ],
+  "original_autosave_unchanged": true,
+  "limitations": "Emulator only; sound disabled; no controller action injected",
+  "inputs_unchanged_during_run": true,
+  "source_movie": {
+    "bytes": 8274336,
+    "sha256": "5267ff3d778064d5de4e65fe9ba21410574fcaa2e589c05b6446c88841f3d6e5"
+  },
+  "video_metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "cscd",
+        "width": 10560,
+        "height": 480,
+        "nb_frames": "96",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "1.601500"
+    }
+  },
+  "frame": {
+    "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run08_video/frame.png",
+    "sha256": "ab2d6a1d7d502a4f0ab9042398b82539e902d1dc56939accb56b090a0d71da24"
+  },
+  "mp4": {
+    "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run08_video/capture.mp4",
+    "bytes": 19821,
+    "sha256": "76caa3b551c14fa05f141fbeb1d6151ccec328cdbd49209311c203896dfb362b"
+  },
+  "autosaves": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run08_video/emulator_state/mcs/game.c20b309b4d10f958ef7242affcd47ff5.mca",
+      "bytes": 1549401,
+      "sha256": "01352e4bf18e22cfaa06056125bac56d02e792bc9025c8caf9bfed2431ea01bd"
+    }
+  ]
+}

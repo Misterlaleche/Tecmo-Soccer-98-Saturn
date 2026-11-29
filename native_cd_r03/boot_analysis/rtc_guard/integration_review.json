@@ -1,0 +1,56 @@
+{
+  "schema": 1,
+  "scope": "Independent read-only source and emitted-SH2 review before native execution; does not claim adapted runtime success.",
+  "passed": true,
+  "checks": {
+    "audited_helper_source": true,
+    "audited_helper_header": true,
+    "compiled_begin_literal": true,
+    "compiled_begin_call": true,
+    "compiled_cookie_saved_r12": true,
+    "compiled_find_root_after_begin": true,
+    "compiled_end_literal": true,
+    "compiled_end_same_cookie_argument": true,
+    "compiled_end_success_argument": true,
+    "compiled_end_call": true,
+    "diagnostic_rejection_patch_retained": true,
+    "payload_patch_count_60": true,
+    "resident_end_below_private_window": true
+  },
+  "sha256": {
+    "kernel.c": "f5ad19c382f16a0964f35a1873728d30f2c893d579b283a0ef7e00113feaf580",
+    "kernel.h": "448f2863d49cdb3d2774ba2f48ee798da1bff8ab14b62c546be64e2ecb65f8b6",
+    "kernel.ld": "4eb396c14d294b80478f53b671c05f93179fcff9440654bedf5212bf445fdbd2",
+    "build_original.py": "29ee9bcf1259e1f5fba39fd953457320a72f98a938ab8b2b58f9e91da1fa9f87",
+    "build/kernel.bin": "ef36229a2578b464c06397bf67c476287793a4ed0b8d8178ff8c6985914e1282",
+    "build/kernel.elf": "af4c0e37afb62ecaad78b178e0be11de030394968cce0afa268f0098eb362673",
+    "build/kernel.map": "292ded71eedf1f22d8ec082a2de584e20342205c55da65c3cc4e6fc966f0004f",
+    "payload_manifest.json": "81caa2b439a277b402587bf2c77189a131bac0a2e4a8b2e1f5f125e6afdc5528",
+    "build_report.json": "6a57d2480a5ad98ad1eee92713f9eea1933b19b796b61032c617c28b33c4c886"
+  },
+  "compiled_addresses": {
+    "read_file": 100668060,
+    "begin_call": 100668226,
+    "iso_lookup_call": 100668238,
+    "file_read_call": 100668368,
+    "end_call": 100668424,
+    "cookie_register": "R12 (callee-saved)",
+    "kernel_end": 100678888,
+    "private_window_begin": 100678912,
+    "free_bytes": 24,
+    "report_address": 100675820,
+    "report_bytes": 208,
+    "report_version": 3
+  },
+  "review_findings": [
+    "Begin follows nonblocking validation/logging and precedes the first ISO directory read.",
+    "A single local cookie is carried unchanged in callee-saved R12 through directory lookup, payload transfer and FNV.",
+    "All directory, capacity and payload failures terminate without end; end receives success0 only after complete read and FNV.",
+    "Compiled read_file and helpers preserve their required callee-saved registers and PR; stack saves/restores are balanced.",
+    "The original rejected-branch instructions and diagnostic enqueue redirection remain in the payload.",
+    "trap_r0 counts accepted observation-boundary writes only while nonterminal; a terminal trace overwrites it with the trapped R0.",
+    "CAPA/ACCT table loading bypasses this wrapper; see cd_boundary_coverage.json before interpreting a further RTC rejection."
+  ],
+  "identity_qualification": "Checks identify the audited TCB and continuation fields plus unchanged saved R13. R8-R12 are not compared; this is not a byte-for-byte entire-frame check.",
+  "policy_qualification": "Successful qualified I/O establishes a new seconds observation boundary. Valid backwards RTC changes during I/O cannot be distinguished from wraps with this helper; no elapsed-time validation is claimed."
+}

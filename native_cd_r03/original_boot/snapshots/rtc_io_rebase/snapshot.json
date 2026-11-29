@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "purpose": "Small immutable metadata/kernel snapshot of the run09 image; the CUE-referenced BIN remains at the live project path pending the parent durable checkpoint.",
+  "image_path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.bin",
+  "image_bytes": 19197024,
+  "image_sha256": "583541372f92c55d0bc1a1b3de4dcc0fe690b565f96c9c486ab7ce1556061ba6",
+  "kernel_sha256": "ef36229a2578b464c06397bf67c476287793a4ed0b8d8178ff8c6985914e1282",
+  "captures": [
+    "evidence/run09"
+  ],
+  "files": [
+    {
+      "path": "kernel.c",
+      "bytes": 12572,
+      "sha256": "f5ad19c382f16a0964f35a1873728d30f2c893d579b283a0ef7e00113feaf580"
+    },
+    {
+      "path": "kernel.h",
+      "bytes": 2597,
+      "sha256": "448f2863d49cdb3d2774ba2f48ee798da1bff8ab14b62c546be64e2ecb65f8b6"
+    },
+    {
+      "path": "trap_stubs.s",
+      "bytes": 2705,
+      "sha256": "a3623a061889393940f5661125295562bf4a3a6682661482d00380bec855ce57"
+    },
+    {
+      "path": "kernel.ld",
+      "bytes": 1126,
+      "sha256": "4eb396c14d294b80478f53b671c05f93179fcff9440654bedf5212bf445fdbd2"
+    },
+    {
+      "path": "build_original.py",
+      "bytes": 7760,
+      "sha256": "5097c99084a5f4ef617f5eade8a571c187ed706b0b51539b794fb6b164e6614b"
+    },
+    {
+      "path": "prepare_payload.py",
+      "bytes": 20740,
+      "sha256": "c11ea4c49899cc888b656deb84b3141f3255855a0ed92c2389a6c9f8ac50cd25"
+    },
+    {
+      "path": "inspect_state.py",
+      "bytes": 4278,
+      "sha256": "234b20bc70cf319a502b63363039700a285f5a1075cc26a8b5ffbb2db69cf2a7"
+    },
+    {
+      "path": "report_schema.json",
+      "bytes": 11593,
+      "sha256": "81cbb55a6e1c6b1d0c28b9d69cdf2f9852db3deb6a3f8f76d52578d766e4c8fe"
+    },
+    {
+      "path": "payload_manifest.json",
+      "bytes": 118069,
+      "sha256": "943f14067ce62f1766d2a8ae505eeb1edcad239a3dd3bc1ecc5065482c721cf2"
+    },
+    {
+      "path": "build_report.json",
+      "bytes": 27294,
+      "sha256": "6a57d2480a5ad98ad1eee92713f9eea1933b19b796b61032c617c28b33c4c886"
+    },
+    {
+      "path": "disc_verification.json",
+      "bytes": 79486,
+      "sha256": "c249fb57b54c149a48c9326927675515ab49dfd32279e5f9eb92be0a191d968e"
+    },
+    {
+      "path": "source_inputs.json",
+      "bytes": 7816,
+      "sha256": "99f4a93eb68715b6b7be0fe06e192d6803ac5b18256b6146ca4f422bf9192c74"
+    },
+    {
+      "path": "payload_generated.h",
+      "bytes": 315,
+      "sha256": "b3e51fe427188470221674dfda8624e02f88d99390e6297a49d7df3934f6c7fb"
+    },
+    {
+      "path": "build/kernel.elf",
+      "bytes": 12952,
+      "sha256": "af4c0e37afb62ecaad78b178e0be11de030394968cce0afa268f0098eb362673"
+    },
+    {
+      "path": "build/kernel.bin",
+      "bytes": 9196,
+      "sha256": "ef36229a2578b464c06397bf67c476287793a4ed0b8d8178ff8c6985914e1282"
+    },
+    {
+      "path": "build/kernel.map",
+      "bytes": 29792,
+      "sha256": "292ded71eedf1f22d8ec082a2de584e20342205c55da65c3cc4e6fc966f0004f"
+    },
+    {
+      "path": "build/transition.bin",
+      "bytes": 84,
+      "sha256": "ed6919a726e5d4b3220df67ba37becab9ad243f20ff392a61547eb579fdf438a"
+    },
+    {
+      "path": "game.cue",
+      "bytes": 88,
+      "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+    }
+  ]
+}

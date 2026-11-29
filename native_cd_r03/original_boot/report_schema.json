@@ -5,7 +5,7 @@
   "symbol": "_twc_kernel_report",
   "address_source": "payload_manifest.json:kernel_symbols._twc_kernel_report.address",
   "byte_order": "SH2 native big endian; Mednafen saved Work RAM requires adjacent-byte swap",
-  "bytes": 328,
+  "bytes": 208,
   "fields": [
     {
       "name": "magic",
@@ -107,7 +107,12 @@
       "name": "trap_r0",
       "offset": 64,
       "bytes": 4,
-      "type": "u32"
+      "type": "u32",
+      "interpretation": "For version3 and phase != 255, this word is the completed RTC I/O rebase count. At terminal phase255 it is the trapped R0 value, not a counter. Other report versions retain the original trap-register meaning.",
+      "nonterminal_alias": {
+        "name": "rtc_rebases",
+        "condition": "version == 3 and phase != 255"
+      }
     },
     {
       "name": "trap_r1",
@@ -262,9 +267,9 @@
   ],
   "files": {
     "offset": 168,
-    "count": 4,
+    "count": 1,
     "stride": 40,
-    "order": "Ring index = (log_sequence before increment) & 3",
+    "order": "Ring index = (log_sequence before increment) & (file_count - 1); version3 retains only the most recent record",
     "fields": [
       {
         "name": "caller",
@@ -317,7 +322,7 @@
     ]
   },
   "magic": "54574b34",
-  "version": 2,
+  "version": 3,
   "phases": {
     "1": "kernel starting",
     "2": "original entry",
@@ -350,7 +355,9 @@
         "668 queue_pop",
         "66c copy4",
         "634 copy8"
-      ]
+      ],
+      "optional": true,
+      "availability": "Absent when compact_diagnostics is true; no call-count inference is valid in that profile"
     },
     "_twc_cd_status": {
       "bytes": 56,
@@ -476,7 +483,9 @@
     "window_seed 0 denotes explicit zero initialization, not complete arcade BIOS state",
     "preserved_retail hashes are taken before original entry and do not prohibit later deliberate vector reset",
     "copied_program_fnv is taken before the original startup clear overwrites upper initialized bytes",
-    "last result alone does not establish that complete gameplay works"
+    "last result alone does not establish that complete gameplay works",
+    "In version3 the leaf-call counters are absent and the file log contains one record.",
+    "rtc_rebases is valid only for version3 with phase != 255; terminal capture overwrites offset64 with actual trapped R0."
   ],
   "versions": {
     "1": {
@@ -486,10 +495,28 @@
     "2": {
       "bytes": 328,
       "file_count": 4
+    },
+    "3": {
+      "bytes": 208,
+      "file_count": 1,
+      "compact_diagnostics": true,
+      "leaf_call_counters": false
     }
   },
   "window_seed_values": {
     "0": "explicit zero state",
     "1": "source-derived fresh logicalslot0 profile initialized through twc_bridge_init"
+  },
+  "report_profiles": {
+    "default": {
+      "version": 2,
+      "bytes": 328,
+      "file_count": 4
+    },
+    "compact": {
+      "version": 3,
+      "bytes": 208,
+      "file_count": 1
+    }
   }
 }

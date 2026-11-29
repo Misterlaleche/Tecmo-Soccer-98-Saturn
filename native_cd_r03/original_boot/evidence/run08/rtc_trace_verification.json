@@ -1,0 +1,147 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": [
+    {
+      "name": "clean emulator exit with unchanged disc/firmware",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual state identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact executed disc",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "complete live initialized kernel unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "valid report and deliberate unused630 stop",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "stop is the rejected guard submission",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one explicit guard-only submitter literal patch",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "live literal targets unused630 stub",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original guard decision instructions intact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original RTC buffer pointer intact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "callback arguments are original whole-RAM wipe",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "captured operands actually reject",
+      "passed": true,
+      "detail": {
+        "old_seconds_hex": "45",
+        "current_seconds_hex": "22"
+      }
+    },
+    {
+      "name": "current tens preserved from actual comparison",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "normal original boot and completed CD activity",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "state_sha256": "6b462ba71d416d11837919815739d53f14a1fc2704f9b14def723760ba0b52ea",
+  "disc_sha256": "8de02b7e6ddbeb6c9cf8035d9faffe9dea273a2d5d89072e5f4acfacc475ee23",
+  "manifest_sha256": "b22e703f07f175514f4a483d0d476329e2e5f081f2e39cacb6b5d6419c164682",
+  "old_seconds_hex": "45",
+  "current_seconds_hex": "22",
+  "master_registers": [
+    "000000ff",
+    "06003058",
+    "00000045",
+    "00000050",
+    "06036bd4",
+    "06036bd4",
+    "00000020",
+    "060764dc",
+    "0000000e",
+    "06002114",
+    "00000050",
+    "00000000",
+    "06005634",
+    "00000045",
+    "0607651c",
+    "060c4bf4"
+  ],
+  "report": {
+    "magic": 1415007028,
+    "version": 2,
+    "bytes": 328,
+    "phase": 255,
+    "error": 0,
+    "trap_slot": 100664880,
+    "trap_return_pc": 100887504,
+    "trap_call_pc": 100887500,
+    "trap_sr": 256,
+    "trap_sp": 101469184,
+    "trap_gbr": 101710848,
+    "trap_vbr": 100663296,
+    "trap_r4": 100887508,
+    "trap_r5": 100887508,
+    "trap_r6": 32,
+    "trap_r7": 101147868,
+    "trap_r0": 32,
+    "trap_r1": 144,
+    "trap_r2": 69,
+    "trap_r3": 80,
+    "original_entry": 100679680,
+    "reset_enabled": 1,
+    "reset_calls": 1,
+    "reset_result": 0,
+    "config634_enabled": 1,
+    "fs_init_calls": 1,
+    "fs_ready": 1,
+    "ordinary_reads": 22,
+    "protected_reads": 2,
+    "completed_reads": 24,
+    "log_sequence": 24,
+    "last_destination": 2670592,
+    "last_size": 42068,
+    "last_lba": 1469,
+    "last_fnv1a32": 2717481538,
+    "last_caller": 101001088,
+    "preserved_retail_before": 4070992443,
+    "preserved_retail_before_original": 4070992443,
+    "copied_program_fnv1a32": 4130142689,
+    "window_address": 100678912,
+    "window_bytes": 768,
+    "window_seed": 1
+  },
+  "scope": "Actual original rejected RTC branch before slave submission. This establishes the destructive decision, not by itself which delay caused the RTC gap."
+}

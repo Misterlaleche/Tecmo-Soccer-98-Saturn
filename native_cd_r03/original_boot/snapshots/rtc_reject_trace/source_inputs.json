@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "source": "native_cd_r03/asset_tools/cd_backend/twc_cd.h",
+      "target": "backend/twc_cd.h",
+      "sha256": "c3e892b5d0b8e06f0bfa28e6070ef92e610463eada09016eb6a37b6fe9987e22"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/cd_backend/twc_cd_internal.h",
+      "target": "backend/twc_cd_internal.h",
+      "sha256": "b0d204f342b0f39a2d2af45d65aac2fb08121c403c8ce88409c5bb9981848b24"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/cd_backend/twc_cd_reader.c",
+      "target": "backend/twc_cd_reader.c",
+      "sha256": "a7db556b63455349130edd6cf075cea2da0f22c5662dd21758ee81e7b2b2ac20"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/cd_backend/twc_cd_hw.c",
+      "target": "backend/twc_cd_hw.c",
+      "sha256": "6a5aac5f6c48a3257cb030497baaea4df4c185cf401b99e72c1791f4c590fdf9"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/cd_backend/upstream/LICENSE",
+      "target": "backend/upstream/LICENSE",
+      "sha256": "8a5073c6bd7d76dc960ec41db85a05af24ba19f7587d1873b0d09f91d8ca641b"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/stv_services/twc_stv_leaves.s",
+      "target": "services/twc_stv_leaves.s",
+      "sha256": "aa42b9af67c6949981edf6df654a2f18b4fa53178aaffcf58d262b93ea5df3f3"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/stv_services/twc_stv_leaves.h",
+      "target": "services/twc_stv_leaves.h",
+      "sha256": "e2b8601e49af91ad65edc0ec8dcdaa908631edf3bbddd1f34dd8cd1d09a95265"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/stv_services/twc_stv_config.s",
+      "target": "services/twc_stv_config.s",
+      "sha256": "9c80b4124c9bdcdc175223698024c6373a023acaf2818624cb6f8ebbd3fa461d"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/stv_services/twc_stv_config.h",
+      "target": "services/twc_stv_config.h",
+      "sha256": "815410df8ea7684ef499edeac85ba94e4f0da9375d1153c043865d9efb072787"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/retail_handoff/twc_retail_handoff.c",
+      "target": "handoff/twc_retail_handoff.c",
+      "sha256": "f0d88cbd34852c5f3bf15711c5e5193f99f3fecfa380b7da7460268488a98f08"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/retail_handoff/twc_retail_handoff.h",
+      "target": "handoff/twc_retail_handoff.h",
+      "sha256": "5242b051d7bc8d69b142ee8732739ed40dfc318ce01a41913a163736a4f4a679"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/game_adapters/twc_game_adapters.c",
+      "target": "adapters/twc_game_adapters.c",
+      "sha256": "2585800384603e25e325666ef049129ce605139cdfd57944b1b27103833a1205"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/game_adapters/twc_game_adapters.h",
+      "target": "adapters/twc_game_adapters.h",
+      "sha256": "0e1889fa2ec849aa6ba7fb8faf4f1fb19390ae615663ce1e71d19d329da651d4"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/game_adapters/twc_sound_port.s",
+      "target": "adapters/twc_sound_port.s",
+      "sha256": "c82cae73a9978292625034e8b619407ce4794fbaa593c4d16a7f26cd8d11f90a"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/game_adapters/table_hashes.h",
+      "target": "adapters/table_hashes.h",
+      "sha256": "d8c018565469a5dc44b6724b22b381370c455cd5cdd8e9a628f284118604bae5"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/game_adapters/adapter_contract.json",
+      "target": "adapters/adapter_contract.json",
+      "sha256": "6ab6ca7df55285a15800a6a0565a05978b28111b1db6251f9dacb8539f415f8d"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/stv_services/twc_pad.c",
+      "target": "input/twc_pad.c",
+      "sha256": "2552b2a566ad8e95ec14701191387429905b4d0dc5a7647889ae1c0f873be49e"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/stv_services/twc_pad.h",
+      "target": "input/twc_pad.h",
+      "sha256": "59fa50efab71960434cb930d422e24998b85e686435dad14fd6369314867383f"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/stv_services/twc_pad_hw.c",
+      "target": "input/twc_pad_hw.c",
+      "sha256": "5375a7aeb990a7173d2973c136abc457d92520bfe4a044b8f5b2a7610673a101"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/stv_services/twc_pad_cpu.s",
+      "target": "input/twc_pad_cpu.s",
+      "sha256": "eff172368e7f5185606a510d53907aa6ea19b7edbeffc721521769f1ebae6fec"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/stv_services/twc_stv_clock.c",
+      "target": "input/twc_stv_clock.c",
+      "sha256": "c7793d6ec429798a0dc0923f404258b427e8e802af9b0c300e2182a28842499d"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/stv_services/twc_stv_clock.h",
+      "target": "input/twc_stv_clock.h",
+      "sha256": "cb5bec496171363a9b312ed5f32dd706a5845f5d85670bacc167d6a3f41cb20b"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/stv_services/twc_stv_bridge.c",
+      "target": "input/twc_stv_bridge.c",
+      "sha256": "c6e1257f905c4e438f9c13532d9b2c6c65b70c5ad742cf9ac2865d0cba3005ee"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/stv_services/twc_stv_bridge.h",
+      "target": "input/twc_stv_bridge.h",
+      "sha256": "730c6c41e193849457f5e619728dd856f59ba83f917ac40aee04a727f9e6eb29"
+    },
+    {
+      "source": "native_cd_r03/asset_tools/stv_services/bridge_verification.json",
+      "target": "input/bridge_verification.json",
+      "sha256": "88972e37e9b1000aee78d8f93ee9ba014799e6851aede5c9f332da8fbe2c2967"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/native_input/twc_native_input.c",
+      "target": "input/twc_native_input.c",
+      "sha256": "2d82b02436c5847c83b9a6e94d012b0928c9d2a8cebe94de4db06389cfbdef1c"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/native_input/twc_native_input.h",
+      "target": "input/twc_native_input.h",
+      "sha256": "eb9e9131c80f0aa6cb1c2a99e5f89660d967fa10a43a9d0f2fa69e5afe76109b"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/native_input/verification.json",
+      "target": "input/native_input_verification.json",
+      "sha256": "1d58c498d8384cfbfcbad5ca0be3a0923ec27bea6231578767829da8badd9649"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/native_backup/twc_native_backup.c",
+      "target": "backup/twc_native_backup.c",
+      "sha256": "41d18bfb78ddc9df46896c70d8c335742a55866078b567b84ef73739e53ba2ab"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/native_backup/twc_native_backup.h",
+      "target": "backup/twc_native_backup.h",
+      "sha256": "95d9bcc19e5a18ad1447ad0f916ae092c9a0ab64ea51e59347be1bf07eda1b46"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/native_backup/verification.json",
+      "target": "backup/verification.json",
+      "sha256": "262fdf73cd5db13a92ab1c87bf72e1a3e647077576a81db7d277d961a08d773b"
+    }
+  ]
+}

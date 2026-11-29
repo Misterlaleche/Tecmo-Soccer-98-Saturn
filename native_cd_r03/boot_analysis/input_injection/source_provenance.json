@@ -1,0 +1,51 @@
+{
+  "source_url": "https://mednafen.github.io/releases/files/mednafen-1.32.1.tar.xz",
+  "archive_sha256": "de7eb94ab66212ae7758376524368a8ab208234b33796625ca630547dbc83832",
+  "archive_bytes": 3571236,
+  "published_sha256_url": "https://mednafen.github.io/",
+  "extracted_files": [
+    {
+      "path": "src/drivers/keyboard.cpp",
+      "bytes": 6031,
+      "sha256": "a4c03b18eb2ea0493568718e85284c6728b70353c1aba8c23b657b971f6b7aba",
+      "local": "native_cd_r03/boot_analysis/input_injection/reference/keyboard.cpp"
+    },
+    {
+      "path": "src/drivers/keyboard.h",
+      "bytes": 3095,
+      "sha256": "c55d1fab5e0a936a4391dd611d1b4446e96e0caeb4c78f27926d6e7676fa33b3",
+      "local": "native_cd_r03/boot_analysis/input_injection/reference/keyboard.h"
+    },
+    {
+      "path": "src/drivers/keyboard_scancodes.h",
+      "bytes": 8203,
+      "sha256": "c74cc908cac1bdc306b03238f03618fac6dba7f6ab8e1e13c1a2e47f0c8afb8b",
+      "local": "native_cd_r03/boot_analysis/input_injection/reference/keyboard_scancodes.h"
+    },
+    {
+      "path": "src/drivers/input.cpp",
+      "bytes": 81103,
+      "sha256": "b714b4dcf84503fa7e802d78f7a234f7953aef571877357e85eeae8f5f8cc474",
+      "local": "native_cd_r03/boot_analysis/input_injection/reference/input.cpp"
+    },
+    {
+      "path": "src/drivers/main.cpp",
+      "bytes": 74155,
+      "sha256": "08dca8eba533daae7a67fb1b49b83dcb7e0b215e9411f30eac9860c32591b8e0",
+      "local": "native_cd_r03/boot_analysis/input_injection/reference/main.cpp"
+    },
+    {
+      "path": "src/drivers/input-default-buttons.h",
+      "bytes": 26145,
+      "sha256": "a5695176ea6efe4cdcd1ba7eab09d5d2631fc0fc779d6651d34a390cc681e292",
+      "local": "native_cd_r03/boot_analysis/input_injection/reference/input-default-buttons.h"
+    },
+    {
+      "path": "COPYING",
+      "bytes": 18092,
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+      "local": "native_cd_r03/boot_analysis/input_injection/reference/COPYING"
+    }
+  ],
+  "game_or_emulator_launched": false
+}

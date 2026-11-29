@@ -19,10 +19,17 @@ def main():
     ap.add_argument("--game-adapters", action="store_true", help="enable the two native table readers and Saturn sound-port bridge")
     ap.add_argument("--native-input", action="store_true", help="bind610/664, initialize fresh slot0 and enable634")
     ap.add_argument("--native-backup", action="store_true", help="bind bounded volatile63c/644/674 backup and640 native clock")
+    ap.add_argument("--rtc-guard-trace", action="store_true", help="diagnostic: stop at original RTC rejection before slave clear submission")
+    ap.add_argument("--rtc-io-rebase", action="store_true", help="checked new RTC guard observation after successful synchronous file I/O")
+    ap.add_argument("--compact-diagnostics", action="store_true", help="one file-log record and no leaf-call counters")
     ap.add_argument("--region-word", type=lambda v: int(v, 0), default=0x4000,
                     help="source-derived native credit policy: default USA ST-V0x4000; recorded in build report")
     ap.add_argument("--epr", type=Path, default=ROOT / "intake_r02/recovered/epr20819.24")
     args = ap.parse_args()
+    if args.rtc_io_rebase:
+        args.compact_diagnostics = True
+        if not args.native_backup:
+            ap.error("--rtc-io-rebase requires the complete --native-backup profile")
     if args.native_input and not args.retail_handoff:
         ap.error("--native-input requires --retail-handoff")
     if args.native_backup and not args.native_input:
@@ -53,7 +60,9 @@ def main():
              "-I" + str(HERE / "input"),
              f"-DTWC_ENABLE_RETAIL_HANDOFF={int(args.retail_handoff)}", f"-DTWC_ENABLE_CONFIG634={int(args.config634)}",
              f"-DTWC_ENABLE_NATIVE_INPUT={int(args.native_input)}", f"-DTWC_NATIVE_REGION_WORD={args.region_word}u",
-             f"-DTWC_ENABLE_NATIVE_BACKUP={int(args.native_backup)}"]
+             f"-DTWC_ENABLE_NATIVE_BACKUP={int(args.native_backup)}",
+             f"-DTWC_COMPACT_DIAGNOSTICS={int(args.compact_diagnostics)}",
+             f"-DTWC_RTC_IO_REBASE={int(args.rtc_io_rebase)}"]
     sources = ["kernel.c", "backend/twc_cd_reader.c", "backend/twc_cd_hw.c", "handoff/twc_retail_handoff.c",
                "services/twc_stv_leaves.s", "services/twc_stv_config.s", "trap_stubs.s"]
     if args.game_adapters:
@@ -63,6 +72,8 @@ def main():
                     "input/twc_pad_hw.c", "input/twc_pad_cpu.s", "input/twc_stv_clock.c"]
     if args.native_backup:
         sources += ["backup/twc_native_backup.c"]
+    if args.rtc_io_rebase:
+        sources += ["rtc/twc_rtc_guard.c"]
     objects = []
     try:
         for source in sources:
@@ -78,7 +89,10 @@ def main():
         run([objcopy, "-O", "binary", build / "transition.elf", build / "transition.bin"])
         run([sys.executable, HERE / "prepare_payload.py", "--epr", args.epr,
              *(["--game-adapters"] if args.game_adapters else []),
-             *(["--native-input"] if args.native_input else [])])
+             *(["--native-input"] if args.native_input else []),
+             *(["--rtc-guard-trace"] if args.rtc_guard_trace else []),
+             *(["--rtc-io-rebase"] if args.rtc_io_rebase else []),
+             *(["--compact-diagnostics"] if args.compact_diagnostics else [])])
         run([sys.executable, ROOT / "cd_environment/build_project.py", HERE])
         run([sys.executable, ROOT / "native_cd_r03/tools/verify_disc.py", HERE, "--output", HERE / "disc_verification.json"])
     finally:
@@ -88,6 +102,9 @@ def main():
                   "game_adapters_enabled": args.game_adapters,
                   "native_input_enabled": args.native_input, "native_input_region_word": args.region_word,
                   "native_backup_enabled": args.native_backup,
+                  "rtc_guard_trace_enabled": args.rtc_guard_trace,
+                  "rtc_io_rebase_enabled": args.rtc_io_rebase,
+                  "compact_diagnostics": args.compact_diagnostics,
                   "commands": commands, "diagnostics": [line for line in text.splitlines() if "warning:" in line.lower() or "error:" in line.lower()],
                   "artifacts": []}
         for name in ["build/kernel.elf", "build/kernel.bin", "build/transition.bin", "game.elf", "game.raw", "game.ip.bin", "game.iso", "game.bin", "game.cue"]:
@@ -100,6 +117,9 @@ def main():
                       "config634": args.config634, "game_adapters": args.game_adapters,
                       "native_input": args.native_input,
                       "native_backup": args.native_backup,
+                      "rtc_guard_trace": args.rtc_guard_trace,
+                      "rtc_io_rebase": args.rtc_io_rebase,
+                      "compact_diagnostics": args.compact_diagnostics,
                       "diagnostics": report["diagnostics"]}))
 
 

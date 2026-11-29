@@ -1,0 +1,189 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "clean actual emulator exit with unchanged inputs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "audited retail BIOS and no expansion cartridge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "autosave hash matches execution receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen executed disc identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "resident report header",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kernel image identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "entire live resident initialized image",
+      "passed": true,
+      "detail": {
+        "bytes": 9196,
+        "live_sha256": "ef36229a2578b464c06397bf67c476287793a4ed0b8d8178ff8c6985914e1282"
+      }
+    },
+    {
+      "name": "original entry and full-copy checksum recorded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retail BIOS preserved before original entry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "private ST-V window address",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all initialized-code patch bytes in live game",
+      "passed": true,
+      "detail": 45
+    },
+    {
+      "name": "retail-compatible reset actually completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native independent filesystem init reached",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "execution_receipt": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run09_controls/run.json",
+  "build_manifest": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/payload_manifest.json",
+  "state_sha256": "c3376601a0157781696b070c31010074a6ec4ca797287495790b0e3280cdc768",
+  "report": {
+    "magic": 1415007028,
+    "version": 3,
+    "bytes": 208,
+    "phase": 4,
+    "error": 0,
+    "trap_slot": 0,
+    "trap_return_pc": 0,
+    "trap_call_pc": 0,
+    "trap_sr": 0,
+    "trap_sp": 0,
+    "trap_gbr": 0,
+    "trap_vbr": 0,
+    "trap_r4": 0,
+    "trap_r5": 0,
+    "trap_r6": 0,
+    "trap_r7": 0,
+    "trap_r0": 35,
+    "trap_r1": 0,
+    "trap_r2": 0,
+    "trap_r3": 0,
+    "original_entry": 100679680,
+    "reset_enabled": 1,
+    "reset_calls": 1,
+    "reset_result": 0,
+    "config634_enabled": 1,
+    "fs_init_calls": 1,
+    "fs_ready": 1,
+    "ordinary_reads": 39,
+    "protected_reads": 2,
+    "completed_reads": 40,
+    "log_sequence": 41,
+    "last_destination": 2670592,
+    "last_size": 27732,
+    "last_lba": 1312,
+    "last_fnv1a32": 1094715495,
+    "last_caller": 100692708,
+    "preserved_retail_before": 4070992443,
+    "preserved_retail_before_original": 4070992443,
+    "copied_program_fnv1a32": 248807436,
+    "window_address": 100678912,
+    "window_bytes": 768,
+    "window_seed": 1
+  },
+  "files": [
+    {
+      "caller": 100692708,
+      "destination": 2670592,
+      "file_bytes": 0,
+      "lba": 0,
+      "result": 4294967295,
+      "fnv1a32": 0,
+      "kind": 1,
+      "index": 0,
+      "name": "TEXHM1.DAT"
+    }
+  ],
+  "machine": {
+    "PC": 100670050,
+    "registers": [
+      12,
+      11999159,
+      637009924,
+      1,
+      25344,
+      0,
+      0,
+      1,
+      100678764,
+      25344,
+      0,
+      100676716,
+      0,
+      0,
+      1,
+      101475012
+    ]
+  },
+  "extras": {
+    "rtc_rebases": 35,
+    "_twc_cd_status": [
+      0,
+      25,
+      4047,
+      1024,
+      4234,
+      2073,
+      307,
+      4245504,
+      3822092,
+      4,
+      42,
+      25344,
+      27732,
+      475136
+    ],
+    "_twc_game_adapter_report": [
+      1415004468,
+      0,
+      4,
+      2,
+      2,
+      0,
+      6,
+      6,
+      2,
+      655360,
+      229376,
+      953439036,
+      2
+    ]
+  },
+  "scope": "Independent verification of a bounded native original-entry execution. A deliberate service stop does not establish a playable port."
+}

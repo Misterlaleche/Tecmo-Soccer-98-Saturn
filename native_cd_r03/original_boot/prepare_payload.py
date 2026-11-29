@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 EPR_SHA256 = "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
 START, END = 0x4000, 0xFC000
+TRAP_SLOT_OFFSETS = [0x10, 0x28, 0x30, 0x34, 0x3c, 0x40, 0x44, 0x60, 0x64, 0x68, 0x6c, 0x74, 0x88]
 FUNCTIONS = [
     (0x9614, "_twc_fs_init", "2fe6ee002fd62fc62fb6ec0e"),
     (0x96BC, "_twc_fs_read", "2fe6e301d2222fd62fc6ec00"),
@@ -51,7 +52,7 @@ def elf_symbols(path):
     return result
 
 
-def prepare(epr, symbols, game_adapters=False, native_input=False):
+def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_trace=False):
     if len(epr) != 1048576 or sha(epr) != EPR_SHA256:
         raise ValueError("Refusing an unverified or variant program chip")
     refs = collections.defaultdict(list)
@@ -173,6 +174,36 @@ def prepare(epr, symbols, game_adapters=False, native_input=False):
                                    "opcode": "d822", "destination_register": 8,
                                    "literal_runtime_address": at + 0x06000000,
                                    "instruction": "MOV.L @(disp,PC),R8"}]})
+    if rtc_guard_trace:
+        at, instruction = 0x36ca8, 0x36b80
+        before = struct.unpack_from(">I", epr, at)[0]
+        if before != 0x0605a4f0 or epr[instruction:instruction + 2] != bytes.fromhex("d949"):
+            raise ValueError("RTC guard submitter literal/XREF differs from audited source")
+        if epr[0x36bca:0x36bd4].hex() != "d53a490b6453afdb0009":
+            raise ValueError("RTC rejected path no longer matches the audited submission sequence")
+        all_xrefs = []
+        for pc in range(START, END, 2):
+            opcode = struct.unpack_from(">H", epr, pc)[0]
+            if opcode >> 12 == 13 and ((pc + 4) & ~3) + (opcode & 255) * 4 == at:
+                all_xrefs.append(pc)
+        if all_xrefs != [instruction]:
+            raise ValueError("RTC submitter cell must have exactly the independently audited MOV.L XREF")
+        target = symbols["_twc_service_stubs"]["address"] + TRAP_SLOT_OFFSETS.index(0x30) * 8
+        if target + 8 > symbols["_twc_service_stubs_end"]["address"]:
+            raise ValueError("RTC diagnostic alias is outside the compact trap table")
+        struct.pack_into(">I", result, at - START, target)
+        patches.append({"kind": "rtc_rejection_diagnostic_literal", "raw_offset": at,
+                        "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                        "original_be32": before, "replacement_be32": target,
+                        "target_symbol": "_twc_service_stubs", "target_symbol_offset": target - symbols["_twc_service_stubs"]["address"],
+                        "diagnostic_alias": "630 identifies this trace trap; it is not an original BIOS630 invocation",
+                        "expected_trap_call_pc": 0x06036bcc, "expected_trap_return_pc": 0x06036bd0,
+                        "preserved_old_seconds_register": "R13", "current_rtc_seconds_address": 0x0605e162,
+                        "unchanged_rejection_instructions_hex": "d53a490b6453afdb0009",
+                        "xrefs": [{"raw_instruction_offset": instruction, "runtime_pc": instruction + 0x06000000,
+                                   "opcode": "d949", "destination_register": 9,
+                                   "literal_runtime_address": at + 0x06000000,
+                                   "instruction": "MOV.L @(disp,PC),R9"}]})
     covered = set()
     for patch in patches:
         count = len(bytes.fromhex(patch["replacement_hex"])) if "replacement_hex" in patch else 4
@@ -192,13 +223,23 @@ def main():
     ap.add_argument("--epr", type=Path, default=ROOT / "intake_r02/recovered/epr20819.24")
     ap.add_argument("--game-adapters", action="store_true")
     ap.add_argument("--native-input", action="store_true")
+    ap.add_argument("--rtc-guard-trace", action="store_true")
+    ap.add_argument("--rtc-io-rebase", action="store_true")
+    ap.add_argument("--compact-diagnostics", action="store_true")
     args = ap.parse_args()
     epr = args.epr.read_bytes()
     symbols = elf_symbols(HERE / "build/kernel.elf")
-    program, patches = prepare(epr, symbols, args.game_adapters, args.native_input)
+    expected_report_bytes = 208 if args.compact_diagnostics else 328
+    if symbols["_twc_kernel_report"]["bytes"] != expected_report_bytes:
+        raise ValueError("Requested diagnostic profile does not match the linked kernel report")
+    if ("_twc_stv_call_counts" in symbols) == args.compact_diagnostics:
+        raise ValueError("Requested diagnostic profile does not match the linked leaf-call counters")
+    if ("_twc_rtc_guard_begin" in symbols) != args.rtc_io_rebase:
+        raise ValueError("RTC I/O rebase flag does not match the linked kernel helper")
+    program, patches = prepare(epr, symbols, args.game_adapters, args.native_input, args.rtc_guard_trace)
     kernel = (HERE / "build/kernel.bin").read_bytes()
     transfer = (HERE / "build/transition.bin").read_bytes()
-    trap_slots = [0x10, 0x28, 0x30, 0x34, 0x3c, 0x40, 0x44, 0x60, 0x64, 0x68, 0x6c, 0x74, 0x88]
+    trap_slots = TRAP_SLOT_OFFSETS
     trap_start = symbols["_twc_service_stubs"]["address"] - 0x06000D00
     if symbols["_twc_service_stubs_end"]["address"] - symbols["_twc_service_stubs"]["address"] != 8 * len(trap_slots):
         raise ValueError("Unexpected compact trap table size")
@@ -258,6 +299,14 @@ def main():
         "game_adapters_enabled": args.game_adapters,
         "native_input_enabled": args.native_input,
         "native_input_extra_patches": 1 if args.native_input else 0,
+        "rtc_guard_trace_enabled": args.rtc_guard_trace,
+        "rtc_guard_trace_extra_patches": 1 if args.rtc_guard_trace else 0,
+        "rtc_io_rebase_enabled": args.rtc_io_rebase,
+        "compact_diagnostics": args.compact_diagnostics,
+        "leaf_call_counters_enabled": not args.compact_diagnostics,
+        "report_version": 3 if args.compact_diagnostics else 2,
+        "report_bytes": expected_report_bytes,
+        "file_log_records": 1 if args.compact_diagnostics else 4,
         "game_adapter_extra_patches": 5 if args.game_adapters else 0,
         "explicit_trap_slot_offsets": trap_slots,
         "common_retail_slots_left_unchanged": [0x06000248, 0x06000250, 0x06000280, 0x06000300, 0x06000320, 0x06000344],

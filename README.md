@@ -2,9 +2,9 @@
 
 Port en desarrollo de **Tecmo World Cup '98 de Sega ST-V a Sega Saturn**, con carga desde CD y dispositivos que presentan una unidad de CD, como MODE. El trabajo se basa en ejecutar el programa SH-2 original y adaptar sus dependencias del cartucho y del hardware arcade.
 
-**Estado: arranque original en progreso; todavía no hay un partido jugable.** El último estado íntegro, `original_boot/run07`, alcanza 70 segundos, supera reset, entrada y respaldo y completa 17 cargas de recursos, incluidos logo, título y texturas de estadio, desde las llamadas del motor original. Las pruebas actuales son en Mednafen con BIOS retail y sin cartucho de expansión. La prueba en Saturn/MODE físico está pendiente.
+**Estado: motor original en ejecución con carga desde CD y primera moneda comprobada; todavía no hay un partido jugable.** La corrección acotada del reloj supera el borrado de RAM observado antes: `run09` conserva el kernel intacto tras 110 segundos, completa 38 cargas y registra 33 compensaciones verificadas. Una continuación con entradas normales de SDL registra una moneda y un crédito; START sigue pendiente de aceptación por el programa original. Las pruebas usan Mednafen, BIOS retail y ningún cartucho de expansión. Falta la prueba en Saturn/MODE físico.
 
-La captura de 100 segundos, `run06`, detecta **borrado de RAM**. Se ha localizado la ruta original y una condición de la guarda de reloj ya pendiente en el estado de 70 segundos. La siguiente adaptación debe atender la continuidad del reloj durante las esperas de CD. Las pruebas y el diagnóstico reproducible están en [ESTADO.md](docs/ESTADO.md).
+La guarda original del reloj y su decisión siguen presentes. El adaptador solo establece una nueva referencia de esa observación tras una lectura completada, si el estado ya era válido al entrar y conserva su identidad al salir. El diagnóstico previo, los límites y las evidencias posteriores están en [ESTADO.md](docs/ESTADO.md).
 
 [English overview](docs/README_EN.md) · [Reconstruir el entorno](docs/RECUPERAR.md) · [Estado y siguiente paso](docs/ESTADO.md) · [Arquitectura](docs/ARQUITECTURA.md)
 
@@ -20,7 +20,10 @@ La captura de 100 segundos, `run06`, detecta **borrado de RAM**. Se ha localizad
 | Entrada nativa | Nueve ticks de `0x610`, seis muestras de mando y tres esperas por SMPC ocupado, sin errores | `native_cd_r03/original_boot/evidence/run03/` |
 | Respaldo | Adaptador acotado `0x63c/0x644/0x674`, con 991 comprobaciones de host y ejecución original posterior | `native_cd_r03/boot_analysis/native_backup/`, `original_boot/run04` |
 | Carga original | Siete lecturas completas, incluidas `TECMO.DAT` y `TITLE_W.BIN`; carga posterior en curso | `native_cd_r03/original_boot/evidence/run05/` |
-| Estadio y diagnóstico | 17 cargas a los 70 s; kernel intacto; salto de reloj pendiente que explica la ruta de borrado posterior | `original_boot/evidence/run07/`, `boot_analysis/rtc_guard/` |
+| Diagnóstico del borrado | Parada antes del callback destructivo: 24 cargas, segundos guardados `45` frente a `22`; código y kernel intactos | `original_boot/evidence/run08/` |
+| Continuidad durante CD | 38 cargas y 33 ajustes comprobados tras 110 s; guarda original presente, sin error ni trampa | `original_boot/evidence/run09/` |
+| Moneda real | L pulsado y soltado mediante SDL: una moneda procesada, un crédito disponible, mando final neutro | `original_boot/evidence/run09_controls/`, `boot_analysis/input_injection/` |
+| Presentación original | 72 lecturas completadas; trofeo/París con PRESS START BUTTON y CREDIT 1 en vídeo verificado | `original_boot/evidence/run12_start/` |
 
 Cada informe distingue análisis estático, pruebas de host, compilación y ejecución real del binario SH-2. La pantalla de título del proyecto gráfico es una prueba de carga y dibujo; el recorrido del motor original se registra por separado.
 

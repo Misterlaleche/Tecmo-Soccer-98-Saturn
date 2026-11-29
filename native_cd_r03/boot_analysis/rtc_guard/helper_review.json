@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "source_sha256": {
+    "twc_rtc_guard.c": "180ffb880fa50a63a1f695d9acc5c4741063194ec876deb1399d61e7eaf8703f",
+    "twc_rtc_guard.h": "c766c1c056aabd5271fda2967c2cd838116167c3871911ae305aee86631fc207",
+    "test_rtc_guard.c": "e45c63c9fb93fed019e5baa2922010e5caa7d9ea751e113df9e4ad55b7b91f36"
+  },
+  "host_compile_diagnostics": "",
+  "fresh_host_test": {
+    "passed": true,
+    "named_cases": 52,
+    "invalid_exit_bytes": 196,
+    "assertions": 1517
+  },
+  "concrete_blocker_found": false,
+  "scope": "Independent read-only C/header review and fresh host compilation/test replay. No target integration, code patch or emulator run.",
+  "identity_scope": "Fixed TCB/status/SP/entry/stack-low plus saved PR/R14 and RTC pointer; unchanged saved R13 at exit. Other saved R8-R12 words are neither compared nor written.",
+  "irq_scope": "RTC sample is an atomic volatile byte at begin/end. Inspected synchronous CD path and live default VBlank callback do not reenter the cooperative scheduler.",
+  "remaining_limits": [
+    "Caller must keep the exact cookie for one synchronous begin/end pair, with no reuse or reentry.",
+    "A valid backwards RTC adjustment during the I/O interval is not distinguished from wrap or delayed observation.",
+    "Target memory footprint and integration call placement must be checked in the new linked image."
+  ]
+}

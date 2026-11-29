@@ -1,0 +1,278 @@
+#!/usr/bin/env python3
+"""Hash-gated program/asset preparation for the resident original-entry bridge."""
+from pathlib import Path
+import argparse
+import collections
+import hashlib
+import json
+import re
+import struct
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+EPR_SHA256 = "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+START, END = 0x4000, 0xFC000
+FUNCTIONS = [
+    (0x9614, "_twc_fs_init", "2fe6ee002fd62fc62fb6ec0e"),
+    (0x96BC, "_twc_fs_read", "2fe6e301d2222fd62fc6ec00"),
+    (0x9764, "_twc_fs_read_protected", "2fe6e301d23a2fd62fc6ec00"),
+]
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def fnv(data):
+    value = 2166136261
+    for byte in data:
+        value = ((value ^ byte) * 16777619) & 0xFFFFFFFF
+    return value
+
+
+def elf_symbols(path):
+    data = path.read_bytes()
+    if data[:7] != b"\x7fELF\x01\x02\x01":
+        raise ValueError("Expected big-endian ELF32")
+    header = struct.unpack_from(">HHIIIIIHHHHHH", data, 16)
+    offset, stride, count = header[5], header[10], header[11]
+    sections = [struct.unpack_from(">10I", data, offset + i * stride) for i in range(count)]
+    result = {}
+    for section in sections:
+        if section[1] != 2:
+            continue
+        strings = sections[section[6]]
+        names = data[strings[4]:strings[4] + strings[5]]
+        for at in range(section[4], section[4] + section[5], section[9]):
+            n, value, size, _, _, _ = struct.unpack_from(">IIIBBH", data, at)
+            if n:
+                label = names[n:names.index(0, n)].decode("ascii")
+                result[label] = {"address": value, "bytes": size}
+    return result
+
+
+def prepare(epr, symbols, game_adapters=False, native_input=False):
+    if len(epr) != 1048576 or sha(epr) != EPR_SHA256:
+        raise ValueError("Refusing an unverified or variant program chip")
+    refs = collections.defaultdict(list)
+    for at in range(START, END, 2):
+        opcode = struct.unpack_from(">H", epr, at)[0]
+        if opcode >> 12 != 13:  # MOV.L @(disp,PC),Rn
+            continue
+        literal = ((at + 4) & ~3) + (opcode & 255) * 4
+        if not START <= literal <= END - 4:
+            continue
+        value = struct.unpack_from(">I", epr, literal)[0]
+        physical = value & 0x1FFFFFFF
+        if 0x06000610 <= physical <= 0x060006FF or physical in (0x06000728, 0x06000798):
+            refs[(literal, value)].append({"raw_instruction_offset": at,
+                "runtime_pc": at + 0x06000000, "opcode": f"{opcode:04x}",
+                "destination_register": (opcode >> 8) & 15,
+                "literal_runtime_address": literal + 0x06000000,
+                "instruction": "MOV.L @(disp,PC),Rn"})
+    # These counts include the upper cloned code in the full initialized copy;
+    # the original startup subsequently clears that upper RAM as its own BSS.
+    if len(refs) != 50 or sum(map(len, refs.values())) != 67:
+        raise ValueError("Unexpected service/data literal reference inventory")
+    peer = json.loads((ROOT / "native_cd_r03/asset_tools/stv_services/patch_manifest.json").read_text())
+    for patch in peer["patches"]:
+        key = (int(patch["epr_offset"], 16), int(patch["expected_be32"], 16))
+        if key not in refs:
+            raise ValueError("Missing independently audited instruction-referenced patch")
+        observed = {x["raw_instruction_offset"] for x in refs[key]}
+        if not {int(x, 16) for x in patch["referencing_instruction_offsets"]} <= observed:
+            raise ValueError("Instruction cross-reference differs from independent audit")
+    result = bytearray(epr[START:END])
+    patches = []
+    for (at, value), xrefs in sorted(refs.items()):
+        replacement = value + 0x3700
+        struct.pack_into(">I", result, at - START, replacement)
+        patches.append({"kind": "instruction_referenced_pointer_literal", "raw_offset": at,
+                        "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                        "original_be32": value, "replacement_be32": replacement,
+                        "uncached_alias": bool(value & 0x20000000), "xrefs": xrefs})
+    for at, symbol, signature in FUNCTIONS:
+        before = epr[at:at + 12]
+        if before.hex() != signature:
+            raise ValueError(f"Original function signature mismatch at {at:x}")
+        target = symbols[symbol]["address"]
+        if not 0x06000D00 <= target < 0x06003D00:
+            raise ValueError("Filesystem bridge target outside resident kernel")
+        # Tail jump preserves the original caller's PR and R4/R5/R6 parameters.
+        after = bytes.fromhex("d001402b00090009") + struct.pack(">I", target)
+        result[at - START:at - START + 12] = after
+        patches.append({"kind": "filesystem_entry_tail_jump", "raw_offset": at,
+                        "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                        "original_hex": before.hex(), "replacement_hex": after.hex(),
+                        "target_symbol": symbol, "target_address": target,
+                        "abi": "R4 name/R5 destination/R6 ignored for readers; PR preserved"})
+    if game_adapters:
+        contract = json.loads((HERE / "adapters/adapter_contract.json").read_text())
+        if not contract["passed"] or contract["source_epr_sha256"] != sha(epr):
+            raise ValueError("Game adapter source contract is not verified for this EPR")
+        table_symbols = {"ACCT_TBL": "_twc_load_acct_table", "CAPA_TBL": "_twc_load_capa_table"}
+        for table in contract["tables"]:
+            at = table["entry"]
+            symbol = table_symbols[table["name"]]
+            target = symbols[symbol]["address"]
+            before = epr[at:at + 12]
+            if before.hex() != table["original_first12"] or not 0x06000D00 <= target < 0x06003D00:
+                raise ValueError("Table adapter signature or resident target mismatch")
+            after = bytes.fromhex("d001402b00090009") + struct.pack(">I", target)
+            result[at - START:at - START + 12] = after
+            patches.append({"kind": "game_table_entry_tail_jump", "raw_offset": at,
+                            "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                            "original_hex": before.hex(), "replacement_hex": after.hex(),
+                            "target_symbol": symbol, "target_address": target,
+                            "table": table["name"], "abi": "No arguments; original caller PR preserved"})
+        sound = contract["sound"]
+        at = sound["literal_offset"]
+        before = struct.unpack_from(">I", epr, at)[0]
+        target = symbols[sound["target_symbol"]]["address"]
+        if before != sound["expected_literal"] or not 0x06000D00 <= target < 0x06003D00:
+            raise ValueError("Sound bridge literal or resident target mismatch")
+        struct.pack_into(">I", result, at - START, target)
+        patches.append({"kind": "platform_port_bridge_literal", "raw_offset": at,
+                        "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                        "original_be32": before, "replacement_be32": target,
+                        "target_symbol": sound["target_symbol"]})
+        for edit in sound["opcode_patches"]:
+            at = edit["offset"]
+            before, after = bytes.fromhex(edit["expected"]), bytes.fromhex(edit["replacement"])
+            if epr[at:at + 2] != before or epr[at + 2:at + 4] != bytes.fromhex("2200"):
+                raise ValueError("Sound store or retained shadow delay-slot mismatch")
+            result[at - START:at - START + 2] = after
+            patches.append({"kind": "sound_store_to_preserving_jsr", "raw_offset": at,
+                            "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                            "original_hex": before.hex(), "replacement_hex": after.hex(),
+                            "retained_delay_slot_hex": "2200", "call_register": "R1"})
+        for table in contract["tables"]:
+            at, count = table["raw_offset"], table["bytes"]
+            if result[at - START:at - START + count] != epr[at:at + count]:
+                raise ValueError("Patched PROGRAM.BIN must retain original table spans exactly")
+            if sha(epr[at:at + count]) != table["sha256"]:
+                raise ValueError("Original table SHA256 differs from adapter contract")
+    if native_input:
+        at, instruction = 0x629ac, 0x62922
+        before = struct.unpack_from(">I", epr, at)[0]
+        opcode = struct.unpack_from(">H", epr, instruction)[0]
+        shadow = symbols["_twc_jamma_mmio_shadow"]
+        target = shadow["address"]
+        if before != 0x20400001 or opcode != 0xd822 or ((instruction + 4) & ~3) + (opcode & 255) * 4 != at:
+            raise ValueError("Original INTBACK packer pointer/XREF mismatch")
+        if shadow["bytes"] != 12 or not 0x06000d00 <= target <= 0x06003cf4:
+            raise ValueError("JAMMA shadow must be12 bytes entirely inside the resident kernel")
+        struct.pack_into(">I", result, at - START, target)
+        if result[instruction - START:instruction - START + 2] != epr[instruction:instruction + 2]:
+            raise ValueError("Original INTBACK packer instruction was modified")
+        patches.append({"kind": "native_jamma_shadow_literal", "raw_offset": at,
+                        "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                        "original_be32": before, "replacement_be32": target,
+                        "target_symbol": "_twc_jamma_mmio_shadow", "target_bytes": 12,
+                        "xrefs": [{"raw_instruction_offset": instruction, "runtime_pc": instruction + 0x06000000,
+                                   "opcode": "d822", "destination_register": 8,
+                                   "literal_runtime_address": at + 0x06000000,
+                                   "instruction": "MOV.L @(disp,PC),R8"}]})
+    covered = set()
+    for patch in patches:
+        count = len(bytes.fromhex(patch["replacement_hex"])) if "replacement_hex" in patch else 4
+        patch["bytes"] = count
+        for i in range(patch["payload_offset"], patch["payload_offset"] + count):
+            if i in covered:
+                raise ValueError("Patches overlap")
+            covered.add(i)
+    unexpected = [i for i, (a, b) in enumerate(zip(epr[START:END], result)) if a != b and i not in covered]
+    if unexpected:
+        raise ValueError("Unexpected mutation outside documented patch extents")
+    return bytes(result), patches
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--epr", type=Path, default=ROOT / "intake_r02/recovered/epr20819.24")
+    ap.add_argument("--game-adapters", action="store_true")
+    ap.add_argument("--native-input", action="store_true")
+    args = ap.parse_args()
+    epr = args.epr.read_bytes()
+    symbols = elf_symbols(HERE / "build/kernel.elf")
+    program, patches = prepare(epr, symbols, args.game_adapters, args.native_input)
+    kernel = (HERE / "build/kernel.bin").read_bytes()
+    transfer = (HERE / "build/transition.bin").read_bytes()
+    trap_slots = [0x10, 0x28, 0x30, 0x34, 0x3c, 0x40, 0x44, 0x60, 0x64, 0x68, 0x6c, 0x74, 0x88]
+    trap_start = symbols["_twc_service_stubs"]["address"] - 0x06000D00
+    if symbols["_twc_service_stubs_end"]["address"] - symbols["_twc_service_stubs"]["address"] != 8 * len(trap_slots):
+        raise ValueError("Unexpected compact trap table size")
+    for i, slot in enumerate(trap_slots):
+        push, index, branch, delay = struct.unpack_from(">4H", kernel, trap_start + i * 8)
+        if push != 0x2f06 or index != 0xe000 | (slot >> 2) or branch >> 12 != 0xa or delay != 9:
+            raise ValueError("Compact trap stub no longer preserves R0 and identifies its original service slot")
+    if symbols["_kernel_end"]["address"] > 0x06003D00 or len(kernel) > 0x3000:
+        raise ValueError("Resident kernel exceeds reservation")
+    if len(transfer) > 4096:
+        raise ValueError("Transition exceeds last low-RAM page")
+    cd = HERE / "cd"
+    cd.mkdir(exist_ok=True)
+    files = []
+    catalog_root = ROOT / "native_cd_r03/assets/filesystem"
+    catalog = json.loads((catalog_root / "catalog_manifest.json").read_text())
+    decoded_root = ROOT / "native_cd_r03/assets"
+    decoded = {r["name"]: r for r in json.loads((decoded_root / "export_manifest.json").read_text())["resources"]}
+    if len(catalog["files"]) != 234:
+        raise ValueError("Unexpected catalog entry count")
+    for item in catalog["files"]:
+        name = item["name"]
+        if not re.fullmatch(r"[A-Z0-9_]{1,8}\.[A-Z0-9_]{1,3}", name):
+            raise ValueError(f"Not an ISO8.3 name: {name}")
+        raw = (catalog_root / name).read_bytes()
+        if len(raw) != item["bytes"] or sha(raw) != item["sha256"]:
+            raise ValueError(f"Catalog export mismatch: {name}")
+        data, treatment = raw, "unchanged_bounded_catalog_span"
+        if name in decoded:
+            data = (decoded_root / name).read_bytes()
+            if len(data) != decoded[name]["bytes"] or sha(data) != decoded[name]["sha256"]:
+                raise ValueError(f"Decoded replacement mismatch: {name}")
+            treatment = "verified_protection_decoded_original_resource"
+        (cd / name).write_bytes(data)
+        files.append({"name": name, "bytes": len(data), "sha256": sha(data), "treatment": treatment,
+                      "original_catalog_sha256": item["sha256"]})
+    if sum(f["treatment"].startswith("verified_") for f in files) != 3:
+        raise ValueError("Expected exactly three decoded replacements")
+    for name, data in [("PROGRAM.BIN", program), ("KERNEL.BIN", kernel), ("TRANSFER.BIN", transfer)]:
+        if any(x["name"] == name for x in files):
+            raise ValueError("Payload collides with original resource name")
+        (cd / name).write_bytes(data)
+    for name in ["ABS.TXT", "BIB.TXT", "CPY.TXT"]:
+        (cd / name).write_text("TWC98 R03 resident original-entry experiment. Controlled service traps; not a completed game port.\n")
+    if len(files) + 7 > 256:
+        raise ValueError("Jo root entry capacity exceeded")
+    header = ["/* Generated: exact payload identities and disjoint runtime layout. */"]
+    for label, data in [("PROGRAM", program), ("KERNEL", kernel), ("TRANSITION", transfer)]:
+        header += [f"#define TWC_{label}_BYTES {len(data)}u", f"#define TWC_{label}_FNV 0x{fnv(data):08x}u"]
+    header += [f"#define TWC_KERNEL_END 0x{symbols['_kernel_end']['address']:08x}u", ""]
+    (HERE / "payload_generated.h").write_text("\n".join(header))
+    report = {"schema": 1, "source_epr_sha256": sha(epr), "full_initialized_raw_span": [START, END],
+        "copied_bytes": len(program), "program_sha256": sha(program), "program_fnv1a32": f"{fnv(program):08x}",
+        "kernel_sha256": sha(kernel), "kernel_image_bytes": len(kernel), "kernel_symbols": symbols,
+        "transition_sha256": sha(transfer), "transition_bytes": len(transfer), "patches": patches,
+        "unique_literal_patches": 50, "mov_l_xrefs": 67, "function_entry_patches": 3 + (2 if args.game_adapters else 0),
+        "game_adapters_enabled": args.game_adapters,
+        "native_input_enabled": args.native_input,
+        "native_input_extra_patches": 1 if args.native_input else 0,
+        "game_adapter_extra_patches": 5 if args.game_adapters else 0,
+        "explicit_trap_slot_offsets": trap_slots,
+        "common_retail_slots_left_unchanged": [0x06000248, 0x06000250, 0x06000280, 0x06000300, 0x06000320, 0x06000344],
+        "literal_scan_scope": "Only actual MOV.L PC-relative instruction encodings with exact literal XREF addresses are patched; no blanket address-value replacement. The full copy includes later-cleared upper cloned code. Non-PC-relative address construction is outside this patch inventory.",
+        "resources": files, "resource_count": len(files), "expected_iso_file_count": len(files) + 7,
+        "memory": {"retained_retail_kernel": [0x06000000, 0x06000B00], "resident_kernel": [0x06000D00, symbols['_kernel_end']['address']],
+                   "private_stv_window": [0x06003D00, 0x06004000], "original_program_destination": [0x06004000, 0x060FC000],
+                   "kernel_stage_transient": [0x00280000, 0x00280000 + len(kernel)], "full_program_stage_after_kernel_installed": [0x00200000, 0x002F8000],
+                   "loader_report": [0x002FE000, 0x002FE100], "transition_stack_top": 0x002FEF00, "transition_code": [0x002FF000, 0x002FF000 + len(transfer)]},
+        "preparation_is_not_runtime_execution": True}
+    (HERE / "payload_manifest.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps({"program_bytes": len(program), "kernel_bytes": len(kernel), "kernel_end": hex(symbols['_kernel_end']['address']),
+                      "literal_patches": 50, "entry_patches": report["function_entry_patches"],
+                      "game_adapter_patches": report["game_adapter_extra_patches"], "resources": len(files)}))
+
+
+if __name__ == "__main__":
+    main()

@@ -37,6 +37,14 @@ Los servicios `0x63c/0x644/0x674` usan un bloque privado y volátil de 512 bytes
 
 Dos adaptadores cargan `ACCT_TBL` y `CAPA_TBL` desde los fragmentos intactos del programa en CD, comprueban su FNV y llaman a los analizadores originales. Un puente de sonido traduce el bit del puerto arcade a los comandos Saturn `SNDON`/`SNDOFF`; mantiene el flujo de carga y las esperas del controlador original. La ejecución de estos caminos se debe confirmar por separado.
 
+## Observación RTC durante CD
+
+La tarea original de continuidad del reloj es cooperativa. El lector síncrono mantiene bloqueado su proceso mientras las interrupciones actualizan el RTC; el adaptador comprueba la identidad de esa continuación y el predicado original antes de leer y solo permite actualizar el R13 guardado tras completar lectura y FNV. Revalida identidad y antiguo R13 a la salida. La guarda original y su decisión permanecen; el perfil de diagnóstico redirige únicamente su envío destructivo a una trampa.
+
+El perfil RTC actual termina en `0x06003ce8` (24 bytes libres). Reduce instrumentación opcional y usa un registro de archivo con informe v3/208, conservando checksums. ACCT tiene una ruta CD independiente aún sin envolver; la primera CAPA ocurre antes de que la guarda haya tomado su muestra inicial.
+
+La entrada presenta otra diferencia temporal en investigación: SGL calcula flancos cada VBlank y el juego copia esos flancos después de que vuelva su planificador. Una espera CD puede consumir la duración del flanco de START. El mando y la moneda ya están demostrados; no se debe confundir una pulsación entregada con un inicio aceptado.
+
 ## Evidencia
 
 Los archivos `run.json` identifican el disco y el firmware ejecutados. Los estados Mednafen contienen la memoria realmente observada. `inspect_original.py` compara el kernel vivo, los parches, los informes y el punto de parada contra el manifiesto del mismo build. `snapshots/` conserva los metadatos de las configuraciones anteriores. La evidencia textual está en Git; los discos y estados binarios se conservan en los checkpoints de trabajo o se reconstruyen localmente.

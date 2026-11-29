@@ -27,7 +27,7 @@
     {
       "iso_path": "/0.BIN;1",
       "bytes": 34346,
-      "sha256": "f44c09c250f2a9c3ed7914b02239314d0ede672694e09c7a8aebfcbe4272eade",
+      "sha256": "bc9811781eedc2aa0a78dd4ddeb765bd8e25f5fea16350ae9faae3b3fcd96a58",
       "extent_lba": 29,
       "matches_source": true
     },
@@ -397,8 +397,8 @@
     },
     {
       "iso_path": "/KERNEL.BIN;1",
-      "bytes": 9048,
-      "sha256": "11369d053a94eba743f43aa912bfe45b0eb1e97b4baa5fc421c2c741e9b9127b",
+      "bytes": 9196,
+      "sha256": "ef36229a2578b464c06397bf67c476287793a4ed0b8d8178ff8c6985914e1282",
       "extent_lba": 1094,
       "matches_source": true
     },
@@ -734,7 +734,7 @@
     {
       "iso_path": "/PROGRAM.BIN;1",
       "bytes": 1015808,
-      "sha256": "683d0fc1ca19ca77f380315f058fbdfa9b82395a8b75743892c3bcc16c65847c",
+      "sha256": "d01419a3d53ee4fdebf54b79daa459ff6735a22292f10e9e9504540849c4e9a2",
       "extent_lba": 2107,
       "matches_source": true
     },
@@ -1714,7 +1714,7 @@
   ],
   "elf": {
     "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.elf",
-    "sha256": "925a4c010921e0d75019e2ce83d326f61630f5812094810a39679fa510edce09",
+    "sha256": "023f2c2be770d07bb241709008683a40cd8c310333998f6695466b2d6be06cd2",
     "entry": "0x6004000",
     "checks": {
       "executable_sh2_big_endian": true,
@@ -2871,11 +2871,11 @@
   "images": {
     "game.iso": {
       "bytes": 16715776,
-      "sha256": "4843b8ee536faeb82ded905360d0ad45a9898982bc010ac625b5084ed45fff68"
+      "sha256": "ca39a8683578fad0d6e55056cdf016e2a4a3db94b35e9d38219d9962d939c164"
     },
     "game.bin": {
       "bytes": 19197024,
-      "sha256": "2c4d5af306dd7cc3e97474944531c2d7d2cd2473df8ad6185f70fe2ff8fe62b0"
+      "sha256": "583541372f92c55d0bc1a1b3de4dcc0fe690b565f96c9c486ab7ce1556061ba6"
     },
     "game.cue": {
       "bytes": 88,

@@ -155,6 +155,31 @@
       "source": "native_cd_r03/boot_analysis/native_backup/verification.json",
       "target": "backup/verification.json",
       "sha256": "262fdf73cd5db13a92ab1c87bf72e1a3e647077576a81db7d277d961a08d773b"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/rtc_guard_contract/twc_rtc_guard.c",
+      "target": "rtc/twc_rtc_guard.c",
+      "sha256": "180ffb880fa50a63a1f695d9acc5c4741063194ec876deb1399d61e7eaf8703f"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/rtc_guard_contract/twc_rtc_guard.h",
+      "target": "rtc/twc_rtc_guard.h",
+      "sha256": "c766c1c056aabd5271fda2967c2cd838116167c3871911ae305aee86631fc207"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/rtc_guard_contract/verification.json",
+      "target": "rtc/verification.json",
+      "sha256": "63de265a804d1b62fd9d00517e8a06ae12516d11580d07b986f70f8cacd1f528"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/rtc_guard_contract/source_provenance.json",
+      "target": "rtc/source_provenance.json",
+      "sha256": "64fe7f68802673a451aa0532c07bf7fa44cbf28d667229982ef3ff5afbed6ea6"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/rtc_guard_contract/README.md",
+      "target": "rtc/README.md",
+      "sha256": "c146939976b4e173b643d3cca238d6005224bfb5303729ae717d6bd45f276861"
     }
   ]
 }

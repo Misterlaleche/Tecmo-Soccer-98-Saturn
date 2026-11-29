@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "passed": true,
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "patch_kind": "diagnostic stop before rejected RTC branch submits a slave callback",
+  "raw_literal_offset": 224424,
+  "payload_literal_offset": 208040,
+  "expected_be32": 101033200,
+  "only_mov_l_xref": 100887424,
+  "xref_opcode_hex": "d949",
+  "xref_scan_raw_span": [
+    16384,
+    1032192
+  ],
+  "retained_reject_span": [
+    100887498,
+    100887508
+  ],
+  "retained_reject_hex": "d53a490b6453afdb0009",
+  "target_expression": "kernel symbol _twc_service_stubs + 16",
+  "resident_growth_bytes": 0,
+  "expected_capture": {
+    "phase": 255,
+    "trap_slot": 100664880,
+    "trap_call_pc": 100887500,
+    "trap_return_pc": 100887504,
+    "trap_arguments_r4_r5": [
+      100887508,
+      100887508
+    ],
+    "trap_r0": "high nibble of the RTC seconds used by the comparison",
+    "master_r13": "previous RTC seconds, preserved by the assembly trap",
+    "master_r14": 101147932,
+    "rtc_seconds_address": 101048674,
+    "rtc_seconds_scope": "Status buffer at capture, possibly updated by an interrupt after comparison but before masking. trap_r0 preserves the compared high nibble."
+  },
+  "abi": "Original JSR/delay slot retained; existing assembly trap is terminal, preserves R8-R14, records pre-trap SP/SR/GBR/VBR, and masks interrupts before terminal loop.",
+  "label": "Slot630 is an explicitly borrowed diagnostic marker, not an observed BIOS630 call.",
+  "limits": [
+    "PC-relative XREF scan does not prove absence of constructed addresses.",
+    "No CD timing compensation is included.",
+    "This tool does not write game, kernel or disc bytes."
+  ],
+  "checked_kernel": {
+    "sha256": "11369d053a94eba743f43aa912bfe45b0eb1e97b4baa5fc421c2c741e9b9127b",
+    "target_address": 100671764,
+    "stub_hex": "2f06e00ca0280009"
+  }
+}

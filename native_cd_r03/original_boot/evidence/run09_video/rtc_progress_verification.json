@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": [
+    {
+      "name": "same actual state passed independent resident checks",
+      "passed": true,
+      "detail": 13
+    },
+    {
+      "name": "explicit checked-rebase build",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "resident memory remains below private STV window",
+      "passed": true,
+      "detail": {
+        "end": "06003ce8"
+      }
+    },
+    {
+      "name": "active original engine without terminal stop or error",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "versioned rebase counter records qualified updates",
+      "passed": true,
+      "detail": 34
+    },
+    {
+      "name": "initial resource workload completed",
+      "passed": true,
+      "detail": 39
+    },
+    {
+      "name": "native input and interrupt frame state records activity without errors",
+      "passed": true,
+      "detail": {
+        "frames": 5540,
+        "clock": 5556,
+        "input_polls": 5540
+      }
+    },
+    {
+      "name": "game table and sound adapter has no recorded error",
+      "passed": true,
+      "detail": {
+        "table_completed": 2,
+        "sound_calls": 4
+      }
+    },
+    {
+      "name": "original guard decision instructions remain intact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "guard remains an identified suspended original coroutine",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "current guard observation has valid BCD seconds and does not reject",
+      "passed": true,
+      "detail": {
+        "saved_seconds_hex": "00000012",
+        "rtc_seconds_hex": "12"
+      }
+    },
+    {
+      "name": "diagnostic rejection hook remains installed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "master PC remains within resident or original program",
+      "passed": true,
+      "detail": "06001a62"
+    }
+  ],
+  "state_sha256": "80c1fffcacdb3011d564c9be27bbd70779faf8706e23cb19944bf9816d2e54bd",
+  "kernel_sha256": "ef36229a2578b464c06397bf67c476287793a4ed0b8d8178ff8c6985914e1282",
+  "rebase_count": 34,
+  "completed_reads": 39,
+  "report": {
+    "magic": 1415007028,
+    "version": 3,
+    "bytes": 208,
+    "phase": 4,
+    "error": 0,
+    "trap_slot": 0,
+    "trap_return_pc": 0,
+    "trap_call_pc": 0,
+    "trap_sr": 0,
+    "trap_sp": 0,
+    "trap_gbr": 0,
+    "trap_vbr": 0,
+    "trap_r4": 0,
+    "trap_r5": 0,
+    "trap_r6": 0,
+    "trap_r7": 0,
+    "trap_r0": 34,
+    "trap_r1": 0,
+    "trap_r2": 0,
+    "trap_r3": 0,
+    "original_entry": 100679680,
+    "reset_enabled": 1,
+    "reset_calls": 1,
+    "reset_result": 0,
+    "config634_enabled": 1,
+    "fs_init_calls": 1,
+    "fs_ready": 1,
+    "ordinary_reads": 38,
+    "protected_reads": 2,
+    "completed_reads": 39,
+    "log_sequence": 40,
+    "last_destination": 2670592,
+    "last_size": 36720,
+    "last_lba": 2002,
+    "last_fnv1a32": 3556502068,
+    "last_caller": 101001038,
+    "preserved_retail_before": 4070992443,
+    "preserved_retail_before_original": 4070992443,
+    "copied_program_fnv1a32": 248807436,
+    "window_address": 100678912,
+    "window_bytes": 768,
+    "window_seed": 1
+  },
+  "task": [
+    "00800003",
+    "060c4be0",
+    "06036b78",
+    "060c4800"
+  ],
+  "saved_frame": [
+    "06036b9a",
+    "0607651c",
+    "00000012",
+    "06005634",
+    "00000000",
+    "00000050",
+    "06002058",
+    "0000000e"
+  ],
+  "rtc_seconds_hex": "12",
+  "input_state": [
+    1414090289,
+    5540,
+    5540,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    24,
+    0,
+    0
+  ],
+  "frame_state": [
+    65535,
+    65535,
+    2213,
+    3327,
+    3,
+    0,
+    17,
+    207,
+    5540,
+    5556,
+    0,
+    0
+  ],
+  "scope": "Bounded original execution with checked CD/RTC compensation. No claim of complete gameplay, audible sound or real Saturn hardware."
+}

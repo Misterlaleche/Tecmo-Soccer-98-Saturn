@@ -64,6 +64,16 @@ python3 native_cd_r03/original_boot/build_original.py \
   --region-word 0x4000
 ```
 
+La configuración actual añade la adaptación comprobada de la observación RTC durante lecturas síncronas, manteniendo la traza de rechazo:
+
+```sh
+python3 native_cd_r03/original_boot/build_original.py \
+  --retail-handoff --game-adapters --native-input --native-backup \
+  --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase
+```
+
+`--rtc-io-rebase` activa automáticamente el informe compacto v3 y exige el perfil completo de respaldo nativo. La configuración anterior sin esa opción corresponde al diagnóstico histórico del borrado.
+
 Comprueba en [ESTADO.md](ESTADO.md) cuál es el último resultado realmente capturado con esos argumentos. La presencia de una opción o de código compilable no demuestra por sí sola que el motor haya ejecutado ese camino.
 
 El build compila el kernel residente y la transición, prepara el programa parcheado, crea la imagen y ejecuta la verificación del disco. Las salidas están en `native_cd_r03/original_boot/`: `game.bin`, `game.cue`, `build_report.json`, `payload_manifest.json` y `disc_verification.json`. `JO_SDK_DIR` permite indicar otra ubicación del mismo SDK para este build; algunos scripts históricos de auditoría esperan la ruta canónica.
@@ -89,6 +99,26 @@ python3 native_cd_r03/tools/inspect_original.py \
 ```
 
 El `--expect-slot` mostrado corresponde a run03, sin respaldo nativo. Para otra configuración usa el servicio observado, siguiendo el informe del kernel y la inspección del estado. No conviertas una parada desconocida en éxito para satisfacer el verificador.
+
+Para el perfil RTC actual, usa una captura prolongada y su verificador específico:
+
+```sh
+python3 native_cd_r03/original_boot/run_state_extended.py \
+  native_cd_r03/original_boot/game.cue \
+  --out-dir local_runs/rtc_boot --seconds 110
+python3 native_cd_r03/tools/verify_rtc_progress.py \
+  local_runs/rtc_boot --build-dir native_cd_r03/original_boot
+```
+
+Una continuación conserva disco/BIOS/estado y comprueba que se ha reanudado el checkpoint:
+
+```sh
+python3 native_cd_r03/original_boot/run_state_extended.py \
+  native_cd_r03/original_boot/game.cue --resume-run local_runs/rtc_boot \
+  --out-dir local_runs/rtc_continue --seconds 20
+```
+
+La inyección de botones y sus límites se documentan en `native_cd_r03/boot_analysis/input_injection/README.md`. Los vídeos cortos pueden crecer mucho por el formato de grabación del emulador; usa preferentemente estados sin vídeo para las esperas largas y conserva cada fallo de captura como tal.
 
 El capturador configura BIOS retail, cartucho `none`, región NA y sonido desactivado para esta prueba. Esto verifica ejecución de código; no acredita audio audible ni funcionamiento en MODE físico. Antes de reconstruir otra imagen, conserva el disco, el estado capturado, el kernel y sus manifiestos juntos para poder verificarlos después.
 

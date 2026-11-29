@@ -30,6 +30,7 @@ def main():
     if not args.manifest_only:
         native = ROOT / "native_cd_r03/boot_analysis/native_input"
         backup = ROOT / "native_cd_r03/boot_analysis/native_backup"
+        rtc = ROOT / "native_cd_r03/boot_analysis/rtc_guard_contract"
         bridge = ROOT / "native_cd_r03/asset_tools/stv_services"
         cd = ROOT / "native_cd_r03/asset_tools/cd_backend"
         cases = [
@@ -38,6 +39,7 @@ def main():
             ("bridge610", ["-I" + str(native), bridge / "test_bridge.c", bridge / "twc_pad.c",
                            bridge / "twc_stv_clock.c", bridge / "twc_stv_bridge.c", native / "twc_native_input.c"]),
             ("native_backup", [backup / "test_native_backup.c", backup / "twc_native_backup.c"]),
+            ("rtc_guard", ["-DTWC_RTC_GUARD_HOST_TEST", rtc / "test_rtc_guard.c", rtc / "twc_rtc_guard.c"]),
             ("cd_reader", [cd / "test_cd_reader.c", cd / "twc_cd_reader.c"]),
         ]
         with tempfile.TemporaryDirectory(prefix="twc98-contracts-") as temp:

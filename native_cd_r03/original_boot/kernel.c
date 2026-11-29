@@ -1,6 +1,7 @@
 #include "kernel.h"
 #include "backend/twc_cd.h"
 #include "services/twc_stv_leaves.h"
+#include "services/twc_stv_config.h"
 #include "handoff/twc_retail_handoff.h"
 
 #ifndef TWC_ENABLE_RETAIL_HANDOFF
@@ -18,6 +19,12 @@
 #ifndef TWC_ENABLE_NATIVE_BACKUP
 #define TWC_ENABLE_NATIVE_BACKUP 0
 #endif
+#ifndef TWC_RTC_IO_REBASE
+#define TWC_RTC_IO_REBASE 0
+#endif
+#if TWC_RTC_IO_REBASE
+#include "rtc/twc_rtc_guard.h"
+#endif
 #if TWC_ENABLE_NATIVE_INPUT
 #include "input/twc_stv_bridge.h"
 TwcNativeInputState twc_native_input_state __attribute__((used, externally_visible));
@@ -31,7 +38,9 @@ TwcNativeBackup twc_native_backup_state __attribute__((used, externally_visible)
 #define R32(A) (*(volatile u32 *)(A))
 
 volatile TwcKernelReport twc_kernel_report __attribute__((section(".bss.report"), used, externally_visible));
+#if !TWC_COMPACT_DIAGNOSTICS
 volatile u32 twc_stv_call_counts[4] __attribute__((used, externally_visible));
+#endif
 extern u32 kernel_bss_start, kernel_bss_end;
 extern const unsigned char twc_service_stubs[];
 extern void twc_service660(void), twc_service668(void), twc_service66c(void), twc_service634(void);
@@ -163,6 +172,9 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
     volatile TwcFsRecord *record;
     u32 i, capacity;
     int result;
+#if TWC_RTC_IO_REBASE
+    u32 rtc_cookie;
+#endif
     /* Preserve the original readers' observed flag write even on an error. */
     R8(0x0607931cu) = 1u;
     record = &twc_kernel_report.files[twc_kernel_report.log_sequence & (TWC_FS_LOG_COUNT - 1u)];
@@ -182,6 +194,9 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
         record->name[i] = name[i];
         if (name[i] == 0) break;
     }
+#if TWC_RTC_IO_REBASE
+    rtc_cookie = twc_rtc_guard_begin();
+#endif
     result = twc_cd_find_root(name, &file);
     if (result != 0) {
         record->result = twc_cd_status.code;
@@ -205,6 +220,11 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
     twc_kernel_report.last_fnv1a32 = record->fnv1a32;
     record->result = 0u;
     ++twc_kernel_report.completed_reads;
+#if TWC_RTC_IO_REBASE
+    /* In this explicit report variant, trap_r0 counts successful checked
+       observation-boundary updates until a real terminal trap replaces it. */
+    twc_kernel_report.trap_r0 += twc_rtc_guard_end(rtc_cookie, 0);
+#endif
     twc_kernel_report.phase = TWC_KERNEL_READ_DONE;
     return 0u;
 }
@@ -250,7 +270,7 @@ twc_kernel_boot(void)
     /* No CRT or GBR-relative runtime is used. Clear only this linked BSS. */
     for (p = &kernel_bss_start; p < &kernel_bss_end; ++p) *p = 0u;
     twc_kernel_report.magic = 0x54574b34u; /* TWK4 */
-    twc_kernel_report.version = 2u;
+    twc_kernel_report.version = TWC_REPORT_VERSION;
     twc_kernel_report.bytes = sizeof(twc_kernel_report);
     twc_kernel_report.phase = TWC_KERNEL_STARTING;
     twc_kernel_report.original_entry = 0x06004000u;
@@ -272,11 +292,21 @@ twc_kernel_boot(void)
            explicit callable slots consume resident code. */
         R32(TWC_STV_BASE + offset) = (u32)(twc_service_stubs + i * 8u);
     }
+#if TWC_COMPACT_DIAGNOSTICS
+    R32(TWC_STV_BASE + 0x60u) = (u32)&twc_stv_copy20;
+    R32(TWC_STV_BASE + 0x68u) = (u32)&twc_stv_queue_pop;
+    R32(TWC_STV_BASE + 0x6cu) = (u32)&twc_stv_copy4;
+#else
     R32(TWC_STV_BASE + 0x60u) = (u32)&twc_service660;
     R32(TWC_STV_BASE + 0x68u) = (u32)&twc_service668;
     R32(TWC_STV_BASE + 0x6cu) = (u32)&twc_service66c;
+#endif
 #if TWC_ENABLE_CONFIG634
+#if TWC_COMPACT_DIAGNOSTICS
+    R32(TWC_STV_BASE + 0x34u) = (u32)&twc_stv_copy8;
+#else
     R32(TWC_STV_BASE + 0x34u) = (u32)&twc_service634;
+#endif
 #endif
 #if TWC_ENABLE_RETAIL_HANDOFF
     R32(TWC_STV_BASE + 0x28u) = (u32)&reset_service;

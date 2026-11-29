@@ -20,6 +20,11 @@ NAMES = ("magic version bytes phase error trap_slot trap_return_pc trap_call_pc 
          "preserved_retail_before_original copied_program_fnv1a32 window_address "
          "window_bytes window_seed").split()
 
+# v3 retains the fixed 168-byte prefix and one 40-byte file record. In its
+# active RTC profile, trap_r0 is a rebase counter until a terminal trap replaces
+# the register capture. Older archived states remain readable unchanged.
+REPORT_LAYOUTS = ((1, 808), (2, 328), (3, 208))
+
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -46,7 +51,7 @@ def main():
 
     report = dict(zip(NAMES, struct.unpack(">42I", block("_twc_kernel_report", 168))))
     records = []
-    if (report["version"], report["bytes"]) not in ((1, 808), (2, 328)):
+    if (report["version"], report["bytes"]) not in REPORT_LAYOUTS:
         raise ValueError("Unrecognized resident report version/size")
     raw = block("_twc_kernel_report", report["bytes"])[168:]
     for index in range(len(raw) // 40):
@@ -74,7 +79,7 @@ def main():
     image_input = next(x for x in run["input_images_before_run"] if x["role"] == "CUE-referenced emulator input")
     check("frozen executed disc identity", image.exists() and sha(image.read_bytes()) == image_input["sha256"])
     check("resident report header", report["magic"] == 0x54574b34 and
-          (report["version"], report["bytes"]) in ((1, 808), (2, 328)))
+          (report["version"], report["bytes"]) in REPORT_LAYOUTS)
     kernel = (a.build_dir / "build/kernel.bin").read_bytes()
     check("kernel image identity", sha(kernel) == manifest["kernel_sha256"])
     check("entire live resident initialized image", ram[0xd00:0xd00 + len(kernel)] == kernel,
@@ -106,6 +111,8 @@ def main():
         check("original high-RAM BSS clear", not any(ram[0x764d0:]))
 
     extras = {}
+    if report["version"] == 3 and report["phase"] != 255:
+        extras["rtc_rebases"] = report["trap_r0"]
     for symbol, count in (("_twc_stv_call_counts", 4), ("_twc_cd_status", 14), ("_twc_game_adapter_report", 13)):
         if symbol in symbols:
             extras[symbol] = list(struct.unpack(f">{count}I", block(symbol, 4 * count)))

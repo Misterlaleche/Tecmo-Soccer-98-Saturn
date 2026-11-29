@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "host_contract": {
+    "passed": true,
+    "named_cases": 52,
+    "invalid_exit_bytes": 196,
+    "assertions": 1517
+  },
+  "sh2_compile_succeeded": true,
+  "sh2_code_and_literals_bytes": 336,
+  "sh2_bss_bytes": 0,
+  "trace_only_begin_and_identity_bytes_before_final_link": 248,
+  "sections": [
+    {
+      "name": ".text",
+      "bytes": 0,
+      "nobits": false,
+      "flags": 6
+    },
+    {
+      "name": ".data",
+      "bytes": 0,
+      "nobits": false,
+      "flags": 3
+    },
+    {
+      "name": ".bss",
+      "bytes": 0,
+      "nobits": true,
+      "flags": 3
+    },
+    {
+      "name": ".text.frame_matches",
+      "bytes": 120,
+      "nobits": false,
+      "flags": 6
+    },
+    {
+      "name": ".text.twc_rtc_guard_begin",
+      "bytes": 128,
+      "nobits": false,
+      "flags": 6
+    },
+    {
+      "name": ".text.twc_rtc_guard_end",
+      "bytes": 88,
+      "nobits": false,
+      "flags": 6
+    }
+  ],
+  "undefined_external_symbols": [],
+  "stack_usage_compiler_report": [
+    "twc_rtc_guard.c:15:12:frame_matches\t0\tstatic",
+    "twc_rtc_guard.c:31:10:twc_rtc_guard_begin\t16\tstatic",
+    "twc_rtc_guard.c:47:10:twc_rtc_guard_end\t8\tstatic"
+  ],
+  "host_compile_command": [
+    "cc",
+    "-DTWC_RTC_GUARD_HOST_TEST",
+    "-std=c99",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "twc_rtc_guard.c",
+    "test_rtc_guard.c",
+    "-o",
+    "build/test_rtc_guard"
+  ],
+  "sh2_compile_command": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+    "-m2",
+    "-mb",
+    "-Os",
+    "-std=gnu99",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-common",
+    "-fno-pic",
+    "-fno-tree-loop-distribute-patterns",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-Wall",
+    "-Wextra",
+    "-Wshadow",
+    "-Werror",
+    "-fstack-usage",
+    "-c",
+    "twc_rtc_guard.c",
+    "-o",
+    "build/twc_rtc_guard.o"
+  ],
+  "source_sha256": "180ffb880fa50a63a1f695d9acc5c4741063194ec876deb1399d61e7eaf8703f",
+  "header_sha256": "c766c1c056aabd5271fda2967c2cd838116167c3871911ae305aee86631fc207",
+  "test_sha256": "e45c63c9fb93fed019e5baa2922010e5caa7d9ea751e113df9e4ad55b7b91f36",
+  "object_sha256": "ce101e3b493ade9d79b11f593b24a9cbbe48c81b1d92049aa972762990f8fb85",
+  "implementation_scope": "Entry-gated pause policy for one identified RTC observation across successful synchronous CD loading.",
+  "cookie_layout": {
+    "previous_bcd": "bits0..7",
+    "entry_bcd": "bits8..15",
+    "eligible": "bit16"
+  },
+  "mutation": "Only the saved R13 word at0x060c4be8, after success and revalidation.",
+  "identity_scope": "Audited TCB/frame identity fields and unchanged saved R13; not every saved frame word.",
+  "independent_review": {
+    "reviewer": "prior_art",
+    "result": "No concrete ABI, bounds or valid-BCD predicate blocker for the declared synchronous non-reentrant profile.",
+    "limitation": "No elapsed-time or RTC direction validation; a valid clock change within I/O can be rebased."
+  },
+  "actual_saturn_or_sh2_execution_of_component_performed": false,
+  "game_or_disc_modified_by_this_verifier": false,
+  "limits": [
+    "Final linked growth includes caller and instrumentation changes, not measured here.",
+    "No persistent state, but the caller retains one4-byte cookie on its existing stack.",
+    "Do not activate end() in a trace-only build.",
+    "Reentrant or asynchronous readers invalidate this contract.",
+    "No byte-for-byte identity claim is made for untested saved R8-R12."
+  ]
+}

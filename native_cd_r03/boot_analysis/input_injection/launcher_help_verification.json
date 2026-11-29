@@ -1,0 +1,23 @@
+{
+  "exit_code": 255,
+  "mednafen_1_32_1_banner": true,
+  "preload_references": [
+    "6:\tfile=/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/libtwc_sdl_input.so [0];  needed by /bin/sh [0]",
+    "6:\tfile=/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/libtwc_sdl_input.so [0];  generating link map",
+    "6:\tcalling init: /workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/libtwc_sdl_input.so",
+    "7:\tfile=/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/libtwc_sdl_input.so [0];  needed by ln [0]",
+    "7:\tfile=/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/libtwc_sdl_input.so [0];  generating link map",
+    "7:\tcalling init: /workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/libtwc_sdl_input.so",
+    "8:\tfile=/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/libtwc_sdl_input.so [0];  needed by ln [0]",
+    "8:\tfile=/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/libtwc_sdl_input.so [0];  generating link map",
+    "8:\tcalling init: /workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/libtwc_sdl_input.so",
+    "6:\tfile=/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/libtwc_sdl_input.so [0];  needed by /workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/bin/mednafen [0]",
+    "6:\tfile=/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/libtwc_sdl_input.so [0];  generating link map",
+    "6:\tcalling init: /workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/libtwc_sdl_input.so",
+    "6:\tinitialize program: /workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/bin/mednafen",
+    "6:\tcalling fini: /workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/libtwc_sdl_input.so [0]"
+  ],
+  "command_kind": "AppRun -help, no game supplied",
+  "SHARUN_ALLOW_LD_PRELOAD": "1",
+  "game_loaded": false
+}

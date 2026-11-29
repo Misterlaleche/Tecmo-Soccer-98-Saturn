@@ -1,0 +1,193 @@
+{
+  "schema": 1,
+  "scope": "Read-only source and frozen run10 capture analysis; no emulation resumed and no port code changed.",
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "state_sha256": "d191e884286a692d370078757e5f64d29abe46b15d39ce4f1fffecd50ac0e8ca",
+  "checks": {
+    "generic_passed": true,
+    "rtc_progress_passed": true,
+    "process7_script_identity": true,
+    "current_script_next_matches_two_team_opcode": true,
+    "display_on_named_field": true,
+    "enabled_A_offsets_all_minus256": true
+  },
+  "report": {
+    "phase": 4,
+    "error": 0,
+    "completed_reads": 50,
+    "qualified_rebases": 45,
+    "current_file_record": {
+      "caller": 100692708,
+      "destination": 2670592,
+      "file_bytes": 0,
+      "lba": 0,
+      "result": 4294967295,
+      "fnv1a32": 0,
+      "kind": 1,
+      "index": 0,
+      "name": "TEXHM1.DAT"
+    },
+    "master_pc": 100670050,
+    "cd_status_words": [
+      0,
+      16,
+      4063,
+      16768,
+      5061,
+      2395,
+      371,
+      4904960,
+      4383556,
+      4,
+      52,
+      1536,
+      33364,
+      475136
+    ]
+  },
+  "video": {
+    "TVMD": 33219,
+    "DisplayOn": 1,
+    "HRes": 3,
+    "InterlaceMode": 3,
+    "BGON": 4099,
+    "CLOFEN": 83,
+    "CLOFSL": 0,
+    "COAR_COAG_COAB": [
+      256,
+      256,
+      256
+    ],
+    "offset_A_signed9": [
+      -256,
+      -256,
+      -256
+    ],
+    "live_SGL_shadow_060ffdd4_hex": "010001000100",
+    "fade_control_0609620c_hex": "00000001000400000000100000000400"
+  },
+  "script": {
+    "current_tcb": 101154984,
+    "task_words": [
+      9437184,
+      101475196,
+      100758156,
+      101474304
+    ],
+    "script_start": 101137473,
+    "script_next": 101137694,
+    "opcode_at": 101137691,
+    "opcode_and_parameters_hex": "2a0107",
+    "meaning": "Original opcode2a supplies the two team selectors1 and7 and calls the shared texture import path.",
+    "source_bytes_06073d16_through_2b": "1c1d2d1e042a01072c012e000002c00050016824151b",
+    "next_fade_in_opcode_address": 101137707,
+    "call_chain": [
+      "0601728c process7",
+      "06017400 bytecode interpreter",
+      "06017b04 calls06017358",
+      "06017374 calls060072d6",
+      "060072e0 calls06007534",
+      "060075c8 tailcalls original ordinary reader060096bc, preserving caller060072e4"
+    ],
+    "captured_stack_support": {
+      "060c637c": "06017b08",
+      "060c6370": "06017378",
+      "060c6350": "060072e4"
+    }
+  },
+  "texture": {
+    "name": "TEXHM1.DAT",
+    "selector_byte_06076568": 129,
+    "variant_selection": "0x81 has the high bit set, selecting H; its low7bits are1.",
+    "destination": 2670592,
+    "catalog_bytes": 55668,
+    "catalog_cpu_order_sha256": "8556bfb755ec552dcdcb27fc5c673b1e8dc35997769bbaca378a4db2149e6377",
+    "read_state": "Current record has file_bytes0 and lba0, so the captured operation is still ISO lookup. Global last_size/last_lba still describe the preceding file."
+  },
+  "inputs": {
+    "credits": 1,
+    "starts": [
+      0,
+      0
+    ],
+    "continues": [
+      0,
+      0
+    ]
+  },
+  "conclusions": [
+    "The screen is not globally disabled: TVMDbit15 and the serialized DisplayOn field are set.",
+    "Original color-offset A is enabled for the selected planes/sprites with signed9bit RGB offsets -256; black output is consistent with that deliberate game fade state.",
+    "The source scene bytes perform fade-out opcode1c and wait1d before opcode2a loads two-team textures; fade-in opcode1b follows later. Fade state3/4 subtracts toward0x1000, then RGB output shifts right4 to0x100; state1/2 adds toward0x1ff0.",
+    "This is an original scripted scene asset-loading path. Attract/demo is consistent with no consumed start and the script context, but an exact scene label is not proven by this bounded audit.",
+    "The single snapshot does not prove the next file completes. It contains no reader error or terminal RTC stop; new captures can test continued progress without altering the fade."
+  ],
+  "source_ranges": [
+    {
+      "raw_start": 94860,
+      "raw_end_exclusive": 94898,
+      "purpose": "Process7 script entry",
+      "sha256": "af6ffb8100d5b0faf1e8e4aeac753cae31bdfbd6d20f5b123326aae642abdd52"
+    },
+    {
+      "raw_start": 95336,
+      "raw_end_exclusive": 95370,
+      "purpose": "Bytecode dispatch",
+      "sha256": "75ed3414aa1e451d1a9eabad5893447354676e58f28dee7135ad664e7a9ac702"
+    },
+    {
+      "raw_start": 96940,
+      "raw_end_exclusive": 97036,
+      "purpose": "Opcode2a two-team parameters and load",
+      "sha256": "9eb98e68840a6f67ee1abd90449a8046cd77674e4cb88fe14e2df53df699d6cf"
+    },
+    {
+      "raw_start": 95064,
+      "raw_end_exclusive": 95104,
+      "purpose": "Two texture import functions",
+      "sha256": "48e6bd4e0d4ae822d50b570cd7182b8ca9e6bdf6317e044be61577a2b4193856"
+    },
+    {
+      "raw_start": 29398,
+      "raw_end_exclusive": 29456,
+      "purpose": "First texture import wrapper",
+      "sha256": "83640dff9489e83dbd596131b807f0d563e7e473cd528ae0d460031064d51c89"
+    },
+    {
+      "raw_start": 30004,
+      "raw_end_exclusive": 30156,
+      "purpose": "Texture filename construction and tail reader",
+      "sha256": "b7ac3a0a2421a68c25ef5cc8344a6a4b287ee11d2c9114d42e6b63b206523c68"
+    },
+    {
+      "raw_start": 97586,
+      "raw_end_exclusive": 97638,
+      "purpose": "Fade control opcodes1b/1c/1d",
+      "sha256": "e96b82a616905be2cf60cc6348f7c352a68ab2cd26d0fc5da301498403c1ce51"
+    },
+    {
+      "raw_start": 253816,
+      "raw_end_exclusive": 254008,
+      "purpose": "Fade states1..4 and limits",
+      "sha256": "687f64c1871e788ef1168d1a19935b8a4b597c8955e88e49226e3b141fc0e4d3"
+    },
+    {
+      "raw_start": 254176,
+      "raw_end_exclusive": 254206,
+      "purpose": "RGB fade output",
+      "sha256": "6d4b6e2916c7f74f6d9a3292fca88a2ba9799c413339a65d6cf510e99ae26039"
+    },
+    {
+      "raw_start": 372972,
+      "raw_end_exclusive": 372986,
+      "purpose": "Original SGL color-offset A shadow setter",
+      "sha256": "9dd10a94d9deb0509b42f4e7ef05a8c5f10bbe6d4a2ec85092925e6636dd1a98"
+    }
+  ],
+  "register_reference": {
+    "source": "cd_environment/sdk/joengine-2026.7/jo_engine/vdp2.c",
+    "sha256": "b3dfb6a53a7c5124b2ec18c5c649c37d084229df93c282c4bdb6649d73a7a418",
+    "facts": "JO_VDP2_COLOR_OFFSET_MASK=0x1ff with signed9bit comment; jo_set_screen_color_filter_a writes COAR/COAG/COAB, clears selected CLOFSL bits and sets CLOFEN."
+  },
+  "later_parent_observation_not_independently_replayed": "Parent subsequently reported a trophy/intro scene with CREDIT1 in a resumed partial run11_startvideo and reads69 to72. This was not inspected or re-executed by this reviewer; the bounded saved proof above concerns run10."
+}

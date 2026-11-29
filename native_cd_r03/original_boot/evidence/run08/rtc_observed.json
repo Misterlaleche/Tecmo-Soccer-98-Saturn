@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "diagnostic_alias": "630 is the RTC-reject trace, not an original BIOS630 service invocation",
+  "state_sha256": "6b462ba71d416d11837919815739d53f14a1fc2704f9b14def723760ba0b52ea",
+  "old_seconds_bcd_from_live_R13": "45",
+  "rtc_pointer": "0605e15c",
+  "current_rtc_hex": "20260b29085422",
+  "current_seconds_bcd": "22",
+  "compared_current_decade": "20",
+  "old_decade": "40",
+  "allowed_next_decade": "50",
+  "kernel_changed_bytes": 0,
+  "slave_cpu": {
+    "PC": [
+      "0x6062bd2"
+    ],
+    "R": [
+      "0xe",
+      "0xfffffe11",
+      "0x260ffc48",
+      "0x60e7658",
+      "0x260f1eb0",
+      "0x30000",
+      "0x60632c4",
+      "0x6066ad8",
+      "0x6066ae4",
+      "0x6063adc",
+      "0x60e7638",
+      "0x60cce98",
+      "0x46",
+      "0x0",
+      "0x25e",
+      "0x60ff700"
+    ],
+    "CtrlRegs": [
+      "0x3f1",
+      "0x60ffc00",
+      "0x6000400"
+    ],
+    "SysRegs": [
+      "0xffffff97",
+      "0xd72845a7",
+      "0x6062bb0"
+    ]
+  },
+  "scope": "Observed diagnostic stop before original rejected callback submission; CD-entry/exit timestamp trace is not present in this build."
+}

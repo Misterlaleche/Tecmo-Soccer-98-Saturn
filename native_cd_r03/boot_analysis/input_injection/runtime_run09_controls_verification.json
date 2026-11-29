@@ -1,0 +1,293 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": [
+    {
+      "name": "actual saved-state hashes match both execution receipts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "after run explicitly resumed the exact baseline without changing it",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "both live resident images match the frozen manifest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native input and frame states have expected structure and no error",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "event script and log match the execution receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "one successful event stream with complete releases and no injector error",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual submitted key sequence exactly matches the requested schedule",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native frame and pad sampling continued from the mature checkpoint",
+      "passed": true,
+      "detail": {
+        "frames": 224,
+        "clock_counter": 225,
+        "pad_samples": 91,
+        "pad_busy": 133,
+        "private_commits": 1
+      }
+    },
+    {
+      "name": "exactly one port1 coin was processed and awarded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "shared credit ledger matches awards minus accepted starts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "private publication and cabinet shadow reflect the credit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "final pad and logical inputs are neutral with no unsupported pad",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native execution remains without terminal input or kernel trap",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "manifest_sha256": "943f14067ce62f1766d2a8ae505eeb1edcad239a3dd3bc1ecc5065482c721cf2",
+  "before": {
+    "directory": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run09",
+    "state_path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run09/emulator_state/mcs/game.31f5203da569c07b3ea95ae65e52a08e.mca",
+    "state_sha256": "ec4fcc672779868e2c32f0a99365c0c1290d369fee27dc64be04391a3f4d5d6f",
+    "receipt_state_sha256": "ec4fcc672779868e2c32f0a99365c0c1290d369fee27dc64be04391a3f4d5d6f",
+    "receipt_sha256": "d2bb3faec697f180d8655d3194b3a200e1afce077d8b7958b46c0606dde0ceb1",
+    "input": {
+      "magic": 1414090289,
+      "poll_sequence": 5436,
+      "credited_sequence": 5436,
+      "last_error": 0,
+      "raw_port0": 0,
+      "raw_port1": 0,
+      "raw_port2": 0,
+      "raw_port3": 0,
+      "raw_port4": 0,
+      "raw_port5": 0,
+      "coins0": 0,
+      "coins1": 0,
+      "coins_processed": 0,
+      "credits_awarded": 0,
+      "starts0": 0,
+      "starts1": 0,
+      "continues0": 0,
+      "continues1": 0,
+      "dropped_notifications": 0,
+      "credit_limit": 24,
+      "credits": 0,
+      "remainder": 0
+    },
+    "frame": {
+      "pad_raw0": 65535,
+      "pad_raw1": 65535,
+      "pad_samples": 2168,
+      "pad_busy": 3268,
+      "pad_connected": 3,
+      "pad_unsupported": 0,
+      "pad_last_sf": 17,
+      "pad_last_sr": 207,
+      "frames": 5436,
+      "clock_counter": 5451,
+      "last_error": 0,
+      "private_commits": 0
+    },
+    "report": {
+      "magic": 1415007028,
+      "version": 3,
+      "bytes": 208,
+      "phase": 5,
+      "error": 0,
+      "trap_slot": 0,
+      "rtc_rebases": 33,
+      "completed_reads": 38,
+      "log_sequence": 38
+    },
+    "live_resident_sha256": "ef36229a2578b464c06397bf67c476287793a4ed0b8d8178ff8c6985914e1282",
+    "private_window": {
+      "published_credits": 0,
+      "player_status0": 0,
+      "player_status1": 0,
+      "coin_counter": 0,
+      "input_system_record_hex": "0000000000000000",
+      "notification_indices_hex": "00000000"
+    },
+    "master_pc": "0605ede6"
+  },
+  "after": {
+    "directory": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run09_controls",
+    "state_path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run09_controls/emulator_state/mcs/game.31f5203da569c07b3ea95ae65e52a08e.mca",
+    "state_sha256": "c3376601a0157781696b070c31010074a6ec4ca797287495790b0e3280cdc768",
+    "receipt_state_sha256": "c3376601a0157781696b070c31010074a6ec4ca797287495790b0e3280cdc768",
+    "receipt_sha256": "3a6499fafc96b9aa40a91315b3be81d986ab0f3813dc2d3d0aa20e2424e72a65",
+    "input": {
+      "magic": 1414090289,
+      "poll_sequence": 5660,
+      "credited_sequence": 5660,
+      "last_error": 0,
+      "raw_port0": 0,
+      "raw_port1": 0,
+      "raw_port2": 0,
+      "raw_port3": 0,
+      "raw_port4": 0,
+      "raw_port5": 0,
+      "coins0": 1,
+      "coins1": 0,
+      "coins_processed": 1,
+      "credits_awarded": 1,
+      "starts0": 0,
+      "starts1": 0,
+      "continues0": 0,
+      "continues1": 0,
+      "dropped_notifications": 0,
+      "credit_limit": 24,
+      "credits": 1,
+      "remainder": 0
+    },
+    "frame": {
+      "pad_raw0": 65535,
+      "pad_raw1": 65535,
+      "pad_samples": 2259,
+      "pad_busy": 3401,
+      "pad_connected": 3,
+      "pad_unsupported": 0,
+      "pad_last_sf": 17,
+      "pad_last_sr": 207,
+      "frames": 5660,
+      "clock_counter": 5676,
+      "last_error": 0,
+      "private_commits": 1
+    },
+    "report": {
+      "magic": 1415007028,
+      "version": 3,
+      "bytes": 208,
+      "phase": 4,
+      "error": 0,
+      "trap_slot": 0,
+      "rtc_rebases": 35,
+      "completed_reads": 40,
+      "log_sequence": 41
+    },
+    "live_resident_sha256": "ef36229a2578b464c06397bf67c476287793a4ed0b8d8178ff8c6985914e1282",
+    "private_window": {
+      "published_credits": 1,
+      "player_status0": 2,
+      "player_status1": 2,
+      "coin_counter": 1,
+      "input_system_record_hex": "0000000000000000",
+      "notification_indices_hex": "00010101"
+    },
+    "master_pc": "06001a62"
+  },
+  "native_input_deltas": {
+    "poll_sequence": 224,
+    "credited_sequence": 224,
+    "raw_port0": 0,
+    "raw_port1": 0,
+    "raw_port2": 0,
+    "raw_port3": 0,
+    "raw_port4": 0,
+    "raw_port5": 0,
+    "coins0": 1,
+    "coins1": 0,
+    "coins_processed": 1,
+    "credits_awarded": 1,
+    "starts0": 0,
+    "starts1": 0,
+    "continues0": 0,
+    "continues1": 0,
+    "dropped_notifications": 0,
+    "credits": 1,
+    "remainder": 0
+  },
+  "native_frame_deltas": {
+    "frames": 224,
+    "clock_counter": 225,
+    "pad_samples": 91,
+    "pad_busy": 133,
+    "private_commits": 1
+  },
+  "host_event_records": [
+    {
+      "type": "key_event",
+      "index": 0,
+      "scheduled_ms": 1000,
+      "monotonic_ms": 46648498,
+      "elapsed_ms": 1000,
+      "scancode": 95,
+      "down": 1,
+      "push_result": 1
+    },
+    {
+      "type": "key_event",
+      "index": 1,
+      "scheduled_ms": 1300,
+      "monotonic_ms": 46648798,
+      "elapsed_ms": 1300,
+      "scancode": 95,
+      "down": 0,
+      "push_result": 1
+    },
+    {
+      "type": "key_event",
+      "index": 2,
+      "scheduled_ms": 2200,
+      "monotonic_ms": 46649698,
+      "elapsed_ms": 2200,
+      "scancode": 40,
+      "down": 1,
+      "push_result": 1
+    },
+    {
+      "type": "key_event",
+      "index": 3,
+      "scheduled_ms": 2500,
+      "monotonic_ms": 46649998,
+      "elapsed_ms": 2500,
+      "scancode": 40,
+      "down": 0,
+      "push_result": 1
+    }
+  ],
+  "actual_hold_ms": [
+    300,
+    300
+  ],
+  "coin_transaction_observed": true,
+  "accepted_start_transactions_observed": 0,
+  "conclusion": "One native port1 coin/release transaction is proven. No accepted original start transaction is present in this capture.",
+  "limits": [
+    "The host START event pair was queued, but the snapshot does not retain every native pad edge.",
+    "No accepted start during a blocked CD read is not by itself an input bug.",
+    "This verifier reads existing captures and starts no emulator or game.",
+    "No audible sound, visual gameplay or real Saturn hardware result is claimed."
+  ]
+}

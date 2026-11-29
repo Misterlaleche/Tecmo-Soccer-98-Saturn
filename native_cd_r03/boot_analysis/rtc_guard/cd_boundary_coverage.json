@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "adapter_source_sha256": "2585800384603e25e325666ef049129ce605139cdfd57944b1b27103833a1205",
+  "source_ranges": [
+    {
+      "raw_start": 16720,
+      "raw_end_exclusive": 16732,
+      "sha256": "2222b881c86ba065df3916206abaf9b725f2a19e610277aae4420046df511af7"
+    },
+    {
+      "raw_start": 21744,
+      "raw_end_exclusive": 21798,
+      "sha256": "8c840d67349ea10032dca7a77f15a1f3c16e0ed96555ed48e588652cabb27474"
+    },
+    {
+      "raw_start": 22394,
+      "raw_end_exclusive": 22426,
+      "sha256": "c8de3e802477ccfc0fca75d388c563d713ca2e62946ee24e19d08ba2267c1087"
+    },
+    {
+      "raw_start": 253522,
+      "raw_end_exclusive": 253554,
+      "sha256": "f39f5428d9a9f52de193a8f720db866e9f10081a29ff697f088f630e400803ef"
+    },
+    {
+      "raw_start": 372972,
+      "raw_end_exclusive": 372986,
+      "sha256": "9dd10a94d9deb0509b42f4e7ef05a8c5f10bbe6d4a2ec85092925e6636dd1a98"
+    },
+    {
+      "raw_start": 28080,
+      "raw_end_exclusive": 28146,
+      "sha256": "ae7637adb5ab48ef65411ff5dfbb12a85fcef8dfd6f2e91fdc23616fcb92ccce"
+    }
+  ],
+  "table_readers": [
+    {
+      "name": "CAPA",
+      "entry": 100702956,
+      "read_bytes": 32768,
+      "raw_source_offset": 786432,
+      "pc_literal_xrefs": [
+        {
+          "pc": 100685716,
+          "literal": 100685836,
+          "destination_register": 3
+        }
+      ]
+    },
+    {
+      "name": "ACCT",
+      "entry": 100702920,
+      "read_bytes": 229376,
+      "raw_source_offset": 655360,
+      "pc_literal_xrefs": [
+        {
+          "pc": 100691410,
+          "literal": 100692032,
+          "destination_register": 2
+        }
+      ]
+    }
+  ],
+  "observed_reports": [
+    {
+      "run": "run05",
+      "report_sha256": "ab13e3a70245d07eda47da6dc481fa8daf74829c6355e8938f6995545da82f4f",
+      "table_calls": 1,
+      "last_raw_offset": 786432,
+      "last_bytes": 32768,
+      "last_fnv1a32": 2561050671,
+      "table_completed": 1
+    },
+    {
+      "run": "run07",
+      "report_sha256": "13dbac2eb755ad4083b63f6751d850c71057560768a8c6ea6225a0019c05e665",
+      "table_calls": 1,
+      "last_raw_offset": 786432,
+      "last_bytes": 32768,
+      "last_fnv1a32": 2561050671,
+      "table_completed": 1
+    },
+    {
+      "run": "run08",
+      "report_sha256": "b329eceae1c0c31caf1bb35c094955ed34307b116e8cc33ad2407445ea2d60e3",
+      "table_calls": 2,
+      "last_raw_offset": 655360,
+      "last_bytes": 229376,
+      "last_fnv1a32": 953439036,
+      "table_completed": 2
+    }
+  ],
+  "initial_capa_order": [
+    "Main06004150..56 creates process1 at0600577a.",
+    "Process1 creates guard13 at06005786 through060054f0, which marks the different process00a0 and returns.",
+    "The only intervening call0603de52 invokes leaf0605b0ec (three GBR word stores, RTS). No yield or scheduler call occurs on this path.",
+    "CAPA is called06005796 after guard creation but before guard13 has executed or sampled its first old-seconds baseline."
+  ],
+  "acct_qualification": "ACCT is called at06006dd4 in later original code, reads224 KiB via load_table/find_root/read_at, and completed before the run08 rejected-branch trace. This bypasses the new read_file begin/end boundary. No duration measurement or proof that ACCT alone caused that rejection exists.",
+  "scope": "Bounded source and already captured reports only. No change to adapter integration, no new native execution, and no assumption that the table reads are short."
+}

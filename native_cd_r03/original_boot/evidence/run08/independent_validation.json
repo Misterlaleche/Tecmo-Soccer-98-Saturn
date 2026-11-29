@@ -1,0 +1,237 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "clean actual emulator exit with unchanged inputs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "audited retail BIOS and no expansion cartridge",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "autosave hash matches execution receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen executed disc identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "resident report header",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "kernel image identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "entire live resident initialized image",
+      "passed": true,
+      "detail": {
+        "bytes": 9048,
+        "live_sha256": "11369d053a94eba743f43aa912bfe45b0eb1e97b4baa5fc421c2c741e9b9127b"
+      }
+    },
+    {
+      "name": "original entry and full-copy checksum recorded",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retail BIOS preserved before original entry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "private ST-V window address",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all initialized-code patch bytes in live game",
+      "passed": true,
+      "detail": 45
+    },
+    {
+      "name": "expected deliberate unknown-service stop",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original service call return address",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "retail-compatible reset actually completed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "native independent filesystem init reached",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "execution_receipt": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run08/run.json",
+  "build_manifest": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/payload_manifest.json",
+  "state_sha256": "6b462ba71d416d11837919815739d53f14a1fc2704f9b14def723760ba0b52ea",
+  "report": {
+    "magic": 1415007028,
+    "version": 2,
+    "bytes": 328,
+    "phase": 255,
+    "error": 0,
+    "trap_slot": 100664880,
+    "trap_return_pc": 100887504,
+    "trap_call_pc": 100887500,
+    "trap_sr": 256,
+    "trap_sp": 101469184,
+    "trap_gbr": 101710848,
+    "trap_vbr": 100663296,
+    "trap_r4": 100887508,
+    "trap_r5": 100887508,
+    "trap_r6": 32,
+    "trap_r7": 101147868,
+    "trap_r0": 32,
+    "trap_r1": 144,
+    "trap_r2": 69,
+    "trap_r3": 80,
+    "original_entry": 100679680,
+    "reset_enabled": 1,
+    "reset_calls": 1,
+    "reset_result": 0,
+    "config634_enabled": 1,
+    "fs_init_calls": 1,
+    "fs_ready": 1,
+    "ordinary_reads": 22,
+    "protected_reads": 2,
+    "completed_reads": 24,
+    "log_sequence": 24,
+    "last_destination": 2670592,
+    "last_size": 42068,
+    "last_lba": 1469,
+    "last_fnv1a32": 2717481538,
+    "last_caller": 101001088,
+    "preserved_retail_before": 4070992443,
+    "preserved_retail_before_original": 4070992443,
+    "copied_program_fnv1a32": 4130142689,
+    "window_address": 100678912,
+    "window_bytes": 768,
+    "window_seed": 1
+  },
+  "files": [
+    {
+      "caller": 100694220,
+      "destination": 2670592,
+      "file_bytes": 76796,
+      "lba": 732,
+      "result": 0,
+      "fnv1a32": 2345524390,
+      "kind": 1,
+      "index": 0,
+      "name": "CEL_IN.DAT"
+    },
+    {
+      "caller": 100694194,
+      "destination": 2097152,
+      "file_bytes": 547512,
+      "lba": 1715,
+      "result": 0,
+      "fnv1a32": 3015180929,
+      "kind": 1,
+      "index": 1,
+      "name": "MOTION.DAT"
+    },
+    {
+      "caller": 100910980,
+      "destination": 2818048,
+      "file_bytes": 33488,
+      "lba": 2020,
+      "result": 0,
+      "fnv1a32": 26163546,
+      "kind": 1,
+      "index": 2,
+      "name": "MSG_OPE2.DAT"
+    },
+    {
+      "caller": 101001088,
+      "destination": 2670592,
+      "file_bytes": 42068,
+      "lba": 1469,
+      "result": 0,
+      "fnv1a32": 2717481538,
+      "kind": 1,
+      "index": 3,
+      "name": "MOJI25.BIN"
+    }
+  ],
+  "machine": {
+    "PC": 100671932,
+    "registers": [
+      255,
+      100675672,
+      69,
+      80,
+      100887508,
+      100887508,
+      32,
+      101147868,
+      14,
+      100671764,
+      80,
+      0,
+      100685364,
+      69,
+      101147932,
+      101469172
+    ]
+  },
+  "extras": {
+    "_twc_stv_call_counts": [
+      662,
+      662,
+      1,
+      1
+    ],
+    "_twc_cd_status": [
+      0,
+      1489,
+      4063,
+      256,
+      2925,
+      1634,
+      205,
+      3346432,
+      3082408,
+      4,
+      26,
+      1536,
+      42068,
+      475136
+    ],
+    "_twc_game_adapter_report": [
+      1415004468,
+      0,
+      4,
+      2,
+      2,
+      0,
+      6,
+      6,
+      2,
+      655360,
+      229376,
+      953439036,
+      2
+    ]
+  },
+  "scope": "Independent verification of a bounded native original-entry execution. A deliberate service stop does not establish a playable port."
+}
