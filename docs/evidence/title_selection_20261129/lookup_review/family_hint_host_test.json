@@ -1,0 +1,26 @@
+{
+  "command": [
+    "cc",
+    "-std=c99",
+    "-O1",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-I/tmp/tecmo-title-select/lookup_review/baseline_headers",
+    "/tmp/tecmo-title-select/lookup_review/test_cd_family_hint.c",
+    "/tmp/tecmo-title-select/lookup_review/byte8_xor/twc_cd_reader.c",
+    "-o",
+    "/tmp/tecmo-title-select/lookup_review/test_cd_family_hint"
+  ],
+  "returncode": 0,
+  "stdout": "64 checks, 0 failures\n",
+  "stderr": "",
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=0"
+  },
+  "scope": "Actual proposed reader using frozenB32-sector headers, deterministic bounded transport, ASan+UBSan; no hardware timing",
+  "sanitizer_note": "Leak sanitizer disabled because the host runs under ptrace. No heap storage in these harnesses."
+}

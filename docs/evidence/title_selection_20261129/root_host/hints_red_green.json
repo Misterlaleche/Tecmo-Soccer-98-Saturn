@@ -1,0 +1,16 @@
+[
+  {
+    "case": "global_hint_red",
+    "exit_code": 1,
+    "stdout": "FAIL TE hint survives an intervening FI lookup\nFAIL FI hint survives an intervening TE lookup\n68 checks, 2 failures\n",
+    "stderr": "",
+    "expected_exit": 1
+  },
+  {
+    "case": "family_hints_green",
+    "exit_code": 0,
+    "stdout": "68 checks, 0 failures\n",
+    "stderr": "",
+    "expected_exit": 0
+  }
+]

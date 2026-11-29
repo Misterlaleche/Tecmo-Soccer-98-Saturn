@@ -1,0 +1,203 @@
+{
+  "kind": "Independent visible kickoff smoke and A-layer spot check",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Field diagnostic reproduced exactly from actual states",
+      "passed": true
+    },
+    {
+      "name": "119 native periods,119 samples and119 main loops without busy samples",
+      "passed": true
+    },
+    {
+      "name": "No new CD read calls,commands,batches or sectors",
+      "passed": true
+    },
+    {
+      "name": "Both states retain human actor10,port0 at kickoff wait",
+      "passed": true
+    },
+    {
+      "name": "Kickoff wait counter progresses by119 while still below300",
+      "passed": true
+    },
+    {
+      "name": "Both states have no terminal,input or CD error",
+      "passed": true
+    },
+    {
+      "name": "combined_field_load15 original kickoff code matches verified EPR",
+      "passed": true
+    },
+    {
+      "name": "combined_field_load15 score0-0,teams1/15 and TIME90",
+      "passed": true
+    },
+    {
+      "name": "combined_field_video original kickoff code matches verified EPR",
+      "passed": true
+    },
+    {
+      "name": "combined_field_video score0-0,teams1/15 and TIME90",
+      "passed": true
+    },
+    {
+      "name": "Inspected PNG matches its finalized capture receipt",
+      "passed": true
+    },
+    {
+      "name": "combined_field_video exact successful combined-disc receipt",
+      "passed": true
+    },
+    {
+      "name": "combined_field_video actual direct source link",
+      "passed": true
+    },
+    {
+      "name": "combined_field_load15 exact successful combined-disc receipt",
+      "passed": true
+    },
+    {
+      "name": "combined_field_load15 actual direct source link",
+      "passed": true
+    },
+    {
+      "name": "combined_match_video exact successful combined-disc receipt",
+      "passed": true
+    },
+    {
+      "name": "combined_match_video actual direct source link",
+      "passed": true
+    },
+    {
+      "name": "combined_match_intro10 exact successful combined-disc receipt",
+      "passed": true
+    },
+    {
+      "name": "combined_match_intro10 actual direct source link",
+      "passed": true
+    },
+    {
+      "name": "combined_match20 exact successful combined-disc receipt",
+      "passed": true
+    },
+    {
+      "name": "combined_match20 actual direct source link",
+      "passed": true
+    },
+    {
+      "name": "combined_confirm_a1 exact successful combined-disc receipt",
+      "passed": true
+    },
+    {
+      "name": "Separate A-layer log and metadata identities match",
+      "passed": true
+    },
+    {
+      "name": "Separate A-layer event native_A matches actual source row",
+      "passed": true
+    },
+    {
+      "name": "Separate A-layer event private_A_press matches actual source row",
+      "passed": true
+    },
+    {
+      "name": "Separate A-layer event pending_A matches actual source row",
+      "passed": true
+    },
+    {
+      "name": "Separate A-layer event game_A_press matches actual source row",
+      "passed": true
+    },
+    {
+      "name": "Separate A-layer event SGL_A matches actual source row",
+      "passed": true
+    },
+    {
+      "name": "Separate A-layer event original_confirmation matches actual source row",
+      "passed": true
+    },
+    {
+      "name": "Separate A branch observes original A press before confirmed wait",
+      "passed": true
+    },
+    {
+      "name": "Separate A trace has no new CD commands or read calls",
+      "passed": true
+    },
+    {
+      "name": "Separate A trace retains neutral P2",
+      "passed": true
+    },
+    {
+      "name": "Separate A acceptance identity and18 checks are recorded",
+      "passed": true
+    },
+    {
+      "name": "Separate A branch starts at the same Right state and remains distinct",
+      "passed": true
+    }
+  ],
+  "field_image_sha256": "137cb48169fe177678514d1021954a9338d2efc02c746f80c68705293160fd7d",
+  "visual_observation": "JPN-USA,0-0,TIME90,center-circle kickoff,player1 marker,CREDIT0",
+  "field_delta": {
+    "native_frames": 119,
+    "native_samples": 119,
+    "native_busy": 0,
+    "native_clock": 120,
+    "from": "combined_field_load15",
+    "to": "combined_field_video",
+    "game_main_iterations": 119,
+    "completed_reads": 0,
+    "cd_commands": 0,
+    "direct_resume_receipt_consistent": true,
+    "original_loop_did_not_advance": false,
+    "main_iterations_per_native_frame": 1.0,
+    "scope": "Observed counters over a receipt-consistent direct resume; native frames are emulated VBlank entries, not wall-clock seconds. Receipt continuity is not an independent frame recorder."
+  },
+  "field_chain_reverse": [
+    {
+      "capture": "combined_field_video",
+      "state_sha256": "61c67046852afa1b0520faef0e5aff6945088209578feea6bccb1af55d8ebba9",
+      "source_state_sha256": "91270c5bbe3f99f6f42339da3ce48b0e7718474538a16d51e1f96381deb52c04",
+      "native_frames": 5174
+    },
+    {
+      "capture": "combined_field_load15",
+      "state_sha256": "91270c5bbe3f99f6f42339da3ce48b0e7718474538a16d51e1f96381deb52c04",
+      "source_state_sha256": "d28670bb5e78de4188c1621e58e507c8a004e8e3a78e8d4b4240e40a4549ca41",
+      "native_frames": 5055
+    },
+    {
+      "capture": "combined_match_video",
+      "state_sha256": "d28670bb5e78de4188c1621e58e507c8a004e8e3a78e8d4b4240e40a4549ca41",
+      "source_state_sha256": "8ebc658c614a7253d6cf40b16e34bb445b0883ff4d5ec2e15836cd917770618d",
+      "native_frames": 4170
+    },
+    {
+      "capture": "combined_match_intro10",
+      "state_sha256": "8ebc658c614a7253d6cf40b16e34bb445b0883ff4d5ec2e15836cd917770618d",
+      "source_state_sha256": "34c041931628534109f3234934885822b27a3ef975c092dc5388bb80f58dcb35",
+      "native_frames": 4017
+    },
+    {
+      "capture": "combined_match20",
+      "state_sha256": "34c041931628534109f3234934885822b27a3ef975c092dc5388bb80f58dcb35",
+      "source_state_sha256": "add6f2461de0e3d53f97a405d9d0edc6afaf16a4944ba1c5c0c3777e6eed6344",
+      "native_frames": 3428
+    },
+    {
+      "capture": "combined_confirm_a1",
+      "state_sha256": "add6f2461de0e3d53f97a405d9d0edc6afaf16a4944ba1c5c0c3777e6eed6344",
+      "source_state_sha256": "15ec4d6002096320419932af0ded4090da369740130dd8398f9656ad9a0f1f33",
+      "native_frames": 2244
+    }
+  ],
+  "A_layer_scope": "Source-log rows and linkage spot-checked; separate18-check acceptance report identity verified,not a second rerun of that separate-branch verifier. Main A1 acceptance was independently rerun previously.",
+  "limits": [
+    "No new emulator run or SDK build.",
+    "Kickoff wait with advancing game loops is observed; a new in-match action or complete match is not established.",
+    "Native frame and main-loop progress each119; clock_counter progresses120 and is not substituted for native frames."
+  ]
+}

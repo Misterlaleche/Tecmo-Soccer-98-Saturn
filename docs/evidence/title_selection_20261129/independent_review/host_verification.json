@@ -1,0 +1,90 @@
+{
+  "scope": "Independent execution of current production C under host register/transport fixtures; no emulator or physical timing",
+  "sanitizers": [
+    "address",
+    "undefined"
+  ],
+  "ASAN_OPTIONS": "detect_leaks=0",
+  "source_hashes": {
+    "native_cd_r03/original_boot/backend/twc_cd_reader.c": "91cec2106e2d47ff79d41f8c7619d792d74c80baf42c92e06b71cc2a1c69d130",
+    "native_cd_r03/original_boot/backend/test_cd_directory_cache.c": "c802df8799d5a66686a9925f42e886d5c504d763eb47fd41916b6b467f29f54f",
+    "native_cd_r03/original_boot/backend/test_cd_burst_reader.c": "603cbd362ab4cc3695939e68822330bae6f05971b250954fd8c3f1497a1a9289",
+    "native_cd_r03/original_boot/backend/test_cd_hw.c": "2c7569c92b5ee97e54e1824d4f5ba32d95d9de47d5e982d3281806b2598bf9aa",
+    "native_cd_r03/original_boot/backend/twc_cd_io.h": "dd92ba40f3c7edca559d06099d5956f98cb0d1084f04fa5bd365112852084edc",
+    "native_cd_r03/original_boot/backend/twc_cd_internal.h": "9a1ebac6aec11f38c00560241a9b37b000debb2deb7a6e13380e3d9d6e3d6421",
+    "native_cd_r03/original_boot/backend/twc_cd_hw.c": "750eb89c8ed3149a951acd84238cf1de4be9cbbd10c803252efe714ca94ef930",
+    "native_cd_r03/original_boot/backend/twc_cd.h": "7e8b30c59a998d8da5b25e2f0f9d61201e8987e8cf985a5c61e7a21372b519a5"
+  },
+  "results": [
+    {
+      "name": "hardware",
+      "command": [
+        "cc",
+        "-std=c99",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-DTWC_CD_HW_HOST_TEST",
+        "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/backend/test_cd_hw.c",
+        "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/backend/twc_cd_hw.c",
+        "-o",
+        "/tmp/tecmo-title-select/independent_review/host_hardware"
+      ],
+      "compile_exit": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit": 0,
+      "stdout": "542 checks, 0 failures (register model, not physical hardware)\n",
+      "stderr": ""
+    },
+    {
+      "name": "burst_reader",
+      "command": [
+        "cc",
+        "-std=c99",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/backend/test_cd_burst_reader.c",
+        "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/backend/twc_cd_reader.c",
+        "-o",
+        "/tmp/tecmo-title-select/independent_review/host_burst_reader"
+      ],
+      "compile_exit": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit": 0,
+      "stdout": "cap=96: 115 checks, 0 failures (host reader model)\n",
+      "stderr": ""
+    },
+    {
+      "name": "directory",
+      "command": [
+        "cc",
+        "-std=c99",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/backend/test_cd_directory_cache.c",
+        "/tmp/tecmo-title-select-worktree/native_cd_r03/original_boot/backend/twc_cd_reader.c",
+        "-o",
+        "/tmp/tecmo-title-select/independent_review/host_directory"
+      ],
+      "compile_exit": 0,
+      "compile_stdout": "",
+      "compile_stderr": "",
+      "run_exit": 0,
+      "stdout": "68 checks, 0 failures\n",
+      "stderr": ""
+    }
+  ]
+}

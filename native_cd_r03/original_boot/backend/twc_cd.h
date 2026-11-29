@@ -6,7 +6,9 @@ typedef unsigned short twc_cd_u16;
 typedef unsigned int twc_cd_u32;
 
 #define TWC_CD_SECTOR_BYTES 2048u
-#define TWC_CD_BATCH_SECTORS 32u
+/* The CD block shares 200 buffer sectors. 96 keeps headroom while reducing
+ * repeated finite PLAY/GETDEL cycles, without a larger host scratch buffer. */
+#define TWC_CD_BATCH_SECTORS 96u
 #define TWC_CD_MAX_LBA (0xffffffu - 150u)
 #define TWC_CD_MAX_INDEX_ENTRIES 234u
 

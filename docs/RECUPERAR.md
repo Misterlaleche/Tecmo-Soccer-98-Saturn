@@ -8,13 +8,17 @@ Los binarios que contienen ROM, BIOS o recursos del juego se reconstruyen con lo
 
 ### Elegir la identidad antes de reconstruir
 
-El candidato actual B incorpora cambios de CD y diagnóstico visible a raíz de
+El candidato actual v7 reduce la espera del título a la selección. Su método,
+resultados y límites están en
+[OPTIMIZACION_CARGA_SELECCION.md](OPTIMIZACION_CARGA_SELECCION.md).
+El candidato anterior B incorpora cambios de CD y diagnóstico visible a raíz de
 la incidencia descrita en [INCIDENCIA_CD_Y_ARRANQUE.md](INCIDENCIA_CD_Y_ARRANQUE.md).
 No sustituye retrospectivamente las imágenes de los estados históricos.
 
 | Imagen | SHA-256 de `game.bin` | Uso |
 | --- | --- | --- |
 | v5 histórico | `c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f` | Sesiones/P2 y estados anteriores a los cambios de CD |
+| v7 de carga de selección | `66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6` | Nueva transición título → selector, controles y continuación propia |
 | B congelado y ejecutado | `fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608` | Capturas `csct_cache_*` y comparación controlada de navegación |
 | Reconstrucción posterior de B | `375ef20fa7894b8d14eda31b9bf75d1489798de8a20a1b7174632c3345884019` | Cinco ejecutables/payloads iguales, imagen ISO con identidad distinta |
 
@@ -36,7 +40,34 @@ verificado. El informe de salida debe quedar fuera de las capturas. No cambies
 los recibos históricos para adaptar sus rutas; los inspectores reciben las
 ubicaciones actuales y comprueban la relación por hashes.
 
-### Entrega v6 CD Diagnóstico y respaldo de la incidencia
+### Entrega v7 y respaldo incremental de la transición
+
+`Tecmo_World_Cup_98_V7_MODE_Carga_Seleccion_20261129.zip` contiene la carpeta
+`Tecmo_World_Cup_98_V7/` con el BIN/CUE combinado, LEEME y SHA256SUMS. Para
+MODE se usan juntos los dos archivos de imagen. El respaldo
+`Tecmo_World_Cup_98_V7_Evidencia_Carga_20261129.tar.xz` conserva los builds
+exactos de referencia, control y v7, además de las capturas y trazas de esta
+comparación: 31 capturas nuevas y el antecesor `csct_cache_boot60`, 32 estados
+distintos en total. Su `MANIFEST.json` identifica cada miembro; no sustituye
+el respaldo histórico completo de v6. La receta
+[REVERIFY_ARCHIVE.md](evidence/title_selection_20261129/REVERIFY_ARCHIVE.md)
+usa los ayudantes congelados del respaldo y escribe resultados nuevos.
+
+Los nombres `build_baseline`, `build_cap96` y `build_combined` separan las tres
+imágenes dentro del respaldo. Sus estados nunca se reanudan con el disco de
+otra carpeta. La asociación por hashes está en el índice de capturas. El
+código y los verificadores se recuperan desde el commit de fuentes indicado
+en el respaldo; no contiene BIOS, SDK ni los chips originales de entrada.
+
+Los verificadores nuevos bajo `original_boot/diagnostics/` aceptan rutas de
+repositorio y build explícitas. `analyze_title_transition.py` comprueba título,
+continuidad, trazas, recursos y llegada al selector. `observe_title_transition.py`
+solo lee la RAM de su proceso hijo; una pista de mapeo nunca sustituye la
+validación exacta del kernel y del programa. `verify_title_team_confirm.py`
+conserva el verificador anterior y amplía su cota histórica 10 → 20 después
+de comprobar el inicializador original del temporizador.
+
+### Entrega histórica v6 CD Diagnóstico y respaldo de la incidencia
 
 La [identidad de entrega](evidence/cd_latency_20261129/delivery_candidate.json)
 fija el B ejecutado `fabd…`, su KERNEL y sus límites. Los tamaños y hashes de
@@ -115,10 +146,10 @@ Con el SDK ya preparado, bastan `--rom-zip` y, si hace falta, `--bios`. El scrip
 
 ## 4. Compilar el lanzador del programa original
 
-La configuración B combina el arranque temporal, el servicio de tiempo completo,
+La configuración v7 combina el arranque temporal, el servicio de tiempo completo,
 la adaptación RTC, la retención de A/B/C/START y el muestreo previo a INTBACK.
-Las fuentes actuales incluyen el controlador CD por eventos CSCT, la caché de
-metadatos raíz y el panel de arranque sin flags nuevos para esas tres funciones:
+Las fuentes actuales incluyen el controlador CD por eventos CSCT, lotes de
+hasta 96 sectores, pistas de directorio y panel de arranque sin flags nuevos:
 
 ```sh
 python3 native_cd_r03/original_boot/build_original.py \
@@ -129,7 +160,11 @@ python3 native_cd_r03/original_boot/build_original.py \
 
 `--timing-full` exige respaldo nativo y es incompatible con `--timing-begin`. Implementa `0x688/00/01/10/11/20/21` sobre el reloj canónico y el estado existente del respaldo. `--transient-boot` mueve la inicialización de un solo uso a TRANSFER y conserva un stub residente; las exportaciones proceden del mismo ELF y se comprueban por separado. El perfil completo actual necesita ese espacio recuperado. La aserción de memoria sigue rechazando cualquier combinación que no quepa.
 
-El B comprobado produce un TRANSFER de 536 bytes, un kernel inicializado de
+La v7 comprobada produce TRANSFER de 536 bytes, KERNEL inicializado de 9.192
+bytes y fin residente `0x06003cf4`, con 12 bytes libres. Su kernel tiene SHA-256
+`6cde91f25de8bbc3b0bccde8cb43703297745f712369d19581215aeba6424426`.
+
+El B histórico produce un TRANSFER de 536 bytes, un kernel inicializado de
 9.168 bytes y un fin residente en `0x06003cd8`, con **40 bytes libres** antes de
 la ventana privada. Su KERNEL tiene SHA-256
 `1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c`.

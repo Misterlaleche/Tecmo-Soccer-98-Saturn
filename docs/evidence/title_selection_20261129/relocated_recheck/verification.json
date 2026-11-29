@@ -1,0 +1,34 @@
+{
+  "scope": "Relocated checkpoint revalidation with all opens under original experiment/build roots denied by Python audit hook; no emulator invocation",
+  "passed": true,
+  "original_roots_denied": [
+    "/tmp/tecmo-title-select",
+    "/tmp/tecmo-user-bug"
+  ],
+  "results": [
+    {
+      "case": "baseline",
+      "passed": true,
+      "checks": 56,
+      "periods": 972
+    },
+    {
+      "case": "cap96",
+      "passed": true,
+      "checks": 51,
+      "periods": 880
+    },
+    {
+      "case": "combined",
+      "passed": true,
+      "checks": 58,
+      "periods": 794
+    },
+    {
+      "case": "confirm_A",
+      "passed": true,
+      "checks": 18,
+      "periods": 51
+    }
+  ]
+}

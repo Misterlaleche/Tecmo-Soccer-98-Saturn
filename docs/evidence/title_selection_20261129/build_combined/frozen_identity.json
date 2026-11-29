@@ -1,0 +1,44 @@
+{
+  "kind": "cap96+data_only_global_reset+8_family_hints; frozen",
+  "base_commit": "b41a8fb0fd2452af26d38d7762b091bd742d9044",
+  "files": {
+    "game.bin": {
+      "bytes": 19199376,
+      "sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6"
+    },
+    "game.cue": {
+      "bytes": 88,
+      "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+    },
+    "build/kernel.bin": {
+      "bytes": 9192,
+      "sha256": "6cde91f25de8bbc3b0bccde8cb43703297745f712369d19581215aeba6424426"
+    },
+    "build/kernel.elf": {
+      "bytes": 14296,
+      "sha256": "7eb66bef23f16b3e0d47e1c0eb27e2f332fe3551e09e1958db58b9659e9b588c"
+    },
+    "cd/PROGRAM.BIN": {
+      "bytes": 1015808,
+      "sha256": "404e1df0c28be555b7c129cfc258aaeff17c10441b8a3534b2b7ee457f92ae8c"
+    },
+    "cd/TRANSFER.BIN": {
+      "bytes": 536,
+      "sha256": "c9d4e97d191c153051b75b345fb714cb523f6483d9b17d492c2ace871a12f986"
+    },
+    "game.raw": {
+      "bytes": 36042,
+      "sha256": "92201077452d4fffea4e408a41d9e15808d14b42020e3eb133778364ac3392d9"
+    },
+    "experiment.diff": {
+      "bytes": 4271,
+      "sha256": "574da5728ba4db193151833fa4958d994460d1975f25cf3c22c0406f2d40d28b"
+    }
+  },
+  "kernel_end": "0x6003cf4",
+  "resident_margin": 12,
+  "report": {
+    "address": 100675816,
+    "bytes": 208
+  }
+}

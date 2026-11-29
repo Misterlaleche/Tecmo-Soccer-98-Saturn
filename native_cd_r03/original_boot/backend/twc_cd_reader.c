@@ -3,13 +3,16 @@
 
 TwcCdReport twc_cd_status;
 twc_cd_u8 twc_cd_scratch[TWC_CD_SECTOR_BYTES] __attribute__((aligned(4)));
-static twc_cd_u32 cached_root, cached_bytes, root_hint;
+static twc_cd_u32 cached_root, cached_bytes;
+/* Eight scan-start hints, not cached directory data or file extents.
+ * The validated root has at most 32 sectors, so each relative index fits a byte. */
+static union { twc_cd_u32 words[2]; twc_cd_u8 sectors[8]; } root_hints;
 typedef char cd_type_check[(sizeof(twc_cd_u32) == 4 && sizeof(twc_cd_u16) == 2
     && sizeof(TwcCdIndexEntry) == 20) ? 1 : -1];
 
 void twc_cd_reader_reset(void)
 {
-    cached_root = cached_bytes = root_hint = 0;
+    cached_root = cached_bytes = root_hints.words[0] = root_hints.words[1] = 0;
 }
 
 int twc_cd_fail(twc_cd_u32 code)
@@ -112,6 +115,7 @@ int twc_cd_find_root(const char *name, TwcCdFile *file)
 {
     twc_cd_u32 root = cached_root, bytes = cached_bytes, sectors, s, scan;
     const twc_cd_u32 n = name_size(name);
+    twc_cd_u32 key;
     twc_cd_status.code = 0;
     if (!n || !file) return twc_cd_fail(TWC_CD_BAD_NAME);
     if (!root) {
@@ -132,7 +136,10 @@ int twc_cd_find_root(const char *name, TwcCdFile *file)
         return twc_cd_fail(TWC_CD_BAD_LBA);
     /* Cache only validated mounted-disc metadata, never scratch contents. */
     cached_root = root; cached_bytes = bytes;
-    s = root_hint;
+    /* Nonempty names have at least name[0] and their next byte (possibly NUL).
+     * Collisions change only scan order; every lookup still checks ISO records. */
+    key = ((twc_cd_u8)name[0] ^ (twc_cd_u8)name[1]) & 7;
+    s = root_hints.sectors[key];
     for (scan = 0; scan < sectors; ++scan) {
         twc_cd_u32 pos = 0, remaining = bytes - (s << 11);
         if (sector(root + s)) return -1;
@@ -150,7 +157,7 @@ int twc_cd_find_root(const char *name, TwcCdFile *file)
                     file->lba = le32(p + 2); file->size = le32(p + 10);
                     if (file->lba != be32(p + 6) || file->size != be32(p + 14))
                         return twc_cd_fail(TWC_CD_BAD_DIRECTORY);
-                    root_hint = s;
+                    root_hints.sectors[key] = (twc_cd_u8)s;
                     return 0;
                 }
             }

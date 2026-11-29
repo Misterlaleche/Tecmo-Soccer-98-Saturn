@@ -1,12 +1,51 @@
 # Estado de continuidad — 29 de noviembre de 2026
 
-## Punto actual — incidencia reportada y candidato B de CD/arranque
+## Punto actual — v7, espera del título a la selección
+
+El usuario confirma que la entrega anterior ya funciona en su Saturn. La
+asociación con v6 procede de la continuidad de la conversación; no se recibió
+una nueva huella del disco ni un cronometraje físico. El problema pendiente
+era la carga entre el título y el selector.
+
+La imagen v7 reduce ese intervalo observado en Mednafen de **972 a 794
+periodos nativos**, aproximadamente **16,2 → 13,2 segundos a 60 Hz**: 18,3 %
+menos. La comparación conserva los mismos once archivos, 1.509.120 bytes,
+destinos y selección. Los lotes de CD bajan 72 → 46 y los comandos
+1.064 → 948. La llegada nativa al título cuesta aproximadamente seis periodos
+adicionales, unos 0,1 segundos. Sigue existiendo una carga síncrona apreciable;
+estas cifras no son tiempos medidos en consola física.
+
+El cambio combina lotes de hasta 96 sectores, vaciado de datos de todas las
+particiones bajo propiedad exclusiva y ocho pistas de búsqueda de directorio.
+Las fronteras y los controles de error se conservan. KERNEL mide 9.192 bytes
+y el residente acaba en `0x06003cf4`, dejando 12 bytes. El ABI sigue siendo
+v5/208. Las 234 fuentes de recursos son idénticas a v6.
+
+BIN congelado v7:
+`66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6`.
+KERNEL:
+`6cde91f25de8bbc3b0bccde8cb43703297745f712369d19581215aeba6424426`.
+La selección Right pasa 12 condiciones y la confirmación A antes del timeout
+pasa 18; ambas fueron repetidas por una revisión independiente. El control de
+96 sectores aislado queda como experimento y no es la imagen de entrega.
+La continuación final muestra Japón–Estados Unidos 0–0 al saque inicial:
+119 periodos nativos/119 vueltas del motor, sin nueva E/S de CD ni errores.
+Es una ventana breve de entrada al campo, no un partido completo validado.
+
+Los resultados, método, límites y recuperación están en
+[OPTIMIZACION_CARGA_SELECCION.md](OPTIMIZACION_CARGA_SELECCION.md). La
+confirmación física de v6 no se extiende a esta nueva imagen. La observación
+física pendiente de v7 es la latencia de esa transición usando el nuevo
+BIN/CUE en la Saturn del usuario.
+
+## Historial inmediato — incidencia reportada y candidato B de CD/arranque
 
 El usuario ha comunicado un bloqueo en la pantalla Jo Engine de Saturn físico
 y transiciones muy lentas en Mednafen, con crédito activo y aparente falta de
 respuesta de los demás controles. La evidencia previa de estados alcanzados,
 servicios y sesiones **no establecía usabilidad ni latencia aceptable**. El
-estado de prueba física sigue abierto; no se registra como arranque aprobado.
+estado de prueba física estaba abierto en ese análisis. La confirmación
+posterior del usuario está registrada en el punto actual de este documento.
 El análisis y las fuentes están en [INCIDENCIA_CD_Y_ARRANQUE.md](INCIDENCIA_CD_Y_ARRANQUE.md).
 
 El CD síncrono puede retener el planificador original mientras el servicio

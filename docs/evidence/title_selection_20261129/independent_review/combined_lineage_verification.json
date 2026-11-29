@@ -1,0 +1,256 @@
+{
+  "kind": "Independent source-lineage and control arithmetic supplement; no emulator execution",
+  "checks": [
+    {
+      "name": "Original bounded review remains byte-identical",
+      "passed": true
+    },
+    {
+      "name": "combined_title_ready_video resumes actual combined_fresh35",
+      "passed": true
+    },
+    {
+      "name": "combined_aligned_to_selector12 resumes actual combined_title_ready_video",
+      "passed": true
+    },
+    {
+      "name": "combined_aligned_to_selector_finish5 resumes actual combined_aligned_to_selector12",
+      "passed": true
+    },
+    {
+      "name": "combined_title_boundary2_checked resumes actual combined_fresh35",
+      "passed": true
+    },
+    {
+      "name": "combined_selector_right_video resumes actual combined_aligned_to_selector_finish5",
+      "passed": true
+    },
+    {
+      "name": "combined_confirm_a1 resumes actual combined_selector_right_video",
+      "passed": true
+    },
+    {
+      "name": "combined_fresh35 successful immutable receipt and exact BIN",
+      "passed": true
+    },
+    {
+      "name": "combined_title_ready_video successful immutable receipt and exact BIN",
+      "passed": true
+    },
+    {
+      "name": "combined_aligned_to_selector12 successful immutable receipt and exact BIN",
+      "passed": true
+    },
+    {
+      "name": "combined_aligned_to_selector_finish5 successful immutable receipt and exact BIN",
+      "passed": true
+    },
+    {
+      "name": "combined_title_boundary2_checked successful immutable receipt and exact BIN",
+      "passed": true
+    },
+    {
+      "name": "combined_selector_right_video successful immutable receipt and exact BIN",
+      "passed": true
+    },
+    {
+      "name": "combined_confirm_a1 successful immutable receipt and exact BIN",
+      "passed": true
+    },
+    {
+      "name": "Fresh source is not resumed",
+      "passed": true
+    },
+    {
+      "name": "combined_fresh35 has no prior coin or start acceptance",
+      "passed": true
+    },
+    {
+      "name": "combined_title_ready_video has no prior coin or start acceptance",
+      "passed": true
+    },
+    {
+      "name": "combined_title_boundary2_checked has no prior coin or start acceptance",
+      "passed": true
+    },
+    {
+      "name": "combined_aligned_to_selector12_live.jsonl has its exact available observer source",
+      "passed": true
+    },
+    {
+      "name": "combined_aligned_to_selector12 metadata names the actual capture directory",
+      "passed": true
+    },
+    {
+      "name": "combined_aligned_to_selector12 observations end no later than its actual saved state",
+      "passed": true
+    },
+    {
+      "name": "combined_aligned_to_selector_finish5_live.jsonl has its exact available observer source",
+      "passed": true
+    },
+    {
+      "name": "combined_aligned_to_selector_finish5 metadata names the actual capture directory",
+      "passed": true
+    },
+    {
+      "name": "combined_aligned_to_selector_finish5 observations end no later than its actual saved state",
+      "passed": true
+    },
+    {
+      "name": "combined_fresh35_live.jsonl has its exact available observer source",
+      "passed": true
+    },
+    {
+      "name": "combined_fresh35 metadata names the actual capture directory",
+      "passed": true
+    },
+    {
+      "name": "combined_fresh35 observations end no later than its actual saved state",
+      "passed": true
+    },
+    {
+      "name": "combined_title_boundary2_checked_live.jsonl has its exact available observer source",
+      "passed": true
+    },
+    {
+      "name": "combined_title_boundary2_checked metadata names the actual capture directory",
+      "passed": true
+    },
+    {
+      "name": "combined_title_boundary2_checked observations end no later than its actual saved state",
+      "passed": true
+    },
+    {
+      "name": "Comparison baseline passes its own checked report",
+      "passed": true
+    },
+    {
+      "name": "Comparison baseline retains the original v6 BIN identity",
+      "passed": true
+    },
+    {
+      "name": "Independent bounded timer simulation agrees with985-call timeout",
+      "passed": true
+    },
+    {
+      "name": "Observed51-frame interval is short of expiry and closes9+42",
+      "passed": true
+    },
+    {
+      "name": "Saved original confirmation transition matchesPR andR11",
+      "passed": true
+    },
+    {
+      "name": "Reviewed confirmation/timer/initializer opcode words match the verifiedEPR",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "main_chain": [
+    "combined_fresh35",
+    "combined_title_ready_video",
+    "combined_aligned_to_selector12",
+    "combined_aligned_to_selector_finish5",
+    "combined_selector_right_video",
+    "combined_confirm_a1"
+  ],
+  "separate_neutral_cold_branch": [
+    "combined_fresh35",
+    "combined_title_boundary2_checked"
+  ],
+  "captures": {
+    "combined_fresh35": {
+      "state_sha256": "c1e20386c931b0842cfdf6a0af96e96d0c8af53717f0ca5a227e21c0c065a610",
+      "source_state_sha256": null,
+      "native_frames": 937,
+      "receipt_sha256": "c4dd5479a4bfe522acab09a65b23c047a389c73f23f906ca453a1fc238fdbe74"
+    },
+    "combined_title_ready_video": {
+      "state_sha256": "fc72a7a6afa54918fee6cc173d2ffc307a4cae910ef401a2c064542c59aeac4f",
+      "source_state_sha256": "c1e20386c931b0842cfdf6a0af96e96d0c8af53717f0ca5a227e21c0c065a610",
+      "native_frames": 1032,
+      "receipt_sha256": "cb0a7fb558e87576bb3216979473acf174803a9df58a2a25bfbe2c889b98588c"
+    },
+    "combined_aligned_to_selector12": {
+      "state_sha256": "6d988092da3e1d615c6f7c4da005dee6ec044efc207a5b05f79db0b37c6f58de",
+      "source_state_sha256": "fc72a7a6afa54918fee6cc173d2ffc307a4cae910ef401a2c064542c59aeac4f",
+      "native_frames": 1735,
+      "receipt_sha256": "3e6849d3d70423736f50e622aa690cecefc17e07ad69e74f72035793cc01944a"
+    },
+    "combined_aligned_to_selector_finish5": {
+      "state_sha256": "5db49a61f27417a755b2386bf8b8b82fced5967cc372a49608fc93557ae12a97",
+      "source_state_sha256": "6d988092da3e1d615c6f7c4da005dee6ec044efc207a5b05f79db0b37c6f58de",
+      "native_frames": 2025,
+      "receipt_sha256": "e14e285eba11deb5f12f3fdf4e2360d6374899d93a15ae4bf942e3bdcbf969fd"
+    },
+    "combined_title_boundary2_checked": {
+      "state_sha256": "de43920136fb747b29616d04b204b390bd7684d2dbc2af7deb01d58233d4345b",
+      "source_state_sha256": "c1e20386c931b0842cfdf6a0af96e96d0c8af53717f0ca5a227e21c0c065a610",
+      "native_frames": 1048,
+      "receipt_sha256": "f86ab0c27b848a18a67468069f4071467fdcce78814da3de6c8e78456cfba1b0"
+    },
+    "combined_selector_right_video": {
+      "state_sha256": "15ec4d6002096320419932af0ded4090da369740130dd8398f9656ad9a0f1f33",
+      "source_state_sha256": "5db49a61f27417a755b2386bf8b8b82fced5967cc372a49608fc93557ae12a97",
+      "native_frames": 2193,
+      "receipt_sha256": "2949679a7ea10ff9ca5083c0ed1c9343e0f3cf8df03d0ee7e4066aa6cb1cc465"
+    },
+    "combined_confirm_a1": {
+      "state_sha256": "add6f2461de0e3d53f97a405d9d0edc6afaf16a4944ba1c5c0c3777e6eed6344",
+      "source_state_sha256": "15ec4d6002096320419932af0ded4090da369740130dd8398f9656ad9a0f1f33",
+      "native_frames": 2244,
+      "receipt_sha256": "d79c0dde316b17c4c928af8fffc7f75ad05d0865d7c2bc1020a9ca08866c41e9"
+    }
+  },
+  "available_observer_sources": {
+    "5ce62d740f0fab08871b9a0254de8d1903e6b589e6c291096a8b57f1ccf5a5a9": "/tmp/tecmo-title-select/observe_live_v6_frozen.py",
+    "4ec8157cb96874955210393b27e48dcc114de963d2dbe1846af6c7049f6a2baa": "/tmp/tecmo-title-select/observe_live_v5_frozen.py",
+    "cd520a618fc0fe5dc4e5e8a38a00f5bd9406ece6b9ee52812886acbbaa862b8d": "/tmp/tecmo-title-select/observe_live_v4_frozen.py",
+    "feea2613b9369ba927aeb4206628fc98959a581135fb4c6675d5d9abbba3d8d0": "/tmp/tecmo-title-select/observe_live_v3_frozen.py",
+    "d6dc51b3328d782b82309754671323007c12241b535aae4cf57f04c3caa6431e": "/tmp/tecmo-title-select/observe_live_v2_frozen.py",
+    "09b0163c314c176cadc3cce79c6a745ccdddf2912945b2b9dfad72cb7a4fc6c1": "/tmp/tecmo-title-select/observe_live_v1_frozen.py",
+    "9f63e4ae031a6dbbc000c55172cda2994030350265fae4571ac5c7c88047fe2c": "/tmp/tecmo-title-select/observe_live.py"
+  },
+  "cold_observed_events": {
+    "baseline": [
+      {
+        "title_file_completed": null,
+        "title_input_wait": null
+      },
+      {
+        "title_file_completed": {
+          "previous_frame": 947,
+          "first_observed_frame": 947
+        },
+        "title_input_wait": {
+          "previous_frame": 963,
+          "first_observed_frame": 964
+        }
+      }
+    ],
+    "combined": [
+      {
+        "title_file_completed": null,
+        "title_input_wait": null
+      },
+      {
+        "title_file_completed": {
+          "previous_frame": 952,
+          "first_observed_frame": 952
+        },
+        "title_input_wait": {
+          "previous_frame": 970,
+          "first_observed_frame": 970
+        }
+      }
+    ]
+  },
+  "confirmation_arithmetic": {
+    "timeout_calls_from_baseline": 985,
+    "observed_native_frames": 51,
+    "timer_calls_observed": 9,
+    "postconfirm_wait_elapsed": 42,
+    "reviewed_source_opcode_words": 271
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "command": [
+    "cc",
+    "-std=c99",
+    "-O1",
+    "-g",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-fsanitize=address,undefined",
+    "-fno-omit-frame-pointer",
+    "-I/tmp/tecmo-title-select/lookup_review/cap96_headers",
+    "/tmp/tecmo-title-select/lookup_review/test_cd_family_hint.c",
+    "/tmp/tecmo-title-select/lookup_review/byte8_xor/twc_cd_reader.c",
+    "-o",
+    "/tmp/tecmo-title-select/lookup_review/test_cd_family_hint_cap96"
+  ],
+  "returncode": 0,
+  "stdout": "64 checks, 0 failures\n",
+  "stderr": "",
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=0"
+  },
+  "scope": "64-case family hint correctness regression with cap96 headers; independent retention performance counterexample is added by root separately"
+}

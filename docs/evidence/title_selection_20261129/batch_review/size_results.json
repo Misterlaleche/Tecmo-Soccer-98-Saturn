@@ -1,0 +1,358 @@
+{
+  "source_revision": "b41a8fb0fd2452af26d38d7762b091bd742d9044",
+  "compiler_sha256": "02e24e5ebc1bed33b47138f51491812156c4fc66fd10b85ccd37485de48d75f1",
+  "flags": [
+    "-m2",
+    "-mb",
+    "-Os",
+    "-std=gnu99",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-common",
+    "-fno-pic",
+    "-fno-tree-loop-distribute-patterns",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-Wall",
+    "-Wextra",
+    "-Wshadow",
+    "-Werror=incompatible-pointer-types",
+    "-DTWC_ENABLE_RETAIL_HANDOFF=1",
+    "-DTWC_ENABLE_CONFIG634=1",
+    "-DTWC_ENABLE_NATIVE_INPUT=1",
+    "-DTWC_NATIVE_REGION_WORD=16384u",
+    "-DTWC_ENABLE_NATIVE_BACKUP=1",
+    "-DTWC_COMPACT_DIAGNOSTICS=1",
+    "-DTWC_RTC_IO_REBASE=1",
+    "-DTWC_START_EDGE_LATCH=1",
+    "-DTWC_ACTION_EDGE_LATCH=1",
+    "-DTWC_TIMING_BEGIN=0",
+    "-DTWC_TIMING_FULL=1",
+    "-DTWC_TRANSIENT_BOOT=1"
+  ],
+  "frozen_kernel_sha256": "1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c",
+  "results": [
+    {
+      "cap": 32,
+      "reset_all_data": false,
+      "objects": {
+        "twc_cd_hw": {
+          "text": 1000,
+          "data": 0,
+          "bss": 2,
+          "dec": 1002,
+          "sha256": "fbb94eaf736404b7c46095c017a51a0fa793e8076f9e002fb0ebe2713b1a9746",
+          "frozen_object_identical": true
+        },
+        "twc_cd_reader": {
+          "text": 1374,
+          "data": 0,
+          "bss": 2116,
+          "dec": 3490,
+          "sha256": "d94aca15eed7773184370fcc8e8c080275d3af98a04ed336214e011a4bf8eab8",
+          "frozen_object_identical": true
+        }
+      },
+      "kernel_bytes": 9168,
+      "kernel_sha256": "1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c",
+      "identical_frozen_kernel": true,
+      "symbols": {
+        "_kernel_binary_end": "0x60030d0",
+        "_kernel_bss_start": "0x60030d0",
+        "_kernel_bss_end": "0x6003cd8",
+        "_kernel_end": "0x6003cd8"
+      },
+      "resident_margin": 40
+    },
+    {
+      "cap": 64,
+      "reset_all_data": false,
+      "objects": {
+        "twc_cd_hw": {
+          "text": 1000,
+          "data": 0,
+          "bss": 2,
+          "dec": 1002,
+          "sha256": "4567a10ddfa5da3b82a5ebde27bbb6bec7af84481569bfa549dd65fc6d6f3cb6",
+          "frozen_object_identical": false
+        },
+        "twc_cd_reader": {
+          "text": 1374,
+          "data": 0,
+          "bss": 2116,
+          "dec": 3490,
+          "sha256": "040a2fee7c175b5d57136d621e17100b2f45966f90b1c4e01206411b718f7115",
+          "frozen_object_identical": false
+        }
+      },
+      "kernel_bytes": 9168,
+      "kernel_sha256": "f8ad02f11fb80fb5feb055c462d4bd75f3c9fe1bf8569f9575776391cc4243c1",
+      "identical_frozen_kernel": false,
+      "symbols": {
+        "_kernel_binary_end": "0x60030d0",
+        "_kernel_bss_start": "0x60030d0",
+        "_kernel_bss_end": "0x6003cd8",
+        "_kernel_end": "0x6003cd8"
+      },
+      "resident_margin": 40
+    },
+    {
+      "cap": 96,
+      "reset_all_data": false,
+      "objects": {
+        "twc_cd_hw": {
+          "text": 1000,
+          "data": 0,
+          "bss": 2,
+          "dec": 1002,
+          "sha256": "0cdaa9b3dd0029f382bebef1b64ee074a3ccef8a950be145ef837ef97c909a8b",
+          "frozen_object_identical": false
+        },
+        "twc_cd_reader": {
+          "text": 1374,
+          "data": 0,
+          "bss": 2116,
+          "dec": 3490,
+          "sha256": "018e4d687b49a57338ab00b16a5b540ae9a8ab89733cac9a968ef7726c3b218b",
+          "frozen_object_identical": false
+        }
+      },
+      "kernel_bytes": 9168,
+      "kernel_sha256": "58c6adf032c8ed5bcb5cee1abfeca60914262388ca182f6129057e0268fe781a",
+      "identical_frozen_kernel": false,
+      "symbols": {
+        "_kernel_binary_end": "0x60030d0",
+        "_kernel_bss_start": "0x60030d0",
+        "_kernel_bss_end": "0x6003cd8",
+        "_kernel_end": "0x6003cd8"
+      },
+      "resident_margin": 40
+    },
+    {
+      "cap": 127,
+      "reset_all_data": false,
+      "objects": {
+        "twc_cd_hw": {
+          "text": 1000,
+          "data": 0,
+          "bss": 2,
+          "dec": 1002,
+          "sha256": "31ff1b9c8c6e388a2df31d58bac4f1ed375b80321319eb92a8299bb29508acad",
+          "frozen_object_identical": false
+        },
+        "twc_cd_reader": {
+          "text": 1374,
+          "data": 0,
+          "bss": 2116,
+          "dec": 3490,
+          "sha256": "ddb8ef2cfab225111fe444fd6db05620cdb22459dc73aaf28461e7c806f20cc1",
+          "frozen_object_identical": false
+        }
+      },
+      "kernel_bytes": 9168,
+      "kernel_sha256": "bf7f9f6557c27d9c91e4e3981f12a18619650a20a6c4a8791dacffddf61d8129",
+      "identical_frozen_kernel": false,
+      "symbols": {
+        "_kernel_binary_end": "0x60030d0",
+        "_kernel_bss_start": "0x60030d0",
+        "_kernel_bss_end": "0x6003cd8",
+        "_kernel_end": "0x6003cd8"
+      },
+      "resident_margin": 40
+    },
+    {
+      "cap": 128,
+      "reset_all_data": false,
+      "objects": {
+        "twc_cd_hw": {
+          "text": 1000,
+          "data": 0,
+          "bss": 2,
+          "dec": 1002,
+          "sha256": "181de64babd2ac4161aec69d9ac7fee6d78faed628a26ee343775c0198e5628e",
+          "frozen_object_identical": false
+        },
+        "twc_cd_reader": {
+          "text": 1374,
+          "data": 0,
+          "bss": 2116,
+          "dec": 3490,
+          "sha256": "2cc5a1f35cbae494d614d1bac9af72d0c11857995cb184c1ce86b0fd73d1741c",
+          "frozen_object_identical": false
+        }
+      },
+      "kernel_bytes": 9168,
+      "kernel_sha256": "bbef1ed52cad3f4dd5543da9c9293837de41a0e5ebb9000dff4b4e9c0eaa4859",
+      "identical_frozen_kernel": false,
+      "symbols": {
+        "_kernel_binary_end": "0x60030d0",
+        "_kernel_bss_start": "0x60030d0",
+        "_kernel_bss_end": "0x6003cd8",
+        "_kernel_end": "0x6003cd8"
+      },
+      "resident_margin": 40
+    },
+    {
+      "cap": 180,
+      "reset_all_data": false,
+      "objects": {
+        "twc_cd_hw": {
+          "text": 1000,
+          "data": 0,
+          "bss": 2,
+          "dec": 1002,
+          "sha256": "46f93c63039f664dbc8f5d8a63e7a1e1e4e4eb82d4d9d8957de718bdc0f778c9",
+          "frozen_object_identical": false
+        },
+        "twc_cd_reader": {
+          "text": 1374,
+          "data": 0,
+          "bss": 2116,
+          "dec": 3490,
+          "sha256": "34acf578a4127cc7a431764ed78d0135eb32f3a7035a0cc73db5edc2dad0070c",
+          "frozen_object_identical": false
+        }
+      },
+      "kernel_bytes": 9168,
+      "kernel_sha256": "cb9c1775aea563a6e4b7b5a3fe1e284b1b44ba94bc0b36195911d187e3d9ab00",
+      "identical_frozen_kernel": false,
+      "symbols": {
+        "_kernel_binary_end": "0x60030d0",
+        "_kernel_bss_start": "0x60030d0",
+        "_kernel_bss_end": "0x6003cd8",
+        "_kernel_end": "0x6003cd8"
+      },
+      "resident_margin": 40
+    },
+    {
+      "cap": 200,
+      "reset_all_data": false,
+      "objects": {
+        "twc_cd_hw": {
+          "text": 1000,
+          "data": 0,
+          "bss": 2,
+          "dec": 1002,
+          "sha256": "b5c10af003f41db7a3a1a3c8e7497c56a0cbd61333b725239d85fcef2feb71ea",
+          "frozen_object_identical": false
+        },
+        "twc_cd_reader": {
+          "text": 1374,
+          "data": 0,
+          "bss": 2116,
+          "dec": 3490,
+          "sha256": "b332548514255bb7f663aa393ef867ba0d8719a438d827542949aa6443115554",
+          "frozen_object_identical": false
+        }
+      },
+      "kernel_bytes": 9168,
+      "kernel_sha256": "9d398a1341b36f587795a13281c3923cf29bb4564041b3aa4976f43239897ebc",
+      "identical_frozen_kernel": false,
+      "symbols": {
+        "_kernel_binary_end": "0x60030d0",
+        "_kernel_bss_start": "0x60030d0",
+        "_kernel_bss_end": "0x6003cd8",
+        "_kernel_end": "0x6003cd8"
+      },
+      "resident_margin": 40
+    },
+    {
+      "cap": 96,
+      "reset_all_data": true,
+      "objects": {
+        "twc_cd_hw": {
+          "text": 1000,
+          "data": 0,
+          "bss": 2,
+          "dec": 1002,
+          "sha256": "c2b5617c0242ed2ec6b6d31e2253e761f42ea3361306e836b87b5825fac1ef28",
+          "frozen_object_identical": false
+        },
+        "twc_cd_reader": {
+          "text": 1374,
+          "data": 0,
+          "bss": 2116,
+          "dec": 3490,
+          "sha256": "018e4d687b49a57338ab00b16a5b540ae9a8ab89733cac9a968ef7726c3b218b",
+          "frozen_object_identical": false
+        }
+      },
+      "kernel_bytes": 9168,
+      "kernel_sha256": "8e5c2cc294d44a0633138afc13e775fc3a8dda06228897f24d53e2ff4d9e8a69",
+      "identical_frozen_kernel": false,
+      "symbols": {
+        "_kernel_binary_end": "0x60030d0",
+        "_kernel_bss_start": "0x60030d0",
+        "_kernel_bss_end": "0x6003cd8",
+        "_kernel_end": "0x6003cd8"
+      },
+      "resident_margin": 40
+    },
+    {
+      "cap": 128,
+      "reset_all_data": true,
+      "objects": {
+        "twc_cd_hw": {
+          "text": 1000,
+          "data": 0,
+          "bss": 2,
+          "dec": 1002,
+          "sha256": "a84a6153534beb7b52e9a7908cc4cac5e69a8a37e55e74d25b0742df12ae05a0",
+          "frozen_object_identical": false
+        },
+        "twc_cd_reader": {
+          "text": 1374,
+          "data": 0,
+          "bss": 2116,
+          "dec": 3490,
+          "sha256": "2cc5a1f35cbae494d614d1bac9af72d0c11857995cb184c1ce86b0fd73d1741c",
+          "frozen_object_identical": false
+        }
+      },
+      "kernel_bytes": 9168,
+      "kernel_sha256": "ccbbb25047b3e9efa07ce56d472327b1e87b01bf4774492d3a4404b4943994d3",
+      "identical_frozen_kernel": false,
+      "symbols": {
+        "_kernel_binary_end": "0x60030d0",
+        "_kernel_bss_start": "0x60030d0",
+        "_kernel_bss_end": "0x6003cd8",
+        "_kernel_end": "0x6003cd8"
+      },
+      "resident_margin": 40
+    },
+    {
+      "cap": 180,
+      "reset_all_data": true,
+      "objects": {
+        "twc_cd_hw": {
+          "text": 1000,
+          "data": 0,
+          "bss": 2,
+          "dec": 1002,
+          "sha256": "24b00ac274ff0adfb629972578e71a2643507ee16e86f0071377db7f28ae06bc",
+          "frozen_object_identical": false
+        },
+        "twc_cd_reader": {
+          "text": 1374,
+          "data": 0,
+          "bss": 2116,
+          "dec": 3490,
+          "sha256": "34acf578a4127cc7a431764ed78d0135eb32f3a7035a0cc73db5edc2dad0070c",
+          "frozen_object_identical": false
+        }
+      },
+      "kernel_bytes": 9168,
+      "kernel_sha256": "975ed1f8ed33eb677c96cd47ba2f6758a8ce4a97943393476b0a327725dd0c6f",
+      "identical_frozen_kernel": false,
+      "symbols": {
+        "_kernel_binary_end": "0x60030d0",
+        "_kernel_bss_start": "0x60030d0",
+        "_kernel_bss_end": "0x6003cd8",
+        "_kernel_end": "0x6003cd8"
+      },
+      "resident_margin": 40
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": {
+    "trace_hash_matches_meta": true,
+    "observer_succeeded": true,
+    "frozen_combined_kernel": true,
+    "confirmation_18_checks_pass": true,
+    "source_and_final_neutral": true,
+    "original_A_press_precedes_confirmation": true,
+    "countdown_positive": true,
+    "p2_neutral": true,
+    "no_new_CD_reads": true,
+    "no_new_CD_commands": true
+  },
+  "trace": "/tmp/tecmo-title-select/combined_confirm_a_layers3_live.jsonl",
+  "trace_sha256": "d921d0134c7ae433e02e2dc7a159f31bb56e20285cf158478f607c741fd60bc2",
+  "observer_meta_sha256": "411d452dbecaa945abf13cb36898d4573427ebadfe67b37891b0b95a58955cb0",
+  "confirmation_acceptance": "/tmp/tecmo-title-select/combined_confirm_layers_acceptance.json",
+  "confirmation_acceptance_sha256": "d97ac2f97c5739d065b49426f14baafd01a158c5308fa31c91bde885bdb715f2",
+  "chronology": {
+    "timer_calls_observed": 123,
+    "minimum_timer_calls_to_timeout_from_baseline": 985,
+    "postconfirmation_wait_length": 60,
+    "postconfirmation_frames_elapsed": 42,
+    "observed_total_frames": 165
+  },
+  "events": {
+    "native_A": {
+      "row_index": 150,
+      "previous_native_frame": 2313,
+      "native_frame": 2314,
+      "main": 889,
+      "native_raw": [
+        64511,
+        65535
+      ],
+      "private_players": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "sgl_players": [
+        [
+          65535,
+          65535,
+          65535
+        ],
+        [
+          65535,
+          65535,
+          65535
+        ]
+      ],
+      "pending_actions": 67108864,
+      "game_held": 0,
+      "game_pressed": 0,
+      "task2": {
+        "i": 2,
+        "status": 8388609,
+        "sp": 101480360,
+        "entry": 100697574,
+        "frame": [
+          100998072,
+          101147986,
+          100900696,
+          1,
+          4294967295,
+          0,
+          100685364,
+          243
+        ]
+      },
+      "selector_countdown": 14
+    },
+    "private_A_press": {
+      "row_index": 150,
+      "previous_native_frame": 2313,
+      "native_frame": 2314,
+      "main": 889,
+      "native_raw": [
+        64511,
+        65535
+      ],
+      "private_players": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "sgl_players": [
+        [
+          65535,
+          65535,
+          65535
+        ],
+        [
+          65535,
+          65535,
+          65535
+        ]
+      ],
+      "pending_actions": 67108864,
+      "game_held": 0,
+      "game_pressed": 0,
+      "task2": {
+        "i": 2,
+        "status": 8388609,
+        "sp": 101480360,
+        "entry": 100697574,
+        "frame": [
+          100998072,
+          101147986,
+          100900696,
+          1,
+          4294967295,
+          0,
+          100685364,
+          243
+        ]
+      },
+      "selector_countdown": 14
+    },
+    "pending_A": {
+      "row_index": 150,
+      "previous_native_frame": 2313,
+      "native_frame": 2314,
+      "main": 889,
+      "native_raw": [
+        64511,
+        65535
+      ],
+      "private_players": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "sgl_players": [
+        [
+          65535,
+          65535,
+          65535
+        ],
+        [
+          65535,
+          65535,
+          65535
+        ]
+      ],
+      "pending_actions": 67108864,
+      "game_held": 0,
+      "game_pressed": 0,
+      "task2": {
+        "i": 2,
+        "status": 8388609,
+        "sp": 101480360,
+        "entry": 100697574,
+        "frame": [
+          100998072,
+          101147986,
+          100900696,
+          1,
+          4294967295,
+          0,
+          100685364,
+          243
+        ]
+      },
+      "selector_countdown": 14
+    },
+    "game_A_press": {
+      "row_index": 151,
+      "previous_native_frame": 2314,
+      "native_frame": 2314,
+      "main": 890,
+      "native_raw": [
+        64511,
+        65535
+      ],
+      "private_players": [
+        [
+          1,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "sgl_players": [
+        [
+          65535,
+          65535,
+          65535
+        ],
+        [
+          65535,
+          65535,
+          65535
+        ]
+      ],
+      "pending_actions": 0,
+      "game_held": 0,
+      "game_pressed": 67108864,
+      "task2": {
+        "i": 2,
+        "status": 8388609,
+        "sp": 101480360,
+        "entry": 100697574,
+        "frame": [
+          100998072,
+          101147986,
+          100900696,
+          1,
+          4294967295,
+          0,
+          100685364,
+          243
+        ]
+      },
+      "selector_countdown": 14
+    },
+    "SGL_A": {
+      "row_index": 152,
+      "previous_native_frame": 2314,
+      "native_frame": 2315,
+      "main": 890,
+      "native_raw": [
+        64511,
+        65535
+      ],
+      "private_players": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "sgl_players": [
+        [
+          64511,
+          64511,
+          65535
+        ],
+        [
+          65535,
+          65535,
+          65535
+        ]
+      ],
+      "pending_actions": 0,
+      "game_held": 0,
+      "game_pressed": 67108864,
+      "task2": {
+        "i": 2,
+        "status": 8388609,
+        "sp": 101480360,
+        "entry": 100697574,
+        "frame": [
+          100998072,
+          101147986,
+          100900696,
+          1,
+          4294967295,
+          0,
+          100685364,
+          243
+        ]
+      },
+      "selector_countdown": 14
+    },
+    "original_confirmation": {
+      "row_index": 153,
+      "previous_native_frame": 2315,
+      "native_frame": 2315,
+      "main": 891,
+      "native_raw": [
+        64511,
+        65535
+      ],
+      "private_players": [
+        [
+          1,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "sgl_players": [
+        [
+          64511,
+          64511,
+          65535
+        ],
+        [
+          65535,
+          65535,
+          65535
+        ]
+      ],
+      "pending_actions": 0,
+      "game_held": 67108864,
+      "game_pressed": 0,
+      "task2": {
+        "i": 2,
+        "status": 8388668,
+        "sp": 101480360,
+        "entry": 100697574,
+        "frame": [
+          100998164,
+          101147986,
+          100900696,
+          1,
+          0,
+          0,
+          100685364,
+          243
+        ]
+      },
+      "selector_countdown": 14
+    }
+  },
+  "scope": "A-only events in one separate direct branch of the same frozen selector; asynchronous native/private/SGL/game observations plus the exact original postconfirmation wait. This branch is distinct from combined_confirm_a1\u2192combined_match20; no cross-branch continuity is claimed."
+}

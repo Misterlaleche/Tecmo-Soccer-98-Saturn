@@ -2,12 +2,16 @@
 
 El lanzador Jo Engine arranca desde CD y prepara el traspaso. Después, un kernel pequeño mantiene los servicios requeridos por el programa SH-2 original. El motor conserva su distribución de código y datos; los parches se aplican sobre bytes y referencias verificados.
 
-Esta descripción incorpora el candidato B de CD/arranque. Los resultados
+Esta descripción incorpora v7 de carga de selección, sobre el candidato B
+de CD/arranque. Los resultados
 históricos mantienen sus propios discos y mapas. La incidencia de latencia y
 el bloqueo físico reportado se delimitan en
 [INCIDENCIA_CD_Y_ARRANQUE.md](INCIDENCIA_CD_Y_ARRANQUE.md); la integridad del
 kernel y la llegada a una escena no equivalen a validar toda la usabilidad.
-La entrega B se denomina v6 CD Diagnóstico; conserva el ABI del informe v5/208.
+La entrega B se denomina v6 CD Diagnóstico; v7 añade la optimización descrita
+en [OPTIMIZACION_CARGA_SELECCION.md](OPTIMIZACION_CARGA_SELECCION.md).
+Ambas conservan el ABI del informe v5/208. La confirmación física del usuario
+corresponde a la entrega anterior y se registra por separado de v7.
 
 ## Memoria y vida de la inicialización
 
@@ -26,6 +30,11 @@ La entrega B se denomina v6 CD Diagnóstico; conserva el ABI del informe v5/208.
 `--transient-boot` deja un trampolín de 12 bytes en `0x06000d00` y mueve únicamente la inicialización de un solo uso a `0x002ff054`. Esta termina con un salto sin retorno al programa original. Ningún callback o servicio posterior apunta a esa página temporal. Las referencias y la cota conservadora de pila de 60 bytes fueron revisadas sobre el código enlazado.
 
 Se emite un único ELF con secciones residentes y temporales. Las exportaciones de KERNEL y TRANSFER se realizan por separado, se comparan con esas secciones y se verifican por tamaño/FNV antes del traspaso. La preparación conserva el orden que permite instalar KERNEL antes de que PROGRAM reutilice su staging.
+
+La v7 actual tiene **9.192 bytes inicializados** y termina, incluido su estado,
+en `0x06003cf4`, con **12 bytes libres**. Añade 24 bytes de código y cuatro de
+estado frente a B, sin mover las fronteras. El manifiesto congelado v7 resuelve
+las direcciones nuevas, incluido el informe en `0x060030e8`.
 
 Mover el cuerpo y dejar el trampolín recuperó 440 bytes; el servicio de tiempo
 completo añadió 320 frente al subconjunto anterior. El candidato B tiene
@@ -67,6 +76,17 @@ acotada del directorio; `twc_cd_reader_reset` invalida la caché al inicializar.
 El búfer reutilizable sigue siendo de 2 KiB. Se mantienen las comprobaciones
 de PVD, endianidad, rango, nombre y estructura de registros. La propuesta de
 retener sectores en otra partición del CD no forma parte de B.
+
+En v7 esos metadatos ocupan 16 bytes: LBA y tamaño raíz más ocho pistas de un
+byte, elegidas por `(name[0] ^ name[1]) & 7` tras validar un nombre no vacío.
+El máximo raíz de 64 KiB limita las pistas relativas a 0..31. Las colisiones
+solo cambian el inicio de la búsqueda; no se cachean registros ni extensiones.
+Los fallos conservan las pistas anteriores y la inicialización borra todas.
+Los lotes completos crecen a 96 sectores sin aumentar el scratch de 2 KiB.
+El reset por lote usa `0x4804`: borra datos de todas las particiones bajo
+propiedad exclusiva del CD, manteniendo filtros/conexiones y la secuencia
+restante de validaciones y eventos. Los informes de protocolo y memoria están
+en la documentación de v7.
 
 La lectura sigue siendo síncrona. El servicio VBlank puede muestrear botones y
 procesar crédito mientras el planificador original espera CD. La toma de

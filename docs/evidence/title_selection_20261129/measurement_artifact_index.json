@@ -1,0 +1,1131 @@
+{
+  "schema": 1,
+  "scope": "Frozen title-to-selector measurement, controls and visible kickoff evidence; exact identities, lineage and exclusions. Host duration is never the latency result.",
+  "primary_reports": {
+    "baseline": "baseline_verified_with_cold.json",
+    "cap96": "cap96_final_verified.json",
+    "combined": "combined_final_verified.json",
+    "A_layers": "combined_A_delivery_layers.json",
+    "visible_field": "combined_field_video_diagnostic.json"
+  },
+  "captures": [
+    {
+      "name": "fresh_title35",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/fresh_title35",
+      "receipt_sha256": "1b2a9ec3b7f061d182bbd7d2aafb3492489959531c15344189e65d8e2074a025",
+      "disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": false,
+      "resume_verified": null,
+      "source_run": null,
+      "source_mca_sha256": null,
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/fresh_title35/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1162650,
+          "sha256": "57edc0db6ea64bd98ef31374825e8ae610932ff368564bb1b89a3e4e5d468802"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/fresh_title35_live_meta.json",
+      "observer_meta_sha256": "562bbce6f019efbc270eb11b450010e89410e12cdf6e653768a4ca0055e3e11b",
+      "observer_attached": true,
+      "observer_rows": 1371,
+      "observer_sha256": "09b0163c314c176cadc3cce79c6a745ccdddf2912945b2b9dfad72cb7a4fc6c1"
+    },
+    {
+      "name": "title_ready_video",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/title_ready_video",
+      "receipt_sha256": "991740cf7210ef2dedfe65e2569b3f611278a03928641b1a122302e03f56465b",
+      "disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/fresh_title35",
+      "source_mca_sha256": "57edc0db6ea64bd98ef31374825e8ae610932ff368564bb1b89a3e4e5d468802",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/title_ready_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1397671,
+          "sha256": "95b1056fd2159053ca95e35b9c67f66b641031a0b8900cc88c04a13580dc7820"
+        }
+      ],
+      "media": [
+        {
+          "path": "/tmp/tecmo-title-select/title_ready_video/capture.mp4",
+          "bytes": 897864,
+          "sha256": "deaebf55cdcaa2a52e23dd0100c7f78f35548feb388118d3db2ebf1109be2b7d"
+        },
+        {
+          "path": "/tmp/tecmo-title-select/title_ready_video/frame.png",
+          "bytes": 228044,
+          "sha256": "646798a1eec56656d91bff066d7fe95c446c668d876ef19805ca0cb5f817ff6c"
+        }
+      ],
+      "observer_meta": null,
+      "observer_meta_sha256": null,
+      "observer_attached": null,
+      "observer_rows": null,
+      "observer_sha256": null
+    },
+    {
+      "name": "b_title_boundary2",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/b_title_boundary2",
+      "receipt_sha256": "207a4ed7501a63d3cc61a99e36fad2d9203e1f8af2a384bf10bea686f23a1faf",
+      "disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/fresh_title35",
+      "source_mca_sha256": "57edc0db6ea64bd98ef31374825e8ae610932ff368564bb1b89a3e4e5d468802",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/b_title_boundary2/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1397696,
+          "sha256": "e90275fe8efc974a2e6a704c71cd7334791395f4d74ff423d4fe9e3fc6bfbf49"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/b_title_boundary2_live_meta.json",
+      "observer_meta_sha256": "027df782316910828a7e29255ab53370c8125579165afd2f2c7e7bd9a8254a4f",
+      "observer_attached": true,
+      "observer_rows": 161,
+      "observer_sha256": "4ec8157cb96874955210393b27e48dcc114de963d2dbe1846af6c7049f6a2baa"
+    },
+    {
+      "name": "title_to_selector_b14",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/title_to_selector_b14",
+      "receipt_sha256": "10c11ff26e8336672b7a05c94f9e3e65a974c0522cfce757e2fcabbf925edd74",
+      "disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/title_ready_video",
+      "source_mca_sha256": "95b1056fd2159053ca95e35b9c67f66b641031a0b8900cc88c04a13580dc7820",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/title_to_selector_b14/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1410165,
+          "sha256": "5f253993251a3184b04536f00c724d73a46e9665ed17b3b57e38274acaf01d2e"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/title_to_selector_b14_live_meta.json",
+      "observer_meta_sha256": "a50e52282dbe919f4306ee8eb32f11478728826cff1396e972fb2d5261213ef8",
+      "observer_attached": true,
+      "observer_rows": 1115,
+      "observer_sha256": "09b0163c314c176cadc3cce79c6a745ccdddf2912945b2b9dfad72cb7a4fc6c1"
+    },
+    {
+      "name": "title_to_selector_b_finish5",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/title_to_selector_b_finish5",
+      "receipt_sha256": "a4a3e914c5726c4bc28cfb71870a418d1808e4497b610b604ac28bccaae52509",
+      "disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/title_to_selector_b14",
+      "source_mca_sha256": "5f253993251a3184b04536f00c724d73a46e9665ed17b3b57e38274acaf01d2e",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/title_to_selector_b_finish5/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1487712,
+          "sha256": "3e064a3245da49eef49a675e2c144c18897df2bd98bd6a3efc4d5f73190cd773"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/title_to_selector_b_finish5_live_meta.json",
+      "observer_meta_sha256": "e495cc37128a5cde1d9aac72ad35633633dc1da817555e4a1fbffab46eb843aa",
+      "observer_attached": true,
+      "observer_rows": 354,
+      "observer_sha256": "09b0163c314c176cadc3cce79c6a745ccdddf2912945b2b9dfad72cb7a4fc6c1"
+    },
+    {
+      "name": "b_selector_right_video",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/b_selector_right_video",
+      "receipt_sha256": "89ab6f52f1fd1acc4d31e12d13f61f3cc1935229ace3a8e4ba6d77c6a2f90349",
+      "disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/title_to_selector_b_finish5",
+      "source_mca_sha256": "3e064a3245da49eef49a675e2c144c18897df2bd98bd6a3efc4d5f73190cd773",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/b_selector_right_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1472823,
+          "sha256": "f57090d155355430e4c50cc56239926e970989a9c542d28398c9ef139547cb1b"
+        }
+      ],
+      "media": [
+        {
+          "path": "/tmp/tecmo-title-select/b_selector_right_video/capture.mp4",
+          "bytes": 1921483,
+          "sha256": "e3fa4809f810b983203cf0fa22224c0600c0ecdb0423945455f06e1998fc12cd"
+        },
+        {
+          "path": "/tmp/tecmo-title-select/b_selector_right_video/frame.png",
+          "bytes": 33692,
+          "sha256": "1f3ca042202c019b98fab0bcbf095361835371c5bdd4df85efc9de00da154585"
+        }
+      ],
+      "observer_meta": null,
+      "observer_meta_sha256": null,
+      "observer_attached": null,
+      "observer_rows": null,
+      "observer_sha256": null
+    },
+    {
+      "name": "cap96_fresh35",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/cap96_fresh35",
+      "receipt_sha256": "a9f81be0854a01876fdc4d6dd1aa70d9dded7bfab0fe8a435229b34161d25617",
+      "disc_sha256": "a8e1af5a5d1469cf0f8bbee0f142904b53096fc74f58a464c5d0a89cd8be3466",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": false,
+      "resume_verified": null,
+      "source_run": null,
+      "source_mca_sha256": null,
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/cap96_fresh35/emulator_state/mcs/game.68a91084beb288d12921b05ae533b9cd.mca",
+          "bytes": 1461472,
+          "sha256": "e25aad60afbdf38ac0d6ef606d938e94807cec53eec72eef76c53b87f3c2beef"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/cap96_fresh35_live_meta.json",
+      "observer_meta_sha256": "58045a506d00364a6ff26f6755d1c7d561b977ef5d8dc6d917378d3754378158",
+      "observer_attached": true,
+      "observer_rows": 1405,
+      "observer_sha256": "d6dc51b3328d782b82309754671323007c12241b535aae4cf57f04c3caa6431e"
+    },
+    {
+      "name": "cap96_title_ready_video",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/cap96_title_ready_video",
+      "receipt_sha256": "9655846daac93b208bc35d07fc4e1c750c22da8472cfd253ca0f9e218fe7da81",
+      "disc_sha256": "a8e1af5a5d1469cf0f8bbee0f142904b53096fc74f58a464c5d0a89cd8be3466",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/cap96_fresh35",
+      "source_mca_sha256": "e25aad60afbdf38ac0d6ef606d938e94807cec53eec72eef76c53b87f3c2beef",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/cap96_title_ready_video/emulator_state/mcs/game.68a91084beb288d12921b05ae533b9cd.mca",
+          "bytes": 1461443,
+          "sha256": "effeb9a43bb4ccbbf3adefde64c7f58d7f8509ba67717679e7cbd1765666c7d6"
+        }
+      ],
+      "media": [
+        {
+          "path": "/tmp/tecmo-title-select/cap96_title_ready_video/capture.mp4",
+          "bytes": 511219,
+          "sha256": "4727b8d9d74c809b0200a46184cd4ceec1557477576095b996acf442e3cab484"
+        },
+        {
+          "path": "/tmp/tecmo-title-select/cap96_title_ready_video/frame.png",
+          "bytes": 228044,
+          "sha256": "646798a1eec56656d91bff066d7fe95c446c668d876ef19805ca0cb5f817ff6c"
+        }
+      ],
+      "observer_meta": null,
+      "observer_meta_sha256": null,
+      "observer_attached": null,
+      "observer_rows": null,
+      "observer_sha256": null
+    },
+    {
+      "name": "cap96_aligned_to_selector12",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/cap96_aligned_to_selector12",
+      "receipt_sha256": "b92a5e57a4f198b16588d259ba6d08e07ff018d21832f0eedf19383ffa28e4e8",
+      "disc_sha256": "a8e1af5a5d1469cf0f8bbee0f142904b53096fc74f58a464c5d0a89cd8be3466",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/cap96_title_ready_video",
+      "source_mca_sha256": "effeb9a43bb4ccbbf3adefde64c7f58d7f8509ba67717679e7cbd1765666c7d6",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/cap96_aligned_to_selector12/emulator_state/mcs/game.68a91084beb288d12921b05ae533b9cd.mca",
+          "bytes": 1347890,
+          "sha256": "bef201ddb986bd9758d551e05720065b643a3f078a64e539985b44bf65b8d9e9"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/cap96_aligned_to_selector12_live_meta.json",
+      "observer_meta_sha256": "8e789e553c9c01da17e4971f878439c98c4c46e44b4736bd6286ac1fc9ee9018",
+      "observer_attached": true,
+      "observer_rows": 989,
+      "observer_sha256": "feea2613b9369ba927aeb4206628fc98959a581135fb4c6675d5d9abbba3d8d0"
+    },
+    {
+      "name": "cap96_aligned_to_selector_finish5",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/cap96_aligned_to_selector_finish5",
+      "receipt_sha256": "c2c9c17ecd0cc2266a4677a4893cac248cec06aeda0c2a90fc4a77edb9938f45",
+      "disc_sha256": "a8e1af5a5d1469cf0f8bbee0f142904b53096fc74f58a464c5d0a89cd8be3466",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/cap96_aligned_to_selector12",
+      "source_mca_sha256": "bef201ddb986bd9758d551e05720065b643a3f078a64e539985b44bf65b8d9e9",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/cap96_aligned_to_selector_finish5/emulator_state/mcs/game.68a91084beb288d12921b05ae533b9cd.mca",
+          "bytes": 1572950,
+          "sha256": "088a7d840806c09d53ec4b07c71dfcc0e25cfbec7fb8c26ee8d0b9dfa88425c5"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/cap96_aligned_to_selector_finish5_live_meta.json",
+      "observer_meta_sha256": "030bca80f91cea644a54adb82914946379ebaf1ea8fae2db8c4f42872926ff66",
+      "observer_attached": true,
+      "observer_rows": 350,
+      "observer_sha256": "feea2613b9369ba927aeb4206628fc98959a581135fb4c6675d5d9abbba3d8d0"
+    },
+    {
+      "name": "combined_fresh35",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/combined_fresh35",
+      "receipt_sha256": "c4dd5479a4bfe522acab09a65b23c047a389c73f23f906ca453a1fc238fdbe74",
+      "disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": false,
+      "resume_verified": null,
+      "source_run": null,
+      "source_mca_sha256": null,
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_fresh35/emulator_state/mcs/game.d10f6c066c44df4dca19a22983ae4955.mca",
+          "bytes": 1226443,
+          "sha256": "c1e20386c931b0842cfdf6a0af96e96d0c8af53717f0ca5a227e21c0c065a610"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/combined_fresh35_live_meta.json",
+      "observer_meta_sha256": "5079980010361258d1003542a6892d7a580f821aec7ae93423970373e2753027",
+      "observer_attached": true,
+      "observer_rows": 1338,
+      "observer_sha256": "feea2613b9369ba927aeb4206628fc98959a581135fb4c6675d5d9abbba3d8d0"
+    },
+    {
+      "name": "combined_title_ready_video",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/combined_title_ready_video",
+      "receipt_sha256": "cb0a7fb558e87576bb3216979473acf174803a9df58a2a25bfbe2c889b98588c",
+      "disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/combined_fresh35",
+      "source_mca_sha256": "c1e20386c931b0842cfdf6a0af96e96d0c8af53717f0ca5a227e21c0c065a610",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_title_ready_video/emulator_state/mcs/game.d10f6c066c44df4dca19a22983ae4955.mca",
+          "bytes": 1459880,
+          "sha256": "fc72a7a6afa54918fee6cc173d2ffc307a4cae910ef401a2c064542c59aeac4f"
+        }
+      ],
+      "media": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_title_ready_video/capture.mp4",
+          "bytes": 898265,
+          "sha256": "3744ed97b4cebf0aa46c11a493661ea9c003060d48cbe1ce0d359b4134633c80"
+        },
+        {
+          "path": "/tmp/tecmo-title-select/combined_title_ready_video/frame.png",
+          "bytes": 228044,
+          "sha256": "646798a1eec56656d91bff066d7fe95c446c668d876ef19805ca0cb5f817ff6c"
+        }
+      ],
+      "observer_meta": null,
+      "observer_meta_sha256": null,
+      "observer_attached": null,
+      "observer_rows": null,
+      "observer_sha256": null
+    },
+    {
+      "name": "combined_title_boundary2_checked",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/combined_title_boundary2_checked",
+      "receipt_sha256": "f86ab0c27b848a18a67468069f4071467fdcce78814da3de6c8e78456cfba1b0",
+      "disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/combined_fresh35",
+      "source_mca_sha256": "c1e20386c931b0842cfdf6a0af96e96d0c8af53717f0ca5a227e21c0c065a610",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_title_boundary2_checked/emulator_state/mcs/game.d10f6c066c44df4dca19a22983ae4955.mca",
+          "bytes": 1459926,
+          "sha256": "de43920136fb747b29616d04b204b390bd7684d2dbc2af7deb01d58233d4345b"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/combined_title_boundary2_checked_live_meta.json",
+      "observer_meta_sha256": "bcb8dfd28ac53b8a983dcd38a11aee4936589b4000a0ba5861223e325fe9fe4e",
+      "observer_attached": true,
+      "observer_rows": 165,
+      "observer_sha256": "5ce62d740f0fab08871b9a0254de8d1903e6b589e6c291096a8b57f1ccf5a5a9"
+    },
+    {
+      "name": "combined_aligned_to_selector12",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/combined_aligned_to_selector12",
+      "receipt_sha256": "3e6849d3d70423736f50e622aa690cecefc17e07ad69e74f72035793cc01944a",
+      "disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/combined_title_ready_video",
+      "source_mca_sha256": "fc72a7a6afa54918fee6cc173d2ffc307a4cae910ef401a2c064542c59aeac4f",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_aligned_to_selector12/emulator_state/mcs/game.d10f6c066c44df4dca19a22983ae4955.mca",
+          "bytes": 1475186,
+          "sha256": "6d988092da3e1d615c6f7c4da005dee6ec044efc207a5b05f79db0b37c6f58de"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/combined_aligned_to_selector12_live_meta.json",
+      "observer_meta_sha256": "15bab1635e908ff4747f0451b47f001062ddd9ef6fd6a5fbfbc8297ed47768cb",
+      "observer_attached": true,
+      "observer_rows": 1071,
+      "observer_sha256": "5ce62d740f0fab08871b9a0254de8d1903e6b589e6c291096a8b57f1ccf5a5a9"
+    },
+    {
+      "name": "combined_aligned_to_selector_finish5",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/combined_aligned_to_selector_finish5",
+      "receipt_sha256": "e14e285eba11deb5f12f3fdf4e2360d6374899d93a15ae4bf942e3bdcbf969fd",
+      "disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/combined_aligned_to_selector12",
+      "source_mca_sha256": "6d988092da3e1d615c6f7c4da005dee6ec044efc207a5b05f79db0b37c6f58de",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_aligned_to_selector_finish5/emulator_state/mcs/game.d10f6c066c44df4dca19a22983ae4955.mca",
+          "bytes": 1573466,
+          "sha256": "5db49a61f27417a755b2386bf8b8b82fced5967cc372a49608fc93557ae12a97"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/combined_aligned_to_selector_finish5_live_meta.json",
+      "observer_meta_sha256": "d9bed697c29c77754b21cd5b4571d0bf476743ad598dbff294e8982aa90af5c7",
+      "observer_attached": true,
+      "observer_rows": 483,
+      "observer_sha256": "5ce62d740f0fab08871b9a0254de8d1903e6b589e6c291096a8b57f1ccf5a5a9"
+    },
+    {
+      "name": "combined_selector_right_video",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/combined_selector_right_video",
+      "receipt_sha256": "2949679a7ea10ff9ca5083c0ed1c9343e0f3cf8df03d0ee7e4066aa6cb1cc465",
+      "disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/combined_aligned_to_selector_finish5",
+      "source_mca_sha256": "5db49a61f27417a755b2386bf8b8b82fced5967cc372a49608fc93557ae12a97",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_selector_right_video/emulator_state/mcs/game.d10f6c066c44df4dca19a22983ae4955.mca",
+          "bytes": 1559172,
+          "sha256": "15ec4d6002096320419932af0ded4090da369740130dd8398f9656ad9a0f1f33"
+        }
+      ],
+      "media": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_selector_right_video/capture.mp4",
+          "bytes": 2206396,
+          "sha256": "1953d701c352cfce0fa25034f5c5783f2e0ea78a4e54e044bfc7beed9a694fee"
+        },
+        {
+          "path": "/tmp/tecmo-title-select/combined_selector_right_video/frame.png",
+          "bytes": 33658,
+          "sha256": "573c2b3163a01bb444c3b5f2942f4b7ce5cfb9e9ae2178532da6803aaaafe124"
+        }
+      ],
+      "observer_meta": null,
+      "observer_meta_sha256": null,
+      "observer_attached": null,
+      "observer_rows": null,
+      "observer_sha256": null
+    },
+    {
+      "name": "combined_confirm_a1",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/combined_confirm_a1",
+      "receipt_sha256": "d79c0dde316b17c4c928af8fffc7f75ad05d0865d7c2bc1020a9ca08866c41e9",
+      "disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/combined_selector_right_video",
+      "source_mca_sha256": "15ec4d6002096320419932af0ded4090da369740130dd8398f9656ad9a0f1f33",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_confirm_a1/emulator_state/mcs/game.d10f6c066c44df4dca19a22983ae4955.mca",
+          "bytes": 1559653,
+          "sha256": "add6f2461de0e3d53f97a405d9d0edc6afaf16a4944ba1c5c0c3777e6eed6344"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/combined_confirm_a1_live_meta.json",
+      "observer_meta_sha256": "4e490b0be8ca5250516b0d92cf3f6c1d6b2dfe6308b4cf0123e2fa9fec0d65bd",
+      "observer_attached": true,
+      "observer_rows": 96,
+      "observer_sha256": "5ce62d740f0fab08871b9a0254de8d1903e6b589e6c291096a8b57f1ccf5a5a9"
+    },
+    {
+      "name": "combined_confirm_a_layers3",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/combined_confirm_a_layers3",
+      "receipt_sha256": "52eaa8f36c366d6a5ec8592ac82fa9037183da34901baf1b07891f007a8a08b9",
+      "disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/combined_selector_right_video",
+      "source_mca_sha256": "15ec4d6002096320419932af0ded4090da369740130dd8398f9656ad9a0f1f33",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_confirm_a_layers3/emulator_state/mcs/game.d10f6c066c44df4dca19a22983ae4955.mca",
+          "bytes": 1559864,
+          "sha256": "e825ad0c0d0e968d0ffe21b7389fbca970d40cdd51f85c20701e1293b631cf81"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/combined_confirm_a_layers3_live_meta.json",
+      "observer_meta_sha256": "411d452dbecaa945abf13cb36898d4573427ebadfe67b37891b0b95a58955cb0",
+      "observer_attached": true,
+      "observer_rows": 237,
+      "observer_sha256": "9f63e4ae031a6dbbc000c55172cda2994030350265fae4571ac5c7c88047fe2c"
+    },
+    {
+      "name": "combined_match20",
+      "role": "primary",
+      "limitation": "Exact capture/receipt is valid, but optional mapping hint did not attach. No live-trace claims; independent MCA diagnostic supplies scene/progress observations.",
+      "run_directory": "/tmp/tecmo-title-select/combined_match20",
+      "receipt_sha256": "8b096bcb8b7a527c261ccb69cac95d694c8206bb468b79bf08af9fba5b708d1d",
+      "disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/combined_confirm_a1",
+      "source_mca_sha256": "add6f2461de0e3d53f97a405d9d0edc6afaf16a4944ba1c5c0c3777e6eed6344",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_match20/emulator_state/mcs/game.d10f6c066c44df4dca19a22983ae4955.mca",
+          "bytes": 1638159,
+          "sha256": "34c041931628534109f3234934885822b27a3ef975c092dc5388bb80f58dcb35"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/combined_match20_live_meta.json",
+      "observer_meta_sha256": "c10527f5db09e2d4c042be8681937924d587326284c714d4d6ac8c8e54af600f",
+      "observer_attached": false,
+      "observer_rows": 0,
+      "observer_sha256": "5ce62d740f0fab08871b9a0254de8d1903e6b589e6c291096a8b57f1ccf5a5a9"
+    },
+    {
+      "name": "combined_match_intro10",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/combined_match_intro10",
+      "receipt_sha256": "64051d15755ef51fefd2903022d4dd8cd2f739d85f12f4e46cf65a4d8a11fd51",
+      "disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/combined_match20",
+      "source_mca_sha256": "34c041931628534109f3234934885822b27a3ef975c092dc5388bb80f58dcb35",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_match_intro10/emulator_state/mcs/game.d10f6c066c44df4dca19a22983ae4955.mca",
+          "bytes": 1638981,
+          "sha256": "8ebc658c614a7253d6cf40b16e34bb445b0883ff4d5ec2e15836cd917770618d"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/combined_match_intro10_live_meta.json",
+      "observer_meta_sha256": "b2864e8ed08d1704fe0e43087eb1d91c3f1a090d998be3de4e8264f3092b1594",
+      "observer_attached": true,
+      "observer_rows": 882,
+      "observer_sha256": "9f63e4ae031a6dbbc000c55172cda2994030350265fae4571ac5c7c88047fe2c"
+    },
+    {
+      "name": "combined_match_video",
+      "role": "primary",
+      "limitation": "Black transition thumbnail, not visible-match evidence; continued to combined_field_video.",
+      "run_directory": "/tmp/tecmo-title-select/combined_match_video",
+      "receipt_sha256": "4cae485abc5a8db6cb11af186cb46c50c85023ebfcef2e8463abcb3151f2f7ff",
+      "disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/combined_match_intro10",
+      "source_mca_sha256": "8ebc658c614a7253d6cf40b16e34bb445b0883ff4d5ec2e15836cd917770618d",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_match_video/emulator_state/mcs/game.d10f6c066c44df4dca19a22983ae4955.mca",
+          "bytes": 1612850,
+          "sha256": "d28670bb5e78de4188c1621e58e507c8a004e8e3a78e8d4b4240e40a4549ca41"
+        }
+      ],
+      "media": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_match_video/capture.mp4",
+          "bytes": 1599186,
+          "sha256": "489dcd1b175f199692a4e4cb9efac90f8143f4ff144af3723c0a1b5a0fc5bb9e"
+        },
+        {
+          "path": "/tmp/tecmo-title-select/combined_match_video/frame.png",
+          "bytes": 993,
+          "sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+        }
+      ],
+      "observer_meta": null,
+      "observer_meta_sha256": null,
+      "observer_attached": null,
+      "observer_rows": null,
+      "observer_sha256": null
+    },
+    {
+      "name": "combined_field_load15",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/combined_field_load15",
+      "receipt_sha256": "41630eb6ae621f698f722409814f4de2d4866dded13d351ed42c7bd55573bc91",
+      "disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/combined_match_video",
+      "source_mca_sha256": "d28670bb5e78de4188c1621e58e507c8a004e8e3a78e8d4b4240e40a4549ca41",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_field_load15/emulator_state/mcs/game.d10f6c066c44df4dca19a22983ae4955.mca",
+          "bytes": 1707209,
+          "sha256": "91270c5bbe3f99f6f42339da3ce48b0e7718474538a16d51e1f96381deb52c04"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/combined_field_load15_live_meta.json",
+      "observer_meta_sha256": "83cd551598fa2be2556745b3ea99fa4e0888a3d7d299ef7b76947aa6921bef13",
+      "observer_attached": true,
+      "observer_rows": 1540,
+      "observer_sha256": "9f63e4ae031a6dbbc000c55172cda2994030350265fae4571ac5c7c88047fe2c"
+    },
+    {
+      "name": "combined_field_video",
+      "role": "primary",
+      "limitation": null,
+      "run_directory": "/tmp/tecmo-title-select/combined_field_video",
+      "receipt_sha256": "b1a34ea2cde420098988dea284772e09aa97ac06202012bef14aefc4199594d5",
+      "disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/combined_field_load15",
+      "source_mca_sha256": "91270c5bbe3f99f6f42339da3ce48b0e7718474538a16d51e1f96381deb52c04",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_field_video/emulator_state/mcs/game.d10f6c066c44df4dca19a22983ae4955.mca",
+          "bytes": 1707410,
+          "sha256": "61c67046852afa1b0520faef0e5aff6945088209578feea6bccb1af55d8ebba9"
+        }
+      ],
+      "media": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_field_video/capture.mp4",
+          "bytes": 538970,
+          "sha256": "1e074d6216179a4cf084b52aee36530ed0e25e4f0b98b75cff67c332da6485f3"
+        },
+        {
+          "path": "/tmp/tecmo-title-select/combined_field_video/frame.png",
+          "bytes": 84573,
+          "sha256": "137cb48169fe177678514d1021954a9338d2efc02c746f80c68705293160fd7d"
+        }
+      ],
+      "observer_meta": null,
+      "observer_meta_sha256": null,
+      "observer_attached": null,
+      "observer_rows": null,
+      "observer_sha256": null
+    },
+    {
+      "name": "neutral_after_boot60_8",
+      "role": "supplementary",
+      "limitation": "Scene localization only: demonstrates oldboot60 proceeds into attract field.",
+      "run_directory": "/tmp/tecmo-title-select/neutral_after_boot60_8",
+      "receipt_sha256": "1df2f531e3d4371fe2f5c8eb167440e9000873725849530abed9463edab4c230",
+      "disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-user-bug/csct_cache_boot60",
+      "source_mca_sha256": "b620d092e4a26252d7ac5dceee492907a20a41a7bf98cdd95d9c39dbed745202",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/neutral_after_boot60_8/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1613139,
+          "sha256": "e987f19892f10ebf0be21091b88664f2ba54974a8a43d3ce7b38e808e334567d"
+        }
+      ],
+      "media": [],
+      "observer_meta": null,
+      "observer_meta_sha256": null,
+      "observer_attached": null,
+      "observer_rows": null,
+      "observer_sha256": null
+    },
+    {
+      "name": "neutral_after_boot60_video",
+      "role": "supplementary",
+      "limitation": "Visible attract field; excluded as a title source.",
+      "run_directory": "/tmp/tecmo-title-select/neutral_after_boot60_video",
+      "receipt_sha256": "39f066425fbc6e3e67bcc612be6630a3e89ea7062c813c8a532298e797fe87fc",
+      "disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/neutral_after_boot60_8",
+      "source_mca_sha256": "e987f19892f10ebf0be21091b88664f2ba54974a8a43d3ce7b38e808e334567d",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/neutral_after_boot60_video/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1614239,
+          "sha256": "c3f4a0d3dcde981385fa3c76df9d0612bd96f6b5074faab87eead3d9c731fab6"
+        }
+      ],
+      "media": [
+        {
+          "path": "/tmp/tecmo-title-select/neutral_after_boot60_video/capture.mp4",
+          "bytes": 3803023,
+          "sha256": "75bf17f1a6cd5735d299d5c912e91f705b048de5d65d7bb5a24f0e14e4e914fa"
+        },
+        {
+          "path": "/tmp/tecmo-title-select/neutral_after_boot60_video/frame.png",
+          "bytes": 152959,
+          "sha256": "1576c716152ca309b4babe19d03d7d7aa5c44df4476a265fe072ab0fdd6ef8d2"
+        }
+      ],
+      "observer_meta": null,
+      "observer_meta_sha256": null,
+      "observer_attached": null,
+      "observer_rows": null,
+      "observer_sha256": null
+    },
+    {
+      "name": "title_to_selector_b20",
+      "role": "supplementary",
+      "limitation": "Capture continuity heuristic fails; not a primary verified transition chain.",
+      "run_directory": "/tmp/tecmo-title-select/title_to_selector_b20",
+      "receipt_sha256": "4aeb0f750898be199455f7b4fef9e060a6a7e30dc05f402a4df8ce485755e00f",
+      "disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": false,
+      "source_run": "/tmp/tecmo-title-select/title_ready_video",
+      "source_mca_sha256": "95b1056fd2159053ca95e35b9c67f66b641031a0b8900cc88c04a13580dc7820",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/title_to_selector_b20/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1487248,
+          "sha256": "17300590228608cac93e74fdd3cb4c9faba3f9722ba8992a15a668bf4a68a6b1"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/title_to_selector_b20_live_meta.json",
+      "observer_meta_sha256": "4599031cfc7ec6672dfd34e84f0099e7a0152cf51e95b00c3d873a05d5b35878",
+      "observer_attached": true,
+      "observer_rows": 1739,
+      "observer_sha256": "09b0163c314c176cadc3cce79c6a745ccdddf2912945b2b9dfad72cb7a4fc6c1"
+    },
+    {
+      "name": "title_to_selector_b15",
+      "role": "supplementary",
+      "limitation": "Capture continuity heuristic fails (120-frame extra cushion); unchanged receipt retained.",
+      "run_directory": "/tmp/tecmo-title-select/title_to_selector_b15",
+      "receipt_sha256": "f96f32420c4753403762336f638f7edb1ba948f281fccd62802fc37b39f1dcf1",
+      "disc_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": false,
+      "source_run": "/tmp/tecmo-title-select/title_ready_video",
+      "source_mca_sha256": "95b1056fd2159053ca95e35b9c67f66b641031a0b8900cc88c04a13580dc7820",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/title_to_selector_b15/emulator_state/mcs/game.eba336dc5ac09db8f01e161e4b9bd673.mca",
+          "bytes": 1441435,
+          "sha256": "3ae4e0fd94cdde111f14fef36c36b584fec7784d7e9eba77f0f31c1f1a5161be"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/title_to_selector_b15_live_meta.json",
+      "observer_meta_sha256": "3b62a74ea429cf82e0c47db6e524496286cc3c37adc59a65063718522567ceb2",
+      "observer_attached": true,
+      "observer_rows": 1253,
+      "observer_sha256": "09b0163c314c176cadc3cce79c6a745ccdddf2912945b2b9dfad72cb7a4fc6c1"
+    },
+    {
+      "name": "cap96_to_selector12",
+      "role": "supplementary",
+      "limitation": "Off-target TEXTM17/opponent13 control, rejected for workload equivalence.",
+      "run_directory": "/tmp/tecmo-title-select/cap96_to_selector12",
+      "receipt_sha256": "8131aa090dc277902742f0b46920a88bcf039ded60cf99dc9160a8dd9d08ec1f",
+      "disc_sha256": "a8e1af5a5d1469cf0f8bbee0f142904b53096fc74f58a464c5d0a89cd8be3466",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/cap96_title_ready_video",
+      "source_mca_sha256": "effeb9a43bb4ccbbf3adefde64c7f58d7f8509ba67717679e7cbd1765666c7d6",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/cap96_to_selector12/emulator_state/mcs/game.68a91084beb288d12921b05ae533b9cd.mca",
+          "bytes": 1303059,
+          "sha256": "162ce3f23fa224b24d1afdbdba45b91280a62756a4a28d24f08a3ae04db3969d"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/cap96_to_selector12_live_meta.json",
+      "observer_meta_sha256": "39204bd32b36570a915888f8f31b73e80981d98bf01444e75e5236cdb594c7a9",
+      "observer_attached": true,
+      "observer_rows": 943,
+      "observer_sha256": "feea2613b9369ba927aeb4206628fc98959a581135fb4c6675d5d9abbba3d8d0"
+    },
+    {
+      "name": "cap96_to_selector_finish5",
+      "role": "supplementary",
+      "limitation": "Continuation of off-target control.",
+      "run_directory": "/tmp/tecmo-title-select/cap96_to_selector_finish5",
+      "receipt_sha256": "85a9525a66968edcdccffb3ba4ee83b1d285f9f2cd7847309f245c9db1c1198a",
+      "disc_sha256": "a8e1af5a5d1469cf0f8bbee0f142904b53096fc74f58a464c5d0a89cd8be3466",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/cap96_to_selector12",
+      "source_mca_sha256": "162ce3f23fa224b24d1afdbdba45b91280a62756a4a28d24f08a3ae04db3969d",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/cap96_to_selector_finish5/emulator_state/mcs/game.68a91084beb288d12921b05ae533b9cd.mca",
+          "bytes": 1577372,
+          "sha256": "9800c4908096a035fa4fb8098ce5dc84e577108d738c5df1bcfd661fcdeb9ba7"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/cap96_to_selector_finish5_live_meta.json",
+      "observer_meta_sha256": "5dcedb7668e7c716c82dce56078fd7b0f082d3214c40039ddc8402449c38c4bc",
+      "observer_attached": true,
+      "observer_rows": 358,
+      "observer_sha256": "feea2613b9369ba927aeb4206628fc98959a581135fb4c6675d5d9abbba3d8d0"
+    },
+    {
+      "name": "combined_title_neutral3_probe",
+      "role": "supplementary",
+      "limitation": "Mapping-hint discovery; title boundary already elapsed at first observation.",
+      "run_directory": "/tmp/tecmo-title-select/combined_title_neutral3_probe",
+      "receipt_sha256": "61aeaabf862a6fe7393107c4240856ad46ff3183b6af499917d7bf95c8f6418d",
+      "disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/combined_fresh35",
+      "source_mca_sha256": "c1e20386c931b0842cfdf6a0af96e96d0c8af53717f0ca5a227e21c0c065a610",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_title_neutral3_probe/emulator_state/mcs/game.d10f6c066c44df4dca19a22983ae4955.mca",
+          "bytes": 1461408,
+          "sha256": "5dfdb62ae3176945daabde7622e4f57307a65602cb344fa0fb0ac7743ba942c1"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/combined_title_neutral3_probe_live_meta.json",
+      "observer_meta_sha256": "1fe76a677b9f42f21b293cfb21762f81e5c345c68598d30c99e67b78c786e947",
+      "observer_attached": true,
+      "observer_rows": 190,
+      "observer_sha256": "cd520a618fc0fe5dc4e5e8a38a00f5bd9406ece6b9ee52812886acbbaa862b8d"
+    },
+    {
+      "name": "combined_title_boundary2",
+      "role": "supplementary",
+      "limitation": "Valid neutral state-only resume but observer did not attach; no trace event claim.",
+      "run_directory": "/tmp/tecmo-title-select/combined_title_boundary2",
+      "receipt_sha256": "2e925922b5b5f1b2992f9794b40b7675c541825b55f59bb89a867bb0e76cf6a3",
+      "disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "exit_code": 0,
+      "inputs_unchanged": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_run": "/tmp/tecmo-title-select/combined_fresh35",
+      "source_mca_sha256": "c1e20386c931b0842cfdf6a0af96e96d0c8af53717f0ca5a227e21c0c065a610",
+      "autosaves": [
+        {
+          "path": "/tmp/tecmo-title-select/combined_title_boundary2/emulator_state/mcs/game.d10f6c066c44df4dca19a22983ae4955.mca",
+          "bytes": 1461504,
+          "sha256": "5f1f8aba4c855f86499793766d6221ef35fcf3f897c8a6e41a0d330033043bea"
+        }
+      ],
+      "media": [],
+      "observer_meta": "/tmp/tecmo-title-select/combined_title_boundary2_live_meta.json",
+      "observer_meta_sha256": "3d8c7a5ce3686b5f64b7628bb7ea9f759d96971a775ad56011b0f9bc08a73f56",
+      "observer_attached": false,
+      "observer_rows": 0,
+      "observer_sha256": "4ec8157cb96874955210393b27e48dcc114de963d2dbe1846af6c7049f6a2baa"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/tmp/tecmo-title-select/baseline_title_transition.json",
+      "bytes": 54615,
+      "sha256": "78bcfaae7a908cc87a170d185bd9e27b99a81a5fcd75aafd4d274b4e71af371e"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/baseline_verified.json",
+      "bytes": 51943,
+      "sha256": "a00a9193bd6960160500ac9c559e3f9c3368c7cc1692c6d3660650ce1943c1cc"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/baseline_verified_with_cold.json",
+      "bytes": 56756,
+      "sha256": "9f9fe1349d6c142efb7e92f6b2f8a689aaf446ad8b4771337d9d60d61371b707"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/cap96_verified.json",
+      "bytes": 54852,
+      "sha256": "fa1c9b0c74285b6af15373fa1e0e55d3cd2413add656142079111f02594abad6"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/cap96_final_verified.json",
+      "bytes": 55473,
+      "sha256": "cda0407ef80c7997863c42628c63561473066df7138a7af8c9be275b7d87d479"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/cap96_wrong_opponent_negative.json",
+      "bytes": 51219,
+      "sha256": "3954f085704942f21b0e752d654c851fd83b87332434fa260ad32d0243c650d9"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/combined_precontrols_verified.json",
+      "bytes": 57448,
+      "sha256": "58435efcbdd418a0d7aa08edde939fe4652f16020bcf58a6041c272dbef682fd"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/combined_final_verified.json",
+      "bytes": 57841,
+      "sha256": "6af26492a85c8fe551ae20ae81402e6250eb6dd503ace1eed1e28d28c173b508"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/combined_right_acceptance.json",
+      "bytes": 15679,
+      "sha256": "2091c195bf56df70c3a7bde66a9b527ba50375525bbab76e8874ecc4d1fc283c"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/combined_confirm_acceptance.json",
+      "bytes": 20091,
+      "sha256": "d2f3d26d9fecfb049c36c9848b3462978f030ea35b239624fccd4749843c59e2"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/combined_confirm_layers_acceptance.json",
+      "bytes": 20106,
+      "sha256": "d97ac2f97c5739d065b49426f14baafd01a158c5308fa31c91bde885bdb715f2"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/combined_A_delivery_layers.json",
+      "bytes": 7148,
+      "sha256": "3ba3e184c3efec178d51ec122746de4f9ea603d32f8c1e0ac6a2a262f9a1aea1"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/combined_field_video_diagnostic.json",
+      "bytes": 20559,
+      "sha256": "26d180f13823c38e96e30bc792287930be39c675bbf2b77fd1b78658660aaf67"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/combined_field_load15_diagnostic.json",
+      "bytes": 19717,
+      "sha256": "5d4187f8601f23494d6a3508572f398531d39aaf4cbb13380216ab3cc61f93cb"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/combined_match20_diagnostic.json",
+      "bytes": 19595,
+      "sha256": "89a659d7b3f5fc7fddf86de3cbb5304e7e1474ef66b9a4dccc4cd92512904815"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/combined_match_video_diagnostic.json",
+      "bytes": 18858,
+      "sha256": "1681b9be6a351582e82162f61152609b7a59eb671c97f2a930f6093356bacacf"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/observe_live_v7_frozen.py",
+      "bytes": 10727,
+      "sha256": "9f63e4ae031a6dbbc000c55172cda2994030350265fae4571ac5c7c88047fe2c"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/observe_live_v6_frozen.py",
+      "bytes": 10064,
+      "sha256": "5ce62d740f0fab08871b9a0254de8d1903e6b589e6c291096a8b57f1ccf5a5a9"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/observe_live_v5_frozen.py",
+      "bytes": 9760,
+      "sha256": "4ec8157cb96874955210393b27e48dcc114de963d2dbe1846af6c7049f6a2baa"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/observe_live_v4_frozen.py",
+      "bytes": 9684,
+      "sha256": "cd520a618fc0fe5dc4e5e8a38a00f5bd9406ece6b9ee52812886acbbaa862b8d"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/observe_live_v3_frozen.py",
+      "bytes": 8079,
+      "sha256": "feea2613b9369ba927aeb4206628fc98959a581135fb4c6675d5d9abbba3d8d0"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/observe_live_v2_frozen.py",
+      "bytes": 8058,
+      "sha256": "d6dc51b3328d782b82309754671323007c12241b535aae4cf57f04c3caa6431e"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/observe_live_v1_frozen.py",
+      "bytes": 7642,
+      "sha256": "09b0163c314c176cadc3cce79c6a745ccdddf2912945b2b9dfad72cb7a4fc6c1"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/observe_live.py",
+      "bytes": 10727,
+      "sha256": "9f63e4ae031a6dbbc000c55172cda2994030350265fae4571ac5c7c88047fe2c"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/analyze_transition_v2_frozen.py",
+      "bytes": 17083,
+      "sha256": "0f77fcfc9125dde839c383646391c90570169486f7da05c49e6c29de47470948"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/analyze_transition_v1_frozen.py",
+      "bytes": 15676,
+      "sha256": "04a427a81da5220d72d0e400bf28742ce4dc564abce6bca16336dad7f50216fc"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/analyze_transition.py",
+      "bytes": 17083,
+      "sha256": "0f77fcfc9125dde839c383646391c90570169486f7da05c49e6c29de47470948"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/verify_team_confirm_20.py",
+      "bytes": 14931,
+      "sha256": "cdd324781fb8c63577d815f6a32245bd7c77e75b76df361a2e3e135397c7b1b6"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/TRACE_RECIPES.md",
+      "bytes": 7567,
+      "sha256": "a1a445b3e80728873b52a5494dc4d5d17350ba207d6a3174e15a5f659583615c"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/confirm_a_layers.events",
+      "bytes": 20,
+      "sha256": "f780ba481f494aad582f626f73e5be71a55de060547531bc43db09db6cea3f6f"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/confirm_a.events",
+      "bytes": 18,
+      "sha256": "c24865a833cf28cf17bbeb2945e88862bd7cd137505053740bd28d5985c7d76c"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/combined_aligned_title_start.events",
+      "bytes": 38,
+      "sha256": "1bd3feb866fdb3feb98d19d0e08adf169649c30cb05aac4fef6e97988a229d7b"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/cap96_aligned_title_start.events",
+      "bytes": 38,
+      "sha256": "19f466adfd38ce3a541f40e10d068c00001849c6f0e19934ac014b29ef9ebee8"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/selector_right.events",
+      "bytes": 16,
+      "sha256": "fb61ef308b66a4bc748751e84336c4815e5234d55737e9a88081093fa97b9691"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/title_coin_start.events",
+      "bytes": 38,
+      "sha256": "530a23a4bfea8e152f5015fe67681c08da0702c82c5e6e8c59e8db5cb4cf998d"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/original_scene_disasm.txt",
+      "bytes": 117267,
+      "sha256": "923402c1883380a12409aaf7f5e15a27b481c1759b88debf70107fd80f52ece8"
+    },
+    {
+      "path": "/tmp/tecmo-title-select/title_selector_disasm.txt",
+      "bytes": 105872,
+      "sha256": "3263f366306422250c6e3687fc2575dda70502b27b41e55b0f280dc540b712b8"
+    }
+  ],
+  "remaining_limits": [
+    "No full-match validation is claimed.",
+    "Combined Saturn/MODE physical timing is unmeasured.",
+    "Title latency uses asynchronously sampled native-counter brackets and seconds only approximately at60Hz.",
+    "Observed completed-resource FNV coverage is reported per file; expected hashes do not replace unobserved FNV samples."
+  ]
+}

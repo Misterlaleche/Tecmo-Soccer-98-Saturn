@@ -1,0 +1,47 @@
+{
+  "baseline": {
+    "link_returncode": 0,
+    "kernel_end": "0x6003cd8",
+    "free_bytes": 40,
+    "kernel_bytes": 9168,
+    "kernel_sha256": "1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c",
+    "find_root_bytes": 696,
+    "reset_bytes": 28
+  },
+  "byte4": {
+    "link_returncode": 0,
+    "kernel_end": "0x6003ce4",
+    "free_bytes": 28,
+    "kernel_bytes": 9180,
+    "kernel_sha256": "4e2f593a9510cb4ce69165886c74efb454f871878f55988162596d26b37b2c3d",
+    "find_root_bytes": 708,
+    "reset_bytes": 28
+  },
+  "byte8": {
+    "link_returncode": 0,
+    "kernel_end": "0x6003cec",
+    "free_bytes": 20,
+    "kernel_bytes": 9184,
+    "kernel_sha256": "67a65e66db327f1aecc3284ca7948c4c3c246a55ac9b7e95118521f6e239ea21",
+    "find_root_bytes": 708,
+    "reset_bytes": 32
+  },
+  "byte8_xor": {
+    "link_returncode": 0,
+    "kernel_end": "0x6003cf4",
+    "free_bytes": 12,
+    "kernel_bytes": 9192,
+    "kernel_sha256": "bccef9d6111989d557f4a0338e2133b8716eea7067a6f6b4a7f7c5c79c33b97f",
+    "find_root_bytes": 716,
+    "reset_bytes": 32
+  },
+  "nibble8": {
+    "link_returncode": 1,
+    "stderr": "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/../lib/gcc/sh-none-elf/8.2.0/../../../../sh-none-elf/bin/ld: Resident code/data/scratch overlaps private STV window\n/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/../lib/gcc/sh-none-elf/8.2.0/../../../../sh-none-elf/bin/ld: /tmp/tecmo-title-select/lookup_review/nibble8/reader.o: in function `twc_cd_find_root':\ntwc_cd_reader.c:(.text.twc_cd_find_root+0x174): undefined reference to `__lshrsi3_r0'\n/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/../lib/gcc/sh-none-elf/8.2.0/../../../../sh-none-elf/bin/ld: twc_cd_reader.c:(.text.twc_cd_find_root+0x2ec): undefined reference to `__ashlsi3_r0'\ncollect2: error: ld returned 1 exit status\n",
+    "map_lines": [
+      " .bss.root_hint",
+      "                0x0000000006003d14                _kernel_end = .",
+      "                0x0000000000000000                ASSERT ((_kernel_end <= 0x6003d00), Resident code/data/scratch overlaps private STV window)"
+    ]
+  }
+}

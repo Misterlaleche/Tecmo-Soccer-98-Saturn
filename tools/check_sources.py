@@ -56,6 +56,8 @@ def main():
             ("cd_reader", [cd / "test_cd_reader.c", cd / "twc_cd_reader.c"]),
             ("cd_hardware_events", ["-DTWC_CD_HW_HOST_TEST", boot / "backend/test_cd_hw.c",
                                      boot / "backend/twc_cd_hw.c"]),
+            ("cd_burst_reader", [boot / "backend/test_cd_burst_reader.c",
+                                  boot / "backend/twc_cd_reader.c"]),
             ("cd_directory_cache", [boot / "backend/test_cd_directory_cache.c",
                                      boot / "backend/twc_cd_reader.c"]),
         ]

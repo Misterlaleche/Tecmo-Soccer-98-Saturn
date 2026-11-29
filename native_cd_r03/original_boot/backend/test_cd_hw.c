@@ -1,4 +1,5 @@
-/* Register/event model of the actual production driver. This verifies ordering
+/* Register/event model of the actual production driver.
+ * Includes the configured burst bound and all-partition data-reset contract. This verifies ordering
  * and error handling, not Saturn/ODE electrical or optical timing. */
 #include "twc_cd_internal.h"
 #include <stdio.h>
@@ -14,12 +15,13 @@
 
 TwcCdReport twc_cd_status;
 static unsigned checks, failures;
+static unsigned other_partition_sectors, global_resets;
 static unsigned hirq, cr[4], cmd, available, wanted, reading, count_queries;
 static unsigned irq, locks, restores, unlocked_commands, locked_fifo, vdp_reads;
 static unsigned clocks, words, arrivals, fake_vblank, drop_events, never_arrive;
 static unsigned final_during_response, reject_command, timeout_command, no_drdy;
 static unsigned too_many, reset_calls, no_ehst, expected_sr, bad_fifo_address, coalesced;
-static twc_cd_u32 destination[32 * 512];
+static twc_cd_u32 destination[TWC_CD_BATCH_SECTORS * 512 + 1];
 
 int twc_cd_fail(twc_cd_u32 code) { twc_cd_status.code = code; return -1; }
 void twc_cd_reader_reset(void) { ++reset_calls; }
@@ -41,6 +43,7 @@ static void reset(void)
     clocks = words = arrivals = fake_vblank = drop_events = never_arrive = 0;
     final_during_response = reject_command = timeout_command = no_drdy = 0;
     too_many = reset_calls = no_ehst = bad_fifo_address = coalesced = 0;
+    other_partition_sectors = global_resets = 0;
     expected_sr = 0x12340000u;
 }
 
@@ -64,7 +67,7 @@ twc_cd_u16 twc_cd_test_read16(twc_cd_u32 address)
     if (address == HIRQ_ADDR) {
         /* CD sector events can wake the enabled-IRQ wait independently of
          * commands; no amount of command querying creates a sector itself. */
-        if (reading && !irq && !never_arrive && available < wanted && ++clocks % 16 == 0) {
+        if (reading && !irq && !never_arrive && available < wanted && available < 200 - other_partition_sectors && ++clocks % 16 == 0) {
             if (drop_events) --drop_events;
             else { ++available; ++arrivals; }
             hirq |= CSCT;
@@ -97,7 +100,11 @@ void twc_cd_test_write16(twc_cd_u32 address, twc_cd_u16 value)
         if (index != 3) return;
         cmd = cr[0];
         if (!irq) ++unlocked_commands;
-        if (cmd == 0x4800) { available = reading = 0; hirq |= ESEL; }
+        if (cmd == 0x4800 || cmd == 0x4804) {
+            available = reading = 0;
+            if (cmd == 0x4804) { other_partition_sectors = 0; ++global_resets; }
+            hirq |= ESEL;
+        }
         else if ((cmd & 0xff80) == 0x1080) {
             wanted = value; reading = 1;
             if (coalesced) { available = arrivals = wanted; hirq |= CSCT; }
@@ -162,11 +169,31 @@ int main(void)
     check(twc_cd_hw_read_sectors(200, 1, destination) < 0 && twc_cd_status.code == 0x62002 && !words, "unexpected extra sector rejected");
     reset();
     check(twc_cd_hw_read_sectors(TWC_CD_MAX_LBA, 2, destination) < 0 && !twc_cd_status.commands, "LBA overflow rejected before hardware");
-    check(twc_cd_hw_read_sectors(100, 33, destination) < 0 && !twc_cd_status.commands, "oversized batch rejected before hardware");
+    check(twc_cd_hw_read_sectors(100, TWC_CD_BATCH_SECTORS + 1, destination) < 0 && !twc_cd_status.commands, "oversized batch rejected before hardware");
     reset();
     check(twc_cd_init() == 0 && reset_calls == 1 && !unlocked_commands && locks == restores && !irq, "init invalidates reader cache and protects commands");
     reset(); irq = 1; expected_sr |= 1;
     check(twc_cd_init() == 0 && irq == 1 && locks == restores, "already masked caller keeps its original SR");
+    reset();
+    check(twc_cd_hw_read_sectors(100, 0, destination) < 0 && !twc_cd_status.commands, "zero sectors rejected before hardware");
+    reset();
+    check(twc_cd_hw_read_sectors(100, TWC_CD_BATCH_SECTORS, destination) == 0, "full configured cap succeeds");
+    check(arrivals == TWC_CD_BATCH_SECTORS && words == TWC_CD_BATCH_SECTORS * 512, "full cap exact arrivals/words");
+    check(destination[0] == 0x98760000u && destination[TWC_CD_BATCH_SECTORS * 512 - 1] == (0x98760000u | (TWC_CD_BATCH_SECTORS * 512 - 1)), "full cap FIFO endpoints preserved");
+    check(destination[TWC_CD_BATCH_SECTORS * 512] == 0, "full cap destination guard preserved");
+    check(count_queries == TWC_CD_BATCH_SECTORS, "one query per model sector at full cap");
+    check(!irq && locks == restores && !locked_fifo, "full cap waits/FIFO preserve IRQ behavior");
+    reset(); coalesced = 1;
+    check(twc_cd_hw_read_sectors(100, TWC_CD_BATCH_SECTORS, destination) == 0 && count_queries == 1, "full cap coalesced event accepted");
+    reset(); final_during_response = 1;
+    check(twc_cd_hw_read_sectors(100, TWC_CD_BATCH_SECTORS, destination) == 0 && arrivals == TWC_CD_BATCH_SECTORS, "full cap final sector race retained");
+    reset();
+    check(twc_cd_hw_read_sectors(TWC_CD_MAX_LBA - TWC_CD_BATCH_SECTORS + 1, TWC_CD_BATCH_SECTORS, destination) == 0, "maximum legal LBA span accepted");
+    reset();
+    check(twc_cd_hw_read_sectors(TWC_CD_MAX_LBA - TWC_CD_BATCH_SECTORS + 2, TWC_CD_BATCH_SECTORS, destination) < 0 && !twc_cd_status.commands, "one-sector LBA overflow rejected");
+    reset();
+    other_partition_sectors = 200 - (TWC_CD_BATCH_SECTORS - 1);
+    check(twc_cd_hw_read_sectors(100, TWC_CD_BATCH_SECTORS, destination) == 0 && global_resets == 1 && !other_partition_sectors, "global data reset frees inherited partitions");
     printf("%u checks, %u failures (register model, not physical hardware)\n", checks, failures);
     return failures != 0;
 }

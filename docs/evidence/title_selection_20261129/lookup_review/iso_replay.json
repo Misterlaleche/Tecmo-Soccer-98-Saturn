@@ -1,0 +1,1619 @@
+{
+  "scope": "Deterministic host replay of actual reader and frozenBISO against source file bytes/guards; not CD-block timing or emulator execution",
+  "source_iso_sha256": "2dae008033e46a955de91cd84a94666a59035d9dccfb6cff278a6255f39926eb",
+  "source_bin_sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608",
+  "baseline_capture_counts_match": true,
+  "environment": {
+    "ASAN_OPTIONS": "detect_leaks=0"
+  },
+  "results": {
+    "baseline_cap32": {
+      "variant": "baseline",
+      "batch_cap": 32,
+      "compiler_command": [
+        "cc",
+        "-std=c99",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/tmp/tecmo-title-select/lookup_review/baseline_headers",
+        "/tmp/tecmo-title-select/lookup_review/replay_iso.c",
+        "/tmp/tecmo-title-select/lookup_review/baseline/twc_cd_reader.c",
+        "-o",
+        "/tmp/tecmo-title-select/lookup_review/replay_baseline_cap32"
+      ],
+      "returncode": 0,
+      "stdout": "0 PROGRAM.BIN 2108 32768 4 1 16\n0 SG_DRV.DAT 5238 23920 2 2 12\n0 SE_00.BIN 4152 465000 1 9 228\n0 SE_00.SEQ 4380 2580 1 2 2\n0 CEL_OUT.DAT 771 82140 5 3 41\n0 TECMO.DAT 5339 56980 3 2 28\n0 TITLE_W.BIN 7497 315936 3 6 155\nBOOT 44 501 979324\n1 MSG_OUT.DAT 2062 12640 4 2 7\n1 SG_DRV.DAT 5238 23920 2 2 12\n1 SE_06.BIN 4811 418364 1 8 205\n1 SE_06.SEQ 5016 688 1 1 1\n1 CEL_OUT.DAT 771 82140 5 3 41\n1 TEXGM.DAT 5412 281216 3 6 138\n1 TEXTM0.DAT 6108 55668 2 2 28\n1 TEXTM15.DAT 6304 55668 1 2 28\n1 MOTION.DAT 1716 547512 5 10 268\n1 CUP_CEL.DAT 953 25392 6 2 13\n1 POL_CUP.DAT 2105 5912 2 2 3\nTRANSITION 72 776 1509120\nCHECKS 108 FAILURES 0\n",
+      "stderr": "",
+      "rows": [
+        {
+          "phase": 0,
+          "name": "PROGRAM.BIN",
+          "lba": 2108,
+          "bytes": 32768,
+          "metadata_batches": 4,
+          "payload_batches": 1,
+          "payload_sectors": 16
+        },
+        {
+          "phase": 0,
+          "name": "SG_DRV.DAT",
+          "lba": 5238,
+          "bytes": 23920,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 12
+        },
+        {
+          "phase": 0,
+          "name": "SE_00.BIN",
+          "lba": 4152,
+          "bytes": 465000,
+          "metadata_batches": 1,
+          "payload_batches": 9,
+          "payload_sectors": 228
+        },
+        {
+          "phase": 0,
+          "name": "SE_00.SEQ",
+          "lba": 4380,
+          "bytes": 2580,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 2
+        },
+        {
+          "phase": 0,
+          "name": "CEL_OUT.DAT",
+          "lba": 771,
+          "bytes": 82140,
+          "metadata_batches": 5,
+          "payload_batches": 3,
+          "payload_sectors": 41
+        },
+        {
+          "phase": 0,
+          "name": "TECMO.DAT",
+          "lba": 5339,
+          "bytes": 56980,
+          "metadata_batches": 3,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 0,
+          "name": "TITLE_W.BIN",
+          "lba": 7497,
+          "bytes": 315936,
+          "metadata_batches": 3,
+          "payload_batches": 6,
+          "payload_sectors": 155
+        },
+        {
+          "phase": 1,
+          "name": "MSG_OUT.DAT",
+          "lba": 2062,
+          "bytes": 12640,
+          "metadata_batches": 4,
+          "payload_batches": 2,
+          "payload_sectors": 7
+        },
+        {
+          "phase": 1,
+          "name": "SG_DRV.DAT",
+          "lba": 5238,
+          "bytes": 23920,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 12
+        },
+        {
+          "phase": 1,
+          "name": "SE_06.BIN",
+          "lba": 4811,
+          "bytes": 418364,
+          "metadata_batches": 1,
+          "payload_batches": 8,
+          "payload_sectors": 205
+        },
+        {
+          "phase": 1,
+          "name": "SE_06.SEQ",
+          "lba": 5016,
+          "bytes": 688,
+          "metadata_batches": 1,
+          "payload_batches": 1,
+          "payload_sectors": 1
+        },
+        {
+          "phase": 1,
+          "name": "CEL_OUT.DAT",
+          "lba": 771,
+          "bytes": 82140,
+          "metadata_batches": 5,
+          "payload_batches": 3,
+          "payload_sectors": 41
+        },
+        {
+          "phase": 1,
+          "name": "TEXGM.DAT",
+          "lba": 5412,
+          "bytes": 281216,
+          "metadata_batches": 3,
+          "payload_batches": 6,
+          "payload_sectors": 138
+        },
+        {
+          "phase": 1,
+          "name": "TEXTM0.DAT",
+          "lba": 6108,
+          "bytes": 55668,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 1,
+          "name": "TEXTM15.DAT",
+          "lba": 6304,
+          "bytes": 55668,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 1,
+          "name": "MOTION.DAT",
+          "lba": 1716,
+          "bytes": 547512,
+          "metadata_batches": 5,
+          "payload_batches": 10,
+          "payload_sectors": 268
+        },
+        {
+          "phase": 1,
+          "name": "CUP_CEL.DAT",
+          "lba": 953,
+          "bytes": 25392,
+          "metadata_batches": 6,
+          "payload_batches": 2,
+          "payload_sectors": 13
+        },
+        {
+          "phase": 1,
+          "name": "POL_CUP.DAT",
+          "lba": 2105,
+          "bytes": 5912,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 3
+        }
+      ],
+      "boot": {
+        "batches": 44,
+        "sectors": 501,
+        "bytes_copied": 979324
+      },
+      "transition": {
+        "batches": 72,
+        "sectors": 776,
+        "bytes_copied": 1509120,
+        "directory_batches": 32,
+        "payload_batches": 40
+      },
+      "checks": 108,
+      "failures": 0
+    },
+    "byte4_cap32": {
+      "variant": "byte4",
+      "batch_cap": 32,
+      "compiler_command": [
+        "cc",
+        "-std=c99",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/tmp/tecmo-title-select/lookup_review/baseline_headers",
+        "/tmp/tecmo-title-select/lookup_review/replay_iso.c",
+        "/tmp/tecmo-title-select/lookup_review/byte4/twc_cd_reader.c",
+        "-o",
+        "/tmp/tecmo-title-select/lookup_review/replay_byte4_cap32"
+      ],
+      "returncode": 0,
+      "stdout": "0 PROGRAM.BIN 2108 32768 4 1 16\n0 SG_DRV.DAT 5238 23920 4 2 12\n0 SE_00.BIN 4152 465000 1 9 228\n0 SE_00.SEQ 4380 2580 1 2 2\n0 CEL_OUT.DAT 771 82140 5 3 41\n0 TECMO.DAT 5339 56980 2 2 28\n0 TITLE_W.BIN 7497 315936 3 6 155\nBOOT 45 502 979324\n1 MSG_OUT.DAT 2062 12640 3 2 7\n1 SG_DRV.DAT 5238 23920 3 2 12\n1 SE_06.BIN 4811 418364 1 8 205\n1 SE_06.SEQ 5016 688 1 1 1\n1 CEL_OUT.DAT 771 82140 5 3 41\n1 TEXGM.DAT 5412 281216 5 6 138\n1 TEXTM0.DAT 6108 55668 2 2 28\n1 TEXTM15.DAT 6304 55668 1 2 28\n1 MOTION.DAT 1716 547512 1 10 268\n1 CUP_CEL.DAT 953 25392 1 2 13\n1 POL_CUP.DAT 2105 5912 5 2 3\nTRANSITION 68 772 1509120\nCHECKS 108 FAILURES 0\n",
+      "stderr": "",
+      "rows": [
+        {
+          "phase": 0,
+          "name": "PROGRAM.BIN",
+          "lba": 2108,
+          "bytes": 32768,
+          "metadata_batches": 4,
+          "payload_batches": 1,
+          "payload_sectors": 16
+        },
+        {
+          "phase": 0,
+          "name": "SG_DRV.DAT",
+          "lba": 5238,
+          "bytes": 23920,
+          "metadata_batches": 4,
+          "payload_batches": 2,
+          "payload_sectors": 12
+        },
+        {
+          "phase": 0,
+          "name": "SE_00.BIN",
+          "lba": 4152,
+          "bytes": 465000,
+          "metadata_batches": 1,
+          "payload_batches": 9,
+          "payload_sectors": 228
+        },
+        {
+          "phase": 0,
+          "name": "SE_00.SEQ",
+          "lba": 4380,
+          "bytes": 2580,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 2
+        },
+        {
+          "phase": 0,
+          "name": "CEL_OUT.DAT",
+          "lba": 771,
+          "bytes": 82140,
+          "metadata_batches": 5,
+          "payload_batches": 3,
+          "payload_sectors": 41
+        },
+        {
+          "phase": 0,
+          "name": "TECMO.DAT",
+          "lba": 5339,
+          "bytes": 56980,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 0,
+          "name": "TITLE_W.BIN",
+          "lba": 7497,
+          "bytes": 315936,
+          "metadata_batches": 3,
+          "payload_batches": 6,
+          "payload_sectors": 155
+        },
+        {
+          "phase": 1,
+          "name": "MSG_OUT.DAT",
+          "lba": 2062,
+          "bytes": 12640,
+          "metadata_batches": 3,
+          "payload_batches": 2,
+          "payload_sectors": 7
+        },
+        {
+          "phase": 1,
+          "name": "SG_DRV.DAT",
+          "lba": 5238,
+          "bytes": 23920,
+          "metadata_batches": 3,
+          "payload_batches": 2,
+          "payload_sectors": 12
+        },
+        {
+          "phase": 1,
+          "name": "SE_06.BIN",
+          "lba": 4811,
+          "bytes": 418364,
+          "metadata_batches": 1,
+          "payload_batches": 8,
+          "payload_sectors": 205
+        },
+        {
+          "phase": 1,
+          "name": "SE_06.SEQ",
+          "lba": 5016,
+          "bytes": 688,
+          "metadata_batches": 1,
+          "payload_batches": 1,
+          "payload_sectors": 1
+        },
+        {
+          "phase": 1,
+          "name": "CEL_OUT.DAT",
+          "lba": 771,
+          "bytes": 82140,
+          "metadata_batches": 5,
+          "payload_batches": 3,
+          "payload_sectors": 41
+        },
+        {
+          "phase": 1,
+          "name": "TEXGM.DAT",
+          "lba": 5412,
+          "bytes": 281216,
+          "metadata_batches": 5,
+          "payload_batches": 6,
+          "payload_sectors": 138
+        },
+        {
+          "phase": 1,
+          "name": "TEXTM0.DAT",
+          "lba": 6108,
+          "bytes": 55668,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 1,
+          "name": "TEXTM15.DAT",
+          "lba": 6304,
+          "bytes": 55668,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 1,
+          "name": "MOTION.DAT",
+          "lba": 1716,
+          "bytes": 547512,
+          "metadata_batches": 1,
+          "payload_batches": 10,
+          "payload_sectors": 268
+        },
+        {
+          "phase": 1,
+          "name": "CUP_CEL.DAT",
+          "lba": 953,
+          "bytes": 25392,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 13
+        },
+        {
+          "phase": 1,
+          "name": "POL_CUP.DAT",
+          "lba": 2105,
+          "bytes": 5912,
+          "metadata_batches": 5,
+          "payload_batches": 2,
+          "payload_sectors": 3
+        }
+      ],
+      "boot": {
+        "batches": 45,
+        "sectors": 502,
+        "bytes_copied": 979324
+      },
+      "transition": {
+        "batches": 68,
+        "sectors": 772,
+        "bytes_copied": 1509120,
+        "directory_batches": 28,
+        "payload_batches": 40
+      },
+      "checks": 108,
+      "failures": 0
+    },
+    "byte8_cap32": {
+      "variant": "byte8",
+      "batch_cap": 32,
+      "compiler_command": [
+        "cc",
+        "-std=c99",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/tmp/tecmo-title-select/lookup_review/baseline_headers",
+        "/tmp/tecmo-title-select/lookup_review/replay_iso.c",
+        "/tmp/tecmo-title-select/lookup_review/byte8/twc_cd_reader.c",
+        "-o",
+        "/tmp/tecmo-title-select/lookup_review/replay_byte8_cap32"
+      ],
+      "returncode": 0,
+      "stdout": "0 PROGRAM.BIN 2108 32768 4 1 16\n0 SG_DRV.DAT 5238 23920 4 2 12\n0 SE_00.BIN 4152 465000 1 9 228\n0 SE_00.SEQ 4380 2580 1 2 2\n0 CEL_OUT.DAT 771 82140 5 3 41\n0 TECMO.DAT 5339 56980 4 2 28\n0 TITLE_W.BIN 7497 315936 3 6 155\nBOOT 47 504 979324\n1 MSG_OUT.DAT 2062 12640 3 2 7\n1 SG_DRV.DAT 5238 23920 3 2 12\n1 SE_06.BIN 4811 418364 1 8 205\n1 SE_06.SEQ 5016 688 1 1 1\n1 CEL_OUT.DAT 771 82140 5 3 41\n1 TEXGM.DAT 5412 281216 5 6 138\n1 TEXTM0.DAT 6108 55668 2 2 28\n1 TEXTM15.DAT 6304 55668 1 2 28\n1 MOTION.DAT 1716 547512 1 10 268\n1 CUP_CEL.DAT 953 25392 1 2 13\n1 POL_CUP.DAT 2105 5912 1 2 3\nTRANSITION 64 768 1509120\nCHECKS 108 FAILURES 0\n",
+      "stderr": "",
+      "rows": [
+        {
+          "phase": 0,
+          "name": "PROGRAM.BIN",
+          "lba": 2108,
+          "bytes": 32768,
+          "metadata_batches": 4,
+          "payload_batches": 1,
+          "payload_sectors": 16
+        },
+        {
+          "phase": 0,
+          "name": "SG_DRV.DAT",
+          "lba": 5238,
+          "bytes": 23920,
+          "metadata_batches": 4,
+          "payload_batches": 2,
+          "payload_sectors": 12
+        },
+        {
+          "phase": 0,
+          "name": "SE_00.BIN",
+          "lba": 4152,
+          "bytes": 465000,
+          "metadata_batches": 1,
+          "payload_batches": 9,
+          "payload_sectors": 228
+        },
+        {
+          "phase": 0,
+          "name": "SE_00.SEQ",
+          "lba": 4380,
+          "bytes": 2580,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 2
+        },
+        {
+          "phase": 0,
+          "name": "CEL_OUT.DAT",
+          "lba": 771,
+          "bytes": 82140,
+          "metadata_batches": 5,
+          "payload_batches": 3,
+          "payload_sectors": 41
+        },
+        {
+          "phase": 0,
+          "name": "TECMO.DAT",
+          "lba": 5339,
+          "bytes": 56980,
+          "metadata_batches": 4,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 0,
+          "name": "TITLE_W.BIN",
+          "lba": 7497,
+          "bytes": 315936,
+          "metadata_batches": 3,
+          "payload_batches": 6,
+          "payload_sectors": 155
+        },
+        {
+          "phase": 1,
+          "name": "MSG_OUT.DAT",
+          "lba": 2062,
+          "bytes": 12640,
+          "metadata_batches": 3,
+          "payload_batches": 2,
+          "payload_sectors": 7
+        },
+        {
+          "phase": 1,
+          "name": "SG_DRV.DAT",
+          "lba": 5238,
+          "bytes": 23920,
+          "metadata_batches": 3,
+          "payload_batches": 2,
+          "payload_sectors": 12
+        },
+        {
+          "phase": 1,
+          "name": "SE_06.BIN",
+          "lba": 4811,
+          "bytes": 418364,
+          "metadata_batches": 1,
+          "payload_batches": 8,
+          "payload_sectors": 205
+        },
+        {
+          "phase": 1,
+          "name": "SE_06.SEQ",
+          "lba": 5016,
+          "bytes": 688,
+          "metadata_batches": 1,
+          "payload_batches": 1,
+          "payload_sectors": 1
+        },
+        {
+          "phase": 1,
+          "name": "CEL_OUT.DAT",
+          "lba": 771,
+          "bytes": 82140,
+          "metadata_batches": 5,
+          "payload_batches": 3,
+          "payload_sectors": 41
+        },
+        {
+          "phase": 1,
+          "name": "TEXGM.DAT",
+          "lba": 5412,
+          "bytes": 281216,
+          "metadata_batches": 5,
+          "payload_batches": 6,
+          "payload_sectors": 138
+        },
+        {
+          "phase": 1,
+          "name": "TEXTM0.DAT",
+          "lba": 6108,
+          "bytes": 55668,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 1,
+          "name": "TEXTM15.DAT",
+          "lba": 6304,
+          "bytes": 55668,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 1,
+          "name": "MOTION.DAT",
+          "lba": 1716,
+          "bytes": 547512,
+          "metadata_batches": 1,
+          "payload_batches": 10,
+          "payload_sectors": 268
+        },
+        {
+          "phase": 1,
+          "name": "CUP_CEL.DAT",
+          "lba": 953,
+          "bytes": 25392,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 13
+        },
+        {
+          "phase": 1,
+          "name": "POL_CUP.DAT",
+          "lba": 2105,
+          "bytes": 5912,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 3
+        }
+      ],
+      "boot": {
+        "batches": 47,
+        "sectors": 504,
+        "bytes_copied": 979324
+      },
+      "transition": {
+        "batches": 64,
+        "sectors": 768,
+        "bytes_copied": 1509120,
+        "directory_batches": 24,
+        "payload_batches": 40
+      },
+      "checks": 108,
+      "failures": 0
+    },
+    "byte8_xor_cap32": {
+      "variant": "byte8_xor",
+      "batch_cap": 32,
+      "compiler_command": [
+        "cc",
+        "-std=c99",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/tmp/tecmo-title-select/lookup_review/baseline_headers",
+        "/tmp/tecmo-title-select/lookup_review/replay_iso.c",
+        "/tmp/tecmo-title-select/lookup_review/byte8_xor/twc_cd_reader.c",
+        "-o",
+        "/tmp/tecmo-title-select/lookup_review/replay_byte8_xor_cap32"
+      ],
+      "returncode": 0,
+      "stdout": "0 PROGRAM.BIN 2108 32768 4 1 16\n0 SG_DRV.DAT 5238 23920 4 2 12\n0 SE_00.BIN 4152 465000 4 9 228\n0 SE_00.SEQ 4380 2580 1 2 2\n0 CEL_OUT.DAT 771 82140 5 3 41\n0 TECMO.DAT 5339 56980 4 2 28\n0 TITLE_W.BIN 7497 315936 6 6 155\nBOOT 53 510 979324\n1 MSG_OUT.DAT 2062 12640 2 2 7\n1 SG_DRV.DAT 5238 23920 1 2 12\n1 SE_06.BIN 4811 418364 2 8 205\n1 SE_06.SEQ 5016 688 1 1 1\n1 CEL_OUT.DAT 771 82140 5 3 41\n1 TEXGM.DAT 5412 281216 1 6 138\n1 TEXTM0.DAT 6108 55668 2 2 28\n1 TEXTM15.DAT 6304 55668 1 2 28\n1 MOTION.DAT 1716 547512 1 10 268\n1 CUP_CEL.DAT 953 25392 1 2 13\n1 POL_CUP.DAT 2105 5912 3 2 3\nTRANSITION 60 764 1509120\nCHECKS 108 FAILURES 0\n",
+      "stderr": "",
+      "rows": [
+        {
+          "phase": 0,
+          "name": "PROGRAM.BIN",
+          "lba": 2108,
+          "bytes": 32768,
+          "metadata_batches": 4,
+          "payload_batches": 1,
+          "payload_sectors": 16
+        },
+        {
+          "phase": 0,
+          "name": "SG_DRV.DAT",
+          "lba": 5238,
+          "bytes": 23920,
+          "metadata_batches": 4,
+          "payload_batches": 2,
+          "payload_sectors": 12
+        },
+        {
+          "phase": 0,
+          "name": "SE_00.BIN",
+          "lba": 4152,
+          "bytes": 465000,
+          "metadata_batches": 4,
+          "payload_batches": 9,
+          "payload_sectors": 228
+        },
+        {
+          "phase": 0,
+          "name": "SE_00.SEQ",
+          "lba": 4380,
+          "bytes": 2580,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 2
+        },
+        {
+          "phase": 0,
+          "name": "CEL_OUT.DAT",
+          "lba": 771,
+          "bytes": 82140,
+          "metadata_batches": 5,
+          "payload_batches": 3,
+          "payload_sectors": 41
+        },
+        {
+          "phase": 0,
+          "name": "TECMO.DAT",
+          "lba": 5339,
+          "bytes": 56980,
+          "metadata_batches": 4,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 0,
+          "name": "TITLE_W.BIN",
+          "lba": 7497,
+          "bytes": 315936,
+          "metadata_batches": 6,
+          "payload_batches": 6,
+          "payload_sectors": 155
+        },
+        {
+          "phase": 1,
+          "name": "MSG_OUT.DAT",
+          "lba": 2062,
+          "bytes": 12640,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 7
+        },
+        {
+          "phase": 1,
+          "name": "SG_DRV.DAT",
+          "lba": 5238,
+          "bytes": 23920,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 12
+        },
+        {
+          "phase": 1,
+          "name": "SE_06.BIN",
+          "lba": 4811,
+          "bytes": 418364,
+          "metadata_batches": 2,
+          "payload_batches": 8,
+          "payload_sectors": 205
+        },
+        {
+          "phase": 1,
+          "name": "SE_06.SEQ",
+          "lba": 5016,
+          "bytes": 688,
+          "metadata_batches": 1,
+          "payload_batches": 1,
+          "payload_sectors": 1
+        },
+        {
+          "phase": 1,
+          "name": "CEL_OUT.DAT",
+          "lba": 771,
+          "bytes": 82140,
+          "metadata_batches": 5,
+          "payload_batches": 3,
+          "payload_sectors": 41
+        },
+        {
+          "phase": 1,
+          "name": "TEXGM.DAT",
+          "lba": 5412,
+          "bytes": 281216,
+          "metadata_batches": 1,
+          "payload_batches": 6,
+          "payload_sectors": 138
+        },
+        {
+          "phase": 1,
+          "name": "TEXTM0.DAT",
+          "lba": 6108,
+          "bytes": 55668,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 1,
+          "name": "TEXTM15.DAT",
+          "lba": 6304,
+          "bytes": 55668,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 1,
+          "name": "MOTION.DAT",
+          "lba": 1716,
+          "bytes": 547512,
+          "metadata_batches": 1,
+          "payload_batches": 10,
+          "payload_sectors": 268
+        },
+        {
+          "phase": 1,
+          "name": "CUP_CEL.DAT",
+          "lba": 953,
+          "bytes": 25392,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 13
+        },
+        {
+          "phase": 1,
+          "name": "POL_CUP.DAT",
+          "lba": 2105,
+          "bytes": 5912,
+          "metadata_batches": 3,
+          "payload_batches": 2,
+          "payload_sectors": 3
+        }
+      ],
+      "boot": {
+        "batches": 53,
+        "sectors": 510,
+        "bytes_copied": 979324
+      },
+      "transition": {
+        "batches": 60,
+        "sectors": 764,
+        "bytes_copied": 1509120,
+        "directory_batches": 20,
+        "payload_batches": 40
+      },
+      "checks": 108,
+      "failures": 0
+    },
+    "baseline_cap96": {
+      "variant": "baseline",
+      "batch_cap": 96,
+      "compiler_command": [
+        "cc",
+        "-std=c99",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/tmp/tecmo-title-select/lookup_review/cap96_headers",
+        "/tmp/tecmo-title-select/lookup_review/replay_iso.c",
+        "/tmp/tecmo-title-select/lookup_review/baseline/twc_cd_reader.c",
+        "-o",
+        "/tmp/tecmo-title-select/lookup_review/replay_baseline_cap96"
+      ],
+      "returncode": 0,
+      "stdout": "0 PROGRAM.BIN 2108 32768 4 1 16\n0 SG_DRV.DAT 5238 23920 2 2 12\n0 SE_00.BIN 4152 465000 1 4 228\n0 SE_00.SEQ 4380 2580 1 2 2\n0 CEL_OUT.DAT 771 82140 5 2 41\n0 TECMO.DAT 5339 56980 3 2 28\n0 TITLE_W.BIN 7497 315936 3 3 155\nBOOT 35 501 979324\n1 MSG_OUT.DAT 2062 12640 4 2 7\n1 SG_DRV.DAT 5238 23920 2 2 12\n1 SE_06.BIN 4811 418364 1 4 205\n1 SE_06.SEQ 5016 688 1 1 1\n1 CEL_OUT.DAT 771 82140 5 2 41\n1 TEXGM.DAT 5412 281216 3 3 138\n1 TEXTM0.DAT 6108 55668 2 2 28\n1 TEXTM15.DAT 6304 55668 1 2 28\n1 MOTION.DAT 1716 547512 5 4 268\n1 CUP_CEL.DAT 953 25392 6 2 13\n1 POL_CUP.DAT 2105 5912 2 2 3\nTRANSITION 58 776 1509120\nCHECKS 108 FAILURES 0\n",
+      "stderr": "",
+      "rows": [
+        {
+          "phase": 0,
+          "name": "PROGRAM.BIN",
+          "lba": 2108,
+          "bytes": 32768,
+          "metadata_batches": 4,
+          "payload_batches": 1,
+          "payload_sectors": 16
+        },
+        {
+          "phase": 0,
+          "name": "SG_DRV.DAT",
+          "lba": 5238,
+          "bytes": 23920,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 12
+        },
+        {
+          "phase": 0,
+          "name": "SE_00.BIN",
+          "lba": 4152,
+          "bytes": 465000,
+          "metadata_batches": 1,
+          "payload_batches": 4,
+          "payload_sectors": 228
+        },
+        {
+          "phase": 0,
+          "name": "SE_00.SEQ",
+          "lba": 4380,
+          "bytes": 2580,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 2
+        },
+        {
+          "phase": 0,
+          "name": "CEL_OUT.DAT",
+          "lba": 771,
+          "bytes": 82140,
+          "metadata_batches": 5,
+          "payload_batches": 2,
+          "payload_sectors": 41
+        },
+        {
+          "phase": 0,
+          "name": "TECMO.DAT",
+          "lba": 5339,
+          "bytes": 56980,
+          "metadata_batches": 3,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 0,
+          "name": "TITLE_W.BIN",
+          "lba": 7497,
+          "bytes": 315936,
+          "metadata_batches": 3,
+          "payload_batches": 3,
+          "payload_sectors": 155
+        },
+        {
+          "phase": 1,
+          "name": "MSG_OUT.DAT",
+          "lba": 2062,
+          "bytes": 12640,
+          "metadata_batches": 4,
+          "payload_batches": 2,
+          "payload_sectors": 7
+        },
+        {
+          "phase": 1,
+          "name": "SG_DRV.DAT",
+          "lba": 5238,
+          "bytes": 23920,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 12
+        },
+        {
+          "phase": 1,
+          "name": "SE_06.BIN",
+          "lba": 4811,
+          "bytes": 418364,
+          "metadata_batches": 1,
+          "payload_batches": 4,
+          "payload_sectors": 205
+        },
+        {
+          "phase": 1,
+          "name": "SE_06.SEQ",
+          "lba": 5016,
+          "bytes": 688,
+          "metadata_batches": 1,
+          "payload_batches": 1,
+          "payload_sectors": 1
+        },
+        {
+          "phase": 1,
+          "name": "CEL_OUT.DAT",
+          "lba": 771,
+          "bytes": 82140,
+          "metadata_batches": 5,
+          "payload_batches": 2,
+          "payload_sectors": 41
+        },
+        {
+          "phase": 1,
+          "name": "TEXGM.DAT",
+          "lba": 5412,
+          "bytes": 281216,
+          "metadata_batches": 3,
+          "payload_batches": 3,
+          "payload_sectors": 138
+        },
+        {
+          "phase": 1,
+          "name": "TEXTM0.DAT",
+          "lba": 6108,
+          "bytes": 55668,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 1,
+          "name": "TEXTM15.DAT",
+          "lba": 6304,
+          "bytes": 55668,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 1,
+          "name": "MOTION.DAT",
+          "lba": 1716,
+          "bytes": 547512,
+          "metadata_batches": 5,
+          "payload_batches": 4,
+          "payload_sectors": 268
+        },
+        {
+          "phase": 1,
+          "name": "CUP_CEL.DAT",
+          "lba": 953,
+          "bytes": 25392,
+          "metadata_batches": 6,
+          "payload_batches": 2,
+          "payload_sectors": 13
+        },
+        {
+          "phase": 1,
+          "name": "POL_CUP.DAT",
+          "lba": 2105,
+          "bytes": 5912,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 3
+        }
+      ],
+      "boot": {
+        "batches": 35,
+        "sectors": 501,
+        "bytes_copied": 979324
+      },
+      "transition": {
+        "batches": 58,
+        "sectors": 776,
+        "bytes_copied": 1509120,
+        "directory_batches": 32,
+        "payload_batches": 26
+      },
+      "checks": 108,
+      "failures": 0
+    },
+    "byte4_cap96": {
+      "variant": "byte4",
+      "batch_cap": 96,
+      "compiler_command": [
+        "cc",
+        "-std=c99",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/tmp/tecmo-title-select/lookup_review/cap96_headers",
+        "/tmp/tecmo-title-select/lookup_review/replay_iso.c",
+        "/tmp/tecmo-title-select/lookup_review/byte4/twc_cd_reader.c",
+        "-o",
+        "/tmp/tecmo-title-select/lookup_review/replay_byte4_cap96"
+      ],
+      "returncode": 0,
+      "stdout": "0 PROGRAM.BIN 2108 32768 4 1 16\n0 SG_DRV.DAT 5238 23920 4 2 12\n0 SE_00.BIN 4152 465000 1 4 228\n0 SE_00.SEQ 4380 2580 1 2 2\n0 CEL_OUT.DAT 771 82140 5 2 41\n0 TECMO.DAT 5339 56980 2 2 28\n0 TITLE_W.BIN 7497 315936 3 3 155\nBOOT 36 502 979324\n1 MSG_OUT.DAT 2062 12640 3 2 7\n1 SG_DRV.DAT 5238 23920 3 2 12\n1 SE_06.BIN 4811 418364 1 4 205\n1 SE_06.SEQ 5016 688 1 1 1\n1 CEL_OUT.DAT 771 82140 5 2 41\n1 TEXGM.DAT 5412 281216 5 3 138\n1 TEXTM0.DAT 6108 55668 2 2 28\n1 TEXTM15.DAT 6304 55668 1 2 28\n1 MOTION.DAT 1716 547512 1 4 268\n1 CUP_CEL.DAT 953 25392 1 2 13\n1 POL_CUP.DAT 2105 5912 5 2 3\nTRANSITION 54 772 1509120\nCHECKS 108 FAILURES 0\n",
+      "stderr": "",
+      "rows": [
+        {
+          "phase": 0,
+          "name": "PROGRAM.BIN",
+          "lba": 2108,
+          "bytes": 32768,
+          "metadata_batches": 4,
+          "payload_batches": 1,
+          "payload_sectors": 16
+        },
+        {
+          "phase": 0,
+          "name": "SG_DRV.DAT",
+          "lba": 5238,
+          "bytes": 23920,
+          "metadata_batches": 4,
+          "payload_batches": 2,
+          "payload_sectors": 12
+        },
+        {
+          "phase": 0,
+          "name": "SE_00.BIN",
+          "lba": 4152,
+          "bytes": 465000,
+          "metadata_batches": 1,
+          "payload_batches": 4,
+          "payload_sectors": 228
+        },
+        {
+          "phase": 0,
+          "name": "SE_00.SEQ",
+          "lba": 4380,
+          "bytes": 2580,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 2
+        },
+        {
+          "phase": 0,
+          "name": "CEL_OUT.DAT",
+          "lba": 771,
+          "bytes": 82140,
+          "metadata_batches": 5,
+          "payload_batches": 2,
+          "payload_sectors": 41
+        },
+        {
+          "phase": 0,
+          "name": "TECMO.DAT",
+          "lba": 5339,
+          "bytes": 56980,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 0,
+          "name": "TITLE_W.BIN",
+          "lba": 7497,
+          "bytes": 315936,
+          "metadata_batches": 3,
+          "payload_batches": 3,
+          "payload_sectors": 155
+        },
+        {
+          "phase": 1,
+          "name": "MSG_OUT.DAT",
+          "lba": 2062,
+          "bytes": 12640,
+          "metadata_batches": 3,
+          "payload_batches": 2,
+          "payload_sectors": 7
+        },
+        {
+          "phase": 1,
+          "name": "SG_DRV.DAT",
+          "lba": 5238,
+          "bytes": 23920,
+          "metadata_batches": 3,
+          "payload_batches": 2,
+          "payload_sectors": 12
+        },
+        {
+          "phase": 1,
+          "name": "SE_06.BIN",
+          "lba": 4811,
+          "bytes": 418364,
+          "metadata_batches": 1,
+          "payload_batches": 4,
+          "payload_sectors": 205
+        },
+        {
+          "phase": 1,
+          "name": "SE_06.SEQ",
+          "lba": 5016,
+          "bytes": 688,
+          "metadata_batches": 1,
+          "payload_batches": 1,
+          "payload_sectors": 1
+        },
+        {
+          "phase": 1,
+          "name": "CEL_OUT.DAT",
+          "lba": 771,
+          "bytes": 82140,
+          "metadata_batches": 5,
+          "payload_batches": 2,
+          "payload_sectors": 41
+        },
+        {
+          "phase": 1,
+          "name": "TEXGM.DAT",
+          "lba": 5412,
+          "bytes": 281216,
+          "metadata_batches": 5,
+          "payload_batches": 3,
+          "payload_sectors": 138
+        },
+        {
+          "phase": 1,
+          "name": "TEXTM0.DAT",
+          "lba": 6108,
+          "bytes": 55668,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 1,
+          "name": "TEXTM15.DAT",
+          "lba": 6304,
+          "bytes": 55668,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 1,
+          "name": "MOTION.DAT",
+          "lba": 1716,
+          "bytes": 547512,
+          "metadata_batches": 1,
+          "payload_batches": 4,
+          "payload_sectors": 268
+        },
+        {
+          "phase": 1,
+          "name": "CUP_CEL.DAT",
+          "lba": 953,
+          "bytes": 25392,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 13
+        },
+        {
+          "phase": 1,
+          "name": "POL_CUP.DAT",
+          "lba": 2105,
+          "bytes": 5912,
+          "metadata_batches": 5,
+          "payload_batches": 2,
+          "payload_sectors": 3
+        }
+      ],
+      "boot": {
+        "batches": 36,
+        "sectors": 502,
+        "bytes_copied": 979324
+      },
+      "transition": {
+        "batches": 54,
+        "sectors": 772,
+        "bytes_copied": 1509120,
+        "directory_batches": 28,
+        "payload_batches": 26
+      },
+      "checks": 108,
+      "failures": 0
+    },
+    "byte8_cap96": {
+      "variant": "byte8",
+      "batch_cap": 96,
+      "compiler_command": [
+        "cc",
+        "-std=c99",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/tmp/tecmo-title-select/lookup_review/cap96_headers",
+        "/tmp/tecmo-title-select/lookup_review/replay_iso.c",
+        "/tmp/tecmo-title-select/lookup_review/byte8/twc_cd_reader.c",
+        "-o",
+        "/tmp/tecmo-title-select/lookup_review/replay_byte8_cap96"
+      ],
+      "returncode": 0,
+      "stdout": "0 PROGRAM.BIN 2108 32768 4 1 16\n0 SG_DRV.DAT 5238 23920 4 2 12\n0 SE_00.BIN 4152 465000 1 4 228\n0 SE_00.SEQ 4380 2580 1 2 2\n0 CEL_OUT.DAT 771 82140 5 2 41\n0 TECMO.DAT 5339 56980 4 2 28\n0 TITLE_W.BIN 7497 315936 3 3 155\nBOOT 38 504 979324\n1 MSG_OUT.DAT 2062 12640 3 2 7\n1 SG_DRV.DAT 5238 23920 3 2 12\n1 SE_06.BIN 4811 418364 1 4 205\n1 SE_06.SEQ 5016 688 1 1 1\n1 CEL_OUT.DAT 771 82140 5 2 41\n1 TEXGM.DAT 5412 281216 5 3 138\n1 TEXTM0.DAT 6108 55668 2 2 28\n1 TEXTM15.DAT 6304 55668 1 2 28\n1 MOTION.DAT 1716 547512 1 4 268\n1 CUP_CEL.DAT 953 25392 1 2 13\n1 POL_CUP.DAT 2105 5912 1 2 3\nTRANSITION 50 768 1509120\nCHECKS 108 FAILURES 0\n",
+      "stderr": "",
+      "rows": [
+        {
+          "phase": 0,
+          "name": "PROGRAM.BIN",
+          "lba": 2108,
+          "bytes": 32768,
+          "metadata_batches": 4,
+          "payload_batches": 1,
+          "payload_sectors": 16
+        },
+        {
+          "phase": 0,
+          "name": "SG_DRV.DAT",
+          "lba": 5238,
+          "bytes": 23920,
+          "metadata_batches": 4,
+          "payload_batches": 2,
+          "payload_sectors": 12
+        },
+        {
+          "phase": 0,
+          "name": "SE_00.BIN",
+          "lba": 4152,
+          "bytes": 465000,
+          "metadata_batches": 1,
+          "payload_batches": 4,
+          "payload_sectors": 228
+        },
+        {
+          "phase": 0,
+          "name": "SE_00.SEQ",
+          "lba": 4380,
+          "bytes": 2580,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 2
+        },
+        {
+          "phase": 0,
+          "name": "CEL_OUT.DAT",
+          "lba": 771,
+          "bytes": 82140,
+          "metadata_batches": 5,
+          "payload_batches": 2,
+          "payload_sectors": 41
+        },
+        {
+          "phase": 0,
+          "name": "TECMO.DAT",
+          "lba": 5339,
+          "bytes": 56980,
+          "metadata_batches": 4,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 0,
+          "name": "TITLE_W.BIN",
+          "lba": 7497,
+          "bytes": 315936,
+          "metadata_batches": 3,
+          "payload_batches": 3,
+          "payload_sectors": 155
+        },
+        {
+          "phase": 1,
+          "name": "MSG_OUT.DAT",
+          "lba": 2062,
+          "bytes": 12640,
+          "metadata_batches": 3,
+          "payload_batches": 2,
+          "payload_sectors": 7
+        },
+        {
+          "phase": 1,
+          "name": "SG_DRV.DAT",
+          "lba": 5238,
+          "bytes": 23920,
+          "metadata_batches": 3,
+          "payload_batches": 2,
+          "payload_sectors": 12
+        },
+        {
+          "phase": 1,
+          "name": "SE_06.BIN",
+          "lba": 4811,
+          "bytes": 418364,
+          "metadata_batches": 1,
+          "payload_batches": 4,
+          "payload_sectors": 205
+        },
+        {
+          "phase": 1,
+          "name": "SE_06.SEQ",
+          "lba": 5016,
+          "bytes": 688,
+          "metadata_batches": 1,
+          "payload_batches": 1,
+          "payload_sectors": 1
+        },
+        {
+          "phase": 1,
+          "name": "CEL_OUT.DAT",
+          "lba": 771,
+          "bytes": 82140,
+          "metadata_batches": 5,
+          "payload_batches": 2,
+          "payload_sectors": 41
+        },
+        {
+          "phase": 1,
+          "name": "TEXGM.DAT",
+          "lba": 5412,
+          "bytes": 281216,
+          "metadata_batches": 5,
+          "payload_batches": 3,
+          "payload_sectors": 138
+        },
+        {
+          "phase": 1,
+          "name": "TEXTM0.DAT",
+          "lba": 6108,
+          "bytes": 55668,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 1,
+          "name": "TEXTM15.DAT",
+          "lba": 6304,
+          "bytes": 55668,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 1,
+          "name": "MOTION.DAT",
+          "lba": 1716,
+          "bytes": 547512,
+          "metadata_batches": 1,
+          "payload_batches": 4,
+          "payload_sectors": 268
+        },
+        {
+          "phase": 1,
+          "name": "CUP_CEL.DAT",
+          "lba": 953,
+          "bytes": 25392,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 13
+        },
+        {
+          "phase": 1,
+          "name": "POL_CUP.DAT",
+          "lba": 2105,
+          "bytes": 5912,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 3
+        }
+      ],
+      "boot": {
+        "batches": 38,
+        "sectors": 504,
+        "bytes_copied": 979324
+      },
+      "transition": {
+        "batches": 50,
+        "sectors": 768,
+        "bytes_copied": 1509120,
+        "directory_batches": 24,
+        "payload_batches": 26
+      },
+      "checks": 108,
+      "failures": 0
+    },
+    "byte8_xor_cap96": {
+      "variant": "byte8_xor",
+      "batch_cap": 96,
+      "compiler_command": [
+        "cc",
+        "-std=c99",
+        "-O1",
+        "-g",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fsanitize=address,undefined",
+        "-fno-omit-frame-pointer",
+        "-I/tmp/tecmo-title-select/lookup_review/cap96_headers",
+        "/tmp/tecmo-title-select/lookup_review/replay_iso.c",
+        "/tmp/tecmo-title-select/lookup_review/byte8_xor/twc_cd_reader.c",
+        "-o",
+        "/tmp/tecmo-title-select/lookup_review/replay_byte8_xor_cap96"
+      ],
+      "returncode": 0,
+      "stdout": "0 PROGRAM.BIN 2108 32768 4 1 16\n0 SG_DRV.DAT 5238 23920 4 2 12\n0 SE_00.BIN 4152 465000 4 4 228\n0 SE_00.SEQ 4380 2580 1 2 2\n0 CEL_OUT.DAT 771 82140 5 2 41\n0 TECMO.DAT 5339 56980 4 2 28\n0 TITLE_W.BIN 7497 315936 6 3 155\nBOOT 44 510 979324\n1 MSG_OUT.DAT 2062 12640 2 2 7\n1 SG_DRV.DAT 5238 23920 1 2 12\n1 SE_06.BIN 4811 418364 2 4 205\n1 SE_06.SEQ 5016 688 1 1 1\n1 CEL_OUT.DAT 771 82140 5 2 41\n1 TEXGM.DAT 5412 281216 1 3 138\n1 TEXTM0.DAT 6108 55668 2 2 28\n1 TEXTM15.DAT 6304 55668 1 2 28\n1 MOTION.DAT 1716 547512 1 4 268\n1 CUP_CEL.DAT 953 25392 1 2 13\n1 POL_CUP.DAT 2105 5912 3 2 3\nTRANSITION 46 764 1509120\nCHECKS 108 FAILURES 0\n",
+      "stderr": "",
+      "rows": [
+        {
+          "phase": 0,
+          "name": "PROGRAM.BIN",
+          "lba": 2108,
+          "bytes": 32768,
+          "metadata_batches": 4,
+          "payload_batches": 1,
+          "payload_sectors": 16
+        },
+        {
+          "phase": 0,
+          "name": "SG_DRV.DAT",
+          "lba": 5238,
+          "bytes": 23920,
+          "metadata_batches": 4,
+          "payload_batches": 2,
+          "payload_sectors": 12
+        },
+        {
+          "phase": 0,
+          "name": "SE_00.BIN",
+          "lba": 4152,
+          "bytes": 465000,
+          "metadata_batches": 4,
+          "payload_batches": 4,
+          "payload_sectors": 228
+        },
+        {
+          "phase": 0,
+          "name": "SE_00.SEQ",
+          "lba": 4380,
+          "bytes": 2580,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 2
+        },
+        {
+          "phase": 0,
+          "name": "CEL_OUT.DAT",
+          "lba": 771,
+          "bytes": 82140,
+          "metadata_batches": 5,
+          "payload_batches": 2,
+          "payload_sectors": 41
+        },
+        {
+          "phase": 0,
+          "name": "TECMO.DAT",
+          "lba": 5339,
+          "bytes": 56980,
+          "metadata_batches": 4,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 0,
+          "name": "TITLE_W.BIN",
+          "lba": 7497,
+          "bytes": 315936,
+          "metadata_batches": 6,
+          "payload_batches": 3,
+          "payload_sectors": 155
+        },
+        {
+          "phase": 1,
+          "name": "MSG_OUT.DAT",
+          "lba": 2062,
+          "bytes": 12640,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 7
+        },
+        {
+          "phase": 1,
+          "name": "SG_DRV.DAT",
+          "lba": 5238,
+          "bytes": 23920,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 12
+        },
+        {
+          "phase": 1,
+          "name": "SE_06.BIN",
+          "lba": 4811,
+          "bytes": 418364,
+          "metadata_batches": 2,
+          "payload_batches": 4,
+          "payload_sectors": 205
+        },
+        {
+          "phase": 1,
+          "name": "SE_06.SEQ",
+          "lba": 5016,
+          "bytes": 688,
+          "metadata_batches": 1,
+          "payload_batches": 1,
+          "payload_sectors": 1
+        },
+        {
+          "phase": 1,
+          "name": "CEL_OUT.DAT",
+          "lba": 771,
+          "bytes": 82140,
+          "metadata_batches": 5,
+          "payload_batches": 2,
+          "payload_sectors": 41
+        },
+        {
+          "phase": 1,
+          "name": "TEXGM.DAT",
+          "lba": 5412,
+          "bytes": 281216,
+          "metadata_batches": 1,
+          "payload_batches": 3,
+          "payload_sectors": 138
+        },
+        {
+          "phase": 1,
+          "name": "TEXTM0.DAT",
+          "lba": 6108,
+          "bytes": 55668,
+          "metadata_batches": 2,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 1,
+          "name": "TEXTM15.DAT",
+          "lba": 6304,
+          "bytes": 55668,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 28
+        },
+        {
+          "phase": 1,
+          "name": "MOTION.DAT",
+          "lba": 1716,
+          "bytes": 547512,
+          "metadata_batches": 1,
+          "payload_batches": 4,
+          "payload_sectors": 268
+        },
+        {
+          "phase": 1,
+          "name": "CUP_CEL.DAT",
+          "lba": 953,
+          "bytes": 25392,
+          "metadata_batches": 1,
+          "payload_batches": 2,
+          "payload_sectors": 13
+        },
+        {
+          "phase": 1,
+          "name": "POL_CUP.DAT",
+          "lba": 2105,
+          "bytes": 5912,
+          "metadata_batches": 3,
+          "payload_batches": 2,
+          "payload_sectors": 3
+        }
+      ],
+      "boot": {
+        "batches": 44,
+        "sectors": 510,
+        "bytes_copied": 979324
+      },
+      "transition": {
+        "batches": 46,
+        "sectors": 764,
+        "bytes_copied": 1509120,
+        "directory_batches": 20,
+        "payload_batches": 26
+      },
+      "checks": 108,
+      "failures": 0
+    }
+  }
+}

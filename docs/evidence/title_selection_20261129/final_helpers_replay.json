@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "scope": "Final published diagnostic syntax/help and actual C reader replay over frozen combined ISO; no new emulator execution",
+  "resource_replay": {
+    "stdout": "0 PROGRAM.BIN 2108 32768 4 1 16\n0 SG_DRV.DAT 5238 23920 4 2 12\n0 SE_00.BIN 4152 465000 4 4 228\n0 SE_00.SEQ 4380 2580 1 2 2\n0 CEL_OUT.DAT 771 82140 5 2 41\n0 TECMO.DAT 5339 56980 4 2 28\n0 TITLE_W.BIN 7497 315936 6 3 155\nBOOT 44 510 979324\n1 MSG_OUT.DAT 2062 12640 2 2 7\n1 SG_DRV.DAT 5238 23920 1 2 12\n1 SE_06.BIN 4811 418364 2 4 205\n1 SE_06.SEQ 5016 688 1 1 1\n1 CEL_OUT.DAT 771 82140 5 2 41\n1 TEXGM.DAT 5412 281216 1 3 138\n1 TEXTM0.DAT 6108 55668 2 2 28\n1 TEXTM15.DAT 6304 55668 1 2 28\n1 MOTION.DAT 1716 547512 1 4 268\n1 CUP_CEL.DAT 953 25392 1 2 13\n1 POL_CUP.DAT 2105 5912 3 2 3\nTRANSITION 46 764 1509120\nCHECKS 108 FAILURES 0\n",
+    "stderr": "",
+    "exit_code": 0
+  },
+  "helpers": [
+    {
+      "file": "native_cd_r03/original_boot/diagnostics/analyze_title_transition.py",
+      "sha256": "0f77fcfc9125dde839c383646391c90570169486f7da05c49e6c29de47470948",
+      "py_compile": true,
+      "help": true
+    },
+    {
+      "file": "native_cd_r03/original_boot/diagnostics/observe_title_transition.py",
+      "sha256": "9f63e4ae031a6dbbc000c55172cda2994030350265fae4571ac5c7c88047fe2c",
+      "py_compile": true,
+      "help": true
+    },
+    {
+      "file": "native_cd_r03/original_boot/diagnostics/verify_title_team_confirm.py",
+      "sha256": "cdd324781fb8c63577d815f6a32245bd7c77e75b76df361a2e3e135397c7b1b6",
+      "py_compile": true,
+      "help": true
+    }
+  ]
+}

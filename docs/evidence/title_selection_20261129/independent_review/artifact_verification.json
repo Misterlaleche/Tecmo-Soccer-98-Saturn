@@ -1,0 +1,283 @@
+{
+  "baseline": {
+    "kernel_bytes": 9168,
+    "kernel_sha256": "1be4fc0dd3259211d282c57aecefce9625766e2dace8bb02ebb42b9cad01170c",
+    "initialized_elf_matches_kernel": true,
+    "transfer_elf_matches_export": true,
+    "resident_end": "0x6003cd8",
+    "resident_margin_bytes": 40,
+    "private_range": [
+      "0x6003d00",
+      "0x6004000"
+    ],
+    "report_version": 5,
+    "report_bytes": 208,
+    "resource_count": 234,
+    "entry_patch_count": 5,
+    "patch_count": 62,
+    "all_original_patch_bytes_match_verified_epr": true,
+    "program_exactly_reproduced_by_declared_patches": true,
+    "declared_direct_patch_targets_match_symbols": true,
+    "manifest_symbols_equal_actual_elf_symbols": true,
+    "game.bin": {
+      "bytes": 19199376,
+      "sha256": "fabd1bc77da8c3883618a3815b25e87b80a7ba3e4cbb460dfb060f3df2ed8608"
+    },
+    "game.iso": {
+      "bytes": 16717824,
+      "sha256": "2dae008033e46a955de91cd84a94666a59035d9dccfb6cff278a6255f39926eb"
+    },
+    "game.raw": {
+      "bytes": 36042,
+      "sha256": "5365a9de1b0e2b40a0cda8eaf2fc1282c6f14c911fdf23e4eb72b89a458f67b6"
+    },
+    "cd/PROGRAM.BIN": {
+      "bytes": 1015808,
+      "sha256": "b10d37911f4160e09e1f9e1b96de49a8ba8738e9ae6fdb47498e274bbfd19571"
+    },
+    "cd/TRANSFER.BIN": {
+      "bytes": 536,
+      "sha256": "1967e7062e36ce197c690fd63d5330ba2547cc9f3157ac053e22a9add428eca1"
+    },
+    "manifest_payload_hashes_match": true,
+    "symbols": {
+      "_kernel_bss_start": {
+        "address": "0x60030d0",
+        "bytes": 0
+      },
+      "_twc_cd_scratch": {
+        "address": "0x600345c",
+        "bytes": 2048
+      },
+      "_kernel_end": {
+        "address": "0x6003cd8",
+        "bytes": 0
+      },
+      "_twc_cd_status": {
+        "address": "0x6003c5c",
+        "bytes": 56
+      },
+      "_twc_fs_init": {
+        "address": "0x6000d0c",
+        "bytes": 96
+      },
+      "_kernel_binary_end": {
+        "address": "0x60030d0",
+        "bytes": 0
+      },
+      "_twc_fs_read_protected": {
+        "address": "0x6000d88",
+        "bytes": 28
+      },
+      "_twc_kernel_report": {
+        "address": "0x60030d0",
+        "bytes": 208
+      },
+      "_twc_fs_read": {
+        "address": "0x6000d6c",
+        "bytes": 28
+      },
+      "_kernel_bss_end": {
+        "address": "0x6003cd8",
+        "bytes": 0
+      }
+    }
+  },
+  "cap96": {
+    "kernel_bytes": 9168,
+    "kernel_sha256": "8e5c2cc294d44a0633138afc13e775fc3a8dda06228897f24d53e2ff4d9e8a69",
+    "initialized_elf_matches_kernel": true,
+    "transfer_elf_matches_export": true,
+    "resident_end": "0x6003cd8",
+    "resident_margin_bytes": 40,
+    "private_range": [
+      "0x6003d00",
+      "0x6004000"
+    ],
+    "report_version": 5,
+    "report_bytes": 208,
+    "resource_count": 234,
+    "entry_patch_count": 5,
+    "patch_count": 62,
+    "all_original_patch_bytes_match_verified_epr": true,
+    "program_exactly_reproduced_by_declared_patches": true,
+    "declared_direct_patch_targets_match_symbols": true,
+    "manifest_symbols_equal_actual_elf_symbols": true,
+    "game.bin": {
+      "bytes": 19199376,
+      "sha256": "a8e1af5a5d1469cf0f8bbee0f142904b53096fc74f58a464c5d0a89cd8be3466"
+    },
+    "game.iso": {
+      "bytes": 16717824,
+      "sha256": "9ad2daef9fb75bc9c21b8176a3e385f04fc2c874d86d3c255d0c57b7e35ce285"
+    },
+    "game.raw": {
+      "bytes": 36042,
+      "sha256": "f4b81ae753cbd14466352a95502544998927a50cedad02963be03e3c362c28df"
+    },
+    "cd/PROGRAM.BIN": {
+      "bytes": 1015808,
+      "sha256": "b10d37911f4160e09e1f9e1b96de49a8ba8738e9ae6fdb47498e274bbfd19571"
+    },
+    "cd/TRANSFER.BIN": {
+      "bytes": 536,
+      "sha256": "1967e7062e36ce197c690fd63d5330ba2547cc9f3157ac053e22a9add428eca1"
+    },
+    "manifest_payload_hashes_match": true,
+    "frozen_identity_files_match": true,
+    "symbols": {
+      "_kernel_bss_start": {
+        "address": "0x60030d0",
+        "bytes": 0
+      },
+      "_twc_cd_scratch": {
+        "address": "0x600345c",
+        "bytes": 2048
+      },
+      "_kernel_end": {
+        "address": "0x6003cd8",
+        "bytes": 0
+      },
+      "_twc_cd_status": {
+        "address": "0x6003c5c",
+        "bytes": 56
+      },
+      "_twc_fs_init": {
+        "address": "0x6000d0c",
+        "bytes": 96
+      },
+      "_kernel_binary_end": {
+        "address": "0x60030d0",
+        "bytes": 0
+      },
+      "_twc_fs_read_protected": {
+        "address": "0x6000d88",
+        "bytes": 28
+      },
+      "_twc_kernel_report": {
+        "address": "0x60030d0",
+        "bytes": 208
+      },
+      "_twc_fs_read": {
+        "address": "0x6000d6c",
+        "bytes": 28
+      },
+      "_kernel_bss_end": {
+        "address": "0x6003cd8",
+        "bytes": 0
+      }
+    }
+  },
+  "combined": {
+    "kernel_bytes": 9192,
+    "kernel_sha256": "6cde91f25de8bbc3b0bccde8cb43703297745f712369d19581215aeba6424426",
+    "initialized_elf_matches_kernel": true,
+    "transfer_elf_matches_export": true,
+    "resident_end": "0x6003cf4",
+    "resident_margin_bytes": 12,
+    "private_range": [
+      "0x6003d00",
+      "0x6004000"
+    ],
+    "report_version": 5,
+    "report_bytes": 208,
+    "resource_count": 234,
+    "entry_patch_count": 5,
+    "patch_count": 62,
+    "all_original_patch_bytes_match_verified_epr": true,
+    "program_exactly_reproduced_by_declared_patches": true,
+    "declared_direct_patch_targets_match_symbols": true,
+    "manifest_symbols_equal_actual_elf_symbols": true,
+    "game.bin": {
+      "bytes": 19199376,
+      "sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6"
+    },
+    "game.iso": {
+      "bytes": 16717824,
+      "sha256": "54317db1aeb9170ff57cfb0f4d7aadc0ff5bbdfc5fb83ccaaff0f9d73ab61216"
+    },
+    "game.raw": {
+      "bytes": 36042,
+      "sha256": "92201077452d4fffea4e408a41d9e15808d14b42020e3eb133778364ac3392d9"
+    },
+    "cd/PROGRAM.BIN": {
+      "bytes": 1015808,
+      "sha256": "404e1df0c28be555b7c129cfc258aaeff17c10441b8a3534b2b7ee457f92ae8c"
+    },
+    "cd/TRANSFER.BIN": {
+      "bytes": 536,
+      "sha256": "c9d4e97d191c153051b75b345fb714cb523f6483d9b17d492c2ace871a12f986"
+    },
+    "manifest_payload_hashes_match": true,
+    "frozen_identity_files_match": true,
+    "symbols": {
+      "_kernel_bss_start": {
+        "address": "0x60030e8",
+        "bytes": 0
+      },
+      "_twc_cd_scratch": {
+        "address": "0x6003478",
+        "bytes": 2048
+      },
+      "_kernel_end": {
+        "address": "0x6003cf4",
+        "bytes": 0
+      },
+      "_twc_cd_status": {
+        "address": "0x6003c78",
+        "bytes": 56
+      },
+      "_twc_fs_init": {
+        "address": "0x6000d0c",
+        "bytes": 96
+      },
+      "_kernel_binary_end": {
+        "address": "0x60030e8",
+        "bytes": 0
+      },
+      "_twc_fs_read_protected": {
+        "address": "0x6000d88",
+        "bytes": 28
+      },
+      "_twc_kernel_report": {
+        "address": "0x60030e8",
+        "bytes": 208
+      },
+      "_twc_fs_read": {
+        "address": "0x6000d6c",
+        "bytes": 28
+      },
+      "_kernel_bss_end": {
+        "address": "0x6003cf4",
+        "bytes": 0
+      }
+    }
+  },
+  "isolated_kernel_differences": [
+    {
+      "address": "0x6001595",
+      "baseline": 32,
+      "cap96": 96
+    },
+    {
+      "address": "0x600159b",
+      "baseline": 32,
+      "cap96": 96
+    },
+    {
+      "address": "0x6001aad",
+      "baseline": 31,
+      "cap96": 95
+    },
+    {
+      "address": "0x6001c03",
+      "baseline": 0,
+      "cap96": 4
+    }
+  ],
+  "resources_manifest_equal": true,
+  "all_combined_resource_bytes_match_baseline": true,
+  "base_cap_program_equal": true,
+  "base_cap_transfer_equal": true,
+  "scope": "Read-only static artifact checks; no target rebuild, emulation, or hardware execution."
+}

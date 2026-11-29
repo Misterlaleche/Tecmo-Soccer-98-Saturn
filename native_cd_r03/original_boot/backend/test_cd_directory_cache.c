@@ -10,16 +10,16 @@
 /* Weak only so the pre-change reader can demonstrate the intended RED result. */
 extern void twc_cd_reader_reset(void) __attribute__((weak));
 
-static twc_cd_u8 disc[256 * 2048];
+static twc_cd_u8 disc[512 * 2048];
 static twc_cd_u32 output[14000];
-static unsigned reads, fail_read, trace[256], checks, failures;
+static unsigned reads, fail_read, trace[2048], checks, failures;
 
 int twc_cd_hw_read_sectors(twc_cd_u32 lba, twc_cd_u32 n, twc_cd_u32 *dst)
 {
     if (reads < sizeof(trace) / sizeof(trace[0])) trace[reads] = lba;
     ++reads;
     if (reads == fail_read) return twc_cd_fail(0xe11);
-    if (lba >= 256 || !n || n > 32 || n > 256 - lba)
+    if (lba >= 512 || !n || n > TWC_CD_BATCH_SECTORS || n > 512 - lba)
         return twc_cd_fail(0xe12);
     memcpy(dst, disc + lba * 2048, n * 2048);
     return 0;
@@ -72,7 +72,7 @@ static void fixture(void)
     next = record(disc + 26 * 2048, "TEXHM1.DAT;1", 64, 55668);
     record(disc + 26 * 2048 + next, "TEXHM2.DAT;1", 153, 11);
     record(disc + 27 * 2048, "TEXTM7.DAT;1", 100, 55668);
-    record(disc + 28 * 2048, "LAST.BIN;1", 154, 10);
+    record(disc + 28 * 2048, "FINAL.BIN;1", 154, 10);
 }
 
 static void tail_does_not_invalidate_directory_hint(void)
@@ -103,22 +103,22 @@ static void same_sector_wrap_and_missing(void)
     check(twc_cd_find_root("TEXHM2.DAT", &f) == 0 && f.lba == 153 && f.size == 11
           && reads - before == 1 && trace[before] == 26,
           "same directory sector needs one fresh read");
-    check(twc_cd_find_root("LAST.BIN", &f) == 0, "warm final-sector hint");
+    check(twc_cd_find_root("FINAL.BIN", &f) == 0, "warm final-sector hint");
     before = reads;
     check(twc_cd_find_root("FIRST.BIN", &f) == 0 && f.lba == 150 && f.size == 7
           && reads - before == 2 && trace[before] == 28 && trace[before + 1] == 23,
           "cyclic scan wraps from last root sector to first");
-    check(twc_cd_find_root("LAST.BIN", &f) == 0, "restore final-sector hint");
+    check(twc_cd_find_root("FINAL.BIN", &f) == 0, "restore final-sector hint");
     before = reads; f.lba = 0x111; f.size = 0x222;
-    check(twc_cd_find_root("MISSING.BIN", &f) < 0 && twc_cd_status.code == TWC_CD_NOT_FOUND
+    check(twc_cd_find_root("FICT.BIN", &f) < 0 && twc_cd_status.code == TWC_CD_NOT_FOUND
           && f.lba == 0x111 && f.size == 0x222 && reads - before == 6,
           "missing name scans bounded full root and does not invent an extent");
     check(trace[before] == 28 && trace[before + 1] == 23 && trace[before + 5] == 27,
           "missing-name scan visits both sides of wrap");
     before = reads;
-    check(twc_cd_find_root("LAST.BIN", &f) == 0 && reads - before == 1
+    check(twc_cd_find_root("FINAL.BIN", &f) == 0 && reads - before == 1
           && trace[before] == 28, "unsuccessful search does not replace successful hint");
-    check(twc_cd_find_root("last.bin", &f) < 0 && twc_cd_status.code == TWC_CD_NOT_FOUND,
+    check(twc_cd_find_root("final.bin", &f) < 0 && twc_cd_status.code == TWC_CD_NOT_FOUND,
           "cached lookup remains case-sensitive");
 }
 
@@ -175,7 +175,7 @@ static void corrupt_metadata_is_not_cached_or_skipped(void)
     check(twc_cd_find_root("TEXHM1.DAT", &f) < 0 && twc_cd_status.code == TWC_CD_UNSUPPORTED_FILE,
           "matching extended-attribute file rejected");
     fixture(); dual32(disc + 16 * 2048 + 166, 5 * 2048 + 43);
-    check(twc_cd_find_root("LAST.BIN", &f) < 0 && twc_cd_status.code == TWC_CD_BAD_DIRECTORY,
+    check(twc_cd_find_root("FINAL.BIN", &f) < 0 && twc_cd_status.code == TWC_CD_BAD_DIRECTORY,
           "last partial root sector cannot exceed directory byte bound");
     fixture(); dual32(disc + 16 * 2048 + 158, TWC_CD_MAX_LBA);
     check(twc_cd_find_root("FIRST.BIN", &f) < 0 && twc_cd_status.code == TWC_CD_BAD_LBA
@@ -208,6 +208,130 @@ static void transport_failure_and_argument_boundaries(void)
           && reads == before, "null output rejected without I/O");
 }
 
+
+/* FINAL/FIRST/FICT above intentionally share the FI family so the historic
+ * same-hint wrap/failure checks still test their original behavior. The
+ * following cases exercise distinct and colliding hint families explicitly. */
+static void names_and_family_collisions(void)
+{
+    TwcCdFile f;
+    const char empty[1] = {0};
+    const char one[2] = {'A', 0};
+    const char exact[12] = "ABCDEFGHIJKL";
+    unsigned before;
+    fixture();
+    memset(disc + 25 * 2048, 0, 2048);
+    record(disc + 25 * 2048, "A;1", 155, 1);
+    memset(disc + 24 * 2048, 0, 2048);
+    record(disc + 24 * 2048, "ABCDEFGHIJKL;1", 156, 12);
+    before = reads;
+    check(twc_cd_find_root(empty, &f) < 0 && twc_cd_status.code == TWC_CD_BAD_NAME
+          && reads == before, "one-byte empty string rejected before hash access");
+    check(twc_cd_find_root("TEXHM1.DAT", &f) == 0, "warm TE family for collision");
+    before = reads;
+    check(twc_cd_find_root(one, &f) == 0 && f.lba == 155 && f.size == 1
+          && reads - before == 6,
+          "one-character A collides with TE yet returns its own extent after wrap");
+    before = reads;
+    check(twc_cd_find_root("TEXHM1.DAT", &f) == 0 && f.lba == 64 && f.size == 55668
+          && reads - before == 2,
+          "collision updates only starting hint and never fabricates a cached file");
+    check(twc_cd_find_root(exact, &f) == 0 && f.lba == 156 && f.size == 12,
+          "exact 12-byte nonterminated input stays bounded");
+    before = reads;
+    check(twc_cd_find_root("AD", &f) < 0 && twc_cd_status.code == TWC_CD_NOT_FOUND
+          && reads - before == 6,
+          "missing colliding AD family performs one complete bounded scan");
+}
+
+static void alternating_families_keep_independent_hints(void)
+{
+    TwcCdFile f;
+    unsigned before;
+    fixture();
+    check(twc_cd_find_root("TEXHM1.DAT", &f) == 0,
+          "warm TE family in relative sector 3");
+    check(twc_cd_find_root("FIRST.BIN", &f) == 0,
+          "warm distinct FI family in relative sector 0");
+    before = reads;
+    check(twc_cd_find_root("TEXHM2.DAT", &f) == 0 && f.lba == 153
+          && reads - before == 1 && trace[before] == 26,
+          "TE hint survives an intervening FI lookup");
+    before = reads;
+    check(twc_cd_find_root("FIRST.BIN", &f) == 0 && f.lba == 150
+          && reads - before == 1 && trace[before] == 23,
+          "FI hint survives an intervening TE lookup");
+}
+
+static void all_hint_buckets_and_large_root(void)
+{
+    TwcCdFile f;
+    unsigned i, offset = 0, before;
+    const char *names[8] = {"H", "A", "B", "C", "D", "E", "F", "G"};
+    fixture();
+    dual32(disc + 16 * 2048 + 158, 64);
+    dual32(disc + 16 * 2048 + 166, 65536);
+    memset(disc + 64 * 2048, 0, 65536);
+    for (i = 0; i < 8; ++i)
+        offset += record(disc + 95 * 2048 + offset, names[i], 180 + i, i + 1);
+    for (i = 0; i < 8; ++i)
+        check(twc_cd_find_root(names[i], &f) == 0 && f.lba == 180 + i,
+              "all eight buckets accept last relative sector31 in max-size root");
+    before = reads;
+    check(twc_cd_find_root("H", &f) == 0 && reads - before == 1 && trace[before] == 95,
+          "relative root sector31 is not truncated to a nibble");
+    dual32(disc + 16 * 2048 + 158, 300);
+    dual32(disc + 16 * 2048 + 166, 2048);
+    memset(disc + 300 * 2048, 0, 2048); offset = 0;
+    for (i = 0; i < 8; ++i)
+        offset += record(disc + 300 * 2048 + offset, names[i], 200 + i, 20 + i);
+    twc_cd_reader_reset();
+    for (i = 0; i < 8; ++i) {
+        before = reads;
+        check(twc_cd_find_root(names[i], &f) == 0 && f.lba == 200 + i && f.size == 20 + i
+              && reads - before == (i ? 1 : 2) && trace[reads - 1] == 300,
+              "reset clears every bucket and absolute root LBA300 stays32-bit");
+    }
+    /* The mounting contract explicitly requires reset before a new disc.
+     * Without it the reader continues to use validated mounted-disc metadata. */
+    dual32(disc + 16 * 2048 + 158, 400);
+    memset(disc + 400 * 2048, 0, 2048);
+    record(disc + 400 * 2048, "H", 220, 40);
+    before = reads;
+    check(twc_cd_find_root("H", &f) == 0 && f.lba == 200 && trace[before] == 300,
+          "changed PVD is not silently treated as remount without reset");
+    twc_cd_reader_reset(); before = reads;
+    check(twc_cd_find_root("H", &f) == 0 && f.lba == 220 && f.size == 40
+          && reads - before == 2 && trace[before] == 16 && trace[before + 1] == 400,
+          "explicit reset observes changed root LBA400");
+}
+
+static void failed_root_is_not_persisted(void)
+{
+    TwcCdFile f;
+    unsigned before;
+    fixture();
+    dual32(disc + 16 * 2048 + 166, 65537);
+    check(twc_cd_find_root("H", &f) < 0 && twc_cd_status.code == TWC_CD_BAD_ROOT
+          && reads == 1, "root over65536 bytes fails before directory transport");
+    dual32(disc + 16 * 2048 + 158, 300);
+    dual32(disc + 16 * 2048 + 166, 2048);
+    memset(disc + 300 * 2048, 0, 2048);
+    record(disc + 300 * 2048, "H", 220, 40);
+    before = reads;
+    check(twc_cd_find_root("H", &f) == 0 && f.lba == 220 && f.size == 40
+          && reads - before == 2 && trace[before] == 16,
+          "retry after rejected metadata rereads corrected PVD without stale root");
+    fixture();
+    fail_read = 3;
+    check(twc_cd_find_root("TEXHM1.DAT", &f) < 0 && twc_cd_status.code == 0xe11,
+          "failed initial directory transport never manufactures a success");
+    fail_read = 0; before = reads;
+    check(twc_cd_find_root("TEXHM1.DAT", &f) == 0 && f.lba == 64
+          && trace[before] == 23 && reads - before == 4,
+          "initial failed search leaves its hint cold with validated root retained");
+}
+
 int main(void)
 {
     tail_does_not_invalidate_directory_hint();
@@ -215,6 +339,10 @@ int main(void)
     reset_changes_mounted_root();
     corrupt_metadata_is_not_cached_or_skipped();
     transport_failure_and_argument_boundaries();
+    names_and_family_collisions();
+    alternating_families_keep_independent_hints();
+    all_hint_buckets_and_large_root();
+    failed_root_is_not_persisted();
     printf("%u checks, %u failures\n", checks, failures);
     return failures != 0;
 }

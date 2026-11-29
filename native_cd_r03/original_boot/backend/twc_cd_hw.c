@@ -71,7 +71,11 @@ int twc_cd_hw_read_sectors(twc_cd_u32 lba, twc_cd_u32 n, twc_cd_u32 *dst)
     if (lba > TWC_CD_MAX_LBA || !n || n > TWC_CD_BATCH_SECTORS
         || n - 1 > TWC_CD_MAX_LBA - lba) return twc_cd_fail(TWC_CD_BAD_LBA);
     fad = lba + 150;
-    if (command(0x4800, 0, 0, 0, ESEL)) return -1;
+    /* Reset only data in ALL partitions (selector-reset bit 2). The runtime
+     * exclusively owns the CD block; no retained stream may share its pool.
+     * Keep filter/connector settings, and reclaim any data left by Jo before
+     * admitting a burst larger than the former 32-sector software limit. */
+    if (command(0x4804, 0, 0, 0, ESEL)) return -1;
     W16(0x25890008, ~(CSCT | PEND));
     if (command((twc_cd_u16)(0x1080 | (fad >> 16)), (twc_cd_u16)fad,
                 0x0080, (twc_cd_u16)n, 0)) return -1;

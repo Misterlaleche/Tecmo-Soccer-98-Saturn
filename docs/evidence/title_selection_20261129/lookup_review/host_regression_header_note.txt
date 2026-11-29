@@ -1,0 +1,1 @@
+The first legacy24-case run used a concurrently changed cap96 header with an old n<=32 fixture and failed only that batch-size assertion. All reader and header inputs are now frozen from buildB. The cap96 boundary test is separately maintained by the batch/protocol agent.
