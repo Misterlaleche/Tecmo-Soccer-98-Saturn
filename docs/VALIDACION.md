@@ -19,3 +19,9 @@ La revisión detectó que un destino con enlace simbólico podía redirigir una 
 `tools/check_sources.py` verifica además los hashes de `docs/source_manifest.json`. La lectura de vuelta desde GitHub se compara con los hashes de objeto Git locales calculados para el árbol publicado.
 
 La auditoría detallada está en `native_cd_r03/boot_analysis/repository_recovery/RECOVERY_AUDIT.md`. No se ha afirmado una compilación completa desde un clon limpio: se han validado las dependencias, los comandos de host, las entradas, los scripts y las compilaciones/ejecuciones del entorno original. Las marcas de tiempo ISO no están fijadas y pueden cambiar el hash de una imagen reconstruida; los payloads tienen sus propias comprobaciones.
+
+## Comprobaciones posteriores conservadas
+
+La captura original de 70 segundos (`run07`) pasó las 13 comprobaciones independientes del residente. El verificador específico de respaldo pasó otras 15 comprobaciones sobre run05, incluida la igualdad de los 512 bytes con el empaquetado del escritor original y el checksum `832a3d1e`.
+
+El extractor de la guarda RTC se ejecutó y pasó diez comprobaciones exactas de código fuente. Una segunda inspección independiente confirmó los registros de tarea/reloj de run05 y run07 y el DMA del esclavo en run06. La condición capturada en run07 seleccionaría el borrado si sigue presente al reanudarse; la causa temporal vinculada a CD sigue requiriendo una traza controlada. Los informes preservan esta diferencia entre observación e inferencia.

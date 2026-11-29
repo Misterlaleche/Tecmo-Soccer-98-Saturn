@@ -1,0 +1,65 @@
+{
+  "argv": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+    "-video.driver",
+    "softfb",
+    "-sound",
+    "0",
+    "-autosave",
+    "1",
+    "-ss.region_autodetect",
+    "0",
+    "-ss.region_default",
+    "na",
+    "-ss.bios_na_eu",
+    "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+    "-ss.cart",
+    "none",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.cue"
+  ],
+  "wall_seconds": 70.582,
+  "exit_code": 0,
+  "end_reason": "SIGINT after 70 seconds",
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "input_images_before_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "2c4d5af306dd7cc3e97474944531c2d7d2cd2473df8ad6185f70fe2ff8fe62b0"
+    },
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 16715776,
+      "sha256": "4843b8ee536faeb82ded905360d0ad45a9898982bc010ac625b5084ed45fff68"
+    }
+  ],
+  "input_images_after_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "2c4d5af306dd7cc3e97474944531c2d7d2cd2473df8ad6185f70fe2ff8fe62b0"
+    },
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 16715776,
+      "sha256": "4843b8ee536faeb82ded905360d0ad45a9898982bc010ac625b5084ed45fff68"
+    }
+  ],
+  "inputs_unchanged_during_run": true,
+  "autosaves": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run07/emulator_state/mcs/game.40b4009336f118a79f1dccae40bd568f.mca",
+      "bytes": 1384360,
+      "sha256": "326d1985cc76b452d4e303f0475d7b894841ff04549300bb82473cd00e55a959"
+    }
+  ],
+  "capture_mode": "Actual Mednafen machine-state capture, no video recorder",
+  "scope": "Emulator execution only. Independent state verification is a separate step. Sound disabled."
+}

@@ -1,0 +1,270 @@
+{
+  "schema": 1,
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "source_checks": {
+    "guard_entry_literal": true,
+    "guard_uses_rtc_pointer": true,
+    "wipe_literal": true,
+    "wipe_length_and_destinations": true,
+    "wipe_uses_sync_clear": true,
+    "clear_mode_index17": true,
+    "dma_mode17_fixed_source_increment_destination_long": true,
+    "command30_selects_generic_callback": true,
+    "master_callback_load_jsr": true,
+    "master_default_callback_rts_nop": true
+  },
+  "source_ranges": [
+    {
+      "raw_start": 16676,
+      "raw_end_exclusive": 16696,
+      "purpose": "RTC pointer establishment",
+      "sha256": "fb7cc6d0b78786fed63d0ff7facbea3a8249d5c3c340c5d48e179f44582e6bf5"
+    },
+    {
+      "raw_start": 22402,
+      "raw_end_exclusive": 22410,
+      "purpose": "Guard process0d creation",
+      "sha256": "c035d5cbc013bf0bfca3cc8cd17471a3a98613bf911387ef2fc8ca14542bb248"
+    },
+    {
+      "raw_start": 21744,
+      "raw_end_exclusive": 21778,
+      "purpose": "Process table indexing and saved stack",
+      "sha256": "d692f9dda8c7dd74fe4192e311735d133183a333478a2461fa1ee299133ea1f7"
+    },
+    {
+      "raw_start": 22068,
+      "raw_end_exclusive": 22120,
+      "purpose": "Coroutine yield/register frame",
+      "sha256": "60ce91d908e4eca1e9a39e18978870002f8893e1a6d5ed875a6bdf035e843543"
+    },
+    {
+      "raw_start": 224120,
+      "raw_end_exclusive": 224234,
+      "purpose": "RTC guard and destructive callback",
+      "sha256": "f99f1194701ad9894e082023d3277bd6c8916a741782f432136a5ea3b2c84cef"
+    },
+    {
+      "raw_start": 224420,
+      "raw_end_exclusive": 224456,
+      "purpose": "Guard/clear literals; data, not executable instructions",
+      "sha256": "9c32d302885b4fc1fccfe289d8b22460b88edd134ebfb2561f61250edb417785"
+    },
+    {
+      "raw_start": 369904,
+      "raw_end_exclusive": 369924,
+      "purpose": "SGL slave command0x30 submission",
+      "sha256": "43cbe5b8a8de2d5c592fc58752a80692a1a70d22ce95f20c0a8ef867fe14ee3b"
+    },
+    {
+      "raw_start": 404374,
+      "raw_end_exclusive": 404400,
+      "purpose": "Slave command dispatch",
+      "sha256": "f03e018d963e7a08e35f8f8cfbfeea684e3651f996600039d8acd45afdce12a2"
+    },
+    {
+      "raw_start": 404536,
+      "raw_end_exclusive": 404580,
+      "purpose": "Generic slave callback wrapper",
+      "sha256": "c2500094568c21f44fa2ec5b5cf157a0fd29e99010d30d3e14c0477d4620280e"
+    },
+    {
+      "raw_start": 39934,
+      "raw_end_exclusive": 39976,
+      "purpose": "Synchronous zero-fill wrapper",
+      "sha256": "ef7343302d3b5f4b84bdddd4f26569ea38f783ad5b35a1d5774f8edab428706a"
+    },
+    {
+      "raw_start": 381740,
+      "raw_end_exclusive": 381850,
+      "purpose": "DMA mode configuration",
+      "sha256": "72ed7b79993cd10c2f48adac951e8f993ea1800b11cb3fe43d42f8ed8ff7bf2f"
+    },
+    {
+      "raw_start": 381900,
+      "raw_end_exclusive": 381914,
+      "purpose": "DMA completion wait",
+      "sha256": "c4dc4f2644abf2667242bb11c9f2c6c0af38a874f6cc2890039f83ebb0ab3509"
+    },
+    {
+      "raw_start": 383432,
+      "raw_end_exclusive": 383448,
+      "purpose": "SGL SMPC status pointer initialization",
+      "sha256": "84b816bc89e7eb7e9781f10c51d71147971927d13ae3841cbf9a2a0768d3182f"
+    },
+    {
+      "raw_start": 403644,
+      "raw_end_exclusive": 403704,
+      "purpose": "INTBACK status/RTC copy",
+      "sha256": "322327aaab18df24b2d624e3ba936a0a7f032e06675dfe246ca4e16f1c14fd6e"
+    },
+    {
+      "raw_start": 387528,
+      "raw_end_exclusive": 387538,
+      "purpose": "Default synchronization callback installation",
+      "sha256": "7dd01e26b5a84aae7a7e06fa3e77ada0ca67a2181cc1f118fa55a22535ac0a14"
+    },
+    {
+      "raw_start": 387568,
+      "raw_end_exclusive": 387572,
+      "purpose": "Default synchronization callback",
+      "sha256": "704184eb9e71f4e826447372d3600fc64337ca3cf22fbb65ef453c06676132b0"
+    },
+    {
+      "raw_start": 388568,
+      "raw_end_exclusive": 388580,
+      "purpose": "Master saved-PR origin",
+      "sha256": "776caf4713c53f661631dc9e2d747dfb6a4d5d7f2fddb11878f133a4e3e92035"
+    }
+  ],
+  "predicate_cases": [
+    {
+      "old_hex": "48",
+      "new_hex": "51",
+      "decision": "accept_next_decade"
+    },
+    {
+      "old_hex": "31",
+      "new_hex": "54",
+      "decision": "enqueue_wram_wipe"
+    },
+    {
+      "old_hex": "59",
+      "new_hex": "00",
+      "decision": "accept_next_decade"
+    },
+    {
+      "old_hex": "31",
+      "new_hex": "39",
+      "decision": "accept_same_decade"
+    },
+    {
+      "old_hex": "31",
+      "new_hex": "31",
+      "decision": "continue_waiting_for_change"
+    }
+  ],
+  "captures": [
+    {
+      "run": "run04",
+      "state_sha256": "98f99bb29ebe813dc53addf86b7dfa4c686a8ef6cdf7a93c5dc271b8293da49f",
+      "tcb_address": 101155080,
+      "tcb_hex": "00a00000060c4c0006036b78060c4800",
+      "tcb_status": 160,
+      "tcb_wait": 0,
+      "saved_sp": 101469184,
+      "rtc_pointer": 101048668,
+      "smpc_status_hex": "8000000020260b290704540000047f4200000000",
+      "current_rtc_seconds_hex": "54",
+      "default_callback_cell_hex": "0605e9f0",
+      "saved_frame_hex": {
+        "PR": "00000000",
+        "R14": "00000000",
+        "R13": "00000000",
+        "R12": "00000000",
+        "R11": "00000000",
+        "R10": "00000000",
+        "R9": "00000000",
+        "R8": "00000000"
+      },
+      "saved_guard_frame_identified": false,
+      "capture_wall_seconds": 25.2,
+      "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+      "image_sha256": {
+        "game.bin": "2c4d5af306dd7cc3e97474944531c2d7d2cd2473df8ad6185f70fe2ff8fe62b0",
+        "game.iso": "4843b8ee536faeb82ded905360d0ad45a9898982bc010ac625b5084ed45fff68"
+      }
+    },
+    {
+      "run": "run05",
+      "state_sha256": "78071a88b4f425811ec0c15ac98785567e30e18c4d348cad26677b688c0de2e9",
+      "tcb_address": 101155080,
+      "tcb_hex": "00800003060c4be006036b78060c4800",
+      "tcb_status": 128,
+      "tcb_wait": 3,
+      "saved_sp": 101469152,
+      "rtc_pointer": 101048668,
+      "smpc_status_hex": "8000000020260b290706510000047f4200000000",
+      "current_rtc_seconds_hex": "51",
+      "default_callback_cell_hex": "0605e9f0",
+      "saved_frame_hex": {
+        "PR": "06036b9a",
+        "R14": "0607651c",
+        "R13": "00000048",
+        "R12": "06005634",
+        "R11": "00000000",
+        "R10": "00000050",
+        "R9": "0605a4f0",
+        "R8": "0000000e"
+      },
+      "saved_guard_frame_identified": true,
+      "pending_decision_for_captured_seconds": "accept_next_decade",
+      "scope": "State at the suspended comparison, not a record of its later execution.",
+      "capture_wall_seconds": 50.318,
+      "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+      "image_sha256": {
+        "game.bin": "2c4d5af306dd7cc3e97474944531c2d7d2cd2473df8ad6185f70fe2ff8fe62b0",
+        "game.iso": "4843b8ee536faeb82ded905360d0ad45a9898982bc010ac625b5084ed45fff68"
+      }
+    },
+    {
+      "run": "run06",
+      "state_sha256": "ad420e18e58edafc492a783b01680e6f783b4e6a1659416cc49b57fe15251a6f",
+      "tcb_address": 101155080,
+      "tcb_hex": "000003f100000002000003f100000002",
+      "tcb_status": 0,
+      "tcb_wait": 1009,
+      "saved_sp": 2,
+      "rtc_pointer": 2,
+      "smpc_status_hex": "000003f100000002000003f100000002000003f1",
+      "current_rtc_seconds_hex": "03",
+      "default_callback_cell_hex": "00000000",
+      "saved_guard_frame_identified": false,
+      "scope": "State already corrupted; do not infer a valid RTC predicate from these bytes.",
+      "capture_wall_seconds": 100.104,
+      "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+      "image_sha256": {
+        "game.bin": "2c4d5af306dd7cc3e97474944531c2d7d2cd2473df8ad6185f70fe2ff8fe62b0",
+        "game.iso": "4843b8ee536faeb82ded905360d0ad45a9898982bc010ac625b5084ed45fff68"
+      }
+    },
+    {
+      "run": "run07",
+      "state_sha256": "326d1985cc76b452d4e303f0475d7b894841ff04549300bb82473cd00e55a959",
+      "tcb_address": 101155080,
+      "tcb_hex": "00800003060c4be006036b78060c4800",
+      "tcb_status": 128,
+      "tcb_wait": 3,
+      "saved_sp": 101469152,
+      "rtc_pointer": 101048668,
+      "smpc_status_hex": "8000000020260b290713540000047f4200000000",
+      "current_rtc_seconds_hex": "54",
+      "default_callback_cell_hex": "0605e9f0",
+      "saved_frame_hex": {
+        "PR": "06036b9a",
+        "R14": "0607651c",
+        "R13": "00000031",
+        "R12": "06005634",
+        "R11": "00000000",
+        "R10": "00000050",
+        "R9": "0605a4f0",
+        "R8": "0000000e"
+      },
+      "saved_guard_frame_identified": true,
+      "pending_decision_for_captured_seconds": "enqueue_wram_wipe",
+      "scope": "State at the suspended comparison, not a record of its later execution.",
+      "capture_wall_seconds": 70.582,
+      "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+      "image_sha256": {
+        "game.bin": "2c4d5af306dd7cc3e97474944531c2d7d2cd2473df8ad6185f70fe2ff8fe62b0",
+        "game.iso": "4843b8ee536faeb82ded905360d0ad45a9898982bc010ac625b5084ed45fff68"
+      }
+    }
+  ],
+  "limits": [
+    "No patch or emulator run was performed.",
+    "Run07 contains a suspended failing RTC predicate; continuation is not executed by this tool.",
+    "The exact first violating RTC transition in the separate run06 remains uncaptured.",
+    "Synchronous CD stalls are a source-supported cause candidate, not an isolated causal experiment."
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "R03 version1 was saved before native610/backup integration. Sources and newer text evidence are tracked here. Raw game/BIOS inputs and full binaries remain separate.",
+  "note": "R03 version1 predates native610/backup integration. The separate original-execution companion preserves exact images and states03\u201307; source and compact evidence are versioned in GitHub.",
   "archives": [
     {
       "filename": "TecmoWorldCup98_Auditoria_Archivos_R02_20261129.zip",
@@ -25,6 +25,22 @@
       "bytes": 88955,
       "sha256": "9bbf350dc0900bf3e97eca8d78af7e65157d7733dd82ae083fbd7079a43bafb2",
       "storage": "Separate private working checkpoint; not contained in public Git tree"
+    },
+    {
+      "filename": "TecmoWorldCup98_R03_EjecucionOriginal_20261129.zip",
+      "bytes": 23920361,
+      "sha256": "8f43140af4cc07108af4b9965d9a7e54e6cc12250612b93d096a3a7cce27df11",
+      "member_files": 56,
+      "verified": true,
+      "storage": "Separate private binary evidence companion; excludes repository source code, BIOS and SDK",
+      "source_commit": "13cf41229d4020004d1a1aae0caa8e4a36f3f0fd",
+      "captures": [
+        "run03",
+        "run04",
+        "run05",
+        "run06",
+        "run07"
+      ]
     }
   ]
 }

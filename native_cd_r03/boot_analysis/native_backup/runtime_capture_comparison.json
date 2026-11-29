@@ -1,0 +1,501 @@
+{
+  "schema": "twc98-cross-run-rtc-dma-observations-v1",
+  "scope": "Independent read-only inspection of three separately started captures using the same frozen image. No patch or additional emulator run performed.",
+  "payload_manifest_sha256": "df26d8bf7259b06ef7c0130912fd5bb4c627f5db2335aa7d5444935caccb0c7d",
+  "expected_kernel_sha256": "11369d053a94eba743f43aa912bfe45b0eb1e97b4baa5fc421c2c741e9b9127b",
+  "kernel_code_bytes": 9048,
+  "same_bin_across_all_captures": true,
+  "captures": [
+    {
+      "run": "run05",
+      "wall_seconds": 50.318,
+      "state_sha256": "78071a88b4f425811ec0c15ac98785567e30e18c4d348cad26677b688c0de2e9",
+      "state_hash_matches_run_metadata": true,
+      "state_path": "native_cd_r03/original_boot/evidence/run05/emulator_state/mcs/game.40b4009336f118a79f1dccae40bd568f.mca",
+      "bin_sha256": "2c4d5af306dd7cc3e97474944531c2d7d2cd2473df8ad6185f70fe2ff8fe62b0",
+      "image_unchanged_during_capture": true,
+      "runtime_kernel_sha256": "11369d053a94eba743f43aa912bfe45b0eb1e97b4baa5fc421c2c741e9b9127b",
+      "runtime_kernel_matches_frozen_manifest": true,
+      "master": {
+        "pc": "0x06001b1e",
+        "registers": {
+          "R0": "0x0000000c",
+          "R1": "0x00b717bc",
+          "R2": "0x25f80004",
+          "R3": "0x00000010",
+          "R4": "0x00005100",
+          "R5": "0x00000000",
+          "R6": "0x00000000",
+          "R7": "0x00000000",
+          "R8": "0x06003c60",
+          "R9": "0x00005100",
+          "R10": "0x00000000",
+          "R11": "0x25a2b000",
+          "R12": "0x00000000",
+          "R13": "0x00000000",
+          "R14": "0x00000000",
+          "R15": "0x060c7b20"
+        },
+        "sr": "0x00000000",
+        "gbr": "0x060ffc00",
+        "vbr": "0x06000000",
+        "mach": "0x00000000",
+        "macl": "0x00000078",
+        "pr": "0x06001ca6",
+        "dmaor": 9,
+        "dma_channels": [
+          {
+            "index": 0,
+            "sar": "0x0606519b",
+            "dar": "0x25a0a012",
+            "tcr": 0,
+            "chcr": "0x5203"
+          },
+          {
+            "index": 1,
+            "sar": "0x060ffde0",
+            "dar": "0x25f80120",
+            "tcr": 0,
+            "chcr": "0x5603"
+          }
+        ]
+      },
+      "slave": {
+        "pc": "0x06062bd0",
+        "registers": {
+          "R0": "0x0000000e",
+          "R1": "0xfffffe11",
+          "R2": "0x260ffc48",
+          "R3": "0x060e75bc",
+          "R4": "0x260f1ea8",
+          "R5": "0x060f1668",
+          "R6": "0x060e7574",
+          "R7": "0x25c00020",
+          "R8": "0x00000000",
+          "R9": "0x00000000",
+          "R10": "0x060cc894",
+          "R11": "0x060c8030",
+          "R12": "0x060cca98",
+          "R13": "0x00000000",
+          "R14": "0x00000000",
+          "R15": "0x060ff700"
+        },
+        "sr": "0x000003f1",
+        "gbr": "0x060ffc00",
+        "vbr": "0x06000400",
+        "mach": "0x00000000",
+        "macl": "0x00000000",
+        "pr": "0x06062bb0",
+        "dmaor": 0,
+        "dma_channels": [
+          {
+            "index": 0,
+            "sar": "0x00000000",
+            "dar": "0x00000000",
+            "tcr": 0,
+            "chcr": "0x0000"
+          },
+          {
+            "index": 1,
+            "sar": "0x00000000",
+            "dar": "0x00000000",
+            "tcr": 0,
+            "chcr": "0x0000"
+          }
+        ]
+      },
+      "master_callback_cell060fffc8": "0605e9f0",
+      "guard": {
+        "global_rtc_pointer": "0x0605e15c",
+        "tcb_address": "0x06078108",
+        "tcb_words": [
+          "0x00800003",
+          "0x060c4be0",
+          "0x06036b78",
+          "0x060c4800"
+        ],
+        "saved_frame_valid": true,
+        "saved_frame_address": "0x060c4be0",
+        "saved_frame_words": [
+          "0x06036b9a",
+          "0x0607651c",
+          "0x00000048",
+          "0x06005634",
+          "0x00000000",
+          "0x00000050",
+          "0x0605a4f0",
+          "0x0000000e",
+          "0x00000000"
+        ],
+        "rtc_pointed_bytes_hex": "20260b29070651",
+        "saved_seconds_bcd": "0x48",
+        "current_seconds_bcd": "0x51",
+        "expected_next_tens_bcd": "0x50",
+        "actual_current_tens_bcd": "0x50",
+        "source_predicate_evaluation": "accept_next_tens"
+      },
+      "kernel_report_valid": true,
+      "kernel_observation": {
+        "phase": 4,
+        "error": 0,
+        "trap_slot": "0x00000000",
+        "completed_reads": 7,
+        "attempted_reads": 8
+      },
+      "low16k_hwr_word_histogram": {
+        "0x00000000": 483,
+        "0x0600094a": 218,
+        "0x0600083c": 43,
+        "0x01000001": 40
+      },
+      "hwr_sha256": "f524b418b50f8927ca5086055d6ab432471f48c611742ff84ecfcea6c2a3e514",
+      "lwr_sha256": "3703125b57224dba653f53b92f8294253df5dc805ec212f19d522bcf2cf1c465",
+      "all_lwr_zero": false
+    },
+    {
+      "run": "run06",
+      "wall_seconds": 100.104,
+      "state_sha256": "ad420e18e58edafc492a783b01680e6f783b4e6a1659416cc49b57fe15251a6f",
+      "state_hash_matches_run_metadata": true,
+      "state_path": "native_cd_r03/original_boot/evidence/run06/emulator_state/mcs/game.40b4009336f118a79f1dccae40bd568f.mca",
+      "bin_sha256": "2c4d5af306dd7cc3e97474944531c2d7d2cd2473df8ad6185f70fe2ff8fe62b0",
+      "image_unchanged_during_capture": true,
+      "runtime_kernel_sha256": "0c5d6926b1ee542147ac05f88ce749b6510a1f3c05b18699be4ec8573ae6df45",
+      "runtime_kernel_matches_frozen_manifest": false,
+      "master": {
+        "pc": "0x00000183",
+        "registers": {
+          "R0": "0x0605e9f0",
+          "R1": "0x00000000",
+          "R2": "0x0605f0bc",
+          "R3": "0x95680000",
+          "R4": "0x00000800",
+          "R5": "0x00003ffc",
+          "R6": "0x00000000",
+          "R7": "0x0605d56c",
+          "R8": "0x060053e0",
+          "R9": "0x06003d68",
+          "R10": "0x06003d60",
+          "R11": "0x060764d6",
+          "R12": "0x060764d8",
+          "R13": "0x0607651b",
+          "R14": "0x06076518",
+          "R15": "0x03542e44"
+        },
+        "sr": "0x000001e1",
+        "gbr": "0x060ffc00",
+        "vbr": "0x06000000",
+        "mach": "0x0000b54a",
+        "macl": "0x95680000",
+        "pr": "0x0605edde",
+        "dmaor": 9,
+        "dma_channels": [
+          {
+            "index": 0,
+            "sar": "0x0029642c",
+            "dar": "0x25f00660",
+            "tcr": 0,
+            "chcr": "0x5a03"
+          },
+          {
+            "index": 1,
+            "sar": "0x060ffde0",
+            "dar": "0x25f80120",
+            "tcr": 0,
+            "chcr": "0x5603"
+          }
+        ]
+      },
+      "slave": {
+        "pc": "0x00000006",
+        "registers": {
+          "R0": "0x00000001",
+          "R1": "0xffffff80",
+          "R2": "0x0605d3cc",
+          "R3": "0xffffff80",
+          "R4": "0x06000000",
+          "R5": "0x06000000",
+          "R6": "0x00040000",
+          "R7": "0x00004a01",
+          "R8": "0x06066ae4",
+          "R9": "0x06063adc",
+          "R10": "0x060e7638",
+          "R11": "0x060cce98",
+          "R12": "0x00000046",
+          "R13": "0x00000000",
+          "R14": "0x0000025e",
+          "R15": "0x03606a34"
+        },
+        "sr": "0x000003f1",
+        "gbr": "0x060ffc00",
+        "vbr": "0x06000400",
+        "mach": "0xffffff97",
+        "macl": "0xd72845a7",
+        "pr": "0x06062c4e",
+        "dmaor": 9,
+        "dma_channels": [
+          {
+            "index": 0,
+            "sar": "0x06000000",
+            "dar": "0x06100000",
+            "tcr": 0,
+            "chcr": "0x4a03"
+          },
+          {
+            "index": 1,
+            "sar": "0x00000000",
+            "dar": "0x00000000",
+            "tcr": 0,
+            "chcr": "0x0000"
+          }
+        ]
+      },
+      "master_callback_cell060fffc8": "00000000",
+      "guard": {
+        "global_rtc_pointer": "0x00000002",
+        "tcb_address": "0x06078108",
+        "tcb_words": [
+          "0x000003f1",
+          "0x00000002",
+          "0x000003f1",
+          "0x00000002"
+        ],
+        "saved_frame_valid": false,
+        "saved_frame_address": "0x060c4be0",
+        "saved_frame_words": [
+          "0x00000000",
+          "0x00000000",
+          "0x00000000",
+          "0x00000000",
+          "0x00000000",
+          "0x00000000",
+          "0x00000000",
+          "0x00000000",
+          "0x00000000"
+        ],
+        "rtc_pointed_bytes_hex": null
+      },
+      "kernel_report_valid": false,
+      "kernel_observation": null,
+      "low16k_hwr_word_histogram": {
+        "0x000003f1": 2048,
+        "0x00000002": 1983,
+        "0x000003ef": 65
+      },
+      "hwr_sha256": "9646b7835d8fb1fa60b8bbbc91d64b918f3c233e320a312163ae5339b57cb51e",
+      "lwr_sha256": "30e14955ebf1352266dc2ff8067e68104607e750abb9d3b36582b8af909fcb58",
+      "all_lwr_zero": true
+    },
+    {
+      "run": "run07",
+      "wall_seconds": 70.582,
+      "state_sha256": "326d1985cc76b452d4e303f0475d7b894841ff04549300bb82473cd00e55a959",
+      "state_hash_matches_run_metadata": true,
+      "state_path": "native_cd_r03/original_boot/evidence/run07/emulator_state/mcs/game.40b4009336f118a79f1dccae40bd568f.mca",
+      "bin_sha256": "2c4d5af306dd7cc3e97474944531c2d7d2cd2473df8ad6185f70fe2ff8fe62b0",
+      "image_unchanged_during_capture": true,
+      "runtime_kernel_sha256": "11369d053a94eba743f43aa912bfe45b0eb1e97b4baa5fc421c2c741e9b9127b",
+      "runtime_kernel_matches_frozen_manifest": true,
+      "master": {
+        "pc": "0x06001b1e",
+        "registers": {
+          "R0": "0x0000000e",
+          "R1": "0x00b71719",
+          "R2": "0x25f80004",
+          "R3": "0x00000000",
+          "R4": "0x00005100",
+          "R5": "0x00000000",
+          "R6": "0x00000000",
+          "R7": "0x00000000",
+          "R8": "0x06003c60",
+          "R9": "0x00005100",
+          "R10": "0x00000000",
+          "R11": "0x06003460",
+          "R12": "0x00000000",
+          "R13": "0x00000000",
+          "R14": "0x00000000",
+          "R15": "0x060c7b2c"
+        },
+        "sr": "0x00000000",
+        "gbr": "0x060ffc00",
+        "vbr": "0x06000000",
+        "mach": "0x00000000",
+        "macl": "0x00000028",
+        "pr": "0x06001ca6",
+        "dmaor": 9,
+        "dma_channels": [
+          {
+            "index": 0,
+            "sar": "0x00274320",
+            "dar": "0x25c7b4c0",
+            "tcr": 0,
+            "chcr": "0x5e03"
+          },
+          {
+            "index": 1,
+            "sar": "0x060ffee4",
+            "dar": "0x25e3fee0",
+            "tcr": 0,
+            "chcr": "0x5603"
+          }
+        ]
+      },
+      "slave": {
+        "pc": "0x06062bd2",
+        "registers": {
+          "R0": "0x0000000e",
+          "R1": "0xfffffe11",
+          "R2": "0x260ffc48",
+          "R3": "0x060fff1b",
+          "R4": "0x260f1eb8",
+          "R5": "0x060f1668",
+          "R6": "0x060e7574",
+          "R7": "0x25c00020",
+          "R8": "0x00000000",
+          "R9": "0x00000000",
+          "R10": "0x060cc894",
+          "R11": "0x060c8030",
+          "R12": "0x060cca98",
+          "R13": "0x00000000",
+          "R14": "0x00000000",
+          "R15": "0x060ff700"
+        },
+        "sr": "0x000003f1",
+        "gbr": "0x060ffc00",
+        "vbr": "0x06000400",
+        "mach": "0x00000000",
+        "macl": "0x00000000",
+        "pr": "0x06062bb0",
+        "dmaor": 0,
+        "dma_channels": [
+          {
+            "index": 0,
+            "sar": "0x00000000",
+            "dar": "0x00000000",
+            "tcr": 0,
+            "chcr": "0x0000"
+          },
+          {
+            "index": 1,
+            "sar": "0x00000000",
+            "dar": "0x00000000",
+            "tcr": 0,
+            "chcr": "0x0000"
+          }
+        ]
+      },
+      "master_callback_cell060fffc8": "0605e9f0",
+      "guard": {
+        "global_rtc_pointer": "0x0605e15c",
+        "tcb_address": "0x06078108",
+        "tcb_words": [
+          "0x00800003",
+          "0x060c4be0",
+          "0x06036b78",
+          "0x060c4800"
+        ],
+        "saved_frame_valid": true,
+        "saved_frame_address": "0x060c4be0",
+        "saved_frame_words": [
+          "0x06036b9a",
+          "0x0607651c",
+          "0x00000031",
+          "0x06005634",
+          "0x00000000",
+          "0x00000050",
+          "0x0605a4f0",
+          "0x0000000e",
+          "0x00000000"
+        ],
+        "rtc_pointed_bytes_hex": "20260b29071354",
+        "saved_seconds_bcd": "0x31",
+        "current_seconds_bcd": "0x54",
+        "expected_next_tens_bcd": "0x40",
+        "actual_current_tens_bcd": "0x50",
+        "source_predicate_evaluation": "schedule_wipe_if_same_mismatch_at_resume"
+      },
+      "kernel_report_valid": true,
+      "kernel_observation": {
+        "phase": 4,
+        "error": 0,
+        "trap_slot": "0x00000000",
+        "completed_reads": 17,
+        "attempted_reads": 18
+      },
+      "low16k_hwr_word_histogram": {
+        "0x00000000": 462,
+        "0x0600094a": 218,
+        "0x0600083c": 43,
+        "0x00000100": 32
+      },
+      "hwr_sha256": "ede870c5b90397d37d7cb8c3e71ec6fed6d1ea4034e5de8a7e6466d98c19667b",
+      "lwr_sha256": "43a1646579e56e501fc30203079033b9a6f41718a8f166393ac8b1a2c7dbaf21",
+      "all_lwr_zero": false
+    }
+  ],
+  "source_provenance": {
+    "program": "epr20819.24",
+    "program_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+    "runtime_pc_equals_raw_offset_plus": "0x06000000",
+    "ranges": {
+      "rtc_guard": {
+        "raw_start": "0x36b78",
+        "raw_end_exclusive": "0x36bd4",
+        "sha256": "97e79a49742531b4c324d3965dd01cbe9ae9d6c6aabc41b387cb562ba049dde0"
+      },
+      "both_ram_wipe": {
+        "raw_start": "0x36bd4",
+        "raw_end_exclusive": "0x36bea",
+        "sha256": "ff19e4488240833fa1346b6bd2aaab52c0386ef263e42db27ba8d759166112fe"
+      },
+      "synchronous_zero_fill": {
+        "raw_start": "0x9bfe",
+        "raw_end_exclusive": "0x9c28",
+        "sha256": "ef7343302d3b5f4b84bdddd4f26569ea38f783ad5b35a1d5774f8edab428706a"
+      },
+      "dma_setup": {
+        "raw_start": "0x5d32c",
+        "raw_end_exclusive": "0x5d39a",
+        "sha256": "72ed7b79993cd10c2f48adac951e8f993ea1800b11cb3fe43d42f8ed8ff7bf2f"
+      },
+      "dma_wait": {
+        "raw_start": "0x5d3cc",
+        "raw_end_exclusive": "0x5d3da",
+        "sha256": "c4dc4f2644abf2667242bb11c9f2c6c0af38a874f6cc2890039f83ebb0ab3509"
+      },
+      "slave_generic_dispatch": {
+        "raw_start": "0x62c38",
+        "raw_end_exclusive": "0x62c64",
+        "sha256": "c2500094568c21f44fa2ec5b5cf157a0fd29e99010d30d3e14c0477d4620280e"
+      },
+      "master_sync_callback": {
+        "raw_start": "0x5edd8",
+        "raw_end_exclusive": "0x5ede4",
+        "sha256": "776caf4713c53f661631dc9e2d747dfb6a4d5d7f2fddb11878f133a4e3e92035"
+      },
+      "default_sync_callback": {
+        "raw_start": "0x5e9f0",
+        "raw_end_exclusive": "0x5e9f4",
+        "sha256": "704184eb9e71f4e826447372d3600fc64337ca3cf22fbb65ef453c06676132b0"
+      }
+    }
+  },
+  "observed_facts": [
+    "Run05 and run07 retain the exact 9048-byte resident kernel; run06 does not. These are separate captures, not checkpoints from one continuous process.",
+    "Run06 slave DMA0 ends at SAR06000000, DAR06100000, TCR0, CHCR4a03. The source address is fixed and the destination advanced across one MiB of high work RAM.",
+    "Original function06036bd4 clears one MiB at00200000, then one MiB at06000000 through synchronous zero-fill06009bfe, DMA setup0605d32c and wait0605d3cc. Source CHCR4a01 completes as4a03. This matches run06 slave registers and DMA state.",
+    "Run06 low16KiB highRAM consists of alternating saved-status-looking000003f1 and mostly00000002 values; both CPUs have PCs outside original code and stacks far below highRAM. The3f1 value matches slave SR. Exception stacking after the wipe is a consistent explanation, not the directly recorded first event.",
+    "Run05 RTC guard saved seconds0x48 and current0x51 satisfy the allowed next-tens transition. Run07 saved0x31 and current0x54 produce expected0x40 versus observed0x50, which selects the wipe-submission path if that mismatch remains when the saved coroutine resumes.",
+    "Both intact captures have RTC pointer0607651c\u21920605e15c, saved guard SP060c4be0 and resumePC06036b9a; master sync callbackcell060fffc8=0605e9f0, an original RTS/NOP leaf. Its later zero in run06 cannot by itself identify the initial cause."
+  ],
+  "inference_and_remaining_unknowns": [
+    "The source routine and completed DMA state strongly support execution of the original deliberate wipe, followed by cascading exceptions, rather than an unexplained collision confined to the new resident area.",
+    "Long synchronous CD loading delaying the cooperative RTC guard is the leading causal hypothesis. The static guard condition, saved run07 frame and run06 wipe are consistent, but these captures do not record the exact instruction at the first triggering resume or the full scheduling history.",
+    "No guard bypass, timing adaptation, allocator change or image patch has been applied. Preserve the frozen image and diagnose scheduling/clock policy before choosing a fix."
+  ],
+  "claims_excluded": [
+    "Audio playback (sound disabled during captures).",
+    "Completed gameplay or physical-console validation.",
+    "A repaired run06 failure."
+  ]
+}

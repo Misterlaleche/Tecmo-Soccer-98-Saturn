@@ -6,7 +6,7 @@ This is an in-progress native Sega Saturn port targeting CD loading and CD drive
 
 The independent graphics project has displayed the original logo and title through original SH-2 texture and palette importers. The original-engine launcher is a separate experiment; its current progress is established from captured machine state, not from that graphics screenshot.
 
-The later 100-second run06 corrupts the resident kernel and ends outside the expected game code. This is the current blocker; run05 remains the last confirmed valid state. Both the successful intermediate progress and the later failure are preserved in the evidence and current status.
+The later 100-second run06 wipes work RAM and ends outside the expected game code. A subsequent 70-second capture, run07, confirms 17 completed resource loads and intact resident code. Its original RTC guard has saved BCD seconds `31` while the current value is `54`, a pending failing continuity condition that schedules the original whole-RAM erase routine. Adapting that assumption to blocking CD loads is the next task; no correction has been claimed or tested. Both the successful intermediate progress and the later failure are preserved with a reproducible diagnosis.
 
 ## Reproducibility
 

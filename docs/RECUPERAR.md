@@ -125,3 +125,19 @@ python3 native_cd_r03/boot_analysis/native_backup/build_verify.py
 ```
 
 Las auditorías del archivo truncado y del ZIP auxiliar conservan sus entradas y resultados históricos; no es necesario repetirlas para construir con los cinco chips completos.
+
+## 8. Recuperar los estados exactos de esta investigación
+
+El complemento privado `TecmoWorldCup98_R03_EjecucionOriginal_20261129.zip` contiene los discos y estados posteriores que acompañan las fuentes publicadas. Su identidad está en `docs/checkpoints.json`; incluye dos BIN/CUE, kernels exactos y estados run03–run07. No contiene BIOS ni SDK.
+
+Para colocar sus rutas de `original_boot/` junto al código del checkout, extráelo dentro de `native_cd_r03/`. Conserva antes cualquier build propio que difiera. Para comprobar el último estado íntegro restaurado:
+
+```sh
+python3 native_cd_r03/tools/inspect_original.py \
+  native_cd_r03/original_boot/evidence/run07 \
+  --build-dir native_cd_r03/original_boot
+
+python3 native_cd_r03/boot_analysis/rtc_guard/diagnose.py
+```
+
+El primer comando comprueba la identidad del kernel, el disco y los parches observados; el segundo reconstruye la condición RTC desde la ROM verificada y los estados capturados. El fallo run06 se conserva para diagnóstico y no debe presentarse como una prueba aprobada. Las capturas se hicieron en arranques independientes de la misma imagen; no forman una única sesión reanudada.

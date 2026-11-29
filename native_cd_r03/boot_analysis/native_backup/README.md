@@ -201,14 +201,33 @@ Observed results at this component checkpoint:
   spans, synthetic score round-trip, big-endian mixed 16/32 access, rejection
   without mutation, selected reset isolation, canonical-clock timestamps,
   wrapping elapsed subtraction, max/min, and the BIOS accumulation predicate.
-- No actual SH2 or Saturn execution of this new component has been performed
-  in this directory. The integration build and captured machine state determine
-  whether the original game passes the next dependency in practice.
+- Those host/build checks did not establish SH2 execution. The subsequent
+  captured emulator verification below supplies that separate evidence.
 
 `verification.json` records exact source/header/object hashes and compile
 arguments. The source/header were frozen before integration handoff. The
 parent's existing original_boot and earlier original-entry probe are unchanged
 by this directory.
+
+## Subsequent captured execution: run05
+
+`runtime_run05_verification.json` independently checks the actual 50-second
+original_boot capture. Its 15 checks pass. The 512-byte private score block is
+no longer empty: all 512 bytes match the original game's packing of 21 captured
+seven-byte records from `0609914a`, followed by the original checksum. Both
+computed and stored checksums are `832a3d1e`. The statistics record contains
+ID `1a01` followed by 30 zero bytes, and the backup error field is zero.
+
+The captured resident code hash also matches the frozen payload manifest.
+The report records the state hash, code and score hashes, memory addresses,
+checksum algorithm, native table-read verification, and SMPC command results.
+It does not include ROM data or score-table bytes.
+
+This establishes that the original startup score validation/default path ran
+through the native adapter in the emulator. It does not establish gameplay,
+physical-console compatibility, persistent saves, or audible sound. Sound was
+disabled in that run; sound observations concern only control acknowledgements.
+The later run06 failed after this checkpoint and requires separate diagnosis.
 
 ## Authorship and redistribution
 

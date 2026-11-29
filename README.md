@@ -2,9 +2,9 @@
 
 Port en desarrollo de **Tecmo World Cup '98 de Sega ST-V a Sega Saturn**, con carga desde CD y dispositivos que presentan una unidad de CD, como MODE. El trabajo se basa en ejecutar el programa SH-2 original y adaptar sus dependencias del cartucho y del hardware arcade.
 
-**Estado: arranque original en progreso; todavía no hay un partido jugable.** La última ejecución consolidada, `original_boot/run05`, ha superado reset, entrada y respaldo, y ha cargado los recursos del logo y del título desde las llamadas del motor original. La captura termina con otra lectura de audio en curso, sin error registrado. Las pruebas actuales son en Mednafen con BIOS retail y sin cartucho de expansión. La prueba en Saturn/MODE físico está pendiente.
+**Estado: arranque original en progreso; todavía no hay un partido jugable.** El último estado íntegro, `original_boot/run07`, alcanza 70 segundos, supera reset, entrada y respaldo y completa 17 cargas de recursos, incluidos logo, título y texturas de estadio, desde las llamadas del motor original. Las pruebas actuales son en Mednafen con BIOS retail y sin cartucho de expansión. La prueba en Saturn/MODE físico está pendiente.
 
-La prueba posterior de 100 segundos, `run06`, detecta **corrupción del kernel residente**. Es el bloqueo actual: el último estado válido es la captura de 50 segundos. Ambos resultados y la investigación pendiente se conservan en [ESTADO.md](docs/ESTADO.md).
+La captura de 100 segundos, `run06`, detecta **borrado de RAM**. Se ha localizado la ruta original y una condición de la guarda de reloj ya pendiente en el estado de 70 segundos. La siguiente adaptación debe atender la continuidad del reloj durante las esperas de CD. Las pruebas y el diagnóstico reproducible están en [ESTADO.md](docs/ESTADO.md).
 
 [English overview](docs/README_EN.md) · [Reconstruir el entorno](docs/RECUPERAR.md) · [Estado y siguiente paso](docs/ESTADO.md) · [Arquitectura](docs/ARQUITECTURA.md)
 
@@ -20,6 +20,7 @@ La prueba posterior de 100 segundos, `run06`, detecta **corrupción del kernel r
 | Entrada nativa | Nueve ticks de `0x610`, seis muestras de mando y tres esperas por SMPC ocupado, sin errores | `native_cd_r03/original_boot/evidence/run03/` |
 | Respaldo | Adaptador acotado `0x63c/0x644/0x674`, con 991 comprobaciones de host y ejecución original posterior | `native_cd_r03/boot_analysis/native_backup/`, `original_boot/run04` |
 | Carga original | Siete lecturas completas, incluidas `TECMO.DAT` y `TITLE_W.BIN`; carga posterior en curso | `native_cd_r03/original_boot/evidence/run05/` |
+| Estadio y diagnóstico | 17 cargas a los 70 s; kernel intacto; salto de reloj pendiente que explica la ruta de borrado posterior | `original_boot/evidence/run07/`, `boot_analysis/rtc_guard/` |
 
 Cada informe distingue análisis estático, pruebas de host, compilación y ejecución real del binario SH-2. La pantalla de título del proyecto gráfico es una prueba de carga y dibujo; el recorrido del motor original se registra por separado.
 
