@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "scope": "Independent comparison of completed fresh execution with separately verified resumed diagnostic branches; no new execution or memory writes.",
+  "conclusion": "Fresh continuous run15 reproduces the unresponsive team-selection end state and unchanged native sample counter after eight real SDL events. Resuming an autosave is not required for the observed native sampling starvation. This does not by itself validate any proposed reordering fix.",
+  "checks": [
+    {
+      "name": "fresh capture explicitly has no resume source",
+      "passed": true
+    },
+    {
+      "name": "fresh emulator exit and input image preservation verified",
+      "passed": true
+    },
+    {
+      "name": "all8 real scheduled events completed and released",
+      "passed": true
+    },
+    {
+      "name": "actual event log and schedule match the fresh receipt",
+      "passed": true
+    },
+    {
+      "name": "fresh and resumed snapshots retain identical initialized resident code",
+      "passed": true
+    },
+    {
+      "name": "fresh final successful sample counter equals stalled baseline3681",
+      "passed": true
+    },
+    {
+      "name": "fresh native sampler last observed SMPC busy",
+      "passed": true
+    },
+    {
+      "name": "fresh original team selector remains waiting with team0",
+      "passed": true
+    },
+    {
+      "name": "fresh continuation matches the ordinary SMPC VBlank wait state",
+      "passed": true
+    }
+  ],
+  "all_observation_checks_passed": true,
+  "fresh": {
+    "capture": "run15",
+    "state_sha256": "6b9352a182d4d20a27babf90b997f048326369b07c754ac237fd87049abc3264",
+    "receipt_sha256": "c5789c51453ceda9e783dad479919f99e4ac7541c62ddf3e1f35e8e4ebb7a4a0",
+    "frame": {
+      "raw_p1": 65535,
+      "raw_p2": 65535,
+      "samples": 3681,
+      "busy": 5949,
+      "connected": 3,
+      "unsupported": 0,
+      "last_sf": 17,
+      "last_sr": 207,
+      "frames": 9630,
+      "clock": 9657,
+      "last_error": 0,
+      "commits": 3
+    },
+    "event_summary": {
+      "present": true,
+      "sha256": "7cd08a1de537d823da78afa37eded968d6e5f11427eac77040361c37bf008600",
+      "events": [
+        {
+          "type": "key_event",
+          "index": 0,
+          "scheduled_ms": 105000,
+          "monotonic_ms": 50581842,
+          "elapsed_ms": 105000,
+          "scancode": 95,
+          "down": 1,
+          "push_result": 1
+        },
+        {
+          "type": "key_event",
+          "index": 1,
+          "scheduled_ms": 105300,
+          "monotonic_ms": 50582142,
+          "elapsed_ms": 105300,
+          "scancode": 95,
+          "down": 0,
+          "push_result": 1
+        },
+        {
+          "type": "key_event",
+          "index": 2,
+          "scheduled_ms": 145000,
+          "monotonic_ms": 50621842,
+          "elapsed_ms": 145000,
+          "scancode": 40,
+          "down": 1,
+          "push_result": 1
+        },
+        {
+          "type": "key_event",
+          "index": 3,
+          "scheduled_ms": 145300,
+          "monotonic_ms": 50622142,
+          "elapsed_ms": 145300,
+          "scancode": 40,
+          "down": 0,
+          "push_result": 1
+        },
+        {
+          "type": "key_event",
+          "index": 4,
+          "scheduled_ms": 170000,
+          "monotonic_ms": 50646842,
+          "elapsed_ms": 170000,
+          "scancode": 7,
+          "down": 1,
+          "push_result": 1
+        },
+        {
+          "type": "key_event",
+          "index": 5,
+          "scheduled_ms": 170800,
+          "monotonic_ms": 50647642,
+          "elapsed_ms": 170800,
+          "scancode": 7,
+          "down": 0,
+          "push_result": 1
+        },
+        {
+          "type": "key_event",
+          "index": 6,
+          "scheduled_ms": 175000,
+          "monotonic_ms": 50651842,
+          "elapsed_ms": 175000,
+          "scancode": 89,
+          "down": 1,
+          "push_result": 1
+        },
+        {
+          "type": "key_event",
+          "index": 7,
+          "scheduled_ms": 175800,
+          "monotonic_ms": 50652642,
+          "elapsed_ms": 175800,
+          "scancode": 89,
+          "down": 0,
+          "push_result": 1
+        }
+      ],
+      "held_scancodes_at_log_end": [],
+      "script_complete": true,
+      "injector_error": false
+    },
+    "source_autosave_sha256": null,
+    "team_selector_tcb_address": 101154904,
+    "team_selector_tcb_words": [
+      8388609,
+      101480360,
+      100697574,
+      101479424
+    ],
+    "team_selector_saved_pr": 100998072,
+    "p1_team": 0,
+    "smpc": {
+      "SF": {
+        "raw_hex": "01",
+        "serialized_little_endian_unsigned": 1
+      },
+      "SR": {
+        "raw_hex": "6f",
+        "serialized_little_endian_unsigned": 111
+      },
+      "IREG": {
+        "raw_hex": "80f8f000000000"
+      },
+      "OREG": {
+        "raw_hex": "8020260b2910234200047f420000000000000000000000000000000000000010"
+      },
+      "ExecutingCommand": {
+        "raw_hex": "10000000",
+        "serialized_little_endian_unsigned": 16
+      },
+      "PendingCommand": {
+        "raw_hex": "ffffffff",
+        "serialized_little_endian_unsigned": 4294967295
+      },
+      "SubPhase": {
+        "raw_hex": "1d000000",
+        "serialized_little_endian_unsigned": 29
+      },
+      "DirectModeEn": {
+        "raw_hex": "0000",
+        "serialized_little_endian_unsigned": 0
+      },
+      "IOBusState": {
+        "raw_hex": "7c7c",
+        "serialized_little_endian_unsigned": 31868
+      },
+      "&DataOut[0][0]": {
+        "raw_hex": "00600060",
+        "serialized_little_endian_unsigned": 1610637312
+      },
+      "&DataDir[0][0]": {
+        "raw_hex": "00000000",
+        "serialized_little_endian_unsigned": 0
+      },
+      "vb": {
+        "raw_hex": "01",
+        "serialized_little_endian_unsigned": 1
+      },
+      "vsync": {
+        "raw_hex": "00",
+        "serialized_little_endian_unsigned": 0
+      },
+      "PendingVB": {
+        "raw_hex": "00",
+        "serialized_little_endian_unsigned": 0
+      },
+      "IR0WA": {
+        "raw_hex": "00",
+        "serialized_little_endian_unsigned": 0
+      },
+      "IR0WX": {
+        "raw_hex": "00",
+        "serialized_little_endian_unsigned": 0
+      },
+      "JRS.NextContBit": {
+        "raw_hex": "00",
+        "serialized_little_endian_unsigned": 0
+      }
+    }
+  },
+  "resumed_baseline": {
+    "capture": "run14_video",
+    "state_sha256": "3d4e38bed9c8e07693418da37f607bb10b0c438f778e85277be9e111bf00218f",
+    "frame": {
+      "raw_p1": 65535,
+      "raw_p2": 65535,
+      "samples": 3681,
+      "busy": 6016,
+      "connected": 3,
+      "unsupported": 0,
+      "last_sf": 17,
+      "last_sr": 207,
+      "frames": 9697,
+      "clock": 9723,
+      "last_error": 0,
+      "commits": 3
+    }
+  },
+  "resumed_branches": [
+    {
+      "frames": 71,
+      "samples": 0,
+      "busy": 71,
+      "from": "run14_video",
+      "to": "run14_right",
+      "receipt_declares_this_resume_source": true,
+      "all_added_frames_reported_busy": true
+    },
+    {
+      "frames": 117,
+      "samples": 0,
+      "busy": 117,
+      "from": "run14_video",
+      "to": "run14_right_delayed",
+      "receipt_declares_this_resume_source": true,
+      "all_added_frames_reported_busy": true
+    },
+    {
+      "frames": 171,
+      "samples": 0,
+      "busy": 171,
+      "from": "run14_video",
+      "to": "run14_right_held_diagnostic",
+      "receipt_declares_this_resume_source": true,
+      "all_added_frames_reported_busy": true
+    }
+  ],
+  "layered_held_evidence": "runtime_run14_input_path.json retains physical7fcf/nativeffff/shadowff/SGLneutral/game0 and deliberately incomplete held-script status.",
+  "source_interpretation": {
+    "official_mednafen": "../rtc_guard/mednafen_reference/smpc.cpp",
+    "source_version": "1.32.1",
+    "subphase29": "JR_WAIT(!vb), after the initial Continue acknowledgement; not proof of a stuck acknowledgement",
+    "native_gate": "twc_pad_hw_sample returns busy immediately when SF & 1; twc_pad_poll then retains the previous raw sample",
+    "source_order": "Original VBlank calls 5dd14 at 5e772 before service610 at 5e780. Local_toolchain owns the command-issuance and reordering audit, including the alternate 5e74c branch; no new patch was applied."
+  },
+  "provenance": {
+    "inspector_sha256": "230e986dba037e04e603c74d84b83dc9b72524c6b8bacc5fd9d89733ee7fcb02",
+    "fresh_path_report_sha256": "892598b0c2e7be55e020b3a24fd53dbac55e504e34b8ec9c28be41af4ba8a535",
+    "resumed_path_report_sha256": "b44c02ea2645156e5f5609359f17164835d3c8c47ca5545a6a5d9e78f01474d6"
+  },
+  "limits": [
+    "No claim that all SMPC execution is stuck; frame-boundary subphase29 is normal for this pending INTBACK.",
+    "Completed SDL events alone do not certify application consumption; the original waiting task and native sampler state are reported separately.",
+    "The data identifies the failing input boundary; safe command ownership and alternative control-flow paths must be reviewed before changing call order.",
+    "No image or game state was modified for this comparison."
+  ]
+}

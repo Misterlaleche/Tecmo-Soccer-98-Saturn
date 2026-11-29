@@ -1,0 +1,44 @@
+{
+  "bios": {
+    "filename": "epr-20091.ic8",
+    "region": "Japan",
+    "raw_sha256": "ac778ec04aaa4df296d30743536da3de31281f8ae5c94d7be433dcc84e25d85b",
+    "cpu_order": "adjacent bytes swapped in each16-bit word",
+    "ranges": {
+      "bios688_zero_begin": {
+        "raw_start": 14462,
+        "raw_end_exclusive": 14476,
+        "cpu_sha256": "dd25bad2f53a6d227c2caf418694f36172ae0e6ecec1d447d1d2d75a7dba8f64"
+      },
+      "bios688_player_begin": {
+        "raw_start": 14620,
+        "raw_end_exclusive": 14636,
+        "cpu_sha256": "74f3d0564453af4401c0fce64cc81df9e6cb1ad93a88d72c2bb490a6b5f7350c"
+      },
+      "bios688_dispatch_tail": {
+        "raw_start": 14758,
+        "raw_end_exclusive": 14804,
+        "cpu_sha256": "0f7ce2c9b9e793566221e4b4d0cf2718bbb298fee56ee40f37d77918a9cf1be9"
+      },
+      "bios648_dirty": {
+        "raw_start": 198032,
+        "raw_end_exclusive": 198040,
+        "cpu_sha256": "0ce2ae966ef4cdcd685459f8e2f3fa0d23c8743c5f0a96428c3cc8c08f89783f"
+      },
+      "bios640_clock": {
+        "raw_start": 14148,
+        "raw_end_exclusive": 14168,
+        "cpu_sha256": "e384df8bfc1320787a6ff027c36bfe856fc2ac38c4189b0fea651d94e7334eee"
+      }
+    }
+  },
+  "game": {
+    "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+    "runtime_bias": "0x06000000",
+    "begin_call_span_sha256": "8a3804962f31d50eaf5730180568c280d372f09c615fcb73617609df60240552",
+    "observed_call_pc": "0x0600589c",
+    "observed_return_pc": "0x060058a0",
+    "next_player1_selector": "0x10"
+  },
+  "reference_adapter_sha256": "41d18bfb78ddc9df46896c70d8c335742a55866078b567b84ef73739e53ba2ab"
+}

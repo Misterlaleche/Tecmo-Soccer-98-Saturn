@@ -1,0 +1,74 @@
+{
+  "host_command": [
+    "cc",
+    "-std=c99",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-DTWC_TIMING_BEGIN_HOST_TEST",
+    "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_backup/timing_begin",
+    "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_backup",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_backup/timing_begin/twc_timing_begin.c",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_backup/timing_begin/test_timing_begin.c",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_backup/twc_native_backup.c",
+    "-o",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/rtc_guard/resident_savings_build/test_timing_begin"
+  ],
+  "host": {
+    "passed": true,
+    "assertions": 156,
+    "supported_cases": 15,
+    "unsupported_cases": 9,
+    "invalid_slot_cases": 6
+  },
+  "compile_command": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+    "-m2",
+    "-mb",
+    "-Os",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-common",
+    "-fno-pic",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-c",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_backup/timing_begin/twc_timing_begin.c",
+    "-o",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/rtc_guard/resident_savings_build/timing_begin.o"
+  ],
+  "sh2_sections": [
+    {
+      "name": ".text",
+      "bytes": 0,
+      "flags": 6,
+      "type": 1
+    },
+    {
+      "name": ".data",
+      "bytes": 0,
+      "flags": 3,
+      "type": 1
+    },
+    {
+      "name": ".bss",
+      "bytes": 0,
+      "flags": 3,
+      "type": 8
+    },
+    {
+      "name": ".text.twc_timing_begin",
+      "bytes": 92,
+      "flags": 6,
+      "type": 1
+    }
+  ],
+  "source_sha256": "4c10e6e78f9d13b3bba294b0f9ee1c9764c3aecd735ad14e16242bfd74f412d8",
+  "object_sha256": "065e643dfe9db332e377fac90687d56f7147ddb8b59ca824b174e382969c8a68"
+}

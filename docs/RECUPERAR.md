@@ -69,12 +69,14 @@ La configuración actual añade la adaptación comprobada de la observación RTC
 ```sh
 python3 native_cd_r03/original_boot/build_original.py \
   --retail-handoff --game-adapters --native-input --native-backup \
-  --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase --start-edge-latch
+  --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase --start-edge-latch --timing-begin
 ```
 
-`--rtc-io-rebase` activa automáticamente el informe compacto y exige el perfil completo de respaldo nativo. Sin latch usa v3/208; `--start-edge-latch` exige RTC y activa v4/208, conservando los flancos pendientes en el campo R1 hasta una parada terminal. La configuración sin RTC corresponde al diagnóstico histórico del borrado. Los stubs actuales se enlazan por nombre y solo permanecen los necesarios; los manifiestos anteriores con tabla indexada siguen siendo legibles.
+`--rtc-io-rebase` activa automáticamente el informe compacto y exige el perfil completo de respaldo nativo. Sin latch usa v3/208; `--start-edge-latch` exige entrada nativa y activa v4/208, conservando los flancos pendientes en el campo R1 hasta una parada terminal. El perfil actual combina ambas opciones. La configuración histórica sin RTC corresponde al diagnóstico del borrado. Los stubs actuales se enlazan por nombre y solo permanecen los necesarios; los manifiestos anteriores con tabla indexada siguen siendo legibles.
 
 Comprueba en [ESTADO.md](ESTADO.md) cuál es el último resultado realmente capturado con esos argumentos. La presencia de una opción o de código compilable no demuestra por sí sola que el motor haya ejecutado ese camino.
+
+`--timing-begin` exige respaldo nativo y enlaza las marcas `0x688/0x00/0x10/0x11`. Usa el reloj y el error existentes mediante alias comprobados; los demás comandos conservan una parada registrada. El perfil actual llega a selección de equipos. El lector de mandos durante esa selección está en diagnóstico, como se detalla en `ESTADO.md`.
 
 El build compila el kernel residente y la transición, prepara el programa parcheado, crea la imagen y ejecuta la verificación del disco. Las salidas están en `native_cd_r03/original_boot/`: `game.bin`, `game.cue`, `build_report.json`, `payload_manifest.json` y `disc_verification.json`. `JO_SDK_DIR` permite indicar otra ubicación del mismo SDK para este build; algunos scripts históricos de auditoría esperan la ruta canónica.
 
@@ -120,7 +122,7 @@ python3 native_cd_r03/original_boot/run_state_extended.py \
 
 La inyección de botones y sus límites se documentan en `native_cd_r03/boot_analysis/input_injection/README.md`. Los vídeos cortos pueden crecer mucho por el formato de grabación del emulador; usa preferentemente estados sin vídeo para las esperas largas y conserva cada fallo de captura como tal.
 
-Para reproducir el inicio P1 aceptado de `run13`, compila el inyector SDL y ejecuta el perfil con START desde un arranque nuevo:
+Para reproducir el inicio P1 y la parada histórica de `run13`, usa las fuentes del commit `80534fbbb92c8c1d2995f4a40968ec44b363c098` o su complemento binario START. Ese perfil tiene START y RTC, pero no `--timing-begin`. Compila el inyector SDL y ejecútalo desde un arranque nuevo:
 
 ```sh
 python3 native_cd_r03/boot_analysis/input_injection/build_verify.py
@@ -136,7 +138,19 @@ python3 native_cd_r03/boot_analysis/input_injection/verify_start_acceptance.py \
   --expect-slot 0x06000688 --output local_runs/start_fresh/start_acceptance.json
 ```
 
-La parada `0x688` de este checkpoint es el servicio de tiempo pendiente tras un inicio correcto. El verificador de progreso activo debe rechazar esa fase terminal; el verificador de aceptación comprueba la transacción y comunica la dependencia siguiente por separado. Un build posterior con `0x688` adaptado tendrá otro resultado esperado y debe usar sus propias pruebas.
+La parada `0x688` del checkpoint histórico `run13` es el servicio de tiempo pendiente tras un inicio correcto. El verificador de progreso activo debe rechazar esa fase terminal; el verificador de aceptación comprueba la transacción y comunica la dependencia siguiente por separado. Un build posterior con `0x688` adaptado tendrá otro resultado esperado y debe usar sus propias pruebas.
+
+Con el perfil actual de marcas de tiempo, usa el mismo horario `coin_start_fresh180.events` en un directorio nuevo y comprueba la ejecución activa y las marcas observadas:
+
+```sh
+python3 native_cd_r03/tools/verify_rtc_progress.py \
+  local_runs/timing_fresh --build-dir native_cd_r03/original_boot
+python3 native_cd_r03/boot_analysis/native_backup/timing_begin/inspect_capture.py \
+  local_runs/timing_fresh --build-dir native_cd_r03/original_boot \
+  --require-begins 0 16 --output local_runs/timing_fresh/timing_verification.json
+```
+
+El horario `coin_start_controls_fresh180.events` añade derecha y A en el mismo arranque para reproducir la observación negativa de `run15`. `right_hold_diagnostic.events` termina su captura antes de la liberación programada: se utiliza solo para observar el mando mantenido y debe producir validación de entrada incompleta. No se presenta como una secuencia completa de botones.
 
 El capturador de vídeo escribe ahora el MOV temporal en `/tmp` (configurable con `--movie-dir`), conserva el recibo del estado antes de convertir y registra cualquier fallo de conversión. El límite de duración sigue siendo breve; el MP4 no acredita por sí solo la continuidad ni la recepción del mando.
 

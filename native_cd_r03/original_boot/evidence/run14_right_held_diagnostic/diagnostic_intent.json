@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "classification": "Intentional partial-input diagnostic, not a complete accepted input capture",
+  "reason": "Inspect the real pad/sample/SGL state while P1 right is held. Capture ends before the planned release; no release or script completion is claimed.",
+  "scheduled_press_ms": 1000,
+  "scheduled_release_ms": 6000,
+  "capture_seconds": 3,
+  "state_source": "run14_video",
+  "emulated_memory_modified_by_tools": false,
+  "expected_input_validation": false,
+  "observed_input_validation": false,
+  "emulator_exit": 0,
+  "resume_verified": true,
+  "inputs_unchanged": true
+}

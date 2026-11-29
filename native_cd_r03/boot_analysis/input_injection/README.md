@@ -165,6 +165,94 @@ After-input state SHA256:
 The JSON contains exact state, receipt, script and event-log provenance. These
 results do not demonstrate audible sound, visual gameplay or real hardware.
 
+## Accepted START and original team selection
+
+The later frozen START-retention image accepted the real scheduled START in
+run13: one awarded credit became one player1 start and zero remaining credits.
+The original selected-player word became1, then execution stopped at the
+previously unsupported688 service. `runtime_run13_start_acceptance.json`
+records 18 integrity checks and eight explicit transaction/boundary checks.
+
+Run14 implements the source-derived688 begin subset and passes the same START
+transaction with no terminal trap at capture. Its separate report
+`runtime_run14_start_acceptance.json` passes 18 integrity checks and seven
+transaction expectations. It records one coin, one award, one accepted P1
+start, zero credits and original selected-player mask1. The sibling timing
+component's report records global and P1 timestamps7710, canonical clock9654,
+68 completed reads and a live resident matching the frozen build.
+
+The read-only verifier accepts a restored run directory and the matching
+frozen build. It prefers the run's local event log and schedule, verifies their
+receipt hashes, and checks the historical injector binary when supplied or
+locally available. If that binary is absent, the report explicitly limits its
+identity evidence to the historical receipt. Use `--injector` to require an
+exact binary recheck. A newer build must not be used to verify an older state.
+
+`team_selection_audit.json` anchors the original confirmation logic to the
+actual run14 task2 frame: entry `060085e6`, wait return `06051bb8`, input helper
+`060518b8`. The helper consumes P1 pressed word `06077f6c` with mask `0e00`;
+the independently audited A bit `0400` is included. A nonzero result returns0
+and ends the original wait. Right navigation consumes the repeat word
+`06077f74` with mask `8000`. Baseline cursor column1,row0 selects team index0;
+one consumed right step would select index1. Source signatures and matching
+live code excerpts are recorded rather than inferred from the screen labels.
+
+## Held-input diagnostic: sampler remains busy
+
+The subsequent resumed right tests did not change team0. This is not explained
+as an input mapping failure: the captured native sampler accepted no new
+samples. From the common `run14_video` baseline, the early, delayed and held
+right captures added respectively71,117 and171 native frames; each added the
+same number of busy results and zero successful samples. The sample counter
+remained3681, with lastSF=`11`, lastSR=`cf`.
+
+The intentional held diagnostic stopped before its scheduled release. Its
+MCA SHA256 is
+`718135c7111a6374cf0f79d7d1add69163c0984d1cb6527884e098ba802713aa`.
+It preserves `input_injection.validated=false` and `script_complete=false`.
+The captured layers are:
+
+| Layer | Held diagnostic observation |
+| --- | --- |
+| SDL queue | Right keydown7 submitted; release remains scheduled after capture. |
+| Emulated physical pad | P1 serialized buttons change from `ffcf` to `7fcf`; P2 stays `ffcf`. |
+| Native direct sampler | Raw P1 remains `ffff`; no successful sample in171 additional frames. |
+| Logical ports / JAMMA shadow | All logical ports0; shadow bytes all`ff`. |
+| Original SGL digital records | ID02; current/pressed/released words remain`ffff`. |
+| Original game snapshot | Held, pressed, released and repeat words remain0. |
+
+SMPC is captured executing command10 with SF1 and subphase29. The exact official
+Mednafen1.32.1 source maps that subphase to waiting for VBlank to end, after the
+initial Continue acknowledgement. All these captures have vb1, PendingVB0,
+IR0WA0 and next-continuation-bit0, consistent with that normal wait. An identical
+subphase at frame boundaries is not evidence of a stuck acknowledgement.
+The original command-issue ordering still needs review before a safe timing
+change; these observations do not justify removing the busy guard.
+
+`inspect_input_path.py` reproduces the layered snapshot inspection, including
+explicitly incomplete captures. `runtime_run14_input_path.json` compares each
+right capture with its verified common source state and confirms all four
+resident code blocks match. It is a diagnostic report, not a successful-input
+receipt, and performs no emulator operation or memory write.
+
+### Continuous execution comparison: run15
+
+The fresh continuous run15 submitted all eight scheduled events before its
+first autosave, including right and A after the coin/START sequence. It has no
+resume source. Its original task2 is still entry `060085e6`, suspended at
+`06051bb8`, with P1 team0. The native sample counter remains3681, while frames
+reach9630 and busy results5949. The kernel is unchanged, and the final
+SMPC continuation matches the same ordinary VBlank wait.
+
+`fresh_resume_sampling_comparison.json` records nine passing observation
+checks, anchored to actual MCA SHA256
+`6b9352a182d4d20a27babf90b997f048326369b07c754ac237fd87049abc3264`.
+`runtime_run15_input_path.json` records the individual layers and exact events.
+This establishes that resuming an autosave is not required to reproduce the
+unresponsive menu and native sampling starvation. It does not establish that a
+proposed call-order change is safe or effective; no such patch was applied in
+this evidence set.
+
 ## Primary-source provenance
 
 - [Official1.32.1 release source](https://mednafen.github.io/releases/files/mednafen-1.32.1.tar.xz),

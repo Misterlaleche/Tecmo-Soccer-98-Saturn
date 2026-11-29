@@ -304,6 +304,7 @@ def main():
     ap.add_argument("--rtc-io-rebase", action="store_true")
     ap.add_argument("--compact-diagnostics", action="store_true")
     ap.add_argument("--start-edge-latch", action="store_true")
+    ap.add_argument("--timing-begin", action="store_true")
     args = ap.parse_args()
     epr = args.epr.read_bytes()
     symbols = elf_symbols(HERE / "build/kernel.elf")
@@ -316,6 +317,17 @@ def main():
         raise ValueError("RTC I/O rebase flag does not match the linked kernel helper")
     if ("_twc_start_edges_latch" in symbols) != args.start_edge_latch:
         raise ValueError("START edge flag does not match the linked kernel producer")
+    if ("_twc_timing_begin" in symbols) != args.timing_begin:
+        raise ValueError("Timing-begin flag does not match the linked service")
+    if args.timing_begin:
+        if not args.native_input or "_twc_native_backup_state" not in symbols:
+            raise ValueError("Timing-begin requires native input and backup state")
+        if symbols["_twc_timing_clock"]["address"] != symbols["_twc_native_frame_state"]["address"] + 36:
+            raise ValueError("Timing-begin clock alias differs from the canonical counter")
+        if symbols["_twc_timing_backup_error"]["address"] != symbols["_twc_native_backup_state"]["address"] + 548:
+            raise ValueError("Timing-begin error alias differs from the backup state")
+        if "_twc_trap_688" not in symbols:
+            raise ValueError("Timing-begin must retain its unsupported-command trap")
     if args.start_edge_latch and not (args.native_input and args.compact_diagnostics):
         raise ValueError("START edge retention requires native input and compact diagnostics")
     program, patches = prepare(epr, symbols, args.game_adapters, args.native_input,
@@ -392,6 +404,11 @@ def main():
         "rtc_guard_trace_extra_patches": 1 if args.rtc_guard_trace else 0,
         "rtc_io_rebase_enabled": args.rtc_io_rebase,
         "start_edge_latch_enabled": args.start_edge_latch,
+        "timing_begin_enabled": args.timing_begin,
+        "timing_begin_supported_commands": [0x00, 0x10, 0x11] if args.timing_begin else [],
+        "timing_begin_slot_address": 0x06003d88 if args.timing_begin else None,
+        "timing_begin_clock_alias": "_twc_timing_clock" if args.timing_begin else None,
+        "timing_begin_backup_error_alias": "_twc_timing_backup_error" if args.timing_begin else None,
         "start_edge_extra_patches": 1 if args.start_edge_latch else 0,
         "pending_start_report_offset": 68 if args.start_edge_latch else None,
         "compact_diagnostics": args.compact_diagnostics,

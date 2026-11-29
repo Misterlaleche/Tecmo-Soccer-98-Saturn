@@ -1,0 +1,47 @@
+[
+  {
+    "command": [
+      "cc",
+      "-std=c99",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/timing_build/common",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_input",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/asset_tools/stv_services",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/timing_build/input/twc_native_input.c",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/timing_build/common/twc_be.c",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_input/test_native_input.c",
+      "-o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/rtc_guard/resident_savings_build/test_native_input"
+    ],
+    "output": "{\"status\":\"passed\",\"checks\":362,\"state_bytes\":88,\"cpu_execution\":false}",
+    "passed": true
+  },
+  {
+    "command": [
+      "cc",
+      "-std=c99",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/timing_build/common",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_input",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/asset_tools/stv_services",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/timing_build/input/twc_native_input.c",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/timing_build/input/twc_stv_bridge.c",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/timing_build/common/twc_be.c",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input/twc_stv_clock.c",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input/twc_pad.c",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/asset_tools/stv_services/test_bridge.c",
+      "-o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/rtc_guard/resident_savings_build/test_bridge"
+    ],
+    "output": "bridge: 128 assertions passed (pad/shadow/credit/start/clock/errors)",
+    "passed": true
+  }
+]

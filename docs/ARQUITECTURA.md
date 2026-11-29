@@ -41,11 +41,15 @@ Dos adaptadores cargan `ACCT_TBL` y `CAPA_TBL` desde los fragmentos intactos del
 
 La tarea original de continuidad del reloj es cooperativa. El lector síncrono mantiene bloqueado su proceso mientras las interrupciones actualizan el RTC; el adaptador comprueba la identidad de esa continuación y el predicado original antes de leer y solo permite actualizar el R13 guardado tras completar lectura y FNV. Revalida identidad y antiguo R13 a la salida. La guarda original y su decisión permanecen; el perfil de diagnóstico redirige únicamente su envío destructivo a una trampa.
 
-El perfil RTC con START termina en `0x06003ce8` (24 bytes libres). Reduce instrumentación opcional y usa un registro de archivo con informe v4/208, conservando checksums. El campo de R0 sirve de contador RTC y el de R1 de latch START hasta que una trampa los reemplaza por registros reales. ACCT tiene una ruta CD independiente aún sin envolver; la primera CAPA ocurre antes de que la guarda haya tomado su muestra inicial.
+El perfil RTC con START y marcas de tiempo termina en `0x06003cd8` (40 bytes libres). Reduce instrumentación opcional y usa un registro de archivo con informe v4/208, conservando checksums. El campo de R0 sirve de contador RTC y el de R1 de latch START hasta que una trampa los reemplaza por registros reales. Compartir la espera SMPC y un lector big-endian conserva los contratos originales y recupera 108 bytes; no introduce un nuevo estado. ACCT tiene una ruta CD independiente aún sin envolver; la primera CAPA ocurre antes de que la guarda haya tomado su muestra inicial.
 
 SGL calcula flancos cada VBlank y el juego copia esos flancos después de que vuelva su planificador. Una espera CD podía consumir el flanco de START. El productor añadido tras `0x610` retiene los bits frescos P1/P2 de la entrada nativa; el consumidor al final de la captura original sustituye únicamente la máscara `0x08000800` del paquete de flancos. El consumo conserva SR y se ejecuta con interrupciones enmascaradas. La sustitución evita una segunda entrega por la copia SGL retrasada. `run13` demuestra un inicio aceptado y el descuento exacto del crédito.
 
 Para recuperar espacio se enlaza cada stub de servicio desconocido en su propia sección. El perfil completo conserva `0x630` (traza RTC) y `0x688` (siguiente dependencia de tiempo); cada destino de salto se comprueba sobre el binario enlazado. El preparador sigue admitiendo manifiestos antiguos con la tabla indexada.
+
+`--timing-begin` vincula el slot `0x688` al subconjunto `0x00/0x10/0x11`, que escribe las marcas de sesión/P1/P2 en `0x06003f40/3f30/3f34`. Los alias enlazados señalan al reloj canónico (`frame+36`) y al error existente del respaldo (`backup+548`); no reservan memoria adicional. Un slot inválido o cualquier comando no cubierto acaba en el stub `0x688`, conservando el selector y el retorno originales. La acumulación posterior de estadísticas sigue pendiente.
+
+En TEAM SELECT las continuaciones revelan que el contador de muestras físicas deja de avanzar mientras crece el de SMPC ocupado. El botón sí alcanza el periférico emulado en una captura mantenida. La investigación actual debe resolver ese límite del protocolo antes de atribuirlo a la traducción de botones o extender la retención de flancos.
 
 ## Evidencia
 

@@ -1,0 +1,504 @@
+{
+  "schema": 1,
+  "scope": "Bounded original TEAM SELECT navigation and confirmation source, anchored to actual run14 coroutine state. This report performs no controller injection or memory writes.",
+  "source": {
+    "file": "intake_r02/recovered/epr20819.24",
+    "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+    "runtime_mapping": "runtime PC = raw EPR offset + 0x06000000"
+  },
+  "capture": {
+    "run": "run14",
+    "actual_mca_sha256": "f497dedba854cb17119463e62c9e77b0a667c2b6263cdf6f04dd7f53e4c27875",
+    "task1": {
+      "index": 1,
+      "address": 101154888,
+      "packed_status_count": 8388609,
+      "saved_sp": 101481360,
+      "entry": 100685690,
+      "stack_low": 101480448,
+      "saved_pr_r14_to_r8": [
+        100697488,
+        100685364,
+        100685176,
+        101282120,
+        100685190,
+        101003984,
+        100919134,
+        100704528
+      ]
+    },
+    "task2": {
+      "index": 2,
+      "address": 101154904,
+      "packed_status_count": 8388609,
+      "saved_sp": 101480360,
+      "entry": 100697574,
+      "stack_low": 101479424,
+      "saved_pr_r14_to_r8": [
+        100998072,
+        101147986,
+        100900696,
+        0,
+        4294967295,
+        0,
+        100685364,
+        243
+      ]
+    },
+    "selected_players": 1,
+    "p1_team_word": {
+      "address": 101147986,
+      "value": 0
+    },
+    "p2_team_word": {
+      "address": 101147988,
+      "value": 1
+    },
+    "cursor": {
+      "address": 101480392,
+      "derivation": "Task2 is suspended inside yield; its saved frame is PR plus R14..R8, 32bytes. The first two bytes at restoredSP are the live column and row consumed by518b8.",
+      "column": 1,
+      "row": 0
+    },
+    "grid": {
+      "address": 101145404,
+      "columns": 6,
+      "rows": 3,
+      "bytes": [
+        255,
+        0,
+        1,
+        2,
+        3,
+        255,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "source_matches": true,
+      "unavailable_entry": 255
+    },
+    "pressed_p1": 0,
+    "repeat_p1": 0
+  },
+  "selection_chain": {
+    "task_entry": 100697574,
+    "captured_wait_return": 100998072,
+    "input_helper_call": 100998096,
+    "input_helper": 100997304,
+    "player_argument_r4": 0,
+    "selected_team_store": 100997644,
+    "selected_team_word_p1": 101147986
+  },
+  "confirmation": {
+    "game_pressed_base": 101154668,
+    "player_stride": 2,
+    "load_instruction": 100997650,
+    "mask_literal": 100997868,
+    "mask": 3584,
+    "mask_source_value": 3584,
+    "nonzero_result": "effect05 then R0=0 at06051a2a; caller storesR0 inR11 at06051bd4 and exits wait at06051bfa",
+    "zero_result": "R0=-1 at06051a2c; continues the original wait",
+    "native_A_bit": 1024,
+    "host_A_scancode": 89,
+    "host_A_key": "keypad1",
+    "native_A_is_in_confirm_mask": true,
+    "independent_review": "prior_art independently traced the same actual task2->518b8->51a12 sequence and nativeA0400 serialization."
+  },
+  "right_navigation": {
+    "game_repeat_base": 101154676,
+    "player_stride": 2,
+    "right_mask": 32768,
+    "host_scancode": 7,
+    "host_key": "D",
+    "effect": "sets signed column delta+1 at051916; adds it to cursor column at051930..051934; resolves row*6+column in grid and writes P1team at051a0c",
+    "baseline_column": 1,
+    "baseline_row": 0,
+    "baseline_team": 0,
+    "single_right_target_column": 2,
+    "single_right_target_team": 1
+  },
+  "excerpts": [
+    {
+      "name": "task_wait_and_selection_call",
+      "raw_start": 334772,
+      "raw_end_exclusive": 334806,
+      "runtime_start": 100998068,
+      "sha256": "b4b4020356f11f5eda7fb917b5b47e00ad35f9f9a81a5cea8675c35b8817fd56",
+      "original_hex": "490be401e500bf486483600e20088b006ba360be88ff8b04e61065f3be72e4006b03",
+      "instructions": [
+        {
+          "file_offset": 334772,
+          "pc": 100998068,
+          "opcode": "490b",
+          "assembly": "JSR     R9"
+        },
+        {
+          "file_offset": 334774,
+          "pc": 100998070,
+          "opcode": "e401",
+          "assembly": "MOV     #$01,R4"
+        },
+        {
+          "file_offset": 334776,
+          "pc": 100998072,
+          "opcode": "e500",
+          "assembly": "MOV     #$00,R5"
+        },
+        {
+          "file_offset": 334778,
+          "pc": 100998074,
+          "opcode": "bf48",
+          "assembly": "BSR     $06051A4E"
+        },
+        {
+          "file_offset": 334780,
+          "pc": 100998076,
+          "opcode": "6483",
+          "assembly": "MOV     R8,R4"
+        },
+        {
+          "file_offset": 334782,
+          "pc": 100998078,
+          "opcode": "600e",
+          "assembly": "EXTS.B  R0,R0"
+        },
+        {
+          "file_offset": 334784,
+          "pc": 100998080,
+          "opcode": "2008",
+          "assembly": "TST     R0,R0"
+        },
+        {
+          "file_offset": 334786,
+          "pc": 100998082,
+          "opcode": "8b00",
+          "assembly": "BF      $06051BC6"
+        },
+        {
+          "file_offset": 334788,
+          "pc": 100998084,
+          "opcode": "6ba3",
+          "assembly": "MOV     R10,R11"
+        },
+        {
+          "file_offset": 334790,
+          "pc": 100998086,
+          "opcode": "60be",
+          "assembly": "EXTS.B  R11,R0"
+        },
+        {
+          "file_offset": 334792,
+          "pc": 100998088,
+          "opcode": "88ff",
+          "assembly": "CMP/EQ  #$FF,R0"
+        },
+        {
+          "file_offset": 334794,
+          "pc": 100998090,
+          "opcode": "8b04",
+          "assembly": "BF      $06051BD6"
+        },
+        {
+          "file_offset": 334796,
+          "pc": 100998092,
+          "opcode": "e610",
+          "assembly": "MOV     #$10,R6"
+        },
+        {
+          "file_offset": 334798,
+          "pc": 100998094,
+          "opcode": "65f3",
+          "assembly": "MOV     R15,R5"
+        },
+        {
+          "file_offset": 334800,
+          "pc": 100998096,
+          "opcode": "be72",
+          "assembly": "BSR     $060518B8"
+        },
+        {
+          "file_offset": 334802,
+          "pc": 100998098,
+          "opcode": "e400",
+          "assembly": "MOV     #$00,R4"
+        },
+        {
+          "file_offset": 334804,
+          "pc": 100998100,
+          "opcode": "6b03",
+          "assembly": "MOV     R0,R11"
+        }
+      ],
+      "live_matches_original": true
+    },
+    {
+      "name": "right_repeat_to_positive_column_step",
+      "raw_start": 334092,
+      "raw_end_exclusive": 334104,
+      "runtime_start": 100997388,
+      "sha256": "35f395efca513ad06482bea16fafe7ab6c967eb315c41db98db054306b795ada",
+      "original_hex": "d32d622d223942158b006c53",
+      "instructions": [
+        {
+          "file_offset": 334092,
+          "pc": 100997388,
+          "opcode": "d32d",
+          "assembly": "MOV.L   @($00B4,PC),R3 [060519C4]",
+          "literal_address": 100997572,
+          "literal_file_offset": 334276,
+          "literal_size": 4,
+          "literal_value": 32768
+        },
+        {
+          "file_offset": 334094,
+          "pc": 100997390,
+          "opcode": "622d",
+          "assembly": "EXTU.W  R2,R2"
+        },
+        {
+          "file_offset": 334096,
+          "pc": 100997392,
+          "opcode": "2239",
+          "assembly": "AND     R3,R2"
+        },
+        {
+          "file_offset": 334098,
+          "pc": 100997394,
+          "opcode": "4215",
+          "assembly": "CMP/PL  R2"
+        },
+        {
+          "file_offset": 334100,
+          "pc": 100997396,
+          "opcode": "8b00",
+          "assembly": "BF      $06051918"
+        },
+        {
+          "file_offset": 334102,
+          "pc": 100997398,
+          "opcode": "6c53",
+          "assembly": "MOV     R5,R12"
+        }
+      ],
+      "live_matches_original": true
+    },
+    {
+      "name": "cursor_coordinate_update",
+      "raw_start": 334128,
+      "raw_end_exclusive": 334140,
+      "runtime_start": 100997424,
+      "sha256": "7c8d0bae306e888046be909bce026a1ba645e1bd2455b82272525db92ff43768",
+      "original_hex": "62e032cc2e2084e130bc80e1",
+      "instructions": [
+        {
+          "file_offset": 334128,
+          "pc": 100997424,
+          "opcode": "62e0",
+          "assembly": "MOV.B   @R14,R2"
+        },
+        {
+          "file_offset": 334130,
+          "pc": 100997426,
+          "opcode": "32cc",
+          "assembly": "ADD     R12,R2"
+        },
+        {
+          "file_offset": 334132,
+          "pc": 100997428,
+          "opcode": "2e20",
+          "assembly": "MOV.B   R2,@R14"
+        },
+        {
+          "file_offset": 334134,
+          "pc": 100997430,
+          "opcode": "84e1",
+          "assembly": "MOV.B   @($01,R14),R0"
+        },
+        {
+          "file_offset": 334136,
+          "pc": 100997432,
+          "opcode": "30bc",
+          "assembly": "ADD     R11,R0"
+        },
+        {
+          "file_offset": 334138,
+          "pc": 100997434,
+          "opcode": "80e1",
+          "assembly": "MOV.B   R0,@($01,R14)"
+        }
+      ],
+      "live_matches_original": true
+    },
+    {
+      "name": "selected_team_store_and_button_confirm",
+      "raw_start": 334348,
+      "raw_end_exclusive": 334382,
+      "runtime_start": 100997644,
+      "sha256": "62194e44716782e4e5477d0fa114b35cafee720c1cbbca9aec733fd63be2bab2",
+      "original_hex": "2231d03a926c039d633d232943158b07d137e700e67fe501410be405a001e000e0ff",
+      "instructions": [
+        {
+          "file_offset": 334348,
+          "pc": 100997644,
+          "opcode": "2231",
+          "assembly": "MOV.W   R3,@R2"
+        },
+        {
+          "file_offset": 334350,
+          "pc": 100997646,
+          "opcode": "d03a",
+          "assembly": "MOV.L   @($00E8,PC),R0 [06051AF8]",
+          "literal_address": 100997880,
+          "literal_file_offset": 334584,
+          "literal_size": 4,
+          "literal_value": 101154668
+        },
+        {
+          "file_offset": 334352,
+          "pc": 100997648,
+          "opcode": "926c",
+          "assembly": "MOV.W   @($00D8,PC),R2 [06051AEC]",
+          "literal_address": 100997868,
+          "literal_file_offset": 334572,
+          "literal_size": 2,
+          "literal_value": 3584
+        },
+        {
+          "file_offset": 334354,
+          "pc": 100997650,
+          "opcode": "039d",
+          "assembly": "MOV.W   @(R0,R9),R3"
+        },
+        {
+          "file_offset": 334356,
+          "pc": 100997652,
+          "opcode": "633d",
+          "assembly": "EXTU.W  R3,R3"
+        },
+        {
+          "file_offset": 334358,
+          "pc": 100997654,
+          "opcode": "2329",
+          "assembly": "AND     R2,R3"
+        },
+        {
+          "file_offset": 334360,
+          "pc": 100997656,
+          "opcode": "4315",
+          "assembly": "CMP/PL  R3"
+        },
+        {
+          "file_offset": 334362,
+          "pc": 100997658,
+          "opcode": "8b07",
+          "assembly": "BF      $06051A2C"
+        },
+        {
+          "file_offset": 334364,
+          "pc": 100997660,
+          "opcode": "d137",
+          "assembly": "MOV.L   @($00DC,PC),R1 [06051AFC]",
+          "literal_address": 100997884,
+          "literal_file_offset": 334588,
+          "literal_size": 4,
+          "literal_value": 100681936
+        },
+        {
+          "file_offset": 334366,
+          "pc": 100997662,
+          "opcode": "e700",
+          "assembly": "MOV     #$00,R7"
+        },
+        {
+          "file_offset": 334368,
+          "pc": 100997664,
+          "opcode": "e67f",
+          "assembly": "MOV     #$7F,R6"
+        },
+        {
+          "file_offset": 334370,
+          "pc": 100997666,
+          "opcode": "e501",
+          "assembly": "MOV     #$01,R5"
+        },
+        {
+          "file_offset": 334372,
+          "pc": 100997668,
+          "opcode": "410b",
+          "assembly": "JSR     R1"
+        },
+        {
+          "file_offset": 334374,
+          "pc": 100997670,
+          "opcode": "e405",
+          "assembly": "MOV     #$05,R4"
+        },
+        {
+          "file_offset": 334376,
+          "pc": 100997672,
+          "opcode": "a001",
+          "assembly": "BRA     $06051A2E"
+        },
+        {
+          "file_offset": 334378,
+          "pc": 100997674,
+          "opcode": "e000",
+          "assembly": "MOV     #$00,R0"
+        },
+        {
+          "file_offset": 334380,
+          "pc": 100997676,
+          "opcode": "e0ff",
+          "assembly": "MOV     #$FF,R0"
+        }
+      ],
+      "live_matches_original": true
+    },
+    {
+      "name": "confirmation_result_ends_wait",
+      "raw_start": 334838,
+      "raw_end_exclusive": 334844,
+      "runtime_start": 100998134,
+      "sha256": "9eec547e46be890bb7d8c5b4cfd83da50d6a7dad1bf18f3746726549a777e0f5",
+      "original_hex": "60be20088bdb",
+      "instructions": [
+        {
+          "file_offset": 334838,
+          "pc": 100998134,
+          "opcode": "60be",
+          "assembly": "EXTS.B  R11,R0"
+        },
+        {
+          "file_offset": 334840,
+          "pc": 100998136,
+          "opcode": "2008",
+          "assembly": "TST     R0,R0"
+        },
+        {
+          "file_offset": 334842,
+          "pc": 100998138,
+          "opcode": "8bdb",
+          "assembly": "BF      $06051BB4"
+        }
+      ],
+      "live_matches_original": true
+    }
+  ],
+  "limits": [
+    "Source proves which input is accepted; an SDL event accepted into the queue alone does not prove the game consumed it.",
+    "Root observed TEAM SELECT/BRA in a real video of this state. This source report does not independently render that video.",
+    "The earlier100\u2013400ms right press was near autosave restoration and remains inconclusive; it is not evidence of a mapping defect.",
+    "The0e00 mask is reported exactly. Only A0400 mapping is asserted here; other bits are not relabeled without their own mapping audit.",
+    "No team confirmation, completed match or additional service support is claimed by this static report."
+  ]
+}

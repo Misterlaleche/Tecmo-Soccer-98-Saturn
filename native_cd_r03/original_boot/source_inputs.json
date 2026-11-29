@@ -49,7 +49,9 @@
     {
       "source": "native_cd_r03/boot_analysis/retail_handoff/twc_retail_handoff.c",
       "target": "handoff/twc_retail_handoff.c",
-      "sha256": "f0d88cbd34852c5f3bf15711c5e5193f99f3fecfa380b7da7460268488a98f08"
+      "sha256": "54b84f6d0a710dc55bddd8615b42d0faa5a86decd5ffa9d2577818fbcc500523",
+      "upstream_sha256": "f0d88cbd34852c5f3bf15711c5e5193f99f3fecfa380b7da7460268488a98f08",
+      "adaptation": "Share identical finite SMPC SF wait; timeout and return semantics unchanged."
     },
     {
       "source": "native_cd_r03/boot_analysis/retail_handoff/twc_retail_handoff.h",
@@ -59,7 +61,9 @@
     {
       "source": "native_cd_r03/boot_analysis/game_adapters/twc_game_adapters.c",
       "target": "adapters/twc_game_adapters.c",
-      "sha256": "2585800384603e25e325666ef049129ce605139cdfd57944b1b27103833a1205"
+      "sha256": "36927c5a241acfd43f2a44b2d879c8a841a9fb2e0c587010e555628dd1f7e8e7",
+      "upstream_sha256": "2585800384603e25e325666ef049129ce605139cdfd57944b1b27103833a1205",
+      "adaptation": "Share identical finite SMPC SF wait; timeout and return semantics unchanged."
     },
     {
       "source": "native_cd_r03/boot_analysis/game_adapters/twc_game_adapters.h",
@@ -114,7 +118,9 @@
     {
       "source": "native_cd_r03/asset_tools/stv_services/twc_stv_bridge.c",
       "target": "input/twc_stv_bridge.c",
-      "sha256": "c6e1257f905c4e438f9c13532d9b2c6c65b70c5ad742cf9ac2865d0cba3005ee"
+      "sha256": "300bdae392911eaa907a87d198033a2d577b06e0d5b79ca63564cc8ef21fe4c8",
+      "upstream_sha256": "c6e1257f905c4e438f9c13532d9b2c6c65b70c5ad742cf9ac2865d0cba3005ee",
+      "adaptation": "Share explicit big-endian getter using four volatile byte loads; no alignment or state-layout change."
     },
     {
       "source": "native_cd_r03/asset_tools/stv_services/twc_stv_bridge.h",
@@ -129,7 +135,9 @@
     {
       "source": "native_cd_r03/boot_analysis/native_input/twc_native_input.c",
       "target": "input/twc_native_input.c",
-      "sha256": "2d82b02436c5847c83b9a6e94d012b0928c9d2a8cebe94de4db06389cfbdef1c"
+      "sha256": "225a8e6e57116625ac8b3f0a1ef92d528340ae45b51c621626d79256eedc3f35",
+      "upstream_sha256": "2d82b02436c5847c83b9a6e94d012b0928c9d2a8cebe94de4db06389cfbdef1c",
+      "adaptation": "Share explicit big-endian getter using four volatile byte loads; no alignment or state-layout change."
     },
     {
       "source": "native_cd_r03/boot_analysis/native_input/twc_native_input.h",
@@ -205,6 +213,50 @@
       "source": "native_cd_r03/boot_analysis/input_injection/edge_retention/source_provenance.json",
       "target": "start_edges/source_provenance.json",
       "sha256": "a8272c05e18d742f22cc14a98035cb0c369d526d7a5f101baca6cd047b3f36e1"
+    },
+    {
+      "source": "native_cd_r03/original_boot/prototypes/timing_build/common/twc_smpc.c",
+      "target": "common/twc_smpc.c",
+      "sha256": "52972cb8b82961dd274e09f4750c4c140c6667bfd70989d7ff67790f1e5346ef",
+      "origin": "Authored shared helper; extracted unchanged behavior from the recorded component sources."
+    },
+    {
+      "source": "native_cd_r03/original_boot/prototypes/timing_build/common/twc_smpc.h",
+      "target": "common/twc_smpc.h",
+      "sha256": "504e24e264542ae46df01a7d56490d4f174c3626e49f096c0275a1ce63c6033e",
+      "origin": "Authored shared helper; extracted unchanged behavior from the recorded component sources."
+    },
+    {
+      "source": "native_cd_r03/original_boot/prototypes/timing_build/common/twc_be.c",
+      "target": "common/twc_be.c",
+      "sha256": "3f0eba2342d90334b5991b7c2f926ea669fa47ad2c523bba40deaa3e8c2bd242",
+      "origin": "Authored shared helper; extracted unchanged behavior from the recorded component sources."
+    },
+    {
+      "source": "native_cd_r03/original_boot/prototypes/timing_build/common/twc_be.h",
+      "target": "common/twc_be.h",
+      "sha256": "2bbb267f939c77eda6f841cf4d1af5bf0350eb82cd883c0d53329bdb3ee3f3d1",
+      "origin": "Authored shared helper; extracted unchanged behavior from the recorded component sources."
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/native_backup/timing_begin/twc_timing_begin.c",
+      "target": "timing_begin/twc_timing_begin.c",
+      "sha256": "4c10e6e78f9d13b3bba294b0f9ee1c9764c3aecd735ad14e16242bfd74f412d8"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/native_backup/timing_begin/twc_timing_begin.h",
+      "target": "timing_begin/twc_timing_begin.h",
+      "sha256": "fec19553b28a891fe1f7b6db6aca1117740b50e77c46de7799efe87a12d8e028"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/native_backup/timing_begin/verification.json",
+      "target": "timing_begin/verification.json",
+      "sha256": "fe94e2e2e24792e43aa9bcd672d3769d2e859cbdcc619c74f9e6d4a7604f98b3"
+    },
+    {
+      "source": "native_cd_r03/boot_analysis/native_backup/timing_begin/source_provenance.json",
+      "target": "timing_begin/source_provenance.json",
+      "sha256": "44726d255b24b541b1cc55549082adf23853024505ee9634762d79a5262d1a9b"
     }
   ]
 }

@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "status": "passed independent component review; final kernel link reviewed separately",
+  "scope": "Source, emitted SH2, target-layout assertions and existing host cases. No game execution.",
+  "component_text_bytes": 92,
+  "component_bss_bytes": 0,
+  "host_rerun": {
+    "passed": true,
+    "assertions": 156,
+    "supported_cases": 15,
+    "unsupported_cases": 9,
+    "invalid_slot_cases": 6
+  },
+  "commands": {
+    "host": [
+      "cc",
+      "-std=c99",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-DTWC_TIMING_BEGIN_HOST_TEST",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_backup/timing_begin",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_backup",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_backup/timing_begin/twc_timing_begin.c",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_backup/timing_begin/test_timing_begin.c",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_backup/twc_native_backup.c",
+      "-o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/rtc_guard/resident_savings_build/test_timing_begin"
+    ],
+    "target_compile": [
+      "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+      "-m2",
+      "-mb",
+      "-Os",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-common",
+      "-fno-pic",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-c",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_backup/timing_begin/twc_timing_begin.c",
+      "-o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/rtc_guard/resident_savings_build/timing_begin.o"
+    ]
+  },
+  "target_layout_compile": "verify_timing_offsets.c compiled successfully for -m2 -mb: clock_counter offset36/frame48B, last_error offset548/backup552B.",
+  "alias_contract": {
+    "clock": "_twc_native_frame_state+36",
+    "error": "_twc_native_backup_state+548",
+    "window": "06003d00"
+  },
+  "supported": {
+    "00": "Snapshot canonicalclock once to aligned L06003f40",
+    "10": "Snapshot canonicalclock once to aligned L06003f30",
+    "11": "Snapshot canonicalclock once to aligned L06003f34"
+  },
+  "state_contract": [
+    "Read slot byte06003d50; valid slot0 clears current backup.last_error, invalid slot sets63c1 and traps.",
+    "Successful timestamp store is followed by byte06003d53=1. No new clock, counter or storage.",
+    "Unsupported selector after valid slot traps with last_error0; no timestamp/dirty mutation. This is a bounded implementation, not successful emulation of other688 commands."
+  ],
+  "abi": [
+    "Emitted function does not modify R4,PR,SP,GBR or R8-R14. R1-R3 and T are ordinary scratch.",
+    "Both unsupported-selector and invalid-slot paths use an indirect JMP/NOP to existing trap688, retaining original commandR4 and original callerPR.",
+    "Success performs one volatile aligned canonicalclock read and one volatile aligned timestamp write. No interrupt masking added; original688 also does not mask. A VBlank between these operations does not create a torn32-bit clock value.",
+    "The 4-byte destination is wholly within the private300-byte window; none of the three accepted command values can index another location."
+  ],
+  "limits": [
+    "Original returnR0/T is not a consumed result at the audited callers.",
+    "Physical statistics/elapsed-time finish commands01/20/21 remain unsupported and terminate at the existing diagnostic."
+  ],
+  "source_sha256": {
+    "native_cd_r03/boot_analysis/native_backup/timing_begin/twc_timing_begin.c": "4c10e6e78f9d13b3bba294b0f9ee1c9764c3aecd735ad14e16242bfd74f412d8",
+    "native_cd_r03/boot_analysis/native_backup/timing_begin/twc_timing_begin.h": "fec19553b28a891fe1f7b6db6aca1117740b50e77c46de7799efe87a12d8e028",
+    "native_cd_r03/boot_analysis/native_backup/timing_begin/test_timing_begin.c": "2825c30aad4d26f5f34bee671fb1790b6dc1a2e5f58643f2ba16e879917033d5",
+    "native_cd_r03/boot_analysis/rtc_guard/verify_timing_offsets.c": "813bb381a8e4ea97c0a1888fbbf03c9ce10338716ca2d53e1374e89f9e8a1ecc"
+  },
+  "object_sha256": "065e643dfe9db332e377fac90687d56f7147ddb8b59ca824b174e382969c8a68"
+}

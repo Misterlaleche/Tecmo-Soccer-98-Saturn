@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "measured": true,
+  "fits_existing_reservation": false,
+  "link_exit_code": 1,
+  "reservation_assert_retained": true,
+  "emulator_execution": false,
+  "image_generated": false,
+  "resident_end": "0x06003e18",
+  "incremental_resident_bytes": 320,
+  "exceeds_reservation_by": 280,
+  "functions": {
+    "full_timing_service": {
+      "address": "0x0000000006001354",
+      "bytes": 60,
+      "retained": true
+    },
+    "twc_backup_timing": {
+      "address": "0x0000000006002f64",
+      "bytes": 288,
+      "retained": true
+    },
+    "add_stat": {
+      "address": "0x0000000006002df0",
+      "bytes": 64,
+      "retained": true
+    },
+    "twc_timing_begin": {
+      "address": "0x0000000000000000",
+      "bytes": 92,
+      "retained": false
+    }
+  },
+  "supported_commands": [
+    0,
+    1,
+    16,
+    17,
+    32,
+    33
+  ],
+  "includes_record_start_statistics": false,
+  "frozen_inputs_unchanged": true,
+  "frozen_input_hashes": {
+    "game.bin": "c18ce57330d462b44870abf3971b67f8c1f112648d5c4869286955b07d982c08",
+    "build/kernel.bin": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493",
+    "payload_manifest.json": "d0f0f4af2e17865fad50a89c47c430a01251dba850b843b6427886d119550e3d"
+  },
+  "commands": [
+    [
+      "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+      "-m2",
+      "-mb",
+      "-Os",
+      "-std=gnu99",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-common",
+      "-fno-pic",
+      "-fno-tree-loop-distribute-patterns",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Werror=incompatible-pointer-types",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/backend",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/adapters",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/common",
+      "-DTWC_ENABLE_RETAIL_HANDOFF=1",
+      "-DTWC_ENABLE_CONFIG634=1",
+      "-DTWC_ENABLE_NATIVE_INPUT=1",
+      "-DTWC_NATIVE_REGION_WORD=16384u",
+      "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
+      "-DTWC_START_EDGE_LATCH=1",
+      "-DTWC_TIMING_BEGIN=1",
+      "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot",
+      "-c",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/full_timing_build/kernel.c",
+      "-o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/full_timing_build/build/kernel.o"
+    ],
+    [
+      "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+      "-m2",
+      "-mb",
+      "-nostdlib",
+      "-Wl,--gc-sections",
+      "-Wl,-T,/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/full_timing_build/kernel.ld",
+      "-Wl,-Map,/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/full_timing_build/build/kernel.map",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/full_timing_build/build/kernel.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_reader.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backend_twc_cd_hw.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/handoff_twc_retail_handoff.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/services_twc_stv_leaves.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/services_twc_stv_config.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/trap_stubs.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/common_twc_smpc.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/common_twc_be.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/adapters_twc_game_adapters.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/adapters_twc_sound_port.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/input_twc_native_input.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/input_twc_stv_bridge.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/input_twc_pad.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/input_twc_pad_hw.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/input_twc_pad_cpu.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/input_twc_stv_clock.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/backup_twc_native_backup.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/rtc_twc_rtc_guard.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/timing_begin_twc_timing_begin.o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/build/start_edges.o",
+      "-o",
+      "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/full_timing_build/build/kernel.elf"
+    ]
+  ],
+  "source_sha256": "24dbb003d19c2a6a49dbef18dc67c205b3c04195b120c53f761b77aab551ab08"
+}

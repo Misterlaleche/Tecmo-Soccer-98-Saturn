@@ -1,0 +1,7 @@
+Official smpc.cpp SHA256 79ff38d8450494dfd4cbfc40eded6cf5515c18c28e549963e8da92c6c2e0a306
+Only source macros and SMPC_Update were preprocessed with cpp.
+SubPhaseBias=1; initial acknowledgement wait=27; VBlank-end wait=29.
+
+{ { case 28: ClockCounter = 0; if(!(((bool)(IREG[0] & 0x80) == JRS.NextContBit || (IREG[0] & 0x40)) || PendingVB)) { SubPhase = 29 - SubPhaseBias - 1; next_event_ts = timestamp + 1000; goto Breakout; } }; if(PendingVB) { SS_DBGTI(SS_DBG_SMPC, "[SMPC] abortjr wait"); goto AbortJR; } };
+
+{ { case 30: ClockCounter = 0; if(!((!vb) || PendingVB)) { SubPhase = 31 - SubPhaseBias - 1; next_event_ts = timestamp + 1000; goto Breakout; } }; if(PendingVB) { SS_DBGTI(SS_DBG_SMPC, "[SMPC] abortjr wait"); goto AbortJR; } };

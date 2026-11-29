@@ -1,3 +1,4 @@
+#include "twc_be.h"
 #include "twc_native_input.h"
 
 static TwcInputU16 get16(const volatile TwcInputU8 *w, unsigned p)
@@ -5,10 +6,6 @@ static TwcInputU16 get16(const volatile TwcInputU8 *w, unsigned p)
     return (TwcInputU16)(((unsigned)w[p] << 8) | w[p + 1u]);
 }
 
-static TwcInputU32 get32(const volatile TwcInputU8 *w, unsigned p)
-{
-    return ((TwcInputU32)get16(w, p) << 16) | get16(w, p + 2u);
-}
 
 static void put16(volatile TwcInputU8 *w, unsigned p, TwcInputU32 x)
 {
@@ -25,7 +22,7 @@ static int validate(volatile TwcInputU8 *w, TwcNativeInputState *s)
 {
     if (!w || !s || s->magic != TWC_INPUT_MAGIC)
         return fail(s, TWC_INPUT_BAD_STATE);
-    if (w[0x50] != 0u || (get32(w, 0x198) & 3u) != 1u ||
+    if (w[0x50] != 0u || (twc_read_be32(w, 0x198) & 3u) != 1u ||
         w[0x195] != 0u || w[0x190] != 1u || w[0x191] != 0u ||
         w[0x192] != 1u || w[0x193] != 1u)
         return fail(s, TWC_INPUT_UNSUPPORTED_PROFILE);
@@ -102,7 +99,7 @@ int twc_input_poll(volatile TwcInputU8 *w, TwcNativeInputState *s,
     if (!p) return fail(s, TWC_INPUT_BAD_STATE);
     /* A request to take coin history from SCSP is not a standard-pad poll.
        Stop explicitly until that sound-resident handshake is implemented. */
-    if (get32(w, 0x224) & 0x80u)
+    if (twc_read_be32(w, 0x224) & 0x80u)
         return fail(s, TWC_INPUT_UNSUPPORTED_SCSP_LATCH);
     for (i = 0; i < 6u; ++i) s->raw_ports[i] = p[i] & 255u;
     c = s->raw_ports[2]; aux = s->raw_ports[4];
@@ -116,7 +113,7 @@ int twc_input_poll(volatile TwcInputU8 *w, TwcNativeInputState *s,
     for (i = 0x118; i < 0x128; ++i) w[i] = 0;
     current = ((s->raw_ports[5] << 8) & 0x600u) |
               ((c << 7) & 0x4000u) | (c & 0x3fu);
-    if (get32(w, 0x198) & 4u) current |= (c << 7) & 0x2000u;
+    if (twc_read_be32(w, 0x198) & 4u) current |= (c << 7) & 0x2000u;
     record(w, 0x128u, current);
     w[0x130] = (TwcInputU8)~(((s->raw_ports[0] >> 1) & 4u) |
                             (c & 3u) | (s->raw_ports[1] & 8u));

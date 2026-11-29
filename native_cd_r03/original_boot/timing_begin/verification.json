@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": {
+    "host_contract": true,
+    "zero_bss": true,
+    "fully_resolved_probe_link": true,
+    "bios_zero_command_clock_store": true,
+    "bios_player_timestamp_store": true,
+    "bios_common_tail_targets648": true,
+    "bios648_is_dirty_byte_setter": true,
+    "game_observed_command00_call": true,
+    "game_immediate_player1_command10_tail": true
+  },
+  "host_contract": {
+    "passed": true,
+    "assertions": 156,
+    "supported_cases": 15,
+    "unsupported_cases": 9,
+    "invalid_slot_cases": 6
+  },
+  "native_code_and_literals_bytes": 92,
+  "native_bss_bytes": 0,
+  "object_sections": [
+    {
+      "name": ".text",
+      "bytes": 0,
+      "address": 0,
+      "offset": 52,
+      "nobits": false
+    },
+    {
+      "name": ".data",
+      "bytes": 0,
+      "address": 0,
+      "offset": 52,
+      "nobits": false
+    },
+    {
+      "name": ".bss",
+      "bytes": 0,
+      "address": 0,
+      "offset": 52,
+      "nobits": true
+    },
+    {
+      "name": ".text.twc_timing_begin",
+      "bytes": 92,
+      "address": 0,
+      "offset": 52,
+      "nobits": false
+    }
+  ],
+  "undefined_object_symbols": [
+    "_twc_timing_backup_error",
+    "_twc_trap_688",
+    "_twc_timing_clock"
+  ],
+  "undefined_linked_symbols": [],
+  "host_command": [
+    "cc",
+    "-DTWC_TIMING_BEGIN_HOST_TEST",
+    "-std=c99",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_backup",
+    "twc_timing_begin.c",
+    "test_timing_begin.c",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_backup/twc_native_backup.c",
+    "-o",
+    "/tmp/twc-timing-begin/test_timing_begin"
+  ],
+  "compile_command": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+    "-m2",
+    "-mb",
+    "-Os",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-common",
+    "-fno-pic",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-S",
+    "twc_timing_begin.c",
+    "-o",
+    "/tmp/twc-timing-begin/timing.s"
+  ],
+  "assemble_command": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+    "-m2",
+    "-mb",
+    "-c",
+    "/tmp/twc-timing-begin/timing.s",
+    "-o",
+    "/tmp/twc-timing-begin/timing.o"
+  ],
+  "probe_link_command": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+    "-m2",
+    "-mb",
+    "-nostdlib",
+    "-Wl,--build-id=none",
+    "-Wl,-T,/tmp/twc-timing-begin/probe.ld",
+    "/tmp/twc-timing-begin/timing.o",
+    "-o",
+    "/tmp/twc-timing-begin/timing.elf"
+  ],
+  "source_sha256": {
+    "twc_timing_begin.c": "4c10e6e78f9d13b3bba294b0f9ee1c9764c3aecd735ad14e16242bfd74f412d8",
+    "twc_timing_begin.h": "fec19553b28a891fe1f7b6db6aca1117740b50e77c46de7799efe87a12d8e028",
+    "test_timing_begin.c": "2825c30aad4d26f5f34bee671fb1790b6dc1a2e5f58643f2ba16e879917033d5"
+  },
+  "object_sha256": "065e643dfe9db332e377fac90687d56f7147ddb8b59ca824b174e382969c8a68",
+  "test_link_sha256": "8db4617845a414feb08382f9ffa01869124ce39966bbab657ede92c651fc6112",
+  "aliases": {
+    "_twc_timing_clock": "_twc_native_frame_state + 36",
+    "_twc_timing_backup_error": "_twc_native_backup_state + 548"
+  },
+  "binding": "private window +0x88 points to _twc_timing_begin; existing trap688 remains retained as fallback",
+  "supported_commands": [
+    0,
+    16,
+    17
+  ],
+  "timestamp_offsets": [
+    576,
+    560,
+    564
+  ],
+  "dirty_offset": 83,
+  "slot_offset": 80,
+  "error_semantics": "Invalid slot sets existing last_error63c1 and traps; valid slot clears0 before dispatch. Unsupported selector then traps, without timestamp or dirty mutation.",
+  "abi": "Normal SH C ABI; original R4/PR/SP preserved on tail trap; no return-value or T dependency in audited callers.",
+  "native_execution_performed": false,
+  "disc_modified": false,
+  "limits": [
+    "Only begin selectors00/10/11 are implemented.01/20/21 still stop explicitly; no elapsed accumulation is claimed.",
+    "Probe aliases are link fixtures only. Production uses symbolic frame/backup offsets and the existing trap symbol.",
+    "Clock values retain canonical BIOS units; no conversion to seconds is assumed.",
+    "Integration adds binding code and must verify final resident bounds."
+  ]
+}

@@ -1,13 +1,9 @@
+#include "twc_be.h"
 #include "twc_stv_bridge.h"
 #include "twc_stv_clock.h"
 
 volatile unsigned char twc_jamma_mmio_shadow[12];
 
-static unsigned get32(const volatile unsigned char *w, unsigned p)
-{
-    return ((unsigned)w[p] << 24) | ((unsigned)w[p + 1] << 16) |
-           ((unsigned)w[p + 2] << 8) | w[p + 3];
-}
 
 static void put32(volatile unsigned char *w, unsigned p, unsigned value)
 {
@@ -51,10 +47,10 @@ int twc_bridge_tick(volatile unsigned char *w, TwcNativeInputState *s,
     /* The original input poll is unconditional;800 gates clock/credit/state
      * work afterward. The fresh supported profile leaves this word zero.
      */
-    if (get32(w, 0x200) == 0) {
-        if ((get32(w, 0x198) & 0x20u) == 0)
+    if (twc_read_be32(w, 0x200) == 0) {
+        if ((twc_read_be32(w, 0x198) & 0x20u) == 0)
             return result(f, TWC_BRIDGE_UNSUPPORTED_SYSTEM_PROFILE);
-        fraction = get32(w, TWC_STV_CLOCK_FRACTION_OFFSET);
+        fraction = twc_read_be32(w, TWC_STV_CLOCK_FRACTION_OFFSET);
         (void)twc_stv_clock_advance(&fraction, &f->clock_counter);
         put32(w, TWC_STV_CLOCK_FRACTION_OFFSET, fraction);
         error = twc_credit_tick(w, s);

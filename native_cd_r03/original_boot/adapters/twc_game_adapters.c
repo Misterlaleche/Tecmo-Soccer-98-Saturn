@@ -1,3 +1,4 @@
+#include "twc_smpc.h"
 #include "twc_game_adapters.h"
 #include "twc_cd.h"
 
@@ -14,12 +15,6 @@ static void fail(unsigned error)
     for (;;) __asm__ volatile ("nop");
 }
 
-static int wait_smpc(void)
-{
-    unsigned n = WAIT_LIMIT;
-    while ((R8(0x20100063u) & 1u) && --n) { }
-    return n != 0u;
-}
 
 void twc_sound_port_command(unsigned shadow)
 {
@@ -28,10 +23,10 @@ void twc_sound_port_command(unsigned shadow)
     ++twc_game_adapter_report.sound_calls;
     twc_game_adapter_report.sound_last_shadow = shadow & 0xffu;
     twc_game_adapter_report.sound_last_command = command;
-    if (!wait_smpc()) fail(0x534e4401u);
+    if (!twc_wait_smpc()) fail(0x534e4401u);
     R8(0x20100063u) = 1u;
     R8(0x2010001fu) = (unsigned char)command;
-    if (!wait_smpc()) fail(0x534e4402u);
+    if (!twc_wait_smpc()) fail(0x534e4402u);
     twc_game_adapter_report.sound_last_response = R8(0x2010005fu);
     if (twc_game_adapter_report.sound_last_response != command)
         fail(0x534e4403u);

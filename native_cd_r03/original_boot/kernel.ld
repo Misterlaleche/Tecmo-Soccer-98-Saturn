@@ -36,6 +36,8 @@ SECTIONS {
   _kernel_end = .;
   _twc_stv_window = 0x06003d00;
   PROVIDE(_twc_pending_start_edges = _twc_kernel_report + 68);
+  PROVIDE(_twc_timing_clock = _twc_native_frame_state + 36);
+  PROVIDE(_twc_timing_backup_error = _twc_native_backup_state + 548);
   /DISCARD/ : { *(.comment*) *(.note*) *(.eh_frame*) }
 }
 ASSERT(_twc_kernel_boot == 0x06000d00, "Kernel entry moved")

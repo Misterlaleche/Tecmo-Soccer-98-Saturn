@@ -6,10 +6,10 @@
     1032192
   ],
   "copied_bytes": 1015808,
-  "program_sha256": "f29aa92ca6c8909387a86a69a6917d44250e559c265843797ca566f24b5fbbb2",
-  "program_fnv1a32": "94e410e2",
-  "kernel_sha256": "c531c98eed5b0589940a83723a1ace2e6499bffb92fe40d3c471beb6008bcb75",
-  "kernel_image_bytes": 9196,
+  "program_sha256": "4c837fc0d457f16df183de6e16fd65cbab70d8d5bda6c2acad91481b66f44c7e",
+  "program_fnv1a32": "98ba8e32",
+  "kernel_sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493",
+  "kernel_image_bytes": 9180,
   "kernel_symbols": {
     "kernel.c": {
       "address": 0,
@@ -60,15 +60,11 @@
       "bytes": 0
     },
     "_fail": {
-      "address": 100671744,
+      "address": 100671788,
       "bytes": 20
     },
-    "_wait_smpc": {
-      "address": 100671004,
-      "bytes": 36
-    },
     "_load_table": {
-      "address": 100671800,
+      "address": 100671808,
       "bytes": 244
     },
     "twc_start_edges.c": {
@@ -108,10 +104,18 @@
       "bytes": 464
     },
     "_last_r4": {
-      "address": 100678820,
+      "address": 100678804,
       "bytes": 2
     },
     "twc_retail_handoff.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "twc_smpc.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "twc_be.c": {
       "address": 0,
       "bytes": 0
     },
@@ -119,32 +123,24 @@
       "address": 0,
       "bytes": 0
     },
-    "_get16": {
-      "address": 100672208,
-      "bytes": 20
-    },
-    "_get32": {
-      "address": 100673836,
-      "bytes": 42
-    },
-    "_validate": {
-      "address": 100672276,
-      "bytes": 216
-    },
     "_sat_inc": {
-      "address": 100672492,
+      "address": 100672216,
       "bytes": 14
     },
-    "_record": {
-      "address": 100672508,
-      "bytes": 108
+    "_validate": {
+      "address": 100672232,
+      "bytes": 216
     },
-    "_system_config.1010": {
-      "address": 100675800,
+    "_record": {
+      "address": 100672448,
+      "bytes": 94
+    },
+    "_system_config.1009": {
+      "address": 100675784,
       "bytes": 16
     },
-    "_game_profile.1011": {
-      "address": 100675788,
+    "_game_profile.1010": {
+      "address": 100675772,
       "bytes": 10
     },
     "twc_stv_bridge.c": {
@@ -160,7 +156,7 @@
       "bytes": 0
     },
     "_select.947": {
-      "address": 100675816,
+      "address": 100675800,
       "bytes": 4
     },
     "twc_stv_clock.c": {
@@ -172,11 +168,11 @@
       "bytes": 0
     },
     "_read_be": {
-      "address": 100675064,
+      "address": 100674956,
       "bytes": 22
     },
     "_write_be": {
-      "address": 100675086,
+      "address": 100674978,
       "bytes": 18
     },
     "twc_rtc_guard.c": {
@@ -184,15 +180,19 @@
       "bytes": 0
     },
     "_frame_matches": {
-      "address": 100675412,
+      "address": 100675304,
       "bytes": 120
     },
+    "twc_timing_begin.c": {
+      "address": 0,
+      "bytes": 0
+    },
     "_twc_backup_reset_stats": {
-      "address": 100675140,
+      "address": 100675032,
       "bytes": 84
     },
     "_kernel_bss_start": {
-      "address": 100675820,
+      "address": 100675804,
       "bytes": 0
     },
     "_twc_cd_read_bytes": {
@@ -200,7 +200,7 @@
       "bytes": 28
     },
     "_twc_backup_access": {
-      "address": 100675252,
+      "address": 100675144,
       "bytes": 160
     },
     "_twc_stv_copy20": {
@@ -215,16 +215,20 @@
       "address": 100670460,
       "bytes": 412
     },
+    "_twc_timing_backup_error": {
+      "address": 100676560,
+      "bytes": 0
+    },
     "_twc_backup_init": {
-      "address": 100675224,
+      "address": 100675116,
       "bytes": 28
     },
     "_twc_sound_port_command": {
-      "address": 100672044,
+      "address": 100672052,
       "bytes": 164
     },
     "_twc_native_input_state": {
-      "address": 100676628,
+      "address": 100676612,
       "bytes": 88
     },
     "_twc_load_acct_table": {
@@ -232,7 +236,7 @@
       "bytes": 48
     },
     "_twc_cd_scratch": {
-      "address": 100676716,
+      "address": 100676700,
       "bytes": 2048
     },
     "_twc_load_capa_table": {
@@ -240,47 +244,51 @@
       "bytes": 48
     },
     "_twc_game_adapter_report": {
-      "address": 100678824,
+      "address": 100678808,
       "bytes": 52
     },
     "_twc_rtc_guard_begin": {
-      "address": 100675532,
+      "address": 100675424,
       "bytes": 128
     },
     "_twc_pad_poll": {
-      "address": 100674404,
+      "address": 100674296,
       "bytes": 364
     },
     "_twc_rtc_guard_end": {
-      "address": 100675660,
+      "address": 100675552,
       "bytes": 88
     },
     "_twc_start_consume": {
-      "address": 100673636,
+      "address": 100673572,
       "bytes": 200
     },
     "_twc_backup_base": {
-      "address": 100675104,
+      "address": 100674996,
       "bytes": 36
     },
     "_twc_trap_630": {
       "address": 100667640,
       "bytes": 8
     },
+    "_twc_wait_smpc": {
+      "address": 100671708,
+      "bytes": 36
+    },
     "_twc_input_poll": {
-      "address": 100672616,
+      "address": 100672544,
       "bytes": 372
     },
     "_twc_pad_settle": {
-      "address": 100675010,
+      "address": 100674902,
       "bytes": 10
     },
     "_twc_credit_tick": {
-      "address": 100672988,
-      "bytes": 320
+      "address": 100672916,
+      "bytes": 328
     },
     "_twc_native_backup_state": {
-      "address": 100676028,
+      "address": 100676012,
       "bytes": 552
     },
     "_twc_cd_find_root": {
@@ -288,19 +296,27 @@
       "bytes": 628
     },
     "_kernel_end": {
-      "address": 100678888,
+      "address": 100678872,
       "bytes": 0
     },
     "_twc_input_init": {
-      "address": 100673404,
+      "address": 100673340,
       "bytes": 232
     },
+    "_twc_read_be32": {
+      "address": 100671744,
+      "bytes": 42
+    },
     "_twc_native_frame_state": {
-      "address": 100676580,
+      "address": 100676564,
       "bytes": 48
     },
+    "_twc_timing_clock": {
+      "address": 100676600,
+      "bytes": 0
+    },
     "_twc_bridge_tick": {
-      "address": 100674004,
+      "address": 100673896,
       "bytes": 308
     },
     "_twc_trap_688": {
@@ -308,11 +324,11 @@
       "bytes": 8
     },
     "_twc_cd_status": {
-      "address": 100678764,
+      "address": 100678748,
       "bytes": 56
     },
     "_twc_start_edges_latch": {
-      "address": 100675748,
+      "address": 100675732,
       "bytes": 28
     },
     "_twc_kernel_boot": {
@@ -324,20 +340,24 @@
       "bytes": 0
     },
     "_twc_state_publish": {
-      "address": 100673308,
+      "address": 100673244,
       "bytes": 96
     },
     "_twc_pad_hw_sample": {
-      "address": 100674768,
+      "address": 100674660,
       "bytes": 220
     },
     "_twc_retail_handoff_reset": {
-      "address": 100671040,
+      "address": 100671004,
       "bytes": 704
     },
     "_twc_start_edges_tail": {
       "address": 100667456,
       "bytes": 12
+    },
+    "_twc_timing_begin": {
+      "address": 100675640,
+      "bytes": 92
     },
     "_twc_sound_port_bridge": {
       "address": 100667324,
@@ -352,7 +372,7 @@
       "bytes": 92
     },
     "_kernel_binary_end": {
-      "address": 100675820,
+      "address": 100675804,
       "bytes": 0
     },
     "_twc_cd_fail": {
@@ -360,7 +380,7 @@
       "bytes": 12
     },
     "_twc_pad_irq_restore": {
-      "address": 100675004,
+      "address": 100674896,
       "bytes": 6
     },
     "_twc_cd_read_at": {
@@ -376,15 +396,15 @@
       "bytes": 0
     },
     "_twc_stv_clock_advance": {
-      "address": 100675020,
+      "address": 100674912,
       "bytes": 44
     },
     "_twc_bridge_start": {
-      "address": 100674312,
+      "address": 100674204,
       "bytes": 64
     },
     "_twc_pending_start_edges": {
-      "address": 100675888,
+      "address": 100675872,
       "bytes": 0
     },
     "_twc_fs_read_protected": {
@@ -396,7 +416,7 @@
       "bytes": 48
     },
     "_twc_pad_irq_lock": {
-      "address": 100674988,
+      "address": 100674880,
       "bytes": 16
     },
     "_kernel_start": {
@@ -412,11 +432,11 @@
       "bytes": 68
     },
     "_twc_kernel_report": {
-      "address": 100675820,
+      "address": 100675804,
       "bytes": 208
     },
     "_twc_pad_init": {
-      "address": 100674376,
+      "address": 100674268,
       "bytes": 28
     },
     "_twc_fs_read": {
@@ -424,15 +444,15 @@
       "bytes": 28
     },
     "_twc_jamma_mmio_shadow": {
-      "address": 100678876,
+      "address": 100678860,
       "bytes": 12
     },
     "_kernel_bss_end": {
-      "address": 100678888,
+      "address": 100678872,
       "bytes": 0
     },
     "_twc_bridge_init": {
-      "address": 100673880,
+      "address": 100673772,
       "bytes": 124
     }
   },
@@ -1675,7 +1695,7 @@
       "payload_offset": 387500,
       "runtime_address": 101067180,
       "original_be32": 541065217,
-      "replacement_be32": 100678876,
+      "replacement_be32": 100678860,
       "target_symbol": "_twc_jamma_mmio_shadow",
       "target_bytes": 12,
       "xrefs": [
@@ -1756,6 +1776,15 @@
   "rtc_guard_trace_extra_patches": 1,
   "rtc_io_rebase_enabled": true,
   "start_edge_latch_enabled": true,
+  "timing_begin_enabled": true,
+  "timing_begin_supported_commands": [
+    0,
+    16,
+    17
+  ],
+  "timing_begin_slot_address": 100679048,
+  "timing_begin_clock_alias": "_twc_timing_clock",
+  "timing_begin_backup_error_alias": "_twc_timing_backup_error",
   "start_edge_extra_patches": 1,
   "pending_start_report_offset": 68,
   "compact_diagnostics": true,
@@ -3464,7 +3493,7 @@
     ],
     "resident_kernel": [
       100666624,
-      100678888
+      100678872
     ],
     "private_stv_window": [
       100678912,
@@ -3476,7 +3505,7 @@
     ],
     "kernel_stage_transient": [
       2621440,
-      2630636
+      2630620
     ],
     "full_program_stage_after_kernel_installed": [
       2097152,

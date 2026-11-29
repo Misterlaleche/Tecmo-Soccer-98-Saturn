@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "status": "passed independent bounded review",
+  "scope": "Read-only source and linked-prototype audit; no live source/image edits and no emulator run.",
+  "frozen_live_images": {
+    "native_cd_r03/original_boot/game.bin": "c18ce57330d462b44870abf3971b67f8c1f112648d5c4869286955b07d982c08",
+    "native_cd_r03/original_boot/build/kernel.bin": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493"
+  },
+  "shared_wait": {
+    "old_addresses": [
+      "0x06001e1c",
+      "0x06002114"
+    ],
+    "bytes_each": 36,
+    "shared_address": "0x6003078",
+    "all_three_code_bodies_identical": false,
+    "code_sha256": "70235aa893b50db162cf18c3affee1130a54ec35fec2e18828b614de4b622c41",
+    "contract": "int(void), result R0=1 when SF idle before limit and0 on exhaustion. Reads volatile byte20100063 bit0; n=01000000, while busy && --n. Idle short-circuits the decrement. Continuously busy performs exactly01000000 status reads.",
+    "abi": "Uses R0-R3 and T only; no stack, PR, callee-save, GBR or SR-control mutation. Both callers were recompiled; source headers use ordinary SH2 C ABI.",
+    "reentrancy": "Each invocation keeps all progress in its registers; no shared mutable state, writes or command submission. It is reentrant as a polling function. SMPC transaction ownership remains the pre-existing caller responsibility.",
+    "timeout_limit": "Identical instruction bodies retain the same iteration budget and read order. This is not a wall-clock timeout promise; relocated code can have different cache timing.",
+    "caller_comparison": {
+      "_twc_retail_handoff_reset": {
+        "before_bytes": 704,
+        "after_bytes": 704,
+        "only_changed_words": [
+          {
+            "offset": "0xbc",
+            "old_be32": "0x60020dc",
+            "new_be32": "0x6003078"
+          }
+        ]
+      },
+      "_twc_sound_port_command": {
+        "before_bytes": 164,
+        "after_bytes": 164,
+        "only_changed_words": [
+          {
+            "offset": "0x80",
+            "old_be32": "0x6003c98",
+            "new_be32": "0x6003c84"
+          },
+          {
+            "offset": "0x88",
+            "old_be32": "0x60020dc",
+            "new_be32": "0x6003078"
+          },
+          {
+            "offset": "0x90",
+            "old_be32": "0x600212c",
+            "new_be32": "0x60020dc"
+          }
+        ]
+      }
+    },
+    "measured_net_saving": 36,
+    "resident_end": "0x06003cc4",
+    "free_before_window": 60
+  },
+  "shared_be32": {
+    "bytes": 42,
+    "address": "0x6003028",
+    "identical_to_old_bridge": false,
+    "code_sha256": "07b8340461d14d217e2cf60c5ecc530ac3a42cc329e3ae6578110f5900a75936",
+    "contract": "R4=const volatile byte pointer,R5=offset; returns BE32 inR0. Exactly four byte loads, addresses p,p+1,p+2,p+3 in emitted SH2. Preserves the existing unaligned byte-access contract.",
+    "equivalence": "Old native getter composed two BE16 loads; old bridge getter composed four bytes. Both produce b0<<24|b1<<16|b2<<8|b3 and read the same ascending byte addresses. No new state, writes or concurrency protocol.",
+    "abi": "Leaf uses R0-R3 and T, preserving PR,SP,GBR,R4-R14. Both consuming translation units recompiled with the external prototype.",
+    "additional_net_saving": 72,
+    "combined_saving": 108,
+    "combined_resident_end": "0x06003c7c",
+    "combined_free_before_window": 132,
+    "existing_host_tests": [
+      {
+        "command": [
+          "cc",
+          "-std=c99",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input",
+          "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/timing_build/common",
+          "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_input",
+          "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/asset_tools/stv_services",
+          "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/timing_build/input/twc_native_input.c",
+          "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/timing_build/common/twc_be.c",
+          "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_input/test_native_input.c",
+          "-o",
+          "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/rtc_guard/resident_savings_build/test_native_input"
+        ],
+        "output": "{\"status\":\"passed\",\"checks\":362,\"state_bytes\":88,\"cpu_execution\":false}",
+        "passed": true
+      },
+      {
+        "command": [
+          "cc",
+          "-std=c99",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input",
+          "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/timing_build/common",
+          "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/native_input",
+          "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/asset_tools/stv_services",
+          "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/timing_build/input/twc_native_input.c",
+          "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/timing_build/input/twc_stv_bridge.c",
+          "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/timing_build/common/twc_be.c",
+          "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input/twc_stv_clock.c",
+          "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input/twc_pad.c",
+          "/workspace/scratch/9ccfcf27ee46/native_cd_r03/asset_tools/stv_services/test_bridge.c",
+          "-o",
+          "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/rtc_guard/resident_savings_build/test_bridge"
+        ],
+        "output": "bridge: 128 assertions passed (pad/shadow/credit/start/clock/errors)",
+        "passed": true
+      }
+    ]
+  },
+  "not_changed": [
+    "No report field, accounting state, diagnostics, resource hash, timeout or bounds check removed.",
+    "No aligned-u32 read assumption added to the shared byte getter.",
+    "No RAM boundary moved; final integrated link remains subject to existing06003d00 ASSERT."
+  ],
+  "budget": "The guarded begin688 component measures92 bytes and zero BSS, so the132-byte prototype margin leaves40 bytes before measuring its final table binding/link layout.",
+  "source_sha256": {
+    "native_cd_r03/original_boot/handoff/twc_retail_handoff.c": "54b84f6d0a710dc55bddd8615b42d0faa5a86decd5ffa9d2577818fbcc500523",
+    "native_cd_r03/original_boot/adapters/twc_game_adapters.c": "36927c5a241acfd43f2a44b2d879c8a841a9fb2e0c587010e555628dd1f7e8e7",
+    "native_cd_r03/original_boot/input/twc_native_input.c": "225a8e6e57116625ac8b3f0a1ef92d528340ae45b51c621626d79256eedc3f35",
+    "native_cd_r03/original_boot/input/twc_stv_bridge.c": "300bdae392911eaa907a87d198033a2d577b06e0d5b79ca63564cc8ef21fe4c8",
+    "native_cd_r03/original_boot/prototypes/timing_build/common/twc_smpc.c": "52972cb8b82961dd274e09f4750c4c140c6667bfd70989d7ff67790f1e5346ef",
+    "native_cd_r03/original_boot/prototypes/timing_build/common/twc_smpc.h": "504e24e264542ae46df01a7d56490d4f174c3626e49f096c0275a1ce63c6033e",
+    "native_cd_r03/original_boot/prototypes/timing_build/common/twc_be.c": "3f0eba2342d90334b5991b7c2f926ea669fa47ad2c523bba40deaa3e8c2bd242",
+    "native_cd_r03/original_boot/prototypes/timing_build/common/twc_be.h": "2bbb267f939c77eda6f841cf4d1af5bf0350eb82cd883c0d53329bdb3ee3f3d1",
+    "native_cd_r03/original_boot/prototypes/timing_build/input/twc_native_input.c": "225a8e6e57116625ac8b3f0a1ef92d528340ae45b51c621626d79256eedc3f35",
+    "native_cd_r03/original_boot/prototypes/timing_build/input/twc_stv_bridge.c": "300bdae392911eaa907a87d198033a2d577b06e0d5b79ca63564cc8ef21fe4c8"
+  },
+  "owner_measurements": {
+    "native_cd_r03/original_boot/prototypes/timing_build/shared_wait_measurement.json": "d71dfdd464773cf4d67f060380c33e0a7331069996883bd1ad6235eb0dc5cdc3",
+    "native_cd_r03/original_boot/prototypes/timing_build/shared_wait_get32_measurement.json": "55a8536dc6b705a79565a722355ce491609759b0aa7f7a28646c97287bb90422"
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "argv": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+    "-video.driver",
+    "softfb",
+    "-sound",
+    "0",
+    "-autosave",
+    "1",
+    "-ss.region_autodetect",
+    "0",
+    "-ss.region_default",
+    "na",
+    "-ss.bios_na_eu",
+    "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+    "-ss.cart",
+    "none",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.cue"
+  ],
+  "wall_seconds": 3.201,
+  "exit_code": 0,
+  "end_reason": "SIGINT after 3 seconds",
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "input_images_before_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "c18ce57330d462b44870abf3971b67f8c1f112648d5c4869286955b07d982c08"
+    },
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 16715776,
+      "sha256": "460d56fe2479b866f1d92650041de1bc5f65930267f1e6fe090e71fca67795dd"
+    }
+  ],
+  "input_images_after_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "c18ce57330d462b44870abf3971b67f8c1f112648d5c4869286955b07d982c08"
+    },
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 16715776,
+      "sha256": "460d56fe2479b866f1d92650041de1bc5f65930267f1e6fe090e71fca67795dd"
+    }
+  ],
+  "inputs_unchanged_during_run": true,
+  "autosaves": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run14_right_held_diagnostic/emulator_state/mcs/game.f8fa1ca3be9a940d142e3862f88c5fdb.mca",
+      "bytes": 1692070,
+      "sha256": "718135c7111a6374cf0f79d7d1add69163c0984d1cb6527884e098ba802713aa"
+    }
+  ],
+  "capture_mode": "Actual Mednafen state-only execution resumed from a verified copied checkpoint; not a fresh boot",
+  "scope": "Emulator execution only. Independent state verification is a separate step. Sound disabled.",
+  "input_injection": {
+    "preload": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so",
+    "preload_sha256": "d88960ac5fa01b9177504cba6bb87501b8fe13bbd77ac60e2e66d5899e7cc2c4",
+    "script": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run14_right_held_diagnostic/input_schedule.txt",
+    "script_sha256": "eb6c6f5b61c869063c936e7f3fcd877f52d2de94f15e3ab9c2de0983a7361fd4",
+    "log": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run14_right_held_diagnostic/input_events.jsonl",
+    "launcher_env": {
+      "SHARUN_ALLOW_LD_PRELOAD": "1"
+    },
+    "mechanism": "SDL keyboard events consumed by Mednafen's normal input path; no game RAM writes",
+    "log_sha256": "4a89a4c5e337832cdaf205cb19e0c1a1d89fe49302a9baa2df5712cfcd705af9",
+    "inputs_unchanged": true,
+    "validation": {
+      "one_injector_started": true,
+      "no_injector_errors": true,
+      "exact_schedule_submitted": false,
+      "ordered_successful_SDL_queue_events": true,
+      "script_completed_with_keys_released": false,
+      "injector_and_script_unchanged": true
+    },
+    "validated": false,
+    "validation_scope": "Requested host events entered SDL's queue; emulated game response requires separate state/video verification"
+  },
+  "source_run": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run14_video",
+  "source_run_report_sha256": "468524ed310649551ee8375858bafbe06d6e2ed36e186205df8e0fdb2f6e8c60",
+  "source_autosave_path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run14_video/emulator_state/mcs/game.f8fa1ca3be9a940d142e3862f88c5fdb.mca",
+  "source_autosave_sha256": "3d4e38bed9c8e07693418da37f607bb10b0c438f778e85277be9e111bf00218f",
+  "copied_resume_files": [
+    {
+      "relative_path": "mcs/game.f8fa1ca3be9a940d142e3862f88c5fdb.mca",
+      "source_path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run14_video/emulator_state/mcs/game.f8fa1ca3be9a940d142e3862f88c5fdb.mca",
+      "bytes": 1691710,
+      "sha256": "3d4e38bed9c8e07693418da37f607bb10b0c438f778e85277be9e111bf00218f",
+      "copied_path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run14_right_held_diagnostic/emulator_state/mcs/game.f8fa1ca3be9a940d142e3862f88c5fdb.mca",
+      "copied_sha256_before_run": "3d4e38bed9c8e07693418da37f607bb10b0c438f778e85277be9e111bf00218f",
+      "source_unchanged_after_run": true
+    },
+    {
+      "relative_path": "mednafen.cfg",
+      "source_path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run14_video/emulator_state/mednafen.cfg",
+      "bytes": 652805,
+      "sha256": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+      "copied_path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run14_right_held_diagnostic/emulator_state/mednafen.cfg",
+      "copied_sha256_before_run": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+      "source_unchanged_after_run": true
+    },
+    {
+      "relative_path": "sav/game.f8fa1ca3be9a940d142e3862f88c5fdb.bkr",
+      "source_path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run14_video/emulator_state/sav/game.f8fa1ca3be9a940d142e3862f88c5fdb.bkr",
+      "bytes": 32768,
+      "sha256": "6a0d5bcdf8c8243c4f6b8666e76aa0fc8f4eef56df7993b414f3fa7bb3a3e141",
+      "copied_path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run14_right_held_diagnostic/emulator_state/sav/game.f8fa1ca3be9a940d142e3862f88c5fdb.bkr",
+      "copied_sha256_before_run": "6a0d5bcdf8c8243c4f6b8666e76aa0fc8f4eef56df7993b414f3fa7bb3a3e141",
+      "source_unchanged_after_run": true
+    },
+    {
+      "relative_path": "sav/game.f8fa1ca3be9a940d142e3862f88c5fdb.smpc",
+      "source_path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run14_video/emulator_state/sav/game.f8fa1ca3be9a940d142e3862f88c5fdb.smpc",
+      "bytes": 12,
+      "sha256": "77ce46188eaa9b9c08d982d5c1368536519f538017f4ac403d41865e63d8c48a",
+      "copied_path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run14_right_held_diagnostic/emulator_state/sav/game.f8fa1ca3be9a940d142e3862f88c5fdb.smpc",
+      "copied_sha256_before_run": "77ce46188eaa9b9c08d982d5c1368536519f538017f4ac403d41865e63d8c48a",
+      "source_unchanged_after_run": true
+    }
+  ],
+  "resume_requested": true,
+  "resume_verified": true,
+  "original_autosave_unchanged": true,
+  "source_resume_files_unchanged": true,
+  "source_run_report_unchanged": true,
+  "resume_continuity": {
+    "verified": true,
+    "checks": {
+      "new_autosave_replaced_the_copied_source": true,
+      "same_initialized_kernel_in_both_states": true,
+      "same_resident_report_identity": true,
+      "retained_completed_read_baseline": true,
+      "native_frames_continue_consistently": true,
+      "source_frame_count_exceeds_short_fresh_boot": true
+    },
+    "source_native_frames": 9697,
+    "final_native_frames": 9868,
+    "source_completed_reads": 68,
+    "final_completed_reads": 68,
+    "scope": "Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound",
+    "state_only_fresh_boot_frame_bound": 183,
+    "frame_bound_basis": "ceil(requested wall seconds * 61); conservative surrogate, no frames were recorded"
+  }
+}

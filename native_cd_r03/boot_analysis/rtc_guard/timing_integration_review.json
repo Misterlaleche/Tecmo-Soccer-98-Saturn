@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "passed": true,
+  "scope": "Read-only, hash-pinned review of the run14 shared-helper/begin688 build.",
+  "checks": {
+    "exact_disc": true,
+    "exact_kernel": true,
+    "verified_epr": true,
+    "manifest_program": true,
+    "cd_kernel_copy": true,
+    "timing_native_profile": true,
+    "bounded_command_manifest": true,
+    "no_new_game_instruction_patch": true,
+    "resident_boundary": true,
+    "clock_alias": true,
+    "error_alias": true,
+    "unchanged_state_sizes": true,
+    "pending_report_alias": true,
+    "report_bss_nonoverlap": true,
+    "_twc_timing_begin_elf_bin_manifest": true,
+    "_twc_wait_smpc_elf_bin_manifest": true,
+    "_twc_read_be32_elf_bin_manifest": true,
+    "_twc_start_edges_latch_elf_bin_manifest": true,
+    "_twc_start_edges_consume_elf_bin_manifest": true,
+    "_twc_start_edges_tail_elf_bin_manifest": true,
+    "_native_tick_service_elf_bin_manifest": true,
+    "_twc_trap_688_elf_bin_manifest": true,
+    "shared_wait_unchanged": true,
+    "shared_be32_unchanged": true,
+    "timing92_and_reviewed_instructions": true,
+    "timing_literals": true,
+    "tail_trap_preserves_pr_r4": true,
+    "compiled_slot688_binding": true,
+    "aligned_bounded_timestamp_destinations": true,
+    "start_tail_patch_unchanged": true,
+    "original_snapshot_body_and_callers": true,
+    "start_wrapper_unchanged": true,
+    "start_consumer_sr_and_alias": true,
+    "fresh_producer_success_tailcall": true,
+    "producer_native_press_and_pending": true,
+    "rtc_rejection_instructions_retained": true,
+    "rtc_diagnostic_target_retained": true,
+    "reviewed_source_twc_timing_begin.c": true,
+    "reviewed_source_twc_smpc.c": true,
+    "reviewed_source_twc_be.c": true,
+    "reviewed_source_twc_native_input.c": true,
+    "reviewed_source_twc_stv_bridge.c": true
+  },
+  "disc_sha256": "c18ce57330d462b44870abf3971b67f8c1f112648d5c4869286955b07d982c08",
+  "kernel_sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493",
+  "symbols": {
+    "_twc_timing_begin": {
+      "address": 100675640,
+      "bytes": 92
+    },
+    "_twc_wait_smpc": {
+      "address": 100671708,
+      "bytes": 36
+    },
+    "_twc_read_be32": {
+      "address": 100671744,
+      "bytes": 42
+    },
+    "_twc_start_edges_latch": {
+      "address": 100675732,
+      "bytes": 28
+    },
+    "_twc_start_edges_consume": {
+      "address": 100667388,
+      "bytes": 68
+    },
+    "_twc_start_edges_tail": {
+      "address": 100667456,
+      "bytes": 12
+    },
+    "_native_tick_service": {
+      "address": 100668100,
+      "bytes": 84
+    },
+    "_twc_trap_688": {
+      "address": 100667648,
+      "bytes": 8
+    },
+    "_twc_timing_clock": {
+      "address": 100676600,
+      "bytes": 0
+    },
+    "_twc_timing_backup_error": {
+      "address": 100676560,
+      "bytes": 0
+    },
+    "_twc_native_frame_state": {
+      "address": 100676564,
+      "bytes": 48
+    },
+    "_twc_native_backup_state": {
+      "address": 100676012,
+      "bytes": 552
+    },
+    "_twc_kernel_report": {
+      "address": 100675804,
+      "bytes": 208
+    },
+    "_twc_pending_start_edges": {
+      "address": 100675872,
+      "bytes": 0
+    },
+    "_kernel_end": {
+      "address": 100678872,
+      "bytes": 0
+    }
+  },
+  "source_sha256": {
+    "kernel.c": "4d2e0ecf41214d1120ca685c6d5ebe175f235c094d3ee953d48272fb031559d8",
+    "kernel.ld": "fc33096bf2c7418a440cfd4502097c16f7c0b17a1d35eeb4df07d3c17b9d8b82",
+    "prepare_payload.py": "03204b32b4b0d922ac7044c28f1828cc33fc57b87093bee6f43c5b73c6922fc7",
+    "timing_begin/twc_timing_begin.c": "4c10e6e78f9d13b3bba294b0f9ee1c9764c3aecd735ad14e16242bfd74f412d8",
+    "common/twc_smpc.c": "52972cb8b82961dd274e09f4750c4c140c6667bfd70989d7ff67790f1e5346ef",
+    "common/twc_be.c": "3f0eba2342d90334b5991b7c2f926ea669fa47ad2c523bba40deaa3e8c2bd242",
+    "input/twc_native_input.c": "225a8e6e57116625ac8b3f0a1ef92d528340ae45b51c621626d79256eedc3f35",
+    "input/twc_stv_bridge.c": "300bdae392911eaa907a87d198033a2d577b06e0d5b79ca63564cc8ef21fe4c8"
+  },
+  "conclusion": "No linked ABI, alias, range or retained-input-contract blocker found. The92-byte function and shared helpers fit with40 bytes before the existing private-window boundary.",
+  "execution": "No emulator or game execution performed by this review.",
+  "remaining_scope": "Only688 timestamp begin00/10/11 is implemented. Unknown selectors remain terminal through the original688 diagnostic, with originalR4/PR preserved."
+}

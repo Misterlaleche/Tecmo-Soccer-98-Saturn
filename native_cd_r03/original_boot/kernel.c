@@ -22,6 +22,12 @@
 #ifndef TWC_RTC_IO_REBASE
 #define TWC_RTC_IO_REBASE 0
 #endif
+#ifndef TWC_TIMING_BEGIN
+#define TWC_TIMING_BEGIN 0
+#endif
+#if TWC_TIMING_BEGIN
+#include "timing_begin/twc_timing_begin.h"
+#endif
 #if TWC_RTC_IO_REBASE
 #include "rtc/twc_rtc_guard.h"
 #endif
@@ -296,7 +302,11 @@ twc_kernel_boot(void)
      * 650..65f and6b8..6bf contain state, not a generic service table.
      * All unseeded state is explicitly zero, not fabricated BIOS settings. */
     R32(TWC_STV_BASE + 0x30u) = (u32)&twc_trap_630;
+#if TWC_TIMING_BEGIN
+    R32(TWC_STV_BASE + 0x88u) = (u32)&twc_timing_begin;
+#else
     R32(TWC_STV_BASE + 0x88u) = (u32)&twc_trap_688;
+#endif
 #if !TWC_ENABLE_RETAIL_HANDOFF
     R32(TWC_STV_BASE + 0x28u) = (u32)&twc_trap_628;
 #endif

@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "scope": "Actual read-only inspector runs; no emulator launch or memory modification",
+  "inspector_sha256": "2b4608bcc994191385859f318b777ccaea227d5324a5c78e9ebf50df8632ab4e",
+  "positive": {
+    "report": "runtime_run14_verification.json",
+    "report_sha256": "f92e6156fbced7fef6ed1fa412af09fe16a6a35940f3bf8c0d6d2eb6f72eac74",
+    "passed": true,
+    "state_sha256": "f497dedba854cb17119463e62c9e77b0a667c2b6263cdf6f04dd7f53e4c27875",
+    "integrity_checks": 15,
+    "begin_expectations": 2
+  },
+  "negative_controls": [
+    {
+      "case": "run13 state selected with run14 frozen build",
+      "passed": true,
+      "failed_checks": [
+        "local frozen disc matches executed disc receipt",
+        "all initialized resident code matches frozen build",
+        "versioned report and private window identity",
+        "live 688 slot is bound to the exact 92-byte begin implementation",
+        "all surviving declared program patches match actual RAM",
+        "native input, frame and backup contain no reported error",
+        "one credit is accounted for each accepted start"
+      ]
+    },
+    {
+      "case": "run14 with unsupported observational claim of nonzero player2 begin",
+      "passed": true,
+      "failed_expectations": [
+        "begin 11 has a nonzero timestamp at or before the captured clock"
+      ]
+    }
+  ]
+}

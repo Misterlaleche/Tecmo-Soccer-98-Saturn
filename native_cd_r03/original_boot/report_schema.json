@@ -503,6 +503,30 @@
       "address_source": "payload_manifest.json:kernel_symbols",
       "availability": "start_edge_latch_enabled profile",
       "header": "start_edges/twc_start_edges.h"
+    },
+    "_twc_timing_clock": {
+      "optional": true,
+      "bytes": 4,
+      "allocation": "Alias of _twc_native_frame_state + 36; no extra BSS",
+      "availability": "timing_begin_enabled profile"
+    },
+    "_twc_timing_backup_error": {
+      "optional": true,
+      "bytes": 4,
+      "allocation": "Alias of _twc_native_backup_state + 548; no extra BSS",
+      "availability": "timing_begin_enabled profile"
+    },
+    "_twc_timing_begin": {
+      "optional": true,
+      "kind": "function",
+      "reference_build_bytes": 92,
+      "supported_commands": [
+        0,
+        16,
+        17
+      ],
+      "header": "timing_begin/twc_timing_begin.h",
+      "fallback_symbol": "_twc_trap_688"
     }
   },
   "default_trap_criteria": {
@@ -572,6 +596,7 @@
   "profile_flags": {
     "start_edge_latch_enabled": "requires native_input_enabled; forces compact_diagnostics and version4",
     "rtc_io_rebase_enabled": "counts at offset64 only in nonterminal versions3/4",
-    "trap_stub_layout": "named_gc or legacy_indexed_13; use explicit retained stub metadata, never infer a named stub by table index"
+    "trap_stub_layout": "named_gc or legacy_indexed_13; use explicit retained stub metadata, never infer a named stub by table index",
+    "timing_begin_enabled": "Requires native-backup and therefore native-input; supports00/10/11, retains688 fallback for all other selectors; report layout unchanged."
   }
 }

@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "name": "start_edges",
+  "source_commit": "80534fbbb92c8c1d2995f4a40968ec44b363c098",
+  "disc_sha256": "9296aa20830fcba87d4d54bdf5105aef29fa91d86982a3ebe5b315e1b3728458",
+  "disc_bytes": 19197024,
+  "captures": [
+    "run13"
+  ],
+  "binary_companion": "TecmoWorldCup98_R03_START_20261129.zip",
+  "scope": "Frozen source/manifest and small resident binaries; full disc is in the private binary companion. Later builds must not overwrite this snapshot.",
+  "files": [
+    {
+      "path": "build_original.py",
+      "bytes": 8858,
+      "sha256": "519055aab7c213ac4f0b49e31205e92966b666047e86c1d4c7d67e6ba9756465"
+    },
+    {
+      "path": "build_report.json",
+      "bytes": 29730,
+      "sha256": "4c861445589639612222428b4e459919e16fab7c600538d05d4958484122c5ed"
+    },
+    {
+      "path": "disc_verification.json",
+      "bytes": 79486,
+      "sha256": "75a052440a480169a10faa57f99b29357cdf286fc78f3269ee891a0ef795745b"
+    },
+    {
+      "path": "game.cue",
+      "bytes": 88,
+      "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+    },
+    {
+      "path": "inspect_state.py",
+      "bytes": 4409,
+      "sha256": "3e7fa810c59ca3462ad539dbdb9b087df90609fe1088c079894797782e064b13"
+    },
+    {
+      "path": "kernel.c",
+      "bytes": 13232,
+      "sha256": "a3f8f29401f194dc7096f210591d935a0a2fb354f900db67ff2c7b8fdace06f4"
+    },
+    {
+      "path": "kernel.h",
+      "bytes": 2837,
+      "sha256": "92ae1fb395788c4be75795e63d03f044d4fd96d807a19339939d0b2e4d3b52b6"
+    },
+    {
+      "path": "kernel.ld",
+      "bytes": 1365,
+      "sha256": "abfde9f3929effa4f0c75af9151868914efb842f51f76ec4da8f8f2cba37873e"
+    },
+    {
+      "path": "payload_generated.h",
+      "bytes": 315,
+      "sha256": "393acfde24a51b98f0da57952d5427f4d42795b9bc2f64f0aaebced9e2dbea8b"
+    },
+    {
+      "path": "payload_manifest.json",
+      "bytes": 120024,
+      "sha256": "f7e997f3a9b099e9c8eddbd842be7f189023e5e2007bf6aa03a64ebbfb16228d"
+    },
+    {
+      "path": "prepare_payload.py",
+      "bytes": 26145,
+      "sha256": "cfa2aaba835d7615b2f506070a02d13bd89f15d4b02d949dd95777442add1822"
+    },
+    {
+      "path": "report_schema.json",
+      "bytes": 13813,
+      "sha256": "8b22b2ab50544a4c4ed0d0ad908028f958d39a600cebd72b68643ff2c0933497"
+    },
+    {
+      "path": "source_inputs.json",
+      "bytes": 9041,
+      "sha256": "9cc894ecd8e52f85e093e503f5686f0810859943d5c32b89eadf3db40c33fb0f"
+    },
+    {
+      "path": "trap_stubs.s",
+      "bytes": 3444,
+      "sha256": "06a4724e765ddc29db55acde482e15cb67e8c6b13f0b30ef4444651a1d7ff364"
+    },
+    {
+      "path": "build/kernel.bin",
+      "bytes": 9196,
+      "sha256": "c531c98eed5b0589940a83723a1ace2e6499bffb92fe40d3c471beb6008bcb75"
+    },
+    {
+      "path": "build/kernel.elf",
+      "bytes": 13128,
+      "sha256": "c093e8ee48406f3f2a789e0df2859ba271e39acc7931310d100d1c8f4c0d7e6d"
+    },
+    {
+      "path": "build/transition.bin",
+      "bytes": 84,
+      "sha256": "ed6919a726e5d4b3220df67ba37becab9ad243f20ff392a61547eb579fdf438a"
+    }
+  ]
+}

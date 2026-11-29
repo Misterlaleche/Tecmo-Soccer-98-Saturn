@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "Each private binary companion pins the matching public source commit and exact disc/state identities. The RTC/intro companion includes a separately labeled partial capture; run12_start is the verified intro/credit video.",
+  "note": "Each private binary companion pins the matching public source commit and exact disc/state identities. START was accepted in fresh run13; the next688 timing operation is a controlled terminal dependency in that snapshot. Historical partial captures remain labeled.",
   "archives": [
     {
       "filename": "TecmoWorldCup98_Auditoria_Archivos_R02_20261129.zip",
@@ -64,6 +64,19 @@
       ],
       "current_disc_sha256": "583541372f92c55d0bc1a1b3de4dcc0fe690b565f96c9c486ab7ce1556061ba6",
       "trace_disc_sha256": "8de02b7e6ddbeb6c9cf8035d9faffe9dea273a2d5d89072e5f4acfacc475ee23"
+    },
+    {
+      "filename": "TecmoWorldCup98_R03_START_20261129.zip",
+      "bytes": 11688049,
+      "sha256": "23737fcf32bc09ecf3923677368cdf1bbd10cd608999b5c8e3ce38f7efb41931",
+      "member_files": 16,
+      "verified": true,
+      "storage": "Separate private binary evidence companion; source/text evidence stays in Git. No BIOS or SDK.",
+      "source_commit": "80534fbbb92c8c1d2995f4a40968ec44b363c098",
+      "captures": [
+        "run13"
+      ],
+      "current_disc_sha256": "9296aa20830fcba87d4d54bdf5105aef29fa91d86982a3ebe5b315e1b3728458"
     }
   ]
 }

@@ -1,3 +1,4 @@
+#include "twc_smpc.h"
 #include "twc_retail_handoff.h"
 
 typedef unsigned char u8;
@@ -12,19 +13,13 @@ typedef unsigned int u32;
 #define PRIVATE(A) ((TWC_STV_WINDOW | 0x20000000u) + ((A) - 0x600u))
 #define WAIT_LIMIT 0x01000000u
 
-static int wait_smpc(void)
-{
-    unsigned n = WAIT_LIMIT;
-    while ((R8(0x20100063u) & 1u) && --n) { }
-    return n != 0u;
-}
 
 static int sound_off(void)
 {
-    if (!wait_smpc()) return 0;
+    if (!twc_wait_smpc()) return 0;
     R8(0x20100063u) = 1u;
     R8(0x2010001fu) = 7u; /* Saturn SNDOFF, replacing ST-V PDR2 reset wiring. */
-    if (!wait_smpc()) return 0;
+    if (!twc_wait_smpc()) return 0;
     return R8(0x2010005fu) == 7u;
 }
 

@@ -26,7 +26,7 @@ python3 native_cd_r03/original_boot/build_original.py --retail-handoff
 
 The default `--region-word 0x4000` is the derived USA ST-V policy word and selects a 24-credit cap. Japan’s source word `0x1000` selects a nine-credit cap. This is an explicit port policy argument, not a value read from the retained retail BIOS API at `0x06000248`, which remains untouched. Both exact values were traced to ST-V ROM `0x3068`; the hardware audit records their provenance.
 
-`--native-backup` requires native input. It binds `0x63c`, `0x644` and `0x674` to a bounded volatile score/statistics store and `0x640` to the same native frame clock used by `0x610`. The store has512 score bytes,32 selected-game statistics bytes, elapsed time and an error word. Arcade backup addresses are opaque tokens translated by the accessor; they are never dereferenced as Saturn pointers. Fresh score bytes are zero and deliberately fail the original checksum, allowing the original game to clear the block and install its own defaults. Invalid modes, slots or bounds terminate with a recorded error. No physical save RAM is written, and this is not persistent saving. The additional `0x688` timing/statistics path remains a controlled trap until separately integrated.
+`--native-backup` requires native input. It binds `0x63c`, `0x644` and `0x674` to a bounded volatile score/statistics store and `0x640` to the same native frame clock used by `0x610`. The store has512 score bytes,32 selected-game statistics bytes, elapsed time and an error word. Arcade backup addresses are opaque tokens translated by the accessor; they are never dereferenced as Saturn pointers. Fresh score bytes are zero and deliberately fail the original checksum, allowing the original game to clear the block and install its own defaults. Invalid modes, slots or bounds terminate with a recorded error. No physical save RAM is written, and this is not persistent saving. Without `--timing-begin`, the additional `0x688` path remains a controlled trap; the optional begin subset is described below.
 
 The default SDK location is `cd_environment/sdk/joengine-2026.7`; `JO_SDK_DIR` can override it. The build uses the supplied SH GCC 8.2.0 toolchain, the shared SDK build lock, the native mastering tools prepared in `cd_environment`, and the independent disc verifier. No game or BIOS download is performed. `--epr` can select another local copy of the exact hash-gated World Cup program; the Soccer variant is rejected.
 
@@ -150,3 +150,26 @@ python3 native_cd_r03/original_boot/build_original.py \
   --retail-handoff --game-adapters --native-input --native-backup \
   --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase --start-edge-latch
 ```
+
+### Timestamp begin service and original team selection
+
+`--timing-begin` requires native backup and binds the observed `0x688` begin selectors00,10 and11. They write the same canonical native frame clock to the global, P1 or P2 timestamp respectively, then set the original dirty byte. The service checks the fresh slot-0 policy and uses the existing backup error word. Invalid slots and every other selector still tail-jump to the retained `0x688` controlled stop with the original command and return address intact. Finish selectors01/20/21, elapsed-time accumulation and optional start/continue statistics are not supplied by this subset.
+
+The two linker aliases consume no additional RAM: `_twc_timing_clock` is frame-state offset36, and `_twc_timing_backup_error` is backup-state offset548. The timestamp destinations remain private-window offsets0x240,0x230 and0x234. Values retain the original clock units; no conversion to seconds is assumed. The component passed156 reference checks covering supported selectors, unsupported selectors and invalid slots, plus independent SH2 ABI review.
+
+Two duplicate helpers were consolidated to fit the92-byte service. The reset/sound finite SMPC wait remains byte-identical, with unchanged timeout and return behavior. The shared big-endian reader remains four volatile byte loads and requires no alignment. No report or state fields were removed. The combined change saved108 bytes before adding the service; the modified input and bridge sources passed their existing362-check and128-assertion suites. The independent final linked review passed42 checks.
+
+The first timestamp-enabled image has BIN SHA-256 `c18ce57330d462b44870abf3971b67f8c1f112648d5c4869286955b07d982c08` and kernel SHA-256 `78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493`. The initialized kernel is9,180 bytes, and the total resident end is `0x06003cd8`, leaving40 bytes before the unchanged private window. The report remains version4/208 but moves to `0x060030dc`; all addresses must be resolved from this build's manifest. The original program still has61 documented patches.
+
+The fresh180-second `evidence/run14` capture used the same real SDL coin/START schedule. It completed68 resource reads with phase5, no controlled trap and no adapter error. The original start transaction remained accepted. The global and P1 timestamp cells both contain7,710; P2 remains zero, and the later canonical clock reads9,654. The independent timing inspector passed15 integrity checks plus the two required begin effects. Separate input verification passed18 integrity checks plus seven START-acceptance checks.
+
+The resumed `evidence/run14_video` capture showed the original **TEAM SELECT** screen with **BRA** highlighted, countdown12 and CREDIT0. Continuity was verified across70 captured frames, with native frame count advancing9,627→9,697 and the same68 completed reads. This establishes visible original team selection after an accepted start. It does not establish a played match or tested audio.
+
+```sh
+python3 native_cd_r03/original_boot/build_original.py \
+  --retail-handoff --game-adapters --native-input --native-backup \
+  --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase \
+  --start-edge-latch --timing-begin
+```
+
+The measurement-only `prototypes/full_timing_build` links the existing complete timing implementation to quantify the remaining cost. It exceeds the resident reservation by280 bytes and is rejected by the unchanged linker assertion. It is not a runnable image and has not replaced the successful begin-only disc.

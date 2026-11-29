@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "scope": "Independently read existing state files; not an emulator/input completion receipt",
+  "inspector_sha256": "230e986dba037e04e603c74d84b83dc9b72524c6b8bacc5fd9d89733ee7fcb02",
+  "report_sha256": "b44c02ea2645156e5f5609359f17164835d3c8c47ca5545a6a5d9e78f01474d6",
+  "checks": [
+    {
+      "name": "four live initialized residents match frozen kernel",
+      "passed": true
+    },
+    {
+      "name": "each captured MCA matches its own receipt",
+      "passed": true
+    },
+    {
+      "name": "three right tests are verified branches from the first baseline",
+      "passed": true
+    },
+    {
+      "name": "no new sample in any branch while every added frame reports busy",
+      "passed": true
+    },
+    {
+      "name": "held capture preserves incomplete event-script and failed validation labels",
+      "passed": true
+    },
+    {
+      "name": "real emulated peripheral changed while native sample remained neutral",
+      "passed": true
+    },
+    {
+      "name": "captured SMPC continuation fields match ordinary VBlank-end wait",
+      "passed": true
+    }
+  ],
+  "all_observation_checks_passed": true
+}
