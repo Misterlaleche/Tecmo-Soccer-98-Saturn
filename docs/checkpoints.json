@@ -170,6 +170,18 @@
       "close_evidence": "Direct run31_video to run32; player/session durations 21180/21186, 20 integrity checks plus 6 expectations and 23 independent checks.",
       "audio_evidence": "Original WAV and MOV contain identical PCM after endian conversion; 72102 sample frames at 44100 Hz. AAC MP4 is a presentation copy. Musical correctness not evaluated.",
       "includes_original_audio_movie": true
+    },
+    {
+      "filename": "TecmoWorldCup98_Saturn_MODE_Candidato_v5_20261129.zip",
+      "bytes": 9569453,
+      "sha256": "47a5827d66c8f4213ab15d396ef28f25135c5e7faf1f820d3635cc892d939aaa",
+      "member_files": 5,
+      "verified": true,
+      "source_commit": "1f466b1fed141b023e6e90802c8b564736d49f1c",
+      "source_tree": "a24542762a9f6be96f5c4ee4bcd8a35732cbeb80",
+      "current_disc_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f",
+      "storage": "Private BIN/CUE candidate delivered separately; not contained in the public Git tree. Source commit identifies native runtime code; renewed verifier/evidence changes follow in Git.",
+      "scope": "MODE folder with unchanged game.bin/game.cue names, instructions, identity and checksums. Physical Saturn/MODE is untested."
     }
   ]
 }

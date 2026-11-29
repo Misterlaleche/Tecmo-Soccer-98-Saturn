@@ -1,0 +1,88 @@
+{
+  "argv": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+    "-video.driver",
+    "softfb",
+    "-sound",
+    "0",
+    "-autosave",
+    "1",
+    "-ss.region_autodetect",
+    "0",
+    "-ss.region_default",
+    "na",
+    "-ss.bios_na_eu",
+    "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+    "-ss.cart",
+    "none",
+    "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.cue"
+  ],
+  "wall_seconds": 180.358,
+  "exit_code": 0,
+  "end_reason": "SIGINT after 180 seconds",
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "input_images_before_run": [
+    {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+    },
+    {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 16715776,
+      "sha256": "515013340abab7aa31635c67773a4107490a22bbe3929bc2a4cd9337232f1435"
+    }
+  ],
+  "input_images_after_run": [
+    {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+    },
+    {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.iso",
+      "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+      "bytes": 16715776,
+      "sha256": "515013340abab7aa31635c67773a4107490a22bbe3929bc2a4cd9337232f1435"
+    }
+  ],
+  "inputs_unchanged_during_run": true,
+  "autosaves": [
+    {
+      "path": "/dev/shm/tecmo_action_edges_evidence/run50_fresh/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+      "bytes": 1691714,
+      "sha256": "8930048989d15e49586b120ed107194822382a9503d75fd36be05fdfccf56217"
+    }
+  ],
+  "capture_mode": "Actual Mednafen machine-state capture, no video recorder",
+  "scope": "Emulator execution only. Independent state verification is a separate step. Sound disabled.",
+  "input_injection": {
+    "preload": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so",
+    "preload_sha256": "d88960ac5fa01b9177504cba6bb87501b8fe13bbd77ac60e2e66d5899e7cc2c4",
+    "script": "/dev/shm/tecmo_action_edges_evidence/run50_fresh/input_schedule.txt",
+    "script_sha256": "ffc387632d6cffe9f8a57b6736ef1bd09ebd8a459c6a71e44a9c5f0605736fd5",
+    "log": "/dev/shm/tecmo_action_edges_evidence/run50_fresh/input_events.jsonl",
+    "launcher_env": {
+      "SHARUN_ALLOW_LD_PRELOAD": "1"
+    },
+    "mechanism": "SDL keyboard events consumed by Mednafen's normal input path; no game RAM writes",
+    "log_sha256": "6a63426d870420fd674ef55e9b62a21ff416ffae316c374d1799a11bf681af88",
+    "inputs_unchanged": true,
+    "validation": {
+      "one_injector_started": true,
+      "no_injector_errors": true,
+      "exact_schedule_submitted": true,
+      "ordered_successful_SDL_queue_events": true,
+      "script_completed_with_keys_released": true,
+      "injector_and_script_unchanged": true
+    },
+    "validated": true,
+    "validation_scope": "Requested host events entered SDL's queue; emulated game response requires separate state/video verification"
+  }
+}

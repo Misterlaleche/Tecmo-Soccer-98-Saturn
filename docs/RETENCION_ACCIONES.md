@@ -1,5 +1,20 @@
 # Candidato v5: A/B/C durante cargas de CD
 
+## Identidad y conservación de la evidencia
+
+El candidato actual fue reconstruido después de un reinicio que borró los
+archivos temporales: los MCA, BIN y vídeos originales v5 de `run34`–`run48`
+ya no están disponibles. Git conserva las fuentes y los informes compactos
+publicados en `native_cd_r03/original_boot/action_edges/evidence/`.
+Estos informes siguen identificando el primer BIN; no son capturas nuevas.
+
+La reconstrucción conserva exactamente KERNEL, TRANSFER y PROGRAM, pero
+el BIN completo tiene otro hash. El registro local
+`action_v5_rebuild_identity.json` acredita esa comparación. Las fuentes
+están publicadas en `checkpoint/action-edge-v5-20261129`, commit
+`1f466b1fed141b023e6e90802c8b564736d49f1c`, con el mismo árbol que el commit
+local `866f81b5da304bb39b11beee129f9a283fdcc399`.
+
 ## Qué cambia
 
 La imagen nueva integra la retención de A/B/C/START de P1/P2 hasta el siguiente
@@ -14,9 +29,10 @@ El perfil anterior sigue disponible. La palabra pendiente continúa en
 Los inspectores rechazan una mezcla de perfiles; en fase terminal R0/R1
 siguen siendo registros atrapados. El informe conserva 208 bytes.
 
-| Artefacto ejecutado | SHA-256 |
+| Artefacto / alcance | SHA-256 |
 |---|---|
-| BIN | `0ebd82972df54ebcf48a21f9946a4f4a4dd64d8e031abca29f1c68d5bc743906` |
+| BIN reconstruido actual | `c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f` |
+| BIN de la primera ejecución v5, perdido | `0ebd82972df54ebcf48a21f9946a4f4a4dd64d8e031abca29f1c68d5bc743906` |
 | KERNEL | `6c20d3bdeef7bb865e10b86cb435d9c4754b208ba1e42d2038ceb5cd6be6ef90` |
 | TRANSFER | `5cb254e9706bd8c656b71f227ac22d11f9691098a057e8a23bddb88048fcabc0` |
 | PROGRAM | `0e45c9a3d7625f2ed141bb1891fe105eb1dc48bac8685cf1a0b655c2d0546bb4` |
@@ -30,11 +46,18 @@ objeto START etiquetado como acciones y el caso inverso. Diez comprobaciones
 del perfil enlazado incluyen corrupción local de los literales esperados;
 esas copias nunca se escriben en la imagen ni se ejecutan.
 
-Con la opción nueva desactivada, KERNEL/TRANSFER/PROGRAM coinciden byte a
-byte con los tres hashes del checkpoint v4. Su imagen y estados se conservan
-separados. La comparación no exige igualdad del ISO, que contiene fechas.
+Con la opción nueva desactivada, la comparación registrada de
+KERNEL/TRANSFER/PROGRAM coincide byte a byte con los tres hashes del
+checkpoint v4. Ese checkpoint tiene su propio archivo preservado, descrito
+en [ESTADO.md](ESTADO.md). La igualdad de payloads no exige igualdad del ISO,
+que contiene fechas, ni convierte estados de otra imagen en evidencia nueva.
 
-## Prueba del problema original
+## Prueba histórica del problema original
+
+Esta sección describe exclusivamente el primer BIN `0ebd…`. Los resultados
+compactos se conservan; los MCA y vídeos usados para obtenerlos se perdieron
+en el reinicio. Los nombres de ejecución siguientes no deben confundirse
+con las nuevas carpetas homónimas bajo `rebuilt/`.
 
 `run34_fresh` es un arranque nuevo de v5, con BIOS suministrada, región emulada
 NA y cartucho `none`. Acepta una moneda y un START P1: un crédito concedido,
@@ -52,10 +75,13 @@ teclado SDL convertidos por Mednafen a mando Saturn, sin escribir RAM.
 | B | `run38_b_pending`, pendiente `01000000` | `run39_b_delivery` | Reconoce el pendiente y sigue sin confirmar |
 | C | `run40_c_pending`, pendiente `02000000` | `run41_c_delivery` | Confirma Japón; contador 8 |
 
-Los tres casos pasan 30 condiciones cada uno en `verify_cd_delivery.py`.
-Comprueban los dos enlaces de reanudación, hashes de MCA/recibos/disco/kernel,
-configuración real de botones, liberación física/nativa/SGL, programa original,
-cola exacta, reconocimiento, temporizador positivo y crédito inalterado. A/C
+Los tres informes registraron 30 condiciones aprobadas cada uno en
+`verify_cd_delivery.py`.
+Registran los dos enlaces de reanudación, hashes de MCA/recibos/disco/kernel,
+configuración de botones, liberación de eventos y capas de entrada,
+programa original, cola exacta, reconocimiento, temporizador positivo y
+crédito inalterado. La comprobación revisada de las capas se describe en la
+sección de reconstrucción; no se afirma neutralidad física. A/C
 alcanzan la espera original `06051c14` con R11=0; B conserva `06051bb8` y
 R11=-1, coherente con la máscara original de confirmación `0e00`.
 
@@ -69,6 +95,94 @@ al timer o a la espera posterior. **Es una inferencia condicionada, no una
 traza de CD por frame.** La evidencia directa es el flanco liberado aún
 pendiente durante la lectura y su reconocimiento posterior con contador 8.
 
+### Observaciones históricas del partido, sin estados conservados
+
+Antes del reinicio se leyó `run43_match_a` frente a una rama neutral del
+mismo portero. A dejó comando original 4 y temporizador positivo, con la
+pila dentro de `0602e9c4`; neutral conservó comando 0. La fuente distingue
+ese comando del 3 usado por vencimiento. En `run46_match_right`, el actor
+humano mostró rumbo `4000`, salida exacta de la tabla original para derecha,
+frente a `e4df` neutral. Las ramas acababan en distintos frames y no se
+atribuyó distancia al botón.
+
+El guardado final de esa revisión no llegó a confirmarse. Estas son notas
+históricas de lecturas completadas, **sin un informe de 30 gates aprobado
+ni MCA disponibles para revalidarlas**. No asignan una acción de pase/tiro;
+la ruta del portero lee entrada mantenida y tampoco prueba por sí sola la
+retención durante CD.
+
+## Reconstrucción y verificación nueva
+
+`run50_fresh` es un arranque nuevo de 180 segundos del BIN `c412…`, con
+salida 0 y entradas sin cambios. Sus JSON registran 13 comprobaciones de
+residente, 13 de RTC y 18 de inicio con cinco expectativas. El estado nuevo
+`8930048989d15e49586b120ed107194822382a9503d75fd36be05fdfccf56217`
+conserva los 9.096 bytes de kernel, fase activa y error 0: 66 lecturas,
+61 ajustes RTC y 9.624 muestras en 9.624 frames, sin ocupado. La moneda y
+START se aceptaron: un crédito concedido, un inicio P1, cero créditos finales.
+
+Los informes consultados son `run50_fresh/run.json`,
+`run50_fresh/independent_validation.json`,
+`run50_fresh/rtc_progress_verification.json` y `run50_start_check.json`, bajo
+`/dev/shm/tecmo_action_edges_evidence/`. Las continuaciones nuevas se guardan
+en `rebuilt/`. La identidad nueva acompaña cada recibo y MCA.
+
+La repetición de entrega durante CD está aprobada en
+`rebuilt_verification/A.json`, `B.json` y `C.json`: 30 comprobaciones cada
+una, sobre el BIN `c412…`. A/C alcanzan la confirmación original con
+temporizador positivo; B reconoce su pendiente sin confirmar. El resumen
+`rebuilt_verification/verification.json` pasa los seis casos: las tres
+positivas y los rechazos esperados de botón incorrecto, cadena invertida y
+estado pendiente usado como entrega. El verificador usado tiene SHA-256
+`c5cb8df4c76c80b5722b884bd675cbe198ae13a559703e6fd22b83a636c92886`.
+
+Su gate de liberación comprueba neutralidad en las capas nativa, privada y
+SGL. También exige observar las serializaciones de ambos puertos periféricos
+y que coincidan entre las capturas pertinentes; **no las interpreta como
+neutralidad física** (`peripheral_neutral: null`). Los intervalos de las
+nuevas ramas son 167/168/164 frames; el componente no explicado por timer o
+espera se reconstruye en 151 bajo las condiciones del selector. Tampoco es
+una traza de CD por frame. El recorrido de partido y el cierre de esta
+imagen se describen a continuación.
+
+### Partido, controles y cierre de la imagen reconstruida
+
+`rebuilt/run42_match_video` muestra Japón–Corea, 0–0 y reloj 78. La
+continuación directa `run46_match_right` → `run48_match_end` pasa **20
+comprobaciones de integridad y seis expectativas de cierre**: las duraciones
+anteriores eran cero; P1 acumula 18.375 ticks y la sesión 18.381. El estado
+final conserva 102 lecturas, 97 ajustes RTC, los 9.096 bytes inicializados
+del kernel y cero errores. Los relojes de cierre 25.950/25.956 son
+reconstrucciones condicionadas; el reloj final observado es 26.154.
+
+La revisión separada de seis capturas de controles pasa 19 condiciones de
+integridad, pero la **atribución de una acción futbolística o un rumbo
+concreto resulta inconclusa**: el actor inicial y el instante final ya no
+reproducen los testigos de la prueba anterior. Los eventos sí se enviaron
+y la lógica avanzó; las diferencias de los estados finales no se convierten
+en una prueba de éxito ni de fallo del mando. Esto no altera los tres
+resultados aprobados de retención A/B/C durante CD.
+
+Los informes nuevos están en
+[`action_edges/evidence/rebuilt`](../native_cd_r03/original_boot/action_edges/evidence/rebuilt/),
+incluidos `rebuilt_full_timing_close.json` y `rebuilt_controls_review.json`.
+
+
+La continuación final `run53_visible_video` muestra **ENGLAND / SUPER
+COUNTER PASS / CREDIT 0** después del cierre. Conserva 179 lecturas,
+174 ajustes RTC, fase 5, residente íntegro y error 0. Las capturas negras
+intermedias coincidían con cargas y fundidos del guion original; se conserva
+la revisión de ese guion y la salida visible, sin aplicar un parche al juego.
+`post_session_fade_review.json` pasa 63 condiciones de lectura, identidad,
+fuente y continuidad sobre seis MCA; el lector temporal incorrecto queda
+expresamente excluido de esa prueba.
+La lectura temporal de fade con anchura y offsets incorrectos está marcada
+`diagnostic_valid: false` y no se usa como prueba de visibilidad.
+
+El [índice de las 32 capturas nuevas](evidence/action_v5_rebuilt_run_index.json)
+vincula recibos, MCA, disco y medios; sus binarios se entregan en el
+checkpoint privado de esta imagen.
+
 ## Pruebas de fuentes
 
 El contrato de acciones utiliza el publicador nativo real y pasa 7.155
@@ -79,7 +193,9 @@ START-only falla el mismo contrato.
 
 Las pruebas del parser pasan 12 métodos, con MCA sintéticos completos y los
 lectores reales, más lectura de estados reales v4/v5. Las opciones de build
-pasan 13 métodos. `tools/check_sources.py` incluye estos contratos junto
+pasan 13 métodos. La protección de las capturas y la delimitación de la
+neutralidad añaden 12 pruebas; los destinos de informes deben ser nuevos y
+quedar fuera de todas las capturas. `tools/check_sources.py` incluye estos contratos junto
 a los anteriores; no necesita ROM, BIOS, SDK ni emulador para esa parte.
 
 ## Reproducción
@@ -101,8 +217,11 @@ python3 native_cd_r03/original_boot/action_edges/test_cd_delivery.py \
   --output-dir /ruta/nueva/resultados
 ```
 
-La última orden necesita el BIN y los estados exactos del checkpoint v5;
-recompilar puede cambiar fechas del disco. No reanudar estados v4 con v5.
+La última orden necesita un conjunto completo de BIN, estados y recibos de
+la misma ejecución. Los informes históricos solos no permiten repetirla;
+los MCA de la primera serie v5 se perdieron. Para el reconstruido se usan
+las nuevas capturas bajo `rebuilt/`. Recompilar puede cambiar fechas del
+disco. No reanudar estados v4 con v5 ni mezclar recibos de ambos BIN v5.
 
 ## Prueba en Saturn con MODE
 

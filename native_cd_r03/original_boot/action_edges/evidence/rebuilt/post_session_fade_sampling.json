@@ -1,0 +1,137 @@
+{
+  "scope": "Neutral direct continuations stopped at a VDP2/fade condition; no state or image writes other than emulator autosaves. Visibility requires the separate video observation.",
+  "runs": [
+    {
+      "capture": "run53_fade_01",
+      "display_on": 1,
+      "clofen": 0,
+      "clofsl": 0,
+      "rgb_a": [
+        0,
+        0,
+        0
+      ],
+      "fade": 0,
+      "phase": 4,
+      "reads": 169,
+      "last_file": "TEXGK1.DAT",
+      "exited_full_black_condition": false
+    },
+    {
+      "capture": "run53_fade_02",
+      "display_on": 1,
+      "clofen": 0,
+      "clofsl": 0,
+      "rgb_a": [
+        0,
+        0,
+        0
+      ],
+      "fade": 0,
+      "phase": 4,
+      "reads": 170,
+      "last_file": "TEXSTDM1.DAT",
+      "exited_full_black_condition": false
+    },
+    {
+      "capture": "run53_fade_03",
+      "display_on": 1,
+      "clofen": 0,
+      "clofsl": 0,
+      "rgb_a": [
+        0,
+        0,
+        0
+      ],
+      "fade": 0,
+      "phase": 4,
+      "reads": 173,
+      "last_file": "MOJI27.BIN",
+      "exited_full_black_condition": false
+    },
+    {
+      "capture": "run53_fade_04",
+      "display_on": 1,
+      "clofen": 0,
+      "clofsl": 0,
+      "rgb_a": [
+        0,
+        0,
+        0
+      ],
+      "fade": 0,
+      "phase": 4,
+      "reads": 174,
+      "last_file": "TEXTM2.DAT",
+      "exited_full_black_condition": false
+    },
+    {
+      "capture": "run53_fade_05",
+      "display_on": 1,
+      "clofen": 0,
+      "clofsl": 0,
+      "rgb_a": [
+        0,
+        0,
+        0
+      ],
+      "fade": 0,
+      "phase": 4,
+      "reads": 176,
+      "last_file": "MSG_OPE1.DAT",
+      "exited_full_black_condition": false
+    },
+    {
+      "capture": "run53_fade_06",
+      "display_on": 1,
+      "clofen": 0,
+      "clofsl": 0,
+      "rgb_a": [
+        0,
+        0,
+        0
+      ],
+      "fade": 0,
+      "phase": 4,
+      "reads": 178,
+      "last_file": "REPLAY04.DAT",
+      "exited_full_black_condition": false
+    },
+    {
+      "capture": "run53_fade_07",
+      "display_on": 1,
+      "clofen": 0,
+      "clofsl": 0,
+      "rgb_a": [
+        0,
+        0,
+        0
+      ],
+      "fade": 0,
+      "phase": 5,
+      "reads": 179,
+      "last_file": "REPLAY04.DAT",
+      "exited_full_black_condition": false
+    },
+    {
+      "capture": "run53_fade_08",
+      "display_on": 1,
+      "clofen": 0,
+      "clofsl": 0,
+      "rgb_a": [
+        0,
+        0,
+        0
+      ],
+      "fade": 0,
+      "phase": 5,
+      "reads": 179,
+      "last_file": "REPLAY04.DAT",
+      "exited_full_black_condition": false
+    }
+  ],
+  "selected_source": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run53_fade_08",
+  "condition_met": false,
+  "diagnostic_valid": false,
+  "invalid_reason": "The temporary diagnostic read the 32-bit original fade level as 16 bits and used incorrect VDP2 RawRegs offsets 0x1b0..0x1b8. These observations do not establish visibility. Emulator receipts and MCA states remain valid and unmodified; a separate corrected review follows."
+}

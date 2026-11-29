@@ -1,0 +1,1292 @@
+{
+  "schema": "twcup98-post-session-fade-review-v1",
+  "created_utc": "2026-11-29T15:22:47.544040+00:00",
+  "scope": "Read-only source/state/receipt review of existing emulator evidence. No emulator, build, source, image or game-memory mutation was performed by this review.",
+  "conclusion": "The three black endpoints are explained by the original full-dark color-offset state during asset loading. The later unchanged-build continuation is visibly rendering the original ENGLAND / SUPER COUNTER PASS attract scene. These endpoints do not establish a rendering regression.",
+  "passed": true,
+  "checks": [
+    {
+      "name": "verified_original_epr_sha256",
+      "passed": true
+    },
+    {
+      "name": "current_kernel_and_program_match_manifest",
+      "passed": true
+    },
+    {
+      "name": "run42_match_video_frame_hash_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "run42_match_video_mp4_hash_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "run42_match_video_state_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "run42_match_video_same_unchanged_disc_and_clean_exit",
+      "passed": true
+    },
+    {
+      "name": "run42_match_video_kernel_and_immutable_program_intact",
+      "passed": true
+    },
+    {
+      "name": "run42_match_video_audited_original_code_and_script_unchanged",
+      "passed": true
+    },
+    {
+      "name": "run42_match_video_live_v5_no_terminal_error",
+      "passed": true
+    },
+    {
+      "name": "run42_match_video_captured_resume_verified",
+      "passed": true
+    },
+    {
+      "name": "run42_match_video_bright_state_matches_original_fade",
+      "passed": true
+    },
+    {
+      "name": "run49_demo_video_frame_hash_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "run49_demo_video_mp4_hash_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "run49_demo_video_state_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "run49_demo_video_same_unchanged_disc_and_clean_exit",
+      "passed": true
+    },
+    {
+      "name": "run49_demo_video_kernel_and_immutable_program_intact",
+      "passed": true
+    },
+    {
+      "name": "run49_demo_video_audited_original_code_and_script_unchanged",
+      "passed": true
+    },
+    {
+      "name": "run49_demo_video_live_v5_no_terminal_error",
+      "passed": true
+    },
+    {
+      "name": "run49_demo_video_captured_resume_verified",
+      "passed": true
+    },
+    {
+      "name": "run49_demo_video_full_dark_matches_original_fade",
+      "passed": true
+    },
+    {
+      "name": "run51_demo_video_frame_hash_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "run51_demo_video_mp4_hash_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "run51_demo_video_state_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "run51_demo_video_same_unchanged_disc_and_clean_exit",
+      "passed": true
+    },
+    {
+      "name": "run51_demo_video_kernel_and_immutable_program_intact",
+      "passed": true
+    },
+    {
+      "name": "run51_demo_video_audited_original_code_and_script_unchanged",
+      "passed": true
+    },
+    {
+      "name": "run51_demo_video_live_v5_no_terminal_error",
+      "passed": true
+    },
+    {
+      "name": "run51_demo_video_captured_resume_verified",
+      "passed": true
+    },
+    {
+      "name": "run51_demo_video_full_dark_matches_original_fade",
+      "passed": true
+    },
+    {
+      "name": "run52_demo_video_frame_hash_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "run52_demo_video_mp4_hash_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "run52_demo_video_state_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "run52_demo_video_same_unchanged_disc_and_clean_exit",
+      "passed": true
+    },
+    {
+      "name": "run52_demo_video_kernel_and_immutable_program_intact",
+      "passed": true
+    },
+    {
+      "name": "run52_demo_video_audited_original_code_and_script_unchanged",
+      "passed": true
+    },
+    {
+      "name": "run52_demo_video_live_v5_no_terminal_error",
+      "passed": true
+    },
+    {
+      "name": "run52_demo_video_captured_resume_verified",
+      "passed": true
+    },
+    {
+      "name": "run52_demo_video_full_dark_matches_original_fade",
+      "passed": true
+    },
+    {
+      "name": "run53_fade_07_state_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "run53_fade_07_same_unchanged_disc_and_clean_exit",
+      "passed": true
+    },
+    {
+      "name": "run53_fade_07_kernel_and_immutable_program_intact",
+      "passed": true
+    },
+    {
+      "name": "run53_fade_07_audited_original_code_and_script_unchanged",
+      "passed": true
+    },
+    {
+      "name": "run53_fade_07_live_v5_no_terminal_error",
+      "passed": true
+    },
+    {
+      "name": "run53_fade_07_captured_resume_verified",
+      "passed": true
+    },
+    {
+      "name": "run53_fade_07_bright_state_matches_original_fade",
+      "passed": true
+    },
+    {
+      "name": "run53_visible_video_frame_hash_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "run53_visible_video_mp4_hash_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "run53_visible_video_state_matches_receipt",
+      "passed": true
+    },
+    {
+      "name": "run53_visible_video_same_unchanged_disc_and_clean_exit",
+      "passed": true
+    },
+    {
+      "name": "run53_visible_video_kernel_and_immutable_program_intact",
+      "passed": true
+    },
+    {
+      "name": "run53_visible_video_audited_original_code_and_script_unchanged",
+      "passed": true
+    },
+    {
+      "name": "run53_visible_video_live_v5_no_terminal_error",
+      "passed": true
+    },
+    {
+      "name": "run53_visible_video_captured_resume_verified",
+      "passed": true
+    },
+    {
+      "name": "run53_visible_video_bright_state_matches_original_fade",
+      "passed": true
+    },
+    {
+      "name": "run51_demo_video_live_stack_matches_original_loader_calls",
+      "passed": true
+    },
+    {
+      "name": "run52_demo_video_live_stack_matches_original_loader_calls",
+      "passed": true
+    },
+    {
+      "name": "run51_current_opcode24_replay21_next_fadein",
+      "passed": true
+    },
+    {
+      "name": "run52_current_opcode30_cup_load_then_fadein_sequence",
+      "passed": true,
+      "detail": {
+        "raw_start": "0x73dcd",
+        "raw_end_exclusive": "0x73ddf",
+        "expected_hex": "303200b6373818533b00011b1d3b00411c1d",
+        "actual_hex": "303200b6373818533b00011b1d3b00411c1d",
+        "report_transcription_correction": "The first report assembly mistakenly expected 0x3b at 0x73dde; direct original EPR inspection confirms 0x1d (wait fade). No game/source/state change."
+      }
+    },
+    {
+      "name": "run53_visible_direct_resume_of_bright07",
+      "passed": true
+    },
+    {
+      "name": "run53_visible_independent_validation.json_matches_actual_state_and_passes",
+      "passed": true
+    },
+    {
+      "name": "run53_visible_rtc_progress_verification.json_matches_actual_state_and_passes",
+      "passed": true
+    },
+    {
+      "name": "temporary_wrong_offset_diagnostic_is_explicitly_invalid",
+      "passed": true
+    },
+    {
+      "name": "visible_capture_lineage_reaches_dark_run52",
+      "passed": true
+    }
+  ],
+  "identity": {
+    "bin_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f",
+    "actual_bin": {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.bin",
+      "bytes": 19197024,
+      "sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+    },
+    "manifest": {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/payload_manifest.json",
+      "bytes": 125582,
+      "sha256": "b6f2f6d757bc6b2f7ae419bd9080e4533419fb480bc6d240564e008679338357"
+    },
+    "kernel": {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/cd/KERNEL.BIN",
+      "bytes": 9096,
+      "sha256": "6c20d3bdeef7bb865e10b86cb435d9c4754b208ba1e42d2038ceb5cd6be6ef90"
+    },
+    "program": {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/cd/PROGRAM.BIN",
+      "bytes": 1015808,
+      "sha256": "0e45c9a3d7625f2ed141bb1891fe105eb1dc48bac8685cf1a0b655c2d0546bb4"
+    },
+    "transfer": {
+      "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/cd/TRANSFER.BIN",
+      "bytes": 536,
+      "sha256": "5cb254e9706bd8c656b71f227ac22d11f9691098a057e8a23bddb88048fcabc0"
+    },
+    "original_epr": {
+      "path": "/workspace/scratch/9ccfcf27ee46/intake_r02/recovered/epr20819.24",
+      "bytes": 1048576,
+      "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+    },
+    "report_address": "0x6003088"
+  },
+  "decoding": {
+    "state_reader": {
+      "path": "/workspace/scratch/9ccfcf27ee46/cd_environment/read_state_memory.py",
+      "bytes": 4476,
+      "sha256": "8e3dfcf12eb6ab0bd687b3372d0d926c314dc52b199bebb50994390dac630ab4"
+    },
+    "vdp2": "RawRegs are serialized little-endian uint16 values; byte offsets below are from RawRegs start.",
+    "register_offsets": {
+      "TVMD": "0x0",
+      "BGON": "0x20",
+      "CLOFEN": "0x110",
+      "CLOFSL": "0x112",
+      "COAR": "0x114",
+      "COAG": "0x116",
+      "COAB": "0x118"
+    },
+    "workram": "Swap adjacent bytes within serialized uint16 words using memory_bytes; thereafter decode original Saturn words/longs big-endian.",
+    "fade_level": {
+      "address": "0x06096214",
+      "width_bits": 32,
+      "endianness": "big"
+    },
+    "color_offset_signed_bits": 9,
+    "dark_raw": 256,
+    "dark_signed": -256,
+    "bright_captured_raw": 511,
+    "bright_captured_signed": -1,
+    "primary_register_source": {
+      "path": "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/jo_engine/jo/sega_saturn.h",
+      "bytes": 56952,
+      "sha256": "29e0cc441c3d96b771c95ea85509f9b08e5086f7ca3231362d2359ab165fbe3f",
+      "lines": "410-414"
+    },
+    "primary_signed_offset_source": {
+      "path": "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/jo_engine/vdp2.c",
+      "bytes": 234288,
+      "sha256": "b3dfb6a53a7c5124b2ec18c5c649c37d084229df93c282c4bdb6649d73a7a418",
+      "lines": "305-306, 4357-4362"
+    }
+  },
+  "observations": {
+    "run42_match_video": {
+      "run_dir": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run42_match_video",
+      "receipt": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run42_match_video/run.json",
+        "bytes": 4436,
+        "sha256": "7941d6e47a64ab5d2f937bd091b1641ec56f61f722cea6d20f94f7cd4e44b147"
+      },
+      "state": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run42_match_video/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+        "bytes": 1684161,
+        "sha256": "4141630c5cd090744c41254cf65e63d2cb25007d50332021dbaf3cb407ab3f6f"
+      },
+      "source_autosave_sha256": "de7e1ec7506f7e310c4bcc8a9270a01eea5959a3ed2e5adac60b3cf2e67199b2",
+      "report": {
+        "magic": "0x54574b34",
+        "version": 5,
+        "bytes": 208,
+        "phase": 5,
+        "error": 0,
+        "completed_reads": 91,
+        "rtc_rebases": 86
+      },
+      "native_frames": 14821,
+      "native_clock": 14862,
+      "vdp2": {
+        "DisplayOn": 1,
+        "RawRegs_field_bytes": 512,
+        "registers": {
+          "TVMD": "0x81c3",
+          "BGON": "0x1013",
+          "CLOFEN": "0x0053",
+          "CLOFSL": "0x0000",
+          "COAR": "0x01ff",
+          "COAG": "0x01ff",
+          "COAB": "0x01ff"
+        },
+        "rgb_a_signed_9bit": [
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "original_fade": {
+        "control_address": "0x0609620c",
+        "raw16": "00000000000f000000001ff000000111",
+        "state_u16": 0,
+        "phase_u16": 0,
+        "speed_u16": 15,
+        "level_u32": 8176,
+        "level_hex": "0x1ff0",
+        "step_u32": 273,
+        "sgl_rgb_shadow_hex": "01ff01ff01ff"
+      },
+      "scene": {
+        "active_byte": 0,
+        "script_start": "0x6073c41",
+        "script_next": "0x6073d36",
+        "current_tcb": "0x6078288",
+        "process_index_if_tcb": null,
+        "process7_tcb_words": [
+          "0x1",
+          "0x60c637c",
+          "0x601728c",
+          "0x60c6000"
+        ],
+        "process7_status": "0x0",
+        "saved_sp_warning": "A currently executing or inactive task has no asserted current yield frame; source attribution below uses live stack words only."
+      },
+      "file_log": {
+        "caller_return": "0x60078b2",
+        "destination": "0x200000",
+        "file_bytes": "0x85ab8",
+        "lba": "0x6b3",
+        "result": "0x0",
+        "diagnostic_fnv": "0xb3b80281",
+        "kind": "0x1",
+        "filename": "MOTION.DAT"
+      },
+      "live_source_spans_equal_original": {
+        "replay_opcode24": true,
+        "cup_opcode30": true,
+        "cup_two_read_path": true,
+        "fade_script_commands": true,
+        "script_wait_command": true,
+        "fade_control_entrypoints": true,
+        "fade_level_to_rgb": true,
+        "sgl_rgb_shadow_setter": true,
+        "replay_load_then_fadein_script": true,
+        "cup_load_then_fadein_script": true
+      },
+      "frame": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run42_match_video/frame.png",
+        "bytes": 123001,
+        "sha256": "2907dbe024258f877bbf2b96574a2af40fcca6946629a51ba14d7002f9bf18af"
+      },
+      "video_recorded_frames": 70,
+      "video_duration_seconds": "1.167800",
+      "mp4": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run42_match_video/capture.mp4",
+        "bytes": 3854246,
+        "sha256": "e5c51499d13517c4a49ae7f1f262843869c0b94acc34b44250d0d2e0aa43f5c5"
+      },
+      "independent_validation.json": {
+        "file": {
+          "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run42_match_video/independent_validation.json",
+          "bytes": 5050,
+          "sha256": "fac23e3bfee2ae391e68ca357bed709123d3741a1c8be07ea96f67e2c9479325"
+        },
+        "passed": true,
+        "check_count": 13,
+        "state_sha256": "4141630c5cd090744c41254cf65e63d2cb25007d50332021dbaf3cb407ab3f6f"
+      },
+      "rtc_progress_verification.json": {
+        "file": {
+          "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run42_match_video/rtc_progress_verification.json",
+          "bytes": 4360,
+          "sha256": "55666294cf23e3c9679f79b3d3e47877651ea8bdc79212e2ba1e05e5531a0d29"
+        },
+        "passed": true,
+        "check_count": 13,
+        "state_sha256": "4141630c5cd090744c41254cf65e63d2cb25007d50332021dbaf3cb407ab3f6f"
+      }
+    },
+    "run49_demo_video": {
+      "run_dir": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run49_demo_video",
+      "receipt": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run49_demo_video/run.json",
+        "bytes": 4433,
+        "sha256": "aec0df33c2bd395396d693d1a126549f3a08fedb2314f1cbb767e788d0a2c586"
+      },
+      "state": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run49_demo_video/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+        "bytes": 1711774,
+        "sha256": "617043bc2546d4fc9f6a32b7342c682ca3ca08b227269986938d20461e054232"
+      },
+      "source_autosave_sha256": "59cd6f588ba1d180dacb33c2c5775624749fdc05583776888647f1ea995781f4",
+      "report": {
+        "magic": "0x54574b34",
+        "version": 5,
+        "bytes": 208,
+        "phase": 4,
+        "error": 0,
+        "completed_reads": 118,
+        "rtc_rebases": 113
+      },
+      "native_frames": 28864,
+      "native_clock": 28944,
+      "vdp2": {
+        "DisplayOn": 1,
+        "RawRegs_field_bytes": 512,
+        "registers": {
+          "TVMD": "0x81c3",
+          "BGON": "0x1013",
+          "CLOFEN": "0x0053",
+          "CLOFSL": "0x0000",
+          "COAR": "0x0100",
+          "COAG": "0x0100",
+          "COAB": "0x0100"
+        },
+        "rgb_a_signed_9bit": [
+          -256,
+          -256,
+          -256
+        ]
+      },
+      "original_fade": {
+        "control_address": "0x0609620c",
+        "raw16": "00030001000f00000000100000000111",
+        "state_u16": 3,
+        "phase_u16": 1,
+        "speed_u16": 15,
+        "level_u32": 4096,
+        "level_hex": "0x1000",
+        "step_u32": 273,
+        "sgl_rgb_shadow_hex": "010001000100"
+      },
+      "scene": {
+        "active_byte": 0,
+        "script_start": "0x6074cce",
+        "script_next": "0x6074e05",
+        "current_tcb": "0x6078048",
+        "process_index_if_tcb": 1,
+        "process7_tcb_words": [
+          "0x6d",
+          "0x60c637c",
+          "0x601728c",
+          "0x60c6000"
+        ],
+        "process7_status": "0x0",
+        "saved_sp_warning": "A currently executing or inactive task has no asserted current yield frame; source attribution below uses live stack words only."
+      },
+      "file_log": {
+        "caller_return": "0x60078b2",
+        "destination": "0x200000",
+        "file_bytes": "0x85ab8",
+        "lba": "0x6b3",
+        "result": "0xffffffff",
+        "diagnostic_fnv": "0x0",
+        "kind": "0x1",
+        "filename": "MOTION.DAT"
+      },
+      "live_source_spans_equal_original": {
+        "replay_opcode24": true,
+        "cup_opcode30": true,
+        "cup_two_read_path": true,
+        "fade_script_commands": true,
+        "script_wait_command": true,
+        "fade_control_entrypoints": true,
+        "fade_level_to_rgb": true,
+        "sgl_rgb_shadow_setter": true,
+        "replay_load_then_fadein_script": true,
+        "cup_load_then_fadein_script": true
+      },
+      "frame": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run49_demo_video/frame.png",
+        "bytes": 993,
+        "sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+      },
+      "video_recorded_frames": 104,
+      "video_duration_seconds": "1.735000",
+      "mp4": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run49_demo_video/capture.mp4",
+        "bytes": 3943,
+        "sha256": "83ecebe13d390628256b85ec8853dfe334913d569d3080125430fd29c8380827"
+      },
+      "independent_validation.json": {
+        "file": {
+          "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run49_demo_video/independent_validation.json",
+          "bytes": 5015,
+          "sha256": "5e0d40f7ef8b7d330869a20eb6603d910fd742485b5a8b2f78dc394a581f59b7"
+        },
+        "passed": true,
+        "check_count": 13,
+        "state_sha256": "617043bc2546d4fc9f6a32b7342c682ca3ca08b227269986938d20461e054232"
+      },
+      "rtc_progress_verification.json": {
+        "file": {
+          "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run49_demo_video/rtc_progress_verification.json",
+          "bytes": 4369,
+          "sha256": "0ea7ca7042fef2e7f967de70bda1dd979d84228eb374ca674804b3f0260ea7bb"
+        },
+        "passed": true,
+        "check_count": 13,
+        "state_sha256": "617043bc2546d4fc9f6a32b7342c682ca3ca08b227269986938d20461e054232"
+      }
+    },
+    "run51_demo_video": {
+      "run_dir": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run51_demo_video",
+      "receipt": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run51_demo_video/run.json",
+        "bytes": 4434,
+        "sha256": "a3ec6d46a6b4b56031f8b69cd6a05dc8b7e3e37b612708f02d6d1a91406d1933"
+      },
+      "state": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run51_demo_video/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+        "bytes": 1645770,
+        "sha256": "9867e03b9b61838af1025fb4a1977d9bcc272d3c39a92b11d04afe57a6bce899"
+      },
+      "source_autosave_sha256": "36e16f1dade92dab67fcf19135d547e0433f1cb4a3460b3a6a840ecc3c2cfedc",
+      "report": {
+        "magic": "0x54574b34",
+        "version": 5,
+        "bytes": 208,
+        "phase": 4,
+        "error": 0,
+        "completed_reads": 151,
+        "rtc_rebases": 146
+      },
+      "native_frames": 32504,
+      "native_clock": 32595,
+      "vdp2": {
+        "DisplayOn": 1,
+        "RawRegs_field_bytes": 512,
+        "registers": {
+          "TVMD": "0x81c3",
+          "BGON": "0x1013",
+          "CLOFEN": "0x0053",
+          "CLOFSL": "0x0000",
+          "COAR": "0x0100",
+          "COAG": "0x0100",
+          "COAB": "0x0100"
+        },
+        "rgb_a_signed_9bit": [
+          -256,
+          -256,
+          -256
+        ]
+      },
+      "original_fade": {
+        "control_address": "0x0609620c",
+        "raw16": "00000001000400000000100000000400",
+        "state_u16": 0,
+        "phase_u16": 1,
+        "speed_u16": 4,
+        "level_u32": 4096,
+        "level_hex": "0x1000",
+        "step_u32": 1024,
+        "sgl_rgb_shadow_hex": "010001000100"
+      },
+      "scene": {
+        "active_byte": 1,
+        "script_start": "0x6073c41",
+        "script_next": "0x6073d2b",
+        "current_tcb": "0x60780a8",
+        "process_index_if_tcb": 7,
+        "process7_tcb_words": [
+          "0x900000",
+          "0x60c637c",
+          "0x601728c",
+          "0x60c6000"
+        ],
+        "process7_status": "0x90",
+        "saved_sp_warning": "A currently executing or inactive task has no asserted current yield frame; source attribution below uses live stack words only."
+      },
+      "file_log": {
+        "caller_return": "0x6016cc2",
+        "destination": "0x6079480",
+        "file_bytes": "0x17100",
+        "lba": "0xd8a",
+        "result": "0xffffffff",
+        "diagnostic_fnv": "0x0",
+        "kind": "0x1",
+        "filename": "REPLAY21.DAT"
+      },
+      "live_source_spans_equal_original": {
+        "replay_opcode24": true,
+        "cup_opcode30": true,
+        "cup_two_read_path": true,
+        "fade_script_commands": true,
+        "script_wait_command": true,
+        "fade_control_entrypoints": true,
+        "fade_level_to_rgb": true,
+        "sgl_rgb_shadow_setter": true,
+        "replay_load_then_fadein_script": true,
+        "cup_load_then_fadein_script": true
+      },
+      "frame": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run51_demo_video/frame.png",
+        "bytes": 993,
+        "sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+      },
+      "video_recorded_frames": 106,
+      "video_duration_seconds": "1.768400",
+      "mp4": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run51_demo_video/capture.mp4",
+        "bytes": 3973,
+        "sha256": "c3961894a99782e1a7e8e0642e75f1d71cac2410e1151a32f9c9a910e23810d5"
+      },
+      "independent_validation.json": {
+        "file": {
+          "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run51_demo_video/independent_validation.json",
+          "bytes": 5067,
+          "sha256": "79d849daca7ff8a544aee1d88d94482767cbd65d7abbdb79f7b2900806da7bc3"
+        },
+        "passed": true,
+        "check_count": 13,
+        "state_sha256": "9867e03b9b61838af1025fb4a1977d9bcc272d3c39a92b11d04afe57a6bce899"
+      },
+      "rtc_progress_verification.json": {
+        "file": {
+          "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run51_demo_video/rtc_progress_verification.json",
+          "bytes": 4370,
+          "sha256": "d8cd11d77d02f0308ec7b16fefac3876a13f02c73bf95d171e1a6a6a1cb39acc"
+        },
+        "passed": true,
+        "check_count": 13,
+        "state_sha256": "9867e03b9b61838af1025fb4a1977d9bcc272d3c39a92b11d04afe57a6bce899"
+      },
+      "live_stack_witnesses": {
+        "0x60c6370": "0x6016cc2",
+        "0x60c6394": "0x6017a30"
+      }
+    },
+    "run52_demo_video": {
+      "run_dir": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run52_demo_video",
+      "receipt": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run52_demo_video/run.json",
+        "bytes": 4433,
+        "sha256": "9227b6720a09f47f3999924b7ff56396f8fff646fa0a6fbd749ead4a22f23257"
+      },
+      "state": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run52_demo_video/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+        "bytes": 1687968,
+        "sha256": "33ba3b91abf1b0e1464a42581d89c9ceb41343fe1644969edc4a338cf5f245c8"
+      },
+      "source_autosave_sha256": "6be0edced712e4c5faa44dafd11c82b7d38e8bb4e4b056abe97928ce85b4218e",
+      "report": {
+        "magic": "0x54574b34",
+        "version": 5,
+        "bytes": 208,
+        "phase": 4,
+        "error": 0,
+        "completed_reads": 167,
+        "rtc_rebases": 162
+      },
+      "native_frames": 34572,
+      "native_clock": 34668,
+      "vdp2": {
+        "DisplayOn": 1,
+        "RawRegs_field_bytes": 512,
+        "registers": {
+          "TVMD": "0x81c3",
+          "BGON": "0x1003",
+          "CLOFEN": "0x0053",
+          "CLOFSL": "0x0000",
+          "COAR": "0x0100",
+          "COAG": "0x0100",
+          "COAB": "0x0100"
+        },
+        "rgb_a_signed_9bit": [
+          -256,
+          -256,
+          -256
+        ]
+      },
+      "original_fade": {
+        "control_address": "0x0609620c",
+        "raw16": "00000001000400000000100000000400",
+        "state_u16": 0,
+        "phase_u16": 1,
+        "speed_u16": 4,
+        "level_u32": 4096,
+        "level_hex": "0x1000",
+        "step_u32": 1024,
+        "sgl_rgb_shadow_hex": "010001000100"
+      },
+      "scene": {
+        "active_byte": 1,
+        "script_start": "0x6073c41",
+        "script_next": "0x6073dce",
+        "current_tcb": "0x60780a8",
+        "process_index_if_tcb": 7,
+        "process7_tcb_words": [
+          "0x900000",
+          "0x60c637c",
+          "0x601728c",
+          "0x60c6000"
+        ],
+        "process7_status": "0x90",
+        "saved_sp_warning": "A currently executing or inactive task has no asserted current yield frame; source attribution below uses live stack words only."
+      },
+      "file_log": {
+        "caller_return": "0x600892a",
+        "destination": "0x2a8000",
+        "file_bytes": "0x6330",
+        "lba": "0x3b8",
+        "result": "0xffffffff",
+        "diagnostic_fnv": "0x0",
+        "kind": "0x1",
+        "filename": "CUP_CEL.DAT"
+      },
+      "live_source_spans_equal_original": {
+        "replay_opcode24": true,
+        "cup_opcode30": true,
+        "cup_two_read_path": true,
+        "fade_script_commands": true,
+        "script_wait_command": true,
+        "fade_control_entrypoints": true,
+        "fade_level_to_rgb": true,
+        "sgl_rgb_shadow_setter": true,
+        "replay_load_then_fadein_script": true,
+        "cup_load_then_fadein_script": true
+      },
+      "frame": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run52_demo_video/frame.png",
+        "bytes": 993,
+        "sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+      },
+      "video_recorded_frames": 288,
+      "video_duration_seconds": "4.804700",
+      "mp4": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run52_demo_video/capture.mp4",
+        "bytes": 364648,
+        "sha256": "997b5d161f8c8431b31c42ca931573952bc0574d5914e11df628419f46081379"
+      },
+      "independent_validation.json": {
+        "file": {
+          "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run52_demo_video/independent_validation.json",
+          "bytes": 5007,
+          "sha256": "45cf3d2cb4fbfc945668c79d8712c7cc0e15290680db9163aea8181429e02658"
+        },
+        "passed": true,
+        "check_count": 13,
+        "state_sha256": "33ba3b91abf1b0e1464a42581d89c9ceb41343fe1644969edc4a338cf5f245c8"
+      },
+      "rtc_progress_verification.json": {
+        "file": {
+          "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run52_demo_video/rtc_progress_verification.json",
+          "bytes": 4364,
+          "sha256": "e870042bb91cdcbce12d4d388b4077d6b9927ae894eb97cc7c9ba9888254d94c"
+        },
+        "passed": true,
+        "check_count": 13,
+        "state_sha256": "33ba3b91abf1b0e1464a42581d89c9ceb41343fe1644969edc4a338cf5f245c8"
+      },
+      "live_stack_witnesses": {
+        "0x60c6344": "0x600892a",
+        "0x60c6378": "0x600892a",
+        "0x60c6398": "0x6017bcc"
+      }
+    },
+    "run53_fade_07": {
+      "run_dir": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run53_fade_07",
+      "receipt": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run53_fade_07/run.json",
+        "bytes": 6317,
+        "sha256": "1e5788f2a461491a7f630960217bc857833f999136528cf9550c05f9c39ba985"
+      },
+      "state": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run53_fade_07/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+        "bytes": 1652341,
+        "sha256": "8d0601fc922cfe41907745a884aa78307bb0db2c77e6b610ffc12b3d7b9364f0"
+      },
+      "source_autosave_sha256": "d343f0aab2ff22b6ed763c78a54b4e392a6f1399904cb0c66e1327a8694a38ea",
+      "report": {
+        "magic": "0x54574b34",
+        "version": 5,
+        "bytes": 208,
+        "phase": 5,
+        "error": 0,
+        "completed_reads": 179,
+        "rtc_rebases": 174
+      },
+      "native_frames": 35757,
+      "native_clock": 35856,
+      "vdp2": {
+        "DisplayOn": 1,
+        "RawRegs_field_bytes": 512,
+        "registers": {
+          "TVMD": "0x81c3",
+          "BGON": "0x1013",
+          "CLOFEN": "0x0053",
+          "CLOFSL": "0x0000",
+          "COAR": "0x01ff",
+          "COAG": "0x01ff",
+          "COAB": "0x01ff"
+        },
+        "rgb_a_signed_9bit": [
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "original_fade": {
+        "control_address": "0x0609620c",
+        "raw16": "000000000004000000001ff000000400",
+        "state_u16": 0,
+        "phase_u16": 0,
+        "speed_u16": 4,
+        "level_u32": 8176,
+        "level_hex": "0x1ff0",
+        "step_u32": 1024,
+        "sgl_rgb_shadow_hex": "01ff01ff01ff"
+      },
+      "scene": {
+        "active_byte": 1,
+        "script_start": "0x6073c41",
+        "script_next": "0x6073e0d",
+        "current_tcb": "0x6078288",
+        "process_index_if_tcb": null,
+        "process7_tcb_words": [
+          "0x800001",
+          "0x60c637c",
+          "0x601728c",
+          "0x60c6000"
+        ],
+        "process7_status": "0x80",
+        "saved_sp_warning": "A currently executing or inactive task has no asserted current yield frame; source attribution below uses live stack words only."
+      },
+      "file_log": {
+        "caller_return": "0x6016cc2",
+        "destination": "0x6079480",
+        "file_bytes": "0x1ad00",
+        "lba": "0xaa9",
+        "result": "0x0",
+        "diagnostic_fnv": "0x729c62ac",
+        "kind": "0x1",
+        "filename": "REPLAY04.DAT"
+      },
+      "live_source_spans_equal_original": {
+        "replay_opcode24": true,
+        "cup_opcode30": true,
+        "cup_two_read_path": true,
+        "fade_script_commands": true,
+        "script_wait_command": true,
+        "fade_control_entrypoints": true,
+        "fade_level_to_rgb": true,
+        "sgl_rgb_shadow_setter": true,
+        "replay_load_then_fadein_script": true,
+        "cup_load_then_fadein_script": true
+      }
+    },
+    "run53_visible_video": {
+      "run_dir": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run53_visible_video",
+      "receipt": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run53_visible_video/run.json",
+        "bytes": 4440,
+        "sha256": "8565d68e8c5a64753188d7895c9a448913318555bce4052c0458a1fef5b5e47c"
+      },
+      "state": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run53_visible_video/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+        "bytes": 1658320,
+        "sha256": "cfe810a88d65a4a558db535c5879262048bff45d728c9a82cbcf06f07a11fe5c"
+      },
+      "source_autosave_sha256": "8d0601fc922cfe41907745a884aa78307bb0db2c77e6b610ffc12b3d7b9364f0",
+      "report": {
+        "magic": "0x54574b34",
+        "version": 5,
+        "bytes": 208,
+        "phase": 5,
+        "error": 0,
+        "completed_reads": 179,
+        "rtc_rebases": 174
+      },
+      "native_frames": 35834,
+      "native_clock": 35934,
+      "vdp2": {
+        "DisplayOn": 1,
+        "RawRegs_field_bytes": 512,
+        "registers": {
+          "TVMD": "0x81c3",
+          "BGON": "0x1013",
+          "CLOFEN": "0x0053",
+          "CLOFSL": "0x0000",
+          "COAR": "0x01ff",
+          "COAG": "0x01ff",
+          "COAB": "0x01ff"
+        },
+        "rgb_a_signed_9bit": [
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "original_fade": {
+        "control_address": "0x0609620c",
+        "raw16": "000000000004000000001ff000000400",
+        "state_u16": 0,
+        "phase_u16": 0,
+        "speed_u16": 4,
+        "level_u32": 8176,
+        "level_hex": "0x1ff0",
+        "step_u32": 1024,
+        "sgl_rgb_shadow_hex": "01ff01ff01ff"
+      },
+      "scene": {
+        "active_byte": 1,
+        "script_start": "0x6073c41",
+        "script_next": "0x6073e0d",
+        "current_tcb": "0x6078288",
+        "process_index_if_tcb": null,
+        "process7_tcb_words": [
+          "0x800001",
+          "0x60c637c",
+          "0x601728c",
+          "0x60c6000"
+        ],
+        "process7_status": "0x80",
+        "saved_sp_warning": "A currently executing or inactive task has no asserted current yield frame; source attribution below uses live stack words only."
+      },
+      "file_log": {
+        "caller_return": "0x6016cc2",
+        "destination": "0x6079480",
+        "file_bytes": "0x1ad00",
+        "lba": "0xaa9",
+        "result": "0x0",
+        "diagnostic_fnv": "0x729c62ac",
+        "kind": "0x1",
+        "filename": "REPLAY04.DAT"
+      },
+      "live_source_spans_equal_original": {
+        "replay_opcode24": true,
+        "cup_opcode30": true,
+        "cup_two_read_path": true,
+        "fade_script_commands": true,
+        "script_wait_command": true,
+        "fade_control_entrypoints": true,
+        "fade_level_to_rgb": true,
+        "sgl_rgb_shadow_setter": true,
+        "replay_load_then_fadein_script": true,
+        "cup_load_then_fadein_script": true
+      },
+      "frame": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run53_visible_video/frame.png",
+        "bytes": 81007,
+        "sha256": "190bda71b8c75d5889ea5e411377fdb71c2d4fcb7b73e60c202b039c097f6645"
+      },
+      "video_recorded_frames": 77,
+      "video_duration_seconds": "1.284600",
+      "mp4": {
+        "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run53_visible_video/capture.mp4",
+        "bytes": 3212108,
+        "sha256": "428c6dcd770dac71185e74e466b0b3589be62f4d3adb4dc1706121e7f0af1755"
+      },
+      "independent_validation.json": {
+        "file": {
+          "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run53_visible_video/independent_validation.json",
+          "bytes": 5077,
+          "sha256": "50141c876fdd8e17491043a92aaa877fdfd2c48b238a8d9b0f1a19d1f6fff273"
+        },
+        "passed": true,
+        "check_count": 13,
+        "state_sha256": "cfe810a88d65a4a558db535c5879262048bff45d728c9a82cbcf06f07a11fe5c"
+      },
+      "rtc_progress_verification.json": {
+        "file": {
+          "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run53_visible_video/rtc_progress_verification.json",
+          "bytes": 4371,
+          "sha256": "58ea599809cd1ff05e264a3ef8b514cc50234fbd4b496b86b84e8a6c597014c7"
+        },
+        "passed": true,
+        "check_count": 13,
+        "state_sha256": "cfe810a88d65a4a558db535c5879262048bff45d728c9a82cbcf06f07a11fe5c"
+      }
+    }
+  },
+  "source_proof": {
+    "mapping": "runtime address = raw EPR offset + 0x06000000",
+    "spans": [
+      {
+        "name": "replay_opcode24",
+        "raw_start": "0x17a1c",
+        "raw_end_exclusive": "0x17a32",
+        "runtime_start": "0x6017a1c",
+        "sha256": "1f7af6768c861543071ed2e22b0133afbfa5e920b105ad9a73ab515f77170240"
+      },
+      {
+        "name": "cup_opcode30",
+        "raw_start": "0x17bc6",
+        "raw_end_exclusive": "0x17bd0",
+        "runtime_start": "0x6017bc6",
+        "sha256": "20418657ca9700b506df0eb2f6b48f59d3a1ad60023df6775a8987a643742205"
+      },
+      {
+        "name": "cup_two_read_path",
+        "raw_start": "0x891c",
+        "raw_end_exclusive": "0x8944",
+        "runtime_start": "0x600891c",
+        "sha256": "4240375fefc6bc0707c7f406b01d91f9bae6456fda3b95a7d22078536fccfa69"
+      },
+      {
+        "name": "fade_script_commands",
+        "raw_start": "0x17d32",
+        "raw_end_exclusive": "0x17d62",
+        "runtime_start": "0x6017d32",
+        "sha256": "09b9ca57833f9c4b0a01a9959b3cd29afdbe87eb63301b5e28d9ba483eaa4d10"
+      },
+      {
+        "name": "script_wait_command",
+        "raw_start": "0x17d9a",
+        "raw_end_exclusive": "0x17dc2",
+        "runtime_start": "0x6017d9a",
+        "sha256": "80580f6510cfd9ec58f2ae37a2fb68764c5cc55a170e7ffa03bc7899ec195d34"
+      },
+      {
+        "name": "fade_control_entrypoints",
+        "raw_start": "0x3de92",
+        "raw_end_exclusive": "0x3ded4",
+        "runtime_start": "0x603de92",
+        "sha256": "7d291c230644a88bddb983179bcce90637ab74251cfc2b58642c03dce0ce33c7"
+      },
+      {
+        "name": "fade_level_to_rgb",
+        "raw_start": "0x3e0e0",
+        "raw_end_exclusive": "0x3e0fe",
+        "runtime_start": "0x603e0e0",
+        "sha256": "6d4b6e2916c7f74f6d9a3292fca88a2ba9799c413339a65d6cf510e99ae26039"
+      },
+      {
+        "name": "sgl_rgb_shadow_setter",
+        "raw_start": "0x5b0ec",
+        "raw_end_exclusive": "0x5b0fa",
+        "runtime_start": "0x605b0ec",
+        "sha256": "9dd10a94d9deb0509b42f4e7ef05a8c5f10bbe6d4a2ec85092925e6636dd1a98"
+      },
+      {
+        "name": "replay_load_then_fadein_script",
+        "raw_start": "0x73d16",
+        "raw_end_exclusive": "0x73d2d",
+        "runtime_start": "0x6073d16",
+        "sha256": "f95c98efd80574ae266e9bf5527591f8983845f6219ea9b20b74f58f1743ae07"
+      },
+      {
+        "name": "cup_load_then_fadein_script",
+        "raw_start": "0x73dc6",
+        "raw_end_exclusive": "0x73ddf",
+        "runtime_start": "0x6073dc6",
+        "sha256": "e7ab1d36f2cca064bdce37fc4a077ba7b052731e78edc459dee4571c0f059159"
+      }
+    ],
+    "fade_path": "Original 0x0603e0e0 loads a 32-bit level from control+8 and shifts right arithmetically four times. 0x0605b0ec writes the same RGB values to GBR+0x1d4/0x1d6/0x1d8. Captured GBR shadow at 0x060ffdd4/6/8 agrees with VDP2 A offsets.",
+    "run49": "Active process1 loads MOTION.DAT from original caller return 0x060078b2. Scene-active byte is zero; script pointers and process7 saved stack are stale and are not evidence of a currently executing script.",
+    "run51": {
+      "current_opcode_address": "0x06073d29",
+      "current_opcode_hex": "24",
+      "parameter_hex": "15",
+      "meaning": "Load REPLAY21.DAT via original 0x06016c92, return 0x06016cc2; next original opcode at 0x06073d2b is fade-in 0x1b.",
+      "live_scene_return": "0x06017a30"
+    },
+    "run52": {
+      "current_opcode_address": "0x06073dcd",
+      "current_opcode_hex": "30",
+      "meaning": "Original scene calls 0x0600891c and is in CUP_CEL.DAT. That function next loads POL_CUP.DAT before returning to script.",
+      "live_scene_return": "0x06017bcc",
+      "next_fadein_address": "0x06073dd8",
+      "bounded_next_sequence": [
+        {
+          "address": "0x06073dce",
+          "hex": "3200b6"
+        },
+        {
+          "address": "0x06073dd1",
+          "hex": "37"
+        },
+        {
+          "address": "0x06073dd2",
+          "hex": "38"
+        },
+        {
+          "address": "0x06073dd3",
+          "hex": "1853"
+        },
+        {
+          "address": "0x06073dd5",
+          "hex": "3b0001",
+          "meaning": "wait 1 scheduler tick"
+        },
+        {
+          "address": "0x06073dd8",
+          "hex": "1b",
+          "meaning": "fade-in"
+        },
+        {
+          "address": "0x06073dd9",
+          "hex": "1d",
+          "meaning": "wait fade completion"
+        },
+        {
+          "address": "0x06073dda",
+          "hex": "3b0041",
+          "meaning": "wait 65 scheduler ticks"
+        },
+        {
+          "address": "0x06073ddd",
+          "hex": "1c",
+          "meaning": "later fade-out"
+        },
+        {
+          "address": "0x06073dde",
+          "hex": "1d",
+          "meaning": "wait later fade-out completion"
+        }
+      ]
+    }
+  },
+  "correct_observation_condition": {
+    "condition": "DisplayOn == 1; CLOFEN == 0x53; CLOFSL == 0; each COAR/COAG/COAB != 0x0100; BE32[0x06096214] > 0x1000.",
+    "meaning": "Candidate departure from full-dark fade for this captured profile; visible pixels still require a frame/video.",
+    "limitation": "A sampled endpoint every three wall seconds may skip a short visible scene. The source gives scheduler waits, not a CD wall-time guarantee."
+  },
+  "excluded_temporary_diagnostic": {
+    "file": {
+      "path": "/dev/shm/tecmo_action_edges_evidence/post_session_fade_sampling.json",
+      "bytes": 3024,
+      "sha256": "7c449d2042a8e408f63120bb33cdf7c7d94b35b20935df3057d9b0cea7729b18"
+    },
+    "diagnostic_valid": false,
+    "reason": "The temporary diagnostic read the 32-bit original fade level as 16 bits and used incorrect VDP2 RawRegs offsets 0x1b0..0x1b8. These observations do not establish visibility. Emulator receipts and MCA states remain valid and unmodified; a separate corrected review follows.",
+    "not_used_as_verdict": [
+      "condition_met",
+      "selected_source"
+    ],
+    "capture_receipts_and_states": "Remain usable and unmodified; this review decodes them independently with correct offsets and widths."
+  },
+  "visible_exit": {
+    "run": "run53_visible_video",
+    "parent": "run53_fade_07",
+    "manually_observed_image": "Original ENGLAND banner, SUPER COUNTER PASS text, stadium, pitch, players and CREDIT 0.",
+    "frame": {
+      "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run53_visible_video/frame.png",
+      "bytes": 81007,
+      "sha256": "190bda71b8c75d5889ea5e411377fdb71c2d4fcb7b73e60c202b039c097f6645"
+    },
+    "mp4": {
+      "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run53_visible_video/capture.mp4",
+      "bytes": 3212108,
+      "sha256": "428c6dcd770dac71185e74e466b0b3589be62f4d3adb4dc1706121e7f0af1755"
+    },
+    "lineage_to_dark_run52": [
+      {
+        "child": "run53_visible_video",
+        "parent": "run53_fade_07",
+        "parent_state_sha256": "8d0601fc922cfe41907745a884aa78307bb0db2c77e6b610ffc12b3d7b9364f0",
+        "actual_parent_hash_and_receipt_match": true
+      },
+      {
+        "child": "run53_fade_07",
+        "parent": "run53_fade_06",
+        "parent_state_sha256": "d343f0aab2ff22b6ed763c78a54b4e392a6f1399904cb0c66e1327a8694a38ea",
+        "actual_parent_hash_and_receipt_match": true
+      },
+      {
+        "child": "run53_fade_06",
+        "parent": "run53_fade_05",
+        "parent_state_sha256": "e00410b547aa1cd5efe8b1c714f9d07f7023b047505a38a4f00b4fd061c7468f",
+        "actual_parent_hash_and_receipt_match": true
+      },
+      {
+        "child": "run53_fade_05",
+        "parent": "run53_fade_04",
+        "parent_state_sha256": "bd6944916df6d463763c2ba2d545c06a00f1cfca01d00797c320f4a0a2e36725",
+        "actual_parent_hash_and_receipt_match": true
+      },
+      {
+        "child": "run53_fade_04",
+        "parent": "run53_fade_03",
+        "parent_state_sha256": "851d8ff11b3735c6c5d5f25c8a20636899e028d4472e2224b873ebb2d1baa1b4",
+        "actual_parent_hash_and_receipt_match": true
+      },
+      {
+        "child": "run53_fade_03",
+        "parent": "run53_fade_02",
+        "parent_state_sha256": "7d6da7f36f19509ca0559acb24ae9b5f9bafda3943b21df03286eaea4f347e62",
+        "actual_parent_hash_and_receipt_match": true
+      },
+      {
+        "child": "run53_fade_02",
+        "parent": "run53_fade_01",
+        "parent_state_sha256": "3e2578e833d36ad76e8784e5c973a97efbd560d48f726e4a74e06e484a4d0265",
+        "actual_parent_hash_and_receipt_match": true
+      },
+      {
+        "child": "run53_fade_01",
+        "parent": "run52_demo_video",
+        "parent_state_sha256": "33ba3b91abf1b0e1464a42581d89c9ceb41343fe1644969edc4a338cf5f245c8",
+        "actual_parent_hash_and_receipt_match": true
+      }
+    ],
+    "native_frames_delta": 77,
+    "completed_reads": 179,
+    "rtc_rebases": 174
+  },
+  "limits": [
+    "Emulator evidence only; no Saturn hardware validation.",
+    "No audio inference: these captures used sound disabled.",
+    "Does not certify every later attract cycle or quantify CD loading latency.",
+    "No new inference about gameplay button actions.",
+    "Other intermediate fade states were used only for receipt/hash lineage; their VDP2/fade contents are not independently reported here."
+  ]
+}

@@ -2,13 +2,21 @@
 
 Port en desarrollo de **Tecmo World Cup '98 de Sega ST-V a Sega Saturn**, con carga desde CD y dispositivos que presentan una unidad de CD, como MODE. El trabajo ejecuta el programa SH-2 original y adapta sus dependencias del cartucho y del hardware arcade.
 
-## Candidato actual v5
+## Candidato actual v5 reconstruido
 
-**A/B/C/START ya se conservan durante las cargas del CD.** Un arranque nuevo acepta moneda/START y muestra Japón–Corea; las pruebas reales de A, B y C durante lectura pasan 30 comprobaciones cada una. A/C confirman antes del timeout y B mantiene el selector abierto. El perfil nuevo usa reporte v5, 9.096 bytes de kernel y deja 124 bytes libres. El perfil anterior sigue siendo reproducible.
+**La retención A/B/C/START está integrada y el candidato se ha reconstruido.** Su BIN actual es `c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f`. KERNEL, TRANSFER y PROGRAM coinciden exactamente con los del primer v5; el disco completo tiene una identidad nueva. El perfil usa reporte v5/208, 9.096 bytes de kernel y deja 124 bytes libres.
+
+Un reinicio borró los MCA, BIN y vídeos originales de `run34`–`run48`. Sus informes compactos publicados siguen en Git y conservan el hash anterior, `0ebd82972df54ebcf48a21f9946a4f4a4dd64d8e031abca29f1c68d5bc743906`. Registran las primeras pruebas de A/B/C durante lectura. Los nuevos resultados de la imagen reconstruida se identifican por separado.
+
+### Reconstrucción y verificación nueva
+
+El arranque nuevo `run50_fresh`, de 180 segundos, acepta moneda y START: un inicio P1 y cero créditos restantes. Los JSON nuevos acreditan 13 comprobaciones de residente, 13 de RTC y 18 de inicio con cinco expectativas, 66 lecturas, 61 ajustes RTC y 9.624 muestras sin ocupado; el kernel está íntegro y el motor activo, sin error.
+
+Las tres pruebas nuevas de A/B/C durante CD pasan 30 condiciones cada una; A/C confirman antes del timeout y B mantiene el selector abierto. También pasan los tres controles negativos por rechazo esperado. Los informes `rebuilt_verification/` pertenecen al BIN `c412…` y distinguen las capas de entrada decodificadas de la comparación de serialización periférica, sin afirmar neutralidad física. La nueva imagen llega a Japón–Corea; el cierre de P1 y de sesión pasa 20 comprobaciones de integridad y seis expectativas. La continuación final vuelve a la demostración «ENGLAND / SUPER COUNTER PASS», con CREDIT 0, 179 lecturas, 174 ajustes RTC, fase activa y error cero. La atribución detallada de acciones futbolísticas en las nuevas capturas sigue siendo inconclusa.
 
 [Estado y pruebas del candidato](docs/RETENCION_ACCIONES.md) · [Reproducción](docs/RECUPERAR.md) · [Continuidad](docs/ESTADO.md)
 
-Saturn/MODE físico, respaldo persistente, P2 y cobertura completa de acciones y modos siguen pendientes. Las pruebas nuevas se hicieron en Mednafen, con BIOS aportada y cartucho RAM desactivado.
+Saturn/MODE físico, respaldo persistente, P2 y cobertura completa de acciones y modos siguen pendientes. Las ejecuciones documentadas usan Mednafen, BIOS aportada y cartucho RAM desactivado. Las lecturas anteriores de A del portero y rumbo de campo se recogen como observaciones históricas sin estados conservados en [RETENCION_ACCIONES.md](docs/RETENCION_ACCIONES.md).
 
 ## Checkpoint anterior v4: ciclo completo y audio
 
@@ -18,7 +26,7 @@ Para incorporar el servicio completo `0x688`, la inicialización de un solo uso 
 
 **También se ha capturado PCM real del emulador:** `run28_audio` contiene 72.102 muestras por canal, a 44.100 Hz y dos canales, durante 1,635 segundos. La señal varía y la continuidad del estado está verificada. No se ha evaluado todavía si la música, las voces o los efectos coinciden con el juego de referencia.
 
-El checkpoint anterior Japón–Escocia ya verificó movimiento y una acción de P1, además de navegación y confirmación de equipo. La corrección del orden de muestreo antes de INTBACK y la retención de START siguen activas. El prototipo de retención A/B/C no está integrado. Las pruebas usan Mednafen y BIOS retail, sin cartucho de expansión; Saturn/MODE físico, persistencia del respaldo y la cobertura completa de controles/modos siguen pendientes.
+El checkpoint anterior Japón–Escocia ya verificó movimiento y una acción de P1, además de navegación y confirmación de equipo. La corrección del orden de muestreo antes de INTBACK y la retención de START siguen activas. A/B/C aún no estaba integrado en ese checkpoint v4; sí lo está en el candidato v5 descrito arriba. Las pruebas usan Mednafen y BIOS retail, sin cartucho de expansión; Saturn/MODE físico, persistencia del respaldo y la cobertura completa de controles/modos siguen pendientes.
 
 [English overview](docs/README_EN.md) · [Reconstruir el entorno](docs/RECUPERAR.md) · [Estado y siguiente paso](docs/ESTADO.md) · [Cierre, arranque temporal y audio](docs/CIERRE_Y_AUDIO.md) · [Arquitectura](docs/ARQUITECTURA.md)
 

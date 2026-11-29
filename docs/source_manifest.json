@@ -19,8 +19,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 10550,
-      "sha256": "0f8d3a713f95fc6733ef1ace1d644f90b976d95d7937aca430f9ea8057efde20"
+      "bytes": 12272,
+      "sha256": "f068e2fd02ed131bbad2f0ff898d92f061204b7916be0cbe257a10ad14f467aa"
     },
     {
       "path": "THIRD_PARTY.md",
@@ -154,8 +154,8 @@
     },
     {
       "path": "docs/ARQUITECTURA.md",
-      "bytes": 8055,
-      "sha256": "5944059603e85d45eb132a46700fb272bc29f5a6432457d9f6ef836f462d08cb"
+      "bytes": 8541,
+      "sha256": "b4942559c215a3d81940bd9db65883608ab67bd17779e4fb4d608f949332ddf4"
     },
     {
       "path": "docs/CIERRE_Y_AUDIO.md",
@@ -169,33 +169,38 @@
     },
     {
       "path": "docs/ESTADO.md",
-      "bytes": 23036,
-      "sha256": "11fa952bf56ed80058c4e293bcabcc0c091bc630d4db28d1796ad6a117c53cc3"
+      "bytes": 28844,
+      "sha256": "f2cecd09d5b62ed6fe14eb478158c2fdee9e1239cfa04edc22ae2bdeb638fa69"
     },
     {
       "path": "docs/README_EN.md",
-      "bytes": 6581,
-      "sha256": "782422bb9aec91e103c981645608ff88a0b72e21e2c8570e3a9828ebee781229"
+      "bytes": 10688,
+      "sha256": "b33d6d22daf2b7233497260735266d73823a567b923a0079ecd67d910383f498"
     },
     {
       "path": "docs/RECUPERAR.md",
-      "bytes": 16509,
-      "sha256": "5b3ed06ad8daf1ce1fe5271b3228a1a5c9496d2a47fbb2845d6cf986d78d7709"
+      "bytes": 18144,
+      "sha256": "7298c8ddcbc2acc2ac58b299fef63cf84b49dc40cecebe501e8d0346d8e35c19"
     },
     {
       "path": "docs/RETENCION_ACCIONES.md",
-      "bytes": 7046,
-      "sha256": "9956f96e2dae3fc03c9695587b907178bdee9eb2d5f66a1f613a6d0e296a2ae4"
+      "bytes": 14001,
+      "sha256": "535fcb0be71cbf3457e0dd6f8556391dd869e300efde2f9cf905acb8f909a46d"
     },
     {
       "path": "docs/VALIDACION.md",
-      "bytes": 8992,
-      "sha256": "333a39b895f4d386464c268ba89c02d8084d2df8ffc0f21929cd9c074ecded48"
+      "bytes": 9708,
+      "sha256": "7e4dfe936d8a6e0723f52b0f32c4ef69245d5a99403b30631a0806888a6ce145"
     },
     {
       "path": "docs/checkpoints.json",
-      "bytes": 7033,
-      "sha256": "df0e34b684b553cd7643b511842aee82254757fc2b02e1ee318d0194814302b6"
+      "bytes": 7849,
+      "sha256": "879b2320f129ec1cce4c57c437d59cf5ae4c2274c5fd7216b71c80c8dc8d3d8c"
+    },
+    {
+      "path": "docs/evidence/action_v5_rebuilt_run_index.json",
+      "bytes": 21194,
+      "sha256": "4ecd0194eec2041eb494295037d6494c87416f6d21953b6d5448b505555be5dd"
     },
     {
       "path": "docs/evidence/catalog_manifest.json",
@@ -2118,14 +2123,374 @@
       "sha256": "62ed46429276eb4aa4d8947516788780e14d42dbda9f0bffa1b162a960dad2dc"
     },
     {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/action_v5_rebuild_identity.json",
+      "bytes": 577,
+      "sha256": "411cae1c7d6ee610850133b04237da43037e695482fa83ff6aa138632d37d35d"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/capture_output_test.txt",
+      "bytes": 2279,
+      "sha256": "b5bbb0cb60ab34c061d431ed8e0078d151fd57456cb49261b2141feb27decbd9"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/cd_A.json",
+      "bytes": 64244,
+      "sha256": "eebc42d1517c9df230ad74a70bda5331f26840504b62898047c048be57a3780d"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/cd_B.json",
+      "bytes": 64274,
+      "sha256": "df9528175e870830905e4ef75fbcd01491f1465983895f1082305e755177f62f"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/cd_C.json",
+      "bytes": 64244,
+      "sha256": "2fa0f268585c8dca14ea7294b4b61dd5df2a398e2c96493307788844888752bc"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/cd_no_delivery.json",
+      "bytes": 66399,
+      "sha256": "281c55c90c9906f48833199569f5ca924183e90f0040d65ea0a4927a9c3c7b9c"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/cd_reverse_chain.json",
+      "bytes": 64273,
+      "sha256": "1323aff5e8d98a2124aee0786f92b69ebadefec0649f599436f8d546eda5f2ae"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/cd_verification.json",
+      "bytes": 2695,
+      "sha256": "8281f13c8b3d82e437657627d050c06019016022eb99b51658f17bb01f92bc88"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/cd_wrong_button.json",
+      "bytes": 64249,
+      "sha256": "7895e34c712afa2ad67badad07e569f3407ab9a0aa490f380a6b574d7cb728c1"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/post_session_fade_review.json",
+      "bytes": 44593,
+      "sha256": "bff07119226f5e0d46e26206947979c259ef03a5df17b48059d2e4c2022c8e58"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/post_session_fade_review.md",
+      "bytes": 5995,
+      "sha256": "97b61448650d215d8888a516b31f4814672d0a858a82f1aa53a3dfde91c842bf"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/post_session_fade_sampling.json",
+      "bytes": 3024,
+      "sha256": "7c449d2042a8e408f63120bb33cdf7c7d94b35b20935df3057d9b0cea7729b18"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/rebuilt_close_rtc.json",
+      "bytes": 191,
+      "sha256": "c801d9f1cfaa9d4a57a63b32bbf7e187435223cb892a1811222a9f5699fcd1dc"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/rebuilt_controls_review.json",
+      "bytes": 59428,
+      "sha256": "09683395d0a8924e876f8bf2d30c70cdd93831c86b0cb6ed695524b8b996bb47"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/rebuilt_controls_review.md",
+      "bytes": 2072,
+      "sha256": "b5fde9450d07dc8efe4e6ccf1c522103c26c87f75a9075b8be8a19fc86662569"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/rebuilt_demo_rtc.json",
+      "bytes": 193,
+      "sha256": "6bef96201264c7b962f024a247ef023acf940a03a62771fc1c591d4c10d52b0a"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/rebuilt_final_rtc.json",
+      "bytes": 193,
+      "sha256": "55530dfd98f809dcab4e4bb380dd2cd6977b6de3f26ea69043b9e68cca9e01d7"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/rebuilt_final_timing.json",
+      "bytes": 11479,
+      "sha256": "949ef5e89a2f9512704fdd3d37c98a9df17123b3972ed09693d4955363518d79"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/rebuilt_full_timing_close.json",
+      "bytes": 17668,
+      "sha256": "0d44b28a60ece6fad2454b3985913574c6fe5d95a6b1c4c5481bf06294d990a5"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/rebuilt_last_rtc.json",
+      "bytes": 193,
+      "sha256": "008d4ea94eb55e8448ee43e933b2ec7dd835f7d10a341c32feb0a569755a5776"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/rebuilt_match_rtc.json",
+      "bytes": 192,
+      "sha256": "8288d16d5720877d8d790a6e2f8c7c7075aa2d6bd71d070e05947ec58337a29e"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/rebuilt_native_profile.json",
+      "bytes": 1745,
+      "sha256": "b1e828028b5706f39e901544eb8ca210008a183eb2ccd8c33856a3f3e5b06dff"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/rebuilt_visible_rtc.json",
+      "bytes": 196,
+      "sha256": "1f18a6ace0f22ab1674e032f7b4fe02f9759ed0d29667d9ce6fc579c066425dc"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/rebuilt_visible_timing.json",
+      "bytes": 11481,
+      "sha256": "09c4c8741c04647d19a1598d7ee27c3386005cd2cf0e048c6a7f5df7f6de4ab8"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run34_menu/run.json",
+      "bytes": 4399,
+      "sha256": "0177b0a94af6322c9938e5ab24555dd09b1c4b2e21d2a79169041daa9dab05b5"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run35_right_load/run.json",
+      "bytes": 7554,
+      "sha256": "21e60aee3db5317e73493e8251562c51acf3086d5e1417e2b26bb5a0b726eea2"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run36_a_pending/run.json",
+      "bytes": 7582,
+      "sha256": "f092cc5ac35d7e30fada88104e9f756594768de93a8a28d0c02b8b7b0abd1e9e"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run37_a_delivery/run.json",
+      "bytes": 6339,
+      "sha256": "181b06d27d1df53e4d727d04394bb34db41b52c266e9fe13a8184601f22344ec"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run38_b_pending/run.json",
+      "bytes": 7583,
+      "sha256": "43a4e640462ad7daa10937c04eecf33568a8e59661806df61950cc6459e38b14"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run39_b_delivery/run.json",
+      "bytes": 6339,
+      "sha256": "567d806ea44fb4e2afd710ec938f8f51851b58f76a386888e6d21f0c29d647b5"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run40_c_pending/run.json",
+      "bytes": 7583,
+      "sha256": "1703fa00bccd03c8c645ea575ab1052d0e879eeee836f5fa6a4ed54e04a9db8e"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run41_c_delivery/run.json",
+      "bytes": 6339,
+      "sha256": "fd47e80674fe15e9142d0962946149c25735ad3b21542b443f0a32e6e86a3a2f"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run42_match_entry/run.json",
+      "bytes": 6355,
+      "sha256": "07638e3f509b7c9d5907ee45e4fbaf40b2877d79521df049039fb7052976e45f"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run42_match_video/independent_validation.json",
+      "bytes": 5050,
+      "sha256": "fac23e3bfee2ae391e68ca357bed709123d3741a1c8be07ea96f67e2c9479325"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run42_match_video/rtc_progress_verification.json",
+      "bytes": 4360,
+      "sha256": "55666294cf23e3c9679f79b3d3e47877651ea8bdc79212e2ba1e05e5531a0d29"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run42_match_video/run.json",
+      "bytes": 4436,
+      "sha256": "7941d6e47a64ab5d2f937bd091b1641ec56f61f722cea6d20f94f7cd4e44b147"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run43_match_a/run.json",
+      "bytes": 7577,
+      "sha256": "5661fae5b649d19bbec9dfdc87a62f1ce1a25edffbed450976c8a03ffe5d19b1"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run44_match_neutral/run.json",
+      "bytes": 6369,
+      "sha256": "014ec4b9231ba202298354f0f905bc98424a034ea105fe472d34e65d9fee609c"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run45_after_action/run.json",
+      "bytes": 6340,
+      "sha256": "29579ceb59067b9fd3ed5a3eac44b17d5b181c3925ba100591745f03c5388e3d"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run46_match_right/run.json",
+      "bytes": 7610,
+      "sha256": "31e3933c56bcd592ce72fcad717c04c974828ef8cb71385e170e8e070f3940b4"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run47_match_neutral/run.json",
+      "bytes": 6375,
+      "sha256": "c9f5e821dccfc880a8080260ec1eef556d81971aae363149a752010566cb61d6"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run48_match_end/independent_validation.json",
+      "bytes": 5058,
+      "sha256": "938a452eddedb0b547317d57b9be7f3d78f5bb545e84c74e5ca3a832fffef94c"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run48_match_end/rtc_progress_verification.json",
+      "bytes": 4363,
+      "sha256": "125d5dcf719c9b319957a1e8ca5adb2883a5a4e33c392afd58e1ea9fc82d2430"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run48_match_end/run.json",
+      "bytes": 6356,
+      "sha256": "1ca7bbf82e0e0c93b7d48d4949a3933f45b93e46f800c3e3d5fcb0b222f0c23d"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run49_demo_return/run.json",
+      "bytes": 6350,
+      "sha256": "96ea87bdfe4fe819a0df7d97bd6527c6d77ae59cf80488385eb5201891473851"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run49_demo_video/independent_validation.json",
+      "bytes": 5015,
+      "sha256": "5e0d40f7ef8b7d330869a20eb6603d910fd742485b5a8b2f78dc394a581f59b7"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run49_demo_video/rtc_progress_verification.json",
+      "bytes": 4369,
+      "sha256": "0ea7ca7042fef2e7f967de70bda1dd979d84228eb374ca674804b3f0260ea7bb"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run49_demo_video/run.json",
+      "bytes": 4433,
+      "sha256": "aec0df33c2bd395396d693d1a126549f3a08fedb2314f1cbb767e788d0a2c586"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run50_fresh/independent_validation.json",
+      "bytes": 5030,
+      "sha256": "6b2b52db005be2c5e5a3264650ba2799ddb4fd9593abb68c8f8c6372c4aa97d9"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run50_fresh/rtc_progress_verification.json",
+      "bytes": 4349,
+      "sha256": "e60bb04bfe521852f143255f48b7b9213ecfef2f07637e9666c277405380f81f"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run50_fresh/run.json",
+      "bytes": 3672,
+      "sha256": "e66200912db267e1c41f2ceb14edae9b08eafad1fc40e02c0ffada2d79cc810e"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run50_rtc_check.json",
+      "bytes": 178,
+      "sha256": "3981c5c7137b12bff87d59df09bec34c79c1849a7cce5784102bae91b28e9b17"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run50_start_check.json",
+      "bytes": 10486,
+      "sha256": "9e6efdd74f6b2b06c6a20bc723c7306e2f26af188f047bc7dac0d05853b08115"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run51_demo_video/independent_validation.json",
+      "bytes": 5067,
+      "sha256": "79d849daca7ff8a544aee1d88d94482767cbd65d7abbdb79f7b2900806da7bc3"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run51_demo_video/rtc_progress_verification.json",
+      "bytes": 4370,
+      "sha256": "d8cd11d77d02f0308ec7b16fefac3876a13f02c73bf95d171e1a6a6a1cb39acc"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run51_demo_video/run.json",
+      "bytes": 4434,
+      "sha256": "a3ec6d46a6b4b56031f8b69cd6a05dc8b7e3e37b612708f02d6d1a91406d1933"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run51_post_session/run.json",
+      "bytes": 6363,
+      "sha256": "9aa702d920a566188c095f65ff0bd286c2090ca86e4b1b11f490e014e8d96772"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run52_demo_video/independent_validation.json",
+      "bytes": 5007,
+      "sha256": "45cf3d2cb4fbfc945668c79d8712c7cc0e15290680db9163aea8181429e02658"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run52_demo_video/rtc_progress_verification.json",
+      "bytes": 4364,
+      "sha256": "e870042bb91cdcbce12d4d388b4077d6b9927ae894eb97cc7c9ba9888254d94c"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run52_demo_video/run.json",
+      "bytes": 4433,
+      "sha256": "9227b6720a09f47f3999924b7ff56396f8fff646fa0a6fbd749ead4a22f23257"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run52_postload/run.json",
+      "bytes": 6343,
+      "sha256": "c025a33459b220f33ecf8beeb3b93f24adf1e86181a5b0847af297f6d9ab8255"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run53_fade_01/run.json",
+      "bytes": 6335,
+      "sha256": "d2177c75d8bed1967dd601a180c86b68547e3606d38ec2845c31d3eb8c60a66a"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run53_fade_02/run.json",
+      "bytes": 6316,
+      "sha256": "8ef744012ffceb53885352e2ad075e6274d350cdc8fd5cb15bab6978de99a684"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run53_fade_03/run.json",
+      "bytes": 6317,
+      "sha256": "bca81d68dbf76d349f90506dad628cc8c43c0c9830641602f34da88cb992b3bb"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run53_fade_04/run.json",
+      "bytes": 6317,
+      "sha256": "fd9bcffaaedb8034fbebced92beab160c715bdf8f6f087b552e1d1cc40973c6f"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run53_fade_05/run.json",
+      "bytes": 6317,
+      "sha256": "26ab7302af326bbb0b67d3a3b05aaebe50e085548115c2179a2a4d66f451fc5e"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run53_fade_06/run.json",
+      "bytes": 6317,
+      "sha256": "69d907c065fa6b3a944263dfbf7bc5910c1df2be4cec14404afb118909bfac30"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run53_fade_07/run.json",
+      "bytes": 6317,
+      "sha256": "1e5788f2a461491a7f630960217bc857833f999136528cf9550c05f9c39ba985"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run53_fade_08/run.json",
+      "bytes": 6317,
+      "sha256": "fbb01b85b6a7639f7dad5ef9a1ad57b9a6b5cfd41a1846844c5e7b1e0b593c08"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run53_visible_video/independent_validation.json",
+      "bytes": 5077,
+      "sha256": "50141c876fdd8e17491043a92aaa877fdfd2c48b238a8d9b0f1a19d1f6fff273"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run53_visible_video/rtc_progress_verification.json",
+      "bytes": 4371,
+      "sha256": "58ea599809cd1ff05e264a3ef8b514cc50234fbd4b496b86b84e8a6c597014c7"
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/evidence/rebuilt/run53_visible_video/run.json",
+      "bytes": 4440,
+      "sha256": "8565d68e8c5a64753188d7895c9a448913318555bce4052c0458a1fef5b5e47c"
+    },
+    {
       "path": "native_cd_r03/original_boot/action_edges/test_action_edges.c",
       "bytes": 5093,
       "sha256": "b13a0a34aeb0df8aee85535b39be0f4a8c50ce6a93fba26e3e853e241e50a2f6"
     },
     {
       "path": "native_cd_r03/original_boot/action_edges/test_cd_delivery.py",
-      "bytes": 3605,
-      "sha256": "ae75461e57e9b999fd52d3b96108125a4de8eac68c1d11a9c704a79a6724fe3d"
+      "bytes": 4555,
+      "sha256": "143e2442058276fd6ae9422cd8c1acbe4a6ced75513d36808bf8c42d6364254e"
     },
     {
       "path": "native_cd_r03/original_boot/action_edges/twc_action_edges.c",
@@ -2139,8 +2504,8 @@
     },
     {
       "path": "native_cd_r03/original_boot/action_edges/verify_cd_delivery.py",
-      "bytes": 21203,
-      "sha256": "f72ef1d878e2f864b622f41add967df86c9552fd19f97d0c2da4f47e97b31542"
+      "bytes": 22673,
+      "sha256": "c5cb8df4c76c80b5722b884bd675cbe198ae13a559703e6fd22b83a636c92886"
     },
     {
       "path": "native_cd_r03/original_boot/action_edges/verify_native_profile.py",
@@ -2220,7 +2585,7 @@
     {
       "path": "native_cd_r03/original_boot/build_report.json",
       "bytes": 37789,
-      "sha256": "8525894ccef8dd9aef66a7cba4f02f51803d6f0aede160a0278433230c5b17ef"
+      "sha256": "60adaa8c33d4dc17a3cd093d117848072dd6ddadd0f6bcd0eabfd4b6e0681b65"
     },
     {
       "path": "native_cd_r03/original_boot/cd_metadata/ABS.TXT",
@@ -2260,7 +2625,7 @@
     {
       "path": "native_cd_r03/original_boot/disc_verification.json",
       "bytes": 79497,
-      "sha256": "cb7f2b365e746613f39db7183f15f5d39e44a169a53c8c153532e29e2a043c98"
+      "sha256": "70ec3eb304edaeeb679d852d5cc880e40d0934e7de6b2807eb373ad98aee197b"
     },
     {
       "path": "native_cd_r03/original_boot/entry_stub.s",
@@ -3510,7 +3875,7 @@
     {
       "path": "native_cd_r03/original_boot/game.map",
       "bytes": 43075,
-      "sha256": "c05f12f6ee3a0da9ad00c4beed2bfa8b3ee06a6c201056aef1b2483835478fb5"
+      "sha256": "e8e229f1fd4a720eb4c4b72361f892e40534d6fa86d8878844b3868effa4ac71"
     },
     {
       "path": "native_cd_r03/original_boot/handoff/twc_retail_handoff.c",
@@ -4778,6 +5143,11 @@
       "sha256": "abe542eea970c41f614ffd604b26833f8085cfc6684c8d51a18ca972937fcff6"
     },
     {
+      "path": "native_cd_r03/tests/test_capture_output.py",
+      "bytes": 8447,
+      "sha256": "3e7661410a60aa4ada04492a8fc328d96d1ee0768f1787e4778043cc30490b1a"
+    },
+    {
       "path": "native_cd_r03/tests/test_report_profile.py",
       "bytes": 15701,
       "sha256": "c5c9a7d1db66f05578deb3f582ce16dd5ae474bcbea41228aa85eab61e12e8fa"
@@ -5119,8 +5489,8 @@
     },
     {
       "path": "tools/check_sources.py",
-      "bytes": 4340,
-      "sha256": "aa540e8e5d7059284083efd3c6b6d4f679e213da9068b1e734359047abc8f69d"
+      "bytes": 4421,
+      "sha256": "d33e9a1154de54d7a058dee981f7345bdc659aac83cd09135080c49734c0c9cd"
     },
     {
       "path": "tools/prepare_local.py",
@@ -5148,6 +5518,6 @@
       "sha256": "48ab2415be0c05b38db9f9650d3e058122c1502230768ee253c24a78813e3cd6"
     }
   ],
-  "file_count": 1029,
-  "bytes": 8974395
+  "file_count": 1103,
+  "bytes": 9853330
 }

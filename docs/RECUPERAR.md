@@ -217,3 +217,36 @@ python3 native_cd_r03/boot_analysis/rtc_guard/diagnose.py
 ```
 
 El primer comando comprueba la identidad del kernel, el disco y los parches observados; el segundo reconstruye la condición RTC desde la ROM verificada y los estados capturados. El fallo run06 se conserva para diagnóstico y no debe presentarse como una prueba aprobada. Las capturas se hicieron en arranques independientes de la misma imagen; no forman una única sesión reanudada.
+
+## 8. Restaurar el candidato v5 ya ejecutado
+
+`TecmoWorldCup98_Saturn_MODE_Candidato_v5_20261129.zip` contiene únicamente
+la carpeta de juego `Saturn/TecmoWorldCup98_v5`, las instrucciones y hashes.
+El BIN ejecutado tiene SHA-256
+`c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f`.
+
+El complemento `TecmoWorldCup98_v5_Evidencia_20261129.tar.xz` conserva el
+mismo BIN/CUE, payloads, ELF/mapas, metadatos del build y las 32 capturas
+completas. No contiene las distribuciones de BIOS, ROM fuente, SDK o emulador.
+Su `CHECKPOINT.json` identifica el commit de fuentes correspondiente. Extraer
+este complemento sobre un checkout limpio de ese commit restaura las salidas
+bajo `native_cd_r03/original_boot/` y los estados bajo
+`local_runs/action_v5/`. Las rutas originales de los recibos se conservan;
+la validación usa las identidades de los archivos locales restaurados.
+
+Para repetir las seis pruebas de entrega con las fuentes y el EPR preparado:
+
+```sh
+python3 native_cd_r03/original_boot/action_edges/test_cd_delivery.py \
+  --evidence local_runs/action_v5/rebuilt \
+  --boot native_cd_r03/original_boot \
+  --epr intake_r02/recovered/epr20819.24 \
+  --output-dir local_runs/comprobacion_v5_nueva
+```
+
+El destino de informes debe ser nuevo y ajeno a las capturas. No recompilar
+el disco antes de validar o reanudar estos estados: el ISO contiene fechas
+y un build posterior puede producir otro BIN. El ISO exacto puede recuperarse
+del BIN MODE1/2352 concatenando los 2.048 bytes de usuario de cada sector,
+desde el offset 16; debe recuperar SHA-256
+`515013340abab7aa31635c67773a4107490a22bbe3929bc2a4cd9337232f1435`.

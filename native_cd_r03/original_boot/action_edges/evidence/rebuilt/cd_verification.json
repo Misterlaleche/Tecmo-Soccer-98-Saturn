@@ -1,0 +1,90 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "case": "A",
+      "passed": true,
+      "expected_acceptance": true,
+      "verifier_exit_code": 0,
+      "expected_failed_gate": null,
+      "report": "/dev/shm/tecmo_action_edges_evidence/rebuilt_verification/A.json",
+      "stderr": "",
+      "actual_failed_checks": []
+    },
+    {
+      "case": "B",
+      "passed": true,
+      "expected_acceptance": true,
+      "verifier_exit_code": 0,
+      "expected_failed_gate": null,
+      "report": "/dev/shm/tecmo_action_edges_evidence/rebuilt_verification/B.json",
+      "stderr": "",
+      "actual_failed_checks": []
+    },
+    {
+      "case": "C",
+      "passed": true,
+      "expected_acceptance": true,
+      "verifier_exit_code": 0,
+      "expected_failed_gate": null,
+      "report": "/dev/shm/tecmo_action_edges_evidence/rebuilt_verification/C.json",
+      "stderr": "",
+      "actual_failed_checks": []
+    },
+    {
+      "case": "wrong_button",
+      "passed": true,
+      "expected_acceptance": false,
+      "verifier_exit_code": 1,
+      "expected_failed_gate": "pending_button",
+      "report": "/dev/shm/tecmo_action_edges_evidence/rebuilt_verification/wrong_button.json",
+      "stderr": "",
+      "actual_failed_checks": [
+        "requested_events",
+        "pending_button",
+        "original_button_result"
+      ]
+    },
+    {
+      "case": "reverse_chain",
+      "passed": true,
+      "expected_acceptance": false,
+      "verifier_exit_code": 1,
+      "expected_failed_gate": "direct_resume_1",
+      "report": "/dev/shm/tecmo_action_edges_evidence/rebuilt_verification/reverse_chain.json",
+      "stderr": "",
+      "actual_failed_checks": [
+        "direct_resume_1",
+        "direct_resume_2",
+        "after_neutral",
+        "loading_boundary",
+        "native_progress",
+        "read_progress",
+        "unconfirmed_during_cd",
+        "original_button_result",
+        "blocked_interval"
+      ]
+    },
+    {
+      "case": "no_delivery",
+      "passed": true,
+      "expected_acceptance": false,
+      "verifier_exit_code": 1,
+      "expected_failed_gate": "pending_acknowledged",
+      "report": "/dev/shm/tecmo_action_edges_evidence/rebuilt_verification/no_delivery.json",
+      "stderr": "",
+      "actual_failed_checks": [
+        "direct_resume_2",
+        "after_neutral",
+        "loading_boundary",
+        "pending_acknowledged",
+        "native_progress",
+        "read_progress",
+        "original_button_result",
+        "blocked_interval"
+      ]
+    }
+  ],
+  "scope": "Existing real captures plus deliberately mismatched arguments; no capture, image or state changes",
+  "verifier_sha256": "c5cb8df4c76c80b5722b884bd675cbe198ae13a559703e6fd22b83a636c92886"
+}

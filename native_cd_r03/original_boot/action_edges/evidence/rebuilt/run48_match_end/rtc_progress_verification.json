@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": [
+    {
+      "name": "same actual state passed independent resident checks",
+      "passed": true,
+      "detail": 13
+    },
+    {
+      "name": "explicit checked-rebase build",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "resident memory remains below private STV window",
+      "passed": true,
+      "detail": {
+        "end": "06003c84"
+      }
+    },
+    {
+      "name": "active original engine without terminal stop or error",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "versioned rebase counter records qualified updates",
+      "passed": true,
+      "detail": 97
+    },
+    {
+      "name": "initial resource workload completed",
+      "passed": true,
+      "detail": 102
+    },
+    {
+      "name": "native input and interrupt frame state records activity without errors",
+      "passed": true,
+      "detail": {
+        "frames": 26081,
+        "clock": 26154,
+        "input_polls": 26081
+      }
+    },
+    {
+      "name": "game table and sound adapter has no recorded error",
+      "passed": true,
+      "detail": {
+        "table_completed": 3,
+        "sound_calls": 14
+      }
+    },
+    {
+      "name": "original guard decision instructions remain intact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "guard remains an identified suspended original coroutine",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "current guard observation has valid BCD seconds and does not reject",
+      "passed": true,
+      "detail": {
+        "saved_seconds_hex": "00000034",
+        "rtc_seconds_hex": "34"
+      }
+    },
+    {
+      "name": "diagnostic rejection hook remains installed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "master PC remains within resident or original program",
+      "passed": true,
+      "detail": "0605e9f2"
+    }
+  ],
+  "state_sha256": "5a43a37ca153cbd52bf5fabd71577f2a3a4e0765c6b568a9b35e4263b62b95d2",
+  "kernel_sha256": "6c20d3bdeef7bb865e10b86cb435d9c4754b208ba1e42d2038ceb5cd6be6ef90",
+  "rebase_count": 97,
+  "report_profile": {
+    "report_version": 5,
+    "report_bytes": 208,
+    "edge_profile": "actions",
+    "manifest_header_scope": "explicit version/size",
+    "pending_mask": 251662080,
+    "game_mask": 251662080,
+    "pending_report_offset": 68,
+    "pending_value": 0,
+    "terminal": false,
+    "pending_field_scope": "pending game-packed A/B/C/START bits",
+    "observations": {
+      "rtc_rebases": 97,
+      "pending_action_edges": 0
+    }
+  },
+  "completed_reads": 102,
+  "report": {
+    "magic": 1415007028,
+    "version": 5,
+    "bytes": 208,
+    "phase": 5,
+    "error": 0,
+    "trap_slot": 0,
+    "trap_return_pc": 0,
+    "trap_call_pc": 0,
+    "trap_sr": 0,
+    "trap_sp": 0,
+    "trap_gbr": 0,
+    "trap_vbr": 0,
+    "trap_r4": 0,
+    "trap_r5": 0,
+    "trap_r6": 0,
+    "trap_r7": 0,
+    "trap_r0": 97,
+    "trap_r1": 0,
+    "trap_r2": 0,
+    "trap_r3": 0,
+    "original_entry": 100679680,
+    "reset_enabled": 1,
+    "reset_calls": 1,
+    "reset_result": 0,
+    "config634_enabled": 1,
+    "fs_init_calls": 1,
+    "fs_ready": 1,
+    "ordinary_reads": 99,
+    "protected_reads": 3,
+    "completed_reads": 102,
+    "log_sequence": 102,
+    "last_destination": 2097152,
+    "last_size": 56980,
+    "last_lba": 5338,
+    "last_fnv1a32": 1469566754,
+    "last_caller": 100684080,
+    "preserved_retail_before": 4070992443,
+    "preserved_retail_before_original": 4070992443,
+    "copied_program_fnv1a32": 2781231624,
+    "window_address": 100678912,
+    "window_bytes": 768,
+    "window_seed": 1
+  },
+  "task": [
+    "00800011",
+    "060c4be0",
+    "06036b78",
+    "060c4800"
+  ],
+  "saved_frame": [
+    "06036b9a",
+    "0607651c",
+    "00000034",
+    "06005634",
+    "00000000",
+    "00000050",
+    "06000f2c",
+    "0000000e"
+  ],
+  "rtc_seconds_hex": "34",
+  "input_state": [
+    1414090289,
+    26081,
+    26081,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    24,
+    0,
+    0
+  ],
+  "frame_state": [
+    65535,
+    65535,
+    26081,
+    0,
+    3,
+    0,
+    128,
+    207,
+    26081,
+    26154,
+    0,
+    5
+  ],
+  "scope": "Bounded original execution with checked CD/RTC compensation. No claim of complete gameplay, audible sound or real Saturn hardware."
+}

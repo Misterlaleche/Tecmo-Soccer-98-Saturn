@@ -1,0 +1,1923 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": [
+    {
+      "id": "profile",
+      "name": "all three reports use the explicit native v5 action profile",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "source",
+      "name": "verified World Cup EPR matches the manifest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "states",
+      "name": "actual MCAs match one clean unchanged-input receipt each",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "disc",
+      "name": "all executions used this exact frozen disc and CUE",
+      "passed": true,
+      "detail": {
+        "bin_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f",
+        "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+      }
+    },
+    {
+      "id": "kernel",
+      "name": "entire initialized resident and reviewed input order remain intact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "patches",
+      "name": "declared source patches reconstruct the payload and match all surviving live sites",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "game_core",
+      "name": "original game core is intact except declared port patches",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "direct_resume_1",
+      "name": "verified direct resume link 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "direct_resume_2",
+      "name": "verified direct resume link 2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "key_configuration",
+      "name": "the copied digital P1 configuration maps only the requested key as declared",
+      "passed": true,
+      "detail": [
+        {
+          "sha256": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+          "port_type": "gamepad",
+          "setting": "ss.input.port1.gamepad.c",
+          "binding": "keyboard 0x0 91",
+          "expected_binding": "keyboard 0x0 91"
+        },
+        {
+          "sha256": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+          "port_type": "gamepad",
+          "setting": "ss.input.port1.gamepad.c",
+          "binding": "keyboard 0x0 91",
+          "expected_binding": "keyboard 0x0 91"
+        },
+        {
+          "sha256": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+          "port_type": "gamepad",
+          "setting": "ss.input.port1.gamepad.c",
+          "binding": "keyboard 0x0 91",
+          "expected_binding": "keyboard 0x0 91"
+        }
+      ]
+    },
+    {
+      "id": "config_resume_1",
+      "name": "configuration identity retained on resume link 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "config_resume_2",
+      "name": "configuration identity retained on resume link 2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "requested_events",
+      "name": "only the requested down/up pair reached SDL and was released",
+      "passed": true,
+      "detail": {
+        "passed": true,
+        "checks": {
+          "receipt_validated": true,
+          "log_and_schedule_hashes": true,
+          "one_start_no_error": true,
+          "only_requested_down_and_up": true,
+          "exact_schedule": true,
+          "ordered_actual_events": true,
+          "completed_released": true,
+          "available_preload_matches_receipt": true
+        },
+        "events": [
+          {
+            "type": "key_event",
+            "index": 0,
+            "scheduled_ms": 1000,
+            "monotonic_ms": 70502919,
+            "elapsed_ms": 1003,
+            "scancode": 91,
+            "down": 1,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 1,
+            "scheduled_ms": 1300,
+            "monotonic_ms": 70503217,
+            "elapsed_ms": 1301,
+            "scancode": 91,
+            "down": 0,
+            "push_result": 1
+          }
+        ],
+        "schedule": [
+          [
+            1000,
+            91,
+            1
+          ],
+          [
+            1300,
+            91,
+            0
+          ]
+        ],
+        "log_sha256": "c8f24d33a95b6a946fa9f186c02bda902c0df6e460d9248d9b0540340f0dfe37",
+        "script_sha256": "309aeaf37bfdbae40bd72a089866e0e8cfe2bfd8af9de2bb8757c278a6320ff6",
+        "preload_sha256": "d88960ac5fa01b9177504cba6bb87501b8fe13bbd77ac60e2e66d5899e7cc2c4",
+        "preload_rehashed": true
+      }
+    },
+    {
+      "id": "after_neutral",
+      "name": "delivery continuation added no injected input",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "loading_boundary",
+      "name": "baseline and pending observations are inside CD reads; delivery is active afterward",
+      "passed": true,
+      "detail": [
+        {
+          "phase": 4,
+          "file": "TEXHM1.DAT",
+          "completed_reads": 66
+        },
+        {
+          "phase": 4,
+          "file": "TEXTM7.DAT",
+          "completed_reads": 67
+        },
+        {
+          "phase": 5,
+          "file": "TEXTM7.DAT",
+          "completed_reads": 68
+        }
+      ]
+    },
+    {
+      "id": "pending_button",
+      "name": "one exact P1 button remains queued after release during CD",
+      "passed": true,
+      "detail": {
+        "expected": 33554432,
+        "before": 0,
+        "pending": 33554432
+      }
+    },
+    {
+      "id": "pending_acknowledged",
+      "name": "neutral continuation acknowledges the queued button",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "released",
+      "name": "native/private/SGL inputs are neutral; both peripheral serializations are present and unchanged",
+      "passed": true,
+      "detail": {
+        "passed": true,
+        "native_private_sgl_neutral": true,
+        "both_peripheral_ports_observed": true,
+        "peripheral_serializations_equal": true,
+        "peripheral_neutral": null,
+        "scope": "Native, private and SGL inputs are decoded; peripheral words are compared, not interpreted as a physical-neutral verdict."
+      }
+    },
+    {
+      "id": "native_progress",
+      "name": "each link advances real native polling without losing samples",
+      "passed": true,
+      "detail": [
+        {
+          "frames": 112,
+          "samples": 112,
+          "busy": 0
+        },
+        {
+          "frames": 52,
+          "samples": 52,
+          "busy": 0
+        }
+      ]
+    },
+    {
+      "id": "no_errors",
+      "name": "input, frame, adapter, backup and report are active without recorded errors",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "read_progress",
+      "name": "completed CD reads advance without resetting the workload",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original_selector_code",
+      "name": "original confirmation, countdown and exit instructions remain intact",
+      "passed": true,
+      "detail": [
+        {
+          "name": "confirm_input",
+          "raw_start": 334348,
+          "raw_end_exclusive": 334400,
+          "sha256": "dd4276f348e3566f4b854d66186e304af421ad8db6f85bb604fff3d26614467a",
+          "live_matches": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "timer_predicate",
+          "raw_start": 334414,
+          "raw_end_exclusive": 334520,
+          "sha256": "d311b1d8ae73af80a4aa3653581cd3994443b23bfd4f29f5b0b4c963cbb3dd3c",
+          "live_matches": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "wait_exit_and_first_postconfirm_yield",
+          "raw_start": 334772,
+          "raw_end_exclusive": 334868,
+          "sha256": "d19f83dc7ce42b754715452d8453b4c6c4c0b9e05b7b32eb116ba79c08f729b3",
+          "live_matches": [
+            true,
+            true,
+            true
+          ]
+        },
+        {
+          "name": "timer_and_confirm_literals",
+          "raw_start": 334572,
+          "raw_end_exclusive": 334600,
+          "sha256": "b22af47af5cd7837fc6cd7e7db89f18631bf67c1c08991c46b7d1f64e9337064",
+          "live_matches": [
+            true,
+            true,
+            true
+          ]
+        }
+      ]
+    },
+    {
+      "id": "team_table",
+      "name": "expected cursor comes from the original intact team table",
+      "passed": true,
+      "detail": {
+        "expected_team": 1,
+        "expected_cursor": [
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "id": "selector_binding",
+      "name": "the same original P1 selector task and saved frame remain bound",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "unconfirmed_during_cd",
+      "name": "both loading checkpoints remain in the identical unconfirmed wait",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "original_button_result",
+      "name": "original confirm mask accepts A/C while B leaves selection unconfirmed",
+      "passed": true,
+      "detail": {
+        "button": "C",
+        "game_bit": 512,
+        "confirm_mask": 3584,
+        "confirmation_expected": true,
+        "after_pr": 100998164,
+        "after_r11": 0
+      }
+    },
+    {
+      "id": "positive_timer",
+      "name": "positive source countdown excludes the original timeout path",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "blocked_interval",
+      "name": "native frames outnumber selector work across the observed loading interval",
+      "passed": true,
+      "detail": {
+        "native_frame_delta": 164,
+        "timer_calls_reconstructed": 2,
+        "postconfirmation_wait_frames_reconstructed": 11,
+        "frames_not_accounted_by_selector_timer_or_postwait": 151,
+        "loading_checkpoint_frame_delta": 112,
+        "kind": "conditional reconstruction; not a per-frame CD trace",
+        "condition": "same identified selector, frozen positive timer during loading, intact original timer/exit code and first postconfirmation wait (or unconfirmed B)"
+      }
+    },
+    {
+      "id": "ledger_and_selection",
+      "name": "team, cursor, selected player and credit ledger remain unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "id": "balanced_ledger",
+      "name": "the unchanged ledger still accounts for every accepted start",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "button": "C",
+  "expected_team": 1,
+  "confirmation_expected": true,
+  "manifest_sha256": "b6f2f6d757bc6b2f7ae419bd9080e4533419fb480bc6d240564e008679338357",
+  "kernel_sha256": "6c20d3bdeef7bb865e10b86cb435d9c4754b208ba1e42d2038ceb5cd6be6ef90",
+  "disc_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f",
+  "epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "verifier_sha256": "c5cb8df4c76c80b5722b884bd675cbe198ae13a559703e6fd22b83a636c92886",
+  "before": {
+    "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run35_right_load",
+    "snapshot": {
+      "capture": "run35_right_load",
+      "actual_mca_sha256": "a25ed8cef0621ab446e216a380326bb58fa220a4292152db4e8581553efc60e8",
+      "receipt": {
+        "run_receipt_present": true,
+        "exit_code": 0,
+        "state_hash_in_receipt": true,
+        "inputs_unchanged_during_run": true,
+        "resume_requested": true,
+        "resume_verified": true,
+        "source_autosave_sha256": "8fea3103ec2806f5662c877e928f3948dafd8f1c651ea4a5b857de42535dfeec",
+        "input_injection_validated": true,
+        "executed_disc_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f",
+        "sha256": "21e60aee3db5317e73493e8251562c51acf3086d5e1417e2b26bb5a0b726eea2"
+      },
+      "vblank_input_block_sha256": "bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a",
+      "frozen_resident_matches": true,
+      "frame": {
+        "raw_p1": 65535,
+        "raw_p2": 65535,
+        "samples": 9815,
+        "busy": 0,
+        "connected": 3,
+        "unsupported": 0,
+        "last_sf": 0,
+        "last_sr": 207,
+        "frames": 9815,
+        "clock": 9843,
+        "last_error": 0,
+        "commits": 3
+      },
+      "native_logical_ports": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_input_error": 0,
+      "native_credit_ledger": {
+        "coins": [
+          1,
+          0
+        ],
+        "awarded": 1,
+        "starts": [
+          1,
+          0
+        ],
+        "continues": [
+          0,
+          0
+        ],
+        "credits": 0
+      },
+      "jamma_shadow_address": 100678776,
+      "jamma_shadow_hex": "ffffffffffffffffffffffff",
+      "private_players": [
+        {
+          "address": 100679176,
+          "current": 0,
+          "previous": 0,
+          "pressed": 0,
+          "released": 0
+        },
+        {
+          "address": 100679184,
+          "current": 0,
+          "previous": 0,
+          "pressed": 0,
+          "released": 0
+        }
+      ],
+      "sgl_players": [
+        {
+          "address": 101049196,
+          "id": 2,
+          "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+          "current_active_low": 65535,
+          "press_active_low": 65535,
+          "release_active_low": 65535
+        },
+        {
+          "address": 101049220,
+          "id": 2,
+          "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+          "current_active_low": 65535,
+          "press_active_low": 65535,
+          "release_active_low": 65535
+        }
+      ],
+      "game_inputs": {
+        "held": [
+          32768,
+          0
+        ],
+        "pressed": [
+          0,
+          0
+        ],
+        "previous_pressed": [
+          32768,
+          0
+        ],
+        "repeat": [
+          0,
+          0
+        ]
+      },
+      "game_input_layout_note": "Original4418..442a copies the previous pressed word77f6c to77f70 before refreshing it;77f70 is not a release word.",
+      "p1_team": 1,
+      "p2_team": 7,
+      "selected_players": 1,
+      "report_profile": {
+        "report_version": 5,
+        "report_bytes": 208,
+        "edge_profile": "actions",
+        "manifest_header_scope": "explicit version/size",
+        "pending_mask": 251662080,
+        "game_mask": 251662080,
+        "pending_report_offset": 68,
+        "pending_value": 0,
+        "terminal": false,
+        "pending_field_scope": "pending game-packed A/B/C/START bits",
+        "observations": {
+          "rtc_rebases": 61,
+          "pending_action_edges": 0
+        }
+      },
+      "pending_start_edges": null,
+      "pending_action_edges": 0,
+      "pending_field_scope": "pending game-packed A/B/C/START bits",
+      "sgl_command_bytes": {
+        "060fffbd": 13,
+        "060fffba": 6,
+        "060fffb9": 0,
+        "060fff98": 0,
+        "060fffbc": 13
+      },
+      "phase": 4,
+      "error": 0,
+      "completed_reads": 66,
+      "smpc": {
+        "SF": {
+          "raw_hex": "01",
+          "serialized_little_endian_unsigned": 1
+        },
+        "SR": {
+          "raw_hex": "6f",
+          "serialized_little_endian_unsigned": 111
+        },
+        "IREG": {
+          "raw_hex": "80f8f000000000"
+        },
+        "OREG": {
+          "raw_hex": "8020260b2915520200047f420000000000000000000000000000000000000010"
+        },
+        "ExecutingCommand": {
+          "raw_hex": "10000000",
+          "serialized_little_endian_unsigned": 16
+        },
+        "PendingCommand": {
+          "raw_hex": "ffffffff",
+          "serialized_little_endian_unsigned": 4294967295
+        },
+        "SubPhase": {
+          "raw_hex": "1d000000",
+          "serialized_little_endian_unsigned": 29
+        },
+        "DirectModeEn": {
+          "raw_hex": "0000",
+          "serialized_little_endian_unsigned": 0
+        },
+        "IOBusState": {
+          "raw_hex": "7c7c",
+          "serialized_little_endian_unsigned": 31868
+        },
+        "&DataOut[0][0]": {
+          "raw_hex": "00600060",
+          "serialized_little_endian_unsigned": 1610637312
+        },
+        "&DataDir[0][0]": {
+          "raw_hex": "00000000",
+          "serialized_little_endian_unsigned": 0
+        },
+        "vb": {
+          "raw_hex": "01",
+          "serialized_little_endian_unsigned": 1
+        },
+        "vsync": {
+          "raw_hex": "00",
+          "serialized_little_endian_unsigned": 0
+        },
+        "PendingVB": {
+          "raw_hex": "00",
+          "serialized_little_endian_unsigned": 0
+        },
+        "IR0WA": {
+          "raw_hex": "00",
+          "serialized_little_endian_unsigned": 0
+        },
+        "IR0WX": {
+          "raw_hex": "00",
+          "serialized_little_endian_unsigned": 0
+        },
+        "JRS.NextContBit": {
+          "raw_hex": "00",
+          "serialized_little_endian_unsigned": 0
+        }
+      },
+      "physical_gamepad_serialization": {
+        "port0": {
+          "serialized_raw_hex": "ffcf",
+          "serialized_little_endian_unsigned": 53247
+        },
+        "port1": {
+          "serialized_raw_hex": "ffcf",
+          "serialized_little_endian_unsigned": 53247
+        }
+      },
+      "events": {
+        "present": true,
+        "sha256": "b3f4aad9eb524329776a666b71b98c7c2411e9f0796dd8b1b6dd6446422465cf",
+        "events": [
+          {
+            "type": "key_event",
+            "index": 0,
+            "scheduled_ms": 1000,
+            "monotonic_ms": 70479531,
+            "elapsed_ms": 1000,
+            "scancode": 7,
+            "down": 1,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 1,
+            "scheduled_ms": 1300,
+            "monotonic_ms": 70479832,
+            "elapsed_ms": 1301,
+            "scancode": 7,
+            "down": 0,
+            "push_result": 1
+          }
+        ],
+        "held_scancodes_at_log_end": [],
+        "script_complete": true,
+        "injector_error": false
+      }
+    },
+    "selector": {
+      "task2_address": 101154904,
+      "packed_status_count": 8388609,
+      "remaining_wait": 1,
+      "saved_sp": 101480360,
+      "entry": 100697574,
+      "stack_low": 101479424,
+      "frame": {
+        "pr": 100998072,
+        "r14": 101147986,
+        "r13": 100900696,
+        "r12": 1,
+        "r11": 4294967295,
+        "r10": 0,
+        "r9": 100685364,
+        "r8": 243
+      },
+      "cursor": [
+        2,
+        0
+      ],
+      "countdown_address": 101281988,
+      "countdown": 8,
+      "subcounter_address": 101294038,
+      "subcounter": 21
+    },
+    "receipt": {
+      "argv": [
+        "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+        "-video.driver",
+        "softfb",
+        "-sound",
+        "0",
+        "-autosave",
+        "1",
+        "-ss.region_autodetect",
+        "0",
+        "-ss.region_default",
+        "na",
+        "-ss.bios_na_eu",
+        "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+        "-ss.cart",
+        "none",
+        "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.cue"
+      ],
+      "wall_seconds": 2.303,
+      "exit_code": 0,
+      "end_reason": "SIGINT after 2 seconds",
+      "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+      "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+      "input_images_before_run": [
+        {
+          "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.bin",
+          "role": "CUE-referenced emulator input",
+          "cue_type": "BINARY",
+          "bytes": 19197024,
+          "sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+        },
+        {
+          "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.iso",
+          "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+          "bytes": 16715776,
+          "sha256": "515013340abab7aa31635c67773a4107490a22bbe3929bc2a4cd9337232f1435"
+        }
+      ],
+      "input_images_after_run": [
+        {
+          "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.bin",
+          "role": "CUE-referenced emulator input",
+          "cue_type": "BINARY",
+          "bytes": 19197024,
+          "sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+        },
+        {
+          "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.iso",
+          "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+          "bytes": 16715776,
+          "sha256": "515013340abab7aa31635c67773a4107490a22bbe3929bc2a4cd9337232f1435"
+        }
+      ],
+      "inputs_unchanged_during_run": true,
+      "autosaves": [
+        {
+          "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run35_right_load/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "bytes": 1690963,
+          "sha256": "a25ed8cef0621ab446e216a380326bb58fa220a4292152db4e8581553efc60e8"
+        }
+      ],
+      "capture_mode": "Actual Mednafen state-only execution resumed from a verified copied checkpoint; not a fresh boot",
+      "scope": "Emulator execution only. Independent state verification is a separate step. Sound disabled.",
+      "input_injection": {
+        "preload": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so",
+        "preload_sha256": "d88960ac5fa01b9177504cba6bb87501b8fe13bbd77ac60e2e66d5899e7cc2c4",
+        "script": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run35_right_load/input_schedule.txt",
+        "script_sha256": "f09e1d8b1a2f898da579c2a5d2b8287708f0222472a84892460546ebf4800d91",
+        "log": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run35_right_load/input_events.jsonl",
+        "launcher_env": {
+          "SHARUN_ALLOW_LD_PRELOAD": "1"
+        },
+        "mechanism": "SDL keyboard events consumed by Mednafen's normal input path; no game RAM writes",
+        "log_sha256": "b3f4aad9eb524329776a666b71b98c7c2411e9f0796dd8b1b6dd6446422465cf",
+        "inputs_unchanged": true,
+        "validation": {
+          "one_injector_started": true,
+          "no_injector_errors": true,
+          "exact_schedule_submitted": true,
+          "ordered_successful_SDL_queue_events": true,
+          "script_completed_with_keys_released": true,
+          "injector_and_script_unchanged": true
+        },
+        "validated": true,
+        "validation_scope": "Requested host events entered SDL's queue; emulated game response requires separate state/video verification"
+      },
+      "source_run": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run34_menu",
+      "source_run_report_sha256": "0177b0a94af6322c9938e5ab24555dd09b1c4b2e21d2a79169041daa9dab05b5",
+      "source_autosave_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run34_menu/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+      "source_autosave_sha256": "8fea3103ec2806f5662c877e928f3948dafd8f1c651ea4a5b857de42535dfeec",
+      "copied_resume_files": [
+        {
+          "relative_path": "mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "source_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run34_menu/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "bytes": 1691446,
+          "sha256": "8fea3103ec2806f5662c877e928f3948dafd8f1c651ea4a5b857de42535dfeec",
+          "copied_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run35_right_load/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "copied_sha256_before_run": "8fea3103ec2806f5662c877e928f3948dafd8f1c651ea4a5b857de42535dfeec",
+          "source_unchanged_after_run": true
+        },
+        {
+          "relative_path": "mednafen.cfg",
+          "source_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run34_menu/emulator_state/mednafen.cfg",
+          "bytes": 652805,
+          "sha256": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+          "copied_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run35_right_load/emulator_state/mednafen.cfg",
+          "copied_sha256_before_run": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+          "source_unchanged_after_run": true
+        },
+        {
+          "relative_path": "sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.bkr",
+          "source_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run34_menu/emulator_state/sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.bkr",
+          "bytes": 32768,
+          "sha256": "6a0d5bcdf8c8243c4f6b8666e76aa0fc8f4eef56df7993b414f3fa7bb3a3e141",
+          "copied_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run35_right_load/emulator_state/sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.bkr",
+          "copied_sha256_before_run": "6a0d5bcdf8c8243c4f6b8666e76aa0fc8f4eef56df7993b414f3fa7bb3a3e141",
+          "source_unchanged_after_run": true
+        },
+        {
+          "relative_path": "sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.smpc",
+          "source_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run34_menu/emulator_state/sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.smpc",
+          "bytes": 12,
+          "sha256": "dddc8483e5e8f5bb5945a49a09b4f30b39b8027e455e7e781560dedf531c2b46",
+          "copied_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run35_right_load/emulator_state/sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.smpc",
+          "copied_sha256_before_run": "dddc8483e5e8f5bb5945a49a09b4f30b39b8027e455e7e781560dedf531c2b46",
+          "source_unchanged_after_run": true
+        }
+      ],
+      "resume_requested": true,
+      "resume_verified": true,
+      "original_autosave_unchanged": true,
+      "source_resume_files_unchanged": true,
+      "source_run_report_unchanged": true,
+      "resume_continuity": {
+        "verified": true,
+        "checks": {
+          "new_autosave_replaced_the_copied_source": true,
+          "same_initialized_kernel_in_both_states": true,
+          "same_resident_report_identity": true,
+          "retained_completed_read_baseline": true,
+          "native_frames_continue_consistently": true,
+          "source_frame_count_exceeds_short_fresh_boot": true
+        },
+        "source_native_frames": 9706,
+        "final_native_frames": 9815,
+        "source_completed_reads": 66,
+        "final_completed_reads": 66,
+        "scope": "Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound",
+        "state_only_fresh_boot_frame_bound": 122,
+        "frame_bound_basis": "ceil(requested wall seconds * 61); conservative surrogate, no frames were recorded"
+      }
+    },
+    "report": {
+      "magic": 1415007028,
+      "version": 5,
+      "bytes": 208,
+      "phase": 4,
+      "error": 0,
+      "trap_slot": 0,
+      "trap_return_pc": 0,
+      "trap_call_pc": 0,
+      "trap_sr": 0,
+      "trap_sp": 0,
+      "trap_gbr": 0,
+      "trap_vbr": 0,
+      "trap_r4": 0,
+      "trap_r5": 0,
+      "trap_r6": 0,
+      "trap_r7": 0,
+      "trap_r0": 61,
+      "trap_r1": 0,
+      "trap_r2": 0,
+      "trap_r3": 0,
+      "original_entry": 100679680,
+      "reset_enabled": 1,
+      "reset_calls": 1,
+      "reset_result": 0,
+      "config634_enabled": 1,
+      "fs_init_calls": 1,
+      "fs_ready": 1,
+      "ordinary_reads": 65,
+      "protected_reads": 2,
+      "completed_reads": 66,
+      "log_sequence": 67,
+      "last_destination": 2670592,
+      "last_size": 5912,
+      "last_lba": 2104,
+      "last_fnv1a32": 1493928232,
+      "last_caller": 100692708,
+      "preserved_retail_before": 4070992443,
+      "preserved_retail_before_original": 4070992443,
+      "copied_program_fnv1a32": 2781231624,
+      "window_address": 100678912,
+      "window_bytes": 768,
+      "window_seed": 1
+    },
+    "profile": {
+      "report_version": 5,
+      "report_bytes": 208,
+      "edge_profile": "actions",
+      "manifest_header_scope": "explicit version/size",
+      "pending_mask": 251662080,
+      "game_mask": 251662080,
+      "pending_report_offset": 68,
+      "pending_value": 0,
+      "terminal": false,
+      "pending_field_scope": "pending game-packed A/B/C/START bits",
+      "observations": {
+        "rtc_rebases": 61,
+        "pending_action_edges": 0
+      }
+    },
+    "config": {
+      "sha256": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+      "port_type": "gamepad",
+      "setting": "ss.input.port1.gamepad.c",
+      "binding": "keyboard 0x0 91",
+      "expected_binding": "keyboard 0x0 91"
+    },
+    "native_input_words": [
+      1414090289,
+      9815,
+      9815,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      24,
+      0,
+      0
+    ],
+    "backup_error": 0,
+    "adapter_error": 0,
+    "current_file": "TEXHM1.DAT"
+  },
+  "pending": {
+    "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run40_c_pending",
+    "snapshot": {
+      "capture": "run40_c_pending",
+      "actual_mca_sha256": "721536cc189d639bdeeae8aab1fefefa0c9603cdf08789e33e01c72cb15a2d21",
+      "receipt": {
+        "run_receipt_present": true,
+        "exit_code": 0,
+        "state_hash_in_receipt": true,
+        "inputs_unchanged_during_run": true,
+        "resume_requested": true,
+        "resume_verified": true,
+        "source_autosave_sha256": "a25ed8cef0621ab446e216a380326bb58fa220a4292152db4e8581553efc60e8",
+        "input_injection_validated": true,
+        "executed_disc_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f",
+        "sha256": "1703fa00bccd03c8c645ea575ab1052d0e879eeee836f5fa6a4ed54e04a9db8e"
+      },
+      "vblank_input_block_sha256": "bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a",
+      "frozen_resident_matches": true,
+      "frame": {
+        "raw_p1": 65535,
+        "raw_p2": 65535,
+        "samples": 9927,
+        "busy": 0,
+        "connected": 3,
+        "unsupported": 0,
+        "last_sf": 0,
+        "last_sr": 207,
+        "frames": 9927,
+        "clock": 9954,
+        "last_error": 0,
+        "commits": 3
+      },
+      "native_logical_ports": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_input_error": 0,
+      "native_credit_ledger": {
+        "coins": [
+          1,
+          0
+        ],
+        "awarded": 1,
+        "starts": [
+          1,
+          0
+        ],
+        "continues": [
+          0,
+          0
+        ],
+        "credits": 0
+      },
+      "jamma_shadow_address": 100678776,
+      "jamma_shadow_hex": "ffffffffffffffffffffffff",
+      "private_players": [
+        {
+          "address": 100679176,
+          "current": 0,
+          "previous": 0,
+          "pressed": 0,
+          "released": 0
+        },
+        {
+          "address": 100679184,
+          "current": 0,
+          "previous": 0,
+          "pressed": 0,
+          "released": 0
+        }
+      ],
+      "sgl_players": [
+        {
+          "address": 101049196,
+          "id": 2,
+          "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+          "current_active_low": 65535,
+          "press_active_low": 65535,
+          "release_active_low": 65535
+        },
+        {
+          "address": 101049220,
+          "id": 2,
+          "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+          "current_active_low": 65535,
+          "press_active_low": 65535,
+          "release_active_low": 65535
+        }
+      ],
+      "game_inputs": {
+        "held": [
+          32768,
+          0
+        ],
+        "pressed": [
+          0,
+          0
+        ],
+        "previous_pressed": [
+          32768,
+          0
+        ],
+        "repeat": [
+          0,
+          0
+        ]
+      },
+      "game_input_layout_note": "Original4418..442a copies the previous pressed word77f6c to77f70 before refreshing it;77f70 is not a release word.",
+      "p1_team": 1,
+      "p2_team": 7,
+      "selected_players": 1,
+      "report_profile": {
+        "report_version": 5,
+        "report_bytes": 208,
+        "edge_profile": "actions",
+        "manifest_header_scope": "explicit version/size",
+        "pending_mask": 251662080,
+        "game_mask": 251662080,
+        "pending_report_offset": 68,
+        "pending_value": 33554432,
+        "terminal": false,
+        "pending_field_scope": "pending game-packed A/B/C/START bits",
+        "observations": {
+          "rtc_rebases": 62,
+          "pending_action_edges": 33554432
+        }
+      },
+      "pending_start_edges": null,
+      "pending_action_edges": 33554432,
+      "pending_field_scope": "pending game-packed A/B/C/START bits",
+      "sgl_command_bytes": {
+        "060fffbd": 13,
+        "060fffba": 6,
+        "060fffb9": 0,
+        "060fff98": 0,
+        "060fffbc": 13
+      },
+      "phase": 4,
+      "error": 0,
+      "completed_reads": 67,
+      "smpc": {
+        "SF": {
+          "raw_hex": "01",
+          "serialized_little_endian_unsigned": 1
+        },
+        "SR": {
+          "raw_hex": "6f",
+          "serialized_little_endian_unsigned": 111
+        },
+        "IREG": {
+          "raw_hex": "80f8f000000000"
+        },
+        "OREG": {
+          "raw_hex": "8020260b2915520400047f420000000000000000000000000000000000000010"
+        },
+        "ExecutingCommand": {
+          "raw_hex": "10000000",
+          "serialized_little_endian_unsigned": 16
+        },
+        "PendingCommand": {
+          "raw_hex": "ffffffff",
+          "serialized_little_endian_unsigned": 4294967295
+        },
+        "SubPhase": {
+          "raw_hex": "1d000000",
+          "serialized_little_endian_unsigned": 29
+        },
+        "DirectModeEn": {
+          "raw_hex": "0000",
+          "serialized_little_endian_unsigned": 0
+        },
+        "IOBusState": {
+          "raw_hex": "7c7c",
+          "serialized_little_endian_unsigned": 31868
+        },
+        "&DataOut[0][0]": {
+          "raw_hex": "00600060",
+          "serialized_little_endian_unsigned": 1610637312
+        },
+        "&DataDir[0][0]": {
+          "raw_hex": "00000000",
+          "serialized_little_endian_unsigned": 0
+        },
+        "vb": {
+          "raw_hex": "01",
+          "serialized_little_endian_unsigned": 1
+        },
+        "vsync": {
+          "raw_hex": "00",
+          "serialized_little_endian_unsigned": 0
+        },
+        "PendingVB": {
+          "raw_hex": "00",
+          "serialized_little_endian_unsigned": 0
+        },
+        "IR0WA": {
+          "raw_hex": "00",
+          "serialized_little_endian_unsigned": 0
+        },
+        "IR0WX": {
+          "raw_hex": "00",
+          "serialized_little_endian_unsigned": 0
+        },
+        "JRS.NextContBit": {
+          "raw_hex": "00",
+          "serialized_little_endian_unsigned": 0
+        }
+      },
+      "physical_gamepad_serialization": {
+        "port0": {
+          "serialized_raw_hex": "ffcf",
+          "serialized_little_endian_unsigned": 53247
+        },
+        "port1": {
+          "serialized_raw_hex": "ffcf",
+          "serialized_little_endian_unsigned": 53247
+        }
+      },
+      "events": {
+        "present": true,
+        "sha256": "c8f24d33a95b6a946fa9f186c02bda902c0df6e460d9248d9b0540340f0dfe37",
+        "events": [
+          {
+            "type": "key_event",
+            "index": 0,
+            "scheduled_ms": 1000,
+            "monotonic_ms": 70502919,
+            "elapsed_ms": 1003,
+            "scancode": 91,
+            "down": 1,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 1,
+            "scheduled_ms": 1300,
+            "monotonic_ms": 70503217,
+            "elapsed_ms": 1301,
+            "scancode": 91,
+            "down": 0,
+            "push_result": 1
+          }
+        ],
+        "held_scancodes_at_log_end": [],
+        "script_complete": true,
+        "injector_error": false
+      }
+    },
+    "selector": {
+      "task2_address": 101154904,
+      "packed_status_count": 8388609,
+      "remaining_wait": 1,
+      "saved_sp": 101480360,
+      "entry": 100697574,
+      "stack_low": 101479424,
+      "frame": {
+        "pr": 100998072,
+        "r14": 101147986,
+        "r13": 100900696,
+        "r12": 1,
+        "r11": 4294967295,
+        "r10": 0,
+        "r9": 100685364,
+        "r8": 243
+      },
+      "cursor": [
+        2,
+        0
+      ],
+      "countdown_address": 101281988,
+      "countdown": 8,
+      "subcounter_address": 101294038,
+      "subcounter": 21
+    },
+    "receipt": {
+      "argv": [
+        "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+        "-video.driver",
+        "softfb",
+        "-sound",
+        "0",
+        "-autosave",
+        "1",
+        "-ss.region_autodetect",
+        "0",
+        "-ss.region_default",
+        "na",
+        "-ss.bios_na_eu",
+        "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+        "-ss.cart",
+        "none",
+        "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.cue"
+      ],
+      "wall_seconds": 2.305,
+      "exit_code": 0,
+      "end_reason": "SIGINT after 2 seconds",
+      "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+      "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+      "input_images_before_run": [
+        {
+          "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.bin",
+          "role": "CUE-referenced emulator input",
+          "cue_type": "BINARY",
+          "bytes": 19197024,
+          "sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+        },
+        {
+          "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.iso",
+          "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+          "bytes": 16715776,
+          "sha256": "515013340abab7aa31635c67773a4107490a22bbe3929bc2a4cd9337232f1435"
+        }
+      ],
+      "input_images_after_run": [
+        {
+          "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.bin",
+          "role": "CUE-referenced emulator input",
+          "cue_type": "BINARY",
+          "bytes": 19197024,
+          "sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+        },
+        {
+          "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.iso",
+          "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+          "bytes": 16715776,
+          "sha256": "515013340abab7aa31635c67773a4107490a22bbe3929bc2a4cd9337232f1435"
+        }
+      ],
+      "inputs_unchanged_during_run": true,
+      "autosaves": [
+        {
+          "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run40_c_pending/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "bytes": 1670454,
+          "sha256": "721536cc189d639bdeeae8aab1fefefa0c9603cdf08789e33e01c72cb15a2d21"
+        }
+      ],
+      "capture_mode": "Actual Mednafen state-only execution resumed from a verified copied checkpoint; not a fresh boot",
+      "scope": "Emulator execution only. Independent state verification is a separate step. Sound disabled.",
+      "input_injection": {
+        "preload": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so",
+        "preload_sha256": "d88960ac5fa01b9177504cba6bb87501b8fe13bbd77ac60e2e66d5899e7cc2c4",
+        "script": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run40_c_pending/input_schedule.txt",
+        "script_sha256": "309aeaf37bfdbae40bd72a089866e0e8cfe2bfd8af9de2bb8757c278a6320ff6",
+        "log": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run40_c_pending/input_events.jsonl",
+        "launcher_env": {
+          "SHARUN_ALLOW_LD_PRELOAD": "1"
+        },
+        "mechanism": "SDL keyboard events consumed by Mednafen's normal input path; no game RAM writes",
+        "log_sha256": "c8f24d33a95b6a946fa9f186c02bda902c0df6e460d9248d9b0540340f0dfe37",
+        "inputs_unchanged": true,
+        "validation": {
+          "one_injector_started": true,
+          "no_injector_errors": true,
+          "exact_schedule_submitted": true,
+          "ordered_successful_SDL_queue_events": true,
+          "script_completed_with_keys_released": true,
+          "injector_and_script_unchanged": true
+        },
+        "validated": true,
+        "validation_scope": "Requested host events entered SDL's queue; emulated game response requires separate state/video verification"
+      },
+      "source_run": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run35_right_load",
+      "source_run_report_sha256": "21e60aee3db5317e73493e8251562c51acf3086d5e1417e2b26bb5a0b726eea2",
+      "source_autosave_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run35_right_load/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+      "source_autosave_sha256": "a25ed8cef0621ab446e216a380326bb58fa220a4292152db4e8581553efc60e8",
+      "copied_resume_files": [
+        {
+          "relative_path": "mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "source_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run35_right_load/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "bytes": 1690963,
+          "sha256": "a25ed8cef0621ab446e216a380326bb58fa220a4292152db4e8581553efc60e8",
+          "copied_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run40_c_pending/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "copied_sha256_before_run": "a25ed8cef0621ab446e216a380326bb58fa220a4292152db4e8581553efc60e8",
+          "source_unchanged_after_run": true
+        },
+        {
+          "relative_path": "mednafen.cfg",
+          "source_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run35_right_load/emulator_state/mednafen.cfg",
+          "bytes": 652805,
+          "sha256": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+          "copied_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run40_c_pending/emulator_state/mednafen.cfg",
+          "copied_sha256_before_run": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+          "source_unchanged_after_run": true
+        },
+        {
+          "relative_path": "sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.bkr",
+          "source_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run35_right_load/emulator_state/sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.bkr",
+          "bytes": 32768,
+          "sha256": "6a0d5bcdf8c8243c4f6b8666e76aa0fc8f4eef56df7993b414f3fa7bb3a3e141",
+          "copied_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run40_c_pending/emulator_state/sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.bkr",
+          "copied_sha256_before_run": "6a0d5bcdf8c8243c4f6b8666e76aa0fc8f4eef56df7993b414f3fa7bb3a3e141",
+          "source_unchanged_after_run": true
+        },
+        {
+          "relative_path": "sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.smpc",
+          "source_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run35_right_load/emulator_state/sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.smpc",
+          "bytes": 12,
+          "sha256": "7bb96f3ba1a2c23fe5f8cb1fb8c4b93fc29e03694889bd4396149f0b1ec95ce0",
+          "copied_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run40_c_pending/emulator_state/sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.smpc",
+          "copied_sha256_before_run": "7bb96f3ba1a2c23fe5f8cb1fb8c4b93fc29e03694889bd4396149f0b1ec95ce0",
+          "source_unchanged_after_run": true
+        }
+      ],
+      "resume_requested": true,
+      "resume_verified": true,
+      "original_autosave_unchanged": true,
+      "source_resume_files_unchanged": true,
+      "source_run_report_unchanged": true,
+      "resume_continuity": {
+        "verified": true,
+        "checks": {
+          "new_autosave_replaced_the_copied_source": true,
+          "same_initialized_kernel_in_both_states": true,
+          "same_resident_report_identity": true,
+          "retained_completed_read_baseline": true,
+          "native_frames_continue_consistently": true,
+          "source_frame_count_exceeds_short_fresh_boot": true
+        },
+        "source_native_frames": 9815,
+        "final_native_frames": 9927,
+        "source_completed_reads": 66,
+        "final_completed_reads": 67,
+        "scope": "Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound",
+        "state_only_fresh_boot_frame_bound": 122,
+        "frame_bound_basis": "ceil(requested wall seconds * 61); conservative surrogate, no frames were recorded"
+      }
+    },
+    "report": {
+      "magic": 1415007028,
+      "version": 5,
+      "bytes": 208,
+      "phase": 4,
+      "error": 0,
+      "trap_slot": 0,
+      "trap_return_pc": 0,
+      "trap_call_pc": 0,
+      "trap_sr": 0,
+      "trap_sp": 0,
+      "trap_gbr": 0,
+      "trap_vbr": 0,
+      "trap_r4": 0,
+      "trap_r5": 0,
+      "trap_r6": 0,
+      "trap_r7": 0,
+      "trap_r0": 62,
+      "trap_r1": 33554432,
+      "trap_r2": 0,
+      "trap_r3": 0,
+      "original_entry": 100679680,
+      "reset_enabled": 1,
+      "reset_calls": 1,
+      "reset_result": 0,
+      "config634_enabled": 1,
+      "fs_init_calls": 1,
+      "fs_ready": 1,
+      "ordinary_reads": 66,
+      "protected_reads": 2,
+      "completed_reads": 67,
+      "log_sequence": 68,
+      "last_destination": 2727936,
+      "last_size": 55668,
+      "last_lba": 5577,
+      "last_fnv1a32": 736639099,
+      "last_caller": 100692766,
+      "preserved_retail_before": 4070992443,
+      "preserved_retail_before_original": 4070992443,
+      "copied_program_fnv1a32": 2781231624,
+      "window_address": 100678912,
+      "window_bytes": 768,
+      "window_seed": 1
+    },
+    "profile": {
+      "report_version": 5,
+      "report_bytes": 208,
+      "edge_profile": "actions",
+      "manifest_header_scope": "explicit version/size",
+      "pending_mask": 251662080,
+      "game_mask": 251662080,
+      "pending_report_offset": 68,
+      "pending_value": 33554432,
+      "terminal": false,
+      "pending_field_scope": "pending game-packed A/B/C/START bits",
+      "observations": {
+        "rtc_rebases": 62,
+        "pending_action_edges": 33554432
+      }
+    },
+    "config": {
+      "sha256": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+      "port_type": "gamepad",
+      "setting": "ss.input.port1.gamepad.c",
+      "binding": "keyboard 0x0 91",
+      "expected_binding": "keyboard 0x0 91"
+    },
+    "native_input_words": [
+      1414090289,
+      9927,
+      9927,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      24,
+      0,
+      0
+    ],
+    "backup_error": 0,
+    "adapter_error": 0,
+    "current_file": "TEXTM7.DAT"
+  },
+  "after": {
+    "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run41_c_delivery",
+    "snapshot": {
+      "capture": "run41_c_delivery",
+      "actual_mca_sha256": "63677e6cbf028de03043d20682113d16655d0141d87a1ff2bc805a7f004ba6f6",
+      "receipt": {
+        "run_receipt_present": true,
+        "exit_code": 0,
+        "state_hash_in_receipt": true,
+        "inputs_unchanged_during_run": true,
+        "resume_requested": true,
+        "resume_verified": true,
+        "source_autosave_sha256": "721536cc189d639bdeeae8aab1fefefa0c9603cdf08789e33e01c72cb15a2d21",
+        "input_injection_validated": null,
+        "executed_disc_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f",
+        "sha256": "fd47e80674fe15e9142d0962946149c25735ad3b21542b443f0a32e6e86a3a2f"
+      },
+      "vblank_input_block_sha256": "bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a",
+      "frozen_resident_matches": true,
+      "frame": {
+        "raw_p1": 65535,
+        "raw_p2": 65535,
+        "samples": 9979,
+        "busy": 0,
+        "connected": 3,
+        "unsupported": 0,
+        "last_sf": 128,
+        "last_sr": 207,
+        "frames": 9979,
+        "clock": 10008,
+        "last_error": 0,
+        "commits": 3
+      },
+      "native_logical_ports": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "native_input_error": 0,
+      "native_credit_ledger": {
+        "coins": [
+          1,
+          0
+        ],
+        "awarded": 1,
+        "starts": [
+          1,
+          0
+        ],
+        "continues": [
+          0,
+          0
+        ],
+        "credits": 0
+      },
+      "jamma_shadow_address": 100678776,
+      "jamma_shadow_hex": "ffffffffffffffffffffffff",
+      "private_players": [
+        {
+          "address": 100679176,
+          "current": 0,
+          "previous": 0,
+          "pressed": 0,
+          "released": 0
+        },
+        {
+          "address": 100679184,
+          "current": 0,
+          "previous": 0,
+          "pressed": 0,
+          "released": 0
+        }
+      ],
+      "sgl_players": [
+        {
+          "address": 101049196,
+          "id": 2,
+          "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+          "current_active_low": 65535,
+          "press_active_low": 65535,
+          "release_active_low": 65535
+        },
+        {
+          "address": 101049220,
+          "id": 2,
+          "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+          "current_active_low": 65535,
+          "press_active_low": 65535,
+          "release_active_low": 65535
+        }
+      ],
+      "game_inputs": {
+        "held": [
+          0,
+          0
+        ],
+        "pressed": [
+          0,
+          0
+        ],
+        "previous_pressed": [
+          0,
+          0
+        ],
+        "repeat": [
+          0,
+          0
+        ]
+      },
+      "game_input_layout_note": "Original4418..442a copies the previous pressed word77f6c to77f70 before refreshing it;77f70 is not a release word.",
+      "p1_team": 1,
+      "p2_team": 7,
+      "selected_players": 1,
+      "report_profile": {
+        "report_version": 5,
+        "report_bytes": 208,
+        "edge_profile": "actions",
+        "manifest_header_scope": "explicit version/size",
+        "pending_mask": 251662080,
+        "game_mask": 251662080,
+        "pending_report_offset": 68,
+        "pending_value": 0,
+        "terminal": false,
+        "pending_field_scope": "pending game-packed A/B/C/START bits",
+        "observations": {
+          "rtc_rebases": 63,
+          "pending_action_edges": 0
+        }
+      },
+      "pending_start_edges": null,
+      "pending_action_edges": 0,
+      "pending_field_scope": "pending game-packed A/B/C/START bits",
+      "sgl_command_bytes": {
+        "060fffbd": 13,
+        "060fffba": 6,
+        "060fffb9": 0,
+        "060fff98": 0,
+        "060fffbc": 13
+      },
+      "phase": 5,
+      "error": 0,
+      "completed_reads": 68,
+      "smpc": {
+        "SF": {
+          "raw_hex": "01",
+          "serialized_little_endian_unsigned": 1
+        },
+        "SR": {
+          "raw_hex": "6f",
+          "serialized_little_endian_unsigned": 111
+        },
+        "IREG": {
+          "raw_hex": "80f8f000000000"
+        },
+        "OREG": {
+          "raw_hex": "8020260b2915520500047f420000000000000000000000000000000000000010"
+        },
+        "ExecutingCommand": {
+          "raw_hex": "10000000",
+          "serialized_little_endian_unsigned": 16
+        },
+        "PendingCommand": {
+          "raw_hex": "ffffffff",
+          "serialized_little_endian_unsigned": 4294967295
+        },
+        "SubPhase": {
+          "raw_hex": "1d000000",
+          "serialized_little_endian_unsigned": 29
+        },
+        "DirectModeEn": {
+          "raw_hex": "0000",
+          "serialized_little_endian_unsigned": 0
+        },
+        "IOBusState": {
+          "raw_hex": "7c7c",
+          "serialized_little_endian_unsigned": 31868
+        },
+        "&DataOut[0][0]": {
+          "raw_hex": "00600060",
+          "serialized_little_endian_unsigned": 1610637312
+        },
+        "&DataDir[0][0]": {
+          "raw_hex": "00000000",
+          "serialized_little_endian_unsigned": 0
+        },
+        "vb": {
+          "raw_hex": "01",
+          "serialized_little_endian_unsigned": 1
+        },
+        "vsync": {
+          "raw_hex": "00",
+          "serialized_little_endian_unsigned": 0
+        },
+        "PendingVB": {
+          "raw_hex": "00",
+          "serialized_little_endian_unsigned": 0
+        },
+        "IR0WA": {
+          "raw_hex": "00",
+          "serialized_little_endian_unsigned": 0
+        },
+        "IR0WX": {
+          "raw_hex": "00",
+          "serialized_little_endian_unsigned": 0
+        },
+        "JRS.NextContBit": {
+          "raw_hex": "00",
+          "serialized_little_endian_unsigned": 0
+        }
+      },
+      "physical_gamepad_serialization": {
+        "port0": {
+          "serialized_raw_hex": "ffcf",
+          "serialized_little_endian_unsigned": 53247
+        },
+        "port1": {
+          "serialized_raw_hex": "ffcf",
+          "serialized_little_endian_unsigned": 53247
+        }
+      },
+      "events": {
+        "present": false
+      }
+    },
+    "selector": {
+      "task2_address": 101154904,
+      "packed_status_count": 8388657,
+      "remaining_wait": 49,
+      "saved_sp": 101480360,
+      "entry": 100697574,
+      "stack_low": 101479424,
+      "frame": {
+        "pr": 100998164,
+        "r14": 101147986,
+        "r13": 100900696,
+        "r12": 1,
+        "r11": 0,
+        "r10": 0,
+        "r9": 100685364,
+        "r8": 243
+      },
+      "cursor": [
+        2,
+        0
+      ],
+      "countdown_address": 101281988,
+      "countdown": 8,
+      "subcounter_address": 101294038,
+      "subcounter": 23
+    },
+    "receipt": {
+      "argv": [
+        "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+        "-video.driver",
+        "softfb",
+        "-sound",
+        "0",
+        "-autosave",
+        "1",
+        "-ss.region_autodetect",
+        "0",
+        "-ss.region_default",
+        "na",
+        "-ss.bios_na_eu",
+        "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+        "-ss.cart",
+        "none",
+        "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.cue"
+      ],
+      "wall_seconds": 1.214,
+      "exit_code": 0,
+      "end_reason": "SIGINT after 1 seconds",
+      "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+      "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+      "input_images_before_run": [
+        {
+          "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.bin",
+          "role": "CUE-referenced emulator input",
+          "cue_type": "BINARY",
+          "bytes": 19197024,
+          "sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+        },
+        {
+          "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.iso",
+          "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+          "bytes": 16715776,
+          "sha256": "515013340abab7aa31635c67773a4107490a22bbe3929bc2a4cd9337232f1435"
+        }
+      ],
+      "input_images_after_run": [
+        {
+          "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.bin",
+          "role": "CUE-referenced emulator input",
+          "cue_type": "BINARY",
+          "bytes": 19197024,
+          "sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f"
+        },
+        {
+          "path": "/dev/shm/tecmo_action_edges_worktree/native_cd_r03/original_boot/game.iso",
+          "role": "Corresponding ISO for analysis; emulator reads the CUE-referenced image",
+          "bytes": 16715776,
+          "sha256": "515013340abab7aa31635c67773a4107490a22bbe3929bc2a4cd9337232f1435"
+        }
+      ],
+      "inputs_unchanged_during_run": true,
+      "autosaves": [
+        {
+          "path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run41_c_delivery/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "bytes": 1668251,
+          "sha256": "63677e6cbf028de03043d20682113d16655d0141d87a1ff2bc805a7f004ba6f6"
+        }
+      ],
+      "capture_mode": "Actual Mednafen state-only execution resumed from a verified copied checkpoint; not a fresh boot",
+      "scope": "Emulator execution only. Independent state verification is a separate step. Sound disabled.",
+      "source_run": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run40_c_pending",
+      "source_run_report_sha256": "1703fa00bccd03c8c645ea575ab1052d0e879eeee836f5fa6a4ed54e04a9db8e",
+      "source_autosave_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run40_c_pending/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+      "source_autosave_sha256": "721536cc189d639bdeeae8aab1fefefa0c9603cdf08789e33e01c72cb15a2d21",
+      "copied_resume_files": [
+        {
+          "relative_path": "mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "source_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run40_c_pending/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "bytes": 1670454,
+          "sha256": "721536cc189d639bdeeae8aab1fefefa0c9603cdf08789e33e01c72cb15a2d21",
+          "copied_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run41_c_delivery/emulator_state/mcs/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.mca",
+          "copied_sha256_before_run": "721536cc189d639bdeeae8aab1fefefa0c9603cdf08789e33e01c72cb15a2d21",
+          "source_unchanged_after_run": true
+        },
+        {
+          "relative_path": "mednafen.cfg",
+          "source_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run40_c_pending/emulator_state/mednafen.cfg",
+          "bytes": 652805,
+          "sha256": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+          "copied_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run41_c_delivery/emulator_state/mednafen.cfg",
+          "copied_sha256_before_run": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+          "source_unchanged_after_run": true
+        },
+        {
+          "relative_path": "sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.bkr",
+          "source_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run40_c_pending/emulator_state/sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.bkr",
+          "bytes": 32768,
+          "sha256": "6a0d5bcdf8c8243c4f6b8666e76aa0fc8f4eef56df7993b414f3fa7bb3a3e141",
+          "copied_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run41_c_delivery/emulator_state/sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.bkr",
+          "copied_sha256_before_run": "6a0d5bcdf8c8243c4f6b8666e76aa0fc8f4eef56df7993b414f3fa7bb3a3e141",
+          "source_unchanged_after_run": true
+        },
+        {
+          "relative_path": "sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.smpc",
+          "source_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run40_c_pending/emulator_state/sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.smpc",
+          "bytes": 12,
+          "sha256": "56640f761c42da4bb5262693d3186c2d4f333e193fb83a31f0b75e5c91c37291",
+          "copied_path": "/dev/shm/tecmo_action_edges_evidence/rebuilt/run41_c_delivery/emulator_state/sav/game.c51635e1e9839b5e4b6b5c0b36e9d0ed.smpc",
+          "copied_sha256_before_run": "56640f761c42da4bb5262693d3186c2d4f333e193fb83a31f0b75e5c91c37291",
+          "source_unchanged_after_run": true
+        }
+      ],
+      "resume_requested": true,
+      "resume_verified": true,
+      "original_autosave_unchanged": true,
+      "source_resume_files_unchanged": true,
+      "source_run_report_unchanged": true,
+      "resume_continuity": {
+        "verified": true,
+        "checks": {
+          "new_autosave_replaced_the_copied_source": true,
+          "same_initialized_kernel_in_both_states": true,
+          "same_resident_report_identity": true,
+          "retained_completed_read_baseline": true,
+          "native_frames_continue_consistently": true,
+          "source_frame_count_exceeds_short_fresh_boot": true
+        },
+        "source_native_frames": 9927,
+        "final_native_frames": 9979,
+        "source_completed_reads": 67,
+        "final_completed_reads": 68,
+        "scope": "Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound",
+        "state_only_fresh_boot_frame_bound": 61,
+        "frame_bound_basis": "ceil(requested wall seconds * 61); conservative surrogate, no frames were recorded"
+      }
+    },
+    "report": {
+      "magic": 1415007028,
+      "version": 5,
+      "bytes": 208,
+      "phase": 5,
+      "error": 0,
+      "trap_slot": 0,
+      "trap_return_pc": 0,
+      "trap_call_pc": 0,
+      "trap_sr": 0,
+      "trap_sp": 0,
+      "trap_gbr": 0,
+      "trap_vbr": 0,
+      "trap_r4": 0,
+      "trap_r5": 0,
+      "trap_r6": 0,
+      "trap_r7": 0,
+      "trap_r0": 63,
+      "trap_r1": 0,
+      "trap_r2": 0,
+      "trap_r3": 0,
+      "original_entry": 100679680,
+      "reset_enabled": 1,
+      "reset_calls": 1,
+      "reset_result": 0,
+      "config634_enabled": 1,
+      "fs_init_calls": 1,
+      "fs_ready": 1,
+      "ordinary_reads": 66,
+      "protected_reads": 2,
+      "completed_reads": 68,
+      "log_sequence": 68,
+      "last_destination": 2727936,
+      "last_size": 55668,
+      "last_lba": 6555,
+      "last_fnv1a32": 3605814241,
+      "last_caller": 100692766,
+      "preserved_retail_before": 4070992443,
+      "preserved_retail_before_original": 4070992443,
+      "copied_program_fnv1a32": 2781231624,
+      "window_address": 100678912,
+      "window_bytes": 768,
+      "window_seed": 1
+    },
+    "profile": {
+      "report_version": 5,
+      "report_bytes": 208,
+      "edge_profile": "actions",
+      "manifest_header_scope": "explicit version/size",
+      "pending_mask": 251662080,
+      "game_mask": 251662080,
+      "pending_report_offset": 68,
+      "pending_value": 0,
+      "terminal": false,
+      "pending_field_scope": "pending game-packed A/B/C/START bits",
+      "observations": {
+        "rtc_rebases": 63,
+        "pending_action_edges": 0
+      }
+    },
+    "config": {
+      "sha256": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+      "port_type": "gamepad",
+      "setting": "ss.input.port1.gamepad.c",
+      "binding": "keyboard 0x0 91",
+      "expected_binding": "keyboard 0x0 91"
+    },
+    "native_input_words": [
+      1414090289,
+      9979,
+      9979,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      24,
+      0,
+      0
+    ],
+    "backup_error": 0,
+    "adapter_error": 0,
+    "current_file": "TEXTM7.DAT"
+  },
+  "chronology": {
+    "native_frame_delta": 164,
+    "timer_calls_reconstructed": 2,
+    "postconfirmation_wait_frames_reconstructed": 11,
+    "frames_not_accounted_by_selector_timer_or_postwait": 151,
+    "loading_checkpoint_frame_delta": 112,
+    "kind": "conditional reconstruction; not a per-frame CD trace",
+    "condition": "same identified selector, frozen positive timer during loading, intact original timer/exit code and first postconfirmation wait (or unconfirmed B)"
+  },
+  "scope": "A real released P1 edge retained through CD and acknowledged afterward, with original team-selector outcome checked before timeout",
+  "limits": [
+    "B queue acknowledgement with an unchanged selector does not identify a football action or prove a B gameplay consumer.",
+    "Peripheral serialization equality is not a decoded physical-neutral verdict; neutrality is checked at the native/private/SGL layers.",
+    "The extra native frames are reconstructed under the stated selector conditions; they are not an instruction-level or per-frame CD trace.",
+    "The three captures prove this bounded sequence, not every scene transition, held-button duration, P2 or physical Saturn hardware.",
+    "Repeated equal presses may coalesce; no order or expiry policy beyond the next original snapshot is inferred.",
+    "Historical two-state unblocked-menu verification is unchanged."
+  ]
+}

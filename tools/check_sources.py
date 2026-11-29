@@ -64,6 +64,7 @@ def main():
                 results.append({"name": name, "passed": True, "output": result.stdout.strip()})
         for name, folder, pattern in [
             ("report_profiles", "native_cd_r03/tests", "test_report_profile.py"),
+            ("capture_output", "native_cd_r03/tests", "test_capture_output.py"),
             ("build_profiles", "native_cd_r03/original_boot/tests", "test_build_profiles.py"),
         ]:
             command = [sys.executable, "-m", "unittest", "discover", "-s", folder, "-p", pattern]

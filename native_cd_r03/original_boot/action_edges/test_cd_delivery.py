@@ -2,7 +2,7 @@
 """Exercise the CD-delivery verifier against supplied real captures, read-only.
 
 This is an evidence test, not a ROM-independent host test. It never launches an
-emulator. Reports are written only under --output-dir, outside capture folders.
+emulator. Reports require a new --output-dir, outside every source capture.
 """
 import argparse
 import hashlib
@@ -12,6 +12,28 @@ import subprocess
 import sys
 
 
+def validate_output_dir(evidence, output, cases):
+    """Read-only preflight before any report directory or file is changed."""
+    evidence = evidence.resolve(strict=True)
+    if not evidence.is_dir():
+        raise ValueError("Evidence root must be a directory")
+    captures = {(evidence / name).resolve()
+                for case in cases for name in case[1:4]}
+    # Protect observed captures outside this test's case table as well. A
+    # directory symlink is treated conservatively as a protected source root;
+    # resolve() below also covers output paths reached through other aliases.
+    for path in evidence.rglob("*"):
+        if path.is_dir() and (path.is_symlink() or (path / "run.json").is_file()
+                              or (path / "emulator_state").is_dir()):
+            captures.add(path.resolve())
+    destination = output.resolve()
+    if any(destination.is_relative_to(capture) for capture in captures):
+        raise ValueError("Test reports must remain outside all source captures")
+    if output.exists() or output.is_symlink() or destination.exists():
+        raise ValueError("Output directory must be new; existing reports are never overwritten")
+    return destination
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, required=True)
@@ -19,7 +41,6 @@ def main():
     parser.add_argument("--epr", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     args = parser.parse_args()
-    args.output_dir.mkdir(parents=True, exist_ok=True)
     verifier = Path(__file__).with_name("verify_cd_delivery.py")
     cases = [
         ("A", "run35_right_load", "run36_a_pending", "run37_a_delivery", "A", True, None),
@@ -29,14 +50,11 @@ def main():
         ("reverse_chain", "run37_a_delivery", "run36_a_pending", "run35_right_load", "A", False, "direct_resume_1"),
         ("no_delivery", "run35_right_load", "run36_a_pending", "run36_a_pending", "A", False, "pending_acknowledged"),
     ]
+    args.output_dir = validate_output_dir(args.evidence, args.output_dir, cases)
+    args.output_dir.mkdir(parents=True, exist_ok=False)
     results = []
     for name, before, pending, after, button, wanted, failed_check in cases:
         output = args.output_dir / (name + ".json")
-        if any(output.resolve().is_relative_to((args.evidence / item).resolve())
-               for item in (before, pending, after)):
-            raise ValueError("Test reports must remain outside all source captures")
-        # A crashed rerun must not inherit a previous negative case's JSON.
-        output.unlink(missing_ok=True)
         command = [sys.executable, str(verifier), *[str(args.evidence / item) for item in (before, pending, after)],
                    "--button", button, "--expect-team", "1", "--boot", str(args.boot),
                    "--epr", str(args.epr), "--output", str(output)]

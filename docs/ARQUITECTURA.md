@@ -20,7 +20,7 @@ El lanzador Jo Engine arranca desde CD y prepara el traspaso. Después, un kerne
 
 Se emite un único ELF con secciones residentes y temporales. Las exportaciones de KERNEL y TRANSFER se realizan por separado, se comparan con esas secciones y se verifican por tamaño/FNV antes del traspaso. La preparación conserva el orden que permite instalar KERNEL antes de que PROGRAM reutilice su staging.
 
-Mover el cuerpo y dejar el trampolín recupera 440 bytes; el servicio de tiempo completo añade 320 frente al subconjunto anterior. El perfil actual tiene 9.060 bytes inicializados y termina, incluido su estado, en `0x06003c60`: quedan 160 bytes. Las fronteras de la BIOS, la ventana privada y el programa no cambian. El camino anterior sin la opción temporal sigue disponible; el enlazador siempre exige que el residente quepa.
+Mover el cuerpo y dejar el trampolín recupera 440 bytes; el servicio de tiempo completo añade 320 frente al subconjunto anterior. El perfil actual tiene 9.096 bytes inicializados y termina, incluido su estado, en `0x06003c84`: quedan 124 bytes. Las fronteras de la BIOS, la ventana privada y el programa no cambian. El camino anterior sin la opción temporal sigue disponible; el enlazador siempre exige que el residente quepa.
 
 El arranque original borra `0x060764d0..0x06100000` como BSS y prepara VDP1. La copia completa inicial y la identidad posterior de las regiones persistentes se verifican en fases distintas. La liberación de TRANSFER se basa en su vida terminada, no en suponer que el arranque borra inmediatamente LWRAM.
 
@@ -40,7 +40,7 @@ Los stubs desconocidos se enlazan en secciones independientes. El perfil actual 
 
 `0x610` lee mandos digitales Saturn, procesa entradas/créditos y publica una sombra JAMMA activa baja de 12 bytes para el empaquetador SGL original. `--input-before-intback` adelanta este servicio a la petición asíncrona de SGL dentro del VBlank. La modificación de 60 bytes conserva ambas rutas, la espera FRT y el callback posterior; mantiene el guard SMPC y la restauración PIO. El arranque fresco `run16` verificó 9.631 muestras en 9.631 interrupciones, sin ocupado.
 
-SGL calcula flancos cada VBlank y el juego los copia después de volver del planificador. Una carga CD puede consumir un flanco completo antes de esa copia. El productor posterior a `0x610` retiene START fresco; el consumidor al final de la captura original sustituye únicamente la máscara `0x08000800` bajo una breve máscara de interrupciones y conserva el SR completo. Sustituir, en vez de añadir, evita una entrega duplicada por SGL retrasado. A/B/C conservan su camino anterior; su prototipo de retención no está integrado.
+SGL calcula flancos cada VBlank y el juego los copia después de volver del planificador. Una carga CD puede consumir un flanco completo antes de esa copia. El productor posterior a `0x610` retiene los flancos frescos de A/B/C/START de ambos jugadores; el consumidor al final de la captura original sustituye únicamente la máscara `0x0f000f00` bajo una breve máscara de interrupciones y conserva el SR completo. Sustituir, en vez de añadir, evita una entrega duplicada por SGL retrasado. El perfil v5 está integrado; `--action-edge-latch` extiende explícitamente el perfil START. Sin esa opción, v4 conserva su máscara anterior `0x08000800`. La palabra pendiente comparte el alias `report+68`; no añade BSS. Los flancos iguales se fusionan y no se conserva orden ni se identifica la escena destino.
 
 `0x63c/0x644/0x674` usan 512 bytes privados de puntuaciones y 32 de estadísticas, con el empaquetado big-endian y bus espaciado originales. Los ceros iniciales fallan deliberadamente el checksum, para que el juego inicialice sus valores por defecto. No se escribe al backup físico de Saturn; la persistencia entre arranques sigue pendiente.
 
@@ -60,7 +60,7 @@ La guarda original RTC es cooperativa. El lector síncrono impide reanudar esa t
 
 Esta política no mide el tiempo transcurrido con otro reloj. ACCT sigue teniendo una ruta CD independiente sin envolver; la primera CAPA ocurre antes de la muestra inicial de la guarda. Los éxitos observados no amplían por sí solos esa cobertura.
 
-El informe v4/208 conserva un registro de archivo con FNV. R0 cuenta ajustes RTC y R1 los flancos START pendientes hasta que una trampa los reemplaza por registros reales. Se resuelven todas las direcciones desde el manifiesto correspondiente.
+El informe actual v5/208 conserva un registro de archivo con FNV. R0 cuenta ajustes RTC y R1 almacena acciones pendientes en formato de juego, P1 alto/P2 bajo, máscara `0x0f000f00`. El histórico v4 mantiene la representación START `0x30`. En fase terminal, ambas palabras son registros atrapados; el parser valida perfil, tamaño, flags, máscaras y alias antes de interpretarlas. Se resuelven todas las direcciones desde el manifiesto correspondiente.
 
 ## Evidencia
 

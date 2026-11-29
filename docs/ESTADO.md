@@ -1,12 +1,71 @@
 # Estado de continuidad — 29 de noviembre de 2026
 
-## Punto actual — candidato v5
+## Punto actual — candidato v5 reconstruido
 
-**A/B/C ya están integrados y probados durante cargas reales del CD emulado.** El arranque nuevo `run34_fresh` acepta moneda y START y llega al selector. Desde una misma carga al cambiar Brasil por Japón, las tres ramas conservan el botón ya liberado: A=`04000000`, B=`01000000`, C=`02000000`. La continuación neutral reconoce cada pendiente; A/C confirman con contador 8 y B mantiene el menú abierto. Cada caso pasa 30 condiciones y los tres controles negativos se rechazan.
+**A/B/C/START están integrados; el candidato se ha reconstruido después de perder los archivos temporales de su primera ejecución.** El reinicio borró los MCA, BIN y vídeos v5 originales de `run34`–`run48`. Git conserva las fuentes y los informes compactos ya publicados, incluidos los de retención durante CD; esos informes identifican la imagen anterior y no sustituyen sus estados perdidos.
 
-El BIN actual es `0ebd82972df54ebcf48a21f9946a4f4a4dd64d8e031abca29f1c68d5bc743906`. El reporte es v5/208; KERNEL mide 9.096 bytes y la reserva termina en `06003c84`, con 124 bytes libres. Se mantienen 62 parches, 234 recursos y las fronteras originales. El perfil v4 sigue reproduciendo sus tres payloads exactos al omitir `--action-edge-latch`.
+| Identidad del disco v5 | SHA-256 |
+|---|---|
+| BIN reconstruido actual | `c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f` |
+| BIN de las capturas anteriores, perdido | `0ebd82972df54ebcf48a21f9946a4f4a4dd64d8e031abca29f1c68d5bc743906` |
 
-La nueva sesión alcanza Japón–Corea: `run42_match_video` muestra 0–0 y reloj 77. La retención tiene contrato explícito hasta el siguiente snapshot; no conserva orden ni detecta escenas. P2, persistencia, todas las acciones/modos y Saturn/MODE físico siguen pendientes de cobertura equivalente. Véase [RETENCION_ACCIONES.md](RETENCION_ACCIONES.md) para pruebas, hashes, reproducción y prueba física.
+La comparación de reconstrucción acredita que KERNEL, TRANSFER y PROGRAM son idénticos a los del primer v5; el BIN completo tiene una identidad distinta. El reporte sigue siendo v5/208, KERNEL mide 9.096 bytes y la reserva termina en `06003c84`, con 124 bytes libres. Se mantienen 62 parches, 234 recursos y las fronteras originales. La compatibilidad de los payloads v4 con la opción nueva desactivada está documentada por separado.
+
+Las fuentes están publicadas en `checkpoint/action-edge-v5-20261129`, commit `1f466b1fed141b023e6e90802c8b564736d49f1c`, cuyo árbol corresponde al commit local `866f81b5da304bb39b11beee129f9a283fdcc399`. Véase [RETENCION_ACCIONES.md](RETENCION_ACCIONES.md) para los hashes de payloads, el alcance de las pruebas anteriores y los límites de la prueba física.
+
+### Reconstrucción y verificación nueva
+
+El nuevo arranque `run50_fresh`, de 180 segundos, ejecuta el BIN `c412…` y termina con salida del emulador 0, imagen sin cambios y un MCA nuevo: `8930048989d15e49586b120ed107194822382a9503d75fd36be05fdfccf56217`. Los JSON consultados acreditan **13 comprobaciones del residente, 13 de RTC y 18 de inicio con cinco expectativas**. El estado está activo, sin error: 66 lecturas, 61 ajustes RTC y 9.624 muestras en 9.624 frames, sin muestras ocupadas. Registra una moneda, un crédito concedido, un inicio P1 y cero créditos restantes.
+
+La fuente de este resultado es `run50_fresh/run.json`, `run50_fresh/independent_validation.json`, `run50_fresh/rtc_progress_verification.json` y `run50_start_check.json`, en el área de evidencias `/dev/shm/tecmo_action_edges_evidence/`. Las nuevas continuaciones se guardan bajo `rebuilt/`; pueden reutilizar nombres cortos como `run34_menu`, por lo que su ruta completa, BIN y MCA son necesarios para distinguirlas de las anteriores.
+
+La repetición de A/B/C también terminó: `rebuilt_verification/A.json`, `B.json` y `C.json` registran 30 comprobaciones aprobadas cada uno sobre el BIN `c412…`. A/C confirman con temporizador positivo; B se reconoce y conserva el selector sin confirmar. `rebuilt_verification/verification.json` acredita los seis casos: tres positivos y tres rechazos esperados por botón incorrecto, cadena invertida y ausencia de entrega. El verificador distingue neutralidad nativa/privada/SGL de la serialización periférica: compara ambos puertos, sin interpretarlos como un dictamen de neutralidad física. El nuevo recorrido de partido y su cierre ya están verificados y se describen a continuación.
+
+### Partido, controles y cierre de la imagen reconstruida
+
+`rebuilt/run42_match_video` muestra Japón–Corea, 0–0 y reloj 78. La
+continuación directa `run46_match_right` → `run48_match_end` pasa **20
+comprobaciones de integridad y seis expectativas de cierre**: las duraciones
+anteriores eran cero; P1 acumula 18.375 ticks y la sesión 18.381. El estado
+final conserva 102 lecturas, 97 ajustes RTC, los 9.096 bytes inicializados
+del kernel y cero errores. Los relojes de cierre 25.950/25.956 son
+reconstrucciones condicionadas; el reloj final observado es 26.154.
+
+La revisión separada de seis capturas de controles pasa 19 condiciones de
+integridad, pero la **atribución de una acción futbolística o un rumbo
+concreto resulta inconclusa**: el actor inicial y el instante final ya no
+reproducen los testigos de la prueba anterior. Los eventos sí se enviaron
+y la lógica avanzó; las diferencias de los estados finales no se convierten
+en una prueba de éxito ni de fallo del mando. Esto no altera los tres
+resultados aprobados de retención A/B/C durante CD.
+
+Los informes nuevos están en
+[`action_edges/evidence/rebuilt`](../native_cd_r03/original_boot/action_edges/evidence/rebuilt/),
+incluidos `rebuilt_full_timing_close.json` y `rebuilt_controls_review.json`.
+
+
+La continuación final `run53_visible_video` muestra **ENGLAND / SUPER
+COUNTER PASS / CREDIT 0** después del cierre. Conserva 179 lecturas,
+174 ajustes RTC, fase 5, residente íntegro y error 0. Las capturas negras
+intermedias coincidían con cargas y fundidos del guion original; se conserva
+la revisión de ese guion y la salida visible, sin aplicar un parche al juego.
+`post_session_fade_review.json` pasa 63 condiciones de lectura, identidad,
+fuente y continuidad sobre seis MCA; el lector temporal incorrecto queda
+expresamente excluido de esa prueba.
+La lectura temporal de fade con anchura y offsets incorrectos está marcada
+`diagnostic_valid: false` y no se usa como prueba de visibilidad.
+
+El [índice de las 32 capturas nuevas](evidence/action_v5_rebuilt_run_index.json)
+vincula recibos, MCA, disco y medios; sus binarios se entregan en el
+checkpoint privado de esta imagen.
+
+### Evidencia histórica v5 y observaciones no archivadas
+
+Los informes compactos de la primera imagen registran que `run34_fresh` aceptó moneda y START y que las tres ramas de carga conservaron el botón ya liberado: A=`04000000`, B=`01000000`, C=`02000000`. Sus continuaciones reconocieron los pendientes: A/C confirmaron con contador 8 y B mantuvo el menú abierto. Cada informe registró 30 condiciones aprobadas, con tres controles negativos rechazados. Se conservan en `native_cd_r03/original_boot/action_edges/evidence/`; sus MCA originales ya no están disponibles para repetir esa inspección.
+
+La revisión realizada antes del reinicio observó además una acción del portero atribuible a A en `run43_match_a`: comando original 4, temporizador aún positivo y pila de la rutina `0602e9c4`; la rama neutral mantuvo el comando 0. En `run46_match_right`, el actor humano adoptó el rumbo `4000`, correspondiente a derecha en la tabla original, frente a `e4df` en la rama neutral. **Son observaciones históricas de lectura, sin estados conservados ni informe final confirmado; no se les atribuye una batería de 30 gates aprobados.** No se asigna pase/tiro a A ni distancia a D, y la prueba del portero leía el botón mantenido, por lo que no demuestra por sí misma retención durante CD.
+
+La retención tiene contrato explícito hasta el siguiente snapshot; no conserva orden ni detecta escenas. P2, persistencia, todas las acciones/modos y Saturn/MODE físico siguen pendientes de cobertura equivalente.
 
 ## Checkpoint anterior v4 — cierre y audio preservados
 
@@ -18,13 +77,13 @@ La comparación directa `run31_video` → `run32` acredita los efectos del cierr
 
 También se ha capturado audio real del emulador: `run28_audio` contiene PCM16, dos canales, 44.100 Hz y 72.102 muestras por canal, durante 1,635 segundos. La señal varía; WAV y MOV tienen la misma duración en muestras y la continuidad del estado está comprobada. La revisión independiente pasa 20 condiciones y confirma igualdad byte a byte del PCM completo WAV/MOV tras convertir solo endian. Los dos canales son idénticos, por lo que no se acredita separación estéreo. La corrección musical, voces, efectos y la reproducción de una sesión entera con sonido habilitado todavía no se han evaluado.
 
-| Artefacto actual | SHA-256 |
+| Artefacto del checkpoint v4 | SHA-256 |
 |---|---|
 | BIN ejecutado | `65a49777bb5012ba475318fac1f314c86d289f8469f52a9a380d7af95f5344cf` |
 | Kernel | `37156de7313be88cc4c46a7cd00377aa17152ff4a026bb27f503efae3431bf41` |
 | TRANSFER | `ae36fed6a2103eb7af84fc687d724e2423a4ab8d80b03da7753b33ef6d338072` |
 
-La imagen conserva 62 parches declarados y los mismos 234 recursos. El informe sigue en v4/208, con START como único flanco retenido durante cargas. El prototipo de A/B/C está aislado y **no está integrado**. Los límites que permanecen incluyen respaldo volátil, P2 y continuaciones/repeticiones sin validación equivalente, cobertura parcial de acciones/modos y ausencia de una prueba en Saturn/MODE físico.
+Aquella imagen conserva 62 parches declarados y los mismos 234 recursos. Su informe es v4/208, con START como único flanco retenido durante cargas; A/B/C aún no estaba integrado en ese checkpoint. Los límites que permanecen incluyen respaldo volátil, P2 y continuaciones/repeticiones sin validación equivalente, cobertura parcial de acciones/modos y ausencia de una prueba en Saturn/MODE físico.
 
 El checkpoint anterior `145c51c5…07d49` conserva la demostración del muestreo correcto (9.631 muestras / 9.631 interrupciones, cero ocupado), navegación, confirmación de Japón antes del timeout, movimiento de P1 y una acción original verificada. Su última captura `run25` paró deliberadamente en `0x688/20`; esa limitación motivó la integración actual. Sus resultados negativos y ambiguos se conservan, sin mezclarlos con el disco nuevo. Véase [CONTROLES_Y_PARTIDO.md](CONTROLES_Y_PARTIDO.md).
 
@@ -100,14 +159,15 @@ Las verificaciones de `original_boot` están en `native_cd_r03/original_boot/evi
 python3 native_cd_r03/original_boot/build_original.py \
   --retail-handoff --game-adapters --native-input --native-backup \
   --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase \
-  --start-edge-latch --timing-full --transient-boot --input-before-intback
+  --start-edge-latch --action-edge-latch --timing-full \
+  --transient-boot --input-before-intback
 ```
 
 Se usa el perfil explícito USA ST-V (`0x4000`, límite de 24 créditos), un slot 0 nuevo, mandos digitales y respaldo volátil. La región de ejecución del emulador se fija aparte. La inyección de botones usa eventos SDL normales; la aceptación por el juego se comprueba en el estado original y no se deduce solo del recibo de eventos.
 
-El mapa termina en `0x06003c60`, a **160 bytes** del límite `0x06003d00`. El helper RTC ocupa 336 bytes y cero BSS; START ocupa 108 y cero BSS. El servicio de tiempo completo reemplaza el subconjunto anterior usando el espacio recuperado por el arranque temporal. No cambian los tamaños del estado de entrada, frame ni respaldo. La inicialización temporal y los servicios residentes proceden del mismo enlace, con exportaciones separadas y comprobadas.
+El mapa v5 termina en `0x06003c84`, a **124 bytes** del límite `0x06003d00`. El helper RTC ocupa 336 bytes y cero BSS; el productor, consumidor y cola de retorno de acciones ocupan 84, 48 y 12 bytes, sin BSS nueva. El servicio de tiempo completo usa el espacio recuperado por el arranque temporal. No cambian los tamaños del estado de entrada, frame ni respaldo. La inicialización temporal y los servicios residentes proceden del mismo enlace, con exportaciones separadas y comprobadas.
 
-El informe v4 sigue midiendo 208 bytes, con un registro de archivo y su FNV. Mientras no sea terminal, `trap_r0` cuenta ajustes RTC y `trap_r1` conserva flancos START; una trampa reemplaza esos campos por los registros capturados. La dirección actual del informe es `0x06003064`. Los verificadores resuelven las direcciones desde el manifiesto del mismo build; las de los estados antiguos no se trasladan por suposición.
+El informe v5 mide 208 bytes, con un registro de archivo y su FNV. Mientras no sea terminal, `trap_r0` cuenta ajustes RTC y `trap_r1` conserva los flancos A/B/C/START en formato `0x0f000f00`; una trampa reemplaza esos campos por los registros capturados. La dirección actual del informe es `0x06003088`. Los verificadores resuelven las direcciones y el perfil desde el manifiesto del mismo build; las de los estados antiguos no se trasladan por suposición.
 
 `--timing-full` exige respaldo nativo y es incompatible con `--timing-begin`. El perfil anterior y la construcción sin las nuevas opciones siguen disponibles y se compararon byte a byte. La aserción del enlazador sigue rechazando combinaciones que excedan el residente. Se necesita un arranque nuevo para probar este mapa; un estado del disco anterior no demuestra su ejecución.
 
@@ -128,10 +188,10 @@ Los cuatro últimos registros del informe residente forman un anillo; un registr
 
 ## Siguiente trabajo
 
-1. Conservar el nuevo recorrido completo, las estadísticas de cierre y el audio junto con la imagen exacta; continuar desde la siguiente dependencia realmente observada.
+1. Conservar el candidato BIN/CUE y el checkpoint de 32 capturas nuevas, incluidos A/B/C durante CD, cierre P1/sesión y regreso visible a la demostración. Probar el mismo BIN en Saturn/MODE físico y registrar el modelo/región y la versión de MODE. Mantener separados los informes antiguos cuyos estados se perdieron.
 2. Verificar P2, continuaciones y sesiones repetidas. Los selectores correspondientes están implementados, pero el cierre acreditado aquí es el primer intervalo P1 y su sesión.
 3. Evaluar música, voces, efectos y sincronización durante una sesión completa con audio habilitado. El PCM breve prueba señal, no equivalencia musical.
-4. Decidir por separado la retención A/B/C a partir del flanco perdido durante carga ya observado. El prototipo aislado requiere un formato v5 y puede fusionar eventos o entregarlos en el contexto siguiente; su antigua medición de cuatro bytes libres no es el margen del build actual.
+4. Ampliar la cobertura de la retención A/B/C ya integrada, con su contrato de coalescencia y entrega al siguiente snapshot. Su antigua medición aislada de cuatro bytes libres no es el margen del build v5 actual.
 5. Probar BIN/CUE en Saturn con MODE/CD, y diseñar la persistencia de puntuaciones/configuración después de validar el flujo normal.
 
 Los comandos de captura breve y continuación sin vídeo están en [RECUPERAR.md](RECUPERAR.md). Cada continuación conserva y verifica su estado fuente; no equivale a un nuevo arranque. La revisión de evidencia distingue integridad, efectos de un servicio, atribución de controles y observación visual.

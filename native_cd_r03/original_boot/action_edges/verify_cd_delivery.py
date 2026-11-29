@@ -83,6 +83,39 @@ def injection_info(run, receipt, button):
             "preload_sha256": injection.get("preload_sha256"), "preload_rehashed": preload.is_file()}
 
 
+def input_release_evidence(snaps):
+    """Separate decoded input neutrality from uninterpreted peripheral equality."""
+    def observed(port):
+        if not isinstance(port, dict):
+            return False
+        raw = port.get("serialized_raw_hex")
+        if not isinstance(raw, str) or len(raw) != 4:
+            return False
+        try:
+            value = int.from_bytes(bytes.fromhex(raw), "little")
+        except ValueError:
+            return False
+        return value == port.get("serialized_little_endian_unsigned")
+
+    physical = [snap.get("physical_gamepad_serialization", {}) for snap in snaps]
+    both_ports = bool(snaps) and all(all(observed(row.get(port)) for port in ("port0", "port1"))
+                                    for row in physical)
+    equal = both_ports and all(row == physical[0] for row in physical[1:])
+    native = bool(snaps) and all(
+        snap["frame"]["raw_p1"] == snap["frame"]["raw_p2"] == 0xffff
+        and len(snap["sgl_players"]) == len(snap["private_players"]) == 2
+        and all(player["current_active_low"] == player["press_active_low"] == 0xffff
+                for player in snap["sgl_players"])
+        and all(player["current"] == player["pressed"] == 0 for player in snap["private_players"])
+        and snap["native_logical_ports"] == [0] * 6 for snap in snaps)
+    return {"passed": native and both_ports and equal,
+            "native_private_sgl_neutral": native,
+            "both_peripheral_ports_observed": both_ports,
+            "peripheral_serializations_equal": equal,
+            "peripheral_neutral": None,
+            "scope": "Native, private and SGL inputs are decoded; peripheral words are compared, not interpreted as a physical-neutral verdict."}
+
+
 def read_capture(run, manifest, kernel, button):
     snap = snapshot(run, manifest, kernel)
     selector, ram = selector_state(run)
@@ -198,13 +231,9 @@ def verify(args):
           before["pending_action_edges"] == 0 and pending["pending_action_edges"] == expected_pending,
           {"expected": expected_pending, "before": before["pending_action_edges"], "pending": pending["pending_action_edges"]})
     check("pending_acknowledged", "neutral continuation acknowledges the queued button", after["pending_action_edges"] == 0)
-    check("released", "physical, native, private and SGL inputs are released at all three checkpoints",
-          all(s["frame"]["raw_p1"] == s["frame"]["raw_p2"] == 0xffff
-              and s["physical_gamepad_serialization"] == before["physical_gamepad_serialization"]
-              and bool(s["physical_gamepad_serialization"])
-              and all(player["current_active_low"] == player["press_active_low"] == 0xffff for player in s["sgl_players"])
-              and all(player["current"] == player["pressed"] == 0 for player in s["private_players"])
-              and s["native_logical_ports"] == [0] * 6 for s in snaps))
+    released = input_release_evidence(snaps)
+    check("released", "native/private/SGL inputs are neutral; both peripheral serializations are present and unchanged",
+          released["passed"], released)
     deltas = [{key: right["frame"][key] - left["frame"][key] for key in ("frames", "samples", "busy")}
               for left, right in zip(snaps, snaps[1:])]
     check("native_progress", "each link advances real native polling without losing samples",
@@ -280,6 +309,7 @@ def verify(args):
               "before": captures[0], "pending": captures[1], "after": captures[2], "chronology": chronology,
               "scope": "A real released P1 edge retained through CD and acknowledged afterward, with original team-selector outcome checked before timeout",
               "limits": ["B queue acknowledgement with an unchanged selector does not identify a football action or prove a B gameplay consumer.",
+                         "Peripheral serialization equality is not a decoded physical-neutral verdict; neutrality is checked at the native/private/SGL layers.",
                          "The extra native frames are reconstructed under the stated selector conditions; they are not an instruction-level or per-frame CD trace.",
                          "The three captures prove this bounded sequence, not every scene transition, held-button duration, P2 or physical Saturn hardware.",
                          "Repeated equal presses may coalesce; no order or expiry policy beyond the next original snapshot is inferred.",
