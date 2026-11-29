@@ -53,6 +53,11 @@ el respaldo histórico completo de v6. La receta
 [REVERIFY_ARCHIVE.md](evidence/title_selection_20261129/REVERIFY_ARCHIVE.md)
 usa los ayudantes congelados del respaldo y escribe resultados nuevos.
 
+Los tamaños y SHA-256 finales están en
+[release_artifacts.json](evidence/title_selection_20261129/release_artifacts.json);
+la [comprobación del empaquetado](evidence/title_selection_20261129/delivery_packaging_verification.json)
+contrasta todos los miembros, el manifiesto y el final del flujo comprimido.
+
 Los nombres `build_baseline`, `build_cap96` y `build_combined` separan las tres
 imágenes dentro del respaldo. Sus estados nunca se reanudan con el disco de
 otra carpeta. La asociación por hashes está en el índice de capturas. El

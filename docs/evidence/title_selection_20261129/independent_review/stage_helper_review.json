@@ -1,0 +1,476 @@
+{
+  "scope": "Read-only review of staged incremental checkpoint closure and exact helper sources; no emulator, SDK build, or new analysis execution. Historical and relocated report JSON compared after explicit path remapping and checked baseline-reference hashes.",
+  "passed": true,
+  "checks": [
+    {
+      "name": "Published source and original base preserve helper cd_environment/read_state_memory.py",
+      "passed": true
+    },
+    {
+      "name": "Published source and original base preserve helper cd_environment/run_headless.py",
+      "passed": true
+    },
+    {
+      "name": "Published source and original base preserve helper native_cd_r03/report_profile.py",
+      "passed": true
+    },
+    {
+      "name": "Published source and original base preserve helper native_cd_r03/original_boot/prepare_payload.py",
+      "passed": true
+    },
+    {
+      "name": "Published source and original base preserve helper native_cd_r03/original_boot/diagnostics/inspect_input_progress.py",
+      "passed": true
+    },
+    {
+      "name": "Published source and original base preserve helper native_cd_r03/boot_analysis/input_injection/inspect_input_path.py",
+      "passed": true
+    },
+    {
+      "name": "Published source and original base preserve helper native_cd_r03/boot_analysis/input_injection/verify_team_right.py",
+      "passed": true
+    },
+    {
+      "name": "Published source and original base preserve helper native_cd_r03/boot_analysis/input_injection/verify_team_confirm.py",
+      "passed": true
+    },
+    {
+      "name": "Published source and original base preserve helper native_cd_r03/tools/capture_resume.py",
+      "passed": true
+    },
+    {
+      "name": "Published source and original base preserve helper native_cd_r03/tools/capture_audio_resume.py",
+      "passed": true
+    },
+    {
+      "name": "Published source and original base preserve helper native_cd_r03/original_boot/run_state_extended.py",
+      "passed": true
+    },
+    {
+      "name": "Every recorded capture tool hash resolves to exact published source",
+      "passed": true
+    },
+    {
+      "name": "Frozen observer source retained 09b0163c314c176cadc3cce79c6a745ccdddf2912945b2b9dfad72cb7a4fc6c1",
+      "passed": true
+    },
+    {
+      "name": "Frozen observer source retained 4ec8157cb96874955210393b27e48dcc114de963d2dbe1846af6c7049f6a2baa",
+      "passed": true
+    },
+    {
+      "name": "Frozen observer source retained 5ce62d740f0fab08871b9a0254de8d1903e6b589e6c291096a8b57f1ccf5a5a9",
+      "passed": true
+    },
+    {
+      "name": "Frozen observer source retained 9f63e4ae031a6dbbc000c55172cda2994030350265fae4571ac5c7c88047fe2c",
+      "passed": true
+    },
+    {
+      "name": "Frozen observer source retained cd520a618fc0fe5dc4e5e8a38a00f5bd9406ece6b9ee52812886acbbaa862b8d",
+      "passed": true
+    },
+    {
+      "name": "Frozen observer source retained d6dc51b3328d782b82309754671323007c12241b535aae4cf57f04c3caa6431e",
+      "passed": true
+    },
+    {
+      "name": "Frozen observer source retained feea2613b9369ba927aeb4206628fc98959a581135fb4c6675d5d9abbba3d8d0",
+      "passed": true
+    },
+    {
+      "name": "Current portable helper matches published copy analyze_transition.py",
+      "passed": true
+    },
+    {
+      "name": "Current portable helper matches published copy verify_team_confirm_20.py",
+      "passed": true
+    },
+    {
+      "name": "Current portable helper matches published copy observe_live.py",
+      "passed": true
+    },
+    {
+      "name": "baseline relocated result equals historical report except checked paths and baseline-reference hash",
+      "passed": true
+    },
+    {
+      "name": "baseline expected pass count and native periods retained",
+      "passed": true
+    },
+    {
+      "name": "baseline staged relocated result matches source baseline.json",
+      "passed": true
+    },
+    {
+      "name": "baseline staged relocated result matches source baseline.stdout",
+      "passed": true
+    },
+    {
+      "name": "baseline staged relocated result matches source baseline.stderr",
+      "passed": true
+    },
+    {
+      "name": "cap96 historical comparison hashes exact historical baseline",
+      "passed": true
+    },
+    {
+      "name": "cap96 relocated comparison hashes exact relocated baseline",
+      "passed": true
+    },
+    {
+      "name": "cap96 relocated result equals historical report except checked paths and baseline-reference hash",
+      "passed": true
+    },
+    {
+      "name": "cap96 expected pass count and native periods retained",
+      "passed": true
+    },
+    {
+      "name": "cap96 staged relocated result matches source cap96.json",
+      "passed": true
+    },
+    {
+      "name": "cap96 staged relocated result matches source cap96.stdout",
+      "passed": true
+    },
+    {
+      "name": "cap96 staged relocated result matches source cap96.stderr",
+      "passed": true
+    },
+    {
+      "name": "combined historical comparison hashes exact historical baseline",
+      "passed": true
+    },
+    {
+      "name": "combined relocated comparison hashes exact relocated baseline",
+      "passed": true
+    },
+    {
+      "name": "combined relocated result equals historical report except checked paths and baseline-reference hash",
+      "passed": true
+    },
+    {
+      "name": "combined expected pass count and native periods retained",
+      "passed": true
+    },
+    {
+      "name": "combined staged relocated result matches source combined.json",
+      "passed": true
+    },
+    {
+      "name": "combined staged relocated result matches source combined.stdout",
+      "passed": true
+    },
+    {
+      "name": "combined staged relocated result matches source combined.stderr",
+      "passed": true
+    },
+    {
+      "name": "confirm_A relocated result equals historical report except checked paths and baseline-reference hash",
+      "passed": true
+    },
+    {
+      "name": "confirm_A expected pass count and native periods retained",
+      "passed": true
+    },
+    {
+      "name": "confirm_A staged relocated result matches source confirm_A.json",
+      "passed": true
+    },
+    {
+      "name": "confirm_A staged relocated result matches source confirm_A.stdout",
+      "passed": true
+    },
+    {
+      "name": "confirm_A staged relocated result matches source confirm_A.stderr",
+      "passed": true
+    }
+  ],
+  "stage": "/tmp/tecmo-v7-checkpoint-stage",
+  "published_source_commit": "c701d38d3a866457bbf5aa0287f2c7a8ec7cdfa2",
+  "published_source_tree": "7884a1b07bf77d90e89a4f31346cae96af26cfa1",
+  "source_helpers": [
+    {
+      "path": "cd_environment/read_state_memory.py",
+      "bytes": 4476,
+      "sha256": "8e3dfcf12eb6ab0bd687b3372d0d926c314dc52b199bebb50994390dac630ab4",
+      "matches_published_commit": true,
+      "unchanged_from_base": true
+    },
+    {
+      "path": "cd_environment/run_headless.py",
+      "bytes": 6578,
+      "sha256": "53dd5bce0a9fdf9b76528298c356553f7646f6a751f184d4f1cabdcb1b7f4420",
+      "matches_published_commit": true,
+      "unchanged_from_base": true
+    },
+    {
+      "path": "native_cd_r03/report_profile.py",
+      "bytes": 6171,
+      "sha256": "7f3b92d9c886374f16daa39512f6afb050b2172e16960a25f77c673894cebc40",
+      "matches_published_commit": true,
+      "unchanged_from_base": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/prepare_payload.py",
+      "bytes": 42867,
+      "sha256": "486fd688085379a81f270e31d545d99e370b4fe3059142cc779b0723efdd5848",
+      "matches_published_commit": true,
+      "unchanged_from_base": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/diagnostics/inspect_input_progress.py",
+      "bytes": 21448,
+      "sha256": "e679adc9272b35c627a9f2b3a2330fe80649cc36fb19394f62064c2d3aa32764",
+      "matches_published_commit": true,
+      "unchanged_from_base": true
+    },
+    {
+      "path": "native_cd_r03/boot_analysis/input_injection/inspect_input_path.py",
+      "bytes": 9928,
+      "sha256": "dd22dd5327cc4088682c8b7da611f87e018f9d4f23b4105d260860dae4861b3e",
+      "matches_published_commit": true,
+      "unchanged_from_base": true
+    },
+    {
+      "path": "native_cd_r03/boot_analysis/input_injection/verify_team_right.py",
+      "bytes": 6699,
+      "sha256": "d32f7e8daf2a90d9e2a1c22be7ff6f20abfbef34dc4204e97c285083602c1259",
+      "matches_published_commit": true,
+      "unchanged_from_base": true
+    },
+    {
+      "path": "native_cd_r03/boot_analysis/input_injection/verify_team_confirm.py",
+      "bytes": 14010,
+      "sha256": "ae4a0e4d6a3f9ea015d9ba71ec0289455262f885efc19c5833cbfffdeef5f51d",
+      "matches_published_commit": true,
+      "unchanged_from_base": true
+    },
+    {
+      "path": "native_cd_r03/tools/capture_resume.py",
+      "bytes": 16761,
+      "sha256": "90ff3673932ef6aa78bf18015e5f544dd695c761e4481619a5433850d01d1698",
+      "matches_published_commit": true,
+      "unchanged_from_base": true
+    },
+    {
+      "path": "native_cd_r03/tools/capture_audio_resume.py",
+      "bytes": 17018,
+      "sha256": "306e1ecaa41a1baf1b9e4812150ba058c0da51d4312bdb9a178bad370e201b2b",
+      "matches_published_commit": true,
+      "unchanged_from_base": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/run_state_extended.py",
+      "bytes": 15417,
+      "sha256": "2dd5eb5a4c6afc12b67fa01228dc53c2116595aac7262a3d475eeb17fe0669f2",
+      "matches_published_commit": true,
+      "unchanged_from_base": true
+    }
+  ],
+  "capture_tool_hashes": [
+    {
+      "sha256": "2dd5eb5a4c6afc12b67fa01228dc53c2116595aac7262a3d475eeb17fe0669f2",
+      "receipt_count": 24,
+      "receipts": [
+        "experiment/b_title_boundary2/run.json",
+        "experiment/cap96_aligned_to_selector12/run.json",
+        "experiment/cap96_aligned_to_selector_finish5/run.json",
+        "experiment/cap96_fresh35/run.json",
+        "experiment/cap96_to_selector12/run.json",
+        "experiment/cap96_to_selector_finish5/run.json",
+        "experiment/combined_aligned_to_selector12/run.json",
+        "experiment/combined_aligned_to_selector_finish5/run.json",
+        "experiment/combined_confirm_a1/run.json",
+        "experiment/combined_confirm_a_layers3/run.json",
+        "experiment/combined_field_load15/run.json",
+        "experiment/combined_fresh35/run.json",
+        "experiment/combined_match20/run.json",
+        "experiment/combined_match_intro10/run.json",
+        "experiment/combined_title_boundary2/run.json",
+        "experiment/combined_title_boundary2_checked/run.json",
+        "experiment/combined_title_neutral3_probe/run.json",
+        "experiment/fresh_title35/run.json",
+        "experiment/neutral_after_boot60_8/run.json",
+        "experiment/title_to_selector_b14/run.json",
+        "experiment/title_to_selector_b15/run.json",
+        "experiment/title_to_selector_b20/run.json",
+        "experiment/title_to_selector_b_finish5/run.json",
+        "legacy_parent/csct_cache_boot60/run.json"
+      ],
+      "helper": "native_cd_r03/original_boot/run_state_extended.py"
+    }
+  ],
+  "capture_receipts_without_tool_hash": [
+    "experiment/b_selector_right_video/run.json",
+    "experiment/cap96_title_ready_video/run.json",
+    "experiment/combined_field_video/run.json",
+    "experiment/combined_match_video/run.json",
+    "experiment/combined_selector_right_video/run.json",
+    "experiment/combined_title_ready_video/run.json",
+    "experiment/neutral_after_boot60_video/run.json",
+    "experiment/title_ready_video/run.json"
+  ],
+  "observers": [
+    {
+      "sha256": "09b0163c314c176cadc3cce79c6a745ccdddf2912945b2b9dfad72cb7a4fc6c1",
+      "metadata_count": 5,
+      "metadata": [
+        "fresh_title35_live_meta.json",
+        "title_to_selector_b14_live_meta.json",
+        "title_to_selector_b15_live_meta.json",
+        "title_to_selector_b20_live_meta.json",
+        "title_to_selector_b_finish5_live_meta.json"
+      ],
+      "matching_sources": [
+        "observe_live_v1_frozen.py"
+      ]
+    },
+    {
+      "sha256": "4ec8157cb96874955210393b27e48dcc114de963d2dbe1846af6c7049f6a2baa",
+      "metadata_count": 2,
+      "metadata": [
+        "b_title_boundary2_live_meta.json",
+        "combined_title_boundary2_live_meta.json"
+      ],
+      "matching_sources": [
+        "observe_live_v5_frozen.py"
+      ]
+    },
+    {
+      "sha256": "5ce62d740f0fab08871b9a0254de8d1903e6b589e6c291096a8b57f1ccf5a5a9",
+      "metadata_count": 5,
+      "metadata": [
+        "combined_aligned_to_selector12_live_meta.json",
+        "combined_aligned_to_selector_finish5_live_meta.json",
+        "combined_confirm_a1_live_meta.json",
+        "combined_match20_live_meta.json",
+        "combined_title_boundary2_checked_live_meta.json"
+      ],
+      "matching_sources": [
+        "observe_live_v6_frozen.py"
+      ]
+    },
+    {
+      "sha256": "9f63e4ae031a6dbbc000c55172cda2994030350265fae4571ac5c7c88047fe2c",
+      "metadata_count": 3,
+      "metadata": [
+        "combined_confirm_a_layers3_live_meta.json",
+        "combined_field_load15_live_meta.json",
+        "combined_match_intro10_live_meta.json"
+      ],
+      "matching_sources": [
+        "observe_live.py",
+        "observe_live_v7_frozen.py"
+      ]
+    },
+    {
+      "sha256": "cd520a618fc0fe5dc4e5e8a38a00f5bd9406ece6b9ee52812886acbbaa862b8d",
+      "metadata_count": 1,
+      "metadata": [
+        "combined_title_neutral3_probe_live_meta.json"
+      ],
+      "matching_sources": [
+        "observe_live_v4_frozen.py"
+      ]
+    },
+    {
+      "sha256": "d6dc51b3328d782b82309754671323007c12241b535aae4cf57f04c3caa6431e",
+      "metadata_count": 1,
+      "metadata": [
+        "cap96_fresh35_live_meta.json"
+      ],
+      "matching_sources": [
+        "observe_live_v2_frozen.py"
+      ]
+    },
+    {
+      "sha256": "feea2613b9369ba927aeb4206628fc98959a581135fb4c6675d5d9abbba3d8d0",
+      "metadata_count": 5,
+      "metadata": [
+        "cap96_aligned_to_selector12_live_meta.json",
+        "cap96_aligned_to_selector_finish5_live_meta.json",
+        "cap96_to_selector12_live_meta.json",
+        "cap96_to_selector_finish5_live_meta.json",
+        "combined_fresh35_live_meta.json"
+      ],
+      "matching_sources": [
+        "observe_live_v3_frozen.py"
+      ]
+    }
+  ],
+  "path_remapping_for_comparison": {
+    "/tmp/tecmo-title-select/build_combined": "/tmp/tecmo-v7-checkpoint-stage/builds/build_combined",
+    "/tmp/tecmo-title-select/build_cap96": "/tmp/tecmo-v7-checkpoint-stage/builds/build_cap96",
+    "/tmp/tecmo-user-bug/build_b": "/tmp/tecmo-v7-checkpoint-stage/builds/build_baseline",
+    "/tmp/tecmo-title-select/baseline_verified_with_cold.json": "/tmp/tecmo-v7-recheck/baseline.json",
+    "/tmp/tecmo-title-select": "/tmp/tecmo-v7-checkpoint-stage/experiment"
+  },
+  "relocated_recheck": [
+    {
+      "case": "baseline",
+      "historical_report": "experiment/baseline_verified_with_cold.json",
+      "historical_sha256": "9f9fe1349d6c142efb7e92f6b2f8a689aaf446ad8b4771337d9d60d61371b707",
+      "relocated_report": "analysis/relocated_recheck/baseline.json",
+      "relocated_sha256": "b3da133bfc9725880b5d23dc141e9c7368cd5c7d58c04f3f0f75c2c39ea7c2bc",
+      "checks": 56,
+      "native_periods": 972,
+      "substantive_json_equal": true
+    },
+    {
+      "case": "cap96",
+      "historical_report": "experiment/cap96_final_verified.json",
+      "historical_sha256": "cda0407ef80c7997863c42628c63561473066df7138a7af8c9be275b7d87d479",
+      "relocated_report": "analysis/relocated_recheck/cap96.json",
+      "relocated_sha256": "c968cb0da68f473ce3d6af84fb6be54f73ad7786e7288d5d50d07c746ce86d17",
+      "checks": 51,
+      "native_periods": 880,
+      "substantive_json_equal": true
+    },
+    {
+      "case": "combined",
+      "historical_report": "experiment/combined_final_verified.json",
+      "historical_sha256": "6af26492a85c8fe551ae20ae81402e6250eb6dd503ace1eed1e28d28c173b508",
+      "relocated_report": "analysis/relocated_recheck/combined.json",
+      "relocated_sha256": "a92fbdbb48c4a9e701d991f8ed6d616ccc80648f90890a030a387263e3be96f7",
+      "checks": 58,
+      "native_periods": 794,
+      "substantive_json_equal": true
+    },
+    {
+      "case": "confirm_A",
+      "historical_report": "experiment/combined_confirm_acceptance.json",
+      "historical_sha256": "d2f3d26d9fecfb049c36c9848b3462978f030ea35b239624fccd4749843c59e2",
+      "relocated_report": "analysis/relocated_recheck/confirm_A.json",
+      "relocated_sha256": "d2f3d26d9fecfb049c36c9848b3462978f030ea35b239624fccd4749843c59e2",
+      "checks": 18,
+      "native_periods": 51,
+      "substantive_json_equal": true
+    }
+  ],
+  "relocation_guard": {
+    "path": "analysis/relocated_recheck/deny_original_reads.py",
+    "sha256": "2f085bd06e94bc87ba72382883d2a9fc47172f943a44c23517c8d76c5a77050c",
+    "review": "Installs Python audit hook before running the analyzer. Resolves path opens and denies /tmp/tecmo-title-select and /tmp/tecmo-user-bug descendants. Does not prohibit the explicit published source checkout or EPR; not an OS sandbox. Reviewed replay paths use Python file opens."
+  },
+  "state_coverage_review": {
+    "path": "/tmp/tecmo-title-select/independent_review/stage_state_coverage/coverage_review.json",
+    "sha256": "8ce158447e65cb14672846a6aeb1f340debf84a32e22c9e9d3e294a8b890e324",
+    "reported_checks": 1108,
+    "reported_issues": 0
+  },
+  "external_analysis_requirements": {
+    "source_checkout": "c701d38d3a866457bbf5aa0287f2c7a8ec7cdfa2",
+    "epr": "epr20819.24",
+    "epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+    "python": "Python 3 standard library; relocation guard uses Path.is_relative_to (3.9+)",
+    "scope": "Checkout and original EPR are explicitly external in recovery docs. BIOS, emulator, injector and SDK are unnecessary for reanalysis and are external prerequisites only for a new execution/build."
+  },
+  "limits": [
+    "Prepared stage only; compressed archive integrity not yet reviewed.",
+    "Video receipts do not record a capture tool source hash; exact unchanged capture_resume.py is present in the published commit, but no stronger historical source-hash attestation is invented.",
+    "Failed/supplementary captures remain excluded from main performance evidence.",
+    "Relocated revalidation is parent-provided execution; this review independently compares all report fields and exact staged copies but does not rerun it."
+  ]
+}

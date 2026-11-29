@@ -45,3 +45,16 @@ No ejecuta de nuevo el emulador ni sustituye los recibos originales.
 `source_gate_final.json` repite los 19 grupos con los ayudantes y documentación
 finales; `final_helpers_replay.json` comprueba esos ayudantes y 108 condiciones
 del replay C sobre la ISO combinada exacta.
+
+`independent_review/STAGE_REVIEW.md` cierra la revisión del respaldo preparado:
+32 estados distintos, 28 enlaces de reanudación, versiones exactas de los
+observadores y dependencias verificadas contra el commit publicado. El
+contenido preparado y los archivos comprimidos tienen verificaciones separadas.
+
+`release_artifacts.json` y `delivery_packaging_verification.json` identifican
+los dos archivos de entrega cerrados y guardados. Las identidades privadas de
+descarga se conservan fuera del repositorio público.
+
+`independent_review/PACKAGING_REVIEW.md` y `packaging_review.json` cierran
+la revisión independiente de los archivos comprimidos: 29 comprobaciones y
+los 1.261 miembros del XZ contrastados con el manifiesto.

@@ -38,6 +38,12 @@ confirmación física de v6 no se extiende a esta nueva imagen. La observación
 física pendiente de v7 es la latencia de esa transición usando el nuevo
 BIN/CUE en la Saturn del usuario.
 
+Los dos entregables v7 están cerrados y guardados. Sus nombres, tamaños,
+huellas y commit de fuentes están en
+[release_artifacts.json](evidence/title_selection_20261129/release_artifacts.json).
+El ZIP MODE contiene el combinado exacto; el respaldo incremental conserva
+31 capturas nuevas y un antecesor, 32 estados distintos.
+
 ## Historial inmediato — incidencia reportada y candidato B de CD/arranque
 
 El usuario ha comunicado un bloqueo en la pantalla Jo Engine de Saturn físico

@@ -1,0 +1,690 @@
+{
+  "scope": "Independent read-only staged receipt/state/lineage/media and analysis-dependency coverage review; no emulator, no SDK build, no source edits, no stage modifications",
+  "stage": "/tmp/tecmo-v7-checkpoint-stage",
+  "passed": true,
+  "checks": {
+    "index_chain": 2,
+    "capture_coverage": 4,
+    "receipt_hash": 31,
+    "receipt_index": 217,
+    "receipt_schema": 32,
+    "state_hash": 32,
+    "state_structure": 32,
+    "frozen_disc_input": 128,
+    "disc_unchanged": 32,
+    "disc_index": 31,
+    "cue_hash": 32,
+    "observer_meta": 22,
+    "observer_log": 22,
+    "observer_jsonl": 22,
+    "observer_index": 22,
+    "observer_frozen_source": 44,
+    "lineage_present": 28,
+    "lineage_state": 28,
+    "lineage_disc": 28,
+    "receipt_media": 17,
+    "transient_media_declaration": 8,
+    "indexed_media": 16,
+    "lineage_receipt": 20,
+    "lineage_auxiliary": 80,
+    "input_schedule": 10,
+    "input_events": 10,
+    "input_jsonl": 10,
+    "indexed_artifact": 39,
+    "lineage_acyclic": 92,
+    "png_structure": 8,
+    "mp4_probe": 8,
+    "pcm_structure": 1
+  },
+  "checks_total": 1108,
+  "issues": [],
+  "capture_count": 31,
+  "roles": {
+    "primary": 23,
+    "supplementary": 8
+  },
+  "ancestor_count": 1,
+  "unique_states": 32,
+  "source_edges": 28,
+  "roots": [
+    "fresh_title35",
+    "cap96_fresh35",
+    "combined_fresh35",
+    "csct_cache_boot60"
+  ],
+  "receipts_with_source_report_hash": 20,
+  "indexed_artifact_count": 39,
+  "media_counts": {
+    ".mp4": 8,
+    ".png": 8,
+    ".wav": 1
+  },
+  "captures": [
+    {
+      "capture": "fresh_title35",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "1b2a9ec3b7f061d182bbd7d2aafb3492489959531c15344189e65d8e2074a025",
+      "source": null,
+      "resume_verified": null,
+      "state_sha256": "57edc0db6ea64bd98ef31374825e8ae610932ff368564bb1b89a3e4e5d468802",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 1371
+    },
+    {
+      "capture": "title_ready_video",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "991740cf7210ef2dedfe65e2569b3f611278a03928641b1a122302e03f56465b",
+      "source": "fresh_title35",
+      "resume_verified": true,
+      "state_sha256": "95b1056fd2159053ca95e35b9c67f66b641031a0b8900cc88c04a13580dc7820",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      }
+    },
+    {
+      "capture": "b_title_boundary2",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "207a4ed7501a63d3cc61a99e36fad2d9203e1f8af2a384bf10bea686f23a1faf",
+      "source": "fresh_title35",
+      "resume_verified": true,
+      "state_sha256": "e90275fe8efc974a2e6a704c71cd7334791395f4d74ff423d4fe9e3fc6bfbf49",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 161
+    },
+    {
+      "capture": "title_to_selector_b14",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "10c11ff26e8336672b7a05c94f9e3e65a974c0522cfce757e2fcabbf925edd74",
+      "source": "title_ready_video",
+      "resume_verified": true,
+      "state_sha256": "5f253993251a3184b04536f00c724d73a46e9665ed17b3b57e38274acaf01d2e",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 1115
+    },
+    {
+      "capture": "title_to_selector_b_finish5",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "a4a3e914c5726c4bc28cfb71870a418d1808e4497b610b604ac28bccaae52509",
+      "source": "title_to_selector_b14",
+      "resume_verified": true,
+      "state_sha256": "3e064a3245da49eef49a675e2c144c18897df2bd98bd6a3efc4d5f73190cd773",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 354
+    },
+    {
+      "capture": "b_selector_right_video",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "89ab6f52f1fd1acc4d31e12d13f61f3cc1935229ace3a8e4ba6d77c6a2f90349",
+      "source": "title_to_selector_b_finish5",
+      "resume_verified": true,
+      "state_sha256": "f57090d155355430e4c50cc56239926e970989a9c542d28398c9ef139547cb1b",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      }
+    },
+    {
+      "capture": "cap96_fresh35",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "a9f81be0854a01876fdc4d6dd1aa70d9dded7bfab0fe8a435229b34161d25617",
+      "source": null,
+      "resume_verified": null,
+      "state_sha256": "e25aad60afbdf38ac0d6ef606d938e94807cec53eec72eef76c53b87f3c2beef",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 1405
+    },
+    {
+      "capture": "cap96_title_ready_video",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "9655846daac93b208bc35d07fc4e1c750c22da8472cfd253ca0f9e218fe7da81",
+      "source": "cap96_fresh35",
+      "resume_verified": true,
+      "state_sha256": "effeb9a43bb4ccbbf3adefde64c7f58d7f8509ba67717679e7cbd1765666c7d6",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      }
+    },
+    {
+      "capture": "cap96_aligned_to_selector12",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "b92a5e57a4f198b16588d259ba6d08e07ff018d21832f0eedf19383ffa28e4e8",
+      "source": "cap96_title_ready_video",
+      "resume_verified": true,
+      "state_sha256": "bef201ddb986bd9758d551e05720065b643a3f078a64e539985b44bf65b8d9e9",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 989
+    },
+    {
+      "capture": "cap96_aligned_to_selector_finish5",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "c2c9c17ecd0cc2266a4677a4893cac248cec06aeda0c2a90fc4a77edb9938f45",
+      "source": "cap96_aligned_to_selector12",
+      "resume_verified": true,
+      "state_sha256": "088a7d840806c09d53ec4b07c71dfcc0e25cfbec7fb8c26ee8d0b9dfa88425c5",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 350
+    },
+    {
+      "capture": "combined_fresh35",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "c4dd5479a4bfe522acab09a65b23c047a389c73f23f906ca453a1fc238fdbe74",
+      "source": null,
+      "resume_verified": null,
+      "state_sha256": "c1e20386c931b0842cfdf6a0af96e96d0c8af53717f0ca5a227e21c0c065a610",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 1338
+    },
+    {
+      "capture": "combined_title_ready_video",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "cb0a7fb558e87576bb3216979473acf174803a9df58a2a25bfbe2c889b98588c",
+      "source": "combined_fresh35",
+      "resume_verified": true,
+      "state_sha256": "fc72a7a6afa54918fee6cc173d2ffc307a4cae910ef401a2c064542c59aeac4f",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      }
+    },
+    {
+      "capture": "combined_title_boundary2_checked",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "f86ab0c27b848a18a67468069f4071467fdcce78814da3de6c8e78456cfba1b0",
+      "source": "combined_fresh35",
+      "resume_verified": true,
+      "state_sha256": "de43920136fb747b29616d04b204b390bd7684d2dbc2af7deb01d58233d4345b",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 165
+    },
+    {
+      "capture": "combined_aligned_to_selector12",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "3e6849d3d70423736f50e622aa690cecefc17e07ad69e74f72035793cc01944a",
+      "source": "combined_title_ready_video",
+      "resume_verified": true,
+      "state_sha256": "6d988092da3e1d615c6f7c4da005dee6ec044efc207a5b05f79db0b37c6f58de",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 1071
+    },
+    {
+      "capture": "combined_aligned_to_selector_finish5",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "e14e285eba11deb5f12f3fdf4e2360d6374899d93a15ae4bf942e3bdcbf969fd",
+      "source": "combined_aligned_to_selector12",
+      "resume_verified": true,
+      "state_sha256": "5db49a61f27417a755b2386bf8b8b82fced5967cc372a49608fc93557ae12a97",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 483
+    },
+    {
+      "capture": "combined_selector_right_video",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "2949679a7ea10ff9ca5083c0ed1c9343e0f3cf8df03d0ee7e4066aa6cb1cc465",
+      "source": "combined_aligned_to_selector_finish5",
+      "resume_verified": true,
+      "state_sha256": "15ec4d6002096320419932af0ded4090da369740130dd8398f9656ad9a0f1f33",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      }
+    },
+    {
+      "capture": "combined_confirm_a1",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "d79c0dde316b17c4c928af8fffc7f75ad05d0865d7c2bc1020a9ca08866c41e9",
+      "source": "combined_selector_right_video",
+      "resume_verified": true,
+      "state_sha256": "add6f2461de0e3d53f97a405d9d0edc6afaf16a4944ba1c5c0c3777e6eed6344",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 96
+    },
+    {
+      "capture": "combined_confirm_a_layers3",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "52eaa8f36c366d6a5ec8592ac82fa9037183da34901baf1b07891f007a8a08b9",
+      "source": "combined_selector_right_video",
+      "resume_verified": true,
+      "state_sha256": "e825ad0c0d0e968d0ffe21b7389fbca970d40cdd51f85c20701e1293b631cf81",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 237
+    },
+    {
+      "capture": "combined_match20",
+      "role": "primary",
+      "limitation": "Exact capture/receipt is valid, but optional mapping hint did not attach. No live-trace claims; independent MCA diagnostic supplies scene/progress observations.",
+      "receipt_sha256": "8b096bcb8b7a527c261ccb69cac95d694c8206bb468b79bf08af9fba5b708d1d",
+      "source": "combined_confirm_a1",
+      "resume_verified": true,
+      "state_sha256": "34c041931628534109f3234934885822b27a3ef975c092dc5388bb80f58dcb35",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": false,
+      "observer_rows": 0
+    },
+    {
+      "capture": "combined_match_intro10",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "64051d15755ef51fefd2903022d4dd8cd2f739d85f12f4e46cf65a4d8a11fd51",
+      "source": "combined_match20",
+      "resume_verified": true,
+      "state_sha256": "8ebc658c614a7253d6cf40b16e34bb445b0883ff4d5ec2e15836cd917770618d",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 882
+    },
+    {
+      "capture": "combined_match_video",
+      "role": "primary",
+      "limitation": "Black transition thumbnail, not visible-match evidence; continued to combined_field_video.",
+      "receipt_sha256": "4cae485abc5a8db6cb11af186cb46c50c85023ebfcef2e8463abcb3151f2f7ff",
+      "source": "combined_match_intro10",
+      "resume_verified": true,
+      "state_sha256": "d28670bb5e78de4188c1621e58e507c8a004e8e3a78e8d4b4240e40a4549ca41",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      }
+    },
+    {
+      "capture": "combined_field_load15",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "41630eb6ae621f698f722409814f4de2d4866dded13d351ed42c7bd55573bc91",
+      "source": "combined_match_video",
+      "resume_verified": true,
+      "state_sha256": "91270c5bbe3f99f6f42339da3ce48b0e7718474538a16d51e1f96381deb52c04",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 1540
+    },
+    {
+      "capture": "combined_field_video",
+      "role": "primary",
+      "limitation": null,
+      "receipt_sha256": "b1a34ea2cde420098988dea284772e09aa97ac06202012bef14aefc4199594d5",
+      "source": "combined_field_load15",
+      "resume_verified": true,
+      "state_sha256": "61c67046852afa1b0520faef0e5aff6945088209578feea6bccb1af55d8ebba9",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      }
+    },
+    {
+      "capture": "neutral_after_boot60_8",
+      "role": "supplementary",
+      "limitation": "Scene localization only: demonstrates oldboot60 proceeds into attract field.",
+      "receipt_sha256": "1df2f531e3d4371fe2f5c8eb167440e9000873725849530abed9463edab4c230",
+      "source": "csct_cache_boot60",
+      "resume_verified": true,
+      "state_sha256": "e987f19892f10ebf0be21091b88664f2ba54974a8a43d3ce7b38e808e334567d",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      }
+    },
+    {
+      "capture": "neutral_after_boot60_video",
+      "role": "supplementary",
+      "limitation": "Visible attract field; excluded as a title source.",
+      "receipt_sha256": "39f066425fbc6e3e67bcc612be6630a3e89ea7062c813c8a532298e797fe87fc",
+      "source": "neutral_after_boot60_8",
+      "resume_verified": true,
+      "state_sha256": "c3f4a0d3dcde981385fa3c76df9d0612bd96f6b5074faab87eead3d9c731fab6",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      }
+    },
+    {
+      "capture": "title_to_selector_b20",
+      "role": "supplementary",
+      "limitation": "Capture continuity heuristic fails; not a primary verified transition chain.",
+      "receipt_sha256": "4aeb0f750898be199455f7b4fef9e060a6a7e30dc05f402a4df8ce485755e00f",
+      "source": "title_ready_video",
+      "resume_verified": false,
+      "state_sha256": "17300590228608cac93e74fdd3cb4c9faba3f9722ba8992a15a668bf4a68a6b1",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 1739
+    },
+    {
+      "capture": "title_to_selector_b15",
+      "role": "supplementary",
+      "limitation": "Capture continuity heuristic fails (120-frame extra cushion); unchanged receipt retained.",
+      "receipt_sha256": "f96f32420c4753403762336f638f7edb1ba948f281fccd62802fc37b39f1dcf1",
+      "source": "title_ready_video",
+      "resume_verified": false,
+      "state_sha256": "3ae4e0fd94cdde111f14fef36c36b584fec7784d7e9eba77f0f31c1f1a5161be",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 1253
+    },
+    {
+      "capture": "cap96_to_selector12",
+      "role": "supplementary",
+      "limitation": "Off-target TEXTM17/opponent13 control, rejected for workload equivalence.",
+      "receipt_sha256": "8131aa090dc277902742f0b46920a88bcf039ded60cf99dc9160a8dd9d08ec1f",
+      "source": "cap96_title_ready_video",
+      "resume_verified": true,
+      "state_sha256": "162ce3f23fa224b24d1afdbdba45b91280a62756a4a28d24f08a3ae04db3969d",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 943
+    },
+    {
+      "capture": "cap96_to_selector_finish5",
+      "role": "supplementary",
+      "limitation": "Continuation of off-target control.",
+      "receipt_sha256": "85a9525a66968edcdccffb3ba4ee83b1d285f9f2cd7847309f245c9db1c1198a",
+      "source": "cap96_to_selector12",
+      "resume_verified": true,
+      "state_sha256": "9800c4908096a035fa4fb8098ce5dc84e577108d738c5df1bcfd661fcdeb9ba7",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 358
+    },
+    {
+      "capture": "combined_title_neutral3_probe",
+      "role": "supplementary",
+      "limitation": "Mapping-hint discovery; title boundary already elapsed at first observation.",
+      "receipt_sha256": "61aeaabf862a6fe7393107c4240856ad46ff3183b6af499917d7bf95c8f6418d",
+      "source": "combined_fresh35",
+      "resume_verified": true,
+      "state_sha256": "5dfdb62ae3176945daabde7622e4f57307a65602cb344fa0fb0ac7743ba942c1",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": true,
+      "observer_rows": 190
+    },
+    {
+      "capture": "combined_title_boundary2",
+      "role": "supplementary",
+      "limitation": "Valid neutral state-only resume but observer did not attach; no trace event claim.",
+      "receipt_sha256": "2e925922b5b5f1b2992f9794b40b7675c541825b55f59bb89a867bb0e76cf6a3",
+      "source": "combined_fresh35",
+      "resume_verified": true,
+      "state_sha256": "5f1f8aba4c855f86499793766d6221ef35fcf3f897c8a6e41a0d330033043bea",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      },
+      "observer_attached": false,
+      "observer_rows": 0
+    },
+    {
+      "capture": "csct_cache_boot60",
+      "role": "ancestor",
+      "limitation": "Attract-field ancestor only; not title-latency primary evidence",
+      "receipt_sha256": "be72daf35119547f09ed9abe79ae4cd8cdea664390ae9f5a3e19636410ad61be",
+      "source": null,
+      "resume_verified": null,
+      "state_sha256": "b620d092e4a26252d7ac5dceee492907a20a41a7bf98cdd95d9c39dbed745202",
+      "state_structure": {
+        "uncompressed_bytes": 4748060,
+        "preview": [
+          0,
+          0
+        ],
+        "sections": 18,
+        "fields": 776
+      }
+    }
+  ],
+  "limits": [
+    "Preserves intentional supplementary negative/excluded controls; they are not counted as successful primary transition evidence.",
+    "Source MOV recordings are explicitly retained=false; exact MP4 and PNG deliverables are present.",
+    "BIOS, emulator runtime, SDK and original source chips are historical runtime prerequisites outside this incremental evidence archive; this is a replay-of-analysis coverage review.",
+    "No new timing, gameplay or physical Saturn/MODE claim is made."
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "passed": true,
+  "scope": "Final read-only compressed archive integrity and recovery metadata review. No emulator, game test, source edit, build, or extraction performed.",
+  "checks_count": 29,
+  "checks": [
+    {
+      "name": "ZIP archive exact expected hash",
+      "passed": true
+    },
+    {
+      "name": "XZ archive exact packaging hash and size",
+      "passed": true
+    },
+    {
+      "name": "ZIP exactly four unique safe ordinary files",
+      "passed": true
+    },
+    {
+      "name": "ZIP payload member set",
+      "passed": true
+    },
+    {
+      "name": "ZIP checksum name unique game.bin",
+      "passed": true
+    },
+    {
+      "name": "ZIP checksum name unique game.cue",
+      "passed": true
+    },
+    {
+      "name": "ZIP checksum name unique LEEME.txt",
+      "passed": true
+    },
+    {
+      "name": "ZIP checksum manifest covers exact three payloads",
+      "passed": true
+    },
+    {
+      "name": "ZIP game.bin exact frozen combined bytes",
+      "passed": true
+    },
+    {
+      "name": "ZIP game.cue exact frozen combined bytes",
+      "passed": true
+    },
+    {
+      "name": "ZIP CUE references adjacent BIN mode1/2352",
+      "passed": true
+    },
+    {
+      "name": "ZIP README pins exact source commit",
+      "passed": true
+    },
+    {
+      "name": "Backup manifest has unique canonical relative paths",
+      "passed": true
+    },
+    {
+      "name": "Backup manifest counters close",
+      "passed": true
+    },
+    {
+      "name": "Backup manifest matches packaging identity",
+      "passed": true
+    },
+    {
+      "name": "Backup manifest covers complete staged regular files",
+      "passed": true
+    },
+    {
+      "name": "All backup members are regular unique safe and exact manifest bytes",
+      "passed": true
+    },
+    {
+      "name": "Backup aggregate bytes close",
+      "passed": true
+    },
+    {
+      "name": "XZ stream consumed through integrity trailer",
+      "passed": true
+    },
+    {
+      "name": "Archive manifest and README CHECKPOINT identical to stage",
+      "passed": true
+    },
+    {
+      "name": "Backup contains 32 distinct MCA member identities",
+      "passed": true
+    },
+    {
+      "name": "Backup checkpoint and README pin exact source commit and tree",
+      "passed": true
+    },
+    {
+      "name": "Backup CHECKPOINT binds exact delivered ZIP",
+      "passed": true
+    },
+    {
+      "name": "Backup CHECKPOINT capture counts and expected periods agree",
+      "passed": true
+    },
+    {
+      "name": "Backup frozen BIN KERNEL CUE and checkpoint path baseline",
+      "passed": true
+    },
+    {
+      "name": "Backup frozen BIN KERNEL CUE and checkpoint path cap96_control",
+      "passed": true
+    },
+    {
+      "name": "Backup frozen BIN KERNEL CUE and checkpoint path combined_v7_delivery",
+      "passed": true
+    },
+    {
+      "name": "Four final staged-review supplements retained exactly",
+      "passed": true
+    },
+    {
+      "name": "Final source evidence included",
+      "passed": true
+    }
+  ],
+  "source_commit": "c701d38d3a866457bbf5aa0287f2c7a8ec7cdfa2",
+  "source_tree": "7884a1b07bf77d90e89a4f31346cae96af26cfa1",
+  "mode_zip": {
+    "filename": "Tecmo_World_Cup_98_V7_MODE_Carga_Seleccion_20261129.zip",
+    "bytes": 9569142,
+    "sha256": "fe2e9fd72039b16fab65f2e78158970ac8dbc7947f68bf1d93fdcd204c7ae85c",
+    "members": [
+      {
+        "path": "Tecmo_World_Cup_98_V7/game.bin",
+        "bytes": 19199376,
+        "sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6"
+      },
+      {
+        "path": "Tecmo_World_Cup_98_V7/game.cue",
+        "bytes": 88,
+        "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+      },
+      {
+        "path": "Tecmo_World_Cup_98_V7/LEEME.txt",
+        "bytes": 2028,
+        "sha256": "a49e917d33023fc7c614f44db93b4e594add13e85910d610f84a9f17ea73c6fe"
+      },
+      {
+        "path": "Tecmo_World_Cup_98_V7/SHA256SUMS.txt",
+        "bytes": 226,
+        "sha256": "e1724ee5797589ab22de14995e588a3a5a52042b03b4838ea823748ee9dc2be7"
+      }
+    ],
+    "crc_decompression_verified": true,
+    "checksum_manifest_complete": true,
+    "bin_and_cue_identical_to_frozen_build": true,
+    "zip_type_metadata": "Ordinary files: no directory marker or link/device type; Unix permissions 0600 with type bits unspecified, as produced by ZipFile.writestr.",
+    "parallel_independent_zip_review": "checkpoint_state_coverage: same 4 identities, no findings"
+  },
+  "backup": {
+    "filename": "Tecmo_World_Cup_98_V7_Evidencia_Carga_20261129.tar.xz",
+    "bytes": 111074560,
+    "sha256": "f6affa30a543edcbd0469443e63fc229fa94ecf36e6cc8975665756758e3be8e",
+    "regular_members": 1261,
+    "manifest_entries_excluding_itself": 1260,
+    "manifest_sha256": "acc93f024e1b5a32be8965c18c9dbadbe082960a8881b3ce9e609b83331d4922",
+    "uncompressed_bytes": 283843194,
+    "states": 32,
+    "distinct_states": 32,
+    "every_member_size_and_sha256_verified": true,
+    "all_paths_safe_unique_and_regular": true,
+    "xz_consumed_to_eof": true,
+    "checkpoint_sha256": "145619b1209a6de885bfe48fb0ea9b7e127a0f98326a62da1536178f96e20b88",
+    "readme_sha256": "3f1c240f517f107a3a53bd642bbc102d81835e8a0f8a7a98d16463a919115b8c"
+  },
+  "packaging_report_sha256": "6bb215beb7d21274bd06bd0b534e47d0d5476eb7d272026ed1952f74a3eb506e",
+  "document_review": {
+    "passed": true,
+    "claims": "README and CHECKPOINT preserve exact source identity, emulator-only approximate timing, source resource versus observed destination FNV distinction, limited Right/A/kickoff scope, included rejected controls, and explicit external checkout/EPR dependencies."
+  },
+  "findings": []
+}

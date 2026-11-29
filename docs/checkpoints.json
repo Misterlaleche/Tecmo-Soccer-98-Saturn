@@ -182,6 +182,38 @@
       "current_disc_sha256": "c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f",
       "storage": "Private BIN/CUE candidate delivered separately; not contained in the public Git tree. Source commit identifies native runtime code; renewed verifier/evidence changes follow in Git.",
       "scope": "MODE folder with unchanged game.bin/game.cue names, instructions, identity and checksums. Physical Saturn/MODE is untested."
+    },
+    {
+      "filename": "Tecmo_World_Cup_98_V7_MODE_Carga_Seleccion_20261129.zip",
+      "bytes": 9569142,
+      "sha256": "fe2e9fd72039b16fab65f2e78158970ac8dbc7947f68bf1d93fdcd204c7ae85c",
+      "member_files": 4,
+      "verified": true,
+      "source_commit": "c701d38d3a866457bbf5aa0287f2c7a8ec7cdfa2",
+      "source_tree": "7884a1b07bf77d90e89a4f31346cae96af26cfa1",
+      "current_disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "release_report": "docs/evidence/title_selection_20261129/release_artifacts.json",
+      "storage": "Separate private binary companion; source and compact text evidence remain in Git. No BIOS or SDK.",
+      "scope": "Normal combined v7 BIN/CUE only, with README and checksums; no control or diagnostic fixture."
+    },
+    {
+      "filename": "Tecmo_World_Cup_98_V7_Evidencia_Carga_20261129.tar.xz",
+      "bytes": 111074560,
+      "sha256": "f6affa30a543edcbd0469443e63fc229fa94ecf36e6cc8975665756758e3be8e",
+      "member_files": 1261,
+      "verified": true,
+      "source_commit": "c701d38d3a866457bbf5aa0287f2c7a8ec7cdfa2",
+      "source_tree": "7884a1b07bf77d90e89a4f31346cae96af26cfa1",
+      "current_disc_sha256": "66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6",
+      "release_report": "docs/evidence/title_selection_20261129/release_artifacts.json",
+      "storage": "Separate private binary companion; source and compact text evidence remain in Git. No BIOS or SDK.",
+      "new_capture_directories": 31,
+      "legacy_ancestor_capture_directories": 1,
+      "autosave_members": 32,
+      "distinct_autosave_sha256s": 32,
+      "manifest_sha256": "acc93f024e1b5a32be8965c18c9dbadbe082960a8881b3ce9e609b83331d4922",
+      "manifest_file_count": 1260,
+      "scope": "Incremental transition experiment; baseline, cap96 control and combined builds. Includes classified rejected/incomplete evidence. Does not replace the full v6 archive."
     }
   ]
 }
