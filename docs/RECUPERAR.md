@@ -200,6 +200,8 @@ Las auditorías del archivo truncado y del ZIP auxiliar conservan sus entradas y
 
 ## 8. Recuperar estados exactos e históricos
 
+El complemento actual `TecmoWorldCup98_R03_Cierre_Audio_20261129.zip` corresponde a las fuentes `c153e2f16feb3a26b38e9232896645df898e9178`. Usa ese checkout y extrae el ZIP dentro de `native_cd_r03/`; conserva antes cualquier build propio. Sus 152 entradas incluyen el disco exacto, payloads/ELF, estados de las 17 capturas nuevas y medios originales. `RECUPERAR.md` dentro del ZIP detalla la restauración; su `MANIFEST.json` permite comprobar cada binario. Los recibos de ejecución y las fuentes permanecen en Git.
+
 Consulta primero `docs/checkpoints.json` para identificar la imagen, fuentes y capturas del complemento que vas a recuperar. El índice `docs/evidence/full_timing_run_index.json` conserva el linaje del perfil nuevo. No mezcles sus estados con kernels o payloads de otro checkpoint.
 
 El complemento histórico `TecmoWorldCup98_R03_EjecucionOriginal_20261129.zip` contiene los discos y estados posteriores que acompañan las fuentes publicadas. Su identidad está en `docs/checkpoints.json`; incluye dos BIN/CUE, kernels exactos y estados run03–run07. No contiene BIOS ni SDK.

@@ -130,6 +130,8 @@ Los comandos de captura breve y continuación sin vídeo están en [RECUPERAR.md
 
 ## Reglas para no perder el punto
 
+El complemento actual es `TecmoWorldCup98_R03_Cierre_Audio_20261129.zip`: 91.593.953 bytes, 152 entradas, SHA-256 `2c96339c908e9b38a572bf20f854fbf33d5a66b02c5f08e58018c183729d3034`. Está vinculado al commit de fuentes `c153e2f16feb3a26b38e9232896645df898e9178`. Conserva la imagen ejecutada y los estados de las 17 capturas nuevas, los vídeos, el WAV y el MOV originales del audio, además del MP4 de vista. La identidad y el índice están en `checkpoints.json`; no contiene las distribuciones de BIOS, SDK o emulador.
+
 Conserva los manifests y las evidencias históricas. Antes de cambiar el disco, congela el build correspondiente a cualquier estado que vaya a verificarse después. Mantén separados los informes de host y los de ejecución SH-2. Actualiza este archivo con la dependencia realmente observada y guarda el código junto con los contratos que justifican cada parche.
 
 El checkpoint completo anterior, guardado antes de integrar la entrada y el respaldo nativos, se identifica en `checkpoints.json`. El repositorio conserva las fuentes posteriores y sus informes. Los discos, recursos y estados binarios continúan siendo archivos locales/de checkpoint, excluidos del repositorio público.

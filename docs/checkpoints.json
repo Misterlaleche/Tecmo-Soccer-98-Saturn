@@ -136,6 +136,40 @@
       "current_disc_sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49",
       "terminal_capture": "run25 deliberately stops at688/20 after103 reads; kernel intact.",
       "ambiguous_input_capture": "run17_confirm_a ends at zero countdown and does not distinguish A from timeout."
+    },
+    {
+      "filename": "TecmoWorldCup98_R03_Cierre_Audio_20261129.zip",
+      "bytes": 91593953,
+      "sha256": "2c96339c908e9b38a572bf20f854fbf33d5a66b02c5f08e58018c183729d3034",
+      "member_files": 152,
+      "verified": true,
+      "source_commit": "c153e2f16feb3a26b38e9232896645df898e9178",
+      "source_tree": "8aee58252e8b296a07b8072d34bf1dfa5d20220a",
+      "captures": [
+        "run26",
+        "run26_confirm_a",
+        "run26_video",
+        "run27",
+        "run27_video",
+        "run28",
+        "run28_audio",
+        "run28_video",
+        "run29",
+        "run30",
+        "run30_video",
+        "run31",
+        "run31_video",
+        "run32",
+        "run32_video",
+        "run33",
+        "run33_video"
+      ],
+      "storage": "Separate private binary companion; source and text evidence remain in Git. No BIOS, SDK or emulator distribution.",
+      "current_disc_sha256": "65a49777bb5012ba475318fac1f314c86d289f8469f52a9a380d7af95f5344cf",
+      "terminal_capture": "run33_video remains active in original INSERT COIN(S) demonstration, after Brazil-Korea result and verified player/session close.",
+      "close_evidence": "Direct run31_video to run32; player/session durations 21180/21186, 20 integrity checks plus 6 expectations and 23 independent checks.",
+      "audio_evidence": "Original WAV and MOV contain identical PCM after endian conversion; 72102 sample frames at 44100 Hz. AAC MP4 is a presentation copy. Musical correctness not evaluated.",
+      "includes_original_audio_movie": true
     }
   ]
 }
