@@ -173,7 +173,7 @@ def main():
             "scope":"Observed native credit/start transaction, with original selected-player state and independent code/image checks. A later controlled trap is reported separately from acceptance.",
             "limits":["No match gameplay, audible audio, or physical Saturn result is established.",
                       "This fresh-run verifier uses absolute source-initialized counters and rejects declared resumed runs.",
-                      "All 61 source patches are reconstructed; only surviving initialized-code patches can be checked in live RAM after original BSS clearing.",
+                      "All declared source patches are reconstructed; only surviving initialized-code patches can be checked in live RAM after original BSS clearing.",
                       "Restored log and schedule files are preferred locally and hash-checked. If the historical injector binary is absent, only its receipt identity is recorded; use --injector to require a binary recheck.",
                       "No emulator, controller event or memory write is performed by this verifier."]}
     a.output.write_text(json.dumps(result,indent=2)+"\n")

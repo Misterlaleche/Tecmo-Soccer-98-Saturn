@@ -173,3 +173,70 @@ python3 native_cd_r03/original_boot/build_original.py \
 ```
 
 The measurement-only `prototypes/full_timing_build` links the existing complete timing implementation to quantify the remaining cost. It exceeds the resident reservation by280 bytes and is rejected by the unchanged linker assertion. It is not a runnable image and has not replaced the successful begin-only disc.
+
+### Native sampling before INTBACK
+
+The team-selection checkpoint exposed a separate input failure: directions and
+confirm did not act. In both resumed captures and the fresh, uninterrupted
+`evidence/run15`, native pad samples stayed at 3,681 while busy skips advanced.
+Run15 recorded 9,630 native frames and 5,949 busy skips after the scheduled
+direction and confirm events. The saved SMPC command was INTBACK, in its normal
+wait for VBlank to end. This is evidence of a sampling-phase conflict, rather
+than evidence that the SMPC acknowledgement protocol itself stopped.
+
+The original VBlank calls SGL `0x0605dd14`, which can submit the next INTBACK,
+before calling native service `610`. The native reader correctly refuses direct
+port ownership while SF is set. With INTBACK submitted every frame, that order
+can prevent every new direct sample. `--input-before-intback` requires
+`--native-input` and moves the existing `610` call earlier within the same
+VBlank. It does not remove the busy check, change controller decoding, add a
+second poll, or change the original INTBACK handlers.
+
+One exact-source patch replaces the 60-byte span
+`[0x0605e748,0x0605e784)`. The native call now returns to `0x0605e750`. The
+original condition and SH2 FRT wait move eight bytes without changing their
+branch opcodes, timer anchor or threshold. The branch that omits SGL still
+reaches the existing callback; native `610` runs exactly once on either path.
+SGL and the callback retain their relative order. The outer interrupt frame and
+epilogue remain unchanged. The callback observed in the baseline captures is
+the original `RTS/NOP` function; arbitrary future callback substitutions and
+physical Saturn timing have not been validated by this source audit.
+
+The manifest retains the original-source XREF for literal cell `0x0605e928`
+and separately records its live reference at `0x0605e748` with opcode `d077`.
+The SGL literal remains at `0x0605e904`, loaded by `d062` at `0x0605e778`.
+There are now 62 documented program patches. No C code or resident allocation
+is added: the kernel SHA-256 remains
+`78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493`,
+with 9,180 initialized bytes, end `0x06003cd8`, and 40 bytes free. Report
+version4/208 and all kernel symbol addresses are unchanged.
+
+The proposal passed 20 static construction checks. Independent reviews passed
+19 ownership/literal checks and 512 adversarial instruction-model cases, with
+three unsafe mutations rejected. These checks cover both paths, live scratch
+registers, T/SR handling, exact target loads and full outer-frame restoration;
+they are not emulator or hardware execution. The preparer also reproduces the
+previous program exactly with the new option disabled and rejects the option
+without native input.
+
+The first reordered build has BIN SHA-256
+`145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49`
+and PROGRAM SHA-256
+`f02e3e0f48e499c8b11a32a7914c0eeb185f52dffb771e49984492dad48e95a9`.
+Compilation produced no diagnostics, and all 8,162 disc sectors passed the
+structural, payload, EDC and ECC checks. The only program difference from the
+frozen timing-enabled build is the declared 60-byte span. A fresh boot is
+required to test this change; a state containing the previous program is not a
+valid continuation for the reordered image. Runtime input recovery remains a
+separate observation to be recorded after that test.
+
+```sh
+python3 native_cd_r03/original_boot/build_original.py \
+  --retail-handoff --game-adapters --native-input --native-backup \
+  --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase \
+  --start-edge-latch --timing-begin --input-before-intback
+```
+
+The isolated proposal, preparer comparison and integration checks are retained
+in `prototypes/input_phase`. Independent reviews are under
+`../boot_analysis/input_injection` and `../boot_analysis/rtc_guard`.

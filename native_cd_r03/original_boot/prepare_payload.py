@@ -18,6 +18,15 @@ FUNCTIONS = [
     (0x96BC, "_twc_fs_read", "2fe6e301d2222fd62fc6ec00"),
     (0x9764, "_twc_fs_read_protected", "2fe6e301d23a2fd62fc6ec00"),
 ]
+VBLANK_ORDER_START = 0x5e748
+VBLANK_ORDER_ORIGINAL = bytes.fromhex(
+    "c41320088b13e28442087202612462244118622cc55b212be24431083122"
+    "890342108bfdafef0009d064400b0009c6d0400b0009d06a6002400b0009"
+)
+VBLANK_ORDER_REPLACEMENT = bytes.fromhex(
+    "d0776002400b0009c41320088b13e28442087202612462244118622cc55b"
+    "212be24431083122890342108bfdafef0009d062400b0009c6d0400b0009"
+)
 
 
 def sha(data):
@@ -105,7 +114,7 @@ def trap_inventory(symbols, kernel):
 
 
 def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_trace=False,
-            start_edge_latch=False):
+            start_edge_latch=False, input_before_intback=False):
     if len(epr) != 1048576 or sha(epr) != EPR_SHA256:
         raise ValueError("Refusing an unverified or variant program chip")
     refs = collections.defaultdict(list)
@@ -281,6 +290,53 @@ def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_tra
                         "pending_report_offset": 68, "pending_valid_mask": 0x30,
                         "game_start_mask": 0x08000800,
                         "delivery_policy": "replace only START bits from retained native presses; acknowledge atomically"})
+    if input_before_intback:
+        if not native_input:
+            raise ValueError("Input-before-INTBACK requires the native610 service")
+        at = VBLANK_ORDER_START
+        before, after = VBLANK_ORDER_ORIGINAL, VBLANK_ORDER_REPLACEMENT
+        if len(before) != 60 or len(after) != 60 or epr[at:at + 60] != before:
+            raise ValueError("Original VBlank call-order signature differs from the audited source")
+        if result[at - START:at - START + 60] != before:
+            raise ValueError("Another patch already changes the VBlank call-order span")
+        if (epr[0x5e904:0x5e908] != bytes.fromhex("0605dd14") or
+                result[0x5e928 - START:0x5e92c - START] != bytes.fromhex("06003d10")):
+            raise ValueError("VBlank SGL/native610 literal cells differ from the audited bindings")
+        # The40-byte condition/FRT block moves+8 with its four branch opcodes
+        # intact. Its skip-SGL edge now reaches the callback at5e77e; native610
+        # has already run once. Only the two MOV.L displacements need changing.
+        if (after[8:48] != before[:40] or after[50:54] != before[42:46] or
+                after[54:60] != before[46:52] or after[2:8] != before[54:60]):
+            raise ValueError("VBlank reorder does not preserve the audited instruction blocks")
+        result[at - START:at - START + 60] = after
+        native_pool = next(p for p in patches if p["raw_offset"] == 0x5e928)
+        if len(native_pool["xrefs"]) != 1 or native_pool["xrefs"][0]["raw_instruction_offset"] != 0x5e77c:
+            raise ValueError("Native610 source literal must have its unique audited VBlank reference")
+        native_pool["xref_basis"] = "xrefs describe original source; live_xrefs describe the reordered program"
+        native_pool["live_xrefs"] = [dict(native_pool["xrefs"][0],
+                                          raw_instruction_offset=0x5e748,
+                                          runtime_pc=0x0605e748, opcode="d077")]
+        patches.append({"kind": "vblank_native_input_before_intback", "raw_offset": at,
+                        "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                        "original_hex": before.hex(), "replacement_hex": after.hex(),
+                        "original_sha256": sha(before), "replacement_sha256": sha(after),
+                        "requires_native_input": True, "resident_growth_bytes": 0,
+                        "original_native_call_pc": 0x0605e780,
+                        "native_call_pc": 0x0605e74c, "native_return_pc": 0x0605e750,
+                        "optional_sgl_call_pc": 0x0605e77a, "optional_sgl_return_pc": 0x0605e77e,
+                        "callback_call_pc": 0x0605e780, "callback_return_pc": 0x0605e784,
+                        "native_literal_cell": 0x0605e928, "native_private_slot": 0x06003d10,
+                        "sgl_literal_cell": 0x0605e904, "sgl_function": 0x0605dd14,
+                        "callback_gbr_offset": 0x340,
+                        "skip_sgl_branch": {"pc": 0x0605e754, "target": 0x0605e77e, "opcode": "8b13"},
+                        "call_order_sgl_enabled": ["native610", "sgl5dd14", "gbr340_callback"],
+                        "call_order_sgl_skipped": ["native610", "gbr340_callback"],
+                        "shifted_frt_block": {"original_raw_span": [0x5e748, 0x5e770],
+                                              "new_raw_span": [0x5e750, 0x5e778],
+                                              "counter_address": 0xfffffe12, "threshold": 0x44},
+                        "unchanged_epilogue_address": 0x0605e784,
+                        "preserved_contract": "One native tick per VBlank on both paths; SF guard, IRQ masking, PIO restore, original INTBACK and outer frame unchanged",
+                        "review_scope": "Exact-source call-order adaptation; arbitrary dynamic mid-block targets and physical Saturn timing are not proven"})
     covered = set()
     for patch in patches:
         count = len(bytes.fromhex(patch["replacement_hex"])) if "replacement_hex" in patch else 4
@@ -305,6 +361,7 @@ def main():
     ap.add_argument("--compact-diagnostics", action="store_true")
     ap.add_argument("--start-edge-latch", action="store_true")
     ap.add_argument("--timing-begin", action="store_true")
+    ap.add_argument("--input-before-intback", action="store_true")
     args = ap.parse_args()
     epr = args.epr.read_bytes()
     symbols = elf_symbols(HERE / "build/kernel.elf")
@@ -330,8 +387,10 @@ def main():
             raise ValueError("Timing-begin must retain its unsupported-command trap")
     if args.start_edge_latch and not (args.native_input and args.compact_diagnostics):
         raise ValueError("START edge retention requires native input and compact diagnostics")
+    if args.input_before_intback and not args.native_input:
+        raise ValueError("Input-before-INTBACK requires native input")
     program, patches = prepare(epr, symbols, args.game_adapters, args.native_input,
-                               args.rtc_guard_trace, args.start_edge_latch)
+                               args.rtc_guard_trace, args.start_edge_latch, args.input_before_intback)
     kernel = (HERE / "build/kernel.bin").read_bytes()
     transfer = (HERE / "build/transition.bin").read_bytes()
     trap_layout, trap_stubs = trap_inventory(symbols, kernel)
@@ -405,6 +464,10 @@ def main():
         "rtc_io_rebase_enabled": args.rtc_io_rebase,
         "start_edge_latch_enabled": args.start_edge_latch,
         "timing_begin_enabled": args.timing_begin,
+        "input_before_intback_enabled": args.input_before_intback,
+        "input_before_intback_extra_patches": 1 if args.input_before_intback else 0,
+        "native_vblank_call_pc": 0x0605e74c if args.input_before_intback else 0x0605e780,
+        "native_vblank_return_pc": 0x0605e750 if args.input_before_intback else 0x0605e784,
         "timing_begin_supported_commands": [0x00, 0x10, 0x11] if args.timing_begin else [],
         "timing_begin_slot_address": 0x06003d88 if args.timing_begin else None,
         "timing_begin_clock_alias": "_twc_timing_clock" if args.timing_begin else None,

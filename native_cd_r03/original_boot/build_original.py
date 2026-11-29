@@ -24,6 +24,8 @@ def main():
     ap.add_argument("--compact-diagnostics", action="store_true", help="one file-log record and no leaf-call counters")
     ap.add_argument("--start-edge-latch", action="store_true", help="retain native START press edges until the original input snapshot consumes them")
     ap.add_argument("--timing-begin", action="store_true", help="bind guarded688 timestamp commands00/10/11; retain a trap for other commands")
+    ap.add_argument("--input-before-intback", action="store_true",
+                    help="run native610 before SGL submits INTBACK, preserving both VBlank paths")
     ap.add_argument("--region-word", type=lambda v: int(v, 0), default=0x4000,
                     help="source-derived native credit policy: default USA ST-V0x4000; recorded in build report")
     ap.add_argument("--epr", type=Path, default=ROOT / "intake_r02/recovered/epr20819.24")
@@ -42,6 +44,8 @@ def main():
         ap.error("--native-backup requires --native-input")
     if args.timing_begin and not args.native_backup:
         ap.error("--timing-begin requires --native-backup")
+    if args.input_before_intback and not args.native_input:
+        ap.error("--input-before-intback requires --native-input")
     if not 0 <= args.region_word <= 0xffffffff:
         ap.error("--region-word must be an unsigned32-bit value")
     if args.native_input:
@@ -116,7 +120,8 @@ def main():
              *(["--rtc-io-rebase"] if args.rtc_io_rebase else []),
              *(["--compact-diagnostics"] if args.compact_diagnostics else []),
              *(["--start-edge-latch"] if args.start_edge_latch else []),
-             *(["--timing-begin"] if args.timing_begin else [])])
+             *(["--timing-begin"] if args.timing_begin else []),
+             *(["--input-before-intback"] if args.input_before_intback else [])])
         run([sys.executable, ROOT / "cd_environment/build_project.py", HERE])
         run([sys.executable, ROOT / "native_cd_r03/tools/verify_disc.py", HERE, "--output", HERE / "disc_verification.json"])
     finally:
@@ -131,6 +136,7 @@ def main():
                   "compact_diagnostics": args.compact_diagnostics,
                   "start_edge_latch_enabled": args.start_edge_latch,
                   "timing_begin_enabled": args.timing_begin,
+                  "input_before_intback_enabled": args.input_before_intback,
                   "commands": commands, "diagnostics": [line for line in text.splitlines() if "warning:" in line.lower() or "error:" in line.lower()],
                   "artifacts": []}
         for name in ["build/kernel.elf", "build/kernel.bin", "build/transition.bin", "game.elf", "game.raw", "game.ip.bin", "game.iso", "game.bin", "game.cue"]:
@@ -148,6 +154,7 @@ def main():
                       "compact_diagnostics": args.compact_diagnostics,
                       "start_edge_latch": args.start_edge_latch,
                       "timing_begin": args.timing_begin,
+                      "input_before_intback": args.input_before_intback,
                       "diagnostics": report["diagnostics"]}))
 
 

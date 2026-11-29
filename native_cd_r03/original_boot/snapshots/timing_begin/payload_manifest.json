@@ -1,0 +1,3525 @@
+{
+  "schema": 1,
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "full_initialized_raw_span": [
+    16384,
+    1032192
+  ],
+  "copied_bytes": 1015808,
+  "program_sha256": "4c837fc0d457f16df183de6e16fd65cbab70d8d5bda6c2acad91481b66f44c7e",
+  "program_fnv1a32": "98ba8e32",
+  "kernel_sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493",
+  "kernel_image_bytes": 9180,
+  "kernel_symbols": {
+    "kernel.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "_stop": {
+      "address": 100667748,
+      "bytes": 60
+    },
+    "_backup_result": {
+      "address": 100667808,
+      "bytes": 48
+    },
+    "_native_clock_service": {
+      "address": 100667856,
+      "bytes": 12
+    },
+    "_native_backup_reset_service": {
+      "address": 100667868,
+      "bytes": 52
+    },
+    "_native_backup_access_service": {
+      "address": 100667920,
+      "bytes": 52
+    },
+    "_native_backup_base_service": {
+      "address": 100667972,
+      "bytes": 52
+    },
+    "_native_start_service": {
+      "address": 100668024,
+      "bytes": 76
+    },
+    "_native_tick_service": {
+      "address": 100668100,
+      "bytes": 84
+    },
+    "_reset_service": {
+      "address": 100668184,
+      "bytes": 60
+    },
+    "_read_file": {
+      "address": 100668244,
+      "bytes": 544
+    },
+    "twc_game_adapters.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "_fail": {
+      "address": 100671788,
+      "bytes": 20
+    },
+    "_load_table": {
+      "address": 100671808,
+      "bytes": 244
+    },
+    "twc_start_edges.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "twc_cd_reader.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "_le32": {
+      "address": 100668788,
+      "bytes": 36
+    },
+    "_be32": {
+      "address": 100668824,
+      "bytes": 30
+    },
+    "_sector": {
+      "address": 100668856,
+      "bytes": 44
+    },
+    "twc_cd_hw.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "_hw_error": {
+      "address": 100669916,
+      "bytes": 40
+    },
+    "_wait_flag": {
+      "address": 100669956,
+      "bytes": 40
+    },
+    "_command": {
+      "address": 100669996,
+      "bytes": 464
+    },
+    "_last_r4": {
+      "address": 100678804,
+      "bytes": 2
+    },
+    "twc_retail_handoff.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "twc_smpc.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "twc_be.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "twc_native_input.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "_sat_inc": {
+      "address": 100672216,
+      "bytes": 14
+    },
+    "_validate": {
+      "address": 100672232,
+      "bytes": 216
+    },
+    "_record": {
+      "address": 100672448,
+      "bytes": 94
+    },
+    "_system_config.1009": {
+      "address": 100675784,
+      "bytes": 16
+    },
+    "_game_profile.1010": {
+      "address": 100675772,
+      "bytes": 10
+    },
+    "twc_stv_bridge.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "twc_pad.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "twc_pad_hw.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "_select.947": {
+      "address": 100675800,
+      "bytes": 4
+    },
+    "twc_stv_clock.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "twc_native_backup.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "_read_be": {
+      "address": 100674956,
+      "bytes": 22
+    },
+    "_write_be": {
+      "address": 100674978,
+      "bytes": 18
+    },
+    "twc_rtc_guard.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "_frame_matches": {
+      "address": 100675304,
+      "bytes": 120
+    },
+    "twc_timing_begin.c": {
+      "address": 0,
+      "bytes": 0
+    },
+    "_twc_backup_reset_stats": {
+      "address": 100675032,
+      "bytes": 84
+    },
+    "_kernel_bss_start": {
+      "address": 100675804,
+      "bytes": 0
+    },
+    "_twc_cd_read_bytes": {
+      "address": 100669260,
+      "bytes": 28
+    },
+    "_twc_backup_access": {
+      "address": 100675144,
+      "bytes": 160
+    },
+    "_twc_stv_copy20": {
+      "address": 100667468,
+      "bytes": 30
+    },
+    "_twc_stv_copy4": {
+      "address": 100667548,
+      "bytes": 30
+    },
+    "_twc_cd_hw_read_sectors": {
+      "address": 100670460,
+      "bytes": 412
+    },
+    "_twc_timing_backup_error": {
+      "address": 100676560,
+      "bytes": 0
+    },
+    "_twc_backup_init": {
+      "address": 100675116,
+      "bytes": 28
+    },
+    "_twc_sound_port_command": {
+      "address": 100672052,
+      "bytes": 164
+    },
+    "_twc_native_input_state": {
+      "address": 100676612,
+      "bytes": 88
+    },
+    "_twc_load_acct_table": {
+      "address": 100667228,
+      "bytes": 48
+    },
+    "_twc_cd_scratch": {
+      "address": 100676700,
+      "bytes": 2048
+    },
+    "_twc_load_capa_table": {
+      "address": 100667276,
+      "bytes": 48
+    },
+    "_twc_game_adapter_report": {
+      "address": 100678808,
+      "bytes": 52
+    },
+    "_twc_rtc_guard_begin": {
+      "address": 100675424,
+      "bytes": 128
+    },
+    "_twc_pad_poll": {
+      "address": 100674296,
+      "bytes": 364
+    },
+    "_twc_rtc_guard_end": {
+      "address": 100675552,
+      "bytes": 88
+    },
+    "_twc_start_consume": {
+      "address": 100673572,
+      "bytes": 200
+    },
+    "_twc_backup_base": {
+      "address": 100674996,
+      "bytes": 36
+    },
+    "_twc_trap_630": {
+      "address": 100667640,
+      "bytes": 8
+    },
+    "_twc_wait_smpc": {
+      "address": 100671708,
+      "bytes": 36
+    },
+    "_twc_input_poll": {
+      "address": 100672544,
+      "bytes": 372
+    },
+    "_twc_pad_settle": {
+      "address": 100674902,
+      "bytes": 10
+    },
+    "_twc_credit_tick": {
+      "address": 100672916,
+      "bytes": 328
+    },
+    "_twc_native_backup_state": {
+      "address": 100676012,
+      "bytes": 552
+    },
+    "_twc_cd_find_root": {
+      "address": 100669288,
+      "bytes": 628
+    },
+    "_kernel_end": {
+      "address": 100678872,
+      "bytes": 0
+    },
+    "_twc_input_init": {
+      "address": 100673340,
+      "bytes": 232
+    },
+    "_twc_read_be32": {
+      "address": 100671744,
+      "bytes": 42
+    },
+    "_twc_native_frame_state": {
+      "address": 100676564,
+      "bytes": 48
+    },
+    "_twc_timing_clock": {
+      "address": 100676600,
+      "bytes": 0
+    },
+    "_twc_bridge_tick": {
+      "address": 100673896,
+      "bytes": 308
+    },
+    "_twc_trap_688": {
+      "address": 100667648,
+      "bytes": 8
+    },
+    "_twc_cd_status": {
+      "address": 100678748,
+      "bytes": 56
+    },
+    "_twc_start_edges_latch": {
+      "address": 100675732,
+      "bytes": 28
+    },
+    "_twc_kernel_boot": {
+      "address": 100666624,
+      "bytes": 452
+    },
+    "_twc_stv_window": {
+      "address": 100678912,
+      "bytes": 0
+    },
+    "_twc_state_publish": {
+      "address": 100673244,
+      "bytes": 96
+    },
+    "_twc_pad_hw_sample": {
+      "address": 100674660,
+      "bytes": 220
+    },
+    "_twc_retail_handoff_reset": {
+      "address": 100671004,
+      "bytes": 704
+    },
+    "_twc_start_edges_tail": {
+      "address": 100667456,
+      "bytes": 12
+    },
+    "_twc_timing_begin": {
+      "address": 100675640,
+      "bytes": 92
+    },
+    "_twc_sound_port_bridge": {
+      "address": 100667324,
+      "bytes": 64
+    },
+    "_twc_fs_init": {
+      "address": 100667076,
+      "bytes": 96
+    },
+    "_twc_service_trap": {
+      "address": 100667656,
+      "bytes": 92
+    },
+    "_kernel_binary_end": {
+      "address": 100675804,
+      "bytes": 0
+    },
+    "_twc_cd_fail": {
+      "address": 100668900,
+      "bytes": 12
+    },
+    "_twc_pad_irq_restore": {
+      "address": 100674896,
+      "bytes": 6
+    },
+    "_twc_cd_read_at": {
+      "address": 100668912,
+      "bytes": 348
+    },
+    "_twc_stv_queue_pop": {
+      "address": 100667504,
+      "bytes": 40
+    },
+    "_twc_service_terminal": {
+      "address": 100667734,
+      "bytes": 0
+    },
+    "_twc_stv_clock_advance": {
+      "address": 100674912,
+      "bytes": 44
+    },
+    "_twc_bridge_start": {
+      "address": 100674204,
+      "bytes": 64
+    },
+    "_twc_pending_start_edges": {
+      "address": 100675872,
+      "bytes": 0
+    },
+    "_twc_fs_read_protected": {
+      "address": 100667200,
+      "bytes": 28
+    },
+    "_twc_stv_copy8": {
+      "address": 100667584,
+      "bytes": 48
+    },
+    "_twc_pad_irq_lock": {
+      "address": 100674880,
+      "bytes": 16
+    },
+    "_kernel_start": {
+      "address": 100666624,
+      "bytes": 0
+    },
+    "_twc_cd_init": {
+      "address": 100670872,
+      "bytes": 132
+    },
+    "_twc_start_edges_consume": {
+      "address": 100667388,
+      "bytes": 68
+    },
+    "_twc_kernel_report": {
+      "address": 100675804,
+      "bytes": 208
+    },
+    "_twc_pad_init": {
+      "address": 100674268,
+      "bytes": 28
+    },
+    "_twc_fs_read": {
+      "address": 100667172,
+      "bytes": 28
+    },
+    "_twc_jamma_mmio_shadow": {
+      "address": 100678860,
+      "bytes": 12
+    },
+    "_kernel_bss_end": {
+      "address": 100678872,
+      "bytes": 0
+    },
+    "_twc_bridge_init": {
+      "address": 100673772,
+      "bytes": 124
+    }
+  },
+  "transition_sha256": "ed6919a726e5d4b3220df67ba37becab9ad243f20ff392a61547eb579fdf438a",
+  "transition_bytes": 84,
+  "patches": [
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 16460,
+      "payload_offset": 76,
+      "runtime_address": 100679756,
+      "original_be32": 100664872,
+      "replacement_be32": 100678952,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 16426,
+          "runtime_pc": 100679722,
+          "opcode": "d208",
+          "destination_register": 2,
+          "literal_runtime_address": 100679756,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 16940,
+      "payload_offset": 556,
+      "runtime_address": 100680236,
+      "original_be32": 100664936,
+      "replacement_be32": 100679016,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 16730,
+          "runtime_pc": 100680026,
+          "opcode": "d934",
+          "destination_register": 9,
+          "literal_runtime_address": 100680236,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 19240,
+      "payload_offset": 2856,
+      "runtime_address": 100682536,
+      "original_be32": 100664900,
+      "replacement_be32": 100678980,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 18988,
+          "runtime_pc": 100682284,
+          "opcode": "dd3e",
+          "destination_register": 13,
+          "literal_runtime_address": 100682536,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 19064,
+          "runtime_pc": 100682360,
+          "opcode": "d32b",
+          "destination_register": 3,
+          "literal_runtime_address": 100682536,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 19114,
+          "runtime_pc": 100682410,
+          "opcode": "dd1f",
+          "destination_register": 13,
+          "literal_runtime_address": 100682536,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 19244,
+      "payload_offset": 2860,
+      "runtime_address": 100682540,
+      "original_be32": 100664892,
+      "replacement_be32": 100678972,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 19092,
+          "runtime_pc": 100682388,
+          "opcode": "d325",
+          "destination_register": 3,
+          "literal_runtime_address": 100682540,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 19248,
+      "payload_offset": 2864,
+      "runtime_address": 100682544,
+      "original_be32": 100664948,
+      "replacement_be32": 100679028,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 19170,
+          "runtime_pc": 100682466,
+          "opcode": "d313",
+          "destination_register": 3,
+          "literal_runtime_address": 100682544,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 19304,
+      "payload_offset": 2920,
+      "runtime_address": 100682600,
+      "original_be32": 100664892,
+      "replacement_be32": 100678972,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 19272,
+          "runtime_pc": 100682568,
+          "opcode": "d107",
+          "destination_register": 1,
+          "literal_runtime_address": 100682600,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 19316,
+      "payload_offset": 2932,
+      "runtime_address": 100682612,
+      "original_be32": 100664900,
+      "replacement_be32": 100678980,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 19294,
+          "runtime_pc": 100682590,
+          "opcode": "dd05",
+          "destination_register": 13,
+          "literal_runtime_address": 100682612,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 20072,
+      "payload_offset": 3688,
+      "runtime_address": 100683368,
+      "original_be32": 100664892,
+      "replacement_be32": 100678972,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 20044,
+          "runtime_pc": 100683340,
+          "opcode": "d306",
+          "destination_register": 3,
+          "literal_runtime_address": 100683368,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 20080,
+      "payload_offset": 3696,
+      "runtime_address": 100683376,
+      "original_be32": 100664900,
+      "replacement_be32": 100678980,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 20060,
+          "runtime_pc": 100683356,
+          "opcode": "de04",
+          "destination_register": 14,
+          "literal_runtime_address": 100683376,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 20840,
+      "payload_offset": 4456,
+      "runtime_address": 100684136,
+      "original_be32": 100664884,
+      "replacement_be32": 100678964,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 20592,
+          "runtime_pc": 100683888,
+          "opcode": "d23d",
+          "destination_register": 2,
+          "literal_runtime_address": 100684136,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 20888,
+      "payload_offset": 4504,
+      "runtime_address": 100684184,
+      "original_be32": 100665240,
+      "replacement_be32": 100679320,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 20692,
+          "runtime_pc": 100683988,
+          "opcode": "d330",
+          "destination_register": 3,
+          "literal_runtime_address": 100684184,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 22516,
+      "payload_offset": 6132,
+      "runtime_address": 100685812,
+      "original_be32": 100664940,
+      "replacement_be32": 100679020,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 22380,
+          "runtime_pc": 100685676,
+          "opcode": "d221",
+          "destination_register": 2,
+          "literal_runtime_address": 100685812,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 23136,
+      "payload_offset": 6752,
+      "runtime_address": 100686432,
+      "original_be32": 100664968,
+      "replacement_be32": 100679048,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 22680,
+          "runtime_pc": 100685976,
+          "opcode": "de71",
+          "destination_register": 14,
+          "literal_runtime_address": 100686432,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 22768,
+          "runtime_pc": 100686064,
+          "opcode": "d25b",
+          "destination_register": 2,
+          "literal_runtime_address": 100686432,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 22802,
+          "runtime_pc": 100686098,
+          "opcode": "d153",
+          "destination_register": 1,
+          "literal_runtime_address": 100686432,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 23760,
+      "payload_offset": 7376,
+      "runtime_address": 100687056,
+      "original_be32": 100664896,
+      "replacement_be32": 100678976,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 23258,
+          "runtime_pc": 100686554,
+          "opcode": "d37d",
+          "destination_register": 3,
+          "literal_runtime_address": 100687056,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 23440,
+          "runtime_pc": 100686736,
+          "opcode": "d34f",
+          "destination_register": 3,
+          "literal_runtime_address": 100687056,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 24420,
+      "payload_offset": 8036,
+      "runtime_address": 100687716,
+      "original_be32": 100664968,
+      "replacement_be32": 100679048,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 23904,
+          "runtime_pc": 100687200,
+          "opcode": "d180",
+          "destination_register": 1,
+          "literal_runtime_address": 100687716,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 24180,
+          "runtime_pc": 100687476,
+          "opcode": "d13b",
+          "destination_register": 1,
+          "literal_runtime_address": 100687716,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 24404,
+          "runtime_pc": 100687700,
+          "opcode": "d203",
+          "destination_register": 2,
+          "literal_runtime_address": 100687716,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 24428,
+      "payload_offset": 8044,
+      "runtime_address": 100687724,
+      "original_be32": 100664896,
+      "replacement_be32": 100678976,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 23918,
+          "runtime_pc": 100687214,
+          "opcode": "d37f",
+          "destination_register": 3,
+          "literal_runtime_address": 100687724,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 24192,
+          "runtime_pc": 100687488,
+          "opcode": "d33a",
+          "destination_register": 3,
+          "literal_runtime_address": 100687724,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 24976,
+      "payload_offset": 8592,
+      "runtime_address": 100688272,
+      "original_be32": 100664968,
+      "replacement_be32": 100679048,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 24594,
+          "runtime_pc": 100687890,
+          "opcode": "d15f",
+          "destination_register": 1,
+          "literal_runtime_address": 100688272,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 24650,
+          "runtime_pc": 100687946,
+          "opcode": "d251",
+          "destination_register": 2,
+          "literal_runtime_address": 100688272,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 24680,
+          "runtime_pc": 100687976,
+          "opcode": "d149",
+          "destination_register": 1,
+          "literal_runtime_address": 100688272,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 24920,
+          "runtime_pc": 100688216,
+          "opcode": "d20d",
+          "destination_register": 2,
+          "literal_runtime_address": 100688272,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 24980,
+      "payload_offset": 8596,
+      "runtime_address": 100688276,
+      "original_be32": 100664896,
+      "replacement_be32": 100678976,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 24694,
+          "runtime_pc": 100687990,
+          "opcode": "d347",
+          "destination_register": 3,
+          "literal_runtime_address": 100688276,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 24764,
+          "runtime_pc": 100688060,
+          "opcode": "d335",
+          "destination_register": 3,
+          "literal_runtime_address": 100688276,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 25380,
+      "payload_offset": 8996,
+      "runtime_address": 100688676,
+      "original_be32": 100664968,
+      "replacement_be32": 100679048,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 25000,
+          "runtime_pc": 100688296,
+          "opcode": "d15e",
+          "destination_register": 1,
+          "literal_runtime_address": 100688676,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 25384,
+      "payload_offset": 9000,
+      "runtime_address": 100688680,
+      "original_be32": 100664896,
+      "replacement_be32": 100678976,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 25012,
+          "runtime_pc": 100688308,
+          "opcode": "d25c",
+          "destination_register": 2,
+          "literal_runtime_address": 100688680,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 25544,
+      "payload_offset": 9160,
+      "runtime_address": 100688840,
+      "original_be32": 100664968,
+      "replacement_be32": 100679048,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 25464,
+          "runtime_pc": 100688760,
+          "opcode": "d313",
+          "destination_register": 3,
+          "literal_runtime_address": 100688840,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 35404,
+      "payload_offset": 19020,
+      "runtime_address": 100698700,
+      "original_be32": 100664892,
+      "replacement_be32": 100678972,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 35300,
+          "runtime_pc": 100698596,
+          "opcode": "d319",
+          "destination_register": 3,
+          "literal_runtime_address": 100698700,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 35408,
+      "payload_offset": 19024,
+      "runtime_address": 100698704,
+      "original_be32": 100664900,
+      "replacement_be32": 100678980,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 35312,
+          "runtime_pc": 100698608,
+          "opcode": "d317",
+          "destination_register": 3,
+          "literal_runtime_address": 100698704,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 35664,
+      "payload_offset": 19280,
+      "runtime_address": 100698960,
+      "original_be32": 100664892,
+      "replacement_be32": 100678972,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 35420,
+          "runtime_pc": 100698716,
+          "opcode": "d33c",
+          "destination_register": 3,
+          "literal_runtime_address": 100698960,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 35668,
+      "payload_offset": 19284,
+      "runtime_address": 100698964,
+      "original_be32": 100664900,
+      "replacement_be32": 100678980,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 35436,
+          "runtime_pc": 100698732,
+          "opcode": "d339",
+          "destination_register": 3,
+          "literal_runtime_address": 100698964,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 35460,
+          "runtime_pc": 100698756,
+          "opcode": "d233",
+          "destination_register": 2,
+          "literal_runtime_address": 100698964,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 35680,
+      "payload_offset": 19296,
+      "runtime_address": 100698976,
+      "original_be32": 100664940,
+      "replacement_be32": 100679020,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 35508,
+          "runtime_pc": 100698804,
+          "opcode": "d22a",
+          "destination_register": 2,
+          "literal_runtime_address": 100698976,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 35692,
+      "payload_offset": 19308,
+      "runtime_address": 100698988,
+      "original_be32": 100664932,
+      "replacement_be32": 100679012,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 35530,
+          "runtime_pc": 100698826,
+          "opcode": "dd28",
+          "destination_register": 13,
+          "literal_runtime_address": 100698988,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 35916,
+      "payload_offset": 19532,
+      "runtime_address": 100699212,
+      "original_be32": 100664940,
+      "replacement_be32": 100679020,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 35784,
+          "runtime_pc": 100699080,
+          "opcode": "d120",
+          "destination_register": 1,
+          "literal_runtime_address": 100699212,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 35924,
+      "payload_offset": 19540,
+      "runtime_address": 100699220,
+      "original_be32": 100664932,
+      "replacement_be32": 100679012,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 35800,
+          "runtime_pc": 100699096,
+          "opcode": "db1e",
+          "destination_register": 11,
+          "literal_runtime_address": 100699220,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 36156,
+      "payload_offset": 19772,
+      "runtime_address": 100699452,
+      "original_be32": 100664940,
+      "replacement_be32": 100679020,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 36040,
+          "runtime_pc": 100699336,
+          "opcode": "d21c",
+          "destination_register": 2,
+          "literal_runtime_address": 100699452,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 36172,
+      "payload_offset": 19788,
+      "runtime_address": 100699468,
+      "original_be32": 100664932,
+      "replacement_be32": 100679012,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 36094,
+          "runtime_pc": 100699390,
+          "opcode": "d313",
+          "destination_register": 3,
+          "literal_runtime_address": 100699468,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 36452,
+      "payload_offset": 20068,
+      "runtime_address": 100699748,
+      "original_be32": 100664932,
+      "replacement_be32": 100679012,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 36210,
+          "runtime_pc": 100699506,
+          "opcode": "d23c",
+          "destination_register": 2,
+          "literal_runtime_address": 100699748,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 382488,
+      "payload_offset": 366104,
+      "runtime_address": 101045784,
+      "original_be32": 637535835,
+      "replacement_be32": 637549915,
+      "uncached_alias": true,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 382044,
+          "runtime_pc": 101045340,
+          "opcode": "d26e",
+          "destination_register": 2,
+          "literal_runtime_address": 101045784,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 382198,
+          "runtime_pc": 101045494,
+          "opcode": "d248",
+          "destination_register": 2,
+          "literal_runtime_address": 101045784,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 384052,
+      "payload_offset": 367668,
+      "runtime_address": 101047348,
+      "original_be32": 100665128,
+      "replacement_be32": 100679208,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 384012,
+          "runtime_pc": 101047308,
+          "opcode": "d109",
+          "destination_register": 1,
+          "literal_runtime_address": 101047348,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 387368,
+      "payload_offset": 370984,
+      "runtime_address": 101050664,
+      "original_be32": 100664848,
+      "replacement_be32": 100678928,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 386940,
+          "runtime_pc": 101050236,
+          "opcode": "d06a",
+          "destination_register": 0,
+          "literal_runtime_address": 101050664,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 917580,
+      "payload_offset": 901196,
+      "runtime_address": 101580876,
+      "original_be32": 100664872,
+      "replacement_be32": 100678952,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 917546,
+          "runtime_pc": 101580842,
+          "opcode": "d208",
+          "destination_register": 2,
+          "literal_runtime_address": 101580876,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 918372,
+      "payload_offset": 901988,
+      "runtime_address": 101581668,
+      "original_be32": 100664884,
+      "replacement_be32": 100678964,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 918192,
+          "runtime_pc": 101581488,
+          "opcode": "d12c",
+          "destination_register": 1,
+          "literal_runtime_address": 101581668,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 920416,
+      "payload_offset": 904032,
+      "runtime_address": 101583712,
+      "original_be32": 100664884,
+      "replacement_be32": 100678964,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 920196,
+          "runtime_pc": 101583492,
+          "opcode": "d136",
+          "destination_register": 1,
+          "literal_runtime_address": 101583712,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 921268,
+      "payload_offset": 904884,
+      "runtime_address": 101584564,
+      "original_be32": 100664880,
+      "replacement_be32": 100678960,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 920696,
+          "runtime_pc": 101583992,
+          "opcode": "d38e",
+          "destination_register": 3,
+          "literal_runtime_address": 101584564,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 923252,
+      "payload_offset": 906868,
+      "runtime_address": 101586548,
+      "original_be32": 100664892,
+      "replacement_be32": 100678972,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 923132,
+          "runtime_pc": 101586428,
+          "opcode": "d21d",
+          "destination_register": 2,
+          "literal_runtime_address": 101586548,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 923260,
+      "payload_offset": 906876,
+      "runtime_address": 101586556,
+      "original_be32": 100664900,
+      "replacement_be32": 100678980,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 923160,
+          "runtime_pc": 101586456,
+          "opcode": "da18",
+          "destination_register": 10,
+          "literal_runtime_address": 101586556,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 923732,
+      "payload_offset": 907348,
+      "runtime_address": 101587028,
+      "original_be32": 100664900,
+      "replacement_be32": 100678980,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 923476,
+          "runtime_pc": 101586772,
+          "opcode": "dc3f",
+          "destination_register": 12,
+          "literal_runtime_address": 101587028,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 923736,
+      "payload_offset": 907352,
+      "runtime_address": 101587032,
+      "original_be32": 100664892,
+      "replacement_be32": 100678972,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 923576,
+          "runtime_pc": 101586872,
+          "opcode": "d127",
+          "destination_register": 1,
+          "literal_runtime_address": 101587032,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 923740,
+      "payload_offset": 907356,
+      "runtime_address": 101587036,
+      "original_be32": 100664948,
+      "replacement_be32": 100679028,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 923626,
+          "runtime_pc": 101586922,
+          "opcode": "d31c",
+          "destination_register": 3,
+          "literal_runtime_address": 101587036,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 924356,
+      "payload_offset": 907972,
+      "runtime_address": 101587652,
+      "original_be32": 100664900,
+      "replacement_be32": 100678980,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 924080,
+          "runtime_pc": 101587376,
+          "opcode": "dd44",
+          "destination_register": 13,
+          "literal_runtime_address": 101587652,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 924156,
+          "runtime_pc": 101587452,
+          "opcode": "d331",
+          "destination_register": 3,
+          "literal_runtime_address": 101587652,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 924206,
+          "runtime_pc": 101587502,
+          "opcode": "dd25",
+          "destination_register": 13,
+          "literal_runtime_address": 101587652,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 924360,
+      "payload_offset": 907976,
+      "runtime_address": 101587656,
+      "original_be32": 100664892,
+      "replacement_be32": 100678972,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 924184,
+          "runtime_pc": 101587480,
+          "opcode": "d32b",
+          "destination_register": 3,
+          "literal_runtime_address": 101587656,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 924364,
+      "payload_offset": 907980,
+      "runtime_address": 101587660,
+      "original_be32": 100664948,
+      "replacement_be32": 100679028,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 924262,
+          "runtime_pc": 101587558,
+          "opcode": "d319",
+          "destination_register": 3,
+          "literal_runtime_address": 101587660,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 934208,
+      "payload_offset": 917824,
+      "runtime_address": 101597504,
+      "original_be32": 637535835,
+      "replacement_be32": 637549915,
+      "uncached_alias": true,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 933764,
+          "runtime_pc": 101597060,
+          "opcode": "d26e",
+          "destination_register": 2,
+          "literal_runtime_address": 101597504,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        },
+        {
+          "raw_instruction_offset": 933918,
+          "runtime_pc": 101597214,
+          "opcode": "d248",
+          "destination_register": 2,
+          "literal_runtime_address": 101597504,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 935640,
+      "payload_offset": 919256,
+      "runtime_address": 101598936,
+      "original_be32": 100665128,
+      "replacement_be32": 100679208,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 935600,
+          "runtime_pc": 101598896,
+          "opcode": "d109",
+          "destination_register": 1,
+          "literal_runtime_address": 101598936,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "instruction_referenced_pointer_literal",
+      "raw_offset": 938956,
+      "payload_offset": 922572,
+      "runtime_address": 101602252,
+      "original_be32": 100664848,
+      "replacement_be32": 100678928,
+      "uncached_alias": false,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 938528,
+          "runtime_pc": 101601824,
+          "opcode": "d06a",
+          "destination_register": 0,
+          "literal_runtime_address": 101602252,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "filesystem_entry_tail_jump",
+      "raw_offset": 38420,
+      "payload_offset": 22036,
+      "runtime_address": 100701716,
+      "original_hex": "2fe6ee002fd62fc62fb6ec0e",
+      "replacement_hex": "d001402b0009000906000ec4",
+      "target_symbol": "_twc_fs_init",
+      "target_address": 100667076,
+      "abi": "R4 name/R5 destination/R6 ignored for readers; PR preserved",
+      "bytes": 12
+    },
+    {
+      "kind": "filesystem_entry_tail_jump",
+      "raw_offset": 38588,
+      "payload_offset": 22204,
+      "runtime_address": 100701884,
+      "original_hex": "2fe6e301d2222fd62fc6ec00",
+      "replacement_hex": "d001402b0009000906000f24",
+      "target_symbol": "_twc_fs_read",
+      "target_address": 100667172,
+      "abi": "R4 name/R5 destination/R6 ignored for readers; PR preserved",
+      "bytes": 12
+    },
+    {
+      "kind": "filesystem_entry_tail_jump",
+      "raw_offset": 38756,
+      "payload_offset": 22372,
+      "runtime_address": 100702052,
+      "original_hex": "2fe6e301d23a2fd62fc6ec00",
+      "replacement_hex": "d001402b0009000906000f40",
+      "target_symbol": "_twc_fs_read_protected",
+      "target_address": 100667200,
+      "abi": "R4 name/R5 destination/R6 ignored for readers; PR preserved",
+      "bytes": 12
+    },
+    {
+      "kind": "game_table_entry_tail_jump",
+      "raw_offset": 39624,
+      "payload_offset": 23240,
+      "runtime_address": 100702920,
+      "original_hex": "d418d619d51975fe62402558",
+      "replacement_hex": "d001402b0009000906000f5c",
+      "target_symbol": "_twc_load_acct_table",
+      "target_address": 100667228,
+      "table": "ACCT_TBL",
+      "abi": "No arguments; original caller PR preserved",
+      "bytes": 12
+    },
+    {
+      "kind": "game_table_entry_tail_jump",
+      "raw_offset": 39660,
+      "payload_offset": 23276,
+      "runtime_address": 100702956,
+      "original_hex": "d413d610d51375fe62402558",
+      "replacement_hex": "d001402b0009000906000f8c",
+      "target_symbol": "_twc_load_capa_table",
+      "target_address": 100667276,
+      "table": "CAPA_TBL",
+      "abi": "No arguments; original caller PR preserved",
+      "bytes": 12
+    },
+    {
+      "kind": "platform_port_bridge_literal",
+      "raw_offset": 382484,
+      "payload_offset": 366100,
+      "runtime_address": 101045780,
+      "original_be32": 537919607,
+      "replacement_be32": 100667324,
+      "target_symbol": "_twc_sound_port_bridge",
+      "bytes": 4
+    },
+    {
+      "kind": "sound_store_to_preserving_jsr",
+      "raw_offset": 382052,
+      "payload_offset": 365668,
+      "runtime_address": 101045348,
+      "original_hex": "2100",
+      "replacement_hex": "410b",
+      "retained_delay_slot_hex": "2200",
+      "call_register": "R1",
+      "bytes": 2
+    },
+    {
+      "kind": "sound_store_to_preserving_jsr",
+      "raw_offset": 382206,
+      "payload_offset": 365822,
+      "runtime_address": 101045502,
+      "original_hex": "2100",
+      "replacement_hex": "410b",
+      "retained_delay_slot_hex": "2200",
+      "call_register": "R1",
+      "bytes": 2
+    },
+    {
+      "kind": "native_jamma_shadow_literal",
+      "raw_offset": 403884,
+      "payload_offset": 387500,
+      "runtime_address": 101067180,
+      "original_be32": 541065217,
+      "replacement_be32": 100678860,
+      "target_symbol": "_twc_jamma_mmio_shadow",
+      "target_bytes": 12,
+      "xrefs": [
+        {
+          "raw_instruction_offset": 403746,
+          "runtime_pc": 101067042,
+          "opcode": "d822",
+          "destination_register": 8,
+          "literal_runtime_address": 101067180,
+          "instruction": "MOV.L @(disp,PC),R8"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "rtc_rejection_diagnostic_literal",
+      "raw_offset": 224424,
+      "payload_offset": 208040,
+      "runtime_address": 100887720,
+      "original_be32": 101033200,
+      "replacement_be32": 100667640,
+      "target_symbol": "_twc_trap_630",
+      "target_symbol_offset": 0,
+      "diagnostic_alias": "630 identifies this trace trap; it is not an original BIOS630 invocation",
+      "expected_trap_call_pc": 100887500,
+      "expected_trap_return_pc": 100887504,
+      "preserved_old_seconds_register": "R13",
+      "current_rtc_seconds_address": 101048674,
+      "unchanged_rejection_instructions_hex": "d53a490b6453afdb0009",
+      "xrefs": [
+        {
+          "raw_instruction_offset": 224128,
+          "runtime_pc": 100887424,
+          "opcode": "d949",
+          "destination_register": 9,
+          "literal_runtime_address": 100887720,
+          "instruction": "MOV.L @(disp,PC),R9"
+        }
+      ],
+      "bytes": 4
+    },
+    {
+      "kind": "start_edge_snapshot_tail",
+      "raw_offset": 17638,
+      "payload_offset": 1254,
+      "runtime_address": 100680934,
+      "original_hex": "6bf66cf66df6000b6ef6",
+      "replacement_hex": "d001402b000906001040",
+      "target_symbol": "_twc_start_edges_tail",
+      "target_address": 100667456,
+      "literal_runtime_address": 100680940,
+      "snapshot_entry": 100680676,
+      "snapshot_callers": [
+        100680078,
+        100680136
+      ],
+      "replayed_original_pops": [
+        11,
+        12,
+        13,
+        14
+      ],
+      "preserved_next_function_entry": 100680944,
+      "pending_report_offset": 68,
+      "pending_valid_mask": 48,
+      "game_start_mask": 134219776,
+      "delivery_policy": "replace only START bits from retained native presses; acknowledge atomically",
+      "bytes": 10
+    }
+  ],
+  "unique_literal_patches": 50,
+  "mov_l_xrefs": 67,
+  "function_entry_patches": 5,
+  "game_adapters_enabled": true,
+  "native_input_enabled": true,
+  "native_input_extra_patches": 1,
+  "rtc_guard_trace_enabled": true,
+  "rtc_guard_trace_extra_patches": 1,
+  "rtc_io_rebase_enabled": true,
+  "start_edge_latch_enabled": true,
+  "timing_begin_enabled": true,
+  "timing_begin_supported_commands": [
+    0,
+    16,
+    17
+  ],
+  "timing_begin_slot_address": 100679048,
+  "timing_begin_clock_alias": "_twc_timing_clock",
+  "timing_begin_backup_error_alias": "_twc_timing_backup_error",
+  "start_edge_extra_patches": 1,
+  "pending_start_report_offset": 68,
+  "compact_diagnostics": true,
+  "leaf_call_counters_enabled": false,
+  "report_version": 4,
+  "report_bytes": 208,
+  "file_log_records": 1,
+  "game_adapter_extra_patches": 5,
+  "explicit_trap_slot_offsets": [
+    16,
+    40,
+    48,
+    52,
+    60,
+    64,
+    68,
+    96,
+    100,
+    104,
+    108,
+    116,
+    136
+  ],
+  "trap_stub_layout": "named_gc",
+  "retained_trap_slot_offsets": [
+    48,
+    136
+  ],
+  "trap_stubs": [
+    {
+      "slot_offset": 48,
+      "original_slot": 100664880,
+      "symbol": "_twc_trap_630",
+      "symbol_offset": 0,
+      "address": 100667640,
+      "bytes": 8,
+      "branch_target": 100667656,
+      "encoded_hex": "2f06e00ca0040009"
+    },
+    {
+      "slot_offset": 136,
+      "original_slot": 100664968,
+      "symbol": "_twc_trap_688",
+      "symbol_offset": 0,
+      "address": 100667648,
+      "bytes": 8,
+      "branch_target": 100667656,
+      "encoded_hex": "2f06e022a0000009"
+    }
+  ],
+  "common_retail_slots_left_unchanged": [
+    100663880,
+    100663888,
+    100663936,
+    100664064,
+    100664096,
+    100664132
+  ],
+  "literal_scan_scope": "Only actual MOV.L PC-relative instruction encodings with exact literal XREF addresses are patched; no blanket address-value replacement. The full copy includes later-cleared upper cloned code. Non-PC-relative address construction is outside this patch inventory.",
+  "resources": [
+    {
+      "name": "T_FLAG00.BIN",
+      "bytes": 38932,
+      "sha256": "a89a807c0f55a0da3795d5e691e83d07f0ae014ffd0e89f9a0502985d7c9d93c",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "a89a807c0f55a0da3795d5e691e83d07f0ae014ffd0e89f9a0502985d7c9d93c"
+    },
+    {
+      "name": "T_FLAG01.BIN",
+      "bytes": 38932,
+      "sha256": "d781e800b84628cd52e8b7e53446ab88688380fded9a98c97062a9b0cbe8655a",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "d781e800b84628cd52e8b7e53446ab88688380fded9a98c97062a9b0cbe8655a"
+    },
+    {
+      "name": "T_FLAG02.BIN",
+      "bytes": 38932,
+      "sha256": "df6cf0a8d599a58da2db0b1c872aee29300ea58f202786271bd526a0957f222e",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "df6cf0a8d599a58da2db0b1c872aee29300ea58f202786271bd526a0957f222e"
+    },
+    {
+      "name": "T_FLAG03.BIN",
+      "bytes": 38932,
+      "sha256": "f0806b738ec0140db085f134bdeffacd2ace99790d289d0deb89dda88cf0dfeb",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "f0806b738ec0140db085f134bdeffacd2ace99790d289d0deb89dda88cf0dfeb"
+    },
+    {
+      "name": "T_FLAG04.BIN",
+      "bytes": 38932,
+      "sha256": "8f1dcb8bcfb97514f38e70ee8b375e92cd2d9d545c90b684489694eea152d7de",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "8f1dcb8bcfb97514f38e70ee8b375e92cd2d9d545c90b684489694eea152d7de"
+    },
+    {
+      "name": "T_FLAG05.BIN",
+      "bytes": 38932,
+      "sha256": "d674d07b6ebe618f0cd5fce7026a7df7b2895434e76046709641c777aa628240",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "d674d07b6ebe618f0cd5fce7026a7df7b2895434e76046709641c777aa628240"
+    },
+    {
+      "name": "T_FLAG06.BIN",
+      "bytes": 38932,
+      "sha256": "e190296eb9495183509427d9538eb714f25650b880eb43133efb3719e115845a",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "e190296eb9495183509427d9538eb714f25650b880eb43133efb3719e115845a"
+    },
+    {
+      "name": "T_FLAG07.BIN",
+      "bytes": 38932,
+      "sha256": "0074794d501d0a9eb486a26918681c4b2958db9385f0ab5cde2170b9301b0253",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "0074794d501d0a9eb486a26918681c4b2958db9385f0ab5cde2170b9301b0253"
+    },
+    {
+      "name": "T_FLAG08.BIN",
+      "bytes": 38932,
+      "sha256": "cecd0804bcf1bbdf1b9bdda302307dd45d6f36d824fed2a262df73900e20fe4f",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "cecd0804bcf1bbdf1b9bdda302307dd45d6f36d824fed2a262df73900e20fe4f"
+    },
+    {
+      "name": "T_FLAG09.BIN",
+      "bytes": 38932,
+      "sha256": "ddeff3a9e39b11ec7000c23c1193a801d563b9a7cc15145486f5dd03ffd66a24",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "ddeff3a9e39b11ec7000c23c1193a801d563b9a7cc15145486f5dd03ffd66a24"
+    },
+    {
+      "name": "T_FLAG10.BIN",
+      "bytes": 38932,
+      "sha256": "f41fcd2477e90e1d427670a52a4a7d9549cc7e05bfa80e7fc988f3cc46f12bcc",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "f41fcd2477e90e1d427670a52a4a7d9549cc7e05bfa80e7fc988f3cc46f12bcc"
+    },
+    {
+      "name": "T_FLAG11.BIN",
+      "bytes": 38932,
+      "sha256": "9ed44de115e77dd4103ed3ad0e130e4cf6444102dd927829bf3f838d2fa596a6",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "9ed44de115e77dd4103ed3ad0e130e4cf6444102dd927829bf3f838d2fa596a6"
+    },
+    {
+      "name": "T_FLAG12.BIN",
+      "bytes": 38932,
+      "sha256": "2d50d1a4fca5c3595fdba28e0e39918dddce2dd739e6e86df1de9beb4fa333dc",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "2d50d1a4fca5c3595fdba28e0e39918dddce2dd739e6e86df1de9beb4fa333dc"
+    },
+    {
+      "name": "T_FLAG13.BIN",
+      "bytes": 38932,
+      "sha256": "c1c6f0689fc91bf375be5e0a43fd4426f1f949f1d9d046a31e5453ea8af7e3d9",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "c1c6f0689fc91bf375be5e0a43fd4426f1f949f1d9d046a31e5453ea8af7e3d9"
+    },
+    {
+      "name": "T_FLAG14.BIN",
+      "bytes": 38932,
+      "sha256": "749bee667f219388297494486439663734118978321e56e734e38164258aeb95",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "749bee667f219388297494486439663734118978321e56e734e38164258aeb95"
+    },
+    {
+      "name": "T_FLAG15.BIN",
+      "bytes": 38932,
+      "sha256": "46881465df88326d365dd77cb3eda45d4a4c81a62dc7cd17f9c2d16fdb09fadc",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "46881465df88326d365dd77cb3eda45d4a4c81a62dc7cd17f9c2d16fdb09fadc"
+    },
+    {
+      "name": "T_FLAG17.BIN",
+      "bytes": 38932,
+      "sha256": "6021d2709d8f9ec9072e67f483b697da914f0433ce2c71f3d1204c45f3d67f27",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "6021d2709d8f9ec9072e67f483b697da914f0433ce2c71f3d1204c45f3d67f27"
+    },
+    {
+      "name": "T_FLAG18.BIN",
+      "bytes": 38932,
+      "sha256": "52683ba27b0e428b3987dc9aa11aeb922df8b0bec1ebb2b4d4b4484fe8cf6aa5",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "52683ba27b0e428b3987dc9aa11aeb922df8b0bec1ebb2b4d4b4484fe8cf6aa5"
+    },
+    {
+      "name": "CEL_PK_C.DAT",
+      "bytes": 58332,
+      "sha256": "9c366374d2fc645415f8e397bb2a9cdd0e8ca268facd775576facf70fd58fc05",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "9c366374d2fc645415f8e397bb2a9cdd0e8ca268facd775576facf70fd58fc05"
+    },
+    {
+      "name": "MSG_PK_C.DAT",
+      "bytes": 12016,
+      "sha256": "a4ea5596ee71c6c42a47c8023c8260be1a5abf3d3982a76d15bf6cf8b3a16ac0",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "a4ea5596ee71c6c42a47c8023c8260be1a5abf3d3982a76d15bf6cf8b3a16ac0"
+    },
+    {
+      "name": "CEL_VIEW.DAT",
+      "bytes": 56924,
+      "sha256": "67584a9c5bf769d51760139d9e971e2b6bc5632cd5464ec9f65e0a3c80edbb3e",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "67584a9c5bf769d51760139d9e971e2b6bc5632cd5464ec9f65e0a3c80edbb3e"
+    },
+    {
+      "name": "MSG_VIEW.DAT",
+      "bytes": 8576,
+      "sha256": "190168714688bc2229c5d563698a2d47dccf871e29c639a95950ffafa030fbc9",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "190168714688bc2229c5d563698a2d47dccf871e29c639a95950ffafa030fbc9"
+    },
+    {
+      "name": "CEL_ENDI.DAT",
+      "bytes": 31452,
+      "sha256": "5ceb0425e81858b6853de81811b813177321b6e2b0813cb8f85e4af27ad7b9fc",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "5ceb0425e81858b6853de81811b813177321b6e2b0813cb8f85e4af27ad7b9fc"
+    },
+    {
+      "name": "MSG_ENDI.DAT",
+      "bytes": 6768,
+      "sha256": "733389fd1fb191723a797b1212b9a16a640cfe03b40d71321a5b7909a07322a8",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "733389fd1fb191723a797b1212b9a16a640cfe03b40d71321a5b7909a07322a8"
+    },
+    {
+      "name": "CEL_VS.DAT",
+      "bytes": 71324,
+      "sha256": "1d0e4c364683afe5d8cb757d4eb6c28ed524d196fdf406639f7357225b6a5787",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "1d0e4c364683afe5d8cb757d4eb6c28ed524d196fdf406639f7357225b6a5787"
+    },
+    {
+      "name": "MSG_VS.DAT",
+      "bytes": 24576,
+      "sha256": "9bb423ef9dfe093e129bee0685716f4d3ccb68a4e6407b93c0b7a9174d536229",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "9bb423ef9dfe093e129bee0685716f4d3ccb68a4e6407b93c0b7a9174d536229"
+    },
+    {
+      "name": "MOJI00.BIN",
+      "bytes": 22612,
+      "sha256": "4670de323777da4c68d2d3d445535558fd53c23181cb4202f41d4d616d66732c",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "4670de323777da4c68d2d3d445535558fd53c23181cb4202f41d4d616d66732c"
+    },
+    {
+      "name": "MOJI01.BIN",
+      "bytes": 20916,
+      "sha256": "577b08cabac8003f6e3c75488d2ea330af5607b8813a4d7d72b679ba66205b36",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "577b08cabac8003f6e3c75488d2ea330af5607b8813a4d7d72b679ba66205b36"
+    },
+    {
+      "name": "MOJI02.BIN",
+      "bytes": 22676,
+      "sha256": "2b92d2ba8a07e687d1a6ab3f891a192699d281c86766b5b8fd8808be6f21d5ac",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "2b92d2ba8a07e687d1a6ab3f891a192699d281c86766b5b8fd8808be6f21d5ac"
+    },
+    {
+      "name": "MOJI03.BIN",
+      "bytes": 22900,
+      "sha256": "decbe0b1b042f63dd819cf887930eda120abab2c9ccf9a1b187ccb0d166a2679",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "decbe0b1b042f63dd819cf887930eda120abab2c9ccf9a1b187ccb0d166a2679"
+    },
+    {
+      "name": "MOJI04.BIN",
+      "bytes": 20468,
+      "sha256": "995aa564966d9cf643757dab2953a5b22049bc6a91525b4d88f5cd4dbdd502f5",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "995aa564966d9cf643757dab2953a5b22049bc6a91525b4d88f5cd4dbdd502f5"
+    },
+    {
+      "name": "MOJI05.BIN",
+      "bytes": 24052,
+      "sha256": "b76a49c5e7fadeadd963a2846e58421e14f991a757ef25601039dc570a3ca0ef",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "b76a49c5e7fadeadd963a2846e58421e14f991a757ef25601039dc570a3ca0ef"
+    },
+    {
+      "name": "MOJI06.BIN",
+      "bytes": 22196,
+      "sha256": "5f0e55766e6215d8e28fa17372292dcfefd211e2dffb3e6f4c10f917f8d9a002",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "5f0e55766e6215d8e28fa17372292dcfefd211e2dffb3e6f4c10f917f8d9a002"
+    },
+    {
+      "name": "MOJI07.BIN",
+      "bytes": 24052,
+      "sha256": "8cc4ed84d9988b47a62f1d6de1c4aa87a3eb3794c8c39b6ce02f465eb611affb",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "8cc4ed84d9988b47a62f1d6de1c4aa87a3eb3794c8c39b6ce02f465eb611affb"
+    },
+    {
+      "name": "MOJI08.BIN",
+      "bytes": 22036,
+      "sha256": "a303120423d1ec8f6cded1df95abc32b1662e9e5170d34b27067da856c530f4c",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "a303120423d1ec8f6cded1df95abc32b1662e9e5170d34b27067da856c530f4c"
+    },
+    {
+      "name": "MOJI09.BIN",
+      "bytes": 23124,
+      "sha256": "3c1b5817b356f27306c387d829ffaa72cc0d98d81b6fcf154f079df9c04b1f33",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "3c1b5817b356f27306c387d829ffaa72cc0d98d81b6fcf154f079df9c04b1f33"
+    },
+    {
+      "name": "MOJI10.BIN",
+      "bytes": 22548,
+      "sha256": "d5b4e031d598f8bd8a7a13737d009be55c85edc46a08f590e682c6e785fcf30a",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "d5b4e031d598f8bd8a7a13737d009be55c85edc46a08f590e682c6e785fcf30a"
+    },
+    {
+      "name": "MOJI11.BIN",
+      "bytes": 24020,
+      "sha256": "d162f4d40110f9f44853185f9659c9f52c89b2c7472ef7e83545625a4cce2c65",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "d162f4d40110f9f44853185f9659c9f52c89b2c7472ef7e83545625a4cce2c65"
+    },
+    {
+      "name": "MOJI12.BIN",
+      "bytes": 21876,
+      "sha256": "bc2668a534a704c03f5372ff4d3943c88fee03d661c392c4601ba9dbeb274035",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "bc2668a534a704c03f5372ff4d3943c88fee03d661c392c4601ba9dbeb274035"
+    },
+    {
+      "name": "MOJI13.BIN",
+      "bytes": 24852,
+      "sha256": "f19f37071204f9a355bf44822d7eadb2cad9954e568fe1174753d436021af95f",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "f19f37071204f9a355bf44822d7eadb2cad9954e568fe1174753d436021af95f"
+    },
+    {
+      "name": "MOJI14.BIN",
+      "bytes": 23412,
+      "sha256": "c9a7f6c0d595c991944f0a8905dcc34eb802945a82d682485aa25a6198a981ee",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "c9a7f6c0d595c991944f0a8905dcc34eb802945a82d682485aa25a6198a981ee"
+    },
+    {
+      "name": "MOJI15.BIN",
+      "bytes": 21556,
+      "sha256": "72e52c17e56f538dd092d215a1b058d53f8fffc94f0a89e687469636bf181cd8",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "72e52c17e56f538dd092d215a1b058d53f8fffc94f0a89e687469636bf181cd8"
+    },
+    {
+      "name": "MOJI16.BIN",
+      "bytes": 20404,
+      "sha256": "1677076dc2607ba2e9a70e6502beb63f87d038e3723509f35a08ed966a198eae",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "1677076dc2607ba2e9a70e6502beb63f87d038e3723509f35a08ed966a198eae"
+    },
+    {
+      "name": "MOJI17.BIN",
+      "bytes": 33364,
+      "sha256": "c8fcbdb4fe50ba47e1e067898e0113e95acd0da40e777587c1bb7af363723e39",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "c8fcbdb4fe50ba47e1e067898e0113e95acd0da40e777587c1bb7af363723e39"
+    },
+    {
+      "name": "MOJI18.BIN",
+      "bytes": 27732,
+      "sha256": "cfe3cebcf34b49332a73638b4d8376b1108143f9ce2a01179ab1b678cf500558",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "cfe3cebcf34b49332a73638b4d8376b1108143f9ce2a01179ab1b678cf500558"
+    },
+    {
+      "name": "MOJI19.BIN",
+      "bytes": 26644,
+      "sha256": "3ae4a96ce633838d74b6056d376ae127f56ab0f0d5b0ca2fda7eb2a2e0eda151",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "3ae4a96ce633838d74b6056d376ae127f56ab0f0d5b0ca2fda7eb2a2e0eda151"
+    },
+    {
+      "name": "MOJI20.BIN",
+      "bytes": 56244,
+      "sha256": "9c562de9fb31b7c8caa7815769109d0b9dc00f1f4c974ed981a5cfb960408893",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "9c562de9fb31b7c8caa7815769109d0b9dc00f1f4c974ed981a5cfb960408893"
+    },
+    {
+      "name": "MOJI21.BIN",
+      "bytes": 83924,
+      "sha256": "fa7ac21d9e7a1942e5917451810c11da89c52be5205d44fa55319c1d97d168c1",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "fa7ac21d9e7a1942e5917451810c11da89c52be5205d44fa55319c1d97d168c1"
+    },
+    {
+      "name": "MOJI22.BIN",
+      "bytes": 29300,
+      "sha256": "40e0c25d64c95fa12e3b2c9cfcf32aa7c562b3285cba0aa5b64d2e080759e225",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "40e0c25d64c95fa12e3b2c9cfcf32aa7c562b3285cba0aa5b64d2e080759e225"
+    },
+    {
+      "name": "MOJI23.BIN",
+      "bytes": 37204,
+      "sha256": "8a0762ab234f8a65928f5325f003fdc4ecdeaa40ba9172658b4da4fa325c69f3",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "8a0762ab234f8a65928f5325f003fdc4ecdeaa40ba9172658b4da4fa325c69f3"
+    },
+    {
+      "name": "MOJI24.BIN",
+      "bytes": 52116,
+      "sha256": "6d91891291287f9f16853d308d908056b51d54f95accce244805719c93351624",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "6d91891291287f9f16853d308d908056b51d54f95accce244805719c93351624"
+    },
+    {
+      "name": "MOJI25.BIN",
+      "bytes": 42068,
+      "sha256": "98ac27dc35a90990d11499e1572fcc4b0d693d74c87787a5aaa6c635a93ad592",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "98ac27dc35a90990d11499e1572fcc4b0d693d74c87787a5aaa6c635a93ad592"
+    },
+    {
+      "name": "MOJI26.BIN",
+      "bytes": 37492,
+      "sha256": "6ed3e6bc33c9bd461c869a8edc9917a01c3c18154d38a3c362a0b2d2820a21cb",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "6ed3e6bc33c9bd461c869a8edc9917a01c3c18154d38a3c362a0b2d2820a21cb"
+    },
+    {
+      "name": "MOJI27.BIN",
+      "bytes": 44148,
+      "sha256": "f1abac4094d7c5ed5ecd6b8d67953033cc8723eb42550e163e17674a20c6da84",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "f1abac4094d7c5ed5ecd6b8d67953033cc8723eb42550e163e17674a20c6da84"
+    },
+    {
+      "name": "MOJI28.BIN",
+      "bytes": 49300,
+      "sha256": "a6d47d60dcbe0c1fb239cd7162ea3974f0750e9161ccf17165461e1040a8395a",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "a6d47d60dcbe0c1fb239cd7162ea3974f0750e9161ccf17165461e1040a8395a"
+    },
+    {
+      "name": "MOJI29.BIN",
+      "bytes": 46420,
+      "sha256": "1d5f0a8ae4a243304caf323b7a8b7bd47450856045b43d6901c2af31351a4a37",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "1d5f0a8ae4a243304caf323b7a8b7bd47450856045b43d6901c2af31351a4a37"
+    },
+    {
+      "name": "MOJI30.BIN",
+      "bytes": 73300,
+      "sha256": "6906650860c5f4efb0872d3909b85a428244acb331c0952da287543bc0f0d326",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "6906650860c5f4efb0872d3909b85a428244acb331c0952da287543bc0f0d326"
+    },
+    {
+      "name": "MOJI31.BIN",
+      "bytes": 74388,
+      "sha256": "b67c547099aa3f4dd994e8c39bb58e327be9115d64d57cf3fa16920c9f72389c",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "b67c547099aa3f4dd994e8c39bb58e327be9115d64d57cf3fa16920c9f72389c"
+    },
+    {
+      "name": "MOJI32.BIN",
+      "bytes": 74932,
+      "sha256": "d60f6459acb0bedb4b29dfe1a5f3c370267336372c1ba55e4cf5083997919535",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "d60f6459acb0bedb4b29dfe1a5f3c370267336372c1ba55e4cf5083997919535"
+    },
+    {
+      "name": "MOJI33.BIN",
+      "bytes": 26004,
+      "sha256": "8fbdc02459ccb3b1893a7fdac50579559272e7a38761dac80520bc701ff1c514",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "8fbdc02459ccb3b1893a7fdac50579559272e7a38761dac80520bc701ff1c514"
+    },
+    {
+      "name": "MOJI34.BIN",
+      "bytes": 24756,
+      "sha256": "537bb174cda39dbe02a6e09ba5ea32b92a3da5e6c81f11d23f340dfaab28ff9b",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "537bb174cda39dbe02a6e09ba5ea32b92a3da5e6c81f11d23f340dfaab28ff9b"
+    },
+    {
+      "name": "MSG_OPE1.DAT",
+      "bytes": 36720,
+      "sha256": "1ae3d753f53a763a1758c6e6c318311a08d260f1d0b37dc8fbdf580b022a1504",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "1ae3d753f53a763a1758c6e6c318311a08d260f1d0b37dc8fbdf580b022a1504"
+    },
+    {
+      "name": "MSG_OPE2.DAT",
+      "bytes": 33488,
+      "sha256": "ecdd00300f731fdb16a64b46979af33d85686a5d06eb9d561c58683442b81c48",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "ecdd00300f731fdb16a64b46979af33d85686a5d06eb9d561c58683442b81c48"
+    },
+    {
+      "name": "MSG_OPE3.DAT",
+      "bytes": 48704,
+      "sha256": "853f8aa9830297fa13be45a4137eecd8058ac0cc67a911b7b9c52e7823f31112",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "853f8aa9830297fa13be45a4137eecd8058ac0cc67a911b7b9c52e7823f31112"
+    },
+    {
+      "name": "POL_CUP.DAT",
+      "bytes": 5912,
+      "sha256": "6b3915888efd01e7318a7398db51904954b97972a6c9c01b89715db7453f504b",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "6b3915888efd01e7318a7398db51904954b97972a6c9c01b89715db7453f504b"
+    },
+    {
+      "name": "CUP_CEL.DAT",
+      "bytes": 25392,
+      "sha256": "266b28ccdd83267beaea5e647841b98a36489f56624cc0c45ac25fa766d6c88d",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "266b28ccdd83267beaea5e647841b98a36489f56624cc0c45ac25fa766d6c88d"
+    },
+    {
+      "name": "BG_TM00.BIN",
+      "bytes": 9364,
+      "sha256": "c96aea72aff304cb94b690b339667feacc8730c5ccbf50a0637f063653d21366",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "c96aea72aff304cb94b690b339667feacc8730c5ccbf50a0637f063653d21366"
+    },
+    {
+      "name": "BG_TM01.BIN",
+      "bytes": 7316,
+      "sha256": "8a348676f45d42263c16bcc20adba609255e7c7fcd1e53f97c8f0aad6851bfe1",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "8a348676f45d42263c16bcc20adba609255e7c7fcd1e53f97c8f0aad6851bfe1"
+    },
+    {
+      "name": "BG_TM02.BIN",
+      "bytes": 8052,
+      "sha256": "18a81151e84884137a176a6657b4a1e83b44b5980b40d4f706eec79b9a61e0b8",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "18a81151e84884137a176a6657b4a1e83b44b5980b40d4f706eec79b9a61e0b8"
+    },
+    {
+      "name": "BG_TM03.BIN",
+      "bytes": 8980,
+      "sha256": "6195004b53cb9d9163746781ea9a5f65fcc9be68de10b52091f428018df6f403",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "6195004b53cb9d9163746781ea9a5f65fcc9be68de10b52091f428018df6f403"
+    },
+    {
+      "name": "BG_TM04.BIN",
+      "bytes": 6036,
+      "sha256": "1fe8ee9dbc417018a8337590c4c3fb74f2bb41542c2035ec5237bc7a177dbba8",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "1fe8ee9dbc417018a8337590c4c3fb74f2bb41542c2035ec5237bc7a177dbba8"
+    },
+    {
+      "name": "BG_TM05.BIN",
+      "bytes": 7828,
+      "sha256": "66570944f590a30b1da739c03d46a14d05611eb0ffbe4ac2d2812dc04ee0adab",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "66570944f590a30b1da739c03d46a14d05611eb0ffbe4ac2d2812dc04ee0adab"
+    },
+    {
+      "name": "BG_TM06.BIN",
+      "bytes": 7156,
+      "sha256": "2251f55127d4a85b2a9afa6d1b9aa9b424c31c53782e8a8bdcfb10da0e030f48",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "2251f55127d4a85b2a9afa6d1b9aa9b424c31c53782e8a8bdcfb10da0e030f48"
+    },
+    {
+      "name": "BG_TM07.BIN",
+      "bytes": 9300,
+      "sha256": "4d7c96bcb72f059cfd26937d1004ff9f2749b0eeb80189aee69ccfc5bd88e094",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "4d7c96bcb72f059cfd26937d1004ff9f2749b0eeb80189aee69ccfc5bd88e094"
+    },
+    {
+      "name": "BG_TM08.BIN",
+      "bytes": 7828,
+      "sha256": "2aa6bf032e9bd844451bfb4dcee3e329933f976ec9e21e42990c2678a58b73fe",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "2aa6bf032e9bd844451bfb4dcee3e329933f976ec9e21e42990c2678a58b73fe"
+    },
+    {
+      "name": "BG_TM09.BIN",
+      "bytes": 7924,
+      "sha256": "a8241f7a91a33bd5a09e5c2c00cd9004203dc34c97baae683784eed6463d4b6b",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "a8241f7a91a33bd5a09e5c2c00cd9004203dc34c97baae683784eed6463d4b6b"
+    },
+    {
+      "name": "BG_TM10.BIN",
+      "bytes": 8148,
+      "sha256": "d2696359181f302adc783240020a5c677c1cd44406fb91eb2acbad8ed09dbacb",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "d2696359181f302adc783240020a5c677c1cd44406fb91eb2acbad8ed09dbacb"
+    },
+    {
+      "name": "BG_TM11.BIN",
+      "bytes": 8244,
+      "sha256": "637496e6cb35e0f7519afd3bf3ddeabbe15bfba298e055b0f08777539989a056",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "637496e6cb35e0f7519afd3bf3ddeabbe15bfba298e055b0f08777539989a056"
+    },
+    {
+      "name": "BG_TM12.BIN",
+      "bytes": 8180,
+      "sha256": "c07d532c8ea778fb9747af7f90ed6345257f114122893f32af5655e9c7376e00",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "c07d532c8ea778fb9747af7f90ed6345257f114122893f32af5655e9c7376e00"
+    },
+    {
+      "name": "BG_TM13.BIN",
+      "bytes": 8788,
+      "sha256": "aac63b612aad48fa250337cb5cabd23d5e56f2821a63353093a57ce2ba7d9c55",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "aac63b612aad48fa250337cb5cabd23d5e56f2821a63353093a57ce2ba7d9c55"
+    },
+    {
+      "name": "BG_TM14.BIN",
+      "bytes": 8564,
+      "sha256": "efe9284a1b8fcbfddc93b3ea68ff52916268427d4171e0a7ee3e7a9c8b491e5d",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "efe9284a1b8fcbfddc93b3ea68ff52916268427d4171e0a7ee3e7a9c8b491e5d"
+    },
+    {
+      "name": "BG_TM15.BIN",
+      "bytes": 6516,
+      "sha256": "f6755845e5f574026485786f924a9176006df91676e77e6e28a1627788f49b73",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "f6755845e5f574026485786f924a9176006df91676e77e6e28a1627788f49b73"
+    },
+    {
+      "name": "BG_TM16.BIN",
+      "bytes": 9908,
+      "sha256": "97467f899ee6701f2d3288377945b5493274c19091474cee75cd3db03b8d02c0",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "97467f899ee6701f2d3288377945b5493274c19091474cee75cd3db03b8d02c0"
+    },
+    {
+      "name": "BG_TM17.BIN",
+      "bytes": 9492,
+      "sha256": "934ca40f5f4a1d87e65df5cff0deae1a52ea4e52b5b8a23b8b21ca7347cccf30",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "934ca40f5f4a1d87e65df5cff0deae1a52ea4e52b5b8a23b8b21ca7347cccf30"
+    },
+    {
+      "name": "BG_TM18.BIN",
+      "bytes": 9716,
+      "sha256": "255b3e2f8492149fedcf12ecbabee9fc91442fa0c79ae17338e6359f170c560d",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "255b3e2f8492149fedcf12ecbabee9fc91442fa0c79ae17338e6359f170c560d"
+    },
+    {
+      "name": "FIELD6.DAT",
+      "bytes": 189892,
+      "sha256": "e13fc3f70d0b73e4a32753cf965034a035dee5dae3be478431c2953f29395527",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "e13fc3f70d0b73e4a32753cf965034a035dee5dae3be478431c2953f29395527"
+    },
+    {
+      "name": "SORA0.DAT",
+      "bytes": 27108,
+      "sha256": "8c62dc21b75b8ed2958d50b96576ea1279f717db9fee3a36222d4c678d933c24",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "8c62dc21b75b8ed2958d50b96576ea1279f717db9fee3a36222d4c678d933c24"
+    },
+    {
+      "name": "SORA1.DAT",
+      "bytes": 34532,
+      "sha256": "ff295b706a9bd74332b735e71e575236364648437922ef1cd8615c5369050d9b",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "ff295b706a9bd74332b735e71e575236364648437922ef1cd8615c5369050d9b"
+    },
+    {
+      "name": "SORA2.DAT",
+      "bytes": 40868,
+      "sha256": "09e879f003b64ef96f8b0cad2f0a8b4291b4e4a252b1cd4b581bc3f2bf970a50",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "09e879f003b64ef96f8b0cad2f0a8b4291b4e4a252b1cd4b581bc3f2bf970a50"
+    },
+    {
+      "name": "SORA3.DAT",
+      "bytes": 40996,
+      "sha256": "994f98add79850a9b532940d3a2ae24cc120a0e47fcf259acc6f54886e96e7e8",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "994f98add79850a9b532940d3a2ae24cc120a0e47fcf259acc6f54886e96e7e8"
+    },
+    {
+      "name": "SORA4.DAT",
+      "bytes": 30500,
+      "sha256": "e85566b8680cca27067514b53e4be8f44f3d6fa981238eeca6b7a858f871c681",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "e85566b8680cca27067514b53e4be8f44f3d6fa981238eeca6b7a858f871c681"
+    },
+    {
+      "name": "MOTION.DAT",
+      "bytes": 547512,
+      "sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e"
+    },
+    {
+      "name": "STDM1.DAT",
+      "bytes": 3328,
+      "sha256": "9771eb1d8e84e0c12433ee094dd46aa772aace5aac127dbc495852c47555b475",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "9771eb1d8e84e0c12433ee094dd46aa772aace5aac127dbc495852c47555b475"
+    },
+    {
+      "name": "TEXSTDM1.DAT",
+      "bytes": 52000,
+      "sha256": "b1281c7e6d3fb17a89b7f8b6205051895a719ca1b49061c6b27d751775bf543c",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "b1281c7e6d3fb17a89b7f8b6205051895a719ca1b49061c6b27d751775bf543c"
+    },
+    {
+      "name": "TEXGM.DAT",
+      "bytes": 281216,
+      "sha256": "bb14ed195067e5196e078c7a8395ddf9bcda0cdd8363e9df5524dcdc13cb5022",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "bb14ed195067e5196e078c7a8395ddf9bcda0cdd8363e9df5524dcdc13cb5022"
+    },
+    {
+      "name": "TEXTM0.DAT",
+      "bytes": 55668,
+      "sha256": "ce15cea47917c5574de0260255a07471b0a3b3965e90a959d2b4d6858cd120b4",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "ce15cea47917c5574de0260255a07471b0a3b3965e90a959d2b4d6858cd120b4"
+    },
+    {
+      "name": "TEXTM1.DAT",
+      "bytes": 55668,
+      "sha256": "77d2d0f463704bff389940622eaad58caf1bb4d91ab779ded2db6bfcb92368b5",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "77d2d0f463704bff389940622eaad58caf1bb4d91ab779ded2db6bfcb92368b5"
+    },
+    {
+      "name": "TEXTM2.DAT",
+      "bytes": 55668,
+      "sha256": "1a6ba4cefd37b67d6e53fa55a667fd9b7868cf62f868cbeae1969b012be8cea2",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "1a6ba4cefd37b67d6e53fa55a667fd9b7868cf62f868cbeae1969b012be8cea2"
+    },
+    {
+      "name": "TEXTM3.DAT",
+      "bytes": 55668,
+      "sha256": "bbbbd82f0a65b1057d6c92f7873f780a034a4c78e63e3e73fb2a54f869bb2909",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "bbbbd82f0a65b1057d6c92f7873f780a034a4c78e63e3e73fb2a54f869bb2909"
+    },
+    {
+      "name": "TEXTM4.DAT",
+      "bytes": 55668,
+      "sha256": "ad500da9b87ab3420bde9521e7345e7bee61a5eaea5aeb6353c7c9968b0169fd",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "ad500da9b87ab3420bde9521e7345e7bee61a5eaea5aeb6353c7c9968b0169fd"
+    },
+    {
+      "name": "TEXTM5.DAT",
+      "bytes": 55668,
+      "sha256": "3937346909c86b25606e412b4c6505396fbb7a3087665f84fecb58b679306925",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "3937346909c86b25606e412b4c6505396fbb7a3087665f84fecb58b679306925"
+    },
+    {
+      "name": "TEXTM6.DAT",
+      "bytes": 55668,
+      "sha256": "c0a3c13cae0b82c0f56bcf8e0d9c0a318803fd8c801598d4bfed35d708be09fe",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "c0a3c13cae0b82c0f56bcf8e0d9c0a318803fd8c801598d4bfed35d708be09fe"
+    },
+    {
+      "name": "TEXTM7.DAT",
+      "bytes": 55668,
+      "sha256": "66ccf413f9fe3ca98b7ff9c00cf228f5e740656433ff2f2b305c8fe9bdf5c8ac",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "66ccf413f9fe3ca98b7ff9c00cf228f5e740656433ff2f2b305c8fe9bdf5c8ac"
+    },
+    {
+      "name": "TEXTM8.DAT",
+      "bytes": 55668,
+      "sha256": "15bd113c6de89b3c5845a68aa06e75dadc44b1c2efafe0b65d2b43690c329f5e",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "15bd113c6de89b3c5845a68aa06e75dadc44b1c2efafe0b65d2b43690c329f5e"
+    },
+    {
+      "name": "TEXTM9.DAT",
+      "bytes": 55668,
+      "sha256": "5315fad2248bfb3fb57830ca2b46e113b98bbe764caf0e3f0040794701b960ee",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "5315fad2248bfb3fb57830ca2b46e113b98bbe764caf0e3f0040794701b960ee"
+    },
+    {
+      "name": "TEXTM10.DAT",
+      "bytes": 55668,
+      "sha256": "7bc01f44cc6010fb19da09f1e4a43f683811a0838eb1b5f8bba9a0cef6a40030",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "7bc01f44cc6010fb19da09f1e4a43f683811a0838eb1b5f8bba9a0cef6a40030"
+    },
+    {
+      "name": "TEXTM11.DAT",
+      "bytes": 55668,
+      "sha256": "571f5b7d6ed504a64a3d00d15ad04c6bca19fbcc7691dec3694b2e1d223a710b",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "571f5b7d6ed504a64a3d00d15ad04c6bca19fbcc7691dec3694b2e1d223a710b"
+    },
+    {
+      "name": "TEXTM12.DAT",
+      "bytes": 55668,
+      "sha256": "b00dc3e8b4139bf97a9af13fccc6671315e64fc66b8434b24ae486bf7b57924e",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "b00dc3e8b4139bf97a9af13fccc6671315e64fc66b8434b24ae486bf7b57924e"
+    },
+    {
+      "name": "TEXTM13.DAT",
+      "bytes": 55668,
+      "sha256": "8b5002fbb15703003fdc7f82237146e10649442f29724d0a6e660adcd08f3d17",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "8b5002fbb15703003fdc7f82237146e10649442f29724d0a6e660adcd08f3d17"
+    },
+    {
+      "name": "TEXTM14.DAT",
+      "bytes": 55668,
+      "sha256": "269e01c13995dc24ec8540cf931fc10e1a2f17bf3f800f45b276106cebf248e0",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "269e01c13995dc24ec8540cf931fc10e1a2f17bf3f800f45b276106cebf248e0"
+    },
+    {
+      "name": "TEXTM15.DAT",
+      "bytes": 55668,
+      "sha256": "23cd5ed2999e4a3c4a05925a3be7d0e65f381cc02f99881114e087cd43409b0c",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "23cd5ed2999e4a3c4a05925a3be7d0e65f381cc02f99881114e087cd43409b0c"
+    },
+    {
+      "name": "TEXTM16.DAT",
+      "bytes": 55668,
+      "sha256": "d58ceefb68c58d44dae5e11c3387b6bb176b9c08f4b72b91097d4183bbbf8ff1",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "d58ceefb68c58d44dae5e11c3387b6bb176b9c08f4b72b91097d4183bbbf8ff1"
+    },
+    {
+      "name": "TEXTM17.DAT",
+      "bytes": 55668,
+      "sha256": "76927505ed6baabab5cd19f78371966b67fcefcd9fed708c52c3c42a59d33230",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "76927505ed6baabab5cd19f78371966b67fcefcd9fed708c52c3c42a59d33230"
+    },
+    {
+      "name": "TEXTM18.DAT",
+      "bytes": 55668,
+      "sha256": "f4154b258af95c1e0229ac92c6f116502e027e7fbf15e425bbe0584f53f17a12",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "f4154b258af95c1e0229ac92c6f116502e027e7fbf15e425bbe0584f53f17a12"
+    },
+    {
+      "name": "TEXHM0.DAT",
+      "bytes": 55668,
+      "sha256": "80126afe5c35878f811936e61af538dd027679eb7b06387e9169d22932360c3a",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "80126afe5c35878f811936e61af538dd027679eb7b06387e9169d22932360c3a"
+    },
+    {
+      "name": "TEXHM1.DAT",
+      "bytes": 55668,
+      "sha256": "8556bfb755ec552dcdcb27fc5c673b1e8dc35997769bbaca378a4db2149e6377",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "8556bfb755ec552dcdcb27fc5c673b1e8dc35997769bbaca378a4db2149e6377"
+    },
+    {
+      "name": "TEXHM2.DAT",
+      "bytes": 55668,
+      "sha256": "a0e9a16c9d07724fd32f4611c412a5aa0dbaa6ecdbcde35e6af1fb6e9980fbd8",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "a0e9a16c9d07724fd32f4611c412a5aa0dbaa6ecdbcde35e6af1fb6e9980fbd8"
+    },
+    {
+      "name": "TEXHM3.DAT",
+      "bytes": 55668,
+      "sha256": "96eb3c938a3b388dc135de5c01e512b921b19709a2a22685d74f983b4fae7952",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "96eb3c938a3b388dc135de5c01e512b921b19709a2a22685d74f983b4fae7952"
+    },
+    {
+      "name": "TEXHM4.DAT",
+      "bytes": 55668,
+      "sha256": "ae058ce2d4d1791bbbd7201f20a952135a47c7367c5f16974ed18f99c3ca4745",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "ae058ce2d4d1791bbbd7201f20a952135a47c7367c5f16974ed18f99c3ca4745"
+    },
+    {
+      "name": "TEXHM5.DAT",
+      "bytes": 55668,
+      "sha256": "e500bc576d93624310fe3a3f101b4f30c3a26f28505bfbab931cd9ee9649eda3",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "e500bc576d93624310fe3a3f101b4f30c3a26f28505bfbab931cd9ee9649eda3"
+    },
+    {
+      "name": "TEXHM6.DAT",
+      "bytes": 55668,
+      "sha256": "14efb8befbc69d7599e41a8d9aab4ba8d34a5dd5bbdd2c03c5b3d158af935eb6",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "14efb8befbc69d7599e41a8d9aab4ba8d34a5dd5bbdd2c03c5b3d158af935eb6"
+    },
+    {
+      "name": "TEXHM7.DAT",
+      "bytes": 55668,
+      "sha256": "9552091bdd727036a3c1ea1ad1f2fe3e3f67cac0c27472aea17b209e18137d8f",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "9552091bdd727036a3c1ea1ad1f2fe3e3f67cac0c27472aea17b209e18137d8f"
+    },
+    {
+      "name": "TEXHM8.DAT",
+      "bytes": 55668,
+      "sha256": "6df610b8f062efa8418ae607db8d9e8542cb5bec26b6a44ca6ef8e626e80e09f",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "6df610b8f062efa8418ae607db8d9e8542cb5bec26b6a44ca6ef8e626e80e09f"
+    },
+    {
+      "name": "TEXHM9.DAT",
+      "bytes": 55668,
+      "sha256": "65ff76f9ab6e7fe512e447a86ebef67fe8636461c2885dff7fcdeaa67a819134",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "65ff76f9ab6e7fe512e447a86ebef67fe8636461c2885dff7fcdeaa67a819134"
+    },
+    {
+      "name": "TEXHM10.DAT",
+      "bytes": 55668,
+      "sha256": "b236fe21cc1b337f50e6d65bc93bcbc3f3e0c82fa819f41a5e7f7c961fb0de1a",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "b236fe21cc1b337f50e6d65bc93bcbc3f3e0c82fa819f41a5e7f7c961fb0de1a"
+    },
+    {
+      "name": "TEXHM11.DAT",
+      "bytes": 55668,
+      "sha256": "536625852b82e2decc9d66635774b8aa28fc64b402a6085f7dbe8a5af518a6db",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "536625852b82e2decc9d66635774b8aa28fc64b402a6085f7dbe8a5af518a6db"
+    },
+    {
+      "name": "TEXHM12.DAT",
+      "bytes": 55668,
+      "sha256": "325bf01088066aaca528c9b41726088f7079910271f486055db68912d67933f8",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "325bf01088066aaca528c9b41726088f7079910271f486055db68912d67933f8"
+    },
+    {
+      "name": "TEXHM13.DAT",
+      "bytes": 55668,
+      "sha256": "e8d55e35f0f6d4372d0717a0aeb72ccfa46576c81d77bf72861d522495c07c70",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "e8d55e35f0f6d4372d0717a0aeb72ccfa46576c81d77bf72861d522495c07c70"
+    },
+    {
+      "name": "TEXHM14.DAT",
+      "bytes": 55668,
+      "sha256": "0a75f84eaf5efa3546fb8a94c43e27b0d0411f53a6d71df241a1e905ed89a09e",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "0a75f84eaf5efa3546fb8a94c43e27b0d0411f53a6d71df241a1e905ed89a09e"
+    },
+    {
+      "name": "TEXHM15.DAT",
+      "bytes": 55668,
+      "sha256": "55e3ace522527535170f99cccecec5c7492ae18b812ee81fcc9a3422afa65dc2",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "55e3ace522527535170f99cccecec5c7492ae18b812ee81fcc9a3422afa65dc2"
+    },
+    {
+      "name": "TEXHM16.DAT",
+      "bytes": 55668,
+      "sha256": "3f9c789f664f7616d7777f98e8368cbd5ecbb13d48f3a7a3496e73898daa0844",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "3f9c789f664f7616d7777f98e8368cbd5ecbb13d48f3a7a3496e73898daa0844"
+    },
+    {
+      "name": "TEXHM17.DAT",
+      "bytes": 55668,
+      "sha256": "bb060c05608900a35ba290cab52dd84c2b7e4bb69fb2d704bf654901f84e905f",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "bb060c05608900a35ba290cab52dd84c2b7e4bb69fb2d704bf654901f84e905f"
+    },
+    {
+      "name": "TEXHM18.DAT",
+      "bytes": 55668,
+      "sha256": "5c0f443a6c07bfce7a8d6ab09c30909bca26d604e8ca9e0f49a3cd3e3482168c",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "5c0f443a6c07bfce7a8d6ab09c30909bca26d604e8ca9e0f49a3cd3e3482168c"
+    },
+    {
+      "name": "TEXGK0.DAT",
+      "bytes": 30044,
+      "sha256": "e4fc11c126627f05283044a131e039e9f8be93d88fa2d3e9a91ecaa0fdaf31e3",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "e4fc11c126627f05283044a131e039e9f8be93d88fa2d3e9a91ecaa0fdaf31e3"
+    },
+    {
+      "name": "TEXGK1.DAT",
+      "bytes": 30044,
+      "sha256": "711e50f3bd1e09f82de887362c69629a4cbe437bca10480fc849fd5ab4a14bb2",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "711e50f3bd1e09f82de887362c69629a4cbe437bca10480fc849fd5ab4a14bb2"
+    },
+    {
+      "name": "TEXGK2.DAT",
+      "bytes": 30044,
+      "sha256": "44debd40b1a51136fac17d7dc397763bbfaf0837e10e7489266b268fd88c37d4",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "44debd40b1a51136fac17d7dc397763bbfaf0837e10e7489266b268fd88c37d4"
+    },
+    {
+      "name": "CEL_IN.DAT",
+      "bytes": 76796,
+      "sha256": "f30a019251564f4b9f803cc0d8272b76dca5038b904796611ab4836bfd80c73b",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "f30a019251564f4b9f803cc0d8272b76dca5038b904796611ab4836bfd80c73b"
+    },
+    {
+      "name": "MSG_IN.DAT",
+      "bytes": 29312,
+      "sha256": "3c72fc516b23fd00669d85a3c564e7da65edf64a8f05963bb0f9064f071aa768",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "3c72fc516b23fd00669d85a3c564e7da65edf64a8f05963bb0f9064f071aa768"
+    },
+    {
+      "name": "CEL_OUT.DAT",
+      "bytes": 82140,
+      "sha256": "f49044ebd6a3abf2aaccf3e41b0d389f0c2cb5105026a67a6f524730ec02392d",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "f49044ebd6a3abf2aaccf3e41b0d389f0c2cb5105026a67a6f524730ec02392d"
+    },
+    {
+      "name": "MSG_OUT.DAT",
+      "bytes": 12640,
+      "sha256": "9843d1f34fb7ab696dd43d44b8b01fe2065ed97c90fe5e514c230a916400df4c",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "9843d1f34fb7ab696dd43d44b8b01fe2065ed97c90fe5e514c230a916400df4c"
+    },
+    {
+      "name": "CEL_RANK.DAT",
+      "bytes": 96732,
+      "sha256": "c54ee7652a2654e4eefab822096dc86e4e6e2ca692546f65b1307f5b6caf53bd",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "c54ee7652a2654e4eefab822096dc86e4e6e2ca692546f65b1307f5b6caf53bd"
+    },
+    {
+      "name": "MSG_RANK.DAT",
+      "bytes": 26144,
+      "sha256": "b7a07a0c16d5466516875d7829a2f2cdf7a143f885f97657fe5712e088a54f2e",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "b7a07a0c16d5466516875d7829a2f2cdf7a143f885f97657fe5712e088a54f2e"
+    },
+    {
+      "name": "CAPA_TBL.DAT",
+      "bytes": 32516,
+      "sha256": "7ccdcec8dd3c647d9093133b96c285aaf34e53f8c801aead890a77610c1c84f8",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "7ccdcec8dd3c647d9093133b96c285aaf34e53f8c801aead890a77610c1c84f8"
+    },
+    {
+      "name": "ACTI_TBL.DAT",
+      "bytes": 123796,
+      "sha256": "d70705ecd3d80a484d22315a56dc7b3dce52b37dab781a1da0ac9bc63f22d689",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "d70705ecd3d80a484d22315a56dc7b3dce52b37dab781a1da0ac9bc63f22d689"
+    },
+    {
+      "name": "REPLAY00.DAT",
+      "bytes": 107904,
+      "sha256": "cbd4b4c5f93537f588df181991a37c50e0de719e3e7f25a291943189a0f8338c",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "cbd4b4c5f93537f588df181991a37c50e0de719e3e7f25a291943189a0f8338c"
+    },
+    {
+      "name": "REPLAY01.DAT",
+      "bytes": 86400,
+      "sha256": "dca147d15c5e2d7a1a337ea4f1d0ed1e9e44dd5db9932f348721cfe298c92661",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "dca147d15c5e2d7a1a337ea4f1d0ed1e9e44dd5db9932f348721cfe298c92661"
+    },
+    {
+      "name": "REPLAY02.DAT",
+      "bytes": 27652,
+      "sha256": "35d82efdd9ba1da6d2a0bba41e50964c0585dfb62218c856735482a4cd9ce851",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "35d82efdd9ba1da6d2a0bba41e50964c0585dfb62218c856735482a4cd9ce851"
+    },
+    {
+      "name": "REPLAY03.DAT",
+      "bytes": 32260,
+      "sha256": "3712bcf715ccfb9e95971576b2106d70d0426b2d5fc1960ff7d68b49d777519c",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "3712bcf715ccfb9e95971576b2106d70d0426b2d5fc1960ff7d68b49d777519c"
+    },
+    {
+      "name": "REPLAY04.DAT",
+      "bytes": 109824,
+      "sha256": "1d17b4ed9ffecab9a7c6c12a735e8b75cf06c61ad7ec3af4351c62c97f335fd4",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "1d17b4ed9ffecab9a7c6c12a735e8b75cf06c61ad7ec3af4351c62c97f335fd4"
+    },
+    {
+      "name": "REPLAY05.DAT",
+      "bytes": 25348,
+      "sha256": "d55afa18442917cb868a75d5abfafc07789907d8873133012e9a9ef45d444766",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "d55afa18442917cb868a75d5abfafc07789907d8873133012e9a9ef45d444766"
+    },
+    {
+      "name": "REPLAY06.DAT",
+      "bytes": 27652,
+      "sha256": "bc28c41f868846490d8a62f5fca1c9b34698ba422e60572e45130122d498a17c",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "bc28c41f868846490d8a62f5fca1c9b34698ba422e60572e45130122d498a17c"
+    },
+    {
+      "name": "REPLAY07.DAT",
+      "bytes": 93312,
+      "sha256": "e63aeba75e0e8aa0195611e28c73253859e0c3402e8aa960c00e8332884a0583",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "e63aeba75e0e8aa0195611e28c73253859e0c3402e8aa960c00e8332884a0583"
+    },
+    {
+      "name": "REPLAY08.DAT",
+      "bytes": 84864,
+      "sha256": "07dcd24f6e44bb4967ad9e796e8b6e3f9cb0451cf9f5e40b5199109de405ac0d",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "07dcd24f6e44bb4967ad9e796e8b6e3f9cb0451cf9f5e40b5199109de405ac0d"
+    },
+    {
+      "name": "REPLAY09.DAT",
+      "bytes": 74496,
+      "sha256": "49ef17f6352f61829131e98bb403587b7e7246ecfded1d02c6de95ce82ff8292",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "49ef17f6352f61829131e98bb403587b7e7246ecfded1d02c6de95ce82ff8292"
+    },
+    {
+      "name": "REPLAY10.DAT",
+      "bytes": 103680,
+      "sha256": "fb98200263a3e2bf9b5189c5d79f69a3e9377f4fe347d27cc49789fd078244da",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "fb98200263a3e2bf9b5189c5d79f69a3e9377f4fe347d27cc49789fd078244da"
+    },
+    {
+      "name": "REPLAY11.DAT",
+      "bytes": 107136,
+      "sha256": "b75afce73cd898246e6c7d9e18497e60603bb2cc8dff71cb547926289aeb1095",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "b75afce73cd898246e6c7d9e18497e60603bb2cc8dff71cb547926289aeb1095"
+    },
+    {
+      "name": "REPLAY12.DAT",
+      "bytes": 80256,
+      "sha256": "3bcea3db645e9733cd589bbdeb435eacd2ad4a26b1aed6e8e3e5563453fdab55",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "3bcea3db645e9733cd589bbdeb435eacd2ad4a26b1aed6e8e3e5563453fdab55"
+    },
+    {
+      "name": "REPLAY13.DAT",
+      "bytes": 89856,
+      "sha256": "f34ebe4d150f007c6c2da565c60ecae30ee6f4e5444f82e37020b87653bdea78",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "f34ebe4d150f007c6c2da565c60ecae30ee6f4e5444f82e37020b87653bdea78"
+    },
+    {
+      "name": "REPLAY14.DAT",
+      "bytes": 106368,
+      "sha256": "a569a7996a51d8305b192691bccc81c170546d33ce65810eb5473b4c50290997",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "a569a7996a51d8305b192691bccc81c170546d33ce65810eb5473b4c50290997"
+    },
+    {
+      "name": "REPLAY15.DAT",
+      "bytes": 115200,
+      "sha256": "f679af1853e962cd44c2096663f6fce53105ed0d79961794264aba01df9d0a7a",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "f679af1853e962cd44c2096663f6fce53105ed0d79961794264aba01df9d0a7a"
+    },
+    {
+      "name": "REPLAY16.DAT",
+      "bytes": 96384,
+      "sha256": "e0268284a66358109151acf462e5f1a5b15573da58d62bef6e912dd02785a787",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "e0268284a66358109151acf462e5f1a5b15573da58d62bef6e912dd02785a787"
+    },
+    {
+      "name": "REPLAY17.DAT",
+      "bytes": 94848,
+      "sha256": "100d887e24d12a419e226a9297ac80bbc42b893469b542797d7032bcfcaa5c17",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "100d887e24d12a419e226a9297ac80bbc42b893469b542797d7032bcfcaa5c17"
+    },
+    {
+      "name": "REPLAY18.DAT",
+      "bytes": 106368,
+      "sha256": "93793e68aff3b12d815118da86c9f4d86e83ce748ae648f40103528e9e953990",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "93793e68aff3b12d815118da86c9f4d86e83ce748ae648f40103528e9e953990"
+    },
+    {
+      "name": "REPLAY19.DAT",
+      "bytes": 66432,
+      "sha256": "48cb24fbf13bbcafdfe85390c81cec510bcbaa635ed3cd8e855c780cdf85775d",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "48cb24fbf13bbcafdfe85390c81cec510bcbaa635ed3cd8e855c780cdf85775d"
+    },
+    {
+      "name": "REPLAY20.DAT",
+      "bytes": 110592,
+      "sha256": "c3363f8fe53bb6ac928506a60ec2b09bac0885d2aeb488f36734de8f5d168dee",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "c3363f8fe53bb6ac928506a60ec2b09bac0885d2aeb488f36734de8f5d168dee"
+    },
+    {
+      "name": "REPLAY21.DAT",
+      "bytes": 94464,
+      "sha256": "0c96ad3854454916b5fa9a779ba51af3cd179a20b2a677a648f12b3e03d91a83",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "0c96ad3854454916b5fa9a779ba51af3cd179a20b2a677a648f12b3e03d91a83"
+    },
+    {
+      "name": "REPLAY22.DAT",
+      "bytes": 75264,
+      "sha256": "625b163817a5385ba72c02e2aa1790303aac123150d32c8742fa7cffdf41cedb",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "625b163817a5385ba72c02e2aa1790303aac123150d32c8742fa7cffdf41cedb"
+    },
+    {
+      "name": "REPLAY23.DAT",
+      "bytes": 88320,
+      "sha256": "d6e503269c889186667fd730e5b47047988af22217b4d088a3fa976530e12695",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "d6e503269c889186667fd730e5b47047988af22217b4d088a3fa976530e12695"
+    },
+    {
+      "name": "REPLAY24.DAT",
+      "bytes": 102144,
+      "sha256": "f81cbbc9afc663c8900261d94e5eacfa1b1b8775983f63b3fe1f14645ac8495a",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "f81cbbc9afc663c8900261d94e5eacfa1b1b8775983f63b3fe1f14645ac8495a"
+    },
+    {
+      "name": "REPLAY25.DAT",
+      "bytes": 104832,
+      "sha256": "3e331b85f37879962318bb52385c105b47d0fff4d32aa46bc535e4e7edfc2aea",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "3e331b85f37879962318bb52385c105b47d0fff4d32aa46bc535e4e7edfc2aea"
+    },
+    {
+      "name": "REPLAY26.DAT",
+      "bytes": 69888,
+      "sha256": "aa5746d13aa2aed8240c4dbbd57284600272d41de73522059c24da3fcf0e415b",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "aa5746d13aa2aed8240c4dbbd57284600272d41de73522059c24da3fcf0e415b"
+    },
+    {
+      "name": "REPLAY27.DAT",
+      "bytes": 109824,
+      "sha256": "926a7cfacdf5c94395149587e15c3c0a3b343391643c10c611db14fa810d0eee",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "926a7cfacdf5c94395149587e15c3c0a3b343391643c10c611db14fa810d0eee"
+    },
+    {
+      "name": "REPLAY28.DAT",
+      "bytes": 66048,
+      "sha256": "310cd0b52c4ed2ed9fa36ad4de8e024e7a0948295967743baff6288b1493f18d",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "310cd0b52c4ed2ed9fa36ad4de8e024e7a0948295967743baff6288b1493f18d"
+    },
+    {
+      "name": "REPLAY29.DAT",
+      "bytes": 21888,
+      "sha256": "b47e26765b38d0425eddb036cd085afa2e2e15b559473e6402ea59950b73e472",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "b47e26765b38d0425eddb036cd085afa2e2e15b559473e6402ea59950b73e472"
+    },
+    {
+      "name": "REPLAY30.DAT",
+      "bytes": 102144,
+      "sha256": "0d044b54c6290fb4cbc4f9d1130c3d7b336ed1196f33c2c37076211011f0685b",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "0d044b54c6290fb4cbc4f9d1130c3d7b336ed1196f33c2c37076211011f0685b"
+    },
+    {
+      "name": "REPLAY31.DAT",
+      "bytes": 85632,
+      "sha256": "bf5e369ce69ebb86b47157499212c57f32dfa356a8ce715067b418d7627efe88",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "bf5e369ce69ebb86b47157499212c57f32dfa356a8ce715067b418d7627efe88"
+    },
+    {
+      "name": "REPLAY32.DAT",
+      "bytes": 95616,
+      "sha256": "56bfc3d8aba02078710524849f670e9f7dae8effbae2e0a93424d96e4abc582f",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "56bfc3d8aba02078710524849f670e9f7dae8effbae2e0a93424d96e4abc582f"
+    },
+    {
+      "name": "REPLAY33.DAT",
+      "bytes": 85632,
+      "sha256": "cd5ffb2a739bf58784e689855215df254d035ef96cdbf1891f3ead2dcf55428f",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "cd5ffb2a739bf58784e689855215df254d035ef96cdbf1891f3ead2dcf55428f"
+    },
+    {
+      "name": "REPLAY34.DAT",
+      "bytes": 105216,
+      "sha256": "03660b824ce6506706ad6a1365133570ac02d0d0f8472e9109e3ff76fafa17c4",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "03660b824ce6506706ad6a1365133570ac02d0d0f8472e9109e3ff76fafa17c4"
+    },
+    {
+      "name": "REPLAY35.DAT",
+      "bytes": 94848,
+      "sha256": "ef02d0ca3f38174916df3ade01aabb1adbe0142dd740da0595e950b4f44e2316",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "ef02d0ca3f38174916df3ade01aabb1adbe0142dd740da0595e950b4f44e2316"
+    },
+    {
+      "name": "REPLAY36.DAT",
+      "bytes": 86016,
+      "sha256": "9b3fde408f16988fd3fc02328a2391c195697532bd424be450b937cbfb679c1e",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "9b3fde408f16988fd3fc02328a2391c195697532bd424be450b937cbfb679c1e"
+    },
+    {
+      "name": "TECMO.DAT",
+      "bytes": 56980,
+      "sha256": "7eca2de9aaf565ff4e12af7a91c1256b2dc412e0e4dfdc76c0694edbec07d573",
+      "treatment": "verified_protection_decoded_original_resource",
+      "original_catalog_sha256": "7eca2de9aaf565ff4e12af7a91c1256b2dc412e0e4dfdc76c0694edbec07d573"
+    },
+    {
+      "name": "TITLE_S.BIN",
+      "bytes": 315936,
+      "sha256": "f5133c2924769c6f332ffc544b643226753ea31def80e81a159bf2d706e6d67b",
+      "treatment": "verified_protection_decoded_original_resource",
+      "original_catalog_sha256": "f5133c2924769c6f332ffc544b643226753ea31def80e81a159bf2d706e6d67b"
+    },
+    {
+      "name": "TITLE_W.BIN",
+      "bytes": 315936,
+      "sha256": "50c6d826b67a964ecc345cef8cdf9f299aba995de3c216461249a112c2396920",
+      "treatment": "verified_protection_decoded_original_resource",
+      "original_catalog_sha256": "50c6d826b67a964ecc345cef8cdf9f299aba995de3c216461249a112c2396920"
+    },
+    {
+      "name": "SG_DRV.DAT",
+      "bytes": 23920,
+      "sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000"
+    },
+    {
+      "name": "SE_00.SEQ",
+      "bytes": 2580,
+      "sha256": "df17c5fd92d44d5d4aa87049ac2fb859d66e2c96ebff937e9684823349270e9a",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "df17c5fd92d44d5d4aa87049ac2fb859d66e2c96ebff937e9684823349270e9a"
+    },
+    {
+      "name": "SE_00.BIN",
+      "bytes": 465000,
+      "sha256": "d45a3dad019d5e7af5e7c6df7f51e4bb78beb60f91a6b7c4a3277109ead14038",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "d45a3dad019d5e7af5e7c6df7f51e4bb78beb60f91a6b7c4a3277109ead14038"
+    },
+    {
+      "name": "SE_03.SEQ",
+      "bytes": 112,
+      "sha256": "dbaa394d7c58731781ae72e1ad4af17a92497b0cbc2f7868f8544a644bf1f4d1",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "dbaa394d7c58731781ae72e1ad4af17a92497b0cbc2f7868f8544a644bf1f4d1"
+    },
+    {
+      "name": "SE_03.BIN",
+      "bytes": 68028,
+      "sha256": "e0b32fc93215ea83047738dfc630b0b16cef136c89ac1ae39f03625ac3c2be72",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "e0b32fc93215ea83047738dfc630b0b16cef136c89ac1ae39f03625ac3c2be72"
+    },
+    {
+      "name": "SE_04.SEQ",
+      "bytes": 364,
+      "sha256": "6175bc396ba9ec43d544e5b559938360ecfd1d57e1c7e9001a748aecc0a6029f",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "6175bc396ba9ec43d544e5b559938360ecfd1d57e1c7e9001a748aecc0a6029f"
+    },
+    {
+      "name": "SE_04.BIN",
+      "bytes": 393828,
+      "sha256": "be672f072cce5a681b7e68f010ff2268f4b5bf4a57a9256970d05ac83a834865",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "be672f072cce5a681b7e68f010ff2268f4b5bf4a57a9256970d05ac83a834865"
+    },
+    {
+      "name": "SE_05.SEQ",
+      "bytes": 10072,
+      "sha256": "6c77375ae13bec5ba5759e88b36b7ba6b8f6ca23eccb875f9beddc0df28f067b",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "6c77375ae13bec5ba5759e88b36b7ba6b8f6ca23eccb875f9beddc0df28f067b"
+    },
+    {
+      "name": "SE_05.BIN",
+      "bytes": 398936,
+      "sha256": "ea520e1e048450941d822afab3caeadea7e6b180072ccbc54277a71a02b0b6a9",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "ea520e1e048450941d822afab3caeadea7e6b180072ccbc54277a71a02b0b6a9"
+    },
+    {
+      "name": "SE_06.SEQ",
+      "bytes": 688,
+      "sha256": "3611c2a0ced3ecec20a81b2c0987c06fb56e876647708345b2f7b8c8844e9efc",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "3611c2a0ced3ecec20a81b2c0987c06fb56e876647708345b2f7b8c8844e9efc"
+    },
+    {
+      "name": "SE_06.BIN",
+      "bytes": 418364,
+      "sha256": "bf3cde9260c23f44447f22055944085ed06decff927c286a771dd839780c4342",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "bf3cde9260c23f44447f22055944085ed06decff927c286a771dd839780c4342"
+    },
+    {
+      "name": "SE_07.SEQ",
+      "bytes": 6868,
+      "sha256": "b12ab7cd59bcd3f76a14c15c8d4af0aef273b46349ae812837cd13aae6fd1f11",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "b12ab7cd59bcd3f76a14c15c8d4af0aef273b46349ae812837cd13aae6fd1f11"
+    },
+    {
+      "name": "SE_07.BIN",
+      "bytes": 442848,
+      "sha256": "d4711dfec8800848ee41f95e710a1e84a3308d5663f026c55356d8539e3293fc",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "d4711dfec8800848ee41f95e710a1e84a3308d5663f026c55356d8539e3293fc"
+    },
+    {
+      "name": "CEL_EN00.DAT",
+      "bytes": 54152,
+      "sha256": "3405730db20e415df04dc3309e32dec731740d776a30398b9b894b5fbbf106c6",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "3405730db20e415df04dc3309e32dec731740d776a30398b9b894b5fbbf106c6"
+    },
+    {
+      "name": "CEL_EN01.DAT",
+      "bytes": 48744,
+      "sha256": "60228f41bbd32d8a1ff4c2309d36edb6c2e519d4186e0abfca72b2bf7cce2866",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "60228f41bbd32d8a1ff4c2309d36edb6c2e519d4186e0abfca72b2bf7cce2866"
+    },
+    {
+      "name": "CEL_EN02.DAT",
+      "bytes": 57352,
+      "sha256": "5958a5df768902e6cc19dd42b257e3e246108d49e74c9874380f4c1ffc546ee8",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "5958a5df768902e6cc19dd42b257e3e246108d49e74c9874380f4c1ffc546ee8"
+    },
+    {
+      "name": "CEL_EN03.DAT",
+      "bytes": 56584,
+      "sha256": "d0c622e861df4aa00a6aeca53d226d724ec0e08e65f1f1f34e8e92092eba2d47",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "d0c622e861df4aa00a6aeca53d226d724ec0e08e65f1f1f34e8e92092eba2d47"
+    },
+    {
+      "name": "CEL_EN04.DAT",
+      "bytes": 60584,
+      "sha256": "7d4bd70a7c32cab3b94b6817063cfbc5f700c9da0aa955c23947e6bf41a07938",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "7d4bd70a7c32cab3b94b6817063cfbc5f700c9da0aa955c23947e6bf41a07938"
+    },
+    {
+      "name": "CEL_EN05.DAT",
+      "bytes": 55240,
+      "sha256": "af1b0b71e04866b9db165ae66c991611e64be6fd0f09590937347ddd39151aa7",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "af1b0b71e04866b9db165ae66c991611e64be6fd0f09590937347ddd39151aa7"
+    },
+    {
+      "name": "CEL_EN06.DAT",
+      "bytes": 60328,
+      "sha256": "35f6eccefab4cb6297196eaeff93bea687e349a60b85e55f276fed4261294272",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "35f6eccefab4cb6297196eaeff93bea687e349a60b85e55f276fed4261294272"
+    },
+    {
+      "name": "CEL_EN07.DAT",
+      "bytes": 52360,
+      "sha256": "26ac3269fb88dfad588905573c82d9125a90622ed238ddcdaa61741aade071aa",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "26ac3269fb88dfad588905573c82d9125a90622ed238ddcdaa61741aade071aa"
+    },
+    {
+      "name": "CEL_EN08.DAT",
+      "bytes": 58568,
+      "sha256": "06ba0eba3ddd0ef960db5d86796d713ae4a1b9bf14b08a3adea1fbbc33d189cf",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "06ba0eba3ddd0ef960db5d86796d713ae4a1b9bf14b08a3adea1fbbc33d189cf"
+    },
+    {
+      "name": "CEL_EN09.DAT",
+      "bytes": 52456,
+      "sha256": "9dc9ec0f48fc424809e374567734ec1394e7fb4f1ec83aa9afca5a3c108658f9",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "9dc9ec0f48fc424809e374567734ec1394e7fb4f1ec83aa9afca5a3c108658f9"
+    },
+    {
+      "name": "CEL_EN10.DAT",
+      "bytes": 60072,
+      "sha256": "aa3ff57a47abda1fe9a6ffd5cd660345ea328a96289a3512515e8aaa67185dd6",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "aa3ff57a47abda1fe9a6ffd5cd660345ea328a96289a3512515e8aaa67185dd6"
+    },
+    {
+      "name": "CEL_EN11.DAT",
+      "bytes": 60104,
+      "sha256": "c7db91e4df38d50aa630b36b5ca37bab0e15453a944377f5b7eb67657ae9fc8b",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "c7db91e4df38d50aa630b36b5ca37bab0e15453a944377f5b7eb67657ae9fc8b"
+    },
+    {
+      "name": "CEL_EN12.DAT",
+      "bytes": 58600,
+      "sha256": "058b9830521729921fefd59db1646e59aa7bc9f64a380da7f8ebf759c4a8b435",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "058b9830521729921fefd59db1646e59aa7bc9f64a380da7f8ebf759c4a8b435"
+    },
+    {
+      "name": "CEL_EN13.DAT",
+      "bytes": 55720,
+      "sha256": "23e75f18fb79a394a533ac93f781f6db402a53c543b3938dbf2ce5b787ce46ce",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "23e75f18fb79a394a533ac93f781f6db402a53c543b3938dbf2ce5b787ce46ce"
+    },
+    {
+      "name": "CEL_EN14.DAT",
+      "bytes": 56072,
+      "sha256": "987598ffdc70d53098a77afe088c55b2f802257dd7771a9f08a4f406719e33cd",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "987598ffdc70d53098a77afe088c55b2f802257dd7771a9f08a4f406719e33cd"
+    },
+    {
+      "name": "CEL_EN15.DAT",
+      "bytes": 58312,
+      "sha256": "8ad24399ba887878ce52a30c4427a4a0f96c187b6251b7e969294c9b3923b99a",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "8ad24399ba887878ce52a30c4427a4a0f96c187b6251b7e969294c9b3923b99a"
+    },
+    {
+      "name": "CEL_EN17.DAT",
+      "bytes": 57128,
+      "sha256": "25fd7d650d35bb29130afa527ba62547439b8efbc8b8e0703668793d804dbe43",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "25fd7d650d35bb29130afa527ba62547439b8efbc8b8e0703668793d804dbe43"
+    },
+    {
+      "name": "CEL_EN18.DAT",
+      "bytes": 58984,
+      "sha256": "37b70fb099476259f4050a1848976dbe64fb1707cc3c543c0c3eda7c3237a08a",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "37b70fb099476259f4050a1848976dbe64fb1707cc3c543c0c3eda7c3237a08a"
+    },
+    {
+      "name": "TEX_EN00.DAT",
+      "bytes": 79380,
+      "sha256": "25deb574861afda41eae400263e99c4406d01b6f3f6654dc2096008208db1ddb",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "25deb574861afda41eae400263e99c4406d01b6f3f6654dc2096008208db1ddb"
+    },
+    {
+      "name": "TEX_EN01.DAT",
+      "bytes": 79380,
+      "sha256": "cc80d9cab9164b8a970a5a069d65c0a18b17af54787f54696f08f8058f980605",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "cc80d9cab9164b8a970a5a069d65c0a18b17af54787f54696f08f8058f980605"
+    },
+    {
+      "name": "TEX_EN02.DAT",
+      "bytes": 79380,
+      "sha256": "069c5a94e22baf44bcb5eefbfb536493a55b21e24174e64fa4301403e461e45d",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "069c5a94e22baf44bcb5eefbfb536493a55b21e24174e64fa4301403e461e45d"
+    },
+    {
+      "name": "TEX_EN03.DAT",
+      "bytes": 79380,
+      "sha256": "67f7f185dcdef2d274fc067ce9b8637030797428d1fff580ef7f5b889d802b98",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "67f7f185dcdef2d274fc067ce9b8637030797428d1fff580ef7f5b889d802b98"
+    },
+    {
+      "name": "TEX_EN04.DAT",
+      "bytes": 79380,
+      "sha256": "fd2c32f66afcc355613d14a476178dac0d0e442d20764f7f7e2b5a0d9f39f7c9",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "fd2c32f66afcc355613d14a476178dac0d0e442d20764f7f7e2b5a0d9f39f7c9"
+    },
+    {
+      "name": "TEX_EN05.DAT",
+      "bytes": 79380,
+      "sha256": "ad9e6ec8b582c1b45e2d0efdf6efbadf38e4840609dc6011f317318b81e1251a",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "ad9e6ec8b582c1b45e2d0efdf6efbadf38e4840609dc6011f317318b81e1251a"
+    },
+    {
+      "name": "TEX_EN06.DAT",
+      "bytes": 79380,
+      "sha256": "be99d307dfa3f3c62a8f3164436159b05f54fa5e9e5f2b60b6f2db37b870209d",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "be99d307dfa3f3c62a8f3164436159b05f54fa5e9e5f2b60b6f2db37b870209d"
+    },
+    {
+      "name": "TEX_EN07.DAT",
+      "bytes": 79380,
+      "sha256": "bad25d755addae4aa7c1941e917c74c6ae85fcd05a7ff315a9f42d77dfa6a900",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "bad25d755addae4aa7c1941e917c74c6ae85fcd05a7ff315a9f42d77dfa6a900"
+    },
+    {
+      "name": "TEX_EN08.DAT",
+      "bytes": 79380,
+      "sha256": "be0d472fb392e72dc8995ff141c6924164715607cf881de19da38b90db356cf4",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "be0d472fb392e72dc8995ff141c6924164715607cf881de19da38b90db356cf4"
+    },
+    {
+      "name": "TEX_EN09.DAT",
+      "bytes": 79380,
+      "sha256": "71a9e54d5027ad28110566a763981186c8073d613262eaa009d211e6a33d9652",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "71a9e54d5027ad28110566a763981186c8073d613262eaa009d211e6a33d9652"
+    },
+    {
+      "name": "TEX_EN10.DAT",
+      "bytes": 79380,
+      "sha256": "db26037b49b7aa5044271acdc9529a0e6e2997e9d4a0875f9170d394e0aff8d3",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "db26037b49b7aa5044271acdc9529a0e6e2997e9d4a0875f9170d394e0aff8d3"
+    },
+    {
+      "name": "TEX_EN11.DAT",
+      "bytes": 79380,
+      "sha256": "22e90714ead7d60f4c3ed4bcd19fbf1b841d886ab2b58cd7c5363ab011a28b8b",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "22e90714ead7d60f4c3ed4bcd19fbf1b841d886ab2b58cd7c5363ab011a28b8b"
+    },
+    {
+      "name": "TEX_EN12.DAT",
+      "bytes": 79380,
+      "sha256": "367768b76ca1ebe5b0e4c2a9eb8dd53ff6ea34af7968b00caecc0fa956635256",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "367768b76ca1ebe5b0e4c2a9eb8dd53ff6ea34af7968b00caecc0fa956635256"
+    },
+    {
+      "name": "TEX_EN13.DAT",
+      "bytes": 79380,
+      "sha256": "c88df3431dce40c86c29f9ad57eeaeaed3c6173f89d94f488cd120bbc9daef69",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "c88df3431dce40c86c29f9ad57eeaeaed3c6173f89d94f488cd120bbc9daef69"
+    },
+    {
+      "name": "TEX_EN14.DAT",
+      "bytes": 79380,
+      "sha256": "05d448402b77a0773f8ee0c5927444d47ce312bf9143b54f10904018daa41218",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "05d448402b77a0773f8ee0c5927444d47ce312bf9143b54f10904018daa41218"
+    },
+    {
+      "name": "TEX_EN15.DAT",
+      "bytes": 79380,
+      "sha256": "b8eb4fc4b15f1f3a2ef03f0b12c2bb73d0dab439fd013d3272dab241ae514b36",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "b8eb4fc4b15f1f3a2ef03f0b12c2bb73d0dab439fd013d3272dab241ae514b36"
+    },
+    {
+      "name": "TEX_EN17.DAT",
+      "bytes": 79380,
+      "sha256": "0fc4d8e44103fd3fdd33894276754ebca4fd10a2a53eb87421c5766db2f673dc",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "0fc4d8e44103fd3fdd33894276754ebca4fd10a2a53eb87421c5766db2f673dc"
+    },
+    {
+      "name": "TEX_EN18.DAT",
+      "bytes": 79380,
+      "sha256": "0f0171751a404355294e0d117f82effe923340e3e8765712cba207a9cd94b8bf",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "0f0171751a404355294e0d117f82effe923340e3e8765712cba207a9cd94b8bf"
+    },
+    {
+      "name": "FBI.DAT",
+      "bytes": 72212,
+      "sha256": "213fe9a7893cf15f9f8c5ce562d4603a42d25d2ed3b9ee3b26660895ac8acef4",
+      "treatment": "unchanged_bounded_catalog_span",
+      "original_catalog_sha256": "213fe9a7893cf15f9f8c5ce562d4603a42d25d2ed3b9ee3b26660895ac8acef4"
+    }
+  ],
+  "resource_count": 234,
+  "expected_iso_file_count": 241,
+  "memory": {
+    "retained_retail_kernel": [
+      100663296,
+      100666112
+    ],
+    "resident_kernel": [
+      100666624,
+      100678872
+    ],
+    "private_stv_window": [
+      100678912,
+      100679680
+    ],
+    "original_program_destination": [
+      100679680,
+      101695488
+    ],
+    "kernel_stage_transient": [
+      2621440,
+      2630620
+    ],
+    "full_program_stage_after_kernel_installed": [
+      2097152,
+      3112960
+    ],
+    "loader_report": [
+      3137536,
+      3137792
+    ],
+    "transition_stack_top": 3141376,
+    "transition_code": [
+      3141632,
+      3141716
+    ]
+  },
+  "preparation_is_not_runtime_execution": true
+}

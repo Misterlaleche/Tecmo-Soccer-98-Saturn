@@ -6,8 +6,8 @@
     1032192
   ],
   "copied_bytes": 1015808,
-  "program_sha256": "4c837fc0d457f16df183de6e16fd65cbab70d8d5bda6c2acad91481b66f44c7e",
-  "program_fnv1a32": "98ba8e32",
+  "program_sha256": "f02e3e0f48e499c8b11a32a7914c0eeb185f52dffb771e49984492dad48e95a9",
+  "program_fnv1a32": "79036ef3",
   "kernel_sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493",
   "kernel_image_bytes": 9180,
   "kernel_symbols": {
@@ -1269,6 +1269,17 @@
           "instruction": "MOV.L @(disp,PC),Rn"
         }
       ],
+      "xref_basis": "xrefs describe original source; live_xrefs describe the reordered program",
+      "live_xrefs": [
+        {
+          "raw_instruction_offset": 386888,
+          "runtime_pc": 101050184,
+          "opcode": "d077",
+          "destination_register": 0,
+          "literal_runtime_address": 101050664,
+          "instruction": "MOV.L @(disp,PC),Rn"
+        }
+      ],
       "bytes": 4
     },
     {
@@ -1764,6 +1775,60 @@
       "game_start_mask": 134219776,
       "delivery_policy": "replace only START bits from retained native presses; acknowledge atomically",
       "bytes": 10
+    },
+    {
+      "kind": "vblank_native_input_before_intback",
+      "raw_offset": 386888,
+      "payload_offset": 370504,
+      "runtime_address": 101050184,
+      "original_hex": "c41320088b13e28442087202612462244118622cc55b212be24431083122890342108bfdafef0009d064400b0009c6d0400b0009d06a6002400b0009",
+      "replacement_hex": "d0776002400b0009c41320088b13e28442087202612462244118622cc55b212be24431083122890342108bfdafef0009d062400b0009c6d0400b0009",
+      "original_sha256": "9a41bfbffeec0c88ccff09c54600c15eb2f586dc515c60629a005d598bcdf2da",
+      "replacement_sha256": "bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a",
+      "requires_native_input": true,
+      "resident_growth_bytes": 0,
+      "original_native_call_pc": 101050240,
+      "native_call_pc": 101050188,
+      "native_return_pc": 101050192,
+      "optional_sgl_call_pc": 101050234,
+      "optional_sgl_return_pc": 101050238,
+      "callback_call_pc": 101050240,
+      "callback_return_pc": 101050244,
+      "native_literal_cell": 101050664,
+      "native_private_slot": 100678928,
+      "sgl_literal_cell": 101050628,
+      "sgl_function": 101047572,
+      "callback_gbr_offset": 832,
+      "skip_sgl_branch": {
+        "pc": 101050196,
+        "target": 101050238,
+        "opcode": "8b13"
+      },
+      "call_order_sgl_enabled": [
+        "native610",
+        "sgl5dd14",
+        "gbr340_callback"
+      ],
+      "call_order_sgl_skipped": [
+        "native610",
+        "gbr340_callback"
+      ],
+      "shifted_frt_block": {
+        "original_raw_span": [
+          386888,
+          386928
+        ],
+        "new_raw_span": [
+          386896,
+          386936
+        ],
+        "counter_address": 4294966802,
+        "threshold": 68
+      },
+      "unchanged_epilogue_address": 101050244,
+      "preserved_contract": "One native tick per VBlank on both paths; SF guard, IRQ masking, PIO restore, original INTBACK and outer frame unchanged",
+      "review_scope": "Exact-source call-order adaptation; arbitrary dynamic mid-block targets and physical Saturn timing are not proven",
+      "bytes": 60
     }
   ],
   "unique_literal_patches": 50,
@@ -1777,6 +1842,10 @@
   "rtc_io_rebase_enabled": true,
   "start_edge_latch_enabled": true,
   "timing_begin_enabled": true,
+  "input_before_intback_enabled": true,
+  "input_before_intback_extra_patches": 1,
+  "native_vblank_call_pc": 101050188,
+  "native_vblank_return_pc": 101050192,
   "timing_begin_supported_commands": [
     0,
     16,

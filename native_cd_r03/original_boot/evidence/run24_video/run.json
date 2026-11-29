@@ -1,0 +1,113 @@
+{
+  "capture_mode": "Actual Mednafen video resumed from a verified copied checkpoint; not a fresh boot",
+  "resume_requested": true,
+  "resume_verified": true,
+  "source_run": "/tmp/tecmo_port_artifacts/input_order_evidence/run24",
+  "source_autosave_sha256": "7569c667e90576b18c1f55eedf24840edeaad4afa8c99659dcd1ebfb72336c08",
+  "argv": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+    "-video.driver",
+    "softfb",
+    "-sound",
+    "0",
+    "-autosave",
+    "1",
+    "-ss.region_autodetect",
+    "0",
+    "-ss.region_default",
+    "na",
+    "-ss.bios_na_eu",
+    "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+    "-ss.cart",
+    "none",
+    "-qtrecord.vcodec",
+    "cscd",
+    "-qtrecord",
+    "/tmp/twc_capture_z8xmqxkn/capture.mov",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.cue"
+  ],
+  "wall_seconds": 1.715,
+  "exit_code": 0,
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "input_images_before_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49"
+    }
+  ],
+  "input_images_after_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49"
+    }
+  ],
+  "original_autosave_unchanged": true,
+  "input_injection": null,
+  "limitations": "Emulator only; sound disabled; resumed execution",
+  "inputs_unchanged_during_run": true,
+  "autosaves": [
+    {
+      "path": "/tmp/tecmo_port_artifacts/input_order_evidence/run24_video/emulator_state/mcs/game.4392b0ccad6df48150aad0c176feb025.mca",
+      "bytes": 1678677,
+      "sha256": "81c67cba0afbf825d63b85e6e7c231c1d80fdf249ff35ef37431c05b83555d13"
+    }
+  ],
+  "capture_finalized": true,
+  "source_movie": {
+    "path": "/tmp/twc_capture_z8xmqxkn/capture.mov",
+    "bytes": 5331800,
+    "sha256": "c88e657fb557a1d8a222a419c49e26f6d37b06922516a2d8dfa1f1549409e836",
+    "retained": false
+  },
+  "video_metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "cscd",
+        "width": 10560,
+        "height": 480,
+        "nb_frames": "79",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "1.317900"
+    }
+  },
+  "frame": {
+    "path": "/tmp/tecmo_port_artifacts/input_order_evidence/run24_video/frame.png",
+    "sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+  },
+  "mp4": {
+    "path": "/tmp/tecmo_port_artifacts/input_order_evidence/run24_video/capture.mp4",
+    "bytes": 3568,
+    "sha256": "cf07f86f1535d99c9ca1d52d530519974177bcf098ace19b78bdfa11cf418971"
+  },
+  "resume_continuity": {
+    "verified": true,
+    "checks": {
+      "new_autosave_replaced_the_copied_source": true,
+      "same_initialized_kernel_in_both_states": true,
+      "same_resident_report_identity": true,
+      "retained_completed_read_baseline": true,
+      "native_frames_continue_consistently": true,
+      "source_frame_count_exceeds_short_fresh_boot": true
+    },
+    "source_native_frames": 24260,
+    "final_native_frames": 24339,
+    "source_completed_reads": 101,
+    "final_completed_reads": 101,
+    "recorded_video_frames": 79,
+    "scope": "Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound"
+  }
+}

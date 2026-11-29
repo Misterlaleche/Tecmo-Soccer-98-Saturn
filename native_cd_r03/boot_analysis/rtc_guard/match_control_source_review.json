@@ -1,0 +1,439 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": [
+    {
+      "name": "source is the verified user-supplied EPR",
+      "passed": true
+    },
+    {
+      "name": "run20_video: exact recorded state identity",
+      "passed": true
+    },
+    {
+      "name": "run20_video: all reviewed source spans remain original",
+      "passed": true
+    },
+    {
+      "name": "run20_video: selected actor is bound to human port0",
+      "passed": true
+    },
+    {
+      "name": "run21_neutral: exact recorded state identity",
+      "passed": true
+    },
+    {
+      "name": "run21_neutral: all reviewed source spans remain original",
+      "passed": true
+    },
+    {
+      "name": "run21_neutral: selected actor is bound to human port0",
+      "passed": true
+    },
+    {
+      "name": "run21_right: exact recorded state identity",
+      "passed": true
+    },
+    {
+      "name": "run21_right: all reviewed source spans remain original",
+      "passed": true
+    },
+    {
+      "name": "run21_right: selected actor is bound to human port0",
+      "passed": true
+    },
+    {
+      "name": "run21_action_a: exact recorded state identity",
+      "passed": true
+    },
+    {
+      "name": "run21_action_a: all reviewed source spans remain original",
+      "passed": true
+    },
+    {
+      "name": "run21_action_a: selected actor is bound to human port0",
+      "passed": true
+    },
+    {
+      "name": "yield pushes exactly R8..R14 and PR (32 bytes)",
+      "passed": true
+    },
+    {
+      "name": "leaf pushes R14,R13,R12,R11,R10,PR and allocates four bytes",
+      "passed": true
+    },
+    {
+      "name": "dispatch saves R14,R13,R12,R11,PR and allocates four bytes",
+      "passed": true
+    },
+    {
+      "name": "input selector has only the source-reviewed return-one assignment",
+      "passed": true
+    },
+    {
+      "name": "return one is guarded by the original previous-A-edge mask",
+      "passed": true
+    },
+    {
+      "name": "case one calls the original action leaf",
+      "passed": true
+    },
+    {
+      "name": "actual action coroutine is suspended in the leaf animation wait",
+      "passed": true
+    },
+    {
+      "name": "unwound leaf caller retains selector1 and the exact human actor",
+      "passed": true
+    },
+    {
+      "name": "unwound dispatcher links to human action invocation with port0",
+      "passed": true
+    },
+    {
+      "name": "heading helper literals point to camera and 16-direction table",
+      "passed": true
+    },
+    {
+      "name": "D capture target heading equals the original right-direction lookup",
+      "passed": true
+    },
+    {
+      "name": "neutral and D share controlled actor2 but retain distinct movement waits",
+      "passed": true
+    }
+  ],
+  "source_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "source_spans": [
+    {
+      "name": "coroutine_save_and_restore",
+      "raw_start": 22068,
+      "raw_end_exclusive": 22120,
+      "sha256": "60ce91d908e4eca1e9a39e18978870002f8893e1a6d5ed875a6bdf035e843543"
+    },
+    {
+      "name": "p1_human_control_assignment",
+      "raw_start": 85784,
+      "raw_end_exclusive": 85836,
+      "sha256": "4a342c669a81cf65ba6b37e3d6910cce8cc235297c71dce13d76226f0e4fdf24"
+    },
+    {
+      "name": "control_assignment_literals",
+      "raw_start": 85942,
+      "raw_end_exclusive": 85976,
+      "sha256": "0f2dc20d6755c4b38edd056610649bdc6ac14ec49c46f19949900f73154010f6"
+    },
+    {
+      "name": "human_action_call",
+      "raw_start": 110102,
+      "raw_end_exclusive": 110132,
+      "sha256": "ea06317b1953981f86ad5f2e81d35ff35e4baa6f9ec9e5d8776057eea43488f0"
+    },
+    {
+      "name": "possession_gate_and_tail_dispatch",
+      "raw_start": 111218,
+      "raw_end_exclusive": 111286,
+      "sha256": "09f67ffd3ff302be7c1476db0861d80b5179d0e45dd08aaa70e964473d140581"
+    },
+    {
+      "name": "action_selector",
+      "raw_start": 111516,
+      "raw_end_exclusive": 111986,
+      "sha256": "134451b7e4cccebd8d9badf85ac314735773ebc9c13551ee6b382d5eee81cc6f"
+    },
+    {
+      "name": "dispatch_prologue_and_A_call",
+      "raw_start": 111986,
+      "raw_end_exclusive": 112074,
+      "sha256": "0aa28799cd6972c3189552a1d03777a9bea73f8b9a8e933193c5338858817b47"
+    },
+    {
+      "name": "A_target_literal",
+      "raw_start": 112264,
+      "raw_end_exclusive": 112268,
+      "sha256": "ae28615d53c73a2342abb83816a3828cc78eaaaac10493fab860fc5588975d1e"
+    },
+    {
+      "name": "direction_heading_helper",
+      "raw_start": 145020,
+      "raw_end_exclusive": 145042,
+      "sha256": "a5aef7984a0b4ba1301e9b6bc606b2569e966aec70ee7b798b7d767c2969e55b"
+    },
+    {
+      "name": "direction_helper_literals",
+      "raw_start": 145112,
+      "raw_end_exclusive": 145120,
+      "sha256": "aa39aa82470397174733911f04da12d5bd55510acf7ef6a2bfd8687408816bed"
+    },
+    {
+      "name": "action_leaf",
+      "raw_start": 160360,
+      "raw_end_exclusive": 160606,
+      "sha256": "c92a534e4d8a1d73d7c289130af569b27f0acbf4066c11b5d0401eb8db3623d1"
+    },
+    {
+      "name": "direction_lookup",
+      "raw_start": 415364,
+      "raw_end_exclusive": 415396,
+      "sha256": "cc6f92db179e163dceea9ea183f4897e058bd6c707aeb5edb6dcf41ce227bbe2"
+    }
+  ],
+  "captured": {
+    "run20_video": {
+      "state": "/tmp/tecmo_port_artifacts/input_order_evidence/run20_video/emulator_state/mcs/game.4392b0ccad6df48150aad0c176feb025.mca",
+      "state_sha256": "2f2939b19b928739bce59ec2f416496d159f28c16409090b138ccdcfd265c33f",
+      "frames": 14809,
+      "samples": 14809,
+      "busy": 0,
+      "clock": 14850,
+      "p1_actor_index": 3,
+      "p1_port": 0,
+      "actor_address": "0x06077158",
+      "actor_flags": "0x8004",
+      "actor_target_heading": 41462,
+      "actor_facing": 41462,
+      "coordinate_fields_14_18_1c": [
+        4220477803,
+        4804922,
+        0
+      ],
+      "raw_movement_fields_38_3c": [
+        171714,
+        4294964675
+      ],
+      "camera_angle": 0,
+      "task_entry": 100764672,
+      "task_saved_sp": 101464980,
+      "task_frame": {
+        "pr": 100773772,
+        "r14": 101151064,
+        "r13": 0,
+        "r12": 3,
+        "r11": 61440,
+        "r10": 101154664,
+        "r9": 100685364,
+        "r8": 100808316
+      },
+      "stack_words_84_bytes": [
+        100773772,
+        101151064,
+        0,
+        3,
+        61440,
+        101154664,
+        100685364,
+        100808316,
+        4294901760,
+        100773300,
+        101150530,
+        100685240,
+        100685312,
+        101276488,
+        101150530,
+        101150532,
+        101151064,
+        100764846,
+        100685364,
+        100769092,
+        101150524
+      ],
+      "live_spans_match_original": true
+    },
+    "run21_neutral": {
+      "state": "/tmp/tecmo_port_artifacts/input_order_evidence/run21_neutral/emulator_state/mcs/game.4392b0ccad6df48150aad0c176feb025.mca",
+      "state_sha256": "b0f2551415a2a01baec62fc2dbac38f91c2034e44c422fca88251c05c4eb309f",
+      "frames": 14909,
+      "samples": 14909,
+      "busy": 0,
+      "clock": 14952,
+      "p1_actor_index": 2,
+      "p1_port": 0,
+      "actor_address": "0x060770a8",
+      "actor_flags": "0x8004",
+      "actor_target_heading": 49542,
+      "actor_facing": 15056,
+      "coordinate_fields_14_18_1c": [
+        4199118579,
+        8022090,
+        0
+      ],
+      "raw_movement_fields_38_3c": [
+        0,
+        0
+      ],
+      "camera_angle": 0,
+      "task_entry": 100764672,
+      "task_saved_sp": 101466012,
+      "task_frame": {
+        "pr": 100774044,
+        "r14": 101150888,
+        "r13": 0,
+        "r12": 2,
+        "r11": 100685364,
+        "r10": 100685312,
+        "r9": 100685240,
+        "r8": 101150530
+      },
+      "stack_words_84_bytes": [
+        100774044,
+        101150888,
+        0,
+        2,
+        100685364,
+        100685312,
+        100685240,
+        101150530,
+        100773308,
+        100685240,
+        100685312,
+        101276488,
+        101150530,
+        101150532,
+        101150888,
+        100764846,
+        100685364,
+        100769092,
+        101150524,
+        100685272,
+        100685312
+      ],
+      "live_spans_match_original": true
+    },
+    "run21_right": {
+      "state": "/tmp/tecmo_port_artifacts/input_order_evidence/run21_right/emulator_state/mcs/game.4392b0ccad6df48150aad0c176feb025.mca",
+      "state_sha256": "7877675613f476ae5c042b80c8f7c96beb2b9ae47e9344705a73ff36ef7ee32f",
+      "frames": 14911,
+      "samples": 14911,
+      "busy": 0,
+      "clock": 14952,
+      "p1_actor_index": 2,
+      "p1_port": 0,
+      "actor_address": "0x060770a8",
+      "actor_flags": "0x8004",
+      "actor_target_heading": 16384,
+      "actor_facing": 16384,
+      "coordinate_fields_14_18_1c": [
+        4199569447,
+        8022090,
+        0
+      ],
+      "raw_movement_fields_38_3c": [
+        35317,
+        4294964675
+      ],
+      "camera_angle": 0,
+      "task_entry": 100764672,
+      "task_saved_sp": 101466012,
+      "task_frame": {
+        "pr": 100774216,
+        "r14": 101150888,
+        "r13": 0,
+        "r12": 2,
+        "r11": 100685364,
+        "r10": 0,
+        "r9": 0,
+        "r8": 101150530
+      },
+      "stack_words_84_bytes": [
+        100774216,
+        101150888,
+        0,
+        2,
+        100685364,
+        0,
+        0,
+        101150530,
+        100773308,
+        100685240,
+        100685312,
+        101276488,
+        101150530,
+        101150532,
+        101150888,
+        100764846,
+        100685364,
+        100769092,
+        101150524,
+        100685272,
+        100685312
+      ],
+      "live_spans_match_original": true
+    },
+    "run21_action_a": {
+      "state": "/tmp/tecmo_port_artifacts/input_order_evidence/run21_action_a/emulator_state/mcs/game.4392b0ccad6df48150aad0c176feb025.mca",
+      "state_sha256": "9b651e57bfc95be90fc145028f680ad6fb0074067c4ac24ba3611fd892295c52",
+      "frames": 14892,
+      "samples": 14892,
+      "busy": 0,
+      "clock": 14934,
+      "p1_actor_index": 3,
+      "p1_port": 0,
+      "actor_address": "0x06077158",
+      "actor_flags": "0x8004",
+      "actor_target_heading": 41462,
+      "actor_facing": 16433,
+      "coordinate_fields_14_18_1c": [
+        4219435037,
+        8754583,
+        0
+      ],
+      "raw_movement_fields_38_3c": [
+        242484,
+        4294957466
+      ],
+      "camera_angle": 0,
+      "task_entry": 100764672,
+      "task_saved_sp": 101464928,
+      "task_frame": {
+        "pr": 100823872,
+        "r14": 101151064,
+        "r13": 100685364,
+        "r12": 64,
+        "r11": 101151064,
+        "r10": 24576,
+        "r9": 100685364,
+        "r8": 100808316
+      },
+      "stack_words_84_bytes": [
+        100823872,
+        101151064,
+        100685364,
+        64,
+        101151064,
+        24576,
+        100685364,
+        100808316,
+        101151084,
+        100775366,
+        101154664,
+        100808416,
+        1,
+        3,
+        101151064,
+        0,
+        100773420,
+        61440,
+        3,
+        0,
+        101151064
+      ],
+      "live_spans_match_original": true
+    }
+  },
+  "source_review": {
+    "control_binding": "14f18, gated by B79448==1, forms actor=76f48+0xb0*index; clears flags bits0..2 and ORs B7657f|4. Human control uses mask0x0004 and the input port uses mask0x0003. Captured flags8004 therefore select human port0.",
+    "direction": "2367c returns signed table65684[held>>12]+camera77f64. Held8000 selects4000 with camera0; 1ae74/7c and 1b2f0/f8 store this result at actor+94. The captured D actor has target and facing4000.",
+    "action_input": "Human caller1ae28 invokes1b272. Its possession check must pass before1b39c; the tail at1b2a8 preserves callerPR. Within1b39c, only1b532 returns1, and that requires previous_pressed[port]&0400 at1b520..530. Combination branches return4..7 or rejoin the mask test; helper results are tested and not returned directly.",
+    "action_dispatch": "1b572 receives selectorR6=1, saves it inR12, and calls27268 at1b5c2. Its exact return1b5c6 is retained in the captured leaf frame. The next saved caller1ae2c and preserved actor/index/port identify the human path rather than a coincidentally similar animation.",
+    "stack_derivation": "5634 saves32 bytes.27268 saves24 bytes and4 local, placing its callerPR at savedSP+36, callerR12/R13/R14 at+48/+52/+56. The dispatcher's localword is+60 and callerPR+64; its saved actor index/port/actor are+72/+76/+80."
+  },
+  "independent_review": "The hardware agent's action-frame offsets and human-input attribution agree with an independent decode of the original source. No concrete ABI/frame blocker found.",
+  "limits": [
+    "The bit-mask and control-chain proof does not classify the A action as a shot or pass.",
+    "Neutral and D final states differ by two native frames; coordinate differences alone are not an equal-frame movement experiment.",
+    "Fields+38/+3c are reported as raw movement fields; their axis/units have not been established here.",
+    "This check reuses captured states; no emulator run, controller injection, image mutation or RAM modification occurs.",
+    "A whole completed match, all button combinations and physical Saturn hardware remain outside this review."
+  ],
+  "verifier_sha256": "2057f905734b82c18cd95bd8f2a91af7d2346e277600a276ac29b65cf4d8dd3e"
+}

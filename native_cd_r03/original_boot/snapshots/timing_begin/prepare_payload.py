@@ -1,0 +1,439 @@
+#!/usr/bin/env python3
+"""Hash-gated program/asset preparation for the resident original-entry bridge."""
+from pathlib import Path
+import argparse
+import collections
+import hashlib
+import json
+import re
+import struct
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+EPR_SHA256 = "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+START, END = 0x4000, 0xFC000
+TRAP_SLOT_OFFSETS = [0x10, 0x28, 0x30, 0x34, 0x3c, 0x40, 0x44, 0x60, 0x64, 0x68, 0x6c, 0x74, 0x88]
+FUNCTIONS = [
+    (0x9614, "_twc_fs_init", "2fe6ee002fd62fc62fb6ec0e"),
+    (0x96BC, "_twc_fs_read", "2fe6e301d2222fd62fc6ec00"),
+    (0x9764, "_twc_fs_read_protected", "2fe6e301d23a2fd62fc6ec00"),
+]
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def fnv(data):
+    value = 2166136261
+    for byte in data:
+        value = ((value ^ byte) * 16777619) & 0xFFFFFFFF
+    return value
+
+
+def elf_symbols(path):
+    data = path.read_bytes()
+    if data[:7] != b"\x7fELF\x01\x02\x01":
+        raise ValueError("Expected big-endian ELF32")
+    header = struct.unpack_from(">HHIIIIIHHHHHH", data, 16)
+    offset, stride, count = header[5], header[10], header[11]
+    sections = [struct.unpack_from(">10I", data, offset + i * stride) for i in range(count)]
+    result = {}
+    for section in sections:
+        if section[1] != 2:
+            continue
+        strings = sections[section[6]]
+        names = data[strings[4]:strings[4] + strings[5]]
+        for at in range(section[4], section[4] + section[5], section[9]):
+            n, value, size, _, _, _ = struct.unpack_from(">IIIBBH", data, at)
+            if n:
+                label = names[n:names.index(0, n)].decode("ascii")
+                result[label] = {"address": value, "bytes": size}
+    return result
+
+
+def trap_target(symbols, slot):
+    """Resolve a named GC stub or an explicitly supported legacy table slot."""
+    name = f"_twc_trap_{0x600 + slot:03x}"
+    if name in symbols:
+        if symbols[name]["bytes"] != 8:
+            raise ValueError("Named trap stub is not exactly eight bytes")
+        return symbols[name]["address"], name, 0
+    if "_twc_service_stubs" not in symbols or slot not in TRAP_SLOT_OFFSETS:
+        raise ValueError("Requested trap slot is not retained in this kernel")
+    offset = TRAP_SLOT_OFFSETS.index(slot) * 8
+    address = symbols["_twc_service_stubs"]["address"] + offset
+    if address + 8 > symbols["_twc_service_stubs_end"]["address"]:
+        raise ValueError("Requested trap slot exceeds the legacy table")
+    return address, "_twc_service_stubs", offset
+
+
+def trap_inventory(symbols, kernel):
+    """Verify slot identity, saved R0, delay slot and exact linked BRA target."""
+    if "_twc_trap_630" in symbols:
+        layout = "named_gc"
+        retained = sorted(int(name.rsplit("_", 1)[1], 16) - 0x600
+                          for name in symbols if name.startswith("_twc_trap_"))
+        if not {0x30, 0x88} <= set(retained) <= set(TRAP_SLOT_OFFSETS):
+            raise ValueError("Unexpected named trap inventory")
+        reporter = symbols["_twc_service_trap"]["address"]
+    else:
+        layout = "legacy_indexed_13"
+        retained = TRAP_SLOT_OFFSETS
+        reporter = symbols["_twc_service_stubs_end"]["address"]
+        if reporter - symbols["_twc_service_stubs"]["address"] != 8 * len(retained):
+            raise ValueError("Unexpected legacy trap table size")
+    records = []
+    for slot in retained:
+        address, name, offset = trap_target(symbols, slot)
+        at = address - 0x06000d00
+        if address & 3 or at < 0 or at + 8 > len(kernel):
+            raise ValueError("Trap address is misaligned or outside the kernel image")
+        push, index, branch, delay = struct.unpack_from(">4H", kernel, at)
+        displacement = branch & 0xfff
+        if displacement & 0x800:
+            displacement -= 0x1000
+        target = address + 8 + displacement * 2
+        if (push != 0x2f06 or index != 0xe000 | (slot >> 2)
+                or branch >> 12 != 0xa or delay != 9 or target != reporter):
+            raise ValueError("Trap stub register/slot/branch contract failed")
+        records.append(dict(slot_offset=slot, original_slot=0x06000600 + slot,
+                            symbol=name, symbol_offset=offset, address=address,
+                            bytes=8, branch_target=target,
+                            encoded_hex=kernel[at:at + 8].hex()))
+    return layout, records
+
+
+def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_trace=False,
+            start_edge_latch=False):
+    if len(epr) != 1048576 or sha(epr) != EPR_SHA256:
+        raise ValueError("Refusing an unverified or variant program chip")
+    refs = collections.defaultdict(list)
+    for at in range(START, END, 2):
+        opcode = struct.unpack_from(">H", epr, at)[0]
+        if opcode >> 12 != 13:  # MOV.L @(disp,PC),Rn
+            continue
+        literal = ((at + 4) & ~3) + (opcode & 255) * 4
+        if not START <= literal <= END - 4:
+            continue
+        value = struct.unpack_from(">I", epr, literal)[0]
+        physical = value & 0x1FFFFFFF
+        if 0x06000610 <= physical <= 0x060006FF or physical in (0x06000728, 0x06000798):
+            refs[(literal, value)].append({"raw_instruction_offset": at,
+                "runtime_pc": at + 0x06000000, "opcode": f"{opcode:04x}",
+                "destination_register": (opcode >> 8) & 15,
+                "literal_runtime_address": literal + 0x06000000,
+                "instruction": "MOV.L @(disp,PC),Rn"})
+    # These counts include the upper cloned code in the full initialized copy;
+    # the original startup subsequently clears that upper RAM as its own BSS.
+    if len(refs) != 50 or sum(map(len, refs.values())) != 67:
+        raise ValueError("Unexpected service/data literal reference inventory")
+    peer = json.loads((ROOT / "native_cd_r03/asset_tools/stv_services/patch_manifest.json").read_text())
+    for patch in peer["patches"]:
+        key = (int(patch["epr_offset"], 16), int(patch["expected_be32"], 16))
+        if key not in refs:
+            raise ValueError("Missing independently audited instruction-referenced patch")
+        observed = {x["raw_instruction_offset"] for x in refs[key]}
+        if not {int(x, 16) for x in patch["referencing_instruction_offsets"]} <= observed:
+            raise ValueError("Instruction cross-reference differs from independent audit")
+    result = bytearray(epr[START:END])
+    patches = []
+    for (at, value), xrefs in sorted(refs.items()):
+        replacement = value + 0x3700
+        struct.pack_into(">I", result, at - START, replacement)
+        patches.append({"kind": "instruction_referenced_pointer_literal", "raw_offset": at,
+                        "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                        "original_be32": value, "replacement_be32": replacement,
+                        "uncached_alias": bool(value & 0x20000000), "xrefs": xrefs})
+    for at, symbol, signature in FUNCTIONS:
+        before = epr[at:at + 12]
+        if before.hex() != signature:
+            raise ValueError(f"Original function signature mismatch at {at:x}")
+        target = symbols[symbol]["address"]
+        if not 0x06000D00 <= target < 0x06003D00:
+            raise ValueError("Filesystem bridge target outside resident kernel")
+        # Tail jump preserves the original caller's PR and R4/R5/R6 parameters.
+        after = bytes.fromhex("d001402b00090009") + struct.pack(">I", target)
+        result[at - START:at - START + 12] = after
+        patches.append({"kind": "filesystem_entry_tail_jump", "raw_offset": at,
+                        "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                        "original_hex": before.hex(), "replacement_hex": after.hex(),
+                        "target_symbol": symbol, "target_address": target,
+                        "abi": "R4 name/R5 destination/R6 ignored for readers; PR preserved"})
+    if game_adapters:
+        contract = json.loads((HERE / "adapters/adapter_contract.json").read_text())
+        if not contract["passed"] or contract["source_epr_sha256"] != sha(epr):
+            raise ValueError("Game adapter source contract is not verified for this EPR")
+        table_symbols = {"ACCT_TBL": "_twc_load_acct_table", "CAPA_TBL": "_twc_load_capa_table"}
+        for table in contract["tables"]:
+            at = table["entry"]
+            symbol = table_symbols[table["name"]]
+            target = symbols[symbol]["address"]
+            before = epr[at:at + 12]
+            if before.hex() != table["original_first12"] or not 0x06000D00 <= target < 0x06003D00:
+                raise ValueError("Table adapter signature or resident target mismatch")
+            after = bytes.fromhex("d001402b00090009") + struct.pack(">I", target)
+            result[at - START:at - START + 12] = after
+            patches.append({"kind": "game_table_entry_tail_jump", "raw_offset": at,
+                            "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                            "original_hex": before.hex(), "replacement_hex": after.hex(),
+                            "target_symbol": symbol, "target_address": target,
+                            "table": table["name"], "abi": "No arguments; original caller PR preserved"})
+        sound = contract["sound"]
+        at = sound["literal_offset"]
+        before = struct.unpack_from(">I", epr, at)[0]
+        target = symbols[sound["target_symbol"]]["address"]
+        if before != sound["expected_literal"] or not 0x06000D00 <= target < 0x06003D00:
+            raise ValueError("Sound bridge literal or resident target mismatch")
+        struct.pack_into(">I", result, at - START, target)
+        patches.append({"kind": "platform_port_bridge_literal", "raw_offset": at,
+                        "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                        "original_be32": before, "replacement_be32": target,
+                        "target_symbol": sound["target_symbol"]})
+        for edit in sound["opcode_patches"]:
+            at = edit["offset"]
+            before, after = bytes.fromhex(edit["expected"]), bytes.fromhex(edit["replacement"])
+            if epr[at:at + 2] != before or epr[at + 2:at + 4] != bytes.fromhex("2200"):
+                raise ValueError("Sound store or retained shadow delay-slot mismatch")
+            result[at - START:at - START + 2] = after
+            patches.append({"kind": "sound_store_to_preserving_jsr", "raw_offset": at,
+                            "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                            "original_hex": before.hex(), "replacement_hex": after.hex(),
+                            "retained_delay_slot_hex": "2200", "call_register": "R1"})
+        for table in contract["tables"]:
+            at, count = table["raw_offset"], table["bytes"]
+            if result[at - START:at - START + count] != epr[at:at + count]:
+                raise ValueError("Patched PROGRAM.BIN must retain original table spans exactly")
+            if sha(epr[at:at + count]) != table["sha256"]:
+                raise ValueError("Original table SHA256 differs from adapter contract")
+    if native_input:
+        at, instruction = 0x629ac, 0x62922
+        before = struct.unpack_from(">I", epr, at)[0]
+        opcode = struct.unpack_from(">H", epr, instruction)[0]
+        shadow = symbols["_twc_jamma_mmio_shadow"]
+        target = shadow["address"]
+        if before != 0x20400001 or opcode != 0xd822 or ((instruction + 4) & ~3) + (opcode & 255) * 4 != at:
+            raise ValueError("Original INTBACK packer pointer/XREF mismatch")
+        if shadow["bytes"] != 12 or not 0x06000d00 <= target <= 0x06003cf4:
+            raise ValueError("JAMMA shadow must be12 bytes entirely inside the resident kernel")
+        struct.pack_into(">I", result, at - START, target)
+        if result[instruction - START:instruction - START + 2] != epr[instruction:instruction + 2]:
+            raise ValueError("Original INTBACK packer instruction was modified")
+        patches.append({"kind": "native_jamma_shadow_literal", "raw_offset": at,
+                        "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                        "original_be32": before, "replacement_be32": target,
+                        "target_symbol": "_twc_jamma_mmio_shadow", "target_bytes": 12,
+                        "xrefs": [{"raw_instruction_offset": instruction, "runtime_pc": instruction + 0x06000000,
+                                   "opcode": "d822", "destination_register": 8,
+                                   "literal_runtime_address": at + 0x06000000,
+                                   "instruction": "MOV.L @(disp,PC),R8"}]})
+    if rtc_guard_trace:
+        at, instruction = 0x36ca8, 0x36b80
+        before = struct.unpack_from(">I", epr, at)[0]
+        if before != 0x0605a4f0 or epr[instruction:instruction + 2] != bytes.fromhex("d949"):
+            raise ValueError("RTC guard submitter literal/XREF differs from audited source")
+        if epr[0x36bca:0x36bd4].hex() != "d53a490b6453afdb0009":
+            raise ValueError("RTC rejected path no longer matches the audited submission sequence")
+        all_xrefs = []
+        for pc in range(START, END, 2):
+            opcode = struct.unpack_from(">H", epr, pc)[0]
+            if opcode >> 12 == 13 and ((pc + 4) & ~3) + (opcode & 255) * 4 == at:
+                all_xrefs.append(pc)
+        if all_xrefs != [instruction]:
+            raise ValueError("RTC submitter cell must have exactly the independently audited MOV.L XREF")
+        target, target_symbol, target_offset = trap_target(symbols, 0x30)
+        struct.pack_into(">I", result, at - START, target)
+        patches.append({"kind": "rtc_rejection_diagnostic_literal", "raw_offset": at,
+                        "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                        "original_be32": before, "replacement_be32": target,
+                        "target_symbol": target_symbol, "target_symbol_offset": target_offset,
+                        "diagnostic_alias": "630 identifies this trace trap; it is not an original BIOS630 invocation",
+                        "expected_trap_call_pc": 0x06036bcc, "expected_trap_return_pc": 0x06036bd0,
+                        "preserved_old_seconds_register": "R13", "current_rtc_seconds_address": 0x0605e162,
+                        "unchanged_rejection_instructions_hex": "d53a490b6453afdb0009",
+                        "xrefs": [{"raw_instruction_offset": instruction, "runtime_pc": instruction + 0x06000000,
+                                   "opcode": "d949", "destination_register": 9,
+                                   "literal_runtime_address": at + 0x06000000,
+                                   "instruction": "MOV.L @(disp,PC),R9"}]})
+    if start_edge_latch:
+        if not native_input:
+            raise ValueError("START edge retention requires the native input publisher")
+        at = 0x44e6
+        expected = bytes.fromhex("6bf66cf66df6000b6ef6")
+        if epr[at:at + len(expected)] != expected:
+            raise ValueError("Original input snapshot epilogue differs from the audited source")
+        if epr[0x418e:0x4192].hex() != "b1290009" or epr[0x41c8:0x41cc].hex() != "b10c0009":
+            raise ValueError("Original input snapshot caller contracts differ")
+        target = symbols["_twc_start_edges_tail"]["address"]
+        if target & 1 or symbols["_twc_start_edges_tail"]["bytes"] != 12:
+            raise ValueError("START consumer tail has an invalid SH2 entry")
+        replacement = bytes.fromhex("d001402b0009") + struct.pack(">I", target)
+        result[at - START:at - START + len(expected)] = replacement
+        patches.append({"kind": "start_edge_snapshot_tail", "raw_offset": at,
+                        "payload_offset": at - START, "runtime_address": at + 0x06000000,
+                        "original_hex": expected.hex(), "replacement_hex": replacement.hex(),
+                        "target_symbol": "_twc_start_edges_tail", "target_address": target,
+                        "literal_runtime_address": 0x060044ec,
+                        "snapshot_entry": 0x060043e4,
+                        "snapshot_callers": [0x0600418e, 0x060041c8],
+                        "replayed_original_pops": [11, 12, 13, 14],
+                        "preserved_next_function_entry": 0x060044f0,
+                        "pending_report_offset": 68, "pending_valid_mask": 0x30,
+                        "game_start_mask": 0x08000800,
+                        "delivery_policy": "replace only START bits from retained native presses; acknowledge atomically"})
+    covered = set()
+    for patch in patches:
+        count = len(bytes.fromhex(patch["replacement_hex"])) if "replacement_hex" in patch else 4
+        patch["bytes"] = count
+        for i in range(patch["payload_offset"], patch["payload_offset"] + count):
+            if i in covered:
+                raise ValueError("Patches overlap")
+            covered.add(i)
+    unexpected = [i for i, (a, b) in enumerate(zip(epr[START:END], result)) if a != b and i not in covered]
+    if unexpected:
+        raise ValueError("Unexpected mutation outside documented patch extents")
+    return bytes(result), patches
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--epr", type=Path, default=ROOT / "intake_r02/recovered/epr20819.24")
+    ap.add_argument("--game-adapters", action="store_true")
+    ap.add_argument("--native-input", action="store_true")
+    ap.add_argument("--rtc-guard-trace", action="store_true")
+    ap.add_argument("--rtc-io-rebase", action="store_true")
+    ap.add_argument("--compact-diagnostics", action="store_true")
+    ap.add_argument("--start-edge-latch", action="store_true")
+    ap.add_argument("--timing-begin", action="store_true")
+    args = ap.parse_args()
+    epr = args.epr.read_bytes()
+    symbols = elf_symbols(HERE / "build/kernel.elf")
+    expected_report_bytes = 208 if args.compact_diagnostics else 328
+    if symbols["_twc_kernel_report"]["bytes"] != expected_report_bytes:
+        raise ValueError("Requested diagnostic profile does not match the linked kernel report")
+    if ("_twc_stv_call_counts" in symbols) == args.compact_diagnostics:
+        raise ValueError("Requested diagnostic profile does not match the linked leaf-call counters")
+    if ("_twc_rtc_guard_begin" in symbols) != args.rtc_io_rebase:
+        raise ValueError("RTC I/O rebase flag does not match the linked kernel helper")
+    if ("_twc_start_edges_latch" in symbols) != args.start_edge_latch:
+        raise ValueError("START edge flag does not match the linked kernel producer")
+    if ("_twc_timing_begin" in symbols) != args.timing_begin:
+        raise ValueError("Timing-begin flag does not match the linked service")
+    if args.timing_begin:
+        if not args.native_input or "_twc_native_backup_state" not in symbols:
+            raise ValueError("Timing-begin requires native input and backup state")
+        if symbols["_twc_timing_clock"]["address"] != symbols["_twc_native_frame_state"]["address"] + 36:
+            raise ValueError("Timing-begin clock alias differs from the canonical counter")
+        if symbols["_twc_timing_backup_error"]["address"] != symbols["_twc_native_backup_state"]["address"] + 548:
+            raise ValueError("Timing-begin error alias differs from the backup state")
+        if "_twc_trap_688" not in symbols:
+            raise ValueError("Timing-begin must retain its unsupported-command trap")
+    if args.start_edge_latch and not (args.native_input and args.compact_diagnostics):
+        raise ValueError("START edge retention requires native input and compact diagnostics")
+    program, patches = prepare(epr, symbols, args.game_adapters, args.native_input,
+                               args.rtc_guard_trace, args.start_edge_latch)
+    kernel = (HERE / "build/kernel.bin").read_bytes()
+    transfer = (HERE / "build/transition.bin").read_bytes()
+    trap_layout, trap_stubs = trap_inventory(symbols, kernel)
+    if args.start_edge_latch:
+        if symbols["_twc_pending_start_edges"]["address"] != symbols["_twc_kernel_report"]["address"] + 68:
+            raise ValueError("Pending START word is outside its declared report field")
+        tail = symbols["_twc_start_edges_tail"]["address"]
+        at = tail - 0x06000d00
+        words = struct.unpack_from(">6H", kernel, at)
+        displacement = words[4] & 0xfff
+        if displacement & 0x800:
+            displacement -= 0x1000
+        if (words[:4] != (0x6bf6, 0x6cf6, 0x6df6, 0x6ef6)
+                or words[4] >> 12 != 0xa or words[5] != 9
+                or tail + 12 + 2 * displacement != symbols["_twc_start_edges_consume"]["address"]):
+            raise ValueError("START tail does not replay the original pops and reach its consumer")
+    if symbols["_kernel_end"]["address"] > 0x06003D00 or len(kernel) > 0x3000:
+        raise ValueError("Resident kernel exceeds reservation")
+    if len(transfer) > 4096:
+        raise ValueError("Transition exceeds last low-RAM page")
+    cd = HERE / "cd"
+    cd.mkdir(exist_ok=True)
+    files = []
+    catalog_root = ROOT / "native_cd_r03/assets/filesystem"
+    catalog = json.loads((catalog_root / "catalog_manifest.json").read_text())
+    decoded_root = ROOT / "native_cd_r03/assets"
+    decoded = {r["name"]: r for r in json.loads((decoded_root / "export_manifest.json").read_text())["resources"]}
+    if len(catalog["files"]) != 234:
+        raise ValueError("Unexpected catalog entry count")
+    for item in catalog["files"]:
+        name = item["name"]
+        if not re.fullmatch(r"[A-Z0-9_]{1,8}\.[A-Z0-9_]{1,3}", name):
+            raise ValueError(f"Not an ISO8.3 name: {name}")
+        raw = (catalog_root / name).read_bytes()
+        if len(raw) != item["bytes"] or sha(raw) != item["sha256"]:
+            raise ValueError(f"Catalog export mismatch: {name}")
+        data, treatment = raw, "unchanged_bounded_catalog_span"
+        if name in decoded:
+            data = (decoded_root / name).read_bytes()
+            if len(data) != decoded[name]["bytes"] or sha(data) != decoded[name]["sha256"]:
+                raise ValueError(f"Decoded replacement mismatch: {name}")
+            treatment = "verified_protection_decoded_original_resource"
+        (cd / name).write_bytes(data)
+        files.append({"name": name, "bytes": len(data), "sha256": sha(data), "treatment": treatment,
+                      "original_catalog_sha256": item["sha256"]})
+    if sum(f["treatment"].startswith("verified_") for f in files) != 3:
+        raise ValueError("Expected exactly three decoded replacements")
+    for name, data in [("PROGRAM.BIN", program), ("KERNEL.BIN", kernel), ("TRANSFER.BIN", transfer)]:
+        if any(x["name"] == name for x in files):
+            raise ValueError("Payload collides with original resource name")
+        (cd / name).write_bytes(data)
+    for name in ["ABS.TXT", "BIB.TXT", "CPY.TXT"]:
+        (cd / name).write_text("TWC98 R03 resident original-entry experiment. Controlled service traps; not a completed game port.\n")
+    if len(files) + 7 > 256:
+        raise ValueError("Jo root entry capacity exceeded")
+    header = ["/* Generated: exact payload identities and disjoint runtime layout. */"]
+    for label, data in [("PROGRAM", program), ("KERNEL", kernel), ("TRANSITION", transfer)]:
+        header += [f"#define TWC_{label}_BYTES {len(data)}u", f"#define TWC_{label}_FNV 0x{fnv(data):08x}u"]
+    header += [f"#define TWC_KERNEL_END 0x{symbols['_kernel_end']['address']:08x}u", ""]
+    (HERE / "payload_generated.h").write_text("\n".join(header))
+    report = {"schema": 1, "source_epr_sha256": sha(epr), "full_initialized_raw_span": [START, END],
+        "copied_bytes": len(program), "program_sha256": sha(program), "program_fnv1a32": f"{fnv(program):08x}",
+        "kernel_sha256": sha(kernel), "kernel_image_bytes": len(kernel), "kernel_symbols": symbols,
+        "transition_sha256": sha(transfer), "transition_bytes": len(transfer), "patches": patches,
+        "unique_literal_patches": 50, "mov_l_xrefs": 67, "function_entry_patches": 3 + (2 if args.game_adapters else 0),
+        "game_adapters_enabled": args.game_adapters,
+        "native_input_enabled": args.native_input,
+        "native_input_extra_patches": 1 if args.native_input else 0,
+        "rtc_guard_trace_enabled": args.rtc_guard_trace,
+        "rtc_guard_trace_extra_patches": 1 if args.rtc_guard_trace else 0,
+        "rtc_io_rebase_enabled": args.rtc_io_rebase,
+        "start_edge_latch_enabled": args.start_edge_latch,
+        "timing_begin_enabled": args.timing_begin,
+        "timing_begin_supported_commands": [0x00, 0x10, 0x11] if args.timing_begin else [],
+        "timing_begin_slot_address": 0x06003d88 if args.timing_begin else None,
+        "timing_begin_clock_alias": "_twc_timing_clock" if args.timing_begin else None,
+        "timing_begin_backup_error_alias": "_twc_timing_backup_error" if args.timing_begin else None,
+        "start_edge_extra_patches": 1 if args.start_edge_latch else 0,
+        "pending_start_report_offset": 68 if args.start_edge_latch else None,
+        "compact_diagnostics": args.compact_diagnostics,
+        "leaf_call_counters_enabled": not args.compact_diagnostics,
+        "report_version": 4 if args.start_edge_latch else (3 if args.compact_diagnostics else 2),
+        "report_bytes": expected_report_bytes,
+        "file_log_records": 1 if args.compact_diagnostics else 4,
+        "game_adapter_extra_patches": 5 if args.game_adapters else 0,
+        "explicit_trap_slot_offsets": TRAP_SLOT_OFFSETS,
+        "trap_stub_layout": trap_layout,
+        "retained_trap_slot_offsets": [stub["slot_offset"] for stub in trap_stubs],
+        "trap_stubs": trap_stubs,
+        "common_retail_slots_left_unchanged": [0x06000248, 0x06000250, 0x06000280, 0x06000300, 0x06000320, 0x06000344],
+        "literal_scan_scope": "Only actual MOV.L PC-relative instruction encodings with exact literal XREF addresses are patched; no blanket address-value replacement. The full copy includes later-cleared upper cloned code. Non-PC-relative address construction is outside this patch inventory.",
+        "resources": files, "resource_count": len(files), "expected_iso_file_count": len(files) + 7,
+        "memory": {"retained_retail_kernel": [0x06000000, 0x06000B00], "resident_kernel": [0x06000D00, symbols['_kernel_end']['address']],
+                   "private_stv_window": [0x06003D00, 0x06004000], "original_program_destination": [0x06004000, 0x060FC000],
+                   "kernel_stage_transient": [0x00280000, 0x00280000 + len(kernel)], "full_program_stage_after_kernel_installed": [0x00200000, 0x002F8000],
+                   "loader_report": [0x002FE000, 0x002FE100], "transition_stack_top": 0x002FEF00, "transition_code": [0x002FF000, 0x002FF000 + len(transfer)]},
+        "preparation_is_not_runtime_execution": True}
+    (HERE / "payload_manifest.json").write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps({"program_bytes": len(program), "kernel_bytes": len(kernel), "kernel_end": hex(symbols['_kernel_end']['address']),
+                      "literal_patches": 50, "entry_patches": report["function_entry_patches"],
+                      "game_adapter_patches": report["game_adapter_extra_patches"], "resources": len(files)}))
+
+
+if __name__ == "__main__":
+    main()

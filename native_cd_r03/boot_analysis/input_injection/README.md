@@ -219,7 +219,7 @@ The captured layers are:
 | Native direct sampler | Raw P1 remains `ffff`; no successful sample in171 additional frames. |
 | Logical ports / JAMMA shadow | All logical ports0; shadow bytes all`ff`. |
 | Original SGL digital records | ID02; current/pressed/released words remain`ffff`. |
-| Original game snapshot | Held, pressed, released and repeat words remain0. |
+| Original game snapshot | Held, pressed, previous pressed and repeat words remain0. |
 
 SMPC is captured executing command10 with SF1 and subphase29. The exact official
 Mednafen1.32.1 source maps that subphase to waiting for VBlank to end, after the
@@ -234,6 +234,14 @@ explicitly incomplete captures. `runtime_run14_input_path.json` compares each
 right capture with its verified common source state and confirms all four
 resident code blocks match. It is a diagnostic report, not a successful-input
 receipt, and performs no emulator operation or memory write.
+
+Field-label correction: the schema1 diagnostic reports called game word
+`06077f70` "released". Original instructions `06004418..0600442a` instead
+copy the previous pressed word there. Schema2 uses `previous_pressed`.
+Historical raw values and sampling conclusions are unchanged. SGL record+6
+and the private input record+6 are separate, correctly identified release
+fields. A game snapshot can remain stale during a synchronous CD read even
+after the peripheral, native sampler and SGL records have returned neutral.
 
 ### Continuous execution comparison: run15
 
@@ -252,6 +260,164 @@ This establishes that resuming an autosave is not required to reproduce the
 unresponsive menu and native sampling starvation. It does not establish that a
 proposed call-order change is safe or effective; no such patch was applied in
 this evidence set.
+
+## Independent review of the proposed VBlank order
+
+The isolated proposal changes the 60-byte span `0605e748..0605e784` so that
+the existing native610 service runs before the optional SGL command work.
+The SGL callback remains after that work; the alternate branch still skips
+SGL, while calling native610 and the callback exactly once. The original
+save/restore frame and SMPC busy guard are unchanged.
+
+`review_vblank_order.py` reads the proposal bytes but imports none of its
+constructor or checking code. Its bounded SH2 interpreter executes those
+opcodes and the original outer save/restore frame. Adversarial call stubs
+change R0–R7, arithmetic flags and MAC state while preserving the audited
+callee-save and IRQ-mask contract. All512 cases pass across both conditional
+paths, both returned T values, signed condition bytes, immediate/repeated FRT
+reads and wrap cases. Three deliberately unsafe mutations are rejected.
+
+The result in `vblank_order_independent_review.json` finds no live incoming
+R0–R7/T dependency at the moved call point. The next MOV.B/TST reestablishes
+the branch condition; the FRT loop initializes its working registers; each
+call reloads its own target. The unchanged outer frame restores R0–R7, PR,
+GBR, MACH, MACL and full SR. Existing native C helpers preserve R8–R14/SP/GBR
+and the IRQ lock restores the incoming interrupt mask.
+
+Candidate SHA256:
+`bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a`.
+The proof is static and assumes the audited no-argument native/SGL services
+and current RTS/NOP callback. It does not emulate their hardware transactions,
+IRQ nesting or arbitrary future callback side effects, and makes no claim of
+equal cycle timing or restored sampling. Reproduce it against the frozen
+pre-change build using `--boot`; a build already containing the proposal is
+intentionally rejected as a different baseline.
+
+`verify_vblank_build.py` performs a separate check of the resulting image. It
+reads the actual Mode1/2352 BIN sectors, parses the ISO root extents, and checks
+the extracted PROGRAM and KERNEL against the manifest, prepared files and
+verified original EPR. It also checks the exact reviewed block, its complete
+manifest entry, unchanged literal cells and outer save/restore instructions,
+and the fixed resident boundary. The new disc
+`145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49`
+passes all10 static checks in `vblank_build_verification.json`. That report
+does not claim runtime controller recovery. Use `--run-dir` to additionally
+verify the capture receipt, executed disc, actual RAM block and live kernel.
+
+### Observed recovery and right navigation: run16
+
+Actual fresh run16 verifies the reviewed block in live RAM and records
+**9,631 successful samples in 9,631 native frames, with zero busy results**.
+The previous fresh run14 recorded3,681 samples and5,946 busy results over9,627
+frames. Both use the same completed coin/START schedule. Reconstruction from
+the frozen previous manifest finds56 changed program bytes, all inside the
+reviewed60-byte span; the resident kernel is identical.
+
+`runtime_run16_sampling_comparison.json` passes ten observation checks.
+The live block/disc verifier passes14 checks, the START transaction passes18
+integrity plus seven expectation checks, and timing begins pass15 integrity
+plus two expectation checks. The actual run16 MCA SHA256 is
+`1da6b6d0af33ed808f820b5f6b68677cd2dbbee599df13d89ca6dbdfce5d2dbf`.
+
+The subsequent real right test is independently verified in
+`runtime_run16_right_verification.json`:12 checks pass. Its receipt links
+directly to the visible-menu baseline; the D-only press/release completes;
+the original team word changes0→1 and the cursor changes column1→2 on row0.
+All117 added frames have successful samples, with unchanged credit/start
+bookkeeping. Physical, native and SGL input return neutral after release.
+The main game held snapshot remains stale while the resulting resource load
+blocks the scheduler; this is recorded rather than mistaken for a held key.
+
+`runtime_run16_a_loading_analysis.json` separates the next A-only trial from
+successful confirmation. Its five observation checks show process1 loading
+`TEXTM1.DAT` and then `TEXHM17.DAT`, while the original selector remains
+suspended at `06051bb8` and the main input snapshot is unchanged. Native
+sampling remains healthy. A press during this synchronous load is not proof
+of selector consumption; confirmation must be checked after loading and
+before the original selection timeout can explain the transition.
+
+### Observed team confirmation before timeout: run17
+
+`verify_team_confirm.py` checks the actual `run17_menu_ready` →
+`run17_a_early` continuation. All16 checks pass in
+`runtime_run17_team_confirmation.json`. The only injected input was A
+(scancode89, down1000ms/up1300ms). The original selector's saved return
+advanced from `06051bb8` to its first postconfirmation wait at `06051c14`;
+its result register R11 changed from−1 to0. The original countdown remained
+positive, changing9→8, and the selected team stayed1.
+
+The timer's source tests the old subcounter against60, so a decrement takes
+62 calls from zero. The captured subcounter24→25 with one countdown decrement
+accounts for63 selector calls. The subsequent original60-frame wait has four
+frames left, accounting for another56 frames. Their sum119 equals the actual
+native-frame advance. Timeout would have required at least534 timer calls
+from the captured baseline. This distinguishes the accepted A from timeout.
+
+The saved MCA SHA256 is
+`28d4de00fd76073307d38b3f8b472fa08622ec1f6118c078c1c6ee540d4594b2`.
+The verifier also compares the live timer, confirmation and exit instructions
+with the hash-verified original EPR and verifies source-state linkage,
+unchanged disc/kernel, normal samples and complete button release.
+
+As a real negative case, `run17` → `run17_confirm_a` reaches countdown0.
+`runtime_run17_timeout_negative.json` deliberately fails four acceptance
+gates; that earlier capture remains ambiguous about A versus timeout.
+No capture receipt or historical result was relabeled as successful.
+
+```sh
+python3 native_cd_r03/boot_analysis/input_injection/verify_team_confirm.py \
+  native_cd_r03/original_boot/evidence/run17_menu_ready \
+  native_cd_r03/original_boot/evidence/run17_a_early \
+  --output native_cd_r03/boot_analysis/input_injection/runtime_run17_team_confirmation.json
+```
+
+### Observed original match controls: run21
+
+The `run21_neutral`, `run21_right` and `run21_action_a` captures are separate
+verified continuations of the same actual `run20_video` state, SHA256
+`2f2939b19b928739bce59ec2f416496d159f28c16409090b138ccdcfd265c33f`.
+They use the unchanged `145c51c5…07d49` disc. These tests use ordinary SDL
+controller events and the original human-player routines; no game-memory
+edits are used to force movement or actions.
+
+`compare_match_direction.py` passes19 checks in
+`runtime_run21_match_direction.json`. The original P1 binding identifies
+actor2 at `060770a8`, with human flag0004 and input port0. The D branch stores
+requested heading4000, exactly the original direction table's result for
+right8000 with camera rotation0. Its current heading also reaches4000.
+The neutral branch keeps requested headingc186. The formerly controlled
+actor3 also changes its requested headinga1f6→4000 only in the D branch.
+The captured human coroutine changes from idle return `0601b09c` to the
+moving/decelerating return `0601b148`.
+
+The neutral branch advances100 native frames and the D branch102; every
+added frame has a successful native sample. Final raw coordinate components
+for actor2 differ by450868,0,0. That difference is reported with the unequal
+frame counts and is not presented as a matched-frame measure of motion
+caused by D. The source-derived heading and original human-state transition,
+not screenshot differences alone, establish the direction response.
+
+`verify_match_action_a.py` passes16 checks in
+`runtime_run21_action_a_verification.json`. The A branch advances83 frames
+with83 successful samples and no busy result. The original actor3 coroutine
+is suspended at `06027340`. Unwinding the actual stack using the original
+function prologues finds caller return `0601b5c6`, saved action selector1,
+actor index3, actor pointer `06077158`, and the earlier human caller return
+`0601ae2c` with input port0. Selector1 comes from the original A0400 action
+decode and dispatches to `06027268`.
+
+The ball's state and vertical field also change, but they are supporting
+observations rather than the acceptance test. The action is called
+**original action A** here; no shot/pass label is inferred from appearance.
+The actual A-state SHA256 is
+`9b651e57bfc95be90fc145028f680ad6fb0074067c4ac24ba3611fd892295c52`.
+
+Both verifiers accept explicit capture directories, including captures
+outside the project tree. They check the source spans against live RAM,
+actual state and receipt hashes, common resume origin, unchanged resident,
+ordinary input completion and released endpoint state. These observations
+verify match control in this supplied emulator configuration; a completed
+match and physical Saturn execution are separate validation steps.
 
 ## Primary-source provenance
 

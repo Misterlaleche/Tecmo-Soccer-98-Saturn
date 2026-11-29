@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "scope": "Actual fresh-run before/after sampling comparison, anchored to verified code and matching physical input schedules",
+  "checks": [
+    {
+      "name": "both captures are fresh with identical completed4-event schedule",
+      "passed": true
+    },
+    {
+      "name": "old source signatures reconstruct the verified original baseline payload",
+      "passed": true
+    },
+    {
+      "name": "new payload differs only within reviewed60-byte source span",
+      "passed": true
+    },
+    {
+      "name": "resident kernel identity is unchanged across the two builds",
+      "passed": true
+    },
+    {
+      "name": "both actual states match their own receipts",
+      "passed": true
+    },
+    {
+      "name": "actualrun16RAM contains reviewed block and actualdisc kernel",
+      "passed": true
+    },
+    {
+      "name": "sample and busy counts account for every native frame in both captures",
+      "passed": true
+    },
+    {
+      "name": "new fresh capture samples on every native frame without any busy result",
+      "passed": true
+    },
+    {
+      "name": "accepted native credit/start transaction remains verified",
+      "passed": true
+    },
+    {
+      "name": "both requiredbegin timestamps andcanonicalclock aliases remain verified",
+      "passed": true
+    }
+  ],
+  "all_observation_checks_passed": true,
+  "before": {
+    "capture": "run14",
+    "state_sha256": "f497dedba854cb17119463e62c9e77b0a667c2b6263cdf6f04dd7f53e4c27875",
+    "disc_sha256": "c18ce57330d462b44870abf3971b67f8c1f112648d5c4869286955b07d982c08",
+    "live_vblank_block_sha256": "9a41bfbffeec0c88ccff09c54600c15eb2f586dc515c60629a005d598bcdf2da",
+    "frame": {
+      "raw_p1": 65535,
+      "raw_p2": 65535,
+      "samples": 3681,
+      "busy": 5946,
+      "connected": 3,
+      "unsupported": 0,
+      "last_sf": 17,
+      "last_sr": 207,
+      "frames": 9627,
+      "clock": 9654,
+      "last_error": 0,
+      "commits": 3
+    },
+    "sample_ratio": 0.3823621065752571,
+    "p1_team": 0
+  },
+  "after": {
+    "capture": "run16",
+    "state_sha256": "1da6b6d0af33ed808f820b5f6b68677cd2dbbee599df13d89ca6dbdfce5d2dbf",
+    "disc_sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49",
+    "live_vblank_block_sha256": "bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a",
+    "frame": {
+      "raw_p1": 65535,
+      "raw_p2": 65535,
+      "samples": 9631,
+      "busy": 0,
+      "connected": 3,
+      "unsupported": 0,
+      "last_sf": 128,
+      "last_sr": 207,
+      "frames": 9631,
+      "clock": 9657,
+      "last_error": 0,
+      "commits": 3
+    },
+    "sample_ratio": 1.0,
+    "p1_team": 0
+  },
+  "program_change": {
+    "old_sha256": "4c837fc0d457f16df183de6e16fd65cbab70d8d5bda6c2acad91481b66f44c7e",
+    "new_sha256": "f02e3e0f48e499c8b11a32a7914c0eeb185f52dffb771e49984492dad48e95a9",
+    "changed_byte_count": 56,
+    "first_changed_raw_offset": 386888,
+    "last_changed_raw_offset": 386943,
+    "allowed_raw_span": [
+      386888,
+      386948
+    ],
+    "resident_sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493",
+    "old_manifest_patch_count": 61,
+    "new_manifest_patch_count": 62
+  },
+  "conclusion": "In the observed180-second fresh run, moving the existing native input service before the SGL command work restored one successful pad sample per native frame, while the busy guard, resident kernel, accepted START and begin timestamps remained intact.",
+  "limits": [
+    "This report does not yet establish right navigation or A confirmation; those need the next real controller captures.",
+    "It does not claim physical Saturn validation or equal instruction timing.",
+    "The old and new states are independent fresh executions with the same schedule, not consecutive checkpoints of one run."
+  ],
+  "evidence_files": [
+    "runtime_run14_order_baseline.json",
+    "runtime_run16_input_path.json",
+    "runtime_run16_vblank_verification.json",
+    "runtime_run16_start_acceptance.json",
+    "../native_backup/timing_begin/runtime_run16_verification.json"
+  ]
+}

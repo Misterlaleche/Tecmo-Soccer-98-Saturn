@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": [
+    {
+      "name": "exact supplied program source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "candidate is the independently reviewed sixty-byte block",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual disc PROGRAM matches prepared payload and manifest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual disc KERNEL matches frozen resident and manifest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual disc contains the exact reviewed VBlank block",
+      "passed": true,
+      "detail": "bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a"
+    },
+    {
+      "name": "manifest declares the complete source-gated block patch",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all source signatures reconstruct the exact on-disc program",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "private610 and SGL literal cells remain unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "outer save and restore instructions remain original",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "resident boundary remains fixed",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "scope": "Independent actual-disc payload extraction and optional read-only RAM comparison; no new execution",
+  "verifier_sha256": "1e95d90efbe51d311d990a22220024cdcd18a4074b68c02d9bf7f7830f14e5fa",
+  "manifest_sha256": "97ca83f2804cb49012807fd5416939c07816d531d204d0d08feed1a92ecf22b3",
+  "proposal_sha256": "c560f498113d6f80d653254a6879a9a3f5c9cd269adb041d0142af718625b780",
+  "executed_image": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.bin",
+  "disc_sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49",
+  "program_sha256": "f02e3e0f48e499c8b11a32a7914c0eeb185f52dffb771e49984492dad48e95a9",
+  "kernel_sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493",
+  "block_sha256": "bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a",
+  "patch_count": 62,
+  "iso_extents": {
+    "KERNEL.BIN": {
+      "lba": 1094,
+      "bytes": 9180
+    },
+    "PROGRAM.BIN": {
+      "lba": 2107,
+      "bytes": 1015808
+    }
+  },
+  "live_capture_checked": false,
+  "live_capture": null,
+  "limits": [
+    "This verifies data-sector framing and payload identities, not the disc's complete EDC/ECC or general ISO conformance.",
+    "A correct block in a disc or RAM does not by itself prove useful controller sampling; inspect native sample/busy/frame counters and actual game response separately."
+  ]
+}

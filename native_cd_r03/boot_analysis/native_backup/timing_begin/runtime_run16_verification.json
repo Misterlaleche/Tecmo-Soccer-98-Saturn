@@ -1,0 +1,296 @@
+{
+  "schema": 1,
+  "passed": true,
+  "integrity_passed": true,
+  "checks": [
+    {
+      "name": "actual MCA identity matches completed capture receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "capture exited cleanly without changing its inputs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "local frozen disc matches executed disc receipt",
+      "passed": true,
+      "detail": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49"
+    },
+    {
+      "name": "enabled bounded 688 profile",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all initialized resident code matches frozen build",
+      "passed": true,
+      "detail": {
+        "bytes": 9180,
+        "live_sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493"
+      }
+    },
+    {
+      "name": "resident remains below fixed private window",
+      "passed": true,
+      "detail": {
+        "resident_end": 100678872,
+        "remaining_bytes": 40
+      }
+    },
+    {
+      "name": "versioned report and private window identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "clock alias is the canonical 48-byte frame state's counter",
+      "passed": true,
+      "detail": 100676600
+    },
+    {
+      "name": "error alias is the existing 552-byte backup state's last_error",
+      "passed": true,
+      "detail": 100676560
+    },
+    {
+      "name": "live 688 slot is bound to the exact 92-byte begin implementation",
+      "passed": true,
+      "detail": {
+        "address": 100675640,
+        "bytes": 92
+      }
+    },
+    {
+      "name": "all surviving declared program patches match actual RAM",
+      "passed": true,
+      "detail": {
+        "count": 47,
+        "failed": []
+      }
+    },
+    {
+      "name": "fresh slot0 remains selected",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "dirty byte remains boolean; publication may already have cleared it",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "native input, frame and backup contain no reported error",
+      "passed": true,
+      "detail": {
+        "input": 0,
+        "frame": 0,
+        "backup": 0
+      }
+    },
+    {
+      "name": "one credit is accounted for each accepted start",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "expectations": [
+    {
+      "name": "begin 00 has a nonzero timestamp at or before the captured clock",
+      "passed": true,
+      "detail": {
+        "private_offset": 576,
+        "address": 100679488,
+        "value": 7710,
+        "counter_delta_modulo_u32": 1947
+      }
+    },
+    {
+      "name": "begin 10 has a nonzero timestamp at or before the captured clock",
+      "passed": true,
+      "detail": {
+        "private_offset": 560,
+        "address": 100679472,
+        "value": 7710,
+        "counter_delta_modulo_u32": 1947
+      }
+    }
+  ],
+  "state_sha256": "1da6b6d0af33ed808f820b5f6b68677cd2dbbee599df13d89ca6dbdfce5d2dbf",
+  "receipt_sha256": "30697b4c65cca525770fa225fe5cfdbc9e62aa9e3b030097b0b7dc8574f1a1f4",
+  "manifest_sha256": "97ca83f2804cb49012807fd5416939c07816d531d204d0d08feed1a92ecf22b3",
+  "executed_disc_sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49",
+  "kernel_sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493",
+  "timing_code_sha256": "083d89ab4455bdbd013d7384a9594d9ac90e5e5b1a6dc5d5c8cc2f14282af86e",
+  "aliases": {
+    "clock": 100676600,
+    "backup_error": 100676560,
+    "pending_start_edges": 100675872
+  },
+  "timestamps": {
+    "00": {
+      "private_offset": 576,
+      "address": 100679488,
+      "value": 7710,
+      "counter_delta_modulo_u32": 1947
+    },
+    "10": {
+      "private_offset": 560,
+      "address": 100679472,
+      "value": 7710,
+      "counter_delta_modulo_u32": 1947
+    },
+    "11": {
+      "private_offset": 564,
+      "address": 100679476,
+      "value": 0,
+      "counter_delta_modulo_u32": 9657
+    }
+  },
+  "clock_counter": 9657,
+  "dirty": 0,
+  "selected_slot": 0,
+  "backup_error": 0,
+  "input": {
+    "magic": 1414090289,
+    "poll_sequence": 9631,
+    "credited_sequence": 9631,
+    "last_error": 0,
+    "raw_port0": 0,
+    "raw_port1": 0,
+    "raw_port2": 0,
+    "raw_port3": 0,
+    "raw_port4": 0,
+    "raw_port5": 0,
+    "coins0": 1,
+    "coins1": 0,
+    "coins_processed": 1,
+    "credits_awarded": 1,
+    "starts0": 1,
+    "starts1": 0,
+    "continues0": 0,
+    "continues1": 0,
+    "dropped_notifications": 0,
+    "credit_limit": 24,
+    "credits": 0,
+    "remainder": 0
+  },
+  "frame": {
+    "pad_raw0": 65535,
+    "pad_raw1": 65535,
+    "pad_samples": 9631,
+    "pad_busy": 0,
+    "pad_connected": 3,
+    "pad_unsupported": 0,
+    "pad_last_sf": 128,
+    "pad_last_sr": 207,
+    "frames": 9631,
+    "clock_counter": 9657,
+    "last_error": 0,
+    "private_commits": 3
+  },
+  "report": {
+    "magic": 1415007028,
+    "version": 4,
+    "bytes": 208,
+    "phase": 5,
+    "error": 0,
+    "trap_slot": 0,
+    "trap_return_pc": 0,
+    "trap_call_pc": 0,
+    "trap_sr": 0,
+    "trap_sp": 0,
+    "trap_gbr": 0,
+    "trap_vbr": 0,
+    "trap_r4": 0,
+    "trap_r5": 0,
+    "trap_r6": 0,
+    "trap_r7": 0,
+    "trap_r0": 63,
+    "trap_r1": 0,
+    "trap_r2": 0,
+    "trap_r3": 0,
+    "original_entry": 100679680,
+    "reset_enabled": 1,
+    "reset_calls": 1,
+    "reset_result": 0,
+    "config634_enabled": 1,
+    "fs_init_calls": 1,
+    "fs_ready": 1,
+    "ordinary_reads": 66,
+    "protected_reads": 2,
+    "completed_reads": 68,
+    "log_sequence": 68,
+    "last_destination": 2785280,
+    "last_size": 5912,
+    "last_lba": 2104,
+    "last_fnv1a32": 1493928232,
+    "last_caller": 100698432,
+    "preserved_retail_before": 4070992443,
+    "preserved_retail_before_original": 4070992443,
+    "copied_program_fnv1a32": 2030268147,
+    "window_address": 100678912,
+    "window_bytes": 768,
+    "window_seed": 1
+  },
+  "selected_players": 1,
+  "game_inputs": {
+    "held_p1": 0,
+    "held_p2": 0,
+    "pressed_p1": 0,
+    "pressed_p2": 0
+  },
+  "cpu": {
+    "SH2-M": {
+      "pc": 101050868,
+      "pr": 101051870,
+      "sr": 257,
+      "gbr": 101710848,
+      "vbr": 100663296,
+      "sp": 101710588,
+      "r4_r7": [
+        2730,
+        16380,
+        0,
+        101045612
+      ]
+    },
+    "SH2-S": {
+      "pc": 101067730,
+      "pr": 101067696,
+      "sr": 1009,
+      "gbr": 101710848,
+      "vbr": 100664320,
+      "sp": 101709568,
+      "r4_r7": [
+        638525876,
+        101069788,
+        101711612,
+        633339936
+      ]
+    }
+  },
+  "terminal_boundary": {
+    "present": false,
+    "slot": 0,
+    "error": 0,
+    "call_pc": 0,
+    "return_pc": 0,
+    "args_r4_r7": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "scope": "Read-only code/binding/alias checks and captured timestamp/input state. This is not a general gameplay success test.",
+  "limits": [
+    "Counter values are not converted to guessed seconds.",
+    "Dirty=0 is permitted because the native tick commits private state and clears it.",
+    "A timestamp can legitimately be zero if a begin occurs at clock zero; --require-begins is an explicit nonzero checkpoint expectation, not a universal service invariant.",
+    "A later controlled trap is recorded separately and does not erase earlier timestamp evidence.",
+    "No elapsed-statistics implementation for selectors01/20/21, audible audio, physical hardware result or completed match is established.",
+    "The selected build must be the frozen build used by this state; newer build artifacts are rejected."
+  ]
+}

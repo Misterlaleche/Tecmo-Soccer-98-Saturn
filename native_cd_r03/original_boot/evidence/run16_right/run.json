@@ -1,0 +1,135 @@
+{
+  "capture_mode": "Actual Mednafen video resumed from a verified copied checkpoint; not a fresh boot",
+  "resume_requested": true,
+  "resume_verified": true,
+  "source_run": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run16_video",
+  "source_autosave_sha256": "fe8b0032c6fe9a64579fa0338c7e5699720f5f4a553f99485d51401e1113062e",
+  "argv": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+    "-video.driver",
+    "softfb",
+    "-sound",
+    "0",
+    "-autosave",
+    "1",
+    "-ss.region_autodetect",
+    "0",
+    "-ss.region_default",
+    "na",
+    "-ss.bios_na_eu",
+    "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+    "-ss.cart",
+    "none",
+    "-qtrecord.vcodec",
+    "cscd",
+    "-qtrecord",
+    "/tmp/twc_capture_hd8ufec_/capture.mov",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.cue"
+  ],
+  "wall_seconds": 2.365,
+  "exit_code": 0,
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "input_images_before_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49"
+    }
+  ],
+  "input_images_after_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49"
+    }
+  ],
+  "original_autosave_unchanged": true,
+  "input_injection": {
+    "preload": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so",
+    "preload_sha256": "d88960ac5fa01b9177504cba6bb87501b8fe13bbd77ac60e2e66d5899e7cc2c4",
+    "script": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run16_right/input_schedule.txt",
+    "script_sha256": "f09e1d8b1a2f898da579c2a5d2b8287708f0222472a84892460546ebf4800d91",
+    "log": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run16_right/input_events.jsonl",
+    "mechanism": "SDL keyboard events consumed by Mednafen's normal input path; no game RAM writes",
+    "launcher_env": {
+      "SHARUN_ALLOW_LD_PRELOAD": "1"
+    },
+    "log_sha256": "b8213a61abccf0f48b15399af2792d22dce0faa26e411d7279882089cd26cbc6",
+    "inputs_unchanged": true,
+    "validation": {
+      "one_injector_started": true,
+      "no_injector_errors": true,
+      "exact_schedule_submitted": true,
+      "ordered_successful_SDL_queue_events": true,
+      "script_completed_with_keys_released": true,
+      "injector_and_script_unchanged": true
+    },
+    "validated": true,
+    "validation_scope": "Requested host events entered SDL's queue; emulated game response requires separate state/video verification"
+  },
+  "limitations": "Emulator only; sound disabled; resumed execution",
+  "inputs_unchanged_during_run": true,
+  "autosaves": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run16_right/emulator_state/mcs/game.4392b0ccad6df48150aad0c176feb025.mca",
+      "bytes": 1690875,
+      "sha256": "ead406453b7c76c0d41e75aced57c810d40ef6305331bb6c8e1865fba92ee81c"
+    }
+  ],
+  "capture_finalized": true,
+  "source_movie": {
+    "path": "/tmp/twc_capture_hd8ufec_/capture.mov",
+    "bytes": 23928565,
+    "sha256": "afb89b18daf505740985bf97449ec3ce62b5006300bfb8ae7e08a24754f36d92",
+    "retained": false
+  },
+  "video_metadata": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "cscd",
+        "width": 10560,
+        "height": 480,
+        "nb_frames": "117",
+        "side_data_list": [
+          {}
+        ]
+      }
+    ],
+    "format": {
+      "duration": "1.951900"
+    }
+  },
+  "frame": {
+    "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run16_right/frame.png",
+    "sha256": "53cce84bbe4fce71c0dcd202b73becdc87549216db1dda0cbd290b61fe33c736"
+  },
+  "mp4": {
+    "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run16_right/capture.mp4",
+    "bytes": 1119510,
+    "sha256": "b37b04fc9079aa1fcf699083c030bd878d1e9b987b2e4a568fb20426d74fa034"
+  },
+  "resume_continuity": {
+    "verified": true,
+    "checks": {
+      "new_autosave_replaced_the_copied_source": true,
+      "same_initialized_kernel_in_both_states": true,
+      "same_resident_report_identity": true,
+      "retained_completed_read_baseline": true,
+      "native_frames_continue_consistently": true,
+      "source_frame_count_exceeds_short_fresh_boot": true
+    },
+    "source_native_frames": 9705,
+    "final_native_frames": 9822,
+    "source_completed_reads": 68,
+    "final_completed_reads": 68,
+    "recorded_video_frames": 117,
+    "scope": "Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound"
+  }
+}

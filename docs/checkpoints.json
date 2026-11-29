@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "note": "Each private binary companion pins the matching public source commit and exact disc/state identities. START was accepted in fresh run13; the next688 timing operation is a controlled terminal dependency in that snapshot. Historical partial captures remain labeled.",
+  "note": "Each private binary companion pins the matching public source commit and exact disc/state identities. TeamSelect preserves actual menu video and both fresh/resumed negative control tests. Partial captures are explicitly labeled.",
   "archives": [
     {
       "filename": "TecmoWorldCup98_Auditoria_Archivos_R02_20261129.zip",
@@ -77,6 +77,26 @@
         "run13"
       ],
       "current_disc_sha256": "9296aa20830fcba87d4d54bdf5105aef29fa91d86982a3ebe5b315e1b3728458"
+    },
+    {
+      "filename": "TecmoWorldCup98_R03_TeamSelect_20261129.zip",
+      "bytes": 35431951,
+      "sha256": "363062a3cf044afe52edc52fd47aec490cf86d74c214e9676a8ec859d116c352",
+      "member_files": 59,
+      "verified": true,
+      "storage": "Separate private binary evidence companion; source/text evidence stays in Git. No BIOS or SDK.",
+      "source_commit": "fe536050876a146b749de5fcda40014e86535190",
+      "captures": [
+        "run14",
+        "run14_video",
+        "run14_right",
+        "run14_right_delayed",
+        "run14_confirm_a",
+        "run14_right_held_diagnostic",
+        "run15"
+      ],
+      "current_disc_sha256": "c18ce57330d462b44870abf3971b67f8c1f112648d5c4869286955b07d982c08",
+      "partial_input_capture": "run14_right_held_diagnostic intentionally ends before the scheduled release; not a complete input capture."
     }
   ]
 }

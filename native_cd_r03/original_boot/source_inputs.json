@@ -258,5 +258,27 @@
       "target": "timing_begin/source_provenance.json",
       "sha256": "44726d255b24b541b1cc55549082adf23853024505ee9634762d79a5262d1a9b"
     }
+  ],
+  "program_transformations": [
+    {
+      "flag": "--input-before-intback",
+      "implementation": "prepare_payload.py",
+      "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+      "raw_span": [
+        386888,
+        386948
+      ],
+      "original_sha256": "9a41bfbffeec0c88ccff09c54600c15eb2f586dc515c60629a005d598bcdf2da",
+      "replacement_sha256": "bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a",
+      "resident_growth_bytes": 0,
+      "proposal_recipe": "prototypes/input_phase/verify_reorder.py",
+      "proposal_report": "prototypes/input_phase/proposal.json",
+      "preparer_report": "prototypes/input_phase/preparer_verification.json",
+      "integration_report": "prototypes/input_phase/integration_verification.json",
+      "independent_ownership_review": "../boot_analysis/rtc_guard/intback_order_contract.json",
+      "independent_liveness_recipe": "../boot_analysis/input_injection/review_vblank_order.py",
+      "requires": "native input; SF/IRQ/PIO safeguards retained; no second poll",
+      "runtime_status_at_source_freeze": "Built and statically verified; fresh execution is owned by the parent runner."
+    }
   ]
 }

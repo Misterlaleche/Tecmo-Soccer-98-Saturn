@@ -1,0 +1,118 @@
+{
+  "argv": [
+    "/workspace/scratch/9ccfcf27ee46/cd_environment/mednafen/AppDir/AppRun",
+    "-video.driver",
+    "softfb",
+    "-sound",
+    "0",
+    "-autosave",
+    "1",
+    "-ss.region_autodetect",
+    "0",
+    "-ss.region_default",
+    "na",
+    "-ss.bios_na_eu",
+    "/workspace/scratch/9ccfcf27ee46/project_sources/02-mpr-17933-2-.bin",
+    "-ss.cart",
+    "none",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.cue"
+  ],
+  "wall_seconds": 30.264,
+  "exit_code": 0,
+  "end_reason": "SIGINT after 30 seconds",
+  "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+  "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+  "input_images_before_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49"
+    }
+  ],
+  "input_images_after_run": [
+    {
+      "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/game.bin",
+      "role": "CUE-referenced emulator input",
+      "cue_type": "BINARY",
+      "bytes": 19197024,
+      "sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49"
+    }
+  ],
+  "inputs_unchanged_during_run": true,
+  "autosaves": [
+    {
+      "path": "/tmp/tecmo_port_artifacts/input_order_evidence/run25/emulator_state/mcs/game.4392b0ccad6df48150aad0c176feb025.mca",
+      "bytes": 1694492,
+      "sha256": "c7215e9af9afead93fa6195fe8c569949abd19bb4d5876e664b961fbd39d49cd"
+    }
+  ],
+  "capture_mode": "Actual Mednafen state-only execution resumed from a verified copied checkpoint; not a fresh boot",
+  "scope": "Emulator execution only. Independent state verification is a separate step. Sound disabled.",
+  "source_run": "/tmp/tecmo_port_artifacts/input_order_evidence/run24_video",
+  "source_run_report_sha256": "b31d09f18d0fa2b2dc9c1961811fcca561a9ff8bc5e138fb65dfe094ff8dde63",
+  "source_autosave_path": "/tmp/tecmo_port_artifacts/input_order_evidence/run24_video/emulator_state/mcs/game.4392b0ccad6df48150aad0c176feb025.mca",
+  "source_autosave_sha256": "81c67cba0afbf825d63b85e6e7c231c1d80fdf249ff35ef37431c05b83555d13",
+  "copied_resume_files": [
+    {
+      "relative_path": "mcs/game.4392b0ccad6df48150aad0c176feb025.mca",
+      "source_path": "/tmp/tecmo_port_artifacts/input_order_evidence/run24_video/emulator_state/mcs/game.4392b0ccad6df48150aad0c176feb025.mca",
+      "bytes": 1678677,
+      "sha256": "81c67cba0afbf825d63b85e6e7c231c1d80fdf249ff35ef37431c05b83555d13",
+      "copied_path": "/tmp/tecmo_port_artifacts/input_order_evidence/run25/emulator_state/mcs/game.4392b0ccad6df48150aad0c176feb025.mca",
+      "copied_sha256_before_run": "81c67cba0afbf825d63b85e6e7c231c1d80fdf249ff35ef37431c05b83555d13",
+      "source_unchanged_after_run": true
+    },
+    {
+      "relative_path": "mednafen.cfg",
+      "source_path": "/tmp/tecmo_port_artifacts/input_order_evidence/run24_video/emulator_state/mednafen.cfg",
+      "bytes": 652805,
+      "sha256": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+      "copied_path": "/tmp/tecmo_port_artifacts/input_order_evidence/run25/emulator_state/mednafen.cfg",
+      "copied_sha256_before_run": "fb509758d99631c3fd206c7c0bc08b60251c255b79c6b54455b0f0825a6e7133",
+      "source_unchanged_after_run": true
+    },
+    {
+      "relative_path": "sav/game.4392b0ccad6df48150aad0c176feb025.bkr",
+      "source_path": "/tmp/tecmo_port_artifacts/input_order_evidence/run24_video/emulator_state/sav/game.4392b0ccad6df48150aad0c176feb025.bkr",
+      "bytes": 32768,
+      "sha256": "6a0d5bcdf8c8243c4f6b8666e76aa0fc8f4eef56df7993b414f3fa7bb3a3e141",
+      "copied_path": "/tmp/tecmo_port_artifacts/input_order_evidence/run25/emulator_state/sav/game.4392b0ccad6df48150aad0c176feb025.bkr",
+      "copied_sha256_before_run": "6a0d5bcdf8c8243c4f6b8666e76aa0fc8f4eef56df7993b414f3fa7bb3a3e141",
+      "source_unchanged_after_run": true
+    },
+    {
+      "relative_path": "sav/game.4392b0ccad6df48150aad0c176feb025.smpc",
+      "source_path": "/tmp/tecmo_port_artifacts/input_order_evidence/run24_video/emulator_state/sav/game.4392b0ccad6df48150aad0c176feb025.smpc",
+      "bytes": 12,
+      "sha256": "db8d032e3f5b602f64d90387f3b220bbb86c244977707bfc8ed6304dc78fbfa8",
+      "copied_path": "/tmp/tecmo_port_artifacts/input_order_evidence/run25/emulator_state/sav/game.4392b0ccad6df48150aad0c176feb025.smpc",
+      "copied_sha256_before_run": "db8d032e3f5b602f64d90387f3b220bbb86c244977707bfc8ed6304dc78fbfa8",
+      "source_unchanged_after_run": true
+    }
+  ],
+  "resume_requested": true,
+  "resume_verified": true,
+  "original_autosave_unchanged": true,
+  "source_resume_files_unchanged": true,
+  "source_run_report_unchanged": true,
+  "resume_continuity": {
+    "verified": true,
+    "checks": {
+      "new_autosave_replaced_the_copied_source": true,
+      "same_initialized_kernel_in_both_states": true,
+      "same_resident_report_identity": true,
+      "retained_completed_read_baseline": true,
+      "native_frames_continue_consistently": true,
+      "source_frame_count_exceeds_short_fresh_boot": true
+    },
+    "source_native_frames": 24339,
+    "final_native_frames": 24547,
+    "source_completed_reads": 101,
+    "final_completed_reads": 103,
+    "scope": "Continuation of this mature native-engine checkpoint, checked against a short fresh-boot counter bound",
+    "state_only_fresh_boot_frame_bound": 1830,
+    "frame_bound_basis": "ceil(requested wall seconds * 61); conservative surrogate, no frames were recorded"
+  }
+}

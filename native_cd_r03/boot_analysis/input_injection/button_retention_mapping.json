@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "scope": "Source-derived mapping for a prospective A/B/C/START edge-retention component; no patch or execution performed",
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "packer": {
+    "start": 101067184,
+    "end_exclusive": 101067252,
+    "sha256": "da043f96445c3adef5e75efb634118e06738b430fe99511a906dfe99cd3395e1",
+    "mask_literals": {
+      "06062a22": "ff5f",
+      "06062a24": "8fff"
+    }
+  },
+  "private_records": {
+    "p1_pressed_address": 100679180,
+    "p2_pressed_address": 100679188,
+    "system_pressed_address": 100679212,
+    "button_bits": {
+      "A": 1,
+      "B": 2,
+      "C": 4
+    },
+    "start_bits": {
+      "P1": 16,
+      "P2": 32
+    },
+    "source_note": "twc_input_poll records players at window+108+i*8; record puts fresh presses at record+4. System record is window+128."
+  },
+  "game_press_words": {
+    "P1": 101154668,
+    "P2": 101154670,
+    "bits": {
+      "A": 1024,
+      "B": 256,
+      "C": 512,
+      "START": 2048
+    },
+    "action_formula": "((private_press & 1) << 10) | ((private_press & 6) << 7)",
+    "player_retained_mask": 3840,
+    "packed_two_player_mask": 251662080
+  },
+  "single_player_truth_table": [
+    {
+      "private_action_press": 0,
+      "private_start_pressed": false,
+      "original_game_bits": 0,
+      "expected_formula_bits": 0
+    },
+    {
+      "private_action_press": 1,
+      "private_start_pressed": false,
+      "original_game_bits": 1024,
+      "expected_formula_bits": 1024
+    },
+    {
+      "private_action_press": 2,
+      "private_start_pressed": false,
+      "original_game_bits": 256,
+      "expected_formula_bits": 256
+    },
+    {
+      "private_action_press": 3,
+      "private_start_pressed": false,
+      "original_game_bits": 1280,
+      "expected_formula_bits": 1280
+    },
+    {
+      "private_action_press": 4,
+      "private_start_pressed": false,
+      "original_game_bits": 512,
+      "expected_formula_bits": 512
+    },
+    {
+      "private_action_press": 5,
+      "private_start_pressed": false,
+      "original_game_bits": 1536,
+      "expected_formula_bits": 1536
+    },
+    {
+      "private_action_press": 6,
+      "private_start_pressed": false,
+      "original_game_bits": 768,
+      "expected_formula_bits": 768
+    },
+    {
+      "private_action_press": 7,
+      "private_start_pressed": false,
+      "original_game_bits": 1792,
+      "expected_formula_bits": 1792
+    },
+    {
+      "private_action_press": 0,
+      "private_start_pressed": true,
+      "original_game_bits": 2048,
+      "expected_formula_bits": 2048
+    },
+    {
+      "private_action_press": 1,
+      "private_start_pressed": true,
+      "original_game_bits": 3072,
+      "expected_formula_bits": 3072
+    },
+    {
+      "private_action_press": 2,
+      "private_start_pressed": true,
+      "original_game_bits": 2304,
+      "expected_formula_bits": 2304
+    },
+    {
+      "private_action_press": 3,
+      "private_start_pressed": true,
+      "original_game_bits": 3328,
+      "expected_formula_bits": 3328
+    },
+    {
+      "private_action_press": 4,
+      "private_start_pressed": true,
+      "original_game_bits": 2560,
+      "expected_formula_bits": 2560
+    },
+    {
+      "private_action_press": 5,
+      "private_start_pressed": true,
+      "original_game_bits": 3584,
+      "expected_formula_bits": 3584
+    },
+    {
+      "private_action_press": 6,
+      "private_start_pressed": true,
+      "original_game_bits": 2816,
+      "expected_formula_bits": 2816
+    },
+    {
+      "private_action_press": 7,
+      "private_start_pressed": true,
+      "original_game_bits": 3840,
+      "expected_formula_bits": 3840
+    }
+  ],
+  "single_player_cases_checked": 16,
+  "two_player_mask_combinations_checked": 256,
+  "confirmation_note": "The actual team selector mask0e00 includesA/C/START but excludesB; retainingB still preserves the actual game button, without assigning a new meaning to it.",
+  "constraints": [
+    "Retain fresh presses only; do not periodically regenerate held presses.",
+    "Do not retain direction-repeat bits in this action-only change.",
+    "The consumer must replace only retained bits and atomically acknowledge pending state, preserving the prior stale-SGL duplicate suppression.",
+    "The current helper has not yet been extended or measured by this source audit."
+  ]
+}

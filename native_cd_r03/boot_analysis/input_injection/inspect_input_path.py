@@ -100,18 +100,25 @@ def snapshot(run_dir, manifest, kernel):
                                 "resume_verified": receipt.get("resume_verified"),
                                 "source_autosave_sha256": receipt.get("source_autosave_sha256"),
                                 "input_injection_validated": (receipt.get("input_injection") or {}).get("validated"),
+                                "executed_disc_sha256": next((x["sha256"] for x in receipt.get("input_images_before_run", [])
+                                                              if x["role"] == "CUE-referenced emulator input"), None),
                                 "sha256": digest(receipt_path.read_bytes())})
     phase = u32(report + 12)
     return {"capture": run_dir.name, "actual_mca_sha256": digest(stored), "receipt": receipt_summary,
+            "vblank_input_block_sha256": digest(memory(0x0605e748, 60)),
             "frozen_resident_matches": digest(kernel) == manifest["kernel_sha256"] and memory(0x06000d00, len(kernel)) == kernel,
             "frame": frame, "native_logical_ports": list(native[4:10]), "native_input_error": native[3],
+            "native_credit_ledger": {"coins": list(native[10:12]), "awarded": native[13],
+                                     "starts": list(native[14:16]), "continues": list(native[16:18]), "credits": native[20]},
             "jamma_shadow_address": address("_twc_jamma_mmio_shadow"),
             "jamma_shadow_hex": memory(address("_twc_jamma_mmio_shadow"), 12).hex(),
             "private_players": private, "sgl_players": sgl,
             "game_inputs": {name: [u16(base), u16(base + 2)] for name, base in
                             (("held", 0x06077f68), ("pressed", 0x06077f6c),
-                             ("released", 0x06077f70), ("repeat", 0x06077f74))},
+                             ("previous_pressed", 0x06077f70), ("repeat", 0x06077f74))},
+            "game_input_layout_note": "Original4418..442a copies the previous pressed word77f6c to77f70 before refreshing it;77f70 is not a release word.",
             "p1_team": u16(0x06076552), "p2_team": u16(0x06076554),
+            "selected_players": u16(0x06097148),
             "pending_start_edges": None if phase == 255 else u32(address("_twc_pending_start_edges")),
             "sgl_command_bytes": {f"{p:08x}": memory(p, 1)[0] for p in
                                   (0x060fffbd, 0x060fffba, 0x060fffb9, 0x060fff98, 0x060fffbc)},
@@ -137,7 +144,7 @@ def main():
                       "receipt_declares_this_resume_source": new["receipt"].get("source_autosave_sha256") == old["actual_mca_sha256"],
                       "all_added_frames_reported_busy": delta["frames"] > 0 and delta["samples"] == 0 and delta["busy"] == delta["frames"]})
         deltas.append(delta)
-    result = {"schema": 1, "kind": "read-only controller-path diagnostic, not a capture-success receipt",
+    result = {"schema": 2, "kind": "read-only controller-path diagnostic, not a capture-success receipt",
               "manifest_sha256": digest(manifest_path.read_bytes()), "snapshots": snapshots, "comparison": deltas,
               "limits": ["Each later snapshot is compared with the first supplied baseline. Receipt source hashes indicate whether that pair is a declared direct resume; counter differences alone do not establish continuous execution.",
                          "An incomplete event script is explicitly retained as incomplete; held input at capture is useful diagnostic evidence but not a completed input test.",

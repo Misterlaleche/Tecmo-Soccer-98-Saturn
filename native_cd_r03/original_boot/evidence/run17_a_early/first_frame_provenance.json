@@ -1,0 +1,20 @@
+{
+  "source_mp4_sha256": "5721df7a23d19f2f2e635479d974fe91171ce2ecf63f7f2b790a50d1646e9f80",
+  "offset_seconds": 0.08,
+  "frame_sha256": "e1ebb6d966c19cb77925284e5ac64195a418f0d1485c19d8e47e5aa471614317",
+  "reextracted_identically": true,
+  "command": [
+    "ffmpeg",
+    "-v",
+    "error",
+    "-ss",
+    "0.08",
+    "-i",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/evidence/run17_a_early/capture.mp4",
+    "-frames:v",
+    "1",
+    "-y",
+    "/tmp/twc_frame_ovsv22lm/frame.png"
+  ],
+  "scope": "Actual recorded video frame, no image synthesis or retouching."
+}

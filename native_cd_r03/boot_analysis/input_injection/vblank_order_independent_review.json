@@ -1,0 +1,458 @@
+{
+  "schema": 1,
+  "passed": true,
+  "scope": "Independent bounded opcode model and source ABI review; no emulator or game image change",
+  "reviewer_sha256": "8addbd43c0d4173d47800486b294cbf0502c8224542902d9ac5bbe319030d91f",
+  "proposal_sha256": "c560f498113d6f80d653254a6879a9a3f5c9cd269adb041d0142af718625b780",
+  "candidate_sha256": "bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a",
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "prepared_program_sha256": "4c837fc0d457f16df183de6e16fd65cbab70d8d5bda6c2acad91481b66f44c7e",
+  "kernel_sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493",
+  "modeled_cases": 512,
+  "sample_paths": [
+    {
+      "flag": 0,
+      "anchor": 4096,
+      "timer_input": [
+        4164
+      ],
+      "calls": [
+        {
+          "name": "native610",
+          "pc": 101050188,
+          "return_pc": 101050192
+        },
+        {
+          "name": "sgl5dd14",
+          "pc": 101050234,
+          "return_pc": 101050238
+        },
+        {
+          "name": "gbr340_callback",
+          "pc": 101050240,
+          "return_pc": 101050244
+        }
+      ],
+      "frt_samples": [
+        4164
+      ],
+      "steps": 36,
+      "full_outer_state_restored": true
+    },
+    {
+      "flag": 0,
+      "anchor": 4096,
+      "timer_input": [
+        4096,
+        4159,
+        4164
+      ],
+      "calls": [
+        {
+          "name": "native610",
+          "pc": 101050188,
+          "return_pc": 101050192
+        },
+        {
+          "name": "sgl5dd14",
+          "pc": 101050234,
+          "return_pc": 101050238
+        },
+        {
+          "name": "gbr340_callback",
+          "pc": 101050240,
+          "return_pc": 101050244
+        }
+      ],
+      "frt_samples": [
+        4096,
+        4159,
+        4164
+      ],
+      "steps": 336,
+      "full_outer_state_restored": true
+    },
+    {
+      "flag": 0,
+      "anchor": 65504,
+      "timer_input": [
+        65504,
+        65535,
+        36
+      ],
+      "calls": [
+        {
+          "name": "native610",
+          "pc": 101050188,
+          "return_pc": 101050192
+        },
+        {
+          "name": "sgl5dd14",
+          "pc": 101050234,
+          "return_pc": 101050238
+        },
+        {
+          "name": "gbr340_callback",
+          "pc": 101050240,
+          "return_pc": 101050244
+        }
+      ],
+      "frt_samples": [
+        65504,
+        65535,
+        36
+      ],
+      "steps": 336,
+      "full_outer_state_restored": true
+    },
+    {
+      "flag": 0,
+      "anchor": 32752,
+      "timer_input": [
+        32767,
+        32768
+      ],
+      "calls": [
+        {
+          "name": "native610",
+          "pc": 101050188,
+          "return_pc": 101050192
+        },
+        {
+          "name": "sgl5dd14",
+          "pc": 101050234,
+          "return_pc": 101050238
+        },
+        {
+          "name": "gbr340_callback",
+          "pc": 101050240,
+          "return_pc": 101050244
+        }
+      ],
+      "frt_samples": [
+        32767,
+        32768
+      ],
+      "steps": 186,
+      "full_outer_state_restored": true
+    },
+    {
+      "flag": 1,
+      "anchor": 4096,
+      "timer_input": [
+        4164
+      ],
+      "calls": [
+        {
+          "name": "native610",
+          "pc": 101050188,
+          "return_pc": 101050192
+        },
+        {
+          "name": "gbr340_callback",
+          "pc": 101050240,
+          "return_pc": 101050244
+        }
+      ],
+      "frt_samples": [],
+      "steps": 21,
+      "full_outer_state_restored": true
+    },
+    {
+      "flag": 1,
+      "anchor": 4096,
+      "timer_input": [
+        4096,
+        4159,
+        4164
+      ],
+      "calls": [
+        {
+          "name": "native610",
+          "pc": 101050188,
+          "return_pc": 101050192
+        },
+        {
+          "name": "gbr340_callback",
+          "pc": 101050240,
+          "return_pc": 101050244
+        }
+      ],
+      "frt_samples": [],
+      "steps": 21,
+      "full_outer_state_restored": true
+    },
+    {
+      "flag": 1,
+      "anchor": 65504,
+      "timer_input": [
+        65504,
+        65535,
+        36
+      ],
+      "calls": [
+        {
+          "name": "native610",
+          "pc": 101050188,
+          "return_pc": 101050192
+        },
+        {
+          "name": "gbr340_callback",
+          "pc": 101050240,
+          "return_pc": 101050244
+        }
+      ],
+      "frt_samples": [],
+      "steps": 21,
+      "full_outer_state_restored": true
+    },
+    {
+      "flag": 1,
+      "anchor": 32752,
+      "timer_input": [
+        32767,
+        32768
+      ],
+      "calls": [
+        {
+          "name": "native610",
+          "pc": 101050188,
+          "return_pc": 101050192
+        },
+        {
+          "name": "gbr340_callback",
+          "pc": 101050240,
+          "return_pc": 101050244
+        }
+      ],
+      "frt_samples": [],
+      "steps": 21,
+      "full_outer_state_restored": true
+    },
+    {
+      "flag": 128,
+      "anchor": 4096,
+      "timer_input": [
+        4164
+      ],
+      "calls": [
+        {
+          "name": "native610",
+          "pc": 101050188,
+          "return_pc": 101050192
+        },
+        {
+          "name": "gbr340_callback",
+          "pc": 101050240,
+          "return_pc": 101050244
+        }
+      ],
+      "frt_samples": [],
+      "steps": 21,
+      "full_outer_state_restored": true
+    },
+    {
+      "flag": 128,
+      "anchor": 4096,
+      "timer_input": [
+        4096,
+        4159,
+        4164
+      ],
+      "calls": [
+        {
+          "name": "native610",
+          "pc": 101050188,
+          "return_pc": 101050192
+        },
+        {
+          "name": "gbr340_callback",
+          "pc": 101050240,
+          "return_pc": 101050244
+        }
+      ],
+      "frt_samples": [],
+      "steps": 21,
+      "full_outer_state_restored": true
+    },
+    {
+      "flag": 128,
+      "anchor": 65504,
+      "timer_input": [
+        65504,
+        65535,
+        36
+      ],
+      "calls": [
+        {
+          "name": "native610",
+          "pc": 101050188,
+          "return_pc": 101050192
+        },
+        {
+          "name": "gbr340_callback",
+          "pc": 101050240,
+          "return_pc": 101050244
+        }
+      ],
+      "frt_samples": [],
+      "steps": 21,
+      "full_outer_state_restored": true
+    },
+    {
+      "flag": 128,
+      "anchor": 32752,
+      "timer_input": [
+        32767,
+        32768
+      ],
+      "calls": [
+        {
+          "name": "native610",
+          "pc": 101050188,
+          "return_pc": 101050192
+        },
+        {
+          "name": "gbr340_callback",
+          "pc": 101050240,
+          "return_pc": 101050244
+        }
+      ],
+      "frt_samples": [],
+      "steps": 21,
+      "full_outer_state_restored": true
+    },
+    {
+      "flag": 255,
+      "anchor": 4096,
+      "timer_input": [
+        4164
+      ],
+      "calls": [
+        {
+          "name": "native610",
+          "pc": 101050188,
+          "return_pc": 101050192
+        },
+        {
+          "name": "gbr340_callback",
+          "pc": 101050240,
+          "return_pc": 101050244
+        }
+      ],
+      "frt_samples": [],
+      "steps": 21,
+      "full_outer_state_restored": true
+    },
+    {
+      "flag": 255,
+      "anchor": 4096,
+      "timer_input": [
+        4096,
+        4159,
+        4164
+      ],
+      "calls": [
+        {
+          "name": "native610",
+          "pc": 101050188,
+          "return_pc": 101050192
+        },
+        {
+          "name": "gbr340_callback",
+          "pc": 101050240,
+          "return_pc": 101050244
+        }
+      ],
+      "frt_samples": [],
+      "steps": 21,
+      "full_outer_state_restored": true
+    },
+    {
+      "flag": 255,
+      "anchor": 65504,
+      "timer_input": [
+        65504,
+        65535,
+        36
+      ],
+      "calls": [
+        {
+          "name": "native610",
+          "pc": 101050188,
+          "return_pc": 101050192
+        },
+        {
+          "name": "gbr340_callback",
+          "pc": 101050240,
+          "return_pc": 101050244
+        }
+      ],
+      "frt_samples": [],
+      "steps": 21,
+      "full_outer_state_restored": true
+    },
+    {
+      "flag": 255,
+      "anchor": 32752,
+      "timer_input": [
+        32767,
+        32768
+      ],
+      "calls": [
+        {
+          "name": "native610",
+          "pc": 101050188,
+          "return_pc": 101050192
+        },
+        {
+          "name": "gbr340_callback",
+          "pc": 101050240,
+          "return_pc": 101050244
+        }
+      ],
+      "frt_samples": [],
+      "steps": 21,
+      "full_outer_state_restored": true
+    }
+  ],
+  "original_prologue_sha256": "ffd6cfca44d527a250aa755193b315d95b3428fa8c152cbf2ce0de595b211c4c",
+  "original_epilogue_sha256": "8267bbb75d9f4bb7873167dd0a4a2c0dee23e6650ed0ec9ea1a88ea689f28508",
+  "negative_controls": [
+    {
+      "case": "remove condition TST, leaving callee T live",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "case": "omit native service call",
+      "rejected": true,
+      "reason": ""
+    },
+    {
+      "case": "redirect skip branch beyond callback",
+      "rejected": true,
+      "reason": ""
+    }
+  ],
+  "liveness": {
+    "incoming_required": [
+      "GBR",
+      "SP",
+      "valid outer saved frame",
+      "IRQ mask discipline"
+    ],
+    "incoming_R0_R7_T_required": false,
+    "reason": "The native call target reloads R0. After the call, MOV.B/TST reloads the branch value and T; the FRT loop defines R2 then R1 before use. Every later call reloads its target. No call result is consumed.",
+    "callee_saved": "Native C helpers preserve R8-R14/SP/GBR; existing IRQ lock restores its incoming SR. No new helper is introduced.",
+    "outer_restoration": "Unchanged original prologue/epilogue save and restore R0-R7, PR, GBR, MACH, MACL and full SR; the model deliberately clobbers scratch registers, arithmetic flags and MAC state before checking restoration.",
+    "callback": "Current profile's GBR+340 target0605e9f0 is RTS/NOP. Arbitrary later callback side effects are not established."
+  },
+  "timing": "The unchanged wait reads SH2 FRT atfffffe12/13 and compares againstGBR+b6 with threshold44. Work now precedes that wait; exact cycle timing is intentionally not claimed equal.",
+  "limits": [
+    "This model covers only the moved instructions and original save/restore frame. It does not emulate SMPC hardware, IRQ nesting or callee implementations.",
+    "ABI stubs deliberately clobber caller state while preserving the established callee-save/IRQ contract; source and existing component reviews establish that contract.",
+    "A successful static review does not demonstrate restored controller sampling or physical Saturn behavior.",
+    "Dynamically computed entry into the middle of this block is outside the direct control-flow evidence."
+  ]
+}

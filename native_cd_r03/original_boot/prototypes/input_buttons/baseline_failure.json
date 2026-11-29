@@ -1,0 +1,23 @@
+{
+  "baseline_start_only_fails_expanded_contract": true,
+  "returncode": -6,
+  "stderr": "baseline_test: /workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/input_buttons/test_action_edges.c:16: eq: Assertion `actual == expected' failed.",
+  "command": [
+    "cc",
+    "-DTWC_START_EDGES_HOST_TEST",
+    "-std=c99",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/input_buttons",
+    "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input",
+    "-I/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/common",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/start_edges/twc_start_edges.c",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/input_buttons/test_action_edges.c",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/input/twc_native_input.c",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/common/twc_be.c",
+    "-o",
+    "/workspace/scratch/9ccfcf27ee46/native_cd_r03/original_boot/prototypes/input_buttons/build/baseline_test"
+  ]
+}

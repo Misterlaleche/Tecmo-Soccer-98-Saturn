@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "checks": {
+    "kernel_sha_identical": true,
+    "kernel_end_identical": true,
+    "initialized_bytes_identical": true,
+    "report_unchanged": true,
+    "patch_count62": true,
+    "enabled": true,
+    "no_diagnostics": true,
+    "disc_passed": true,
+    "program_expected": true
+  },
+  "kernel_sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493",
+  "program_sha256": "f02e3e0f48e499c8b11a32a7914c0eeb185f52dffb771e49984492dad48e95a9",
+  "resident_end": "0x6003cd8",
+  "free_resident_bytes": 40,
+  "patch_count": 62,
+  "artifacts": [
+    {
+      "name": "build/kernel.elf",
+      "bytes": 13260,
+      "sha256": "5411167b68e19ed5ad3ef1da34f332e2f72c84a7b72e1b22f82486f511df2f16"
+    },
+    {
+      "name": "build/kernel.bin",
+      "bytes": 9180,
+      "sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493"
+    },
+    {
+      "name": "build/transition.bin",
+      "bytes": 84,
+      "sha256": "ed6919a726e5d4b3220df67ba37becab9ad243f20ff392a61547eb579fdf438a"
+    },
+    {
+      "name": "game.elf",
+      "bytes": 45088,
+      "sha256": "c281918cd35833d8903705ca3bad57ae2fb9ff3592d282374f879b54a130579f"
+    },
+    {
+      "name": "game.raw",
+      "bytes": 34346,
+      "sha256": "e776cba1a2820ba5ea4bf5658112f982904e5db9efbca8c071adeafbae8e9a78"
+    },
+    {
+      "name": "game.ip.bin",
+      "bytes": 6144,
+      "sha256": "7f4a6bd6f6b7739bbf44c0f15b0e55f11ae35088d32c60b2e98d13ca59606d32"
+    },
+    {
+      "name": "game.iso",
+      "bytes": 16715776,
+      "sha256": "9517f54a3fb7ff92b7fbb31dd7289a6130f6eef3b2a407eb3b91c882c8554f54"
+    },
+    {
+      "name": "game.bin",
+      "bytes": 19197024,
+      "sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49"
+    },
+    {
+      "name": "game.cue",
+      "bytes": 88,
+      "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+    }
+  ],
+  "emulator_execution_performed": false
+}

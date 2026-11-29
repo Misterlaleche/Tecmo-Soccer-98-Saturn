@@ -64,19 +64,20 @@ python3 native_cd_r03/original_boot/build_original.py \
   --region-word 0x4000
 ```
 
-La configuración actual añade la adaptación comprobada de la observación RTC durante lecturas síncronas y la retención de START hasta la captura original, manteniendo la traza de rechazo:
+La configuración actual combina la adaptación RTC, la retención de START, las marcas de tiempo y el muestreo de mandos antes de INTBACK:
 
 ```sh
 python3 native_cd_r03/original_boot/build_original.py \
   --retail-handoff --game-adapters --native-input --native-backup \
-  --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase --start-edge-latch --timing-begin
+  --region-word 0x4000 --rtc-guard-trace --rtc-io-rebase \
+  --start-edge-latch --timing-begin --input-before-intback
 ```
 
 `--rtc-io-rebase` activa automáticamente el informe compacto y exige el perfil completo de respaldo nativo. Sin latch usa v3/208; `--start-edge-latch` exige entrada nativa y activa v4/208, conservando los flancos pendientes en el campo R1 hasta una parada terminal. El perfil actual combina ambas opciones. La configuración histórica sin RTC corresponde al diagnóstico del borrado. Los stubs actuales se enlazan por nombre y solo permanecen los necesarios; los manifiestos anteriores con tabla indexada siguen siendo legibles.
 
 Comprueba en [ESTADO.md](ESTADO.md) cuál es el último resultado realmente capturado con esos argumentos. La presencia de una opción o de código compilable no demuestra por sí sola que el motor haya ejecutado ese camino.
 
-`--timing-begin` exige respaldo nativo y enlaza las marcas `0x688/0x00/0x10/0x11`. Usa el reloj y el error existentes mediante alias comprobados; los demás comandos conservan una parada registrada. El perfil actual llega a selección de equipos. El lector de mandos durante esa selección está en diagnóstico, como se detalla en `ESTADO.md`.
+`--timing-begin` exige respaldo nativo y enlaza las marcas `0x688/0x00/0x10/0x11`. Usa el reloj y el error existentes mediante alias comprobados; los demás comandos conservan una parada registrada. El perfil actual llega al partido. `--input-before-intback` exige entrada nativa, modifica solo el bloque de orden de llamadas del programa original y no añade una macro ni código al kernel. No exige por sí solo RTC o START. La configuración completa mostrada es la que acompaña los estados run16–run23; usa siempre el manifiesto de su disco.
 
 El build compila el kernel residente y la transición, prepara el programa parcheado, crea la imagen y ejecuta la verificación del disco. Las salidas están en `native_cd_r03/original_boot/`: `game.bin`, `game.cue`, `build_report.json`, `payload_manifest.json` y `disc_verification.json`. `JO_SDK_DIR` permite indicar otra ubicación del mismo SDK para este build; algunos scripts históricos de auditoría esperan la ruta canónica.
 
@@ -150,7 +151,7 @@ python3 native_cd_r03/boot_analysis/native_backup/timing_begin/inspect_capture.p
   --require-begins 0 16 --output local_runs/timing_fresh/timing_verification.json
 ```
 
-El horario `coin_start_controls_fresh180.events` añade derecha y A en el mismo arranque para reproducir la observación negativa de `run15`. `right_hold_diagnostic.events` termina su captura antes de la liberación programada: se utiliza solo para observar el mando mantenido y debe producir validación de entrada incompleta. No se presenta como una secuencia completa de botones.
+El horario `coin_start_controls_fresh180.events` añade derecha y A en el mismo arranque. La observación negativa `run15` corresponde al disco anterior `c18ce573…`, sin `--input-before-intback`; el mismo horario no debe presentarse como reproducción de ese fallo con el disco nuevo. `right_hold_diagnostic.events` termina su captura antes de la liberación programada: se utiliza solo para observar el mando mantenido y debe producir validación de entrada incompleta. No se presenta como una secuencia completa de botones.
 
 El capturador de vídeo escribe ahora el MOV temporal en `/tmp` (configurable con `--movie-dir`), conserva el recibo del estado antes de convertir y registra cualquier fallo de conversión. El límite de duración sigue siendo breve; el MP4 no acredita por sí solo la continuidad ni la recepción del mando.
 

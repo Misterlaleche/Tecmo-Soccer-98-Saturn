@@ -547,7 +547,8 @@
     "last result alone does not establish that complete gameplay works",
     "In versions3/4 the leaf-call counters are absent and the file log contains one record.",
     "rtc_rebases is valid only for versions3/4 with phase != 255; terminal capture overwrites offset64 with actual trapped R0.",
-    "Version4 pending_start_edges shares offset68 with trap_r1; only bits0x10/0x20 are input, and only while phase != 255. Multiple same-player presses before consumption coalesce."
+    "Version4 pending_start_edges shares offset68 with trap_r1; only bits0x10/0x20 are input, and only while phase != 255. Multiple same-player presses before consumption coalesce.",
+    "With input_before_intback_enabled, native610 is called at0605e74c and returns to0605e750; the prior profile calls at0605e780/returns0605e784. Resolve the active program profile from its paired manifest."
   ],
   "versions": {
     "1": {
@@ -597,6 +598,7 @@
     "start_edge_latch_enabled": "requires native_input_enabled; forces compact_diagnostics and version4",
     "rtc_io_rebase_enabled": "counts at offset64 only in nonterminal versions3/4",
     "trap_stub_layout": "named_gc or legacy_indexed_13; use explicit retained stub metadata, never infer a named stub by table index",
-    "timing_begin_enabled": "Requires native-backup and therefore native-input; supports00/10/11, retains688 fallback for all other selectors; report layout unchanged."
+    "timing_begin_enabled": "Requires native-backup and therefore native-input; supports00/10/11, retains688 fallback for all other selectors; report layout unchanged.",
+    "input_before_intback_enabled": "Requires native_input_enabled. Reorders the original60-byte VBlank block so native610 runs before optional SGL INTBACK submission on both branches; no report/layout/kernel allocation change."
   }
 }

@@ -1,0 +1,258 @@
+{
+  "passed": true,
+  "kind": "static_proposal_only",
+  "emulator_execution_performed": false,
+  "source_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "current_program_sha256": "4c837fc0d457f16df183de6e16fd65cbab70d8d5bda6c2acad91481b66f44c7e",
+  "current_kernel_sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493",
+  "current_image_sha256": "c18ce57330d462b44870abf3971b67f8c1f112648d5c4869286955b07d982c08",
+  "raw_source_offset": "0x5e748",
+  "program_file_offset": "0x5a748",
+  "runtime_start": "0x605e748",
+  "runtime_end_exclusive": "0x605e784",
+  "original_hex": "c41320088b13e28442087202612462244118622cc55b212be24431083122890342108bfdafef0009d064400b0009c6d0400b0009d06a6002400b0009",
+  "proposed_hex": "d0776002400b0009c41320088b13e28442087202612462244118622cc55b212be24431083122890342108bfdafef0009d062400b0009c6d0400b0009",
+  "original_sha256": "9a41bfbffeec0c88ccff09c54600c15eb2f586dc515c60629a005d598bcdf2da",
+  "proposed_sha256": "bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a",
+  "resident_growth_bytes": 0,
+  "old_direct_edges": [
+    {
+      "source": "0x605e74c",
+      "target": "0x605e776",
+      "opcode": "8b13"
+    },
+    {
+      "source": "0x605e766",
+      "target": "0x605e770",
+      "opcode": "8903"
+    },
+    {
+      "source": "0x605e76a",
+      "target": "0x605e768",
+      "opcode": "8bfd"
+    },
+    {
+      "source": "0x605e76c",
+      "target": "0x605e74e",
+      "opcode": "afef"
+    }
+  ],
+  "proposed_direct_edges": [
+    {
+      "source": "0x605e754",
+      "target": "0x605e77e",
+      "opcode": "8b13"
+    },
+    {
+      "source": "0x605e76e",
+      "target": "0x605e778",
+      "opcode": "8903"
+    },
+    {
+      "source": "0x605e772",
+      "target": "0x605e770",
+      "opcode": "8bfd"
+    },
+    {
+      "source": "0x605e774",
+      "target": "0x605e756",
+      "opcode": "afef"
+    }
+  ],
+  "external_direct_branch_candidates": [],
+  "even_aligned_absolute_pointer_candidates": [],
+  "paths": [
+    {
+      "skip_sgl": false,
+      "original_calls": [
+        "sgl5dd14",
+        "gbr340_callback",
+        "native610"
+      ],
+      "proposed_calls": [
+        "native610",
+        "sgl5dd14",
+        "gbr340_callback"
+      ],
+      "original_path": [
+        "0x0605e748",
+        "0x0605e74a",
+        "0x0605e74c",
+        "0x0605e74e",
+        "0x0605e750",
+        "0x0605e752",
+        "0x0605e754",
+        "0x0605e756",
+        "0x0605e758",
+        "0x0605e75a",
+        "0x0605e75c",
+        "0x0605e75e",
+        "0x0605e760",
+        "0x0605e762",
+        "0x0605e764",
+        "0x0605e766",
+        "0x0605e770",
+        "0x0605e772",
+        "0x0605e776",
+        "0x0605e778",
+        "0x0605e77c",
+        "0x0605e77e",
+        "0x0605e780"
+      ],
+      "proposed_path": [
+        "0x0605e748",
+        "0x0605e74a",
+        "0x0605e74c",
+        "0x0605e750",
+        "0x0605e752",
+        "0x0605e754",
+        "0x0605e756",
+        "0x0605e758",
+        "0x0605e75a",
+        "0x0605e75c",
+        "0x0605e75e",
+        "0x0605e760",
+        "0x0605e762",
+        "0x0605e764",
+        "0x0605e766",
+        "0x0605e768",
+        "0x0605e76a",
+        "0x0605e76c",
+        "0x0605e76e",
+        "0x0605e778",
+        "0x0605e77a",
+        "0x0605e77e",
+        "0x0605e780"
+      ]
+    },
+    {
+      "skip_sgl": true,
+      "original_calls": [
+        "gbr340_callback",
+        "native610"
+      ],
+      "proposed_calls": [
+        "native610",
+        "gbr340_callback"
+      ],
+      "original_path": [
+        "0x0605e748",
+        "0x0605e74a",
+        "0x0605e74c",
+        "0x0605e776",
+        "0x0605e778",
+        "0x0605e77c",
+        "0x0605e77e",
+        "0x0605e780"
+      ],
+      "proposed_path": [
+        "0x0605e748",
+        "0x0605e74a",
+        "0x0605e74c",
+        "0x0605e750",
+        "0x0605e752",
+        "0x0605e754",
+        "0x0605e77e",
+        "0x0605e780"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "exact supplied World Cup program source",
+      "passed": true
+    },
+    {
+      "name": "original sixty-byte signature",
+      "passed": true
+    },
+    {
+      "name": "replacement has exactly sixty bytes",
+      "passed": true
+    },
+    {
+      "name": "condition and FRT wait shift unchanged by eight bytes",
+      "passed": true
+    },
+    {
+      "name": "SGL call and delay slot remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "existing GBR callback remains unchanged",
+      "passed": true
+    },
+    {
+      "name": "native pointer dereference, JSR and delay remain unchanged",
+      "passed": true
+    },
+    {
+      "name": "only the proposed span differs",
+      "passed": true
+    },
+    {
+      "name": "native610 still uses its already-relocated literal cell",
+      "passed": true
+    },
+    {
+      "name": "SGL call still uses its original literal cell",
+      "passed": true
+    },
+    {
+      "name": "private slot and SGL literal values are untouched",
+      "passed": true
+    },
+    {
+      "name": "no direct branch candidate enters from outside the moved span",
+      "passed": true
+    },
+    {
+      "name": "all four internal branch opcodes and targets shift by eight",
+      "passed": true
+    },
+    {
+      "name": "no even-aligned absolute pointer candidate enters moved span",
+      "passed": true
+    },
+    {
+      "name": "original call sequence, skip_sgl=False",
+      "passed": true
+    },
+    {
+      "name": "proposed call sequence, skip_sgl=False",
+      "passed": true
+    },
+    {
+      "name": "original call sequence, skip_sgl=True",
+      "passed": true
+    },
+    {
+      "name": "proposed call sequence, skip_sgl=True",
+      "passed": true
+    },
+    {
+      "name": "current prepared program retains exact original block",
+      "passed": true
+    },
+    {
+      "name": "current private610 pool is already relocated to06003d10",
+      "passed": true
+    }
+  ],
+  "abi_notes": [
+    "The VBlank prologue/epilogue and stack layout are unchanged.",
+    "Each call reloads R0; all call results are ignored.",
+    "Native610 is a no-argument C service preserving ABI callee saves, GBR and IRQ mask.",
+    "The following MOV.B/TST overwrites native610's scratch R0 and T before control flow.",
+    "The timer loop initializes R1/R2 before use; SGL5dd14 initializes its own arguments.",
+    "SGL5dd14 and GBR+340 callback keep their relative order.",
+    "The observed GBR+340 callback is0605e9f0 RTS/NOP; arbitrary future callbacks are not validated.",
+    "Native610 now precedes the FRT wait within the same VBlank; physical Saturn timing is untested."
+  ],
+  "limits": [
+    "A literal/branch scan cannot prove the absence of dynamically computed mid-block targets.",
+    "This audit preserves conditional paths and call counts, not exact instruction timing.",
+    "SMPC SF guard, direct-port masking/restoration and original INTBACK protocol remain unchanged.",
+    "No live source, manifest, image, or capture was modified by this audit."
+  ]
+}

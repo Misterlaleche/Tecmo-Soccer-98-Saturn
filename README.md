@@ -2,7 +2,11 @@
 
 Port en desarrollo de **Tecmo World Cup '98 de Sega ST-V a Sega Saturn**, con carga desde CD y dispositivos que presentan una unidad de CD, como MODE. El trabajo se basa en ejecutar el programa SH-2 original y adaptar sus dependencias del cartucho y del hardware arcade.
 
-**Estado: el motor original acepta START y llega a la selección de equipos; todavía no hay un partido jugable.** El arranque nuevo `run14` conserva un inicio del jugador 1, cero créditos restantes y las marcas de inicio de sesión/jugador correctas. Completa 68 lecturas sin trampa ni error, y una captura real muestra TEAM SELECT, Brasil resaltado y la cuenta atrás. Las pulsaciones de dirección y A en las continuaciones aún no actúan: el lector de mandos queda esperando al SMPC, un problema actualmente en diagnóstico. Las pruebas usan Mednafen, BIOS retail y ningún cartucho de expansión. Falta la prueba en Saturn/MODE físico.
+**Estado: el motor original ya ejecuta Japón–Escocia desde CD, con movimiento y una acción de P1 verificados.** El recorrido acepta START, permite pasar de Brasil a Japón con derecha, confirma Japón con A antes del timeout, atraviesa VIEW MODE y muestra el campo, los jugadores, el marcador y el reloj en marcha. La comparación entre ramas con y sin dirección verifica el cambio de rumbo y de rutina del jugador humano; otra captura demuestra que A entra en su rutina original de acción. `run20_video` conserva 93 lecturas completas, 88 ajustes RTC, kernel intacto y cero errores o trampas registrados. Las pruebas usan Mednafen, BIOS retail y ningún cartucho de expansión. Faltan la comprobación de todas las acciones, audio audible y Saturn/MODE físico.
+
+El cambio que desbloquea los controles adelanta el muestreo nativo de mandos a la solicitud asíncrona INTBACK de SGL. Modifica un bloque comprobado de 60 bytes del programa original, sin aumentar el residente. En el arranque nuevo `run16`, las 9.631 interrupciones tienen 9.631 muestras correctas y ninguna respuesta de ocupado; el kernel sigue terminando en `0x06003cd8`, con 40 bytes libres. [Controles y primer partido](docs/CONTROLES_Y_PARTIDO.md) recoge el contrato, las capturas y sus límites.
+
+La continuación posterior al encuentro alcanza una parada controlada en **`0x688/0x20`**, el servicio de acumulación del tiempo de P1. `run25` conserva 103 cargas completas y kernel intacto. Esta es la siguiente dependencia observada; el cierre completo del partido aún necesita esa integración.
 
 La retención de START conserva el flanco durante las cargas síncronas de CD y lo entrega una sola vez al capturador de entrada original. Las comprobaciones independientes verifican los bytes ejecutados, la contabilidad de créditos y los eventos del mando. La adaptación RTC anterior supera el borrado de RAM observado durante cargas largas y mantiene su traza de diagnóstico.
 
@@ -28,6 +32,11 @@ La guarda original del reloj y su decisión siguen presentes. El adaptador solo 
 | Presentación original | 72 lecturas completadas; trofeo/París con PRESS START BUTTON y CREDIT 1 en vídeo verificado | `original_boot/evidence/run12_start/` |
 | Inicio aceptado | Arranque nuevo: moneda 1, inicio P1 1, crédito 0, selección P1; siguiente llamada `0x688/0x00` | `original_boot/evidence/run13/`, `boot_analysis/input_injection/runtime_run13_start_acceptance.json` |
 | Tiempo e inicio de selección | `0x688/0x00/0x10` ejecutados, 68 lecturas y motor activo; vídeo de TEAM SELECT | `original_boot/evidence/run14/`, `original_boot/evidence/run14_video/`, `boot_analysis/native_backup/timing_begin/` |
+| Muestreo continuo de mando | 9.631 muestras / 9.631 interrupciones y cero ocupado en un arranque nuevo; bloque ejecutado cotejado con el disco | `boot_analysis/input_injection/runtime_run16_sampling_comparison.json` |
+| Equipo y confirmación | Derecha cambia equipo 0→1; A sale del menú con contador 8, antes del timeout | `boot_analysis/input_injection/runtime_run16_right_verification.json`, `runtime_run17_team_confirmation.json` |
+| Primer partido original | JPN–SCO, 0–0, reloj 77; 93 cargas terminadas y residente intacto | `original_boot/evidence/run20_video/` |
+| Movimiento dentro del partido | Derecha cambia el objetivo y la orientación al valor exacto de la tabla original; actor humano vinculado a P1 | `boot_analysis/input_injection/runtime_run21_match_direction.json` |
+| Acción dentro del partido | A entra en la rutina original con selector 1, actor 3 y cadena de llamada humana verificadas | `boot_analysis/input_injection/runtime_run21_action_a_verification.json` |
 
 Cada informe distingue análisis estático, pruebas de host, compilación y ejecución real del binario SH-2. La pantalla de título del proyecto gráfico es una prueba de carga y dibujo; el recorrido del motor original se registra por separado.
 

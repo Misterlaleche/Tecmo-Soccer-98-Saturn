@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "old_exact_current_program": true,
+  "old_patch_count": 61,
+  "new_patch_count": 62,
+  "only_new_span": [
+    "0x605e748",
+    "0x605e784"
+  ],
+  "negative_missing_native_input_rejected": true,
+  "old_program_sha256": "4c837fc0d457f16df183de6e16fd65cbab70d8d5bda6c2acad91481b66f44c7e",
+  "proposed_program_sha256": "f02e3e0f48e499c8b11a32a7914c0eeb185f52dffb771e49984492dad48e95a9",
+  "literal_patch": {
+    "kind": "instruction_referenced_pointer_literal",
+    "raw_offset": 387368,
+    "payload_offset": 370984,
+    "runtime_address": 101050664,
+    "original_be32": 100664848,
+    "replacement_be32": 100678928,
+    "uncached_alias": false,
+    "xrefs": [
+      {
+        "raw_instruction_offset": 386940,
+        "runtime_pc": 101050236,
+        "opcode": "d06a",
+        "destination_register": 0,
+        "literal_runtime_address": 101050664,
+        "instruction": "MOV.L @(disp,PC),Rn"
+      }
+    ],
+    "xref_basis": "xrefs describe original source; live_xrefs describe the reordered program",
+    "live_xrefs": [
+      {
+        "raw_instruction_offset": 386888,
+        "runtime_pc": 101050184,
+        "opcode": "d077",
+        "destination_register": 0,
+        "literal_runtime_address": 101050664,
+        "instruction": "MOV.L @(disp,PC),Rn"
+      }
+    ],
+    "bytes": 4
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "scope": "Static temporal/SMPC-ownership review of local_toolchain proposed60-byte reorder; no original_boot edits, build or emulator execution. Exact candidate byte/ABI review belongs to local_toolchain and hardware_audit.",
+  "source_hashes": {
+    "native_cd_r03/original_boot/input/twc_stv_bridge.c": "300bdae392911eaa907a87d198033a2d577b06e0d5b79ca63564cc8ef21fe4c8",
+    "native_cd_r03/original_boot/input/twc_pad.c": "2552b2a566ad8e95ec14701191387429905b4d0dc5a7647889ae1c0f873be49e",
+    "native_cd_r03/original_boot/input/twc_pad_hw.c": "5375a7aeb990a7173d2973c136abc457d92520bfe4a044b8f5b2a7610673a101",
+    "native_cd_r03/original_boot/input/twc_pad_cpu.s": "eff172368e7f5185606a510d53907aa6ea19b7edbeffc721521769f1ebae6fec",
+    "native_cd_r03/original_boot/kernel.c": "4d2e0ecf41214d1120ca685c6d5ebe175f235c094d3ee953d48272fb031559d8",
+    "cd_environment/sdk/joengine-2026.7/jo_engine/jo/time.h": "cc6cf14279825ca19948bb024653ada8dc891aca249d2c029573c7d3b3ae7568"
+  },
+  "original_order": {
+    "normal": "conditional FRT wait; SGL5dd14; GBR+340 callback; native610",
+    "skip_sgl": "GBR+340 callback; native610"
+  },
+  "proposed_order": {
+    "normal": "native610; original conditional FRT wait; SGL5dd14; GBR+340 callback",
+    "skip_sgl": "native610; GBR+340 callback"
+  },
+  "ownership_findings": [
+    {
+      "fact": "The bridge derives all logical inputs from twc_pad_poll and private state. It does not read original SGL pad records.",
+      "evidence": "twc_stv_bridge.c:twc_bridge_tick and twc_pad.c:twc_pad_poll"
+    },
+    {
+      "fact": "The sampler masks CPU IRQs before reading SF/SR, retains the prior raw sample if SF&1, and otherwise performs temporary direct PIO and restores normal IOSEL/DDRs.",
+      "evidence": "twc_pad_hw.c:twc_pad_hw_sample and twc_pad_cpu.s"
+    },
+    {
+      "fact": "The earlier position does not depend on SGL5dd14 first calling retail344. That call has R4=0080,R5=0000; the PIO sample establishes its own CPU IRQ exclusion.",
+      "evidence": "EPR5dd14..5dd28 and literal5de24..5de2b"
+    },
+    {
+      "fact": "The preserved wait reads SH2 FRT high/low atFFFFFE12/13, not a VDP beam counter. Its baseline remains GBR+B6 and threshold0x44.",
+      "evidence": "EPR5e74e..5e76e; pinned Jo time.h RegisterHighFRC/RegisterLowFRC definitions"
+    },
+    {
+      "fact": "Fresh run15 has GBR+340 callback0605e9f0, whose source is RTS/NOP. The only direct C2D0 store found in program4000..69000 is default initialization5e9ca.",
+      "limit": "This bounded scan does not exclude an indirect future callback assignment."
+    },
+    {
+      "fact": "The bridge clock, credit publisher, dirty accounting and START producer remain one call per VBlank on both source paths; their relative phase becomes earlier.",
+      "condition": "Candidate control-flow verification must retain exactly one610 call on both branches, original SGL optionality, and original callback."
+    }
+  ],
+  "conclusion": "No source-level temporal or SMPC-ownership blocker found for the proposed declared two-digital-pad profile, provided the SF gate and complete both-path control flow are preserved. This is a reviewable adaptation candidate, not a claim that the runtime controls are fixed.",
+  "boundaries": [
+    "SF=1 must still skip; do not busy-wait into the VBlank-end condition or clear SF artificially.",
+    "Temporary PIO restores the owned normal digital-pad mode, not arbitrary custom IOSEL/DDRx/EXLE configuration.",
+    "Do not split sampling and bookkeeping in a way that adds a second poll or duplicates fresh input edges.",
+    "Do not assume the changed phase preserves arbitrary future user callbacks; the current callback is proven idle, and its invocation is retained.",
+    "The unchanged FRT threshold remains a lower elapsed-time gate; no exact physical duration or deadline equivalence is claimed.",
+    "RTC status continues through the existing INTBACK interrupt; the native canonical frame clock does not consume those status bytes.",
+    "Fresh native direction/A press, hold/release, credit/START and resident integrity remain runtime acceptance evidence; root owns execution."
+  ],
+  "exact_proposal_review": {
+    "proposal_path": "native_cd_r03/original_boot/prototypes/input_phase/proposal.json",
+    "proposal_sha256": "c560f498113d6f80d653254a6879a9a3f5c9cd269adb041d0142af718625b780",
+    "candidate_sha256": "bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a",
+    "fresh_run15_state_sha256": "6b9352a182d4d20a27babf90b997f048326369b07c754ac237fd87049abc3264",
+    "checks": {
+      "original_epr_identity": true,
+      "candidate_hash": true,
+      "exact_original_span": true,
+      "same_sixty_byte_extent": true,
+      "native_call_pool_still5e928": true,
+      "sgl_call_pool_still5e904": true,
+      "prepared_native_pool_is_private610": true,
+      "prepared_sgl_pool_is_original5dd14": true,
+      "fresh_state_private610_is_native_wrapper": true,
+      "fresh_state_callback_is_original_idle_leaf": true,
+      "frt_condition_and_delay_unchanged": true,
+      "callback_load_jsr_nop_retained": true,
+      "sf_busy_skip_and_restore_still_present": true,
+      "irq_lock_precedes_sf_read": true,
+      "normal_owned_pio_restore_unchanged": true,
+      "candidate_timer_still_uses_frt_address": true,
+      "live_program_still_frozen_original": true,
+      "kernel_unchanged": true,
+      "disc_unchanged": true
+    },
+    "passed": true,
+    "conclusion": "No concrete SMPC ownership or literal-target blocker found. The independent hardware audit owns full call-clobber/path liveness. Native control response remains an execution acceptance test."
+  }
+}

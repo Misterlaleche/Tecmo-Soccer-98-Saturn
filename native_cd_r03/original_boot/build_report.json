@@ -11,6 +11,7 @@
   "compact_diagnostics": true,
   "start_edge_latch_enabled": true,
   "timing_begin_enabled": true,
+  "input_before_intback_enabled": true,
   "commands": [
     [
       "/workspace/scratch/9ccfcf27ee46/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
@@ -874,7 +875,8 @@
       "--rtc-io-rebase",
       "--compact-diagnostics",
       "--start-edge-latch",
-      "--timing-begin"
+      "--timing-begin",
+      "--input-before-intback"
     ],
     [
       "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
@@ -909,12 +911,12 @@
     {
       "name": "game.elf",
       "bytes": 45088,
-      "sha256": "ce217588be98a3e9e0e41d2dbd565896aff77938e7f868d21ae69b4f95bf149c"
+      "sha256": "c281918cd35833d8903705ca3bad57ae2fb9ff3592d282374f879b54a130579f"
     },
     {
       "name": "game.raw",
       "bytes": 34346,
-      "sha256": "e77160f7dfe73a6bd960d3195ca978818443ef29e55111a6c9a7ec33e5effe3c"
+      "sha256": "e776cba1a2820ba5ea4bf5658112f982904e5db9efbca8c071adeafbae8e9a78"
     },
     {
       "name": "game.ip.bin",
@@ -924,12 +926,12 @@
     {
       "name": "game.iso",
       "bytes": 16715776,
-      "sha256": "460d56fe2479b866f1d92650041de1bc5f65930267f1e6fe090e71fca67795dd"
+      "sha256": "9517f54a3fb7ff92b7fbb31dd7289a6130f6eef3b2a407eb3b91c882c8554f54"
     },
     {
       "name": "game.bin",
       "bytes": 19197024,
-      "sha256": "c18ce57330d462b44870abf3971b67f8c1f112648d5c4869286955b07d982c08"
+      "sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49"
     },
     {
       "name": "game.cue",

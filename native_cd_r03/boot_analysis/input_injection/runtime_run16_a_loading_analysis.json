@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "kind": "input timing diagnostic, not a team-confirmation success report",
+  "checks": [
+    {
+      "name": "actual states match receipts and unchanged resident",
+      "passed": true
+    },
+    {
+      "name": "A trial is a verified resume with completed A-only events",
+      "passed": true
+    },
+    {
+      "name": "both snapshots are process1 synchronous CD reads",
+      "passed": true
+    },
+    {
+      "name": "selector remains suspended at the same wait with selected cursor",
+      "passed": true
+    },
+    {
+      "name": "native sampler continues successful refreshes during load",
+      "passed": true
+    }
+  ],
+  "observation_checks_passed": true,
+  "snapshots": [
+    {
+      "capture": "run16_right",
+      "state_sha256": "ead406453b7c76c0d41e75aced57c810d40ef6305331bb6c8e1865fba92ee81c",
+      "receipt": {
+        "run_receipt_present": true,
+        "exit_code": 0,
+        "state_hash_in_receipt": true,
+        "inputs_unchanged_during_run": true,
+        "resume_requested": true,
+        "resume_verified": true,
+        "source_autosave_sha256": "fe8b0032c6fe9a64579fa0338c7e5699720f5f4a553f99485d51401e1113062e",
+        "input_injection_validated": true,
+        "executed_disc_sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49",
+        "sha256": "83ccfba4ed8e250112f3069a433bc072a6df0981c7c47b6bcbaa66e510b02405"
+      },
+      "events": {
+        "present": true,
+        "sha256": "b8213a61abccf0f48b15399af2792d22dce0faa26e411d7279882089cd26cbc6",
+        "events": [
+          {
+            "type": "key_event",
+            "index": 0,
+            "scheduled_ms": 1000,
+            "monotonic_ms": 51773723,
+            "elapsed_ms": 1000,
+            "scancode": 7,
+            "down": 1,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 1,
+            "scheduled_ms": 1300,
+            "monotonic_ms": 51774023,
+            "elapsed_ms": 1300,
+            "scancode": 7,
+            "down": 0,
+            "push_result": 1
+          }
+        ],
+        "held_scancodes_at_log_end": [],
+        "script_complete": true,
+        "injector_error": false
+      },
+      "phase": 4,
+      "completed_reads": 68,
+      "active_file": "TEXTM1.DAT",
+      "reader_call_pc": 100692708,
+      "destination": 2670592,
+      "size": 5912,
+      "active_tcb": 101154888,
+      "selector_tcb_words": [
+        8388609,
+        101480360,
+        100697574,
+        101479424
+      ],
+      "selector_saved_pr": 100998072,
+      "selector_cursor": [
+        2,
+        0
+      ],
+      "game_inputs": {
+        "held": [
+          32768,
+          0
+        ],
+        "pressed": [
+          0,
+          0
+        ],
+        "previous_pressed": [
+          32768,
+          0
+        ],
+        "repeat": [
+          0,
+          0
+        ]
+      },
+      "native_raw": 65535,
+      "sgl_current": 65535,
+      "frame": {
+        "raw_p1": 65535,
+        "raw_p2": 65535,
+        "samples": 9822,
+        "busy": 0,
+        "connected": 3,
+        "unsupported": 0,
+        "last_sf": 128,
+        "last_sr": 207,
+        "frames": 9822,
+        "clock": 9849,
+        "last_error": 0,
+        "commits": 3
+      },
+      "resident_matches": true
+    },
+    {
+      "capture": "run16_confirm_a",
+      "state_sha256": "6f52b1769d4821bbc45a2eed3c4898c9299ddb624f01f468d3406f7fee291159",
+      "receipt": {
+        "run_receipt_present": true,
+        "exit_code": 0,
+        "state_hash_in_receipt": true,
+        "inputs_unchanged_during_run": true,
+        "resume_requested": true,
+        "resume_verified": true,
+        "source_autosave_sha256": "ead406453b7c76c0d41e75aced57c810d40ef6305331bb6c8e1865fba92ee81c",
+        "input_injection_validated": true,
+        "executed_disc_sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49",
+        "sha256": "f56743f874c694db5a6fdd1f69d7331ebcfd5fc1a2034936abad0927f63d02c1"
+      },
+      "events": {
+        "present": true,
+        "sha256": "ebfa0427f79ba0c9c26c2a2fa27f8b952ea0cd6441bfc579c30cecb557b29ae1",
+        "events": [
+          {
+            "type": "key_event",
+            "index": 0,
+            "scheduled_ms": 1000,
+            "monotonic_ms": 51852029,
+            "elapsed_ms": 1000,
+            "scancode": 89,
+            "down": 1,
+            "push_result": 1
+          },
+          {
+            "type": "key_event",
+            "index": 1,
+            "scheduled_ms": 1300,
+            "monotonic_ms": 51852329,
+            "elapsed_ms": 1300,
+            "scancode": 89,
+            "down": 0,
+            "push_result": 1
+          }
+        ],
+        "held_scancodes_at_log_end": [],
+        "script_complete": true,
+        "injector_error": false
+      },
+      "phase": 4,
+      "completed_reads": 69,
+      "active_file": "TEXHM17.DAT",
+      "reader_call_pc": 100692766,
+      "destination": 2727936,
+      "size": 55668,
+      "active_tcb": 101154888,
+      "selector_tcb_words": [
+        8388609,
+        101480360,
+        100697574,
+        101479424
+      ],
+      "selector_saved_pr": 100998072,
+      "selector_cursor": [
+        2,
+        0
+      ],
+      "game_inputs": {
+        "held": [
+          32768,
+          0
+        ],
+        "pressed": [
+          0,
+          0
+        ],
+        "previous_pressed": [
+          32768,
+          0
+        ],
+        "repeat": [
+          0,
+          0
+        ]
+      },
+      "native_raw": 65535,
+      "sgl_current": 65535,
+      "frame": {
+        "raw_p1": 65535,
+        "raw_p2": 65535,
+        "samples": 9939,
+        "busy": 0,
+        "connected": 3,
+        "unsupported": 0,
+        "last_sf": 0,
+        "last_sr": 207,
+        "frames": 9939,
+        "clock": 9966,
+        "last_error": 0,
+        "commits": 3
+      },
+      "resident_matches": true
+    }
+  ],
+  "conclusion": "The A-only trial spans ongoing Japan-resource CD work, with the original selector suspended and game input snapshot unchanged. It does not establish that the selector consumed A. Native sampling is now working; this is a different boundary from the earlier SMPC sampling starvation.",
+  "source_context": "Main043e4 input snapshot runs after the cooperative scheduler. SGL edge records continue updating in VBlank while a synchronous read blocks that scheduler; onlySTART currently has a retained-edge adapter.",
+  "limits": [
+    "No A-confirmation claim is made from these two captures.",
+    "A later test must distinguish a consumed button from original selection timeout.",
+    "Game77f70 is previous_pressed; older diagnostic released labels for that address were incorrect, with raw values unchanged."
+  ]
+}

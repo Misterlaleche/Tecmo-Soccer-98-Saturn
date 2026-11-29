@@ -1,0 +1,956 @@
+{
+  "schema": 1,
+  "passed": true,
+  "checks": [
+    {
+      "name": "verified supplied EPR is the original source",
+      "passed": true
+    },
+    {
+      "name": "all inspected action and stack-frame instructions are original in both captures",
+      "passed": true
+    },
+    {
+      "name": "source A edge and action target literals are exact",
+      "passed": true
+    },
+    {
+      "name": "actual state hashes match both receipts",
+      "passed": true
+    },
+    {
+      "name": "action capture is a verified direct resume of the baseline",
+      "passed": true
+    },
+    {
+      "name": "same unchanged disc and clean emulator exits are recorded",
+      "passed": true
+    },
+    {
+      "name": "live kernel and reviewed input order remain intact",
+      "passed": true
+    },
+    {
+      "name": "only a complete A press/release was injected through the real SDL event path",
+      "passed": true
+    },
+    {
+      "name": "native sampler advanced on every frame without input or resident error",
+      "passed": true
+    },
+    {
+      "name": "actor3 stays assigned to the original human port0 path",
+      "passed": true
+    },
+    {
+      "name": "actor3 coroutine advanced from ordinary human possession wait to the action leaf",
+      "passed": true
+    },
+    {
+      "name": "source-derived leaf frame preserves selector1 and exact human actor arguments",
+      "passed": true
+    },
+    {
+      "name": "source-derived caller frame links back to the original human action invocation",
+      "passed": true
+    },
+    {
+      "name": "original ball state progresses out of held possession with positive vertical field",
+      "passed": true
+    },
+    {
+      "name": "credit ledger and selected-player state are unaffected by action",
+      "passed": true
+    },
+    {
+      "name": "action completes its physical/native/SGL release without a terminal service stop",
+      "passed": true
+    }
+  ],
+  "scope": "Actual original in-match action-A dispatch, established by verified input and source-derived saved coroutine frames",
+  "before": {
+    "capture": "run20_video",
+    "actual_mca_sha256": "2f2939b19b928739bce59ec2f416496d159f28c16409090b138ccdcfd265c33f",
+    "receipt": {
+      "run_receipt_present": true,
+      "exit_code": 0,
+      "state_hash_in_receipt": true,
+      "inputs_unchanged_during_run": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_autosave_sha256": "cffbf60193c2817dbf955f58336b87d23fe193c5f9e4e7a540c90d4d40a9d4c7",
+      "input_injection_validated": null,
+      "executed_disc_sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49",
+      "sha256": "a2463c6fa498f00f100ea18db12b621a6d0db6cbbf204270d4f1e8f3761a24b6"
+    },
+    "vblank_input_block_sha256": "bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a",
+    "frozen_resident_matches": true,
+    "frame": {
+      "raw_p1": 65535,
+      "raw_p2": 65535,
+      "samples": 14809,
+      "busy": 0,
+      "connected": 3,
+      "unsupported": 0,
+      "last_sf": 128,
+      "last_sr": 207,
+      "frames": 14809,
+      "clock": 14850,
+      "last_error": 0,
+      "commits": 3
+    },
+    "native_logical_ports": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_input_error": 0,
+    "native_credit_ledger": {
+      "coins": [
+        1,
+        0
+      ],
+      "awarded": 1,
+      "starts": [
+        1,
+        0
+      ],
+      "continues": [
+        0,
+        0
+      ],
+      "credits": 0
+    },
+    "jamma_shadow_address": 100678860,
+    "jamma_shadow_hex": "ffffffffffffffffffffffff",
+    "private_players": [
+      {
+        "address": 100679176,
+        "current": 0,
+        "previous": 0,
+        "pressed": 0,
+        "released": 0
+      },
+      {
+        "address": 100679184,
+        "current": 0,
+        "previous": 0,
+        "pressed": 0,
+        "released": 0
+      }
+    ],
+    "sgl_players": [
+      {
+        "address": 101049196,
+        "id": 2,
+        "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+        "current_active_low": 65535,
+        "press_active_low": 65535,
+        "release_active_low": 65535
+      },
+      {
+        "address": 101049220,
+        "id": 2,
+        "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+        "current_active_low": 65535,
+        "press_active_low": 65535,
+        "release_active_low": 65535
+      }
+    ],
+    "game_inputs": {
+      "held": [
+        0,
+        0
+      ],
+      "pressed": [
+        0,
+        0
+      ],
+      "previous_pressed": [
+        0,
+        0
+      ],
+      "repeat": [
+        0,
+        0
+      ]
+    },
+    "game_input_layout_note": "Original4418..442a copies the previous pressed word77f6c to77f70 before refreshing it;77f70 is not a release word.",
+    "p1_team": 1,
+    "p2_team": 13,
+    "selected_players": 1,
+    "pending_start_edges": 0,
+    "sgl_command_bytes": {
+      "060fffbd": 13,
+      "060fffba": 6,
+      "060fffb9": 0,
+      "060fff98": 0,
+      "060fffbc": 13
+    },
+    "phase": 5,
+    "error": 0,
+    "completed_reads": 93,
+    "smpc": {
+      "SF": {
+        "raw_hex": "01",
+        "serialized_little_endian_unsigned": 1
+      },
+      "SR": {
+        "raw_hex": "6f",
+        "serialized_little_endian_unsigned": 111
+      },
+      "IREG": {
+        "raw_hex": "80f8f000000000"
+      },
+      "OREG": {
+        "raw_hex": "8020260b2910422100047f420000000000000000000000000000000000000010"
+      },
+      "ExecutingCommand": {
+        "raw_hex": "10000000",
+        "serialized_little_endian_unsigned": 16
+      },
+      "PendingCommand": {
+        "raw_hex": "ffffffff",
+        "serialized_little_endian_unsigned": 4294967295
+      },
+      "SubPhase": {
+        "raw_hex": "1d000000",
+        "serialized_little_endian_unsigned": 29
+      },
+      "DirectModeEn": {
+        "raw_hex": "0000",
+        "serialized_little_endian_unsigned": 0
+      },
+      "IOBusState": {
+        "raw_hex": "7c7c",
+        "serialized_little_endian_unsigned": 31868
+      },
+      "&DataOut[0][0]": {
+        "raw_hex": "00600060",
+        "serialized_little_endian_unsigned": 1610637312
+      },
+      "&DataDir[0][0]": {
+        "raw_hex": "00000000",
+        "serialized_little_endian_unsigned": 0
+      },
+      "vb": {
+        "raw_hex": "01",
+        "serialized_little_endian_unsigned": 1
+      },
+      "vsync": {
+        "raw_hex": "00",
+        "serialized_little_endian_unsigned": 0
+      },
+      "PendingVB": {
+        "raw_hex": "00",
+        "serialized_little_endian_unsigned": 0
+      },
+      "IR0WA": {
+        "raw_hex": "00",
+        "serialized_little_endian_unsigned": 0
+      },
+      "IR0WX": {
+        "raw_hex": "00",
+        "serialized_little_endian_unsigned": 0
+      },
+      "JRS.NextContBit": {
+        "raw_hex": "00",
+        "serialized_little_endian_unsigned": 0
+      }
+    },
+    "physical_gamepad_serialization": {
+      "port0": {
+        "serialized_raw_hex": "ffcf",
+        "serialized_little_endian_unsigned": 53247
+      },
+      "port1": {
+        "serialized_raw_hex": "ffcf",
+        "serialized_little_endian_unsigned": 53247
+      }
+    },
+    "events": {
+      "present": false
+    }
+  },
+  "after": {
+    "capture": "run21_action_a",
+    "actual_mca_sha256": "9b651e57bfc95be90fc145028f680ad6fb0074067c4ac24ba3611fd892295c52",
+    "receipt": {
+      "run_receipt_present": true,
+      "exit_code": 0,
+      "state_hash_in_receipt": true,
+      "inputs_unchanged_during_run": true,
+      "resume_requested": true,
+      "resume_verified": true,
+      "source_autosave_sha256": "2f2939b19b928739bce59ec2f416496d159f28c16409090b138ccdcfd265c33f",
+      "input_injection_validated": true,
+      "executed_disc_sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49",
+      "sha256": "cfc3061e6e314ef9e173b5cbac2d85d9e29b48cfd6bf1e0ea6378cc940fd5bd6"
+    },
+    "vblank_input_block_sha256": "bde8278aa80f071f0d572484c2f9c42d78a43f55bbb87490db6db44714004b0a",
+    "frozen_resident_matches": true,
+    "frame": {
+      "raw_p1": 65535,
+      "raw_p2": 65535,
+      "samples": 14892,
+      "busy": 0,
+      "connected": 3,
+      "unsupported": 0,
+      "last_sf": 128,
+      "last_sr": 207,
+      "frames": 14892,
+      "clock": 14934,
+      "last_error": 0,
+      "commits": 3
+    },
+    "native_logical_ports": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "native_input_error": 0,
+    "native_credit_ledger": {
+      "coins": [
+        1,
+        0
+      ],
+      "awarded": 1,
+      "starts": [
+        1,
+        0
+      ],
+      "continues": [
+        0,
+        0
+      ],
+      "credits": 0
+    },
+    "jamma_shadow_address": 100678860,
+    "jamma_shadow_hex": "ffffffffffffffffffffffff",
+    "private_players": [
+      {
+        "address": 100679176,
+        "current": 0,
+        "previous": 0,
+        "pressed": 0,
+        "released": 0
+      },
+      {
+        "address": 100679184,
+        "current": 0,
+        "previous": 0,
+        "pressed": 0,
+        "released": 0
+      }
+    ],
+    "sgl_players": [
+      {
+        "address": 101049196,
+        "id": 2,
+        "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+        "current_active_low": 65535,
+        "press_active_low": 65535,
+        "release_active_low": 65535
+      },
+      {
+        "address": 101049220,
+        "id": 2,
+        "record_hex": "0200ffffffffffff00000000000000000000000000000000",
+        "current_active_low": 65535,
+        "press_active_low": 65535,
+        "release_active_low": 65535
+      }
+    ],
+    "game_inputs": {
+      "held": [
+        0,
+        0
+      ],
+      "pressed": [
+        0,
+        0
+      ],
+      "previous_pressed": [
+        0,
+        0
+      ],
+      "repeat": [
+        0,
+        0
+      ]
+    },
+    "game_input_layout_note": "Original4418..442a copies the previous pressed word77f6c to77f70 before refreshing it;77f70 is not a release word.",
+    "p1_team": 1,
+    "p2_team": 13,
+    "selected_players": 1,
+    "pending_start_edges": 0,
+    "sgl_command_bytes": {
+      "060fffbd": 13,
+      "060fffba": 6,
+      "060fffb9": 0,
+      "060fff98": 0,
+      "060fffbc": 13
+    },
+    "phase": 5,
+    "error": 0,
+    "completed_reads": 93,
+    "smpc": {
+      "SF": {
+        "raw_hex": "01",
+        "serialized_little_endian_unsigned": 1
+      },
+      "SR": {
+        "raw_hex": "6f",
+        "serialized_little_endian_unsigned": 111
+      },
+      "IREG": {
+        "raw_hex": "80f8f000000000"
+      },
+      "OREG": {
+        "raw_hex": "8020260b2910422200047f420000000000000000000000000000000000000010"
+      },
+      "ExecutingCommand": {
+        "raw_hex": "10000000",
+        "serialized_little_endian_unsigned": 16
+      },
+      "PendingCommand": {
+        "raw_hex": "ffffffff",
+        "serialized_little_endian_unsigned": 4294967295
+      },
+      "SubPhase": {
+        "raw_hex": "1d000000",
+        "serialized_little_endian_unsigned": 29
+      },
+      "DirectModeEn": {
+        "raw_hex": "0000",
+        "serialized_little_endian_unsigned": 0
+      },
+      "IOBusState": {
+        "raw_hex": "7c7c",
+        "serialized_little_endian_unsigned": 31868
+      },
+      "&DataOut[0][0]": {
+        "raw_hex": "00600060",
+        "serialized_little_endian_unsigned": 1610637312
+      },
+      "&DataDir[0][0]": {
+        "raw_hex": "00000000",
+        "serialized_little_endian_unsigned": 0
+      },
+      "vb": {
+        "raw_hex": "01",
+        "serialized_little_endian_unsigned": 1
+      },
+      "vsync": {
+        "raw_hex": "00",
+        "serialized_little_endian_unsigned": 0
+      },
+      "PendingVB": {
+        "raw_hex": "00",
+        "serialized_little_endian_unsigned": 0
+      },
+      "IR0WA": {
+        "raw_hex": "00",
+        "serialized_little_endian_unsigned": 0
+      },
+      "IR0WX": {
+        "raw_hex": "00",
+        "serialized_little_endian_unsigned": 0
+      },
+      "JRS.NextContBit": {
+        "raw_hex": "00",
+        "serialized_little_endian_unsigned": 0
+      }
+    },
+    "physical_gamepad_serialization": {
+      "port0": {
+        "serialized_raw_hex": "ffcf",
+        "serialized_little_endian_unsigned": 53247
+      },
+      "port1": {
+        "serialized_raw_hex": "ffcf",
+        "serialized_little_endian_unsigned": 53247
+      }
+    },
+    "events": {
+      "present": true,
+      "sha256": "f4bf777fa8e75f9a757aa75f6c489110f3ab2432ae264228fbca537f2035e6c4",
+      "events": [
+        {
+          "type": "key_event",
+          "index": 0,
+          "scheduled_ms": 1000,
+          "monotonic_ms": 52917452,
+          "elapsed_ms": 1001,
+          "scancode": 89,
+          "down": 1,
+          "push_result": 1
+        },
+        {
+          "type": "key_event",
+          "index": 1,
+          "scheduled_ms": 1300,
+          "monotonic_ms": 52917751,
+          "elapsed_ms": 1300,
+          "scancode": 89,
+          "down": 0,
+          "push_result": 1
+        }
+      ],
+      "held_scancodes_at_log_end": [],
+      "script_complete": true,
+      "injector_error": false
+    }
+  },
+  "match_before": {
+    "p1_actor_index": 3,
+    "p2_actor_index": 19,
+    "p1_port_assignment": 0,
+    "selection_gate79448": 1,
+    "camera_heading77f64": 0,
+    "match_timer7654e": 77,
+    "possession_word76f44": 3,
+    "direction_table": [
+      0,
+      0,
+      32768,
+      0,
+      49152,
+      57344,
+      40960,
+      0,
+      16384,
+      8192,
+      24576,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "selected_actor": {
+      "index": 3,
+      "address": 101151064,
+      "flags": 32772,
+      "state_byte2": 6,
+      "state_byte4": 6,
+      "port": 0,
+      "human_flag": true,
+      "heading08": 41462,
+      "heading0a": 41462,
+      "requested_heading94": 41462,
+      "coordinate_fields_14_18_1c": [
+        -74489493,
+        4804922,
+        0
+      ],
+      "scalar38": 171714,
+      "task": {
+        "index": 17,
+        "packed_status_count": 8388609,
+        "saved_sp": 101464980,
+        "entry": 100764672,
+        "stack_low": 101464064,
+        "frame": {
+          "pr": 100773772,
+          "r14": 101151064,
+          "r13": 0,
+          "r12": 3,
+          "r11": 61440,
+          "r10": 101154664,
+          "r9": 100685364,
+          "r8": 100808316
+        }
+      }
+    },
+    "actor2": {
+      "index": 2,
+      "address": 101150888,
+      "flags": 32768,
+      "state_byte2": 2,
+      "state_byte4": 2,
+      "port": 0,
+      "human_flag": false,
+      "heading08": 49542,
+      "heading0a": 49542,
+      "requested_heading94": 49542,
+      "coordinate_fields_14_18_1c": [
+        -82458452,
+        7885355,
+        0
+      ],
+      "scalar38": 0,
+      "task": {
+        "index": 16,
+        "packed_status_count": 8388609,
+        "saved_sp": 101466000,
+        "entry": 100764672,
+        "stack_low": 101465088,
+        "frame": {
+          "pr": 100786712,
+          "r14": 100765824,
+          "r13": 100685364,
+          "r12": 101150888,
+          "r11": 6,
+          "r10": 100809220,
+          "r9": 101150530,
+          "r8": 101150530
+        }
+      }
+    },
+    "actor3": {
+      "index": 3,
+      "address": 101151064,
+      "flags": 32772,
+      "state_byte2": 6,
+      "state_byte4": 6,
+      "port": 0,
+      "human_flag": true,
+      "heading08": 41462,
+      "heading0a": 41462,
+      "requested_heading94": 41462,
+      "coordinate_fields_14_18_1c": [
+        -74489493,
+        4804922,
+        0
+      ],
+      "scalar38": 171714,
+      "task": {
+        "index": 17,
+        "packed_status_count": 8388609,
+        "saved_sp": 101464980,
+        "entry": 100764672,
+        "stack_low": 101464064,
+        "frame": {
+          "pr": 100773772,
+          "r14": 101151064,
+          "r13": 0,
+          "r12": 3,
+          "r11": 61440,
+          "r10": 101154664,
+          "r9": 100685364,
+          "r8": 100808316
+        }
+      }
+    },
+    "ball_actor22": {
+      "index": 22,
+      "address": 101154408,
+      "flags": 32768,
+      "state_byte2": 4,
+      "state_byte4": 0,
+      "port": 0,
+      "human_flag": false,
+      "heading08": 41462,
+      "heading0a": 18789,
+      "requested_heading94": 0,
+      "coordinate_fields_14_18_1c": [
+        -75243675,
+        5489789,
+        0
+      ],
+      "scalar38": 206056,
+      "task": {
+        "index": 36,
+        "packed_status_count": 8388609,
+        "saved_sp": 101445600,
+        "entry": 100764860,
+        "stack_low": 101444608,
+        "frame": {
+          "pr": 100764880,
+          "r14": 1,
+          "r13": 100838184,
+          "r12": 101150524,
+          "r11": 100852520,
+          "r10": 100685364,
+          "r9": 100685240,
+          "r8": 101150530
+        }
+      }
+    }
+  },
+  "match_after": {
+    "p1_actor_index": 3,
+    "p2_actor_index": 21,
+    "p1_port_assignment": 0,
+    "selection_gate79448": 1,
+    "camera_heading77f64": 0,
+    "match_timer7654e": 75,
+    "possession_word76f44": 22,
+    "direction_table": [
+      0,
+      0,
+      32768,
+      0,
+      49152,
+      57344,
+      40960,
+      0,
+      16384,
+      8192,
+      24576,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "selected_actor": {
+      "index": 3,
+      "address": 101151064,
+      "flags": 32772,
+      "state_byte2": 6,
+      "state_byte4": 6,
+      "port": 0,
+      "human_flag": true,
+      "heading08": 19804,
+      "heading0a": 16433,
+      "requested_heading94": 41462,
+      "coordinate_fields_14_18_1c": [
+        -75532259,
+        8754583,
+        0
+      ],
+      "scalar38": 242484,
+      "task": {
+        "index": 17,
+        "packed_status_count": 8388609,
+        "saved_sp": 101464928,
+        "entry": 100764672,
+        "stack_low": 101464064,
+        "frame": {
+          "pr": 100823872,
+          "r14": 101151064,
+          "r13": 100685364,
+          "r12": 64,
+          "r11": 101151064,
+          "r10": 24576,
+          "r9": 100685364,
+          "r8": 100808316
+        }
+      }
+    },
+    "actor2": {
+      "index": 2,
+      "address": 101150888,
+      "flags": 32768,
+      "state_byte2": 2,
+      "state_byte4": 2,
+      "port": 0,
+      "human_flag": false,
+      "heading08": 41159,
+      "heading0a": 41159,
+      "requested_heading94": 49542,
+      "coordinate_fields_14_18_1c": [
+        -97747322,
+        9585512,
+        0
+      ],
+      "scalar38": 281792,
+      "task": {
+        "index": 16,
+        "packed_status_count": 8388609,
+        "saved_sp": 101466000,
+        "entry": 100764672,
+        "stack_low": 101465088,
+        "frame": {
+          "pr": 100786712,
+          "r14": 100765824,
+          "r13": 100685364,
+          "r12": 101150888,
+          "r11": 1,
+          "r10": 100809220,
+          "r9": 101150530,
+          "r8": 101150530
+        }
+      }
+    },
+    "actor3": {
+      "index": 3,
+      "address": 101151064,
+      "flags": 32772,
+      "state_byte2": 6,
+      "state_byte4": 6,
+      "port": 0,
+      "human_flag": true,
+      "heading08": 19804,
+      "heading0a": 16433,
+      "requested_heading94": 41462,
+      "coordinate_fields_14_18_1c": [
+        -75532259,
+        8754583,
+        0
+      ],
+      "scalar38": 242484,
+      "task": {
+        "index": 17,
+        "packed_status_count": 8388609,
+        "saved_sp": 101464928,
+        "entry": 100764672,
+        "stack_low": 101464064,
+        "frame": {
+          "pr": 100823872,
+          "r14": 101151064,
+          "r13": 100685364,
+          "r12": 64,
+          "r11": 101151064,
+          "r10": 24576,
+          "r9": 100685364,
+          "r8": 100808316
+        }
+      }
+    },
+    "ball_actor22": {
+      "index": 22,
+      "address": 101154408,
+      "flags": 32768,
+      "state_byte2": 8,
+      "state_byte4": 0,
+      "port": 0,
+      "human_flag": false,
+      "heading08": 16433,
+      "heading0a": 34044,
+      "requested_heading94": 0,
+      "coordinate_fields_14_18_1c": [
+        -64381390,
+        8770229,
+        1080000
+      ],
+      "scalar38": 893836,
+      "task": {
+        "index": 36,
+        "packed_status_count": 8388609,
+        "saved_sp": 101445600,
+        "entry": 100764860,
+        "stack_low": 101444608,
+        "frame": {
+          "pr": 100764880,
+          "r14": 1,
+          "r13": 100838184,
+          "r12": 101150524,
+          "r11": 100852520,
+          "r10": 100685364,
+          "r9": 100685240,
+          "r8": 101150530
+        }
+      }
+    }
+  },
+  "frame_delta": {
+    "frames": 83,
+    "samples": 83,
+    "busy": 0,
+    "clock": 84
+  },
+  "saved_call_chain": {
+    "task_saved_sp": 101464928,
+    "yield_frame_bytes": 32,
+    "leaf_local_bytes": 4,
+    "leaf_saved_pr_offset": 36,
+    "leaf_return": 100775366,
+    "leaf_saved_r10": 101154664,
+    "leaf_saved_r11": 100808416,
+    "leaf_saved_selector_r12": 1,
+    "leaf_saved_actor_index_r13": 3,
+    "leaf_saved_actor_r14": 101151064,
+    "selector_local_offset": 60,
+    "selector_saved_pr_offset": 64,
+    "selector_return": 100773420,
+    "selector_saved_actor_index_r12": 3,
+    "selector_saved_port_r13": 0,
+    "selector_saved_actor_r14": 101151064,
+    "stack_bytes_hex": "060273400607715806005634000000400607715800006000060056340602367c0607716c0601b5c606077f68060236e0000000010000000306077158000000000601ae2c0000f000000000030000000006077158"
+  },
+  "source": {
+    "epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+    "spans": [
+      {
+        "name": "human_possession_action_caller",
+        "raw_start": 110102,
+        "raw_end_exclusive": 110142,
+        "sha256": "454eaacc782c9dfbd297cc032bba8cd96b9476dab9ae50fdbba496a220d96bdb",
+        "both_live_match": true
+      },
+      {
+        "name": "possession_gate_and_tail_dispatch",
+        "raw_start": 111218,
+        "raw_end_exclusive": 111286,
+        "sha256": "09f67ffd3ff302be7c1476db0861d80b5179d0e45dd08aaa70e964473d140581",
+        "both_live_match": true
+      },
+      {
+        "name": "action_input_reader",
+        "raw_start": 111516,
+        "raw_end_exclusive": 111648,
+        "sha256": "54a8d7303db8ce24ae5c70a3f0e5a5858a316d0585f48e40b73657c59df9d302",
+        "both_live_match": true
+      },
+      {
+        "name": "single_A_previous_edge_test",
+        "raw_start": 111904,
+        "raw_end_exclusive": 111932,
+        "sha256": "3cfd4a07ae9b9ad881600ce24353e44c5e3759fe5d475608f73ae31df50ae5bb",
+        "both_live_match": true
+      },
+      {
+        "name": "action_selector_prologue",
+        "raw_start": 111986,
+        "raw_end_exclusive": 112016,
+        "sha256": "c7d36ef86cec7f5cf0c262e24cde63e7e38c2c0564990c55f0c33fc7846c9014",
+        "both_live_match": true
+      },
+      {
+        "name": "action_A_literals_and_call",
+        "raw_start": 112040,
+        "raw_end_exclusive": 112074,
+        "sha256": "18a595692eaf02ee9b121fd4a9dea8839e5d6013b557ef5d44800c7d9786a9c3",
+        "both_live_match": true
+      },
+      {
+        "name": "action_A_target_literal",
+        "raw_start": 112264,
+        "raw_end_exclusive": 112268,
+        "sha256": "ae28615d53c73a2342abb83816a3828cc78eaaaac10493fab860fc5588975d1e",
+        "both_live_match": true
+      },
+      {
+        "name": "action_leaf_prologue",
+        "raw_start": 160360,
+        "raw_end_exclusive": 160388,
+        "sha256": "206398b398c9002f776f93ffebe5a47c53d2ad5b11243cdbd57784cadcd9073b",
+        "both_live_match": true
+      },
+      {
+        "name": "action_leaf_wait_and_return",
+        "raw_start": 160554,
+        "raw_end_exclusive": 160606,
+        "sha256": "1003e71ff70ce43fd4bf20d43252c60b0d7bf3b9f328d3bc52db98a99b4a1e0b",
+        "both_live_match": true
+      }
+    ],
+    "chain": [
+      "human caller1ae28\u21921b272, original possession guard",
+      "1b294\u21921b39c, current/previous action decode;1b520 checks previous0400 for selector1",
+      "1b298 passes selector inR6;1b2a8 tailcalls1b572",
+      "1b582/588 selects case1;1b5c2 calls27268 and returns1b5c6",
+      "27268 savesR14,R13,R12,R11,R10,PR plus4-byte scratch",
+      "2733c calls yield;27340 waits for the action animation flag"
+    ],
+    "unwind": "Yield contributes32 bytes.27268 has4 bytes of local space before its savedPR, so callerPR is savedSP+36; savedR12(selector),R13(index),R14(actor) are+48,+52,+56.27268 consumed28 bytes. Its caller1b572 contributes4 local bytes thenPR at savedSP+64, with original human port at+76."
+  },
+  "interpretation": "The saved selector1, original caller returns, exact actor and human-port registers establish that the original game consumed the A request and entered its action. The ball-state change is supporting evidence, not the sole acceptance criterion.",
+  "limits": [
+    "This records an action mapped to A without assigning an unverified shot/pass label.",
+    "It does not assert an equal-frame counterfactual against a separately timed neutral capture.",
+    "A completed match, every action combination and physical Saturn hardware remain outside this check.",
+    "No emulator is launched, no controller event is generated and no emulated memory is changed."
+  ],
+  "manifest_sha256": "97ca83f2804cb49012807fd5416939c07816d531d204d0d08feed1a92ecf22b3",
+  "verifier_sha256": "334ac82931694aff3a1a5658fe075cdb179cf29c437ae00d5a9b1e6935fb5abd"
+}

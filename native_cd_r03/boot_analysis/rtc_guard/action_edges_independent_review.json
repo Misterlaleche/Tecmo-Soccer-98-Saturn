@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "status": "No concrete blocker in the isolated declared-profile prototype.",
+  "scope": "Independent original-formatter and linked-ABI review of the action prototype.\n\nInterprets only the bounded original629b0 formatter on the host. No game or\nemulator execution and no image/build mutation. Writes this review directory.\n",
+  "checks": {
+    "producer84_consumer48_tail12": true,
+    "aligned_private_press_words": true,
+    "producer_masks_and_pending": true,
+    "consumer_saves_full_sr_masks_before_reads": true,
+    "consumer_store_then_ack_then_restore": true,
+    "consumer_literals_only_edge_pair": true,
+    "consumer_uses_no_stack_pr_gbr_or_callee_saves": true,
+    "tail_pops_and_nop": true,
+    "tail_bra_reaches_consumer": true,
+    "pending_is_aligned_report_alias": true,
+    "no_new_bss": true,
+    "resident_delta36_and_four_bytes_free": true
+  },
+  "original_formatter_cases": 1024,
+  "xor_replacement_cases": 1024,
+  "independent_host_rerun": {
+    "passed": true,
+    "assertions": 7155,
+    "cases": 268
+  },
+  "source_sha256": {
+    "twc_action_edges.c": "5d418b21d764d064b79dd598fd699bdc372d53667f962553ea1f92591bdbda71",
+    "twc_action_edges.h": "6e095865fed3b314f2e2d8cfdeb976337873488776041c007e666693e8514af9",
+    "test_action_edges.c": "b13a0a34aeb0df8aee85535b39be0f4a8c50ce6a93fba26e3e853e241e50a2f6"
+  },
+  "original629b0_formatter_sha256": "da043f96445c3adef5e75efb634118e06738b430fe99511a906dfe99cd3395e1",
+  "prototype_elf_sha256": "abe97a74bbd5f18e3fa07dd6e0106a4f562cb7c29afee32cfae148124f2f95d8",
+  "symbols": {
+    "_twc_start_edges_latch": {
+      "address": 100675712,
+      "bytes": 84
+    },
+    "_twc_start_edges_consume": {
+      "address": 100667388,
+      "bytes": 48
+    },
+    "_twc_start_edges_tail": {
+      "address": 100667436,
+      "bytes": 12
+    },
+    "_twc_kernel_report": {
+      "address": 100675840,
+      "bytes": 208
+    },
+    "_twc_pending_start_edges": {
+      "address": 100675908,
+      "bytes": 0
+    },
+    "_kernel_end": {
+      "address": 100678908,
+      "bytes": 0
+    }
+  },
+  "unchanged_live_artifacts": {
+    "game.bin": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49",
+    "build/kernel.bin": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493",
+    "payload_manifest.json": "97ca83f2804cb49012807fd5416939c07816d531d204d0d08feed1a92ecf22b3"
+  },
+  "mapping": {
+    "native1": "A0400",
+    "native2": "B0100",
+    "native4": "C0200",
+    "native0400": "START0800"
+  },
+  "race_and_abi": [
+    "Producer runs once after successful native poll; both player press records use~old&now. Busy reuse or held input therefore produces no repeated edge.",
+    "Producer is master VBlank code and main-loop consumer cannot preempt it. Consumer masks IRQs before reading pending, replaces masked game bits, acknowledges, then restores the complete savedSR.",
+    "Pending/game writes complete before interrupts are restored. An earlier interrupt is included; a later one is retained for the next snapshot.",
+    "Producer and consumer are leaf routines with caller-save registers only, noPR/SP/GBR changes. Existing tail restoresR11..R14 and branches back to consumer with originalPR intact.",
+    "XOR expression is exact masked replacement, so a delayed original SGL action edge cannot deliver a second event after the native pending bit was acknowledged."
+  ],
+  "mandatory_integration_gates": [
+    "Select report version5 and declare packed pending mask0f000f00. Version4's logical START bits10/20 are incompatible. Update manifests, state decoders and continuation identity checks together.",
+    "Require native input and the successful-tick producer. Preserve the input-before-INTBACK profile and SF/IRQ ownership check.",
+    "Rebind the original snapshot's tail literal to the newly linked tail; this prototype moves it from1040 to102c.",
+    "Rebuild and verify every moved resident symbol/literal. Do not execute this footprint-only ELF, which retains the old version4 bootstrap metadata.",
+    "Preserve the existing06003d00 linker boundary. Only4 bytes remain in the measured link."
+  ],
+  "limitations": [
+    "Repeated same-button transitions before one snapshot coalesce; event ordering is not retained.",
+    "A retained press can arrive after a load or scene change; no context expiry is implemented.",
+    "Only primary presswords77f6c/6e change. Held state, releases, history, and repeatwords77f74/76 retain original behavior.",
+    "This validates source/host/linked ABI, not actual native action-button execution or physical Saturn timing.",
+    "Current menu confirms with0e00(A,C,START); B0100 is retained for other original consumers, not misreported as menu confirmation."
+  ]
+}

@@ -1,0 +1,343 @@
+{
+  "schema": 1,
+  "passed": true,
+  "integrity_passed": true,
+  "accepted_start_observed": true,
+  "expected_counts_passed": true,
+  "checks": [
+    {
+      "name": "fresh execution receipt, not a resumed transaction tally",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual state hash matches receipt",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "clean emulator exit and unchanged executed inputs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "frozen executed disc identity",
+      "passed": true,
+      "detail": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49"
+    },
+    {
+      "name": "original EPR identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "all source patch signatures and reconstructed full payload",
+      "passed": true,
+      "detail": {
+        "source_patches": 62,
+        "program_sha256": "f02e3e0f48e499c8b11a32a7914c0eeb185f52dffb771e49984492dad48e95a9"
+      }
+    },
+    {
+      "name": "all surviving initialized-code patches match actual RAM",
+      "passed": true,
+      "detail": {
+        "checked": 47,
+        "excluded_startup_cleared_clone_patches": 15,
+        "failed": []
+      }
+    },
+    {
+      "name": "original game core matches source plus declared patches",
+      "passed": true,
+      "detail": {
+        "raw_start": 16384,
+        "raw_end_exclusive": 370288,
+        "bytes": 353904,
+        "expected_sha256": "7c224b871db033e1e31fc2a25e1c2535dbd201ba102b06351ddcd3342fa2b1cb",
+        "actual_sha256": "7c224b871db033e1e31fc2a25e1c2535dbd201ba102b06351ddcd3342fa2b1cb"
+      }
+    },
+    {
+      "name": "entire initialized resident matches frozen native code",
+      "passed": true,
+      "detail": {
+        "bytes": 9180,
+        "live_sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493"
+      }
+    },
+    {
+      "name": "explicit enabled START-latch v4 profile",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pending word aliases the versioned report field",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exact original snapshot tail hook",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "live private tick and start services point to native functions",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "pending mask valid when field is not a trap register",
+      "passed": true,
+      "detail": 0
+    },
+    {
+      "name": "native input and frame states valid without input error",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "credit ledger accounts exactly for accepted starts",
+      "passed": true,
+      "detail": {
+        "awarded": 1,
+        "starts0": 1,
+        "starts1": 0,
+        "credits": 0
+      }
+    },
+    {
+      "name": "event log/script match receipt; injector hash rechecked when available",
+      "passed": true,
+      "detail": {
+        "receipt_sha256": "d88960ac5fa01b9177504cba6bb87501b8fe13bbd77ac60e2e66d5899e7cc2c4",
+        "binary_rechecked": true,
+        "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so",
+        "status": "rehashed current historical artifact",
+        "actual_sha256": "d88960ac5fa01b9177504cba6bb87501b8fe13bbd77ac60e2e66d5899e7cc2c4"
+      }
+    },
+    {
+      "name": "exact queued schedule with complete releases",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "expectations": [
+    {
+      "name": "coins0",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "name": "coins1",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "name": "credits_awarded",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "name": "starts0",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    },
+    {
+      "name": "starts1",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "name": "credits",
+      "expected": 0,
+      "actual": 0,
+      "passed": true
+    },
+    {
+      "name": "selected_players",
+      "expected": 1,
+      "actual": 1,
+      "passed": true
+    }
+  ],
+  "state_sha256": "1da6b6d0af33ed808f820b5f6b68677cd2dbbee599df13d89ca6dbdfce5d2dbf",
+  "receipt_sha256": "30697b4c65cca525770fa225fe5cfdbc9e62aa9e3b030097b0b7dc8574f1a1f4",
+  "manifest_sha256": "97ca83f2804cb49012807fd5416939c07816d531d204d0d08feed1a92ecf22b3",
+  "executed_disc_sha256": "145c51c51db1e7d8bbafcd4c1343e3f9ae6b9c517192bf6efc08799abdc07d49",
+  "kernel_sha256": "78ed6d24bf4f8175a36fb96a79da35c4a3dc293c82706bf1e703c36697445493",
+  "core": {
+    "raw_start": 16384,
+    "raw_end_exclusive": 370288,
+    "bytes": 353904,
+    "expected_sha256": "7c224b871db033e1e31fc2a25e1c2535dbd201ba102b06351ddcd3342fa2b1cb",
+    "actual_sha256": "7c224b871db033e1e31fc2a25e1c2535dbd201ba102b06351ddcd3342fa2b1cb"
+  },
+  "source_patch_count": 62,
+  "live_patch_count": 47,
+  "input": {
+    "magic": 1414090289,
+    "poll_sequence": 9631,
+    "credited_sequence": 9631,
+    "last_error": 0,
+    "raw_port0": 0,
+    "raw_port1": 0,
+    "raw_port2": 0,
+    "raw_port3": 0,
+    "raw_port4": 0,
+    "raw_port5": 0,
+    "coins0": 1,
+    "coins1": 0,
+    "coins_processed": 1,
+    "credits_awarded": 1,
+    "starts0": 1,
+    "starts1": 0,
+    "continues0": 0,
+    "continues1": 0,
+    "dropped_notifications": 0,
+    "credit_limit": 24,
+    "credits": 0,
+    "remainder": 0
+  },
+  "frame": {
+    "pad_raw0": 65535,
+    "pad_raw1": 65535,
+    "pad_samples": 9631,
+    "pad_busy": 0,
+    "pad_connected": 3,
+    "pad_unsupported": 0,
+    "pad_last_sf": 128,
+    "pad_last_sr": 207,
+    "frames": 9631,
+    "clock_counter": 9657,
+    "last_error": 0,
+    "private_commits": 3
+  },
+  "report": {
+    "magic": 1415007028,
+    "version": 4,
+    "bytes": 208,
+    "phase": 5,
+    "error": 0,
+    "trap_slot": 0,
+    "trap_return_pc": 0,
+    "trap_call_pc": 0,
+    "trap_sr": 0,
+    "trap_sp": 0,
+    "trap_gbr": 0,
+    "trap_vbr": 0,
+    "trap_r4": 0,
+    "trap_r5": 0,
+    "trap_r6": 0,
+    "trap_r7": 0,
+    "trap_r0": 63,
+    "trap_r1": 0,
+    "trap_r2": 0,
+    "trap_r3": 0,
+    "original_entry": 100679680,
+    "reset_enabled": 1,
+    "reset_calls": 1,
+    "reset_result": 0,
+    "config634_enabled": 1,
+    "fs_init_calls": 1,
+    "fs_ready": 1,
+    "ordinary_reads": 66,
+    "protected_reads": 2,
+    "completed_reads": 68,
+    "log_sequence": 68,
+    "last_destination": 2785280,
+    "last_size": 5912,
+    "last_lba": 2104,
+    "last_fnv1a32": 1493928232,
+    "last_caller": 100698432,
+    "preserved_retail_before": 4070992443,
+    "preserved_retail_before_original": 4070992443,
+    "copied_program_fnv1a32": 2030268147,
+    "window_address": 100678912,
+    "window_bytes": 768,
+    "window_seed": 1
+  },
+  "host_events": [
+    {
+      "type": "key_event",
+      "index": 0,
+      "scheduled_ms": 105000,
+      "monotonic_ms": 51614236,
+      "elapsed_ms": 105000,
+      "scancode": 95,
+      "down": 1,
+      "push_result": 1
+    },
+    {
+      "type": "key_event",
+      "index": 1,
+      "scheduled_ms": 105300,
+      "monotonic_ms": 51614536,
+      "elapsed_ms": 105300,
+      "scancode": 95,
+      "down": 0,
+      "push_result": 1
+    },
+    {
+      "type": "key_event",
+      "index": 2,
+      "scheduled_ms": 145000,
+      "monotonic_ms": 51654237,
+      "elapsed_ms": 145001,
+      "scancode": 40,
+      "down": 1,
+      "push_result": 1
+    },
+    {
+      "type": "key_event",
+      "index": 3,
+      "scheduled_ms": 145300,
+      "monotonic_ms": 51654536,
+      "elapsed_ms": 145300,
+      "scancode": 40,
+      "down": 0,
+      "push_result": 1
+    }
+  ],
+  "selected_players": 1,
+  "injector_identity": {
+    "receipt_sha256": "d88960ac5fa01b9177504cba6bb87501b8fe13bbd77ac60e2e66d5899e7cc2c4",
+    "binary_rechecked": true,
+    "path": "/workspace/scratch/9ccfcf27ee46/native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so",
+    "status": "rehashed current historical artifact",
+    "actual_sha256": "d88960ac5fa01b9177504cba6bb87501b8fe13bbd77ac60e2e66d5899e7cc2c4"
+  },
+  "resolved_log": "native_cd_r03/original_boot/evidence/run16/input_events.jsonl",
+  "resolved_schedule": "native_cd_r03/original_boot/evidence/run16/input_schedule.txt",
+  "pending_start_edges": 0,
+  "pending_field_scope": "pending logical START bits10/20",
+  "private_published_credit": 0,
+  "publication_note": "Original start contract publishes before decrement; the next tick refreshes the publication, so an immediate trap may leave it one credit behind the ledger.",
+  "terminal_boundary": {
+    "present": false,
+    "slot": 0,
+    "error": 0,
+    "call_pc": 0,
+    "return_pc": 0,
+    "args_r4_r7": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "scope": "Observed native credit/start transaction, with original selected-player state and independent code/image checks. A later controlled trap is reported separately from acceptance.",
+  "limits": [
+    "No match gameplay, audible audio, or physical Saturn result is established.",
+    "This fresh-run verifier uses absolute source-initialized counters and rejects declared resumed runs.",
+    "All declared source patches are reconstructed; only surviving initialized-code patches can be checked in live RAM after original BSS clearing.",
+    "Restored log and schedule files are preferred locally and hash-checked. If the historical injector binary is absent, only its receipt identity is recorded; use --injector to require a binary recheck.",
+    "No emulator, controller event or memory write is performed by this verifier."
+  ]
+}
