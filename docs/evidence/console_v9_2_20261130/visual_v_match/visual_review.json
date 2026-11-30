@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "evidence_role": "candidate",
+  "build": "V",
+  "bin_sha256": "e1d9cde6fbc3a550cdccb54feb522ed22f6ca02f524e22c97fc35fe54a71909d",
+  "reviewer": "video_fix_acceptance agent",
+  "no_emulator_launched": true,
+  "release_acceptance_claimed": false,
+  "native_audit": {
+    "path": "/tmp/tecmo-v92-final/video_regression_fix/audit_native_v_main.json",
+    "sha256": "f4a6b1209e046e335e1e5bffdabe1491a38c5918e770c69e118c2bdb232f8483",
+    "status": "pass"
+  },
+  "video": {
+    "path": "/tmp/tecmo-v92-final/v_match/capture.mp4",
+    "sha256": "5400d625c741e4629abddce5c7f2d1bb02dd6fabbec9f5efb3366057f3d7bb02",
+    "decoded_frames": 851
+  },
+  "inspected_contact": {
+    "path": "/tmp/tecmo-v92-final/video_regression_fix/visual_v_match/contact.png",
+    "sha256": "da65d8dd69c8f4b8bbdfa23fabe5b303357bffdaabac5bf12c32d4596d101a39",
+    "frames": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330,
+      360,
+      390,
+      420,
+      450,
+      480,
+      510,
+      540,
+      570,
+      600,
+      630,
+      660,
+      690,
+      720,
+      750,
+      780,
+      800,
+      801,
+      802,
+      803,
+      804,
+      805,
+      806,
+      807,
+      810,
+      840
+    ]
+  },
+  "inspected_final_frame": {
+    "path": "/tmp/tecmo-v92-final/v_match/frame.png",
+    "sha256": "e672d60a3f93f55cd6ce7389b1f6d0a776496694437d7ef5675eb1f8ea79223f",
+    "matches_capture_receipt": true
+  },
+  "grass_visual_review": {
+    "reviewed": true,
+    "visible_in_sampled_match_frames": true,
+    "observations": [
+      "Partido Brasil–Corea. Césped con textura fina y bandas claras/oscuras visible desde la presentación de jugadores hasta el saque inicial.",
+      "Línea central, círculo central y otras líneas del campo continuas en los fotogramas de partido revisados.",
+      "No se ven regiones negras/vacías sustituyendo el césped en esos fotogramas.",
+      "El recorrido vertical inicial corresponde al movimiento de cámara desde jugadores/cielo hacia el saque; no se observa desplazamiento alterno global en la serie consecutiva revisada.",
+      "P2 Press Start aparece en amarillo-naranja durante el partido."
+    ],
+    "limitation": "Fragmento inicial de un partido en emulación; no certifica todas las vistas, estadios, condiciones ni hardware real."
+  },
+  "loading_observation": {
+    "native_loader_seen_in_reviewed_frames": false,
+    "black_interval": [
+      {
+        "first_frame": 116,
+        "last_frame": 647,
+        "frames": 532,
+        "start_seconds": 1.935267,
+        "end_exclusive_seconds": 10.8108,
+        "seconds": 8.875533
+      }
+    ],
+    "interpretation": "Se conserva el intervalo negro original entre la aceptación de vista y la presentación del partido; no se vuelve a pintar un loading nativo."
+  },
+  "recorded_vertical_alignment": {
+    "path": "/tmp/tecmo-v92-final/video_regression_fix/visual_v_match/scoreboard_vertical_alignment.json",
+    "sha256": "30bed42389766aef3f4bc747e8c8c27c18d40bae167db174a8b3c0f3ae0e52b2",
+    "first_frame": 778,
+    "last_frame": 850,
+    "first_seconds": 12.979633,
+    "last_seconds": 14.180833,
+    "frames": 73,
+    "best_vertical_offset_histogram": {
+      "0": 73
+    },
+    "observed_result": "Sin desplazamiento vertical del distintivo fijo de Brasil en los 73 fotogramas finales medidos, con búsqueda de -8 a +8 píxeles."
+  },
+  "bootstrap_visual_review": {
+    "separate_review": "/tmp/tecmo-v92-final/video_regression_fix/visual_v_cold/observations.json",
+    "sha256": "86bc4fb95c4dba1a910f804c47adf99d0136004ea638948926e485366cf4dd36",
+    "scope": "La evaluación del primer loading y del breve cuadro previo corresponde a esa revisión separada; esta evaluación inspecciona el partido."
+  },
+  "hardware_sync_verified": false,
+  "physical_cause_confirmed": false,
+  "limitations": [
+    "La grabación normalizada y el MOV de software no miden la señal de sincronismo de una Saturn.",
+    "El estado MCA acredita valores finales; no es una traza de todas las escrituras durante un frame.",
+    "Este informe cubre Vmain, no sustituye las comprobaciones restantes de pausa/P2/attract/BIOS ni la revisión separada de W."
+  ]
+}

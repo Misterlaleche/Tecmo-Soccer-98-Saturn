@@ -1,0 +1,50 @@
+test_disabled_display_is_untouched (test_handoff_display.HandoffDisplay.test_disabled_display_is_untouched) ... ok
+test_retains_clock_one_only_after_vblank (test_handoff_display.HandoffDisplay.test_retains_clock_one_only_after_vblank) ... ok
+test_timeout_preserves_enabled_mode_and_reports_62803 (test_handoff_display.HandoffDisplay.test_timeout_preserves_enabled_mode_and_reports_62803) ... ok
+test_waits_for_vblank_with_clock_zero (test_handoff_display.HandoffDisplay.test_waits_for_vblank_with_clock_zero) ... ok
+test_console_reset_blanks_before_releasing_interrupts (test_handoff_display.RetailResetDisplay.test_console_reset_blanks_before_releasing_interrupts) ... FAIL
+test_console_timeout_never_releases_interrupts (test_handoff_display.RetailResetDisplay.test_console_timeout_never_releases_interrupts) ... FAIL
+test_non_console_reset_keeps_the_same_blank_order (test_handoff_display.RetailResetDisplay.test_non_console_reset_keeps_the_same_blank_order) ... ok
+test_cd_failure_never_touches_video_or_enters_console (test_kernel_display_handoff.KernelDisplayHandoff.test_cd_failure_never_touches_video_or_enters_console) ... ok
+test_fs_and_console_boot_do_not_touch_video_or_repeat_reset (test_kernel_display_handoff.KernelDisplayHandoff.test_fs_and_console_boot_do_not_touch_video_or_repeat_reset) ... FAIL
+
+======================================================================
+FAIL: test_console_reset_blanks_before_releasing_interrupts (test_handoff_display.RetailResetDisplay.test_console_reset_blanks_before_releasing_interrupts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_handoff_display.py", line 183, in test_console_reset_blanks_before_releasing_interrupts
+    def test_console_reset_blanks_before_releasing_interrupts(self):self.run_case(1,'normal')
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_handoff_display.py", line 181, in run_case
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: -6 != 0 : test-1: /tmp/twc-reset-display-tqrsz5ce/test.c:32: host_release_irq: Assertion `!(M16(0x25f80000u)&0x8000u)' failed.
+
+
+======================================================================
+FAIL: test_console_timeout_never_releases_interrupts (test_handoff_display.RetailResetDisplay.test_console_timeout_never_releases_interrupts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_handoff_display.py", line 184, in test_console_timeout_never_releases_interrupts
+    def test_console_timeout_never_releases_interrupts(self):self.run_case(1,'timeout')
+                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_handoff_display.py", line 181, in run_case
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: -6 != 0 : test-1: /tmp/twc-reset-display-tqrsz5ce/test.c:32: host_release_irq: Assertion `!(M16(0x25f80000u)&0x8000u)' failed.
+
+
+======================================================================
+FAIL: test_fs_and_console_boot_do_not_touch_video_or_repeat_reset (test_kernel_display_handoff.KernelDisplayHandoff.test_fs_and_console_boot_do_not_touch_video_or_repeat_reset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_kernel_display_handoff.py", line 93, in test_fs_and_console_boot_do_not_touch_video_or_repeat_reset
+    def test_fs_and_console_boot_do_not_touch_video_or_repeat_reset(self):self.run_case("normal")
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_kernel_display_handoff.py", line 91, in run_case
+    self.assertEqual(run.returncode,0,run.stderr)
+AssertionError: -6 != 0 : test: /tmp/twc-kernel-display-uf3w8lxg/test.c:67: main: Assertion `order==2 && mode==1 && reads==0 && twc_kernel_report.fs_ready==1' failed.
+
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.311s
+
+FAILED (failures=3)

@@ -304,10 +304,18 @@ static void tick(void)
 
 void jo_main(void)
 {
+    unsigned vblank, count=TIMEOUT;
     jo_core_init(JO_COLOR_Black);
+    /* Jo display requests reach hardware at VBlank. Finish the initial
+     * bitmap while hidden, including when init's display-on is pending. */
+    jo_core_tv_off();
+    vblank=jo_core_get_vblank_count();
+    while (jo_core_get_vblank_count()==vblank && --count != 0u) { }
+    if (count==0u) fatal(0x1au);
     jo_clear_screen();
     jo_vdp2_clear_bitmap_nbg1(TWC_ARCADE_NAVY);
     twc_arcade_draw_loading(boot_rectangle,0,0,BOOT_TOTAL_BYTES);
+    jo_core_tv_on();
     boot_stage(0x01u, "SDK READY");
     /* Normal NBG0 remains blank. The audited boot_status map is still
      * available to the resident kernel's early reset-error hex renderer. */

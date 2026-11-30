@@ -1,0 +1,57 @@
+test_pending_sdk_on_cannot_publish_partial_artwork (test_boot_presentation.BootPresentation.test_pending_sdk_on_cannot_publish_partial_artwork) ... FAIL
+test_stalled_publication_stops_before_drawing_or_loading (test_boot_presentation.BootPresentation.test_stalled_publication_stops_before_drawing_or_loading) ... FAIL
+test_vblank_counter_wrap_does_not_skip_the_wait (test_boot_presentation.BootPresentation.test_vblank_counter_wrap_does_not_skip_the_wait) ... FAIL
+test_waits_for_actual_off_publication_before_drawing_and_io (test_boot_presentation.BootPresentation.test_waits_for_actual_off_publication_before_drawing_and_io) ... FAIL
+
+======================================================================
+FAIL: test_pending_sdk_on_cannot_publish_partial_artwork (test_boot_presentation.BootPresentation.test_pending_sdk_on_cannot_publish_partial_artwork)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_boot_presentation.py", line 192, in test_pending_sdk_on_cannot_publish_partial_artwork
+    def test_pending_sdk_on_cannot_publish_partial_artwork(self):self.run_case("pending")
+                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_boot_presentation.py", line 189, in run_case
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: -6 != 0 : test: /tmp/twc-boot-presentation-46fhmr1s/test.c:56: jo_clear_screen: Assertion `off_published && !hardware_on' failed.
+
+
+======================================================================
+FAIL: test_stalled_publication_stops_before_drawing_or_loading (test_boot_presentation.BootPresentation.test_stalled_publication_stops_before_drawing_or_loading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_boot_presentation.py", line 194, in test_stalled_publication_stops_before_drawing_or_loading
+    def test_stalled_publication_stops_before_drawing_or_loading(self):self.run_case("stalled")
+                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_boot_presentation.py", line 189, in run_case
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: -6 != 0 : test: /tmp/twc-boot-presentation-46fhmr1s/test.c:56: jo_clear_screen: Assertion `off_published && !hardware_on' failed.
+
+
+======================================================================
+FAIL: test_vblank_counter_wrap_does_not_skip_the_wait (test_boot_presentation.BootPresentation.test_vblank_counter_wrap_does_not_skip_the_wait)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_boot_presentation.py", line 193, in test_vblank_counter_wrap_does_not_skip_the_wait
+    def test_vblank_counter_wrap_does_not_skip_the_wait(self):self.run_case("wrap")
+                                                              ^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_boot_presentation.py", line 189, in run_case
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: -6 != 0 : test: /tmp/twc-boot-presentation-46fhmr1s/test.c:56: jo_clear_screen: Assertion `off_published && !hardware_on' failed.
+
+
+======================================================================
+FAIL: test_waits_for_actual_off_publication_before_drawing_and_io (test_boot_presentation.BootPresentation.test_waits_for_actual_off_publication_before_drawing_and_io)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_boot_presentation.py", line 191, in test_waits_for_actual_off_publication_before_drawing_and_io
+    def test_waits_for_actual_off_publication_before_drawing_and_io(self):self.run_case("normal")
+                                                                          ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_boot_presentation.py", line 189, in run_case
+    self.assertEqual(result.returncode,0,result.stderr)
+AssertionError: -6 != 0 : test: /tmp/twc-boot-presentation-46fhmr1s/test.c:56: jo_clear_screen: Assertion `off_published && !hardware_on' failed.
+
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.097s
+
+FAILED (failures=4)

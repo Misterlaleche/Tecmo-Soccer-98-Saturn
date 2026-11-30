@@ -1,0 +1,21 @@
+test_pending_sdk_on_cannot_publish_partial_artwork (native_cd_r03.original_boot.tests.test_boot_presentation.BootPresentation.test_pending_sdk_on_cannot_publish_partial_artwork) ... ok
+test_stalled_publication_stops_before_drawing_or_loading (native_cd_r03.original_boot.tests.test_boot_presentation.BootPresentation.test_stalled_publication_stops_before_drawing_or_loading) ... ok
+test_vblank_counter_wrap_does_not_skip_the_wait (native_cd_r03.original_boot.tests.test_boot_presentation.BootPresentation.test_vblank_counter_wrap_does_not_skip_the_wait) ... ok
+test_waits_for_actual_off_publication_before_drawing_and_io (native_cd_r03.original_boot.tests.test_boot_presentation.BootPresentation.test_waits_for_actual_off_publication_before_drawing_and_io) ... ok
+test_hash_failure_never_reports_final_block_complete (native_cd_r03.original_boot.tests.test_boot_loading.BootLoading.test_hash_failure_never_reports_final_block_complete) ... ok
+test_oversize_reader_result_is_rejected (native_cd_r03.original_boot.tests.test_boot_loading.BootLoading.test_oversize_reader_result_is_rejected) ... ok
+test_short_read_stops_without_claiming_full_request (native_cd_r03.original_boot.tests.test_boot_loading.BootLoading.test_short_read_stops_without_claiming_full_request) ... ok
+test_verified_chunks_advance_with_exact_size_and_bounds (native_cd_r03.original_boot.tests.test_boot_loading.BootLoading.test_verified_chunks_advance_with_exact_size_and_bounds) ... ok
+test_confirmed_match_preserves_sgl_rbg_and_text_map (native_cd_r03.original_boot.tests.test_console_runtime.RuntimeBehavior.test_confirmed_match_preserves_sgl_rbg_and_text_map) ... ok
+test_confirmed_view_preserves_sgl_video_during_reads (native_cd_r03.original_boot.tests.test_console_runtime.RuntimeBehavior.test_confirmed_view_preserves_sgl_video_during_reads) ... ok
+test_diagnostic_state_keeps_historical32_byte_layout (native_cd_r03.original_boot.tests.test_console_runtime.RuntimeBehavior.test_diagnostic_state_keeps_historical32_byte_layout) ... ok
+test_join_preserves_original_return_and_pointer_table (native_cd_r03.original_boot.tests.test_console_runtime.RuntimeBehavior.test_join_preserves_original_return_and_pointer_table) ... ok
+test_native_startup_does_not_reset_tvmd_or_draw_second_loader (native_cd_r03.original_boot.tests.test_console_runtime.RuntimeBehavior.test_native_startup_does_not_reset_tvmd_or_draw_second_loader) ... ok
+test_pause_labels_match_native_widths_in_both_font_modes (native_cd_r03.original_boot.tests.test_console_runtime.RuntimeBehavior.test_pause_labels_match_native_widths_in_both_font_modes) ... ok
+test_pause_native_font_preserves_descriptor_width_and_two_rows (native_cd_r03.original_boot.tests.test_console_runtime.RuntimeBehavior.test_pause_native_font_preserves_descriptor_width_and_two_rows) ... ok
+test_pause_restores_map_and_borrows_only864_bytes (native_cd_r03.original_boot.tests.test_console_runtime.RuntimeBehavior.test_pause_restores_map_and_borrows_only864_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.335s
+
+OK

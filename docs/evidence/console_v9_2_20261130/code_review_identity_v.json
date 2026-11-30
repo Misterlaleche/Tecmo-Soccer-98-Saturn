@@ -1,0 +1,674 @@
+{
+  "schema": 1,
+  "scope": "Read-only source review; no production edits or emulator execution. Generated target header excluded from current-tree comparison; frozen identity remains verified separately.",
+  "base_commit": "f2a8e6e054ca219539e5d30d0bcec7d90ad0bad1",
+  "candidate": "V",
+  "bin_sha256": "e1d9cde6fbc3a550cdccb54feb522ed22f6ca02f524e22c97fc35fe54a71909d",
+  "retained_functions": [
+    {
+      "function": "cell",
+      "unchanged_from_v9_1": true,
+      "sha256": "b06c7da3b2647526cbfb2d28059d1e6d07f1af5ece67a87b40ed256d3efb79b3"
+    },
+    {
+      "function": "glyph",
+      "unchanged_from_v9_1": true,
+      "sha256": "804f6ec226c34ae236c76d2ccd0357fd723ada4f3438f6e9d5bbb26e126c708c"
+    },
+    {
+      "function": "text",
+      "unchanged_from_v9_1": true,
+      "sha256": "dc7086c646390ebf0b64f0ac7caef2397d1b5fac8a93fd698def786e849d87e8"
+    },
+    {
+      "function": "pause_map",
+      "unchanged_from_v9_1": true,
+      "sha256": "5d71251f6f4b254683faa604754c087c64a04ae22f9ad9c3f7683594e7a4d257"
+    },
+    {
+      "function": "twc_console_pause_begin",
+      "unchanged_from_v9_1": true,
+      "sha256": "f1f9fbc96eca12bacbb4479ff9a68b71ba034c0088a96e93396f202d6c84f0ee"
+    },
+    {
+      "function": "twc_console_pause_draw",
+      "unchanged_from_v9_1": true,
+      "sha256": "ab25da920884dffdd21a20b9671773d272ffac02a3cddc0f2299f583bc02e6fa"
+    },
+    {
+      "function": "twc_console_pause_end",
+      "unchanged_from_v9_1": true,
+      "sha256": "2afbe311d0fd77f959b69d96a67427cadbde7d50f3f2b095874931ab9882e3c6"
+    },
+    {
+      "function": "twc_console_join_poll",
+      "unchanged_from_v9_1": true,
+      "sha256": "9a932ae00f6392d02acda88aada3278182a4ad516e172bb5288b866ccf75096b"
+    }
+  ],
+  "unchanged_modules": [
+    {
+      "path": "native_cd_r03/original_boot/console/console_controls.c",
+      "unchanged_from_v9_1": true,
+      "sha256": "0f5f7fa3ad432b4f8800f340374243279d4717c503f8e59d39e552e03b26408f"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_controls_tail.s",
+      "unchanged_from_v9_1": true,
+      "sha256": "4eeaefd1e0d08ac17a80d244cee7ce138deb7ffcdb0810a42054ed97f8b77761"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_crt.c",
+      "unchanged_from_v9_1": true,
+      "sha256": "dbf61146c227dd400bf91cea3604c57c3041b7adde904ee5060383e193d8cf8f"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/kit_cache.c",
+      "unchanged_from_v9_1": true,
+      "sha256": "bc5321b97ad924bfa67f39d3cfe3fa0f7f9604c50e489bb414b9f871fb6900ef"
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/pack_assets.py",
+      "unchanged_from_v9_1": true,
+      "sha256": "cff20a8eedf3ab85cbb14678cb35fb920e942f7d10b172cfc80e79ea048263b1"
+    }
+  ],
+  "compiled_authored_source_snapshot": [
+    {
+      "path": "cd_environment/bin/mkisofs",
+      "frozen_sha256": "5489ac9fe6b084d38322c810449de43ba729be6ebd57abccb3e7d21f379cd104",
+      "current_sha256": "5489ac9fe6b084d38322c810449de43ba729be6ebd57abccb3e7d21f379cd104",
+      "matches": true
+    },
+    {
+      "path": "cd_environment/build_project.py",
+      "frozen_sha256": "66876d4a1146af4792655868aaf9a8680d6a4af98b7aa17a0b7a75af723f6726",
+      "current_sha256": "66876d4a1146af4792655868aaf9a8680d6a4af98b7aa17a0b7a75af723f6726",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/twc_action_edges.c",
+      "frozen_sha256": "14ce86360c4ca7821fbaf565ef65f27d2b5e51b784e571e3590664168ca7f052",
+      "current_sha256": "14ce86360c4ca7821fbaf565ef65f27d2b5e51b784e571e3590664168ca7f052",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/action_edges/twc_action_edges.h",
+      "frozen_sha256": "5e70c2cfa93cd6529a77efde8b1f896854e4f71c6e5ce6f24aeffee4fd47dc0d",
+      "current_sha256": "5e70c2cfa93cd6529a77efde8b1f896854e4f71c6e5ce6f24aeffee4fd47dc0d",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/adapters/table_hashes.h",
+      "frozen_sha256": "d8c018565469a5dc44b6724b22b381370c455cd5cdd8e9a628f284118604bae5",
+      "current_sha256": "d8c018565469a5dc44b6724b22b381370c455cd5cdd8e9a628f284118604bae5",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/adapters/twc_game_adapters.c",
+      "frozen_sha256": "36927c5a241acfd43f2a44b2d879c8a841a9fb2e0c587010e555628dd1f7e8e7",
+      "current_sha256": "36927c5a241acfd43f2a44b2d879c8a841a9fb2e0c587010e555628dd1f7e8e7",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/adapters/twc_game_adapters.h",
+      "frozen_sha256": "0e1889fa2ec849aa6ba7fb8faf4f1fb19390ae615663ce1e71d19d329da651d4",
+      "current_sha256": "0e1889fa2ec849aa6ba7fb8faf4f1fb19390ae615663ce1e71d19d329da651d4",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/adapters/twc_sound_port.s",
+      "frozen_sha256": "c82cae73a9978292625034e8b619407ce4794fbaa593c4d16a7f26cd8d11f90a",
+      "current_sha256": "c82cae73a9978292625034e8b619407ce4794fbaa593c4d16a7f26cd8d11f90a",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/arcade_draw.h",
+      "frozen_sha256": "5c3f429461fa87ae13125e4cbc2b3702fc83ffcae9b457c10c081c6f92e45db8",
+      "current_sha256": "5c3f429461fa87ae13125e4cbc2b3702fc83ffcae9b457c10c081c6f92e45db8",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/backend/twc_cd.h",
+      "frozen_sha256": "8cfa82264361fea9aa01e8d254e8f5f84d764aaa53eb219ab556a8bd6758034c",
+      "current_sha256": "8cfa82264361fea9aa01e8d254e8f5f84d764aaa53eb219ab556a8bd6758034c",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/backend/twc_cd_fast_index.h",
+      "frozen_sha256": "7a779eae1cb5bffe4d9a992b1eb1e3d32b3a0b2cc60a346fad0dc88e1fb66daa",
+      "current_sha256": "7a779eae1cb5bffe4d9a992b1eb1e3d32b3a0b2cc60a346fad0dc88e1fb66daa",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/backend/twc_cd_hw.c",
+      "frozen_sha256": "c96fc98304eab3039d509e4fadd13ce7712b777fc0c23aeef3436a0118fb8020",
+      "current_sha256": "c96fc98304eab3039d509e4fadd13ce7712b777fc0c23aeef3436a0118fb8020",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/backend/twc_cd_internal.h",
+      "frozen_sha256": "935c4518d9eac9b304513b3692cd875ed15155157e8b295f77af0f52bf8d6069",
+      "current_sha256": "935c4518d9eac9b304513b3692cd875ed15155157e8b295f77af0f52bf8d6069",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/backend/twc_cd_io.h",
+      "frozen_sha256": "dd92ba40f3c7edca559d06099d5956f98cb0d1084f04fa5bd365112852084edc",
+      "current_sha256": "dd92ba40f3c7edca559d06099d5956f98cb0d1084f04fa5bd365112852084edc",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/backend/twc_cd_reader.c",
+      "frozen_sha256": "c171c0189d9d6ffac98d46d7024f69791dfa05bd5ede099a36a99e2467a7bb7e",
+      "current_sha256": "c171c0189d9d6ffac98d46d7024f69791dfa05bd5ede099a36a99e2467a7bb7e",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/backup/twc_native_backup.c",
+      "frozen_sha256": "41d18bfb78ddc9df46896c70d8c335742a55866078b567b84ef73739e53ba2ab",
+      "current_sha256": "41d18bfb78ddc9df46896c70d8c335742a55866078b567b84ef73739e53ba2ab",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/backup/twc_native_backup.h",
+      "frozen_sha256": "95d9bcc19e5a18ad1447ad0f916ae092c9a0ab64ea51e59347be1bf07eda1b46",
+      "current_sha256": "95d9bcc19e5a18ad1447ad0f916ae092c9a0ab64ea51e59347be1bf07eda1b46",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/boot_load.h",
+      "frozen_sha256": "84c049df2dee464980b4593521b3f892c4c5104edc97547d4f32f2a0c39a747a",
+      "current_sha256": "84c049df2dee464980b4593521b3f892c4c5104edc97547d4f32f2a0c39a747a",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/boot_status.h",
+      "frozen_sha256": "f9052b4091935586a7c2502541e77251d712f1a1de2e380748ddde607b9842ae",
+      "current_sha256": "f9052b4091935586a7c2502541e77251d712f1a1de2e380748ddde607b9842ae",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/build_original.py",
+      "frozen_sha256": "5e6516b1008fb1d7bfcd2c3307c54ada69fcca872e609959548e54cb19e66c5e",
+      "current_sha256": "5e6516b1008fb1d7bfcd2c3307c54ada69fcca872e609959548e54cb19e66c5e",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/common/twc_be.c",
+      "frozen_sha256": "3f0eba2342d90334b5991b7c2f926ea669fa47ad2c523bba40deaa3e8c2bd242",
+      "current_sha256": "3f0eba2342d90334b5991b7c2f926ea669fa47ad2c523bba40deaa3e8c2bd242",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/common/twc_be.h",
+      "frozen_sha256": "2bbb267f939c77eda6f841cf4d1af5bf0350eb82cd883c0d53329bdb3ee3f3d1",
+      "current_sha256": "2bbb267f939c77eda6f841cf4d1af5bf0350eb82cd883c0d53329bdb3ee3f3d1",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/common/twc_smpc.c",
+      "frozen_sha256": "52972cb8b82961dd274e09f4750c4c140c6667bfd70989d7ff67790f1e5346ef",
+      "current_sha256": "52972cb8b82961dd274e09f4750c4c140c6667bfd70989d7ff67790f1e5346ef",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/common/twc_smpc.h",
+      "frozen_sha256": "504e24e264542ae46df01a7d56490d4f174c3626e49f096c0275a1ce63c6033e",
+      "current_sha256": "504e24e264542ae46df01a7d56490d4f174c3626e49f096c0275a1ce63c6033e",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/audit_audio_reuse.py",
+      "frozen_sha256": "e1de47bbadf595e52938599a0845a491c291a67b1573dc1a5c343f2754d8dbe2",
+      "current_sha256": "e1de47bbadf595e52938599a0845a491c291a67b1573dc1a5c343f2754d8dbe2",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/audit_aux_caves.py",
+      "frozen_sha256": "420de36c09cb2eb8bb95733deaa5e1f283b003acbe658a42b1450878272e78a1",
+      "current_sha256": "420de36c09cb2eb8bb95733deaa5e1f283b003acbe658a42b1450878272e78a1",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/audit_fs_caves.py",
+      "frozen_sha256": "0eea344f490200381d069a3cf217f54c6817f2e8bb74b17a09a3c93111cf4788",
+      "current_sha256": "0eea344f490200381d069a3cf217f54c6817f2e8bb74b17a09a3c93111cf4788",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/audit_runtime_memory.py",
+      "frozen_sha256": "8d308840e86957a35ef9ae699a316d327309e6be1a6e689e780719d96ad048f9",
+      "current_sha256": "8d308840e86957a35ef9ae699a316d327309e6be1a6e689e780719d96ad048f9",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/audit_selector_memory.py",
+      "frozen_sha256": "b509e89a45fc890c8c25e14e58c3227612a7467f3b502f194cba10685dcb419b",
+      "current_sha256": "b509e89a45fc890c8c25e14e58c3227612a7467f3b502f194cba10685dcb419b",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/audit_statistics_cave.py",
+      "frozen_sha256": "c1233e13ac8e6848a4b4f770934733afc163104622a1d08510bad7ff01f24beb",
+      "current_sha256": "c1233e13ac8e6848a4b4f770934733afc163104622a1d08510bad7ff01f24beb",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/build_overlay.py",
+      "frozen_sha256": "e5beb99e6ee2034e1cc7139961f978cd9f3be39f02179b0c569c7640b24a3993",
+      "current_sha256": "e5beb99e6ee2034e1cc7139961f978cd9f3be39f02179b0c569c7640b24a3993",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_controls.c",
+      "frozen_sha256": "0f5f7fa3ad432b4f8800f340374243279d4717c503f8e59d39e552e03b26408f",
+      "current_sha256": "0f5f7fa3ad432b4f8800f340374243279d4717c503f8e59d39e552e03b26408f",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_controls.h",
+      "frozen_sha256": "57cd39d41c4b42cccd9d49e5698c277cd47207d5da92ca4fee6794260d142bb2",
+      "current_sha256": "57cd39d41c4b42cccd9d49e5698c277cd47207d5da92ca4fee6794260d142bb2",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_controls_tail.s",
+      "frozen_sha256": "4eeaefd1e0d08ac17a80d244cee7ce138deb7ffcdb0810a42054ed97f8b77761",
+      "current_sha256": "4eeaefd1e0d08ac17a80d244cee7ce138deb7ffcdb0810a42054ed97f8b77761",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_crt.c",
+      "frozen_sha256": "dbf61146c227dd400bf91cea3604c57c3041b7adde904ee5060383e193d8cf8f",
+      "current_sha256": "dbf61146c227dd400bf91cea3604c57c3041b7adde904ee5060383e193d8cf8f",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_crt_hook.s",
+      "frozen_sha256": "c270a0836fc9ec355c36f6cf1f2e7d9ff447065b02d23c14c70a05bd831f5fe7",
+      "current_sha256": "c270a0836fc9ec355c36f6cf1f2e7d9ff447065b02d23c14c70a05bd831f5fe7",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_gateway.c",
+      "frozen_sha256": "f451b2ed1c55ccf2a74934751ec67305783e18794ee03b5be050f2e192bfa92d",
+      "current_sha256": "f451b2ed1c55ccf2a74934751ec67305783e18794ee03b5be050f2e192bfa92d",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_runtime.c",
+      "frozen_sha256": "a898dc5ae5d2cda011a91d529a1fe5890e3cc0f1a8c36a387c9c65a8d632015f",
+      "current_sha256": "a898dc5ae5d2cda011a91d529a1fe5890e3cc0f1a8c36a387c9c65a8d632015f",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_runtime.h",
+      "frozen_sha256": "76b00a8a3c2715d8bd070e69ce35fce09e99f60e495a100e074791bbac8dc025",
+      "current_sha256": "76b00a8a3c2715d8bd070e69ce35fce09e99f60e495a100e074791bbac8dc025",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_settings.c",
+      "frozen_sha256": "0ad6bcb054142a97aced52b981219651c828ddd7811ad93ad1a7de44241c8945",
+      "current_sha256": "0ad6bcb054142a97aced52b981219651c828ddd7811ad93ad1a7de44241c8945",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_storage.c",
+      "frozen_sha256": "491eb6fff58a7c65ea7432dcbd2c2275109485e95a58d992cf55b542a9724baf",
+      "current_sha256": "491eb6fff58a7c65ea7432dcbd2c2275109485e95a58d992cf55b542a9724baf",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_storage.h",
+      "frozen_sha256": "4879111c3f0b5e03a7b379f882995361e9a7306baf680b4fc32a7bc4f63538d1",
+      "current_sha256": "4879111c3f0b5e03a7b379f882995361e9a7306baf680b4fc32a7bc4f63538d1",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/console_ui.c",
+      "frozen_sha256": "2ce8eb57f4730831da92ec02c807c0152fec962d33263c242036a96e68942b1c",
+      "current_sha256": "2ce8eb57f4730831da92ec02c807c0152fec962d33263c242036a96e68942b1c",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/attract.json",
+      "frozen_sha256": "f3ce6a83b950a2d51c5b12e07636baa17d4ec3beed3826790451fc6c5b485fff",
+      "current_sha256": "f3ce6a83b950a2d51c5b12e07636baa17d4ec3beed3826790451fc6c5b485fff",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/audio_reuse.json",
+      "frozen_sha256": "b38823935339c72b917a00d6004806c43bb9b97fced43ae37122ddfd0fbca181",
+      "current_sha256": "b38823935339c72b917a00d6004806c43bb9b97fced43ae37122ddfd0fbca181",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/bootstrap_clock.json",
+      "frozen_sha256": "2494e2d0b37b97773dc0e9e2b4c52cf35e7516adfc76747e5b5a9766c4cd1219",
+      "current_sha256": "2494e2d0b37b97773dc0e9e2b4c52cf35e7516adfc76747e5b5a9766c4cd1219",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/control_hooks.json",
+      "frozen_sha256": "c155772fdf5067777e6c4e1942b2bbb5b620474974de1ac558492a7cbe8ee3e1",
+      "current_sha256": "c155772fdf5067777e6c4e1942b2bbb5b620474974de1ac558492a7cbe8ee3e1",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/crt_runtime.json",
+      "frozen_sha256": "7654f29a95408ca98ea06259d25e75aabfe95d44624ba044979890227df78739",
+      "current_sha256": "7654f29a95408ca98ea06259d25e75aabfe95d44624ba044979890227df78739",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/flow.json",
+      "frozen_sha256": "ffa3e84ab8dcddc44968ca5157ac7a0dcb2f6e26fa8a629c22551bd8e6d4ff18",
+      "current_sha256": "ffa3e84ab8dcddc44968ca5157ac7a0dcb2f6e26fa8a629c22551bd8e6d4ff18",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/fs_caves.json",
+      "frozen_sha256": "6f8c1d4b644080596979b7c2410471930b54663f810a861c8787caaa6d1f245b",
+      "current_sha256": "6f8c1d4b644080596979b7c2410471930b54663f810a861c8787caaa6d1f245b",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/loading_display.json",
+      "frozen_sha256": "196c9804d5545bcd267ead3f7b861e214cdbd1178e20975b60fb3b9002983b00",
+      "current_sha256": "196c9804d5545bcd267ead3f7b861e214cdbd1178e20975b60fb3b9002983b00",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/poll_region.json",
+      "frozen_sha256": "61242a6945f75c8bfd9ac2c36224b789c43837aedcbab499a40dd9db13a1e10d",
+      "current_sha256": "61242a6945f75c8bfd9ac2c36224b789c43837aedcbab499a40dd9db13a1e10d",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/retired_aux_data.json",
+      "frozen_sha256": "dde67fd225154f4bfa25c6fb8949db78aa44df40925b70294cb7e046b553b830",
+      "current_sha256": "dde67fd225154f4bfa25c6fb8949db78aa44df40925b70294cb7e046b553b830",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/runtime_memory.json",
+      "frozen_sha256": "b037bcbd310952e897c26975b9c1944c387656835c1bc67a2bbce33d5ca7baf8",
+      "current_sha256": "b037bcbd310952e897c26975b9c1944c387656835c1bc67a2bbce33d5ca7baf8",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/saroo.json",
+      "frozen_sha256": "02559f0b8e0fdcb01124f3d47d9274c90d2fabc9c75623f8b1ffdd0374ccc250",
+      "current_sha256": "02559f0b8e0fdcb01124f3d47d9274c90d2fabc9c75623f8b1ffdd0374ccc250",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/selector_cache_memory.json",
+      "frozen_sha256": "b2b9d144271ea9dc36420491b18509b0bc2339197653d01cb268d39beff3bc60",
+      "current_sha256": "b2b9d144271ea9dc36420491b18509b0bc2339197653d01cb268d39beff3bc60",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/statistics_cave.json",
+      "frozen_sha256": "453fabb2e516f25aa593ed08c4fb17465f4b33efb255a91abfa435329ebacbd8",
+      "current_sha256": "453fabb2e516f25aa593ed08c4fb17465f4b33efb255a91abfa435329ebacbd8",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/contracts/transition_pacing.json",
+      "frozen_sha256": "f9d22af6ce199c0b92f404182a4379e3c0467c419b621c709d22eca19039a0d5",
+      "current_sha256": "f9d22af6ce199c0b92f404182a4379e3c0467c419b621c709d22eca19039a0d5",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/crt_math.h",
+      "frozen_sha256": "008f4b7bb042aa258c01d5dcfe18ca79d7f1967554e06cd5a4e5b959caa8ce64",
+      "current_sha256": "008f4b7bb042aa258c01d5dcfe18ca79d7f1967554e06cd5a4e5b959caa8ce64",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/kernel_console.ld",
+      "frozen_sha256": "c67e244617ea72a821b4a7e0b05346562e1efdc511ef3dce6490aa0beba549a9",
+      "current_sha256": "c67e244617ea72a821b4a7e0b05346562e1efdc511ef3dce6490aa0beba549a9",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/kit_cache.c",
+      "frozen_sha256": "bc5321b97ad924bfa67f39d3cfe3fa0f7f9604c50e489bb414b9f871fb6900ef",
+      "current_sha256": "bc5321b97ad924bfa67f39d3cfe3fa0f7f9604c50e489bb414b9f871fb6900ef",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/kit_cache.h",
+      "frozen_sha256": "448adb1e22e1d4bcd9ba85e881c6bcfd493fb2d6dee9e232afee8b95fbf4d38b",
+      "current_sha256": "448adb1e22e1d4bcd9ba85e881c6bcfd493fb2d6dee9e232afee8b95fbf4d38b",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/lz_codec.c",
+      "frozen_sha256": "20233425ccc8ecd6dbee1bbe2e6a1390ac84df433aa67dd94753a679e1d4e882",
+      "current_sha256": "20233425ccc8ecd6dbee1bbe2e6a1390ac84df433aa67dd94753a679e1d4e882",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/lz_codec.h",
+      "frozen_sha256": "fc48c7f588848bbbba513adc0afd299f1171c2538b54eb90ee07b82f18ad692d",
+      "current_sha256": "fc48c7f588848bbbba513adc0afd299f1171c2538b54eb90ee07b82f18ad692d",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/overlay_entry.c",
+      "frozen_sha256": "cff6b90f179c0e00461ffe0695134aeb7fdee5978168cd3987c0e5b29ea8a53c",
+      "current_sha256": "cff6b90f179c0e00461ffe0695134aeb7fdee5978168cd3987c0e5b29ea8a53c",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/pack_assets.py",
+      "frozen_sha256": "cff20a8eedf3ab85cbb14678cb35fb920e942f7d10b172cfc80e79ea048263b1",
+      "current_sha256": "cff20a8eedf3ab85cbb14678cb35fb920e942f7d10b172cfc80e79ea048263b1",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/prepare_console.py",
+      "frozen_sha256": "c47e599d09615b95ad9ea56fc57ab68703cb5d23b875f348dc4e081d1c52c6a6",
+      "current_sha256": "c47e599d09615b95ad9ea56fc57ab68703cb5d23b875f348dc4e081d1c52c6a6",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/console/twc_console.h",
+      "frozen_sha256": "ebe57324d11baca209413cbcd134b568220c8c74d7912b5ee98cb119837ddd68",
+      "current_sha256": "ebe57324d11baca209413cbcd134b568220c8c74d7912b5ee98cb119837ddd68",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/entry_stub.s",
+      "frozen_sha256": "c3de4354e0f5821fb2adb2087ccf685411a0cdaa5a881a51f0ca421d7a10c97f",
+      "current_sha256": "c3de4354e0f5821fb2adb2087ccf685411a0cdaa5a881a51f0ca421d7a10c97f",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/handoff/twc_retail_handoff.c",
+      "frozen_sha256": "34c1ef3873227ace2bebf6c07860a6a19e0252704753dac8d6b73c4dab11a25d",
+      "current_sha256": "34c1ef3873227ace2bebf6c07860a6a19e0252704753dac8d6b73c4dab11a25d",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/handoff/twc_retail_handoff.h",
+      "frozen_sha256": "cac2fc630f4cf57c2be52ce08b65ef86cb22cce5fd401fe298f7861d1aab7e9a",
+      "current_sha256": "cac2fc630f4cf57c2be52ce08b65ef86cb22cce5fd401fe298f7861d1aab7e9a",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_native_input.c",
+      "frozen_sha256": "19e7a7e9c5e324f94ae8ad5b9aafc66216f47d11fc39841c3b0deedd3122e9b0",
+      "current_sha256": "19e7a7e9c5e324f94ae8ad5b9aafc66216f47d11fc39841c3b0deedd3122e9b0",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_native_input.h",
+      "frozen_sha256": "1a43b0d1bb953a3e22a49304364b27daef92a073c5249b03edd317900ebc51c8",
+      "current_sha256": "1a43b0d1bb953a3e22a49304364b27daef92a073c5249b03edd317900ebc51c8",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_pad.c",
+      "frozen_sha256": "32219f4cd44b3f0f9580b4b785650061b0c91c4dc10f22651595b3dc279a66f0",
+      "current_sha256": "32219f4cd44b3f0f9580b4b785650061b0c91c4dc10f22651595b3dc279a66f0",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_pad.h",
+      "frozen_sha256": "751d206c9efd7e07e9152de78446d36986e2331b9d17be6781dad45c4ba4ce97",
+      "current_sha256": "751d206c9efd7e07e9152de78446d36986e2331b9d17be6781dad45c4ba4ce97",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_pad_cpu.s",
+      "frozen_sha256": "eff172368e7f5185606a510d53907aa6ea19b7edbeffc721521769f1ebae6fec",
+      "current_sha256": "eff172368e7f5185606a510d53907aa6ea19b7edbeffc721521769f1ebae6fec",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_pad_hw.c",
+      "frozen_sha256": "5375a7aeb990a7173d2973c136abc457d92520bfe4a044b8f5b2a7610673a101",
+      "current_sha256": "5375a7aeb990a7173d2973c136abc457d92520bfe4a044b8f5b2a7610673a101",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_stv_bridge.c",
+      "frozen_sha256": "300bdae392911eaa907a87d198033a2d577b06e0d5b79ca63564cc8ef21fe4c8",
+      "current_sha256": "300bdae392911eaa907a87d198033a2d577b06e0d5b79ca63564cc8ef21fe4c8",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_stv_bridge.h",
+      "frozen_sha256": "730c6c41e193849457f5e619728dd856f59ba83f917ac40aee04a727f9e6eb29",
+      "current_sha256": "730c6c41e193849457f5e619728dd856f59ba83f917ac40aee04a727f9e6eb29",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_stv_clock.c",
+      "frozen_sha256": "c7793d6ec429798a0dc0923f404258b427e8e802af9b0c300e2182a28842499d",
+      "current_sha256": "c7793d6ec429798a0dc0923f404258b427e8e802af9b0c300e2182a28842499d",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/input/twc_stv_clock.h",
+      "frozen_sha256": "cb5bec496171363a9b312ed5f32dd706a5845f5d85670bacc167d6a3f41cb20b",
+      "current_sha256": "cb5bec496171363a9b312ed5f32dd706a5845f5d85670bacc167d6a3f41cb20b",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/kernel.c",
+      "frozen_sha256": "12488e163c6925f1f5bec0148668406976c1de38a37d742af42c2f5f460d0286",
+      "current_sha256": "12488e163c6925f1f5bec0148668406976c1de38a37d742af42c2f5f460d0286",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/kernel.h",
+      "frozen_sha256": "acc2b65ff56681ae2dfeb821373353d65f4e993b22096c4d0c0d979180775ea3",
+      "current_sha256": "acc2b65ff56681ae2dfeb821373353d65f4e993b22096c4d0c0d979180775ea3",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/main.c",
+      "frozen_sha256": "8ebb2f90210bd358d78a752e59fa5d594c283f2f7f55696db7787431cb4ecb23",
+      "current_sha256": "8ebb2f90210bd358d78a752e59fa5d594c283f2f7f55696db7787431cb4ecb23",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/makefile",
+      "frozen_sha256": "77fda6eaafb40180491cfb95ec0a3a6a226898ea874bfb6f4c5502576514d72a",
+      "current_sha256": "77fda6eaafb40180491cfb95ec0a3a6a226898ea874bfb6f4c5502576514d72a",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/prepare_payload.py",
+      "frozen_sha256": "8d745683bf2c0bc29ecd3be70b79ed9b76fe2fcede0652fdf2b04a4b6710d7e1",
+      "current_sha256": "8d745683bf2c0bc29ecd3be70b79ed9b76fe2fcede0652fdf2b04a4b6710d7e1",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/rtc/twc_rtc_guard.c",
+      "frozen_sha256": "180ffb880fa50a63a1f695d9acc5c4741063194ec876deb1399d61e7eaf8703f",
+      "current_sha256": "180ffb880fa50a63a1f695d9acc5c4741063194ec876deb1399d61e7eaf8703f",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/rtc/twc_rtc_guard.h",
+      "frozen_sha256": "c766c1c056aabd5271fda2967c2cd838116167c3871911ae305aee86631fc207",
+      "current_sha256": "c766c1c056aabd5271fda2967c2cd838116167c3871911ae305aee86631fc207",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/services/twc_stv_config.h",
+      "frozen_sha256": "815410df8ea7684ef499edeac85ba94e4f0da9375d1153c043865d9efb072787",
+      "current_sha256": "815410df8ea7684ef499edeac85ba94e4f0da9375d1153c043865d9efb072787",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/services/twc_stv_config.s",
+      "frozen_sha256": "9c80b4124c9bdcdc175223698024c6373a023acaf2818624cb6f8ebbd3fa461d",
+      "current_sha256": "9c80b4124c9bdcdc175223698024c6373a023acaf2818624cb6f8ebbd3fa461d",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/services/twc_stv_leaves.h",
+      "frozen_sha256": "e2b8601e49af91ad65edc0ec8dcdaa908631edf3bbddd1f34dd8cd1d09a95265",
+      "current_sha256": "e2b8601e49af91ad65edc0ec8dcdaa908631edf3bbddd1f34dd8cd1d09a95265",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/services/twc_stv_leaves.s",
+      "frozen_sha256": "aa42b9af67c6949981edf6df654a2f18b4fa53178aaffcf58d262b93ea5df3f3",
+      "current_sha256": "aa42b9af67c6949981edf6df654a2f18b4fa53178aaffcf58d262b93ea5df3f3",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/start_edges/twc_start_edges.h",
+      "frozen_sha256": "b88898c3322529a3baaca3fb60be1107a21587233559e752dcab5f87641736eb",
+      "current_sha256": "b88898c3322529a3baaca3fb60be1107a21587233559e752dcab5f87641736eb",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/timing_begin/twc_timing_begin.h",
+      "frozen_sha256": "fec19553b28a891fe1f7b6db6aca1117740b50e77c46de7799efe87a12d8e028",
+      "current_sha256": "fec19553b28a891fe1f7b6db6aca1117740b50e77c46de7799efe87a12d8e028",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/transition.s",
+      "frozen_sha256": "27182bfc8184a648fca9c788e02683256f90d94a2308f392f2a0555aca925e4e",
+      "current_sha256": "27182bfc8184a648fca9c788e02683256f90d94a2308f392f2a0555aca925e4e",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/trap_stubs.s",
+      "frozen_sha256": "06a4724e765ddc29db55acde482e15cb67e8c6b13f0b30ef4444651a1d7ff364",
+      "current_sha256": "06a4724e765ddc29db55acde482e15cb67e8c6b13f0b30ef4444651a1d7ff364",
+      "matches": true
+    },
+    {
+      "path": "native_cd_r03/tools/verify_disc.py",
+      "frozen_sha256": "de9271d4fbc0be245ca2463d74e3263c27b07e4b4c14a5a316c326eb271465f2",
+      "current_sha256": "de9271d4fbc0be245ca2463d74e3263c27b07e4b4c14a5a316c326eb271465f2",
+      "matches": true
+    },
+    {
+      "path": "requirements.txt",
+      "frozen_sha256": "3db02a2cf59a8e94b1f3e5ee7ee9fc958d6869162c014867468c88c01b9b5bd2",
+      "current_sha256": "3db02a2cf59a8e94b1f3e5ee7ee9fc958d6869162c014867468c88c01b9b5bd2",
+      "matches": true
+    }
+  ],
+  "excluded_derived_current_header": [
+    "native_cd_r03/original_boot/payload_generated.h"
+  ],
+  "all_retained_functions_unchanged": true,
+  "all_named_modules_unchanged": true,
+  "all_authored_compiled_sources_match_candidate": true,
+  "blockers_found": [],
+  "hardware_verified": false
+}

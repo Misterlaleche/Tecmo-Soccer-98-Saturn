@@ -1,11 +1,68 @@
 # Estado de continuidad — 30 de noviembre de 2026
 
-## Punto actual — v9.1, CD/MODE N y SAROO S
+## Punto actual — v9.2, CD/MODE V y SAROO W verificados en software
 
-La [guía v9.1](CONSOLE_V9_1.md) describe las dos variantes. Los BIN/CUE se
-exportan como `TecmoWorldCup98.bin` y `TecmoWorldCup98.cue` dentro de carpetas
-`CD_MODE` y `SAROO`. LOADING aparece sólo en el arranque anterior al primer
-Tecmo y antes del partido; no se activa en attract, selector o VIEW.
+El usuario ha comunicado en Saturn/MODE una pantalla inicial mal representada,
+un segundo LOADING distinto, temblor vertical y ausencia de césped con la entrega
+v9.1 N. Esa entrega queda **retirada como recomendación vigente**. Sus resultados
+anteriores de emulación son históricos y no acreditan estabilidad física.
+
+La [guía v9.2](CONSOLE_V9_2.md) y su
+[índice de evidencia](evidence/console_v9_2_20261130/README.md) describen las
+imágenes nuevas. La regla actual es **un único LOADING del bootstrap que
+sustituye Jo Engine**. No hay loader nativo en attract, selector, VIEW ni antes
+del partido. Se han retirado el renderer y sus cinco hooks de modo/vista.
+El bitmap se dibuja con el display ya apagado en VBlank, se publica completo
+y se retira durante el reset de handoff, antes de liberar interrupciones y
+de inicializar el vídeo original. Se conservan compresión de 83 recursos,
+caché de equipaciones, pausa, P2, regresos a título/BIOS y CRT.
+
+Se ha probado que el renderer anterior escribía temporalmente TVMD=0 en cada
+tick, borrando los bits de resolución/entrelazado, y BGON=1, ocultando RBG0.
+La relación de esas escrituras con el temblor y el césped ausente comunicados
+en hardware sigue siendo una hipótesis. La corrección elimina ese mecanismo,
+pero la señal física de Saturn/MODE y SAROO aún no se ha probado.
+
+| Comprobación de v9.2 | CD/MODE V | SAROO W |
+| --- | --- | --- |
+| Identidad de disco, origen y estado | 17/17 PASS | 17/17 PASS |
+| Auditoría nativa de vídeo | 16 estados PASS | 16 estados PASS |
+| Pausa, Resume, menú a título, combinación a título, entrada P2 y selección doble | 6 casos PASS | 6 casos PASS |
+| Combinación desde título a BIOS | Reproductor de CD de Saturn inspeccionado | Reproductor de CD de Saturn inspeccionado |
+| Primer LOADING visible | Diseño completo desde el fotograma 707; único | Diseño completo desde el fotograma 707; único |
+| Inicio de partido de un jugador | Césped texturado y líneas visibles | Césped texturado y líneas visibles |
+| Alineación vertical del distintivo fijo del marcador | 73 fotogramas, desplazamiento 0 px | 67 fotogramas, desplazamiento 0 px |
+
+Pasan **43 grupos de host** y seis comprobaciones de disposición/enlace por
+candidato. Cada freeze verifica 174 entradas y 99 fuentes: las mismas 98
+fuentes no generadas más su header derivado propio. Los BIN miden 16.595.712
+bytes y se distribuyen como `TecmoWorldCup98.bin` / `TecmoWorldCup98.cue` en
+carpetas separadas `CD_MODE` y `SAROO`:
+
+- V CD/MODE: `e1d9cde6fbc3a550cdccb54feb522ed22f6ca02f524e22c97fc35fe54a71909d`.
+- W SAROO: `f7122de00b200061e7125c4063dde86909891e9795e8fe8e2ac4ade1aabc2f2b`.
+
+La revisión de flujos toma 160 muestras de diez clips y diez imágenes finales
+por perfil; no observa LOADING nativo en ellas, pero no es una revisión de
+todos los fotogramas. Las mediciones del marcador cubren ventanas breves de
+software y no certifican sincronía física. Sigue pendiente una partida
+simultánea completa de dos jugadores y la validación de su campo durante el
+juego; la entrada y confirmación de P2 sí están comprobadas.
+
+Persisten una franja blanca de un fotograma **anterior al primer LOADING**,
+sin causa demostrada, y aproximadamente 6,29 s casi negros entre la retirada
+del loader y Tecmo. Antes del partido se observan 8,88 s negros en V y 8,91 s
+en W. Son intervalos de las grabaciones, no tiempos de hardware comparables.
+Los negros y fundidos originales se conservan por la decisión de mostrar
+LOADING sólo al arrancar. No se ha aplicado un parche de reloj/SDK especulativo.
+
+## Historial v9.1 — CD/MODE N y SAROO S, regresión reportada
+
+La [guía histórica v9.1](CONSOLE_V9_1.md) describe las dos variantes. Los BIN/CUE
+se exportaron como `TecmoWorldCup98.bin` y `TecmoWorldCup98.cue` dentro de
+carpetas `CD_MODE` y `SAROO`. En aquella revisión la política era mostrar
+LOADING en el arranque anterior al primer Tecmo y antes del partido, sin
+activarlo en attract, selector o VIEW. Esa política queda sustituida por v9.2.
 
 La [evidencia nueva](evidence/console_v9_1_20261130/README.md) comprende 34
 capturas con identidad verificada, 19 reglas de carga y seis casos de controles
@@ -19,12 +76,13 @@ Los dos builds comparten 98 fuentes no generadas y conservan un header derivado
 propio. Kernel N termina en `06003d00`, S en `06003cfc`; ambos runtimes terminan
 en `002f7000`. No se amplían reservas. La prueba física de estas imágenes en
 Saturn/MODE y SAROO, los tiempos reales y una partida simultánea completa siguen
-pendientes. La aceptación actual es de Mednafen; las capturas nuevas no prueban
-audio porque lo tienen desactivado.
+pendientes. La aceptación registrada para N/S fue de Mednafen; aquellas
+capturas no prueban audio porque lo tienen desactivado y no invalidan la
+regresión física comunicada después por el usuario.
 
 ## Historial v9 — build M verificado
 
-La entrega actual es M, con BIN SHA-256
+La entrega histórica M tiene BIN SHA-256
 `1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8`.
 La [guía v9](CONSOLE_V9.md) describe compresión, caché, carga, pausa y controles;
 la [revisión independiente](evidence/console_v9_20261130/README.md) enlaza

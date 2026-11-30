@@ -1,0 +1,20 @@
+test_hash_failure_never_reports_final_block_complete (test_boot_loading.BootLoading.test_hash_failure_never_reports_final_block_complete) ... ok
+test_oversize_reader_result_is_rejected (test_boot_loading.BootLoading.test_oversize_reader_result_is_rejected) ... ok
+test_short_read_stops_without_claiming_full_request (test_boot_loading.BootLoading.test_short_read_stops_without_claiming_full_request) ... ok
+test_verified_chunks_advance_with_exact_size_and_bounds (test_boot_loading.BootLoading.test_verified_chunks_advance_with_exact_size_and_bounds) ... ok
+test_pending_sdk_on_cannot_publish_partial_artwork (test_boot_presentation.BootPresentation.test_pending_sdk_on_cannot_publish_partial_artwork) ... ok
+test_stalled_publication_stops_before_drawing_or_loading (test_boot_presentation.BootPresentation.test_stalled_publication_stops_before_drawing_or_loading) ... ok
+test_vblank_counter_wrap_does_not_skip_the_wait (test_boot_presentation.BootPresentation.test_vblank_counter_wrap_does_not_skip_the_wait) ... ok
+test_waits_for_actual_off_publication_before_drawing_and_io (test_boot_presentation.BootPresentation.test_waits_for_actual_off_publication_before_drawing_and_io) ... ok
+test_hex_overwrites_all_eight_cells_without_touching_neighbors (test_boot_status.BootStatus.test_hex_overwrites_all_eight_cells_without_touching_neighbors) ... ok
+test_only_first_reset_pre_display_failures_touch_the_map (test_boot_status.BootStatus.test_only_first_reset_pre_display_failures_touch_the_map) ... ok
+test_stage_label_is_bounded_and_erases_previous_suffix (test_boot_status.BootStatus.test_stage_label_is_bounded_and_erases_previous_suffix) ... ok
+test_changed_bios_cannot_reuse_this_stack_proof (test_bootstrap_clock.BootstrapClock.test_changed_bios_cannot_reuse_this_stack_proof) ... ok
+test_contract_guards_exact_bios_and_native_stack_source (test_bootstrap_clock.BootstrapClock.test_contract_guards_exact_bios_and_native_stack_source) ... ok
+test_original_slave_stack_is_safe_before_the_native_entry_masks_irq (test_bootstrap_clock.BootstrapClock.test_original_slave_stack_is_safe_before_the_native_entry_masks_irq) ... ok
+test_zero_slot_reproduces_the_resident_code_irq_overlap (test_bootstrap_clock.BootstrapClock.test_zero_slot_reproduces_the_resident_code_irq_overlap) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.286s
+
+OK

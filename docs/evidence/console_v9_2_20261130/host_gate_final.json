@@ -1,0 +1,222 @@
+{
+  "passed": true,
+  "manifest_files": 1811,
+  "host_contracts": [
+    {
+      "name": "native_input",
+      "passed": true,
+      "output": "{\"status\":\"passed\",\"checks\":362,\"state_bytes\":88,\"cpu_execution\":false}"
+    },
+    {
+      "name": "pad",
+      "passed": true,
+      "output": "pad protocol/mapping: 12 scenarios passed"
+    },
+    {
+      "name": "bridge610",
+      "passed": true,
+      "output": "bridge: 128 assertions passed (pad/shadow/credit/start/clock/errors)"
+    },
+    {
+      "name": "native_backup",
+      "passed": true,
+      "output": "{\"assertions\":991,\"scenario_groups\":3,\"state_bytes\":552,\"passed\":true}"
+    },
+    {
+      "name": "timing_begin",
+      "passed": true,
+      "output": "{\"passed\":true,\"assertions\":156,\"supported_cases\":15,\"unsupported_cases\":9,\"invalid_slot_cases\":6}"
+    },
+    {
+      "name": "rtc_guard",
+      "passed": true,
+      "output": "{\"passed\":true,\"named_cases\":52,\"invalid_exit_bytes\":196,\"assertions\":1517}"
+    },
+    {
+      "name": "start_edges",
+      "passed": true,
+      "output": "{\"passed\":true,\"assertions\":310,\"cases\":15}"
+    },
+    {
+      "name": "action_edges",
+      "passed": true,
+      "output": "{\"passed\":true,\"assertions\":7155,\"cases\":268}"
+    },
+    {
+      "name": "console_input",
+      "passed": true,
+      "output": "console input: 1276 checks, 7/7 cases passed"
+    },
+    {
+      "name": "console_settings",
+      "passed": true,
+      "output": "console settings: 7344 checks, 4/4 cases passed"
+    },
+    {
+      "name": "console_storage",
+      "passed": true,
+      "output": "console storage: 146 checks, 12/12 cases passed"
+    },
+    {
+      "name": "console_crt_math",
+      "passed": true,
+      "output": "CRT arithmetic PASS: 1089 XY settings, affine/coefficient identity, bit widths, scroll units and line phase"
+    },
+    {
+      "name": "cd_reader",
+      "passed": true,
+      "output": "24 checks, 0 failures"
+    },
+    {
+      "name": "cd_hardware_events",
+      "passed": true,
+      "output": "542 checks, 0 failures (register model, not physical hardware)"
+    },
+    {
+      "name": "cd_burst_reader",
+      "passed": true,
+      "output": "cap=96: 179 checks, 0 failures (host reader model)"
+    },
+    {
+      "name": "cd_directory_cache",
+      "passed": true,
+      "output": "68 checks, 0 failures"
+    },
+    {
+      "name": "report_profiles",
+      "passed": true,
+      "output": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.848s\n\nOK"
+    },
+    {
+      "name": "capture_output",
+      "passed": true,
+      "output": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.484s\n\nOK"
+    },
+    {
+      "name": "build_profiles",
+      "passed": true,
+      "output": "..................\n----------------------------------------------------------------------\nRan 18 tests in 0.010s\n\nOK"
+    },
+    {
+      "name": "saroo_target_profile",
+      "passed": true,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.815s\n\nOK"
+    },
+    {
+      "name": "boot_status",
+      "passed": true,
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.044s\n\nOK"
+    },
+    {
+      "name": "extended_audio",
+      "passed": true,
+      "output": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.229s\n\nOK"
+    },
+    {
+      "name": "cold_backup",
+      "passed": true,
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.003s\n\nOK"
+    },
+    {
+      "name": "console_gateway",
+      "passed": true,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.136s\n\nOK"
+    },
+    {
+      "name": "console_ui",
+      "passed": true,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.334s\n\nOK"
+    },
+    {
+      "name": "console_controls",
+      "passed": true,
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.589s\n\nOK"
+    },
+    {
+      "name": "console_runtime",
+      "passed": true,
+      "output": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.196s\n\nOK"
+    },
+    {
+      "name": "console_crt_phase",
+      "passed": true,
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.058s\n\nOK"
+    },
+    {
+      "name": "arcade_draw",
+      "passed": true,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.118s\n\nOK"
+    },
+    {
+      "name": "boot_loading",
+      "passed": true,
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.048s\n\nOK"
+    },
+    {
+      "name": "boot_presentation",
+      "passed": true,
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 0.058s\n\nOK"
+    },
+    {
+      "name": "handoff_display",
+      "passed": true,
+      "output": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.164s\n\nOK"
+    },
+    {
+      "name": "kernel_display_handoff",
+      "passed": true,
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.055s\n\nOK"
+    },
+    {
+      "name": "kernel_video_ownership",
+      "passed": true,
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.069s\n\nOK"
+    },
+    {
+      "name": "cd_exact_tail_and_index",
+      "passed": true,
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.953s\n\nOK"
+    },
+    {
+      "name": "lossless_codec",
+      "passed": true,
+      "output": "....\n----------------------------------------------------------------------\nRan 4 tests in 3.801s\n\nOK"
+    },
+    {
+      "name": "packed_resource_reads",
+      "passed": true,
+      "output": "............\n----------------------------------------------------------------------\nRan 12 tests in 0.244s\n\nOK"
+    },
+    {
+      "name": "destination_capacity_contract",
+      "passed": true,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.246s\n\nOK"
+    },
+    {
+      "name": "packed_resource_manifest",
+      "passed": true,
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.021s\n\nOK"
+    },
+    {
+      "name": "selector_kit_cache",
+      "passed": true,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.352s\n\nOK"
+    },
+    {
+      "name": "capture_paths",
+      "passed": true,
+      "output": "......\n----------------------------------------------------------------------\nRan 6 tests in 0.005s\n\nOK"
+    },
+    {
+      "name": "repeated_sessions",
+      "passed": true,
+      "output": ".......................\n----------------------------------------------------------------------\nRan 23 tests in 0.004s\n\nOK"
+    },
+    {
+      "name": "release_package_identity",
+      "passed": true,
+      "output": ".....................\n----------------------------------------------------------------------\nRan 21 tests in 0.432s\n\nOK"
+    }
+  ],
+  "scope": "Source integrity and host contracts; not native game execution"
+}

@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "video": "/tmp/tecmo-v92-final/w_cold35/capture.mp4",
+  "video_sha256": "9ad3119c8dd2730b86a07aee267e338dcd9c93e20b189e21af9e3db7688eb1b8",
+  "input_unchanged": true,
+  "decoded_frames": 2051,
+  "width": 640,
+  "height": 480,
+  "frame_rate": "17580000/293579",
+  "end_exclusive_seconds": 34.25089960182025,
+  "thresholds": {
+    "strict_black": "all RGB components<=12",
+    "near_black": "at most25 pixels with any RGB component>12"
+  },
+  "strict_black_intervals": [
+    {
+      "first_frame": 0,
+      "last_frame": 109,
+      "frames": 110,
+      "start_seconds": 0.0,
+      "end_exclusive_seconds": 1.835167,
+      "seconds": 1.835167
+    },
+    {
+      "first_frame": 559,
+      "last_frame": 561,
+      "frames": 3,
+      "start_seconds": 9.342667,
+      "end_exclusive_seconds": 9.392717,
+      "seconds": 0.05004999999999882
+    },
+    {
+      "first_frame": 681,
+      "last_frame": 685,
+      "frames": 5,
+      "start_seconds": 11.394717,
+      "end_exclusive_seconds": 11.478133,
+      "seconds": 0.08341599999999971
+    },
+    {
+      "first_frame": 687,
+      "last_frame": 706,
+      "frames": 20,
+      "start_seconds": 11.494817,
+      "end_exclusive_seconds": 11.828483,
+      "seconds": 0.3336660000000009
+    },
+    {
+      "first_frame": 993,
+      "last_frame": 1062,
+      "frames": 70,
+      "start_seconds": 16.599917,
+      "end_exclusive_seconds": 17.76775,
+      "seconds": 1.1678329999999981
+    },
+    {
+      "first_frame": 1065,
+      "last_frame": 1369,
+      "frames": 305,
+      "start_seconds": 17.801117,
+      "end_exclusive_seconds": 22.889533,
+      "seconds": 5.088415999999999
+    },
+    {
+      "first_frame": 1697,
+      "last_frame": 1835,
+      "frames": 139,
+      "start_seconds": 28.344983,
+      "end_exclusive_seconds": 30.663967,
+      "seconds": 2.3189840000000004
+    }
+  ],
+  "near_black_intervals": [
+    {
+      "first_frame": 0,
+      "last_frame": 109,
+      "frames": 110,
+      "start_seconds": 0.0,
+      "end_exclusive_seconds": 1.835167,
+      "seconds": 1.835167
+    },
+    {
+      "first_frame": 559,
+      "last_frame": 561,
+      "frames": 3,
+      "start_seconds": 9.342667,
+      "end_exclusive_seconds": 9.392717,
+      "seconds": 0.05004999999999882
+    },
+    {
+      "first_frame": 681,
+      "last_frame": 685,
+      "frames": 5,
+      "start_seconds": 11.394717,
+      "end_exclusive_seconds": 11.478133,
+      "seconds": 0.08341599999999971
+    },
+    {
+      "first_frame": 687,
+      "last_frame": 706,
+      "frames": 20,
+      "start_seconds": 11.494817,
+      "end_exclusive_seconds": 11.828483,
+      "seconds": 0.3336660000000009
+    },
+    {
+      "first_frame": 993,
+      "last_frame": 1369,
+      "frames": 377,
+      "start_seconds": 16.599917,
+      "end_exclusive_seconds": 22.889533,
+      "seconds": 6.289615999999999
+    },
+    {
+      "first_frame": 1697,
+      "last_frame": 1836,
+      "frames": 140,
+      "start_seconds": 28.344983,
+      "end_exclusive_seconds": 30.68065,
+      "seconds": 2.335667000000001
+    }
+  ],
+  "selected_frames": [
+    659,
+    688,
+    718,
+    748,
+    778,
+    808,
+    838,
+    868,
+    898,
+    928,
+    958,
+    988,
+    1018,
+    1048,
+    1078,
+    1108,
+    1138,
+    1168,
+    1198,
+    1228,
+    1258,
+    1288,
+    1318,
+    1348,
+    1378,
+    1408
+  ],
+  "visual_acceptance": null,
+  "scope": "Measurements from the actual frozen video. Scene identity, loading labels and whether a black interval is BIOS/SGL/CD must be reviewed separately; no emulator launched."
+}

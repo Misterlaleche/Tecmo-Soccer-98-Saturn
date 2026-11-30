@@ -1726,18 +1726,18 @@
   "artifacts": [
     {
       "name": "build/kernel.elf",
-      "bytes": 27392,
-      "sha256": "857f80f21fc10fb0b67b6119555f0b3a65efb396935d7da70b0607ce595998e6"
+      "bytes": 26112,
+      "sha256": "24c068b74c2072b0d3f1432e345635713464de7a751bfb589e2f177a3e28d015"
     },
     {
       "name": "build/kernel.bin",
-      "bytes": 10856,
-      "sha256": "b30f1bf3e228c100ed0c1b8dd8eb68ec1c976d4ebebc328792264d1161d72e3d"
+      "bytes": 10828,
+      "sha256": "ea542f6ac486df51e0b70084d491bcd30531924bad250d3843b9e2be60796193"
     },
     {
       "name": "build/transition.bin",
       "bytes": 604,
-      "sha256": "b8fc6f3d1ac4d792d87e489939a91df43e023967de295db6ff5b9c1688caba97"
+      "sha256": "b611d9576639a29d5a2fd1c1c892210f01f9c8c897b48df85fd8d3350561b933"
     },
     {
       "name": "build/console_overlay.elf",
@@ -1752,27 +1752,27 @@
     {
       "name": "build/console_resident.bin",
       "bytes": 1604,
-      "sha256": "9de73e2cec607a3443ad3f1bdb235f2da9b6e8b4f4f1ef8f5c7afa973e33a9d3"
+      "sha256": "b35207a0b6c3fc73bf932229d0d645d3c66f67ea9130eab358f69a038efe5448"
     },
     {
       "name": "build/console_aux.bin",
       "bytes": 258,
-      "sha256": "dad98be05a3cb44d4a6fa5d49e69d13ea8ec05f21fbc969b017b6852df3ad054"
+      "sha256": "ad73e51abcbc27ae1e1225af0ee4511371fac30aa180b516ce6b8c35ca08bf9c"
     },
     {
       "name": "build/console_runtime.bin",
-      "bytes": 2456,
-      "sha256": "673dbc1c3b1dd4f74f35dc37f7282be6c7059c1d81b0a370b708fa6e00f3e619"
+      "bytes": 1508,
+      "sha256": "84c677f4ee4be23ec8a0065155182dabe53be7f902cebf0494e9d917b03f8161"
     },
     {
       "name": "build/console_fs_init.bin",
       "bytes": 156,
-      "sha256": "3a41761287733b3e28f1801054d3bf79a3b074d76a4ddb4481f8eec93424c7a7"
+      "sha256": "c7420ff23ae4fe5f6905d22695849fa4ad4c1b74b1d3c55df14d69a679110309"
     },
     {
       "name": "build/console_fs_read.bin",
       "bytes": 156,
-      "sha256": "ae86a1b12057ccd429705df410e19f8920cea80b8e93745c26f109633f225501"
+      "sha256": "8adf472652a4d148e3881af8f6713fc42d30aa020391218de602b13aa2d31568"
     },
     {
       "name": "build/console_fs_protected.bin",
@@ -1782,32 +1782,32 @@
     {
       "name": "build/console_statistics.bin",
       "bytes": 182,
-      "sha256": "e02ced6c2892d79b75bc1e5f116d17215cdc1858d32cc874a172589f36a903d3"
+      "sha256": "d21569c860b5e50ce56cbc9c349150b7e01d4f3056769150bec3803164e5183b"
     },
     {
       "name": "build/console_credit_data.bin",
       "bytes": 116,
-      "sha256": "b65ba388415d61241f846d65ea78a902643a842abf2ed03e2135c70c7b12d300"
+      "sha256": "55fa51a3464491a413140a3d02e1eb9345cd1f52ba51cec7a6c6a1b7f49aafc4"
     },
     {
       "name": "build/console_fs_error.bin",
       "bytes": 16,
-      "sha256": "0a1be445aeb7ade571affccb000d9c47503c2ba26bc1f7495834a0c1c96f85da"
+      "sha256": "91bc48c68f4c17add82cd9a67a97081a5cb471c55e7e86a925114ba6526d0952"
     },
     {
       "name": "build/console_acct_tail.bin",
       "bytes": 24,
-      "sha256": "7c294365041650fa6cf92f335b780f4215f44cd60461e871b4882bc84577c55b"
+      "sha256": "d394329f4f06e3f27dc2fcbdace9ab7f6daafbb5f375041a14818af5dff00132"
     },
     {
       "name": "build/console_capa_tail.bin",
       "bytes": 24,
-      "sha256": "3d4a060178f897287f23490a5e3316b6df0c4ae73936da50d5c13beb96e5e91e"
+      "sha256": "2d6918856f629d2a65ded33e62ba517dacb689b9d302b2f294269a5cb38bf6c3"
     },
     {
       "name": "build/console_table_pool.bin",
       "bytes": 28,
-      "sha256": "1bdda25252ade0694c136a51df1dcb09f81927b10182bf13ac1af1c05552c51a"
+      "sha256": "f31f0b9fe8ca34dc914266bddc3d6386983cb9b581266cd8fd496c1c60e719fd"
     },
     {
       "name": "build/console_statistics_pool_b.bin",
@@ -1816,13 +1816,13 @@
     },
     {
       "name": "game.elf",
-      "bytes": 48812,
-      "sha256": "e93ed73d587786b9a6747f7ac8a8f3429e6d442101e2302b93dc37752f5a4721"
+      "bytes": 48796,
+      "sha256": "e6f207d5f9772312f4ca54277f08223bf208440f3b45f4a44af0e65bff5cbd94"
     },
     {
       "name": "game.raw",
-      "bytes": 37466,
-      "sha256": "5c88d6a3b5adfbeb8b4db83e6991bfc84fe99ce705e4cade5568501305d5aa87"
+      "bytes": 37498,
+      "sha256": "800d7794014217d074e96bab6f73f4dee2f61d9802cb6bf8a4ef3cc84d1d8618"
     },
     {
       "name": "game.ip.bin",
@@ -1832,12 +1832,12 @@
     {
       "name": "game.iso",
       "bytes": 14450688,
-      "sha256": "047534f8d00b0145c00a9ab3a361f476ddc3ae55060c67337bd14acb34d74391"
+      "sha256": "f38831d5c1ed3025b48b8568e7f91c202ef1c6be53496416d24f180aed4f7535"
     },
     {
       "name": "game.bin",
       "bytes": 16595712,
-      "sha256": "37b8af9afdd7952e33d9afb0b7a90bee1fb0bf754a547d5aea91d3024bd4e20f"
+      "sha256": "f7122de00b200061e7125c4063dde86909891e9795e8fe8e2ac4ade1aabc2f2b"
     },
     {
       "name": "game.cue",

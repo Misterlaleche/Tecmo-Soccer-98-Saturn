@@ -1,0 +1,66 @@
+test_native_video_calls_retain_original_targets_without_loading_hooks (native_cd_r03.original_boot.tests.test_console_payload.ConsolePayload.test_native_video_calls_retain_original_targets_without_loading_hooks) ... 
+  test_native_video_calls_retain_original_targets_without_loading_hooks (native_cd_r03.original_boot.tests.test_console_payload.ConsolePayload.test_native_video_calls_retain_original_targets_without_loading_hooks) (pointer='0x6d78') ... FAIL
+  test_native_video_calls_retain_original_targets_without_loading_hooks (native_cd_r03.original_boot.tests.test_console_payload.ConsolePayload.test_native_video_calls_retain_original_targets_without_loading_hooks) (pointer='0x8068') ... FAIL
+  test_native_video_calls_retain_original_targets_without_loading_hooks (native_cd_r03.original_boot.tests.test_console_payload.ConsolePayload.test_native_video_calls_retain_original_targets_without_loading_hooks) (pointer='0x82c8') ... FAIL
+  test_native_video_calls_retain_original_targets_without_loading_hooks (native_cd_r03.original_boot.tests.test_console_payload.ConsolePayload.test_native_video_calls_retain_original_targets_without_loading_hooks) (pointer='0x84f0') ... FAIL
+  test_native_video_calls_retain_original_targets_without_loading_hooks (native_cd_r03.original_boot.tests.test_console_payload.ConsolePayload.test_native_video_calls_retain_original_targets_without_loading_hooks) (pointer='0x890c') ... FAIL
+test_native_video_calls_retain_original_targets_without_loading_hooks (native_cd_r03.original_boot.tests.test_console_payload.ConsolePayload.test_native_video_calls_retain_original_targets_without_loading_hooks) ... FAIL
+
+======================================================================
+FAIL: test_native_video_calls_retain_original_targets_without_loading_hooks (native_cd_r03.original_boot.tests.test_console_payload.ConsolePayload.test_native_video_calls_retain_original_targets_without_loading_hooks) (pointer='0x6d78')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_console_payload.py", line 138, in test_native_video_calls_retain_original_targets_without_loading_hooks
+    self.assertEqual(struct.unpack_from(">I",output,at-0x4000)[0],target)
+AssertionError: 3106380 != 100911072
+
+======================================================================
+FAIL: test_native_video_calls_retain_original_targets_without_loading_hooks (native_cd_r03.original_boot.tests.test_console_payload.ConsolePayload.test_native_video_calls_retain_original_targets_without_loading_hooks) (pointer='0x8068')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_console_payload.py", line 138, in test_native_video_calls_retain_original_targets_without_loading_hooks
+    self.assertEqual(struct.unpack_from(">I",output,at-0x4000)[0],target)
+AssertionError: 3106380 != 100911072
+
+======================================================================
+FAIL: test_native_video_calls_retain_original_targets_without_loading_hooks (native_cd_r03.original_boot.tests.test_console_payload.ConsolePayload.test_native_video_calls_retain_original_targets_without_loading_hooks) (pointer='0x82c8')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_console_payload.py", line 138, in test_native_video_calls_retain_original_targets_without_loading_hooks
+    self.assertEqual(struct.unpack_from(">I",output,at-0x4000)[0],target)
+AssertionError: 3106380 != 100911072
+
+======================================================================
+FAIL: test_native_video_calls_retain_original_targets_without_loading_hooks (native_cd_r03.original_boot.tests.test_console_payload.ConsolePayload.test_native_video_calls_retain_original_targets_without_loading_hooks) (pointer='0x84f0')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_console_payload.py", line 138, in test_native_video_calls_retain_original_targets_without_loading_hooks
+    self.assertEqual(struct.unpack_from(">I",output,at-0x4000)[0],target)
+AssertionError: 3106380 != 100911072
+
+======================================================================
+FAIL: test_native_video_calls_retain_original_targets_without_loading_hooks (native_cd_r03.original_boot.tests.test_console_payload.ConsolePayload.test_native_video_calls_retain_original_targets_without_loading_hooks) (pointer='0x890c')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_console_payload.py", line 138, in test_native_video_calls_retain_original_targets_without_loading_hooks
+    self.assertEqual(struct.unpack_from(">I",output,at-0x4000)[0],target)
+AssertionError: 3106384 != 100704668
+
+======================================================================
+FAIL: test_native_video_calls_retain_original_targets_without_loading_hooks (native_cd_r03.original_boot.tests.test_console_payload.ConsolePayload.test_native_video_calls_retain_original_targets_without_loading_hooks)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_console_payload.py", line 141, in test_native_video_calls_retain_original_targets_without_loading_hooks
+    self.assertEqual(rows,[])
+AssertionError: Lists differ: [{'kind': 'console_loading_scope_pointer',[2347 chars]08]}] != []
+
+First list contains 5 additional elements.
+First extra element 0:
+{'kind': 'console_loading_scope_pointer', 'raw_offset': 28024, 'payload_offset': 11640, 'runtime_address': 100691320, 'bytes': 4, 'original_hex': '0603c7e0', 'replacement_hex': '002f664c', 'original_sha256': '6de42ac822766acf5a4ace8af99c49f653786737b24e62e25300e63bb6c15353', 'replacement_sha256': '20f1427bad1dda32028baebf25021c691932830bdb1063c313ad57ebe3694cd9', 'replacement_symbol': '_twc_console_loading_mode', 'original_target': 100911072, 'mov_l_consumers': [27780, 27984]}
+
+Diff is 2634 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 1 test in 2.517s
+
+FAILED (failures=6)

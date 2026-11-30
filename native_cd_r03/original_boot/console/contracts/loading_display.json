@@ -1,7 +1,7 @@
 {
-  "schema": 2,
+  "schema": 3,
   "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
-  "scope": "Positive loading ownership: one initial boot before the first Tecmo logo, and a confirmed match transition. Static guarded source plus host behavior; new N/S visual acceptance must use their own frozen images. Historical M loading visibility is not acceptance for the corrected scope.",
+  "scope": "Bootstrap-only loading. The Jo bitmap is the sole loading presentation and is blanked during retail handoff before entering the original game. Native mode/view calls stay original; no runtime loading renderer or VDP2 override is installed. Historical v9/v9.1 ownership research below is retained solely as evidence of the retired design, not current behavior or hardware acceptance.",
   "font": {
     "mode_address": 101147900,
     "mode0": {
@@ -69,7 +69,7 @@
         }
       ],
       "packed_position": "low byte = exact mode0 left column; high byte = exact mode1 left column; unchanged vertical placement, glyphs and style.",
-      "dynamic_font_metrics_removed_only_for": "The five fixed loading/pause labels; original game renderer and join wrapper remain unchanged.",
+      "dynamic_font_metrics_removed_only_for": "Historical five-label equivalence; only PAUSED, RESUME and RETURN TO TITLE remain in native runtime. The sole LOADING screen uses bootstrap arcade_draw.",
       "host_equivalence": {
         "checks": 24,
         "VRAM_snapshots": 6,
@@ -583,66 +583,67 @@
     "fresh_candidate_visual_acceptance": "Pending corrected-scope N/S captures; M/K did not have the requested restriction.",
     "historical_gate_rejected": "fullblack && phase==READ_DONE && last_caller==0600870c; the caller remains stale throughout interactive VIEW and cannot identify confirmation."
   },
-  "scope_hooks": [
+  "native_loading_enabled": false,
+  "preserved_native_video_pointers": [
     {
       "raw_offset": 28024,
       "bytes": 4,
       "expected_hex": "0603c7e0",
       "original_target": 100911072,
-      "symbol": "_twc_console_loading_mode",
       "kind": "mode",
       "mov_l_consumers": [
         27780,
         27984
-      ]
+      ],
+      "retired_symbol": "_twc_console_loading_mode"
     },
     {
       "raw_offset": 32872,
       "bytes": 4,
       "expected_hex": "0603c7e0",
       "original_target": 100911072,
-      "symbol": "_twc_console_loading_mode",
       "kind": "mode",
       "mov_l_consumers": [
         32662,
         32810
-      ]
+      ],
+      "retired_symbol": "_twc_console_loading_mode"
     },
     {
       "raw_offset": 33480,
       "bytes": 4,
       "expected_hex": "0603c7e0",
       "original_target": 100911072,
-      "symbol": "_twc_console_loading_mode",
       "kind": "mode",
       "mov_l_consumers": [
         33276
-      ]
+      ],
+      "retired_symbol": "_twc_console_loading_mode"
     },
     {
       "raw_offset": 34032,
       "bytes": 4,
       "expected_hex": "0603c7e0",
       "original_target": 100911072,
-      "symbol": "_twc_console_loading_mode",
       "kind": "mode",
       "mov_l_consumers": [
         33792
-      ]
+      ],
+      "retired_symbol": "_twc_console_loading_mode"
     },
     {
       "raw_offset": 35084,
       "bytes": 4,
       "expected_hex": "0600a19c",
       "original_target": 100704668,
-      "symbol": "_twc_console_loading_view",
       "kind": "accepted_view",
       "mov_l_consumers": [
         35008
-      ]
+      ],
+      "retired_symbol": "_twc_console_loading_view"
     }
   ],
-  "loading_ownership": {
+  "retired_loading_ownership": {
     "state": {
       "symbol": "_twc_console_runtime_state",
       "bytes": 32,

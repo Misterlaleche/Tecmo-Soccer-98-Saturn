@@ -1,0 +1,35 @@
+{
+  "changes": "Bootstrap publication only after runtime and handoff fix T. New V still requires its own execution evidence.",
+  "files": [
+    {
+      "artifact": "cd/KERNEL.BIN",
+      "identical": true,
+      "t_sha256": "26671e4ce2f13b18a3280b0adafc4c481638eeb707bc8e99fa39a2d297d5a915",
+      "v_sha256": "26671e4ce2f13b18a3280b0adafc4c481638eeb707bc8e99fa39a2d297d5a915"
+    },
+    {
+      "artifact": "cd/PROGRAM.BIN",
+      "identical": true,
+      "t_sha256": "5ec9c31812bc2a2a0c8b1397488f6d2f40e7254f895c2ed27035bb98d44b8ca7",
+      "v_sha256": "5ec9c31812bc2a2a0c8b1397488f6d2f40e7254f895c2ed27035bb98d44b8ca7"
+    },
+    {
+      "artifact": "cd/TRANSFER.BIN",
+      "identical": true,
+      "t_sha256": "d7e86cacc3af2958fc98b7d69a662bd3ef531477a0c81cb6b1b5912fc17388bb",
+      "v_sha256": "d7e86cacc3af2958fc98b7d69a662bd3ef531477a0c81cb6b1b5912fc17388bb"
+    },
+    {
+      "artifact": "cd/CONSOLE.BIN",
+      "identical": true,
+      "t_sha256": "cf28baf0206db92d743360baac6c450e3a3f5459f007523ce3a5480b5f112d24",
+      "v_sha256": "cf28baf0206db92d743360baac6c450e3a3f5459f007523ce3a5480b5f112d24"
+    },
+    {
+      "artifact": "game.raw",
+      "identical": false,
+      "t_sha256": "a0a6ff54776e246a79ef2d228c98709359523671649adc6feedac0f18a663040",
+      "v_sha256": "9da3ddb91bf4a2c5fa2166c180d452b943d62011e2d13b7f5cbaf7f6d25cbffb"
+    }
+  ]
+}

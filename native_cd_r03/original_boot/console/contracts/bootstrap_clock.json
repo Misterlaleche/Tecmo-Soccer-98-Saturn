@@ -81,7 +81,7 @@
     "retained_mode_mask": 1,
     "timeout_iterations": 16777216,
     "timeout_code": 403459,
-    "console_blank_location": "after twc_console_boot at end twc_fs_init; before native SGL",
+    "console_blank_location": "twc_retail_handoff_reset, before releasing SR and before original filesystem/SGL initialization; fs_init no longer writes display registers",
     "old_non_console_location": "twc_retail_handoff_reset",
     "unchanged": "BIOS identity, slave/VDP1/DMA/SCU/SMPC reset guards remain in the original takeover sequence"
   },

@@ -20,6 +20,8 @@ INPUT_NAMES = ('magic poll_sequence credited_sequence error raw_port0 raw_port1 
 SOUND_NAMES = 'magic error calls off_calls on_calls last_shadow last_command last_response'.split()
 RUNTIME_NAMES = 'active paused shows ticks start_bytes sequence done total'.split()
 SCOPED_RUNTIME_NAMES = 'active paused shows ticks start_bytes loading_scope done total'.split()
+RETIRED_RUNTIME_NAMES = ('reserved_active paused reserved_shows reserved_ticks reserved_start_bytes '
+                         'reserved_loading_scope reserved_done reserved_total').split()
 
 
 def sha(path):
@@ -53,8 +55,11 @@ def snapshot(run, build, manifest, chain, audit):
     facts = audit.verify_native_state(saves[0], build, manifest)
     mem, fields = audit.mca_memories(saves[0])
     symbols = manifest['kernel_symbols']
-    runtime_names = (SCOPED_RUNTIME_NAMES if '_twc_console_loading_mode' in symbols
-                     else RUNTIME_NAMES)
+    if manifest.get('console',{}).get('loading_presentation',{}).get('native_renderer') is False:
+        runtime_names = RETIRED_RUNTIME_NAMES
+    else:
+        runtime_names = (SCOPED_RUNTIME_NAMES if '_twc_console_loading_mode' in symbols
+                         else RUNTIME_NAMES)
     def raw(at, size): return audit.memory(mem, at, size)
     def number(at, size=4): return int.from_bytes(raw(at, size), 'big')
     def native(name, names):

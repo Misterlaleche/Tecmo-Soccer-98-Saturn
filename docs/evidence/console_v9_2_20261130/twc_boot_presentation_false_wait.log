@@ -1,0 +1,6 @@
+Mutation: one getter read after off replaces the real publication wait; production file is unchanged.
+Mutant exit: -6
+test: /tmp/twc-false-wait-gghk9n24/test.c:56: jo_clear_screen: Assertion `off_published && !hardware_on' failed.
+
+Production main.c SHA256: 8ebb2f90210bd358d78a752e59fa5d594c283f2f7f55696db7787431cb4ecb23
+False-wait mutation rejected as expected; no production edit.

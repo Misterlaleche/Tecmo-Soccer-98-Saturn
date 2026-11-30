@@ -106,12 +106,10 @@ unsigned twc_retail_handoff_reset(void)
     set_scu_mask = (void (*)(u32))R32(0x26000340u);
     set_scu_mask(mask);
 
-#if !TWC_CONSOLE_MODE
     {
         unsigned result=twc_retail_handoff_display_off();
         if (result) return result;
     }
-#endif
     __asm__ volatile ("ldc %0,gbr\n\tldc %1,sr"
                       : : "r"(0xfffffe00u), "r"(0u) : "memory");
     return 0u;

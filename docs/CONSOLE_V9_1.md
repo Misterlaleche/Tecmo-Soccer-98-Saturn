@@ -1,5 +1,13 @@
 # Tecmo World Cup ’98 v9.1 — carga acotada, CD/MODE y SAROO
 
+> **Documento histórico de N/S.** El usuario comunicó después una regresión
+> de vídeo en Saturn/MODE con N: primer loader mal representado, otro loader
+> distinto, temblor y césped ausente. N queda retirado como recomendación
+> vigente. La [guía v9.2](CONSOLE_V9_2.md) describe V/W y la política actual:
+> un único LOADING inicial, sin loader antes del partido ni durante el juego.
+> Los resultados y la política de dos momentos que siguen se conservan como
+> historial; no prueban estabilidad física ni acreditan las imágenes V/W.
+
 Esta revisión limita la pantalla de carga a los dos momentos solicitados y
 prepara dos distribuciones independientes. El comportamiento de v9 M y sus
 capturas quedan como historial; no acreditan las imágenes nuevas.

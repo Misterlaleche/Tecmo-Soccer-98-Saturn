@@ -1,6 +1,5 @@
 """Console patches must be bounded, attributable and guarded by the exact source."""
 import importlib.util
-import copy
 import json
 from pathlib import Path
 import struct
@@ -26,8 +25,6 @@ class ConsolePayload(unittest.TestCase):
                        "_twc_crt_window1_local": {"address": 0x06009440},
                        "_twc_console_scheduler": {"address": 0x06002000},
                        "_twc_console_join_poll": {"address": 0x002f6648},
-                       "_twc_console_loading_mode": {"address": 0x002f664c},
-                       "_twc_console_loading_view": {"address": 0x002f6650},
                        "_console_runtime_start": {"address": 0x002f6648},
                        "_console_runtime_binary_end": {"address": 0x002f6658}}
         cls.fs_exports = {}
@@ -128,33 +125,33 @@ class ConsolePayload(unittest.TestCase):
             self.assertEqual(struct.unpack_from(">I", output, at-0x4000)[0], target)
             self.assertEqual(output[at+4-0x4000:at+12-0x4000], self.epr[at+4:at+12])
 
-    def test_loading_scope_replaces_only_the_five_audited_pointer_cells(self):
+    def test_native_video_calls_retain_original_targets_without_loading_hooks(self):
         output, changes = self.patch()
-        expected = [(at, "_twc_console_loading_mode")
-                    for at in (0x6d78,0x8068,0x82c8,0x84f0)]
-        expected.append((0x890c,"_twc_console_loading_view"))
+        expected = [(0x6d78,0x0603c7e0),(0x8068,0x0603c7e0),
+                    (0x82c8,0x0603c7e0),(0x84f0,0x0603c7e0),
+                    (0x890c,0x0600a19c)]
+        for at, target in expected:
+            with self.subTest(pointer=hex(at)):
+                self.assertEqual(struct.unpack_from(">I",output,at-0x4000)[0],target)
+                self.assertEqual(output[at-0x4000-4:at-0x4000],self.epr[at-4:at])
         rows = [row for row in changes if row["kind"] == "console_loading_scope_pointer"]
-        self.assertEqual([(row["raw_offset"],row["replacement_symbol"]) for row in rows], expected)
-        for at, name in expected:
-            self.assertEqual(struct.unpack_from(">I",output,at-0x4000)[0],self.symbols[name]["address"])
-            self.assertEqual(output[at-0x4000-4:at-0x4000],self.epr[at-4:at])
+        self.assertEqual(rows,[])
         self.assertEqual(output[0x582a-0x4000:0x5830-0x4000],bytes.fromhex("000900090009"))
 
-    def test_loading_pointer_preimages_are_required_in_prepared_program(self):
+    def test_original_video_pointer_preimages_are_required_in_prepared_program(self):
         for at in (0x6d78,0x8068,0x82c8,0x84f0,0x890c):
             prepared = self.prepared_program()
             prepared[at-0x4000] ^= 1
             with self.subTest(at=hex(at)),self.assertRaises(ValueError):
                 self.patch(program=prepared)
 
-    def test_loading_wrappers_must_target_installed_runtime_code(self):
-        for name in ("_twc_console_loading_mode","_twc_console_loading_view"):
-            for target in (0x002f6647,0x002f6649,0x002f6658,0x002ff054):
-                symbols = copy.deepcopy(self.symbols)
-                symbols[name]["address"] = target
-                with self.subTest(name=name,target=hex(target)),self.assertRaises(ValueError):
-                    MODULE.patch_console(self.prepared_program(),self.epr,symbols,
-                        self.resident,self.auxiliary,self.runtime,self.fs_exports,self.extra_exports)
+    def test_live_video_callers_cannot_be_changed_by_an_earlier_patch(self):
+        for at in (0x6d50,0x7f96,0x802a,0x81fc,0x8400,0x88c0):
+            prepared = self.prepared_program()
+            prepared[at-0x4000] ^= 1
+            with self.subTest(caller=hex(at)),self.assertRaisesRegex(
+                    ValueError,"Native video live caller|Statistics install changes a retained neighbor/literal"):
+                self.patch(program=prepared)
 
     def test_runtime_uses_exact_ff_carrier_without_altering_table_data(self):
         output, changes = self.patch()
@@ -201,8 +198,7 @@ class ConsolePayload(unittest.TestCase):
         prepared = self.prepared_program()
         for lo,hi in spans:
             with self.subTest(span=(lo,hi)):
-                before = (struct.pack(">I",self.symbols["_twc_console_loading_mode"]["address"])
-                          if lo == 0x6d7c else prepared[lo-0x4000-4:lo-0x4000])
+                before = prepared[lo-0x4000-4:lo-0x4000]
                 self.assertEqual(output[lo-0x4000-4:lo-0x4000],before)
                 self.assertEqual(output[hi-0x4000:hi-0x4000+4],prepared[hi-0x4000:hi-0x4000+4])
 

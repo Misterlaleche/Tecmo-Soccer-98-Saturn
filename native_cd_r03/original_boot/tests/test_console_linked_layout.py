@@ -53,11 +53,9 @@ class ConsoleLinkedLayout(unittest.TestCase):
         self.assertLessEqual(backup["address"]+52,self.symbols["_kernel_binary_end"]["address"])
         self.verify()
 
-    def test_loading_wrappers_and_filename_helper_cannot_escape_their_exports(self):
+    def test_filename_helper_cannot_escape_its_export(self):
         for name,address in (("_name_size",0x06006d78),
-                             ("_name_size",0x06006d80),
-                             ("_twc_console_loading_mode",0x002ff054),
-                             ("_twc_console_loading_view",0x002f7000)):
+                             ("_name_size",0x06006d80)):
             symbols=copy.deepcopy(self.symbols);symbols[name]["address"]=address
             with self.subTest(name=name,address=hex(address)),self.assertRaises(ValueError):
                 self.verify(symbols=symbols)

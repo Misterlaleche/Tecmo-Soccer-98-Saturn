@@ -1,0 +1,32 @@
+test_raw_file_preserves_bytes_without_activating_native_loading (native_cd_r03.original_boot.tests.test_kernel_packed_reads.KernelPackedReads.test_raw_file_preserves_bytes_without_activating_native_loading) ... FAIL
+test_input_fault_stops_before_any_video_callback (native_cd_r03.original_boot.tests.test_kernel_video_ownership.KernelVideoOwnership.test_input_fault_stops_before_any_video_callback) ... ok
+test_native_frames_keep_input_and_crt_without_loading (native_cd_r03.original_boot.tests.test_kernel_video_ownership.KernelVideoOwnership.test_native_frames_keep_input_and_crt_without_loading) ... FAIL
+
+======================================================================
+FAIL: test_raw_file_preserves_bytes_without_activating_native_loading (native_cd_r03.original_boot.tests.test_kernel_packed_reads.KernelPackedReads.test_raw_file_preserves_bytes_without_activating_native_loading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_kernel_packed_reads.py", line 162, in test_raw_file_preserves_bytes_without_activating_native_loading
+    def test_raw_file_preserves_bytes_without_activating_native_loading(self):self.run_case("raw")
+                                                                              ^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_kernel_packed_reads.py", line 159, in run_case
+    self.assertEqual(run.returncode,0,run.stderr)
+AssertionError: -6 != 0 : test: /tmp/twc-kernel-packed-pjoabzsg/test.c:29: twc_console_loading_begin: Assertion `!"File IO must not activate a native loading renderer"' failed.
+
+
+======================================================================
+FAIL: test_native_frames_keep_input_and_crt_without_loading (native_cd_r03.original_boot.tests.test_kernel_video_ownership.KernelVideoOwnership.test_native_frames_keep_input_and_crt_without_loading)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_kernel_video_ownership.py", line 71, in test_native_frames_keep_input_and_crt_without_loading
+    def test_native_frames_keep_input_and_crt_without_loading(self):self.run_case("frames")
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_kernel_video_ownership.py", line 69, in run_case
+    self.assertEqual(run.returncode,0,run.stderr)
+AssertionError: -6 != 0 : test: /tmp/twc-kernel-video-a4netftm/test.c:44: main: Assertion `loading==0 && "Native VBlank must not render a loading overlay"' failed.
+
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.341s
+
+FAILED (failures=2)

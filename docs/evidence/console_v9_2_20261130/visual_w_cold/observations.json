@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "scope": "Read-only visual review of the recorded Mednafen cold boot; no emulator run or production edit.",
+  "build": "W",
+  "bin_sha256": "f7122de00b200061e7125c4063dde86909891e9795e8fe8e2ac4ade1aabc2f2b",
+  "video": "/tmp/tecmo-v92-final/w_cold35/capture.mp4",
+  "video_sha256": "9ad3119c8dd2730b86a07aee267e338dcd9c93e20b189e21af9e3db7688eb1b8",
+  "decoded_frames": 2051,
+  "video_unchanged": true,
+  "reviewed_time_window_seconds": [
+    11,
+    24
+  ],
+  "visual_inspection": {
+    "main_contact": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_cold/contact.png",
+    "boundary_contact": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_cold/boundaries/contact.png",
+    "first_loading_frame_fullsize": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_cold/boundaries/selected_07.png",
+    "viewed_with_image_tool": true
+  },
+  "acceptance": {
+    "first_visible_loading_is_complete": true,
+    "partial_initial_loading_frames_observed": false,
+    "single_loading_design_before_tecmo": true,
+    "second_runtime_loading_observed": false,
+    "early_pre_loading_white_flash_persists": true,
+    "physical_saturn_sync_verified": false
+  },
+  "loading": {
+    "first_frame": 707,
+    "first_seconds": 11.828483,
+    "last_frame": 992,
+    "last_seconds": 16.583233,
+    "end_exclusive_seconds": 16.599917,
+    "first_visible_frame_description": "Complete navy design: title, large yellow/orange LOADING, full empty bar frame, PLEASE WAIT and decorative lines.",
+    "observed_bar_behavior": "Advances to full while the same design remains visible."
+  },
+  "post_loading_near_black": {
+    "first_frame": 993,
+    "last_frame": 1369,
+    "frames": 377,
+    "start_seconds": 16.599917,
+    "end_exclusive_seconds": 22.889533,
+    "seconds": 6.289616,
+    "threshold": "RGB component above12 counts as lit; at most1 pixel per frame in this interval.",
+    "strict_black_frames": 375,
+    "max_lit_pixels_per_frame": 1,
+    "single_pixel_exceptions": [
+      {
+        "frame": 1063,
+        "seconds": 17.76775,
+        "lit_pixels": 1,
+        "max_channel": 249
+      },
+      {
+        "frame": 1064,
+        "seconds": 17.784433,
+        "lit_pixels": 1,
+        "max_channel": 249
+      }
+    ],
+    "visual_description": "Black interval without another loading design; two frames contain one lit pixel."
+  },
+  "tecmo": {
+    "first_visible_frame": 1370,
+    "first_visible_seconds": 22.889533,
+    "description": "First faint outline of Tecmo; logo then fades in, followed by P1 Press Start."
+  },
+  "early_flash": {
+    "frame": 686,
+    "seconds": 11.478133,
+    "end_exclusive_seconds": 11.494817,
+    "duration_seconds": 0.016684,
+    "description": "White vertical band at the right edge for one frame before the loader.",
+    "white_bbox_640x480": {
+      "x_min": 582,
+      "x_max": 639,
+      "y_min": 16,
+      "y_max": 463,
+      "white_pixels": 25984
+    },
+    "decoded_rgb_sha256": "6cd31624e48f7ee6732472bfbed605b552c96919cb40d31fcd8687cfa58669c2",
+    "cause": "Unproven; document as an earlier startup phase, separate from loading artwork publication.",
+    "decoded_rgb_identical_to_v_same_frame": true
+  },
+  "selected_frames": [
+    {
+      "frame": 685,
+      "seconds": 11.46145,
+      "file": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_cold/boundaries/selected_01.png",
+      "png_sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+    },
+    {
+      "frame": 686,
+      "seconds": 11.478133,
+      "file": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_cold/boundaries/selected_02.png",
+      "png_sha256": "a5997c8e2a239a81a2f2de42c1492c58939af9df7c7e26bbb20d826751d9edad"
+    },
+    {
+      "frame": 687,
+      "seconds": 11.494817,
+      "file": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_cold/boundaries/selected_03.png",
+      "png_sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+    },
+    {
+      "frame": 704,
+      "seconds": 11.778433,
+      "file": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_cold/boundaries/selected_04.png",
+      "png_sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+    },
+    {
+      "frame": 705,
+      "seconds": 11.795117,
+      "file": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_cold/boundaries/selected_05.png",
+      "png_sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+    },
+    {
+      "frame": 706,
+      "seconds": 11.8118,
+      "file": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_cold/boundaries/selected_06.png",
+      "png_sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+    },
+    {
+      "frame": 707,
+      "seconds": 11.828483,
+      "file": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_cold/boundaries/selected_07.png",
+      "png_sha256": "410972175c25a03366c0eb85413848edfacf49bd654f910dab1cd9af63c41506"
+    },
+    {
+      "frame": 708,
+      "seconds": 11.845167,
+      "file": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_cold/boundaries/selected_08.png",
+      "png_sha256": "9a25830d709a091076759459d06e35138ecf3c4f39b93886449309d1a880951f"
+    },
+    {
+      "frame": 992,
+      "seconds": 16.583233,
+      "file": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_cold/boundaries/selected_09.png",
+      "png_sha256": "3c79bae295f34c169f701e671f4ed1d1690150e9740158b46f5e11c3d341c056"
+    },
+    {
+      "frame": 993,
+      "seconds": 16.599917,
+      "file": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_cold/boundaries/selected_10.png",
+      "png_sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+    },
+    {
+      "frame": 1369,
+      "seconds": 22.87285,
+      "file": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_cold/boundaries/selected_11.png",
+      "png_sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+    },
+    {
+      "frame": 1370,
+      "seconds": 22.889533,
+      "file": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_cold/boundaries/selected_12.png",
+      "png_sha256": "2cd89d7cc4de10a66a40413b8a657a623de35e1667a2512eaa2ae971b22274a9"
+    }
+  ],
+  "limitations": [
+    "Mednafen software framebuffer normalized to 640x480; not an electrical sync measurement.",
+    "Review covers cold boot through Tecmo, not grass, gameplay, pause or P2.",
+    "Early white flash remains; no additional SDK or clock patch was made.",
+    "Equal visible timings in these recordings do not establish equal loading performance on MODE and SAROO hardware."
+  ],
+  "comparison_v": {
+    "same_complete_first_loading_design": true,
+    "same_first_loading_frame_index_707": true,
+    "same_visible_pre_loading_white_band": true,
+    "same_recorded_near_black_interval_993_1369": true,
+    "physical_latency_comparison": false,
+    "scope": "Visible cold-boot behavior of these two recorded software captures only; not a hardware profile benchmark."
+  }
+}

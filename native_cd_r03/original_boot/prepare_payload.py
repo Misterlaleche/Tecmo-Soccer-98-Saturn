@@ -150,12 +150,6 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
         if (backup_base.get("bytes") != 52 or not base <= backup_base.get("address", 0)
                 < backup_base.get("address", 0)+52 <= binary_end):
             raise ValueError("Native backup base service is outside the resident kernel")
-        for name in ("_twc_console_loading_mode", "_twc_console_loading_view"):
-            hook = symbols.get(name, {})
-            address, size = hook.get("address", 0), hook.get("bytes", 0)
-            if (address & 1 or size < 2 or size & 1
-                    or not runtime_start <= address < address+size <= runtime_binary_end):
-                raise ValueError("Loading scope wrapper is outside installed runtime: " + name)
         if (symbols["_cd_scratch_start"]["address"] != 0x002ff000
                 or symbols["_cd_scratch_end"]["address"] != 0x002ff800
                 or symbols["_twc_cd_scratch"] != {"address": 0x002ff000, "bytes": 2048}):
@@ -876,6 +870,10 @@ def main():
                      "runtime_span": [symbols["_console_runtime_start"]["address"], symbols["_console_runtime_end"]["address"]],
                      "runtime_carrier_raw_span": [0xfa000,0xfa000+len(console_runtime)],
                      "runtime_memory_audit": runtime_memory,
+                     "loading_presentation": {"owner":"bootstrap", "native_renderer":False,
+                                              "handoff":"display off before original initialization"},
+                     "runtime_state_abi": {"bytes":32, "live_word_indices":[1],
+                                           "reserved_zero_word_indices":[0,2,3,4,5,6,7]},
                      "bootstrap_clock_contract": bootstrap_clock,
                      "fs_cave_audit": fs_caves,
                      "statistics_cave_audit": statistics_cave,

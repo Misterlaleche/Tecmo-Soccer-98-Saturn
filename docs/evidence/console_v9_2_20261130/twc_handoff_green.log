@@ -1,0 +1,14 @@
+test_disabled_display_is_untouched (test_handoff_display.HandoffDisplay.test_disabled_display_is_untouched) ... ok
+test_retains_clock_one_only_after_vblank (test_handoff_display.HandoffDisplay.test_retains_clock_one_only_after_vblank) ... ok
+test_timeout_preserves_enabled_mode_and_reports_62803 (test_handoff_display.HandoffDisplay.test_timeout_preserves_enabled_mode_and_reports_62803) ... ok
+test_waits_for_vblank_with_clock_zero (test_handoff_display.HandoffDisplay.test_waits_for_vblank_with_clock_zero) ... ok
+test_console_reset_blanks_before_releasing_interrupts (test_handoff_display.RetailResetDisplay.test_console_reset_blanks_before_releasing_interrupts) ... ok
+test_console_timeout_never_releases_interrupts (test_handoff_display.RetailResetDisplay.test_console_timeout_never_releases_interrupts) ... ok
+test_non_console_reset_keeps_the_same_blank_order (test_handoff_display.RetailResetDisplay.test_non_console_reset_keeps_the_same_blank_order) ... ok
+test_cd_failure_never_touches_video_or_enters_console (test_kernel_display_handoff.KernelDisplayHandoff.test_cd_failure_never_touches_video_or_enters_console) ... ok
+test_fs_and_console_boot_do_not_touch_video_or_repeat_reset (test_kernel_display_handoff.KernelDisplayHandoff.test_fs_and_console_boot_do_not_touch_video_or_repeat_reset) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.190s
+
+OK

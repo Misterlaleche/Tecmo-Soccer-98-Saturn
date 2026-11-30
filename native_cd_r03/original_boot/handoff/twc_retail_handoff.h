@@ -6,9 +6,9 @@
  * manual framebuffer mode. No Jo call or interrupt handler may remain active.
  *
  * Returns0 after installing retail-compatible interrupt defaults and turning
- * sound off. Console mode retains the bootstrap bitmap until fs_init has
- * finished all boot I/O, then calls display_off before original SGL init.
- * Other profiles also turn the display off here. On success SR=0,
+ * sound and display off. Every profile retires the bootstrap bitmap here,
+ * before interrupts are unmasked and before original filesystem/SGL setup.
+ * Filesystem initialization must not repeat this video handoff. On success SR=0,
  * VBR=06000000, GBR=fffffe00, SP is
  * balanced. The original game's next trampoline sets its own SP/GBR/cache.
  * On failure returns a nonzero code with interrupts masked; caller must trap.

@@ -37,16 +37,17 @@ static volatile unsigned char io_flag;
 #define R8(A) io_flag
 static void __attribute__((noreturn)) stop(u32 code,u32 caller) {trap_caller=caller;trap=code;longjmp(jumped,1);}
 void twc_console_loading_begin(void) {
-    assert(twc_kernel_report.phase==TWC_KERNEL_READING && !find_calls && !read_calls);++begin_calls;
+    ++begin_calls;
+    assert(!"File IO must not activate a native loading renderer");
 }
 int twc_cd_find_root(const char *name,TwcCdFile *file) {
-    assert(begin_calls==1 && cache_gets==1 && !strcmp(name,"TEXTM1.DAT"));++find_calls;
+    assert(begin_calls==0 && cache_gets==1 && !strcmp(name,"TEXTM1.DAT"));++find_calls;
     if(find_failure){twc_cd_status.code=5;return -1;}
     file->lba=123u|(encoded?TWC_CD_FILE_PACKED:0u);
     file->size=encoded?sizeof(packed_data):sizeof(raw_data);return 0;
 }
 int twc_cd_read_bytes(twc_cd_u32 lba,twc_cd_u32 length,void *dst,twc_cd_u32 capacity) {
-    assert(lba==123u && length<=capacity && begin_calls==1 && find_calls==1);++read_calls;
+    assert(lba==123u && length<=capacity && begin_calls==0 && find_calls==1);++read_calls;
     if(read_failure){twc_cd_status.code=6;return -1;}
     assert((uintptr_t)dst<0x00300000u || ((uintptr_t)dst>=0x06004000u && (uintptr_t)dst<0x06100000u));
     memcpy(dst,encoded?packed_data:raw_data,length);
@@ -54,7 +55,7 @@ int twc_cd_read_bytes(twc_cd_u32 lba,twc_cd_u32 length,void *dst,twc_cd_u32 capa
     twc_cd_status.requested_bytes=length;twc_cd_status.bytes_copied+=length;return 0;
 }
 unsigned twc_kit_cache_get(const char *name,void *dst,unsigned capacity,unsigned *expected) {
-    assert(begin_calls==1 && !find_calls && !read_calls && !strcmp(name,"TEXTM1.DAT"));++cache_gets;
+    assert(begin_calls==0 && !find_calls && !read_calls && !strcmp(name,"TEXTM1.DAT"));++cache_gets;
     if(!cache_hit)return 0;
     assert(capacity>=sizeof(logical_data) && dst==(void *)0x0028c000u);
     memcpy(dst,logical_data,sizeof(logical_data));*expected=LOGICAL_FNV;
@@ -158,7 +159,7 @@ class KernelPackedReads(unittest.TestCase):
         self.assertEqual(run.returncode,0,run.stderr)
 
     def test_aliases_respect_all_persistent_reservations(self):self.run_case("bounds")
-    def test_raw_file_preserves_exact_bytes_and_tail(self):self.run_case("raw")
+    def test_raw_file_preserves_bytes_without_activating_native_loading(self):self.run_case("raw")
     def test_packed_file_reports_verified_logical_identity(self):self.run_case("packed")
     def test_checksum_mismatch_never_completes_request(self):self.run_case("bad_hash")
     def test_expansion_cannot_cross_runtime_boundary(self):self.run_case("logical_capacity")

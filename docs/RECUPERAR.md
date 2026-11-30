@@ -8,7 +8,20 @@ Los binarios que contienen ROM, BIOS o recursos del juego se reconstruyen con lo
 
 ### Elegir la identidad antes de reconstruir
 
-La entrega vigente es **v9.1, N CD/MODE y S SAROO**, con BIN/CUE denominados
+El checkpoint vigente es **v9.2: V para CD/MODE y W para SAROO**. Ambos perfiles
+tienen identidad 17/17, auditoría de 16 estados nativos y seis casos de
+controles correctos en software. La [guía v9.2](CONSOLE_V9_2.md) reúne las
+instrucciones de compilación, límites y resultados; su
+[evidencia propia](evidence/console_v9_2_20261130/README.md) identifica los
+discos y las capturas. Sólo hay LOADING durante el bootstrap inicial.
+La prueba física de estas dos imágenes sigue pendiente.
+
+**v9.1 N tiene una regresión de vídeo comunicada en Saturn/MODE y no es la
+recomendación vigente.** No se deben atribuir sus capturas ni su aceptación
+anterior a V/W. Tampoco los resultados de V/W demuestran retrospectivamente
+que N fuese estable en hardware.
+
+La entrega histórica **v9.1, N CD/MODE y S SAROO**, tiene BIN/CUE denominados
 `TecmoWorldCup98`. La [guía v9.1](CONSOLE_V9_1.md) contiene los perfiles,
 identidades y reconstrucción. Su [evidencia propia](evidence/console_v9_1_20261130/README.md)
 reúne 17 capturas por imagen.
@@ -32,8 +45,10 @@ No sustituye retrospectivamente las imágenes de los estados históricos.
 
 | Imagen | SHA-256 de `game.bin` | Uso |
 | --- | --- | --- |
-| v9.1 N CD/MODE | `77025c5922c4696af13871fc15bb760ed4da27ff78d6cda3825cd2541aa11851` | Carga acotada y controles; 17 capturas propias |
-| v9.1 S SAROO | `37b8af9afdd7952e33d9afb0b7a90bee1fb0bf754a547d5aea91d3024bd4e20f` | Perfil SAROO y carga acotada; 17 capturas propias en Mednafen |
+| v9.2 V CD/MODE | `e1d9cde6fbc3a550cdccb54feb522ed22f6ca02f524e22c97fc35fe54a71909d` | Loader inicial único y completo; 17 capturas propias verificadas en software |
+| v9.2 W SAROO | `f7122de00b200061e7125c4063dde86909891e9795e8fe8e2ac4ade1aabc2f2b` | Perfil SAROO con la misma corrección; 17 capturas propias verificadas en software |
+| v9.1 N CD/MODE, histórico | `77025c5922c4696af13871fc15bb760ed4da27ff78d6cda3825cd2541aa11851` | Regresión física comunicada; conserva 17 capturas históricas |
+| v9.1 S SAROO, histórico | `37b8af9afdd7952e33d9afb0b7a90bee1fb0bf754a547d5aea91d3024bd4e20f` | Perfil previo; 17 capturas históricas en Mednafen |
 | v9 consola, build M congelado | `1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8` | Carga, caché, compresión, pausa, P2 y BIOS verificados en Mednafen |
 | v8 consola, build C congelado | `b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15` | Menú, opciones, guardado/carga fría, CRT y entrada al campo sin monedas |
 | v5 histórico | `c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f` | Sesiones/P2 y estados anteriores a los cambios de CD |
@@ -58,6 +73,38 @@ al `native_cd_r03/original_boot` del padre y `--epr` al programa original
 verificado. El informe de salida debe quedar fuera de las capturas. No cambies
 los recibos históricos para adaptar sus rutas; los inspectores reciben las
 ubicaciones actuales y comprueban la relación por hashes.
+
+### Checkpoint v9.2 y continuidad de perfiles
+
+Las carpetas técnicas `build_v` y `build_w` conservan `game.bin` y `game.cue`,
+sus ELF, manifiestos, informes y header generado de cada perfil. Cada freeze
+verifica 174 archivos y 99 fuentes; 98 fuentes no generadas son comunes, pero
+el header derivado pertenece a su build. No se sustituye uno por el otro al
+recuperar una captura. Los entregables usan `TecmoWorldCup98.bin` y
+`TecmoWorldCup98.cue` dentro de `CD_MODE` y `SAROO`; la línea FILE de cada CUE
+debe apuntar al BIN de su misma carpeta.
+
+Para recuperar una ejecución se necesita el disco exacto de la tabla, el
+freeze correspondiente y los recibos del mismo perfil. Los informes
+`identity_v.json` / `identity_w.json` incluyen 17 capturas por perfil, con el
+regreso terminal a BIOS. Las auditorías nativas cubren 16 estados del juego;
+la BIOS se comprueba aparte porque ya no ejecuta su kernel. Los informes de
+controles y visuales están enlazados en el
+[índice v9.2](evidence/console_v9_2_20261130/README.md).
+
+La [guía de reconstrucción v9.2](CONSOLE_V9_2.md#reconstrucción) contiene la
+orden de CD/MODE y la variante `--saroo`. Congela los resultados de un perfil
+antes de construir el otro. Una reconstrucción con otra identidad de ISO
+requiere capturas nuevas; no se reanudan MCA de V con W, ni de N/S con V/W.
+Los recibos conservan sus rutas de origen como procedencia: no se reescriben
+para que parezcan capturas nuevas. En una recuperación a otra carpeta se
+aportan las rutas actuales al verificador y se comprueban los hashes.
+
+La revisión actual acredita el primer loader completo, la ausencia del
+renderer nativo, controles, BIOS y el inicio de partido 1P con césped. No
+certifica sincronía física, tiempos reales de MODE/SAROO, una partida completa
+2P ni audio audible. El destello anterior al loader y los negros originales
+siguen documentados; no son motivo para restaurar el loader retirado.
 
 ### Checkpoint v8 y recuperación de opciones
 

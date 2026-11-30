@@ -1,4 +1,4 @@
-"""Exact ROM order establishing the first safe native loading VBlank."""
+"""Original SGL/video/font guards retained after retiring the native loader."""
 import hashlib
 import importlib.util
 import json
@@ -97,7 +97,7 @@ class LoadingDisplaySource(unittest.TestCase):
         self.assertEqual(record['source_completed_call']['return_pc'],0x0600870c)
         self.assertEqual(record['baseline_trace']['native_frame_span_inclusive'],[3190,3208])
 
-    def test_scope_pointer_inventory_and_original_call_modes(self):
+    def test_preserved_video_pointer_inventory_and_original_call_modes(self):
         expected={
             0x6d78:(0x0603c7e0,[0x6c84,0x6d50]),
             0x8068:(0x0603c7e0,[0x7f96,0x802a]),
@@ -105,7 +105,7 @@ class LoadingDisplaySource(unittest.TestCase):
             0x84f0:(0x0603c7e0,[0x8400]),
             0x890c:(0x0600a19c,[0x88c0]),
         }
-        hooks=self.contract['scope_hooks']
+        hooks=self.contract['preserved_native_video_pointers']
         self.assertEqual({row['raw_offset'] for row in hooks},set(expected))
         for row in hooks:
             at=row['raw_offset'];target,consumers=expected[at]
@@ -123,8 +123,8 @@ class LoadingDisplaySource(unittest.TestCase):
             self.assertEqual(self.word(pc+2),0x400b|(register<<8))
             self.assertEqual(self.word(pc+4),0xe400|mode)
 
-    def test_boot_closes_at_unique_tecmo_task_before_its_first_fade(self):
-        record=self.contract['loading_ownership']['boot']
+    def test_retired_boot_design_identifies_original_tecmo_task(self):
+        record=self.contract['retired_loading_ownership']['boot']
         self.assertEqual(record['task_entry_address'],0x06078040)
         self.assertEqual(record['tecmo_entry'],0x06005270)
         self.assertEqual(self.literal(0x515c),0x06005270)
@@ -137,8 +137,8 @@ class LoadingDisplaySource(unittest.TestCase):
         self.assertEqual(self.literal(0x6b7c),0x0600a0e0)
         self.assertEqual(self.epr[0x6b7e:0x6b82].hex(),'420be40f')
 
-    def test_view_permission_boundary_is_after_acceptance_and_preserves_fifth_argument(self):
-        record=self.contract['loading_ownership']['view']
+    def test_original_view_call_keeps_its_fifth_argument_after_acceptance(self):
+        record=self.contract['retired_loading_ownership']['view']
         self.assertEqual(record['arguments'],[0,704,0,448,16])
         self.assertEqual(self.literal(0x88a4),0x06079308)
         self.assertEqual(self.word(0x88ac),0x2230)
@@ -154,8 +154,8 @@ class LoadingDisplaySource(unittest.TestCase):
         self.assertEqual(self.word(0xa1be),0x7166)
         self.assertEqual(self.word(0xa1d4),0x6d11)
 
-    def test_join_restart_and_retired_statistics_are_explicit_scope_requirements(self):
-        ownership=self.contract['loading_ownership']
+    def test_original_join_restart_and_retired_statistics_consumers_are_audited(self):
+        ownership=self.contract['retired_loading_ownership']
         self.assertEqual(self.branch(0x85ba),0x8400)
         self.assertEqual(self.literal(0x8400),0x0603c7e0)
         self.assertEqual(self.word(0x8404),0xe401)

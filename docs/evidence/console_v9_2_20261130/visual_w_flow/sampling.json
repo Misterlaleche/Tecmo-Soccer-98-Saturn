@@ -1,0 +1,806 @@
+{
+  "schema": 1,
+  "method": "16 evenly spaced decoded frame indices per video, including first and last; separate endpoint PNG mosaic. Sample PTS = frame_index * 1001/60000 for these CFR captures.",
+  "runs": [
+    {
+      "run": "w_select",
+      "source_run": "/tmp/tecmo-v92-final/w_menu",
+      "mp4_path": "/tmp/tecmo-v92-final/w_select/capture.mp4",
+      "mp4_sha256": "b18c5709c6bf4059f2be64be364e206f73fe717e237ebd686b98b982fc5af2b8",
+      "frame_path": "/tmp/tecmo-v92-final/w_select/frame.png",
+      "frame_sha256": "83ba7ea72d726cf7a053db0e9fcbe10bbc91692b453f2f107b8a11fa6ef575ec",
+      "receipt_sha256": "6a3e490f294616194967764ea492022a23a5d1b539ea9bed0c4409494a5491b8",
+      "duration_seconds": 14.06405,
+      "frame_count": 843,
+      "sampled_frame_count": 16,
+      "samples": [
+        {
+          "frame_index": 0,
+          "pts_seconds": 0.0
+        },
+        {
+          "frame_index": 56,
+          "pts_seconds": 0.9342666666666667
+        },
+        {
+          "frame_index": 112,
+          "pts_seconds": 1.8685333333333334
+        },
+        {
+          "frame_index": 168,
+          "pts_seconds": 2.8028
+        },
+        {
+          "frame_index": 225,
+          "pts_seconds": 3.75375
+        },
+        {
+          "frame_index": 281,
+          "pts_seconds": 4.688016666666667
+        },
+        {
+          "frame_index": 337,
+          "pts_seconds": 5.622283333333334
+        },
+        {
+          "frame_index": 393,
+          "pts_seconds": 6.55655
+        },
+        {
+          "frame_index": 449,
+          "pts_seconds": 7.4908166666666665
+        },
+        {
+          "frame_index": 505,
+          "pts_seconds": 8.425083333333333
+        },
+        {
+          "frame_index": 561,
+          "pts_seconds": 9.35935
+        },
+        {
+          "frame_index": 617,
+          "pts_seconds": 10.293616666666667
+        },
+        {
+          "frame_index": 674,
+          "pts_seconds": 11.244566666666667
+        },
+        {
+          "frame_index": 730,
+          "pts_seconds": 12.178833333333333
+        },
+        {
+          "frame_index": 786,
+          "pts_seconds": 13.1131
+        },
+        {
+          "frame_index": 842,
+          "pts_seconds": 14.047366666666667
+        }
+      ],
+      "contact_sheet": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/video_regression_fix/visual_w_flow/w_select_contact.jpg",
+      "contact_sha256": "00d03d80393289ef18dd701a8e36e1cc0c8de313fdef2079fc6c4f333ab78cc9"
+    },
+    {
+      "run": "w_hover",
+      "source_run": "/tmp/tecmo-v92-final/w_select",
+      "mp4_path": "/tmp/tecmo-v92-final/w_hover/capture.mp4",
+      "mp4_sha256": "5582c8696fca81c7bda28eb9c0b7529b32b51f30db0972de09d8770470ef58d3",
+      "frame_path": "/tmp/tecmo-v92-final/w_hover/frame.png",
+      "frame_sha256": "49d81a8f032f529edf16407447a4c068f31e813a62a025e75d75b2327488d2c5",
+      "receipt_sha256": "6c815053336fa1b5976ad805ca8eb5098abf439c5978feb369c5ef6210754953",
+      "duration_seconds": 7.590917,
+      "frame_count": 455,
+      "sampled_frame_count": 16,
+      "samples": [
+        {
+          "frame_index": 0,
+          "pts_seconds": 0.0
+        },
+        {
+          "frame_index": 30,
+          "pts_seconds": 0.5005
+        },
+        {
+          "frame_index": 61,
+          "pts_seconds": 1.0176833333333333
+        },
+        {
+          "frame_index": 91,
+          "pts_seconds": 1.5181833333333334
+        },
+        {
+          "frame_index": 121,
+          "pts_seconds": 2.018683333333333
+        },
+        {
+          "frame_index": 151,
+          "pts_seconds": 2.5191833333333333
+        },
+        {
+          "frame_index": 182,
+          "pts_seconds": 3.036366666666667
+        },
+        {
+          "frame_index": 212,
+          "pts_seconds": 3.5368666666666666
+        },
+        {
+          "frame_index": 242,
+          "pts_seconds": 4.037366666666666
+        },
+        {
+          "frame_index": 272,
+          "pts_seconds": 4.537866666666667
+        },
+        {
+          "frame_index": 303,
+          "pts_seconds": 5.05505
+        },
+        {
+          "frame_index": 333,
+          "pts_seconds": 5.55555
+        },
+        {
+          "frame_index": 363,
+          "pts_seconds": 6.05605
+        },
+        {
+          "frame_index": 393,
+          "pts_seconds": 6.55655
+        },
+        {
+          "frame_index": 424,
+          "pts_seconds": 7.073733333333333
+        },
+        {
+          "frame_index": 454,
+          "pts_seconds": 7.574233333333333
+        }
+      ],
+      "contact_sheet": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/video_regression_fix/visual_w_flow/w_hover_contact.jpg",
+      "contact_sha256": "5d5917cde55c548d37f6ae055ba45762c7ea9e3ee33165fa33bee8030a499695"
+    },
+    {
+      "run": "w_confirm",
+      "source_run": "/tmp/tecmo-v92-final/w_select",
+      "mp4_path": "/tmp/tecmo-v92-final/w_confirm/capture.mp4",
+      "mp4_sha256": "9ba0300c838252efa5ab4823e7d6af88f5a35b0f5dd49927c4ebc202900df0b3",
+      "frame_path": "/tmp/tecmo-v92-final/w_confirm/frame.png",
+      "frame_sha256": "94c34f2822cf282ef3ad913a84a1657f37cd0e68d7315ee2649bc77ee59e719c",
+      "receipt_sha256": "f1a5e1a68fad767736118b443d798d1cc4db2e95d35795c81f3d9bb7c9281fac",
+      "duration_seconds": 15.6156,
+      "frame_count": 936,
+      "sampled_frame_count": 16,
+      "samples": [
+        {
+          "frame_index": 0,
+          "pts_seconds": 0.0
+        },
+        {
+          "frame_index": 62,
+          "pts_seconds": 1.0343666666666667
+        },
+        {
+          "frame_index": 125,
+          "pts_seconds": 2.0854166666666667
+        },
+        {
+          "frame_index": 187,
+          "pts_seconds": 3.1197833333333334
+        },
+        {
+          "frame_index": 249,
+          "pts_seconds": 4.15415
+        },
+        {
+          "frame_index": 312,
+          "pts_seconds": 5.2052
+        },
+        {
+          "frame_index": 374,
+          "pts_seconds": 6.239566666666667
+        },
+        {
+          "frame_index": 436,
+          "pts_seconds": 7.273933333333333
+        },
+        {
+          "frame_index": 499,
+          "pts_seconds": 8.324983333333334
+        },
+        {
+          "frame_index": 561,
+          "pts_seconds": 9.35935
+        },
+        {
+          "frame_index": 623,
+          "pts_seconds": 10.393716666666666
+        },
+        {
+          "frame_index": 686,
+          "pts_seconds": 11.444766666666666
+        },
+        {
+          "frame_index": 748,
+          "pts_seconds": 12.479133333333333
+        },
+        {
+          "frame_index": 810,
+          "pts_seconds": 13.5135
+        },
+        {
+          "frame_index": 873,
+          "pts_seconds": 14.56455
+        },
+        {
+          "frame_index": 935,
+          "pts_seconds": 15.598916666666666
+        }
+      ],
+      "contact_sheet": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/video_regression_fix/visual_w_flow/w_confirm_contact.jpg",
+      "contact_sha256": "a24df453372a39761e88486764a7bf4b9bf7d203ed1fc49f183b6c7def35c856"
+    },
+    {
+      "run": "w_view_hover",
+      "source_run": "/tmp/tecmo-v92-final/w_confirm",
+      "mp4_path": "/tmp/tecmo-v92-final/w_view_hover/capture.mp4",
+      "mp4_sha256": "a222dd00925da4038ed6cb9bb411a0f8001f93d8863a76b93b8d9000c999cc90",
+      "frame_path": "/tmp/tecmo-v92-final/w_view_hover/frame.png",
+      "frame_sha256": "5e731d88784697587dddc818e6293b78a2f8a02b0305c1b11a3ca3e4e55075ca",
+      "receipt_sha256": "0ee2747aa1d01b6b8bff82e80b89f6b164bae1f5e013a5a62d420281ff23df54",
+      "duration_seconds": 3.820483,
+      "frame_count": 229,
+      "sampled_frame_count": 16,
+      "samples": [
+        {
+          "frame_index": 0,
+          "pts_seconds": 0.0
+        },
+        {
+          "frame_index": 15,
+          "pts_seconds": 0.25025
+        },
+        {
+          "frame_index": 30,
+          "pts_seconds": 0.5005
+        },
+        {
+          "frame_index": 46,
+          "pts_seconds": 0.7674333333333333
+        },
+        {
+          "frame_index": 61,
+          "pts_seconds": 1.0176833333333333
+        },
+        {
+          "frame_index": 76,
+          "pts_seconds": 1.2679333333333334
+        },
+        {
+          "frame_index": 91,
+          "pts_seconds": 1.5181833333333334
+        },
+        {
+          "frame_index": 106,
+          "pts_seconds": 1.7684333333333333
+        },
+        {
+          "frame_index": 122,
+          "pts_seconds": 2.0353666666666665
+        },
+        {
+          "frame_index": 137,
+          "pts_seconds": 2.285616666666667
+        },
+        {
+          "frame_index": 152,
+          "pts_seconds": 2.5358666666666667
+        },
+        {
+          "frame_index": 167,
+          "pts_seconds": 2.7861166666666666
+        },
+        {
+          "frame_index": 182,
+          "pts_seconds": 3.036366666666667
+        },
+        {
+          "frame_index": 198,
+          "pts_seconds": 3.3033
+        },
+        {
+          "frame_index": 213,
+          "pts_seconds": 3.55355
+        },
+        {
+          "frame_index": 228,
+          "pts_seconds": 3.8038
+        }
+      ],
+      "contact_sheet": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/video_regression_fix/visual_w_flow/w_view_hover_contact.jpg",
+      "contact_sha256": "76f6376380729a253e2adbbd5f967543f9d4ae90349a5b43f60c1c92b7532b5a"
+    },
+    {
+      "run": "w_pause",
+      "source_run": "/tmp/tecmo-v92-final/w_match",
+      "mp4_path": "/tmp/tecmo-v92-final/w_pause/capture.mp4",
+      "mp4_sha256": "c5fb37622d507a913f5545370f89f3934c68e22e25182ce9c47894b443b4c1b9",
+      "frame_path": "/tmp/tecmo-v92-final/w_pause/frame.png",
+      "frame_sha256": "57747da03155c9b3fe3a14152b4f2ce63f96a7dd2dbdba2db06aa462cea5d84c",
+      "receipt_sha256": "aa08177598d9caac1471b0e87dfc51772e1dad439ef8718729fda7d86eca8adb",
+      "duration_seconds": 2.819483,
+      "frame_count": 169,
+      "sampled_frame_count": 16,
+      "samples": [
+        {
+          "frame_index": 0,
+          "pts_seconds": 0.0
+        },
+        {
+          "frame_index": 11,
+          "pts_seconds": 0.18351666666666666
+        },
+        {
+          "frame_index": 22,
+          "pts_seconds": 0.3670333333333333
+        },
+        {
+          "frame_index": 34,
+          "pts_seconds": 0.5672333333333334
+        },
+        {
+          "frame_index": 45,
+          "pts_seconds": 0.75075
+        },
+        {
+          "frame_index": 56,
+          "pts_seconds": 0.9342666666666667
+        },
+        {
+          "frame_index": 67,
+          "pts_seconds": 1.1177833333333334
+        },
+        {
+          "frame_index": 78,
+          "pts_seconds": 1.3013
+        },
+        {
+          "frame_index": 90,
+          "pts_seconds": 1.5015
+        },
+        {
+          "frame_index": 101,
+          "pts_seconds": 1.6850166666666666
+        },
+        {
+          "frame_index": 112,
+          "pts_seconds": 1.8685333333333334
+        },
+        {
+          "frame_index": 123,
+          "pts_seconds": 2.05205
+        },
+        {
+          "frame_index": 134,
+          "pts_seconds": 2.2355666666666667
+        },
+        {
+          "frame_index": 146,
+          "pts_seconds": 2.435766666666667
+        },
+        {
+          "frame_index": 157,
+          "pts_seconds": 2.619283333333333
+        },
+        {
+          "frame_index": 168,
+          "pts_seconds": 2.8028
+        }
+      ],
+      "contact_sheet": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/video_regression_fix/visual_w_flow/w_pause_contact.jpg",
+      "contact_sha256": "9ef060d897448ecf90f1be7cf0a5b81d20a5a345e7d9aa18ee6621cb3aacc07b"
+    },
+    {
+      "run": "w_resume",
+      "source_run": "/tmp/tecmo-v92-final/w_pause",
+      "mp4_path": "/tmp/tecmo-v92-final/w_resume/capture.mp4",
+      "mp4_sha256": "eb539f1a767346d7e7e5f63120c79e255fd5adb777a3101d70955ebb31ce4e51",
+      "frame_path": "/tmp/tecmo-v92-final/w_resume/frame.png",
+      "frame_sha256": "4d2455b8fa8b16a8ba6924d4742665a639c70ccc23dddd06f73dd61faf3bf32e",
+      "receipt_sha256": "229f0c5195354ed4d1faa9241d88fe4667c3d5054a53607684e69a4b364fa1dc",
+      "duration_seconds": 2.469133,
+      "frame_count": 148,
+      "sampled_frame_count": 16,
+      "samples": [
+        {
+          "frame_index": 0,
+          "pts_seconds": 0.0
+        },
+        {
+          "frame_index": 10,
+          "pts_seconds": 0.16683333333333333
+        },
+        {
+          "frame_index": 20,
+          "pts_seconds": 0.33366666666666667
+        },
+        {
+          "frame_index": 29,
+          "pts_seconds": 0.4838166666666667
+        },
+        {
+          "frame_index": 39,
+          "pts_seconds": 0.65065
+        },
+        {
+          "frame_index": 49,
+          "pts_seconds": 0.8174833333333333
+        },
+        {
+          "frame_index": 59,
+          "pts_seconds": 0.9843166666666666
+        },
+        {
+          "frame_index": 69,
+          "pts_seconds": 1.15115
+        },
+        {
+          "frame_index": 78,
+          "pts_seconds": 1.3013
+        },
+        {
+          "frame_index": 88,
+          "pts_seconds": 1.4681333333333333
+        },
+        {
+          "frame_index": 98,
+          "pts_seconds": 1.6349666666666667
+        },
+        {
+          "frame_index": 108,
+          "pts_seconds": 1.8018
+        },
+        {
+          "frame_index": 118,
+          "pts_seconds": 1.9686333333333332
+        },
+        {
+          "frame_index": 127,
+          "pts_seconds": 2.1187833333333335
+        },
+        {
+          "frame_index": 137,
+          "pts_seconds": 2.285616666666667
+        },
+        {
+          "frame_index": 147,
+          "pts_seconds": 2.45245
+        }
+      ],
+      "contact_sheet": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/video_regression_fix/visual_w_flow/w_resume_contact.jpg",
+      "contact_sha256": "2d7eb3a5792d71339eb2e3f92126b4a0625b522a897c02f37c22f14f73c1b8cc"
+    },
+    {
+      "run": "w_p2_join",
+      "source_run": "/tmp/tecmo-v92-final/w_match",
+      "mp4_path": "/tmp/tecmo-v92-final/w_p2_join/capture.mp4",
+      "mp4_sha256": "c81ef90822a4c1c53b5d1517c4cb2619508b76890776a85247eb0dce47923230",
+      "frame_path": "/tmp/tecmo-v92-final/w_p2_join/frame.png",
+      "frame_sha256": "8e8d603023c02e008db9bd58f086da36838f85340ffa7d546f9e78367451f1a0",
+      "receipt_sha256": "b9c71fe05aefdd386a1090b77cd7ef4ee2d48cb52aa7406e3a9216e10373cbb7",
+      "duration_seconds": 10.493817,
+      "frame_count": 629,
+      "sampled_frame_count": 16,
+      "samples": [
+        {
+          "frame_index": 0,
+          "pts_seconds": 0.0
+        },
+        {
+          "frame_index": 42,
+          "pts_seconds": 0.7007
+        },
+        {
+          "frame_index": 84,
+          "pts_seconds": 1.4014
+        },
+        {
+          "frame_index": 126,
+          "pts_seconds": 2.1021
+        },
+        {
+          "frame_index": 167,
+          "pts_seconds": 2.7861166666666666
+        },
+        {
+          "frame_index": 209,
+          "pts_seconds": 3.4868166666666665
+        },
+        {
+          "frame_index": 251,
+          "pts_seconds": 4.187516666666666
+        },
+        {
+          "frame_index": 293,
+          "pts_seconds": 4.888216666666667
+        },
+        {
+          "frame_index": 335,
+          "pts_seconds": 5.588916666666667
+        },
+        {
+          "frame_index": 377,
+          "pts_seconds": 6.289616666666666
+        },
+        {
+          "frame_index": 419,
+          "pts_seconds": 6.990316666666667
+        },
+        {
+          "frame_index": 461,
+          "pts_seconds": 7.691016666666667
+        },
+        {
+          "frame_index": 502,
+          "pts_seconds": 8.375033333333333
+        },
+        {
+          "frame_index": 544,
+          "pts_seconds": 9.075733333333334
+        },
+        {
+          "frame_index": 586,
+          "pts_seconds": 9.776433333333333
+        },
+        {
+          "frame_index": 628,
+          "pts_seconds": 10.477133333333333
+        }
+      ],
+      "contact_sheet": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/video_regression_fix/visual_w_flow/w_p2_join_contact.jpg",
+      "contact_sha256": "d3bbf9e17d035ff5ad1c4848883d2bf8f3aefd24f96048c50e974d716fe43187"
+    },
+    {
+      "run": "w_p2_confirm",
+      "source_run": "/tmp/tecmo-v92-final/w_p2_join",
+      "mp4_path": "/tmp/tecmo-v92-final/w_p2_confirm/capture.mp4",
+      "mp4_sha256": "e3ae1eb6398d4ccc45ce470e46fbde38013fdfa698f88a0a18d2c69379e6e3d5",
+      "frame_path": "/tmp/tecmo-v92-final/w_p2_confirm/frame.png",
+      "frame_sha256": "2836a027c5cd1fd2849eb713ad042f87b76530ebe820a02798ce62107fec037e",
+      "receipt_sha256": "209adef99f8d39d1472fb166f103784847af668a424d4aa21fdf82f3cf0c6a1c",
+      "duration_seconds": 15.198517,
+      "frame_count": 911,
+      "sampled_frame_count": 16,
+      "samples": [
+        {
+          "frame_index": 0,
+          "pts_seconds": 0.0
+        },
+        {
+          "frame_index": 61,
+          "pts_seconds": 1.0176833333333333
+        },
+        {
+          "frame_index": 121,
+          "pts_seconds": 2.018683333333333
+        },
+        {
+          "frame_index": 182,
+          "pts_seconds": 3.036366666666667
+        },
+        {
+          "frame_index": 243,
+          "pts_seconds": 4.05405
+        },
+        {
+          "frame_index": 303,
+          "pts_seconds": 5.05505
+        },
+        {
+          "frame_index": 364,
+          "pts_seconds": 6.072733333333334
+        },
+        {
+          "frame_index": 425,
+          "pts_seconds": 7.090416666666667
+        },
+        {
+          "frame_index": 485,
+          "pts_seconds": 8.091416666666667
+        },
+        {
+          "frame_index": 546,
+          "pts_seconds": 9.1091
+        },
+        {
+          "frame_index": 607,
+          "pts_seconds": 10.126783333333334
+        },
+        {
+          "frame_index": 667,
+          "pts_seconds": 11.127783333333333
+        },
+        {
+          "frame_index": 728,
+          "pts_seconds": 12.145466666666668
+        },
+        {
+          "frame_index": 789,
+          "pts_seconds": 13.16315
+        },
+        {
+          "frame_index": 849,
+          "pts_seconds": 14.16415
+        },
+        {
+          "frame_index": 910,
+          "pts_seconds": 15.181833333333334
+        }
+      ],
+      "contact_sheet": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/video_regression_fix/visual_w_flow/w_p2_confirm_contact.jpg",
+      "contact_sha256": "dd9cf1d5f1312409f8667ec18bd70c3e06024d8783b8a4041edcc8f66047488f"
+    },
+    {
+      "run": "w_attract12",
+      "source_run": "/tmp/tecmo-v92-final/w_cold35",
+      "mp4_path": "/tmp/tecmo-v92-final/w_attract12/capture.mp4",
+      "mp4_sha256": "87db2b2e2e24e4bdfdcbe9eef31e71210f7b2b3276908c306aec006e60727a30",
+      "frame_path": "/tmp/tecmo-v92-final/w_attract12/frame.png",
+      "frame_sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f",
+      "receipt_sha256": "75a849e988cf784f2cf177944e8a7399b5356cf60f4046fb270e339bb96aa707",
+      "duration_seconds": 11.56155,
+      "frame_count": 693,
+      "sampled_frame_count": 16,
+      "samples": [
+        {
+          "frame_index": 0,
+          "pts_seconds": 0.0
+        },
+        {
+          "frame_index": 46,
+          "pts_seconds": 0.7674333333333333
+        },
+        {
+          "frame_index": 92,
+          "pts_seconds": 1.5348666666666666
+        },
+        {
+          "frame_index": 138,
+          "pts_seconds": 2.3023
+        },
+        {
+          "frame_index": 185,
+          "pts_seconds": 3.0864166666666666
+        },
+        {
+          "frame_index": 231,
+          "pts_seconds": 3.85385
+        },
+        {
+          "frame_index": 277,
+          "pts_seconds": 4.621283333333333
+        },
+        {
+          "frame_index": 323,
+          "pts_seconds": 5.388716666666666
+        },
+        {
+          "frame_index": 369,
+          "pts_seconds": 6.15615
+        },
+        {
+          "frame_index": 415,
+          "pts_seconds": 6.923583333333333
+        },
+        {
+          "frame_index": 461,
+          "pts_seconds": 7.691016666666667
+        },
+        {
+          "frame_index": 507,
+          "pts_seconds": 8.45845
+        },
+        {
+          "frame_index": 554,
+          "pts_seconds": 9.242566666666667
+        },
+        {
+          "frame_index": 600,
+          "pts_seconds": 10.01
+        },
+        {
+          "frame_index": 646,
+          "pts_seconds": 10.777433333333333
+        },
+        {
+          "frame_index": 692,
+          "pts_seconds": 11.544866666666667
+        }
+      ],
+      "contact_sheet": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/video_regression_fix/visual_w_flow/w_attract12_contact.jpg",
+      "contact_sha256": "efdf00b0286ced37eb62cc74c0615f44ad9fdefcf40b8fb2c58eefbe1c9a01f9"
+    },
+    {
+      "run": "w_attract20",
+      "source_run": "/tmp/tecmo-v92-final/w_attract12",
+      "mp4_path": "/tmp/tecmo-v92-final/w_attract20/capture.mp4",
+      "mp4_sha256": "514f35504d88732de566b312a991cde46e7181250c5240c758564e8cf98a07cd",
+      "frame_path": "/tmp/tecmo-v92-final/w_attract20/frame.png",
+      "frame_sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f",
+      "receipt_sha256": "b9448dc562d7b6bf70b5f008a0940f007eda5235c8084c594bd3371ee83540a6",
+      "duration_seconds": 19.486133,
+      "frame_count": 1168,
+      "sampled_frame_count": 16,
+      "samples": [
+        {
+          "frame_index": 0,
+          "pts_seconds": 0.0
+        },
+        {
+          "frame_index": 78,
+          "pts_seconds": 1.3013
+        },
+        {
+          "frame_index": 156,
+          "pts_seconds": 2.6026
+        },
+        {
+          "frame_index": 233,
+          "pts_seconds": 3.8872166666666668
+        },
+        {
+          "frame_index": 311,
+          "pts_seconds": 5.188516666666667
+        },
+        {
+          "frame_index": 389,
+          "pts_seconds": 6.489816666666667
+        },
+        {
+          "frame_index": 467,
+          "pts_seconds": 7.7911166666666665
+        },
+        {
+          "frame_index": 545,
+          "pts_seconds": 9.092416666666667
+        },
+        {
+          "frame_index": 622,
+          "pts_seconds": 10.377033333333333
+        },
+        {
+          "frame_index": 700,
+          "pts_seconds": 11.678333333333333
+        },
+        {
+          "frame_index": 778,
+          "pts_seconds": 12.979633333333334
+        },
+        {
+          "frame_index": 856,
+          "pts_seconds": 14.280933333333333
+        },
+        {
+          "frame_index": 934,
+          "pts_seconds": 15.582233333333333
+        },
+        {
+          "frame_index": 1011,
+          "pts_seconds": 16.86685
+        },
+        {
+          "frame_index": 1089,
+          "pts_seconds": 18.16815
+        },
+        {
+          "frame_index": 1167,
+          "pts_seconds": 19.46945
+        }
+      ],
+      "contact_sheet": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/video_regression_fix/visual_w_flow/w_attract20_contact.jpg",
+      "contact_sha256": "95ea61152afa2d5e925bf7a0942114e51db34718f82feab1e8ab58034f2ad18c"
+    }
+  ]
+}

@@ -1,0 +1,448 @@
+{
+  "schema": 1,
+  "build": "W",
+  "evidence_role": "candidate",
+  "script_sha256": "852f07dd60b1f1a3bc271601d517bb68fedc54b032803efd7ac7b253126b33cf",
+  "video": "/tmp/tecmo-v92-final/w_match/capture.mp4",
+  "video_sha256": "d72573341e275823fc239a1c17e220788fa1f9ac4461c62a6c9290fbe52b1dbb",
+  "command": [
+    "ffmpeg",
+    "-nostdin",
+    "-v",
+    "error",
+    "-i",
+    "/tmp/tecmo-v92-final/w_match/capture.mp4",
+    "-vf",
+    "select=gte(n\\,810),crop=110:72:50:14",
+    "-vsync",
+    "0",
+    "-f",
+    "rawvideo",
+    "-pix_fmt",
+    "rgb24",
+    "pipe:1"
+  ],
+  "input_unchanged": true,
+  "reference": "Last decoded frame; fixed Brazil badge in scoreboard",
+  "analyzed_full_frame_roi_xywh": [
+    58,
+    30,
+    90,
+    32
+  ],
+  "search_vertical_offsets": [
+    -8,
+    8
+  ],
+  "first_frame": 810,
+  "last_frame": 876,
+  "frames_checked": 67,
+  "best_offset_histogram": {
+    "0": 67
+  },
+  "rows": [
+    {
+      "frame": 810,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 5.020949074074074,
+      "next_best_difference": 25.978935185185186
+    },
+    {
+      "frame": 811,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 5.018518518518518,
+      "next_best_difference": 26.020833333333332
+    },
+    {
+      "frame": 812,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 4.9944444444444445,
+      "next_best_difference": 26.02627314814815
+    },
+    {
+      "frame": 813,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 4.969444444444444,
+      "next_best_difference": 26.028472222222224
+    },
+    {
+      "frame": 814,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 4.957523148148148,
+      "next_best_difference": 26.027893518518518
+    },
+    {
+      "frame": 815,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 4.964236111111111,
+      "next_best_difference": 26.044212962962963
+    },
+    {
+      "frame": 816,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 4.25462962962963,
+      "next_best_difference": 25.899074074074075
+    },
+    {
+      "frame": 817,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 4.25462962962963,
+      "next_best_difference": 25.899074074074075
+    },
+    {
+      "frame": 818,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 4.269328703703704,
+      "next_best_difference": 25.87523148148148
+    },
+    {
+      "frame": 819,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 4.27349537037037,
+      "next_best_difference": 25.877777777777776
+    },
+    {
+      "frame": 820,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 3.819212962962963,
+      "next_best_difference": 25.756481481481483
+    },
+    {
+      "frame": 821,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 3.8078703703703702,
+      "next_best_difference": 25.762037037037036
+    },
+    {
+      "frame": 822,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 3.7625,
+      "next_best_difference": 25.764351851851853
+    },
+    {
+      "frame": 823,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 3.758449074074074,
+      "next_best_difference": 25.747337962962963
+    },
+    {
+      "frame": 824,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 3.733912037037037,
+      "next_best_difference": 25.749305555555555
+    },
+    {
+      "frame": 825,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 3.423726851851852,
+      "next_best_difference": 25.674652777777776
+    },
+    {
+      "frame": 826,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 3.423726851851852,
+      "next_best_difference": 25.674652777777776
+    },
+    {
+      "frame": 827,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 3.423726851851852,
+      "next_best_difference": 25.674652777777776
+    },
+    {
+      "frame": 828,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 3.414699074074074,
+      "next_best_difference": 25.674074074074074
+    },
+    {
+      "frame": 829,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 3.419560185185185,
+      "next_best_difference": 25.67534722222222
+    },
+    {
+      "frame": 830,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 3.3534722222222224,
+      "next_best_difference": 25.606944444444444
+    },
+    {
+      "frame": 831,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 2.912847222222222,
+      "next_best_difference": 25.471296296296295
+    },
+    {
+      "frame": 832,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 2.8966435185185184,
+      "next_best_difference": 25.47164351851852
+    },
+    {
+      "frame": 833,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 2.7957175925925926,
+      "next_best_difference": 25.470023148148147
+    },
+    {
+      "frame": 834,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 2.7885416666666667,
+      "next_best_difference": 25.478472222222223
+    },
+    {
+      "frame": 835,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 2.7885416666666667,
+      "next_best_difference": 25.478472222222223
+    },
+    {
+      "frame": 836,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 2.524074074074074,
+      "next_best_difference": 25.386574074074073
+    },
+    {
+      "frame": 837,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 2.524074074074074,
+      "next_best_difference": 25.386574074074073
+    },
+    {
+      "frame": 838,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 2.524074074074074,
+      "next_best_difference": 25.386574074074073
+    },
+    {
+      "frame": 839,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 2.524074074074074,
+      "next_best_difference": 25.386574074074073
+    },
+    {
+      "frame": 840,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 2.5217592592592593,
+      "next_best_difference": 25.38425925925926
+    },
+    {
+      "frame": 841,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 2.522222222222222,
+      "next_best_difference": 25.382407407407406
+    },
+    {
+      "frame": 842,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 2.4288194444444446,
+      "next_best_difference": 25.390625
+    },
+    {
+      "frame": 843,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 2.4288194444444446,
+      "next_best_difference": 25.391550925925927
+    },
+    {
+      "frame": 844,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 2.3599537037037037,
+      "next_best_difference": 25.346412037037037
+    },
+    {
+      "frame": 845,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 2.3377314814814816,
+      "next_best_difference": 25.329976851851853
+    },
+    {
+      "frame": 846,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 1.4212962962962963,
+      "next_best_difference": 25.063078703703702
+    },
+    {
+      "frame": 847,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 1.3299768518518518,
+      "next_best_difference": 25.03240740740741
+    },
+    {
+      "frame": 848,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 1.3299768518518518,
+      "next_best_difference": 25.03240740740741
+    },
+    {
+      "frame": 849,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 1.3299768518518518,
+      "next_best_difference": 25.03240740740741
+    },
+    {
+      "frame": 850,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 1.3336805555555555,
+      "next_best_difference": 25.036342592592593
+    },
+    {
+      "frame": 851,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 1.3336805555555555,
+      "next_best_difference": 25.036342592592593
+    },
+    {
+      "frame": 852,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 1.3336805555555555,
+      "next_best_difference": 25.036342592592593
+    },
+    {
+      "frame": 853,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.9261574074074074,
+      "next_best_difference": 24.93784722222222
+    },
+    {
+      "frame": 854,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.9219907407407407,
+      "next_best_difference": 24.936226851851853
+    },
+    {
+      "frame": 855,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.9219907407407407,
+      "next_best_difference": 24.936226851851853
+    },
+    {
+      "frame": 856,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.9219907407407407,
+      "next_best_difference": 24.936226851851853
+    },
+    {
+      "frame": 857,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.9219907407407407,
+      "next_best_difference": 24.936226851851853
+    },
+    {
+      "frame": 858,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.9219907407407407,
+      "next_best_difference": 24.936226851851853
+    },
+    {
+      "frame": 859,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.9219907407407407,
+      "next_best_difference": 24.936226851851853
+    },
+    {
+      "frame": 860,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.9219907407407407,
+      "next_best_difference": 24.936226851851853
+    },
+    {
+      "frame": 861,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.9219907407407407,
+      "next_best_difference": 24.936226851851853
+    },
+    {
+      "frame": 862,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.9219907407407407,
+      "next_best_difference": 24.936226851851853
+    },
+    {
+      "frame": 863,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.11701388888888889,
+      "next_best_difference": 24.773958333333333
+    },
+    {
+      "frame": 864,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.11030092592592593,
+      "next_best_difference": 24.769328703703703
+    },
+    {
+      "frame": 865,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.11030092592592593,
+      "next_best_difference": 24.769328703703703
+    },
+    {
+      "frame": 866,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.11030092592592593,
+      "next_best_difference": 24.769328703703703
+    },
+    {
+      "frame": 867,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.11030092592592593,
+      "next_best_difference": 24.769328703703703
+    },
+    {
+      "frame": 868,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.11030092592592593,
+      "next_best_difference": 24.769328703703703
+    },
+    {
+      "frame": 869,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.11030092592592593,
+      "next_best_difference": 24.769328703703703
+    },
+    {
+      "frame": 870,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.11030092592592593,
+      "next_best_difference": 24.769328703703703
+    },
+    {
+      "frame": 871,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.11030092592592593,
+      "next_best_difference": 24.769328703703703
+    },
+    {
+      "frame": 872,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.11030092592592593,
+      "next_best_difference": 24.769328703703703
+    },
+    {
+      "frame": 873,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.11030092592592593,
+      "next_best_difference": 24.769328703703703
+    },
+    {
+      "frame": 874,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.11030092592592593,
+      "next_best_difference": 24.769328703703703
+    },
+    {
+      "frame": 875,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.0,
+      "next_best_difference": 24.759953703703705
+    },
+    {
+      "frame": 876,
+      "best_vertical_offset_pixels": 0,
+      "mean_absolute_rgb_difference": 0.0,
+      "next_best_difference": 24.759953703703705
+    }
+  ],
+  "limitation": "Only the selected stable scoreboard interval after the opening camera move, in the normalized software recording. This is not a physical sync measurement."
+}

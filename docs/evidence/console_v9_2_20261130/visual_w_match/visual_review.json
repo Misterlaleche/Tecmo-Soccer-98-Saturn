@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "evidence_role": "candidate",
+  "build": "W",
+  "bin_sha256": "f7122de00b200061e7125c4063dde86909891e9795e8fe8e2ac4ade1aabc2f2b",
+  "reviewer": "video_fix_acceptance agent",
+  "no_emulator_launched": true,
+  "release_acceptance_claimed": false,
+  "native_audit": {
+    "path": "/tmp/tecmo-v92-final/video_regression_fix/audit_native_w_main.json",
+    "sha256": "30d20780ad352dbd3d97c33e4e15981a0b83db813fc3cfce94323ca02696c547",
+    "status": "pass"
+  },
+  "video": {
+    "path": "/tmp/tecmo-v92-final/w_match/capture.mp4",
+    "sha256": "d72573341e275823fc239a1c17e220788fa1f9ac4461c62a6c9290fbe52b1dbb",
+    "decoded_frames": 877
+  },
+  "inspected_contact": {
+    "path": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_match/contact.png",
+    "sha256": "e917baa0653d75bd5023e6091d2b52ddd74d187d2e09ac1e556c731a74e400f3",
+    "frames": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      150,
+      180,
+      210,
+      240,
+      270,
+      300,
+      330,
+      360,
+      390,
+      420,
+      450,
+      480,
+      510,
+      540,
+      570,
+      600,
+      630,
+      660,
+      690,
+      720,
+      750,
+      780,
+      810,
+      840,
+      870
+    ]
+  },
+  "inspected_consecutive_frames": {
+    "path": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_match/stable_810_817.png",
+    "sha256": "faa140288655e2afca7ca560e63a4541c92e4cdec03861f225c02455a8a2888f",
+    "frames": [
+      810,
+      811,
+      812,
+      813,
+      814,
+      815,
+      816,
+      817
+    ]
+  },
+  "inspected_final_frame": {
+    "path": "/tmp/tecmo-v92-final/w_match/frame.png",
+    "sha256": "fff6423b73539e5833aabf19ef0e11a2d9ce2078b387244ecb87994b065533fa",
+    "matches_capture_receipt": true
+  },
+  "grass_visual_review": {
+    "reviewed": true,
+    "visible_in_sampled_match_frames": true,
+    "observations": [
+      "Partido Brasil–Corea del perfil W. Césped con textura fina y bandas claras/oscuras visible desde la presentación de jugadores hasta el saque inicial.",
+      "Línea central, círculo central y otras líneas del campo continuas en los fotogramas de partido revisados.",
+      "No se ven regiones negras/vacías sustituyendo el césped en esos fotogramas.",
+      "El recorrido vertical inicial corresponde al movimiento de cámara desde jugadores/cielo hacia el saque; no se observa desplazamiento alterno global en los fotogramas consecutivos 810–817.",
+      "P2 Press Start aparece en amarillo-naranja durante el partido."
+    ],
+    "limitation": "Fragmento inicial de un partido del perfil SAROO ejecutado en Mednafen; no certifica todas las vistas, estadios, condiciones ni hardware SAROO real."
+  },
+  "loading_observation": {
+    "native_loader_seen_in_reviewed_frames": false,
+    "black_interval": [
+      {
+        "first_frame": 117,
+        "last_frame": 650,
+        "frames": 534,
+        "start_seconds": 1.95195,
+        "end_exclusive_seconds": 10.86085,
+        "seconds": 8.9089
+      }
+    ],
+    "interpretation": "Se conserva el intervalo negro original entre la aceptación de vista y la presentación del partido; no se vuelve a pintar un loading nativo."
+  },
+  "recorded_vertical_alignment": {
+    "path": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_match/scoreboard_vertical_alignment.json",
+    "sha256": "42f28c8f2f3f6b30a17b1cd6677a5a066b4dacb0d2e8b29c3f9a2140b098a994",
+    "first_frame": 810,
+    "last_frame": 876,
+    "first_seconds": 13.5135,
+    "last_seconds": 14.6146,
+    "frames": 67,
+    "best_vertical_offset_histogram": {
+      "0": 67
+    },
+    "selection_reason": "Ventana elegida a partir del contacto propio W: en 810 el marcador ya está asentado; se revisan además 810–817 consecutivos, sin reutilizar el inicio 778 de V.",
+    "observed_result": "Sin desplazamiento vertical del distintivo fijo de Brasil en los 67 fotogramas finales medidos, con búsqueda de -8 a +8 píxeles."
+  },
+  "bootstrap_visual_review": {
+    "separate_review": "/tmp/tecmo-v92-final/video_regression_fix/visual_w_cold/observations.json",
+    "sha256": null,
+    "scope": "La evaluación del primer loading corresponde a esa revisión separada; esta evaluación inspecciona el partido."
+  },
+  "hardware_sync_verified": false,
+  "physical_cause_confirmed": false,
+  "limitations": [
+    "La grabación normalizada y el MOV de software no miden la señal de sincronismo de una Saturn.",
+    "El estado MCA acredita valores finales; no es una traza de todas las escrituras durante un frame.",
+    "Este informe visual cubre Wmain; los controles/P2/attract/BIOS se acreditan separadamente."
+  ]
+}

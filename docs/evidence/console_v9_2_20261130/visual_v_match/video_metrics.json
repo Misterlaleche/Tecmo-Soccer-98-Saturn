@@ -1,0 +1,76 @@
+{
+  "schema": 1,
+  "video": "/tmp/tecmo-v92-final/v_match/capture.mp4",
+  "video_sha256": "5400d625c741e4629abddce5c7f2d1bb02dd6fabbec9f5efb3366057f3d7bb02",
+  "input_unchanged": true,
+  "decoded_frames": 851,
+  "width": 640,
+  "height": 480,
+  "frame_rate": "60000/1001",
+  "end_exclusive_seconds": 14.197516333333333,
+  "thresholds": {
+    "strict_black": "all RGB components<=12",
+    "near_black": "at most25 pixels with any RGB component>12"
+  },
+  "strict_black_intervals": [
+    {
+      "first_frame": 117,
+      "last_frame": 647,
+      "frames": 531,
+      "start_seconds": 1.95195,
+      "end_exclusive_seconds": 10.8108,
+      "seconds": 8.85885
+    }
+  ],
+  "near_black_intervals": [
+    {
+      "first_frame": 116,
+      "last_frame": 647,
+      "frames": 532,
+      "start_seconds": 1.935267,
+      "end_exclusive_seconds": 10.8108,
+      "seconds": 8.875533
+    }
+  ],
+  "selected_frames": [
+    0,
+    30,
+    60,
+    90,
+    120,
+    150,
+    180,
+    210,
+    240,
+    270,
+    300,
+    330,
+    360,
+    390,
+    420,
+    450,
+    480,
+    510,
+    540,
+    570,
+    600,
+    630,
+    660,
+    690,
+    720,
+    750,
+    780,
+    800,
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    810,
+    840
+  ],
+  "visual_acceptance": null,
+  "scope": "Measurements from the actual frozen video. Scene identity, loading labels and whether a black interval is BIOS/SGL/CD must be reviewed separately; no emulator launched."
+}

@@ -152,7 +152,6 @@ static void native_tick_service(void)
 #endif
 #if TWC_CONSOLE_MODE
     twc_console_crt_apply();
-    twc_console_runtime_tick();
 #endif
 }
 
@@ -281,7 +280,6 @@ unsigned __attribute__((noinline, used, externally_visible)) twc_fs_init(void)
     twc_kernel_report.phase = TWC_KERNEL_FS_READY;
 #if TWC_CONSOLE_MODE
     twc_console_boot();
-    reset_result(twc_retail_handoff_display_off(), (u32)return_pc);
 #endif
     return 0u;
 }
@@ -319,9 +317,6 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
     twc_kernel_report.last_caller = caller;
     twc_kernel_report.last_destination = (u32)destination;
     twc_kernel_report.phase = TWC_KERNEL_READING;
-#if TWC_CONSOLE_MODE
-    twc_console_loading_begin();
-#endif
     if (!twc_kernel_report.fs_ready) stop(0x11000001u, caller);
     if (!valid_name_pointer(name)) stop(0x11000002u, caller);
     for (i = 0u; i < 12u; ++i) {

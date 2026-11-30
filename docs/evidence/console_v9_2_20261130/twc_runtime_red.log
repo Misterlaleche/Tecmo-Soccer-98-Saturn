@@ -1,0 +1,54 @@
+Command: python -m unittest discover -s native_cd_r03/original_boot/tests -p test_console_runtime.py -v
+Production: original console_runtime.c/header before loading removal
+
+test_confirmed_match_preserves_sgl_rbg_and_text_map (test_console_runtime.RuntimeBehavior.test_confirmed_match_preserves_sgl_rbg_and_text_map) ... FAIL
+test_confirmed_view_preserves_sgl_video_during_reads (test_console_runtime.RuntimeBehavior.test_confirmed_view_preserves_sgl_video_during_reads) ... FAIL
+test_diagnostic_state_keeps_historical32_byte_layout (test_console_runtime.RuntimeBehavior.test_diagnostic_state_keeps_historical32_byte_layout) ... ok
+test_join_preserves_original_return_and_pointer_table (test_console_runtime.RuntimeBehavior.test_join_preserves_original_return_and_pointer_table) ... ok
+test_native_startup_does_not_reset_tvmd_or_draw_second_loader (test_console_runtime.RuntimeBehavior.test_native_startup_does_not_reset_tvmd_or_draw_second_loader) ... FAIL
+test_pause_labels_match_native_widths_in_both_font_modes (test_console_runtime.RuntimeBehavior.test_pause_labels_match_native_widths_in_both_font_modes) ... ok
+test_pause_native_font_preserves_descriptor_width_and_two_rows (test_console_runtime.RuntimeBehavior.test_pause_native_font_preserves_descriptor_width_and_two_rows) ... ok
+test_pause_restores_map_and_borrows_only864_bytes (test_console_runtime.RuntimeBehavior.test_pause_restores_map_and_borrows_only864_bytes) ... ok
+
+======================================================================
+FAIL: test_confirmed_match_preserves_sgl_rbg_and_text_map (test_console_runtime.RuntimeBehavior.test_confirmed_match_preserves_sgl_rbg_and_text_map)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_console_runtime.py", line 27, in test_confirmed_match_preserves_sgl_rbg_and_text_map
+    def test_confirmed_match_preserves_sgl_rbg_and_text_map(self): self.check('match_video')
+                                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_console_runtime.py", line 23, in check
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : native load route 1 altered video: transient TVMD=1, final TVMD=81c3, BGON=0001 (expected1013), VRAM changed=1
+
+
+======================================================================
+FAIL: test_confirmed_view_preserves_sgl_video_during_reads (test_console_runtime.RuntimeBehavior.test_confirmed_view_preserves_sgl_video_during_reads)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_console_runtime.py", line 28, in test_confirmed_view_preserves_sgl_video_during_reads
+    def test_confirmed_view_preserves_sgl_video_during_reads(self): self.check('view_video')
+                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_console_runtime.py", line 23, in check
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : native load route 2 altered video: transient TVMD=1, final TVMD=81c3, BGON=0001 (expected1013), VRAM changed=1
+
+
+======================================================================
+FAIL: test_native_startup_does_not_reset_tvmd_or_draw_second_loader (test_console_runtime.RuntimeBehavior.test_native_startup_does_not_reset_tvmd_or_draw_second_loader)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_console_runtime.py", line 26, in test_native_startup_does_not_reset_tvmd_or_draw_second_loader
+    def test_native_startup_does_not_reset_tvmd_or_draw_second_loader(self): self.check('boot_video')
+                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_console_runtime.py", line 23, in check
+    self.assertEqual(result.returncode, 0, result.stderr)
+AssertionError: 1 != 0 : native load route 0 altered video: transient TVMD=1, final TVMD=81c3, BGON=0001 (expected1013), VRAM changed=1
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.343s
+
+FAILED (failures=3)
+
+Exit status: 1

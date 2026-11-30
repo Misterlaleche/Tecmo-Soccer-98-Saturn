@@ -1,4 +1,4 @@
-"""Exercise the real fs_init body and handoff helper in their actual order."""
+"""Filesystem setup must leave video to the already completed retail handoff."""
 from pathlib import Path
 import re
 import subprocess
@@ -37,9 +37,9 @@ static volatile unsigned char io_flag;
 static unsigned order,reads,trap,diagnostics,cd_fail,cache_resets;
 static jmp_buf jumped;
 static volatile unsigned short *reg(unsigned address) {
-    assert(order==2);
+    ++reads;
     if(address==0x25f80000u)return &mode;
-    assert(address==0x25f80004u);++reads;return &status;
+    assert(address==0x25f80004u);return &status;
 }
 #define TWC_HANDOFF_R16(A) (*reg(A))
 #define TWC_HANDOFF_WAIT_LIMIT 5u
@@ -52,22 +52,20 @@ static void twc_boot_status_reset(volatile unsigned short *p,unsigned calls,unsi
 static void stop(u32 error,u32 caller) { (void)caller;trap=error;longjmp(jumped,1); }
 void twc_kit_cache_reset(void) { assert(order==0);++cache_resets; }
 int twc_cd_init(void) { assert(order==0 && cache_resets==1);order=1;return cd_fail ? -1:0; }
-void twc_console_boot(void) { assert(order==1 && mode==0x81c7);order=2; }
+void twc_console_boot(void) { assert(order==1 && mode==1);order=2; }
 __FUNCTIONS__
 int main(int argc,char **argv) {
-    assert(argc==2);mode=0x81c7;status=8;
+    /* The reset routine has already blanked TVMD, preserving clock one. */
+    assert(argc==2);mode=1;status=8;twc_kernel_report.reset_result=0x1234u;
     if(!strcmp(argv[1],"normal")) {
         assert(!setjmp(jumped));assert(twc_fs_init()==0);
-        assert(order==2 && mode==1 && reads==1 && twc_kernel_report.fs_ready==1);
-        assert(twc_kernel_report.reset_result==0 && io_flag==0 && diagnostics==0);
-    } else if(!strcmp(argv[1],"timeout")) {
-        status=0;if(!setjmp(jumped)){twc_fs_init();assert(!"Expected handoff timeout");}
-        assert(trap==0x62803 && twc_kernel_report.reset_result==0x62803);
-        assert(mode==0x81c7 && diagnostics==1 && reads==5);
+        assert(order==2 && mode==1 && reads==0 && twc_kernel_report.fs_ready==1);
+        assert(twc_kernel_report.reset_result==0x1234u && io_flag==0 && diagnostics==0);
     } else if(!strcmp(argv[1],"cd_error")) {
         cd_fail=1;twc_cd_status.code=0xa01;
         if(!setjmp(jumped)){twc_fs_init();assert(!"Expected CD failure");}
-        assert(trap==0x10000a01 && order==1 && reads==0 && mode==0x81c7);
+        assert(trap==0x10000a01 && order==1 && reads==0 && mode==1);
+        assert(twc_kernel_report.reset_result==0x1234u && diagnostics==0);
     } else return 2;
     return 0;
 }
@@ -92,9 +90,8 @@ class KernelDisplayHandoff(unittest.TestCase):
         run=subprocess.run([str(self.binary),name],capture_output=True,text=True)
         self.assertEqual(run.returncode,0,run.stderr)
 
-    def test_native_console_initialization_precedes_display_blank(self):self.run_case("normal")
-    def test_display_timeout_retains_original_reset_error_reporting(self):self.run_case("timeout")
-    def test_cd_failure_never_blanks_or_enters_console(self):self.run_case("cd_error")
+    def test_fs_and_console_boot_do_not_touch_video_or_repeat_reset(self):self.run_case("normal")
+    def test_cd_failure_never_touches_video_or_enters_console(self):self.run_case("cd_error")
 
 
 if __name__ == "__main__":unittest.main()

@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "version": "v9.2",
+  "target": "SAROO",
+  "passed": true,
+  "physical_saturn_tested": false,
+  "physical_saroo_tested": false,
+  "hardware_sync_verified": false,
+  "bin_sha256": "f7122de00b200061e7125c4063dde86909891e9795e8fe8e2ac4ade1aabc2f2b",
+  "required_runs": [
+    "w_attract12",
+    "w_attract20",
+    "w_bios",
+    "w_chord_title",
+    "w_cold35",
+    "w_confirm",
+    "w_hover",
+    "w_match",
+    "w_menu",
+    "w_p2_confirm",
+    "w_p2_join",
+    "w_p2_selector_start",
+    "w_pause",
+    "w_resume",
+    "w_return",
+    "w_select",
+    "w_view_hover"
+  ],
+  "identity_audit": {
+    "path": "video_regression_fix/identity_w.json",
+    "sha256": "61ee5bd1eb86d42fb3b5266a9c3779240f69fc8911e44eac4559a12e8dd1b44f"
+  },
+  "native_audit": {
+    "path": "video_regression_fix/acceptance_native_w.json",
+    "sha256": "b9dfb989eba9a5fa9d437b6c193088c35f57df4aaaa60d9815b4b1b8c3414a4a"
+  },
+  "host_groups": 43,
+  "control_cases": 6,
+  "controls": [
+    {
+      "path": "video_regression_fix/controls_w_pause-enter.json",
+      "sha256": "e30ff80c96f5aee8fd40e413ae2889db174a0796b117fcd2a7a0a306d39e53fd"
+    },
+    {
+      "path": "video_regression_fix/controls_w_resume.json",
+      "sha256": "bde526e0f1a55d3c09a31ac2f6e1aaf5cd289b26062fb8c3bd07cb3c74f4d54e"
+    },
+    {
+      "path": "video_regression_fix/controls_w_title-menu.json",
+      "sha256": "c6d29c3fa70196983d4ebe00870682b408c50c57be91bfddd84b3809407a1697"
+    },
+    {
+      "path": "video_regression_fix/controls_w_title-chord.json",
+      "sha256": "de39da6869c3b43dd132ce8b57836eaf3f8cf7e70ad8d43b206b5bdece3d7e33"
+    },
+    {
+      "path": "video_regression_fix/controls_w_p2-join.json",
+      "sha256": "9b9d4fc65d641a399e96af9c1b54f130101aa0d3f39c005f822e1d94a683018a"
+    },
+    {
+      "path": "video_regression_fix/controls_w_dual-ready.json",
+      "sha256": "af790428582925003cfa1e2538b5ffc4ebae8598a5ba8973144036aefbe69c9e"
+    }
+  ],
+  "visual_reviews": [
+    {
+      "path": "video_regression_fix/visual_w_cold/observations.json",
+      "sha256": "f10b836769c9a673964db7021aa1f687d3b9c130956a333098d17fe7b958fcf1"
+    },
+    {
+      "path": "video_regression_fix/visual_w_match/visual_review.json",
+      "sha256": "227b1113469cfcb6f43eb71f7a2286e05a25c5d02da242598b4e324a6fc2fe37"
+    },
+    {
+      "path": "video_regression_fix/visual_w_flow/visual_review.json",
+      "sha256": "a29bf57f8b1d6ea6e59e08b75b84deadcc9f88ac1e0ff1a4c1920eb9263328cd"
+    }
+  ],
+  "native_loading_enabled": false,
+  "scope": "Software verification of this exact frozen image in Mednafen. One complete bootstrap loader, no native loading renderer, sampled selectors/VIEW/attract, 1P grass, match entry, pause/resume/P2/title and terminal BIOS. Not a physical Saturn/MODE/SAROO certification.",
+  "known_limits": [
+    "One white band frame before the loader is documented separately; cause unproven.",
+    "Original black loading intervals remain after bootstrap and before matches.",
+    "No complete 2P match, all-stadium or all-camera acceptance is claimed.",
+    "New captures have sound disabled and do not establish audible output.",
+    "Measured software frame alignment does not measure physical video sync."
+  ]
+}
