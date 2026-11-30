@@ -194,6 +194,18 @@ int main(void)
     reset();
     other_partition_sectors = 200 - (TWC_CD_BATCH_SECTORS - 1);
     check(twc_cd_hw_read_sectors(100, TWC_CD_BATCH_SECTORS, destination) == 0 && global_resets == 1 && !other_partition_sectors, "global data reset frees inherited partitions");
+#if TWC_CONSOLE_MODE
+    reset();
+    check(twc_cd_hw_read_sectors_exact(100, 28, destination, 55668) == 0, "equipment exact tail completes in one transfer");
+    check(words == 28*512 && destination[55668/4] == 0, "padding drained without overwriting destination guard");
+    check(destination[55668/4-1] == (0x98760000u | (55668/4-1)), "last logical word copied");
+    check(twc_cd_status.fifo_bytes == 28*2048 && twc_cd_status.batches == 1, "physical tail accounting");
+    reset();
+    check(twc_cd_hw_read_sectors_exact(100, 28, destination, 55667) < 0 && !words && !locks, "unaligned tail rejected before I/O");
+    check(twc_cd_hw_read_sectors_exact(100, 28, destination, 28*2048+4) < 0 && !locks, "overlong tail rejected before I/O");
+    check(twc_cd_hw_read_sectors_exact(100, 28, destination, 27*2048) < 0 && !locks, "unused complete tail sector rejected");
+    check(twc_cd_hw_read_sectors_exact(100, 28, 0, 55668) < 0 && !locks, "null destination rejected");
+#endif
     printf("%u checks, %u failures (register model, not physical hardware)\n", checks, failures);
     return failures != 0;
 }

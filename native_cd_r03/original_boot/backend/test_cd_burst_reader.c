@@ -37,6 +37,26 @@ int twc_cd_hw_read_sectors(twc_cd_u32 lba, twc_cd_u32 n, twc_cd_u32 *dst)
     return 0;
 }
 
+#if TWC_CONSOLE_MODE
+int twc_cd_hw_read_sectors_exact(twc_cd_u32 lba, twc_cd_u32 n, twc_cd_u32 *dst, twc_cd_u32 copied)
+{
+    unsigned i;
+    unsigned char *p = (unsigned char *)dst;
+    ++transfers;
+    check(n > 0 && n <= TWC_CD_BATCH_SECTORS, "exact transport cap");
+    check(copied && !(copied & 3) && (copied+2047)/2048 == n, "exact copy range");
+    if (transfers > 1) check(lba == previous_end, "exact consecutive LBAs");
+    if (transfers == fail_transfer) return twc_cd_fail(0xe11u);
+    previous_end = lba+n;
+    if (n > max_batch) max_batch = n;
+    for (i = 0; i < copied; ++i) p[i] = value_at(lba+i/2048, i%2048);
+    twc_cd_status.sectors_read += n;
+    twc_cd_status.fifo_bytes += n*2048;
+    ++twc_cd_status.batches;
+    return 0;
+}
+#endif
+
 static void reset(void)
 {
     memset(&twc_cd_status, 0, sizeof(twc_cd_status));
@@ -51,6 +71,13 @@ static void exact(unsigned sectors, unsigned tail)
     unsigned char *dst = (unsigned char *)output + 4;
     unsigned i, ok = 1, size = sectors * 2048 + tail;
     unsigned want_batches = (sectors + TWC_CD_BATCH_SECTORS - 1) / TWC_CD_BATCH_SECTORS + (tail != 0);
+    unsigned largest = sectors;
+#if TWC_CONSOLE_MODE
+    if (!(tail & 3)) {
+        want_batches = (size+TWC_CD_BATCH_SECTORS*2048-1)/(TWC_CD_BATCH_SECTORS*2048);
+        largest += tail != 0;
+    }
+#endif
     reset();
     check(twc_cd_read_bytes(100, size, dst, size) == 0, "large exact read succeeds");
     for (i = 0; i < size; ++i)
@@ -58,7 +85,7 @@ static void exact(unsigned sectors, unsigned tail)
     check(ok, "all payload bytes match across burst boundaries");
     check(dst[-1] == 0xee && dst[size] == 0xee, "destination guard bytes preserved");
     check(transfers == want_batches, "exact expected number of bursts and scratch tail");
-    check(max_batch == (sectors > TWC_CD_BATCH_SECTORS ? TWC_CD_BATCH_SECTORS : sectors), "max burst cap observed");
+    check(max_batch == (largest > TWC_CD_BATCH_SECTORS ? TWC_CD_BATCH_SECTORS : largest), "max burst cap observed");
     check(twc_cd_status.bytes_copied == size && twc_cd_status.fifo_bytes == (sectors + (tail != 0)) * 2048, "logical and FIFO byte accounting");
 }
 
@@ -71,7 +98,9 @@ int main(void)
     for (k = 0; k < sizeof(counts) / sizeof(counts[0]); ++k) {
         exact(counts[k], 0);
         exact(counts[k], 5);
+        exact(counts[k], 4);
     }
+    exact(27, 372); /* Actual 55,668-byte equipment payload, guards included. */
     reset();
     size = (TWC_CD_BATCH_SECTORS + 2) * 2048 + 7;
     fail_transfer = 2;

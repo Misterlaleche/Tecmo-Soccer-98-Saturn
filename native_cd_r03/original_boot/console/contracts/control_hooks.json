@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "scope": "Native scheduler pause, task1 title return, player join prompt and retained retail BIOS exit. All guards refer to the unpatched World Cup EPR.",
+  "scheduler_hook": {
+    "address": "0x06004228", "bytes": 4, "expected_hex": "060053e0", "symbol": "_twc_console_scheduler",
+    "kind": "big-endian32 function pointer; not an instruction stub",
+    "load": {"address": "0x06004158", "bytes": 2, "expected_hex": "d833"},
+    "call": {"address": "0x0600417c", "bytes": 4, "expected_hex": "480b0009"},
+    "context": "Main loop outside all cooperative task frames, after frame wait and before native660 and game input snapshot. Wrapper finally calls original060053e0."
+  },
+  "join_hook": {
+    "address": "0x060068c8", "bytes": 4, "expected_hex": "06008ba0", "symbol": "_twc_console_join_poll",
+    "kind": "big-endian32 function pointer",
+    "load": {"address": "0x0600683a", "bytes": 2, "expected_hex": "d223"},
+    "call": {"address": "0x0600683c", "bytes": 4, "expected_hex": "420b0009"},
+    "abi": "Wrapper must preserve the unsigned return value in R0 from original06008ba0. Native join remains responsible for player activation."
+  },
+  "join_prompt_pointers": [
+    {"address": "0x06008e78", "bytes": 4, "expected_hex": "060648f8"},
+    {"address": "0x06008e7c", "bytes": 4, "expected_hex": "06064908"},
+    {"address": "0x06008e80", "bytes": 4, "expected_hex": "0606491c"}
+  ],
+  "join_prompt_storage": [
+    {"address": "0x060648f8", "bytes": 15, "expected_hex": "494e5345525420434f494e28532900", "replacement": "P1 Press Start", "nul_padding": 1, "only_pointer": "0x06008e78"},
+    {"address": "0x06064908", "bytes": 20, "expected_hex": "494e53455254204d4f524520434f494e28532900", "replacement": "P2 Press Start", "nul_padding": 6, "only_pointer": "0x06008e7c"},
+    {"address": "0x0606491c", "bytes": 19, "expected_hex": "505245535320535441525420425554544f4e00", "preserved": true}
+  ],
+  "original_entries": {
+    "create_task": {"address": "0x060054f0", "bytes": 12, "expected_hex": "d32d664d925546084608363c"},
+    "kill_task": {"address": "0x06005578", "bytes": 14, "expected_hex": "d00b644d44084408e300000b0435"},
+    "scene_cleanup": {"address": "0x06006df2", "bytes": 14, "expected_hex": "2fe64f22de954e0be4024e0be400", "yields": "Ends through original05634 with argument2; run inside a recreated cooperative task, never directly on the scheduler stack."},
+    "audio_cleanup": {"address": "0x0600454a", "bytes": 16, "expected_hex": "2fe62fd62fc62fb62fa62f962f864f22"}
+  },
+  "coordinator_reentry": {
+    "option_test": {"address": "0x060057a6", "bytes": 12, "expected_hex": "d21c632023388b36a036e401"},
+    "option_pointer": {"address": "0x06005818", "bytes": 4, "expected_hex": "0607652b"},
+    "initialize_attract": {"address": "0x0600581c", "bytes": 14, "expected_hex": "e402d388430b0009d387e2002320"},
+    "program_command_pointer": {"address": "0x06005a40", "bytes": 4, "expected_hex": "060532d0"},
+    "demo_index_pointer": {"address": "0x06005a44", "bytes": 4, "expected_hex": "060792be"},
+    "program_command_entry": {"address": "0x060532d0", "bytes": 40, "expected_hex": "604c88088b0dd3326230622c42158f02e400a006e408d12f6210622c42158b00e409d32d000b2340"},
+    "program_state_pointer": {"address": "0x060533a8", "bytes": 4, "expected_hex": "06099fdc"},
+    "title_continuation": {"address": "0x0600583c", "bytes": 12, "expected_hex": "d384430b0009600e8801891d"},
+    "task1_stack_top": "0x060c7c00",
+    "task1_stack_low": "0x060c7800",
+    "abi": "Original coordinator has no live local frame at583c. C abort restores program-command(option7652b?2:1) and demo-index792be=0, then assembly sets SP to the original task1 top and jumps583c without returning."
+  },
+  "return_title_map_clear": {
+    "arguments": [0, 50, 88, 6],
+    "order": "After originalscene_cleanup06006df2 completes, before coordinator reentry; no CD or coroutine yield in this clear.",
+    "geometry": "Logical columns0..87, rows50..55: 528 cells/1056 bytes over the two horizontal font-map planes. Hidden loading columns92..123 remain untouched.",
+    "entry": {"address": "0x06009f58", "bytes": 158, "expected_hex": "2fe6655c2fd6634cde3e45082fc66d4c2fb645082fa6eb402f9645082f8645004f2243007ff03db32f328d023e5ca0043e3c925e32dc42003e2c666c985a697c9a591f6136dc1f6353f143001f3249158f1bec0053f333b3890455f2be1264e3a00e000965db75404500be0b64e364e355f135dc63f275c045003438be0234ac7c0163cd33938fe53e8c7f104f2668f669f66af66bf66cf66df6000b6ef6"},
+    "coordinate_constants": {"address": "0x0600a04a", "bytes": 6, "expected_hex": "0fc000802000"},
+    "map_base": {"address": "0x0600a05c", "bytes": 4, "expected_hex": "25e7c000"},
+    "zero_helper": {"address": "0x06009bdc", "bytes": 34, "expected_hex": "2fe6e000d319e7117ffc6e432f5264e380e365e380e280e12e0066f27f04432b6ef6"},
+    "original_title_clear_preserved": {"address": "0x0605293c", "bytes": 2, "expected_hex": "1900"}
+  },
+  "task_lifetime": {
+    "table": "0x06078038", "count": 37, "surviving_tasks_on_abort": [12, 13],
+    "slot8_is_live": {"address": "0x060505c2", "bytes": 2, "expected_hex": "e408"},
+    "ownership": "All37 original task slots can be allocated. No task stack is reused for resident code. Abort retires all tasks except audio12 and RTC13, creates task1, and enters cleanup on its fresh stack."
+  },
+  "input_contract": {
+    "source": "twc_native_frame_state.pad.raw[0..1], active-low16-bit digital Saturn pads",
+    "chord_mask": "0x0f00", "chord_scope": "ABC+Start on one pad; split-pad chords are rejected",
+    "chord_release": "Latch clears only when all four chord buttons are up on both pads. Holding or partially releasing the gameplay chord cannot cascade to BIOS.",
+    "game_pressed": ["0x06077f6c", "0x06077f6e"],
+    "start_mask": "0x0800", "players": "0x06097148", "match_active": "0x060792af", "scene": "0x060792a5",
+    "pause_scope": "scene5, match_active1, players1..3, screenGAME; only active players' Start opens pause. Inactive Start remains available to the original join path.",
+    "resume_release": "Wait until active players release all action buttons before resuming; clear retained action edges and original action snapshots under saved/restored SR."
+  },
+  "clock_contract": {
+    "gate": "0x06003f00", "guard": "twc_rtc_guard_begin/end",
+    "pause": "Save gate, set1 while main scheduler is blocked, leave VBlank/frame/pad polling active, rebase only the checked unchanged RTC coroutine frame, restore exact prior gate.",
+    "timing": "Track real native688 success only: sessionbit4 and playersbits1/2. Abort closes only intervals still open using actual relocated688 pointer06003d88."
+  },
+  "bios_contract": {
+    "vector": "0x0600026c", "name": "SYS_EXECDMP",
+    "break_control": "Write16 zero to0xffffff48 before calling the retained retail vector.",
+    "unexpected_return": "Trap c9010001; never synthesize successful BIOS exit.",
+    "validation": "BIOS exit clears game RAM. This is a terminal endpoint, not a resumable native-game state; verify parent disc/input provenance and actual BIOS display separately."
+  }
+}
