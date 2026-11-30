@@ -77,6 +77,8 @@ def parse_args(argv=None):
                     help="coinless console menu, saved game options, CRT centering and readable attract cards")
     ap.add_argument("--console-cd-compression", action="store_true",
                     help="lossless in-place TWZ1 assets marked by ISO version2; requires console mode")
+    ap.add_argument("--console-kit-cache", action="store_true",
+                    help="reuse three verified kits only during the audited selector wait; requires console mode")
     ap.add_argument("--kernel-only", action="store_true",
                     help="compile/link/export the bridge only; do not prepare or build a disc")
     ap.add_argument("--region-word", type=lambda v: int(v, 0), default=0x4000,
@@ -85,6 +87,8 @@ def parse_args(argv=None):
     args = ap.parse_args(argv)
     if args.console_cd_compression and not args.console_mode:
         ap.error("--console-cd-compression requires --console-mode")
+    if args.console_kit_cache and not args.console_mode:
+        ap.error("--console-kit-cache requires --console-mode")
     if args.console_mode and not all((args.retail_handoff, args.game_adapters,
             args.native_input, args.native_backup, args.rtc_io_rebase,
             args.start_edge_latch, args.action_edge_latch, args.timing_full,
@@ -148,6 +152,7 @@ def main():
              "-I" + str(build),
              f"-DTWC_CONSOLE_MODE={int(args.console_mode)}",
              f"-DTWC_CONSOLE_CD_COMPRESSION={int(args.console_cd_compression)}",
+             f"-DTWC_CONSOLE_KIT_CACHE={int(args.console_kit_cache)}",
              f"-DTWC_ENABLE_RETAIL_HANDOFF={int(args.retail_handoff)}", f"-DTWC_ENABLE_CONFIG634={int(args.config634)}",
              f"-DTWC_ENABLE_NATIVE_INPUT={int(args.native_input)}", f"-DTWC_NATIVE_REGION_WORD={args.region_word}u",
              f"-DTWC_ENABLE_NATIVE_BACKUP={int(args.native_backup)}",
@@ -177,6 +182,8 @@ def main():
                     "console/console_controls.c", "console/console_controls_tail.s", "console/console_runtime.c"]
     if args.console_cd_compression:
         sources += ["console/lz_codec.c"]
+    if args.console_kit_cache:
+        sources += ["console/kit_cache.c"]
     objects = []
     try:
         if args.console_mode:
@@ -221,6 +228,10 @@ def main():
                 for section in ("console_fs_init", "console_fs_read", "console_fs_protected"):
                     run([objcopy, "-O", "binary", "--only-section=."+section,
                          build / "kernel.elf", build / (section+".bin")])
+                from console.prepare_console import EXTRA_EXPORTS
+                for section,_,_ in EXTRA_EXPORTS:
+                    run([objcopy, "-O", "binary", "--only-section=."+section,
+                         build / "kernel.elf", build / (section+".bin")])
         else:
             run([objcopy, "-O", "binary", build / "kernel.elf", build / "kernel.bin"])
             run([cc, "-m2", "-mb", "-c", HERE / "transition.s", "-o", build / "transition.o"])
@@ -241,6 +252,7 @@ def main():
              *(["--timing-full"] if args.timing_full else []),
              *(["--transient-boot"] if args.transient_boot else []),
              *(["--input-before-intback"] if args.input_before_intback else []),
+             *(["--console-kit-cache"] if args.console_kit_cache else []),
              *(["--console-mode"] if args.console_mode else [])])
         mastering_env = os.environ.copy()
         # A previous packed build must not contaminate a raw comparison build.
@@ -273,12 +285,16 @@ def main():
                   "input_before_intback_enabled": args.input_before_intback,
                   "console_mode_enabled": args.console_mode,
                   "console_cd_compression_enabled": args.console_cd_compression,
+                  "console_kit_cache_enabled": args.console_kit_cache,
                   "commands": commands, "diagnostics": [line for line in text.splitlines() if "warning:" in line.lower() or "error:" in line.lower()],
                   "artifacts": []}
         artifacts = ["build/kernel.elf", "build/kernel.bin", "build/transition.bin",
                      "build/console_overlay.elf", "build/console_overlay.bin", "build/console_resident.bin",
                      "build/console_aux.bin", "build/console_runtime.bin",
                      "build/console_fs_init.bin", "build/console_fs_read.bin", "build/console_fs_protected.bin"]
+        if args.console_mode:
+            from console.prepare_console import EXTRA_EXPORTS
+            artifacts += ["build/"+name+".bin" for name,_,_ in EXTRA_EXPORTS]
         if not args.kernel_only:
             artifacts += ["game.elf", "game.raw", "game.ip.bin", "game.iso", "game.bin", "game.cue"]
             if args.console_cd_compression:
@@ -304,6 +320,7 @@ def main():
                       "input_before_intback": args.input_before_intback,
                       "console_mode": args.console_mode,
                       "console_cd_compression": args.console_cd_compression,
+                      "console_kit_cache": args.console_kit_cache,
                       "diagnostics": report["diagnostics"]}))
 
 

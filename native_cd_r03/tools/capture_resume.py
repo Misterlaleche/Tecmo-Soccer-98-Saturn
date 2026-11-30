@@ -163,8 +163,11 @@ def main():
     p.add_argument("--movie-dir", type=Path, default=Path("/tmp"),
                    help="Temporary raw movie filesystem; final compressed evidence stays in --out-dir")
     a = p.parse_args()
-    if not 1 <= a.seconds <= 5:
-        p.error("Short resumed captures must be between 1 and 5 seconds")
+    # Long loading transitions need more than five seconds of actual video.
+    # The independent native-counter age bound in verify_resume still rejects
+    # every capture whose source is too young to prove continued execution.
+    if not 1 <= a.seconds <= 30:
+        p.error("Resumed captures must be between 1 and 30 seconds")
     if bool(a.input_preload) != bool(a.input_script):
         p.error("Provide both --input-preload and --input-script")
     source, cue, out, bios = (x.resolve() for x in

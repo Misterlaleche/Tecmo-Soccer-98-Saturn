@@ -7,6 +7,7 @@ The copied original ACCT/CAPA decoders remain live and are not reservations.
 from pathlib import Path
 import argparse
 import hashlib
+import importlib.util
 import json
 import struct
 
@@ -16,7 +17,9 @@ SPANS = [("credit_strings", 0x64930, 0x649a4),
          ("fs_error_string", 0x649ac, 0x649bc),
          ("acct_copy_tail", 0x9ad4, 0x9aec),
          ("capa_copy_tail", 0x9af8, 0x9b10),
-         ("table_copy_pool", 0x9b2c, 0x9b48)]
+         ("table_copy_pool", 0x9b2c, 0x9b48),
+         ("statistics_pool_a", 0x6d6e, 0x6d78),
+         ("statistics_pool_b", 0x6d7c, 0x6d98)]
 
 
 def sha(data):
@@ -69,6 +72,47 @@ def audit_aux_caves(epr, prepared=None):
         lo, hi = row["start_raw"], row["end_raw"]
         if references(epr, lo, hi) != row["references"]:
             raise ValueError("Auxiliary reference inventory differs: " + row["name"])
+    # Reuse the independent proof that582a is the sole live statistics
+    # caller, rather than assuming the private pool is dead from its bytes.
+    spec=importlib.util.spec_from_file_location("aux_statistics_proof",HERE/"audit_statistics_cave.py")
+    statistics=importlib.util.module_from_spec(spec);spec.loader.exec_module(statistics)
+    parent=statistics.audit_statistics_cave(epr)
+    pool=contract["statistics_pool"]
+    required_nop={"raw_offset":0x582a,"bytes":6,"hex":"000900090009"}
+    if (pool["retired_parent_span"]!=[0x6c64,0x6d1a] or pool["new_bytes"]!=38
+            or pool["required_prepared_nop"]!=required_nop
+            or parent["required_prepared_nop"]!=required_nop):
+        raise ValueError("Statistics private-pool retirement scope changed")
+    literal_halves=[(0x6b06,0x6b04,0x0600a146,[0x6a40]),
+                    (0x6c3e,0x6c3c,0x060792a5,[0x6b60,0x6bd4])]
+    if [(r["false_instruction_raw"],r["literal_raw"],r["value"],r["load_raw"])
+            for r in pool["false_literal_halves"]]!=literal_halves:
+        raise ValueError("Statistics external literal classification changed")
+    for _,literal,value,loads in literal_halves:
+        if struct.unpack_from(">I",epr,literal)[0]!=value:
+            raise ValueError("Statistics apparent instruction is not its guarded literal")
+        for at in loads:
+            op=struct.unpack_from(">H",epr,at)[0]
+            if op>>12!=13 or ((at+4)&~3)+4*(op&255)!=literal:
+                raise ValueError("Statistics literal consumer differs")
+    outside=[]
+    for row in contract["spans"][-2:]:
+        if row["references"]["pointers"]:
+            raise ValueError("Statistics private pool has a persistent pointer")
+        outside.extend(r["raw_offset"] for r in row["references"]["pc_relative"]
+                       if not 0x6c64<=r["raw_offset"]<0x6d1a)
+    if outside!=[0x6b06,0x6c3e]:
+        raise ValueError("Unclassified external statistics-pool reference")
+    shared={"raw_offset":0x6d78,"value":0x0603c7e0,"consumers":[0x6c84,0x6d50],
+            "live_consumer":0x6d50,"live_instruction_hex":"d309"}
+    consumers=[]
+    for at in range(0x4000,0x764d0,2):
+        op=struct.unpack_from(">H",epr,at)[0]
+        if op>>12==13 and ((at+4)&~3)+4*(op&255)==0x6d78:consumers.append(at)
+    if (pool["shared_literal"]!=shared or consumers!=shared["consumers"]
+            or epr[0x6d78:0x6d7c]!=bytes.fromhex("0603c7e0")
+            or epr[0x6d50:0x6d52]!=bytes.fromhex("d309")):
+        raise ValueError("Statistics live shared literal proof changed")
     prepared_verified = False
     if prepared is not None:
         if len(prepared) != 0xfc000-0x4000:
@@ -96,11 +140,19 @@ def audit_aux_caves(epr, prepared=None):
         if (len(set(poll_targets)) != 1 or poll_targets[0] & 1
                 or not 0x06008e8c <= poll_targets[0] < 0x06009480):
             raise ValueError("An original idle poll still reaches retired credit code")
+        if prepared[0x582a-0x4000:0x5830-0x4000]!=bytes.fromhex(required_nop["hex"]):
+            raise ValueError("Statistics caller must be NOP before private-pool reuse")
+        if (prepared[0x6d78-0x4000:0x6d7c-0x4000]!=epr[0x6d78:0x6d7c]
+                or prepared[0x6d50-0x4000:0x6d52-0x4000]!=epr[0x6d50:0x6d52]):
+            raise ValueError("Statistics shared literal or live consumer changed")
         prepared_verified = True
     return {"schema": 1, "passed": True, "source_epr_sha256": SOURCE_SHA,
             "total_bytes": sum(hi-lo for _, lo, hi in SPANS),
             "spans": contract["spans"], "guards_checked": len(contract["guards"]),
             "required_retired_entries": contract["required_retired_entries"],
+            "statistics_pool":{"new_bytes":38,"false_instruction_offsets":outside,
+                               "shared_literal_consumers":consumers,
+                               "required_prepared_nop":required_nop},
             "prepared_retirement_verified": prepared_verified,
             "limitations": contract["limitations"],
             "scope": "Static exact-source retirement audit; integration still has to place and verify exports"}

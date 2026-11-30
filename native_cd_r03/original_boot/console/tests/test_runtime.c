@@ -196,6 +196,36 @@ static int title_return(void)
     twc_console_runtime_tick(); CHECK(twc_console_runtime_state.shows==1);
     return 0;
 }
+static int view_preload(void)
+{
+    setup(); TWC_CONSOLE_R8(0x260764fcu)=1;
+    twc_kernel_report.phase=TWC_KERNEL_READ_DONE;
+    twc_kernel_report.last_caller=0x0600870au;
+    twc_cd_status.bytes_copied=90000;
+    twc_console_runtime_tick(); CHECK(!twc_console_runtime_state.active);
+    twc_kernel_report.last_caller=0x0600870cu;
+    TWC_CONSOLE_R16(0x260ffdd4u)=0;
+    twc_console_runtime_tick(); CHECK(!twc_console_runtime_state.active);
+    TWC_CONSOLE_R16(0x260ffdd4u)=0x100;
+    TWC_CONSOLE_R8(0x260ffc13u)=5;
+    twc_console_runtime_tick(); CHECK(!twc_console_runtime_state.active);
+    TWC_CONSOLE_R8(0x260ffc13u)=0;
+    twc_console_runtime_tick();
+    CHECK(twc_console_runtime_state.active && twc_console_runtime_state.done==0);
+    CHECK(twc_console_runtime_state.start_bytes==90000);
+    twc_console_runtime_tick(); CHECK(twc_console_runtime_state.done==0);
+    /* The next real file starts its own baseline after the native wait. */
+    twc_kernel_report.phase=TWC_KERNEL_READING;
+    twc_kernel_report.last_caller=0x0603c828u;
+    ++twc_kernel_report.log_sequence; twc_console_loading_begin();
+    twc_cd_status.bytes_copied+=16384; twc_console_runtime_tick();
+    CHECK(twc_console_runtime_state.done==16384);
+    twc_kernel_report.phase=TWC_KERNEL_READ_DONE;
+    TWC_CONSOLE_R16(0x260ffdd4u)=0; twc_console_runtime_tick();
+    TWC_CONSOLE_R16(0x260ffdd4u)=0x100; twc_console_runtime_tick();
+    CHECK(!twc_console_runtime_state.active && twc_console_runtime_state.shows==1);
+    return 0;
+}
 static int unsafe_sgl(void)
 {
     setup(); TWC_CONSOLE_R8(0x260ffc13u)=5;
@@ -213,10 +243,24 @@ static int unsafe_sgl(void)
 }
 static int pause_restore(void)
 {
-    unsigned i;
+    unsigned i,x,y;
     setup(); TWC_CONSOLE_R8(0x060764fcu)=1;
+    /* Distinct words prove the exact rows and columns copied into scratch. */
+    for(y=0;y<64;++y) for(x=0;x<128;++x)
+        *model_cell(x,y)=(unsigned short)(1u+x+128u*y);
     memcpy(before_vram,vram,sizeof(vram));
-    twc_console_pause_begin(); twc_console_pause_draw(1);
+    twc_console_pause_begin();
+    i=0;
+    for(y=0;y<64;++y) for(x=0;x<128;++x) {
+        unsigned expected=1u+x+128u*y;
+        if(y>=20 && y<32 && x>=26 && x<62) {
+            CHECK(*model_cell(x,y)==0);
+            CHECK(TWC_CONSOLE_R16(0x002ff000u+2u*i)==expected);
+            ++i;
+        } else CHECK(*model_cell(x,y)==expected);
+    }
+    CHECK(i==432u);
+    twc_console_pause_draw(1);
     CHECK(twc_console_runtime_state.paused && memcmp(vram,before_vram,sizeof(vram)));
     twc_console_runtime_tick(); CHECK(!twc_console_runtime_state.active);
     twc_console_pause_end(); CHECK(!twc_console_runtime_state.paused);
@@ -278,6 +322,7 @@ int main(int argc,char **argv)
     if(!strcmp(argv[1],"capa")) return early_capa();
     if(!strcmp(argv[1],"first_vblank")) return first_sgl_vblank();
     if(!strcmp(argv[1],"return")) return title_return();
+    if(!strcmp(argv[1],"view_preload")) return view_preload();
     if(!strcmp(argv[1],"unsafe")) return unsafe_sgl();
     if(!strcmp(argv[1],"pause")) return pause_restore();
     if(!strcmp(argv[1],"join")) return join_preserves();

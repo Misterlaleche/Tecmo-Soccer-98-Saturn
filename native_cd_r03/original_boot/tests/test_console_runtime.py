@@ -28,6 +28,7 @@ class RuntimeBehavior(unittest.TestCase):
     def test_first_capa_and_stale_completion(self): self.check('capa')
     def test_first_safe_sgl_vblank_before_black_offset(self): self.check('first_vblank')
     def test_title_return_read_without_color_fade(self): self.check('return')
+    def test_view_black_preparation_before_next_read(self): self.check('view_preload')
     def test_sgl_busy_and_other_display_owners(self): self.check('unsafe')
     def test_pause_restores_map_and_borrows_only864_bytes(self): self.check('pause')
     def test_join_preserves_original_return_and_pointer_table(self): self.check('join')

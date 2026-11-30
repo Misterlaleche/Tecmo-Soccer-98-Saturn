@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "scope": "Proposal only: guarded reuse of existing SE_06 sample bytes after native sound reinitialization. No production reader hook or sound behavior is changed by this contract.",
+  "request": {
+    "name": "SE_06.BIN",
+    "kind": 1,
+    "caller": 100702612,
+    "destination": 631287808,
+    "file_bytes": 418364,
+    "sha256": "bf3cde9260c23f44447f22055944085ed06decff927c286a771dd839780c4342",
+    "full_fnv1a32": 2024504993
+  },
+  "bank": {
+    "prefix_bytes": 418362,
+    "prefix_fnv1a32": 1237292027,
+    "prefix_end": 631706170,
+    "file_end": 631706172,
+    "padding_bytes": 2,
+    "tail_hex": "ff37"
+  },
+  "sequence": {
+    "name": "SE_06.SEQ",
+    "destination": 631706170,
+    "bytes": 688,
+    "end": 631706858,
+    "sha256": "3611c2a0ced3ecec20a81b2c0987c06fb56e876647708345b2f7b8c8844e9efc",
+    "fnv1a32": 2342919003,
+    "overlapping_bytes": 2,
+    "overlap_hex": "0008",
+    "native_hints_are_not_physical_file_sizes": true
+  },
+  "fingerprint": {
+    "offset": 12,
+    "bytes": 4,
+    "expected_be32": 9306290,
+    "purpose": "Reject cold/other-bank memory before hashing418362 bytes; this never replaces the complete prefix FNV check."
+  },
+  "other_banks": [
+    {
+      "name": "SE_00.BIN",
+      "bytes": 465000,
+      "sha256": "d45a3dad019d5e7af5e7c6df7f51e4bb78beb60f91a6b7c4a3277109ead14038",
+      "fingerprint_be32": 18481502
+    },
+    {
+      "name": "SE_03.BIN",
+      "bytes": 68028,
+      "sha256": "e0b32fc93215ea83047738dfc630b0b16cef136c89ac1ae39f03625ac3c2be72",
+      "fingerprint_be32": 0
+    },
+    {
+      "name": "SE_04.BIN",
+      "bytes": 393828,
+      "sha256": "be672f072cce5a681b7e68f010ff2268f4b5bf4a57a9256970d05ac83a834865",
+      "fingerprint_be32": 8913068
+    },
+    {
+      "name": "SE_05.BIN",
+      "bytes": 398936,
+      "sha256": "ea520e1e048450941d822afab3caeadea7e6b180072ccbc54277a71a02b0b6a9",
+      "fingerprint_be32": 28312020
+    },
+    {
+      "name": "SE_06.BIN",
+      "bytes": 418364,
+      "sha256": "bf3cde9260c23f44447f22055944085ed06decff927c286a771dd839780c4342",
+      "fingerprint_be32": 9306290
+    },
+    {
+      "name": "SE_07.BIN",
+      "bytes": 442848,
+      "sha256": "d4711dfec8800848ee41f95e710a1e84a3308d5663f026c55356d8539e3293fc",
+      "fingerprint_be32": 9306386
+    }
+  ],
+  "preserved": {
+    "driver_read": "SG_DRV.DAT to0028c000,23920 bytes",
+    "native_reinitialize": "0605d450 including SNDOFF/SNDON, DMA waits, commands and ring clear",
+    "sequence_read": "SE_06.SEQ including its2-byte overlap",
+    "common_full_destination_fnv": 2024504993,
+    "common_IO_failure_and_RTC_accounting": true,
+    "new_resident_state_bytes": 0,
+    "new_sample_buffer_bytes": 0
+  },
+  "reset_SH2_RAM_writes": [
+    {
+      "start": 631266672,
+      "end": 631287808,
+      "kind": "zero fill after driver bytes"
+    },
+    {
+      "start": 631734272,
+      "end": 631767040,
+      "kind": "ring buffer zero fill"
+    },
+    {
+      "start": 631242752,
+      "end": 631266672,
+      "kind": "SG_DRV transfer"
+    },
+    {
+      "start": 631283712,
+      "end": 631283730,
+      "kind": "profile map transfer"
+    },
+    {
+      "start": 631244000,
+      "end": 631244609,
+      "kind": "bounded native command/channel initialization envelope; not a whole-range fill"
+    }
+  ],
+  "guards": [
+    {
+      "name": "native_audio_dispatch_and_profile6",
+      "raw_offset": 39044,
+      "bytes": 294,
+      "expected_hex": "2fe62fd62fc62fb62fa66b43d30a4f2223b09d10de0966d3d409bf0d65e3ea00dc0860bde10a3012896940006103c706001d002300095d70060764f00028c000060649bc0605d45000260038004a005c006c007e009000a200b400bad64065d3e7124c0b64e39e73dd3ea0480009e712d63d65d34c0b64e39e6bdd3ca03f0009d63b65d3e7124c0b64e39e63dd39a0360009e712d63865d34c0b64e3dd37a02eee6ee712d63665d34c0b64e39e53dd35a0250009d63465d3e7124c0b64e39e4bdd32a01c0009e712d63165d34c0b64e39e43dd30a0130009d62f65d3e7124c0b64e39e3bdd2da00a0009d62da002e712d62ce71265d34c0b64e36ea36da37b30d52bd329d22922b023b0d42abe9466d3d52766e3d42835dc4f266af66bf66cf66df6ae896ef6",
+      "sha256": "6969e73c8eb1da5ba3e36d000b320c1e37514f780e625e51cb55f88c66f696f6"
+    },
+    {
+      "name": "native_audio_literals",
+      "raw_offset": 39380,
+      "bytes": 108,
+      "expected_hex": "0a14016200fc016a275602b01ad2ffff0606512f00071866060651410005a76e06065153000737bc06065165000109ba060651770006026206065189000616560606519b0006623a060651ad0006c1e0060651bf060651d1060651e7060651f125a0b000060651ed060651e3",
+      "sha256": "5673a406fafebed20a583bd34dea89703245fd7f5837fa6268b49f0629df5840"
+    },
+    {
+      "name": "profile6_driver_map",
+      "raw_offset": 414107,
+      "bytes": 18,
+      "expected_hex": "0000b0000006623a1007123a000002b0ffff",
+      "sha256": "af287b05ebce2f76ee3a813e21b8d4d63faecd9594d425a73be1a01b5643fe3b"
+    },
+    {
+      "name": "native_audio_reset_and_DMA_wait",
+      "raw_offset": 382032,
+      "bytes": 272,
+      "expected_hex": "4f222f862f662f762f46d85dd26ed16d6020cb1021002200d15ae00240182101e0002f06d658d1593658351cd058e70a400b64f364f32f662f56d557d657d054e70a6552400b666265f666f67f04d051665d3568400b64f6e0204018e1ffd24fe3ff62220008320a8d027301affb311cd24b6033802160138121d04ae1086203e000812041108ffc721466f6d546d041400b64f6d045400b0009d746e00d8070d345e0008031d248d1466020c9ef21002200b0216473e080803177c0e00c80707710e0008072e0088070e0808030b0136473d23ae080e1206320802443118f0241108ff97208d02f68f6c2dbd034c2dcc70a4f26000bc2dd24488907844020088d04e07f40108bfdaff80009000b0009",
+      "sha256": "3bcde11b787a7f48c1f52a76668aa7c581cf47eeee205bfd247f69b1b3a19dca"
+    },
+    {
+      "name": "native_audio_reset_literals",
+      "raw_offset": 382416,
+      "bytes": 76,
+      "expected_hex": "2010000025b004000000b00025a000000605d32c0605d2a806064e9c0606487c060ffcb00605f01c25a0a0000605d3cc25a0070025a0074025a004e025a005000605f0bc201000772600065b",
+      "sha256": "06fd05c3ce1048316b791a0f9eb0e84bcc14f31dd5d410fdcbc7131c9dfb55e9"
+    },
+    {
+      "name": "original_DMA_copy_fill_and_wait",
+      "raw_offset": 381608,
+      "bytes": 308,
+      "expected_hex": "26688d37e1805013c903880189fb6043205b206bc80f8d06c8038d0ac8018905922aa0080009922aa00546099225a002460192234609e380e19c4108503ce00013038011134013511362e010c0b91323e009130cd10a35128d0ce1a44108e0118012000900090009000900090009000900090009000b0009520156015a015e0120000000e01637028d31e1ffe00737038f06e00e311c37038f0246014601311cc7154700077d24192519e3805033c903880189fb503ce0001303e19c410880111340135113621373e010c0b9d109e009130c35128d09e1a44108e0118012000900090009000900090009000be001000be000000920000000520162019201420182011201220156016601960146018601160126015a016a019a014a018a011a012a015e01e1805013c903880189fb000b00090009",
+      "sha256": "34c398a6b5573995ad5f61ca08719cdfaa243af81a11db33a581f25874ea6822"
+    },
+    {
+      "name": "selector_sound_profile6",
+      "raw_offset": 33810,
+      "bytes": 6,
+      "expected_hex": "d23a420be406",
+      "sha256": "d07fb90f8f337b326f9efd2efc06549bb3d4e6f1995ac9a94be28a131feea2af"
+    },
+    {
+      "name": "view_sound_profile6",
+      "raw_offset": 34564,
+      "bytes": 8,
+      "expected_hex": "d3307ffc430be406",
+      "sha256": "27fdf871717e47813b65cad635ef7ccf0a021063a66d585234c59c539de989b2"
+    },
+    {
+      "name": "ring_buffer_size",
+      "raw_offset": 411772,
+      "bytes": 4,
+      "expected_hex": "00008000",
+      "sha256": "3f4f8d0598e76a99ccb6af56a6f28d2eb3dd1cdcaa479bd907909d2bc9d52cf4"
+    },
+    {
+      "name": "ring_buffer_base",
+      "raw_offset": 413340,
+      "bytes": 4,
+      "expected_hex": "25a78000",
+      "sha256": "7c24a47501e995f4a8afac34c14e352b4d278177cad1330104def9ccc03f868f"
+    }
+  ],
+  "limitations": [
+    "The complete68000 driver and every DSP write are not statically proved immutable; the current bank prefix must be rehashed immediately on every attempted reuse.",
+    "A fingerprint match alone is never sufficient. Corruption anywhere else falls back to the original CD read without modifying sound RAM.",
+    "Only the two final physical padding bytes are reconstructed on a verified hit. They are immediately checked by the existing full-file FNV and later overwritten by the unchanged native sequence read.",
+    "Read-only MCA evidence is separate from this exact-source contract. No speed-up or physical Saturn result is asserted."
+  ]
+}

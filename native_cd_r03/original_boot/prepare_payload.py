@@ -62,7 +62,8 @@ def elf_symbols(path):
 
 
 def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
-                       console_resident=None, console_aux=None, console_runtime=None, console_fs_exports=None):
+                       console_resident=None, console_aux=None, console_runtime=None,
+                       console_fs_exports=None, console_extra_exports=None):
     """Reject mixed, truncated or sparse exports before creating CD payloads."""
     base, limit, transfer_base = 0x06000d00, 0x06003d00, 0x002ff000
     end = symbols["_kernel_end"]["address"]
@@ -86,18 +87,22 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
         raise ValueError("Console feature flag does not match the linked persistent state")
     if console_resident is not None:
         from console.audit_fs_caves import FS_EXPORTS
+        from console.prepare_console import EXTRA_EXPORTS
         if not transient or console_runtime is None:
             raise ValueError("Console runtime requires the complete transient export")
         if console_fs_exports is None or set(console_fs_exports) != {n for n,_,_ in FS_EXPORTS}:
             raise ValueError("Console FS exports are incomplete")
+        if console_extra_exports is None or set(console_extra_exports) != {n for n,_,_ in EXTRA_EXPORTS}:
+            raise ValueError("Console retired-region exports are incomplete")
+        fragment_exports = {**console_fs_exports, **console_extra_exports}
         fs_bounds = {}
-        for name, lo, hi in FS_EXPORTS:
+        for name, lo, hi in FS_EXPORTS+EXTRA_EXPORTS:
             address = 0x06000000+lo
             if (symbols["_"+name+"_start"]["address"] != address
                     or symbols["_"+name+"_end"]["address"] != 0x06000000+hi
                     or not address <= symbols["_"+name+"_used_end"]["address"] <= 0x06000000+hi
-                    or len(console_fs_exports[name]) != hi-lo):
-                raise ValueError("Console FS export exceeds its audited tail: " + name)
+                    or len(fragment_exports[name]) != hi-lo):
+                raise ValueError("Console export exceeds its audited region: " + name)
             fs_bounds["."+name] = (address,hi-lo)
         if (console_aux is None or len(console_aux) != 0x102 or
                 symbols["_console_aux_start"]["address"] != 0x06008a9e or
@@ -130,7 +135,8 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
             raise ValueError("Console CD scratch reservation differs")
         if not (base <= symbols["_kernel_bss_start"]["address"] <= symbols["_kernel_bss_end"]["address"] <= limit):
             raise ValueError("Kernel BSS clear can reach consumed TRANSFER scratch")
-    elif console_aux is not None or console_runtime is not None or console_fs_exports is not None:
+    elif (console_aux is not None or console_runtime is not None
+          or console_fs_exports is not None or console_extra_exports is not None):
         raise ValueError("Console auxiliary/runtime region without console feature")
 
     data = elf_path.read_bytes()
@@ -170,7 +176,7 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
         allocated.append({"section": name, "address": row[3], "bytes": row[5]})
         if console_resident is not None and name in fs_bounds:
             if (row[3],row[5]) != fs_bounds[name]:
-                raise ValueError("FS export does not exactly cover its linked section: " + name)
+                raise ValueError("Console export does not exactly cover its linked section: " + name)
             expected_fs[name[1:]] = chunk
         elif name == ".console_runtime":
             if row[3] != runtime_start or row[5] != len(console_runtime):
@@ -201,8 +207,8 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
         raise ValueError("Console auxiliary bytes differ from their linked initialized section")
     if console_runtime != expected_runtime:
         raise ValueError("Console runtime bytes differ from their linked initialized section")
-    if console_resident is not None and console_fs_exports != expected_fs:
-        raise ValueError("Console FS bytes differ from their linked initialized sections")
+    if console_resident is not None and fragment_exports != expected_fs:
+        raise ValueError("Console region bytes differ from their linked initialized sections")
     if console_resident is not None and not any(r["section"] == ".cd_scratch" for r in noload):
         raise ValueError("Console CD scratch must be NOLOAD, not initialized transfer bytes")
     body = symbols["_twc_kernel_boot"]
@@ -229,14 +235,18 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
             # Data pointers into the consumed scratch are valid after takeover.
             # The boot entry itself may only occur in the canonical trampoline.
             boot_refs = [r for r in low_references if r[1] == body["address"]]
-            bad = [r for r in low_references if not transfer_base <= r[1] < 0x002ff800]
+            reader = symbols["_twc_cd_read_at"]
+            # read_at compares its scratch cursor with the one-past end. That
+            # literal does not grant ownership of the original palette buffer.
+            bad = [r for r in low_references if not (transfer_base <= r[1] < 0x002ff800
+                   or (r[1] == 0x002ff800 and reader["address"] <= r[0] < reader["address"]+reader["bytes"]))]
             if boot_refs != [(base+8,body["address"])] or bad:
                 raise ValueError("Unexpected resident reference into temporary boot/palette memory")
             persistent_blobs = [("runtime",runtime_start,console_runtime),
                                          ("console",0x06008e88,console_resident),
                                          ("auxiliary",0x06008a9e,console_aux)]
             persistent_blobs += [(name,fs_bounds["."+name][0],blob)
-                                 for name,blob in console_fs_exports.items()]
+                                 for name,blob in fragment_exports.items()]
             for label, address, blob in persistent_blobs:
                 if any(struct.unpack_from(">I",blob,at)[0] == body["address"]
                        for at in range(0,len(blob)-3,2)):
@@ -350,7 +360,8 @@ def verify_edge_profile(symbols, kernel, start_enabled, actions_enabled):
 
 def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_trace=False,
             start_edge_latch=False, input_before_intback=False, action_edge_latch=False,
-            console_resident=None, console_aux=None, console_runtime=None, console_fs_exports=None):
+            console_resident=None, console_aux=None, console_runtime=None,
+            console_fs_exports=None, console_extra_exports=None):
     if action_edge_latch and not start_edge_latch:
         raise ValueError("Action edge retention requires the START edge profile")
     if len(epr) != 1048576 or sha(epr) != EPR_SHA256:
@@ -581,7 +592,7 @@ def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_tra
     if console_resident is not None:
         from console.prepare_console import patch_console
         result, console_patches = patch_console(result, epr, symbols, console_resident, console_aux,
-                                                console_runtime, console_fs_exports)
+                                                console_runtime, console_fs_exports, console_extra_exports)
         superseded = [p for p in patches if 0x8a9e <= p["raw_offset"] < 0x8ba0]
         if ([p["raw_offset"] for p in superseded] != [0x8b50,0x8b54,0x8b60,0x8b6c] or
                 any(p["kind"] != "instruction_referenced_pointer_literal" for p in superseded)):
@@ -619,11 +630,14 @@ def main():
     ap.add_argument("--transient-boot", action="store_true")
     ap.add_argument("--input-before-intback", action="store_true")
     ap.add_argument("--console-mode", action="store_true")
+    ap.add_argument("--console-kit-cache", action="store_true")
     args = ap.parse_args()
     if args.timing_full and args.timing_begin:
         ap.error("--timing-full and --timing-begin are mutually exclusive")
     if args.action_edge_latch and not args.start_edge_latch:
         ap.error("--action-edge-latch requires --start-edge-latch")
+    if args.console_kit_cache and not args.console_mode:
+        ap.error("--console-kit-cache requires --console-mode")
     epr = args.epr.read_bytes()
     symbols = elf_symbols(HERE / "build/kernel.elf")
     expected_report_bytes = 208 if args.compact_diagnostics else 328
@@ -663,23 +677,34 @@ def main():
             args.start_edge_latch, args.action_edge_latch, args.timing_full,
             args.transient_boot, args.input_before_intback)):
         raise ValueError("Console mode requires the complete native production profile")
+    if ("_twc_kit_cache_active" in symbols) != args.console_kit_cache:
+        raise ValueError("Selector cache flag does not match the linked persistent state")
+    if args.console_kit_cache:
+        cache_state = symbols["_twc_kit_cache_active"]
+        if (cache_state["bytes"] != 4 or not symbols["_kernel_bss_start"]["address"]
+                <= cache_state["address"] < cache_state["address"]+4
+                <= symbols["_kernel_bss_end"]["address"]):
+            raise ValueError("Selector cache state exceeds its four-byte resident BSS reservation")
     console_resident = (HERE / "build/console_resident.bin").read_bytes() if args.console_mode else None
     console_aux = (HERE / "build/console_aux.bin").read_bytes() if args.console_mode else None
     console_runtime = (HERE / "build/console_runtime.bin").read_bytes() if args.console_mode else None
     console_fs_exports = None
+    console_extra_exports = None
     if args.console_mode:
         from console.audit_fs_caves import FS_EXPORTS
+        from console.prepare_console import EXTRA_EXPORTS
         console_fs_exports = {name: (HERE / ("build/"+name+".bin")).read_bytes() for name,_,_ in FS_EXPORTS}
+        console_extra_exports = {name: (HERE / ("build/"+name+".bin")).read_bytes() for name,_,_ in EXTRA_EXPORTS}
     program, patches = prepare(epr, symbols, args.game_adapters, args.native_input,
                                args.rtc_guard_trace, args.start_edge_latch, args.input_before_intback,
                                args.action_edge_latch, console_resident, console_aux, console_runtime,
-                               console_fs_exports)
+                               console_fs_exports, console_extra_exports)
     kernel = (HERE / "build/kernel.bin").read_bytes()
     edge_profile = verify_edge_profile(symbols, kernel, args.start_edge_latch, args.action_edge_latch)
     transfer = (HERE / "build/transition.bin").read_bytes()
     boot_layout = verify_boot_layout(HERE / "build/kernel.elf", symbols, kernel, transfer,
                                      args.transient_boot, console_resident, console_aux, console_runtime,
-                                     console_fs_exports)
+                                     console_fs_exports, console_extra_exports)
     trap_layout, trap_stubs = trap_inventory(symbols, kernel)
     if args.start_edge_latch:
         if symbols["_twc_pending_start_edges"]["address"] != symbols["_twc_kernel_report"]["address"] + 68:
@@ -703,11 +728,40 @@ def main():
     console_overlay = None
     runtime_memory = None
     fs_caves = None
+    statistics_cave = None
+    auxiliary_caves = None
+    selector_cache = None
+    bootstrap_clock = None
     if args.console_mode:
         from console.audit_runtime_memory import audit_runtime_memory
         from console.audit_fs_caves import audit_fs_caves
+        from console.audit_statistics_cave import audit_statistics_cave
+        from console.audit_aux_caves import audit_aux_caves
         runtime_memory = audit_runtime_memory(epr)
         fs_caves = audit_fs_caves(epr)
+        statistics_cave = audit_statistics_cave(epr)
+        auxiliary_caves = audit_aux_caves(epr)
+        if args.console_kit_cache:
+            from console.audit_selector_memory import audit_selector_memory
+            selector_cache = audit_selector_memory(epr, ROOT / "native_cd_r03/assets/filesystem")
+            selector_cache["report_abi"] = {
+                "hit_lba": 0,
+                "hit_bytes": 55668,
+                "hit_completed_reads": "One logical completed request after verifying the copied bytes with FNV",
+                "hit_physical_cd_counters": "Unchanged: no root lookup, sector read or hardware command",
+                "policy": "Three FIFO entries; exact selector wait lifetime and exact kit destinations only"}
+        bootstrap_clock = json.loads((HERE / "console/contracts/bootstrap_clock.json").read_text())
+        stack = bootstrap_clock["bios_entry_stack"]
+        if (bootstrap_clock["source_epr_sha256"] != sha(epr)
+                or stack["override_slot"] != 0x060002ac
+                or stack["original_stack_literal_raw"] != 0x64e80
+                or stack["original_SGL_stack_pointer"] != 0x060ff700
+                or struct.unpack_from(">I",epr,0x64e80)[0] != 0x060ff700):
+            raise ValueError("Retail slave stack differs from the original SGL contract")
+        for row in bootstrap_clock["guards"]:
+            data = epr[row["raw_offset"]:row["raw_offset"]+row["bytes"]]
+            if data.hex() != row["expected_hex"] or sha(data) != row["sha256"]:
+                raise ValueError("Original bootstrap/stack source preimage changed")
         console_overlay = (HERE / "build/console_overlay.bin").read_bytes()
         if (not 16 < len(console_overlay) <= 0x10000 or struct.unpack_from(">4I",console_overlay) !=
                 (0x54434f38,1,len(console_overlay),0x00200010)):
@@ -777,6 +831,7 @@ def main():
         "transient_boot_enabled": args.transient_boot,
         "input_before_intback_enabled": args.input_before_intback,
         "console_mode_enabled": args.console_mode,
+        "console_kit_cache_enabled": args.console_kit_cache,
         "console": ({"abi": 1, "state_address": 0x06009480, "state_bytes": 64,
                      "resident_bytes": len(console_resident), "resident_sha256": sha(console_resident),
                      "auxiliary_bytes": len(console_aux), "auxiliary_sha256": sha(console_aux),
@@ -784,10 +839,17 @@ def main():
                      "runtime_span": [symbols["_console_runtime_start"]["address"], symbols["_console_runtime_end"]["address"]],
                      "runtime_carrier_raw_span": [0xfa000,0xfa000+len(console_runtime)],
                      "runtime_memory_audit": runtime_memory,
+                     "bootstrap_clock_contract": bootstrap_clock,
                      "fs_cave_audit": fs_caves,
+                     "statistics_cave_audit": statistics_cave,
+                     "auxiliary_cave_audit": auxiliary_caves,
+                     "selector_cache": selector_cache,
                      "fs_exports": [{"section":"."+name,"bytes":len(blob),"sha256":sha(blob),
                                      "address":symbols["_"+name+"_start"]["address"]}
                                     for name,blob in console_fs_exports.items()],
+                     "extra_exports": [{"section":"."+name,"bytes":len(blob),"sha256":sha(blob),
+                                        "address":symbols["_"+name+"_start"]["address"]}
+                                       for name,blob in console_extra_exports.items()],
                      "cd_scratch_span": [0x002ff000,0x002ff800],
                      "control_pointer_hooks": [0x06004228,0x060068c8],
                      "crt_command_buffers_span": [symbols["_console_crt_mutable_start"]["address"],

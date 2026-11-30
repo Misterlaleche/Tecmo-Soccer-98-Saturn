@@ -223,6 +223,115 @@
         "All10 PC-relative references are inside original table copier entries/bodies9ac8..9b10, whose entries are redirected. No full-pointer references.",
         "Earlier shared pool9b10..9b2c and following live palette-queue entry9b48 are excluded."
       ]
+    },
+    {
+      "name": "statistics_pool_a",
+      "start_raw": 28014,
+      "end_raw": 28024,
+      "bytes": 10,
+      "references": {
+        "pointers": [],
+        "pc_relative": [
+          {
+            "raw_offset": 27764,
+            "opcode": 54078,
+            "kind": "MOV.L_PC",
+            "target_raw": 28016
+          },
+          {
+            "raw_offset": 27776,
+            "opcode": 53820,
+            "kind": "MOV.L_PC",
+            "target_raw": 28020
+          },
+          {
+            "raw_offset": 27836,
+            "opcode": 39767,
+            "kind": "MOV.W_PC",
+            "target_raw": 28014
+          }
+        ]
+      },
+      "classification": [
+        "Three PC-relative consumers6c74/6c80/6cbc are within the retired statistics body6c64..6d1a. No full pointers.",
+        "The following four-byte literal6d78..6d7c is shared with live code and is excluded."
+      ]
+    },
+    {
+      "name": "statistics_pool_b",
+      "start_raw": 28028,
+      "end_raw": 28056,
+      "bytes": 28,
+      "references": {
+        "pointers": [],
+        "pc_relative": [
+          {
+            "raw_offset": 27398,
+            "opcode": 41286,
+            "kind": "BRA",
+            "target_raw": 28054
+          },
+          {
+            "raw_offset": 27710,
+            "opcode": 37541,
+            "kind": "MOV.W_PC",
+            "target_raw": 28044
+          },
+          {
+            "raw_offset": 27786,
+            "opcode": 54076,
+            "kind": "MOV.L_PC",
+            "target_raw": 28028
+          },
+          {
+            "raw_offset": 27792,
+            "opcode": 54587,
+            "kind": "MOV.L_PC",
+            "target_raw": 28032
+          },
+          {
+            "raw_offset": 27818,
+            "opcode": 54070,
+            "kind": "MOV.L_PC",
+            "target_raw": 28036
+          },
+          {
+            "raw_offset": 27824,
+            "opcode": 53813,
+            "kind": "MOV.L_PC",
+            "target_raw": 28040
+          },
+          {
+            "raw_offset": 27832,
+            "opcode": 54321,
+            "kind": "MOV.L_PC",
+            "target_raw": 28032
+          },
+          {
+            "raw_offset": 27872,
+            "opcode": 53802,
+            "kind": "MOV.L_PC",
+            "target_raw": 28044
+          },
+          {
+            "raw_offset": 27886,
+            "opcode": 54056,
+            "kind": "MOV.L_PC",
+            "target_raw": 28048
+          },
+          {
+            "raw_offset": 27896,
+            "opcode": 53798,
+            "kind": "MOV.L_PC",
+            "target_raw": 28052
+          }
+        ]
+      },
+      "classification": [
+        "All real PC-relative consumers belong to the retired statistics body6c64..6d1a. No full pointers.",
+        "Apparent external BRA6b06 is the lower half of the0600a146 literal at6b04, loaded by6a40. Apparent MOV.W6c3e is the lower half of060792a5 at6c3c, loaded by6b60 and6bd4.",
+        "Preserve shared6d78..6d7c and all following live literals from6d98."
+      ]
     }
   ],
   "guards": [
@@ -281,6 +390,55 @@
       "bytes": 18,
       "expected_hex": "0000b000000737bc1007e7bc000000fcffff",
       "sha256": "e97a4d4b0a514fa5d3ad0628f947ffdcc0b18d5ab6f3db7153eef366e72e3dc1"
+    },
+    {
+      "name": "statistics_removed_call",
+      "raw_offset": 22570,
+      "bytes": 6,
+      "expected_hex": "d387430b0009",
+      "sha256": "5e952a7895edba1b4f6d8266087b32343d676fd3e3bf5c7066aef85e23e39057"
+    },
+    {
+      "name": "statistics_body_and_live_successor_pool",
+      "raw_offset": 27748,
+      "bytes": 312,
+      "expected_hex": "2fe62fd62fc62fb62fa62f962f864f22d33e6030600c88048b44e102d23c2210d13c410be408d33c430b0009d53bee046c50645374106240622c22e88d036ccc8454600c3c0cd336430b0009d235420be40fed00d43168439b57694379106a437a0464806390633c23e88d03644c62a0622c342c63cd644d33408b06d22a420be4017d0163dd33b38bebd328430be40f4f2668f6d22669f66af66bf66cf66df6422b6ef64f2668f669f66af66bf66cf66df6000b6ef64f22d31e6431d21e644dd01e4400d31e342c614020108441b3772300d21c420b0009b2bc0009b2c90009b2e40009d218422b4f264f22d309430be400b140e400b4fc0009b0d80009b1c90009b3350009a2654f26012c0607651a060792a50603c7e0060094cc060764dc060052280600a0e0060056340600a1100600526a06097148",
+      "sha256": "6501960839ecc77e11ad40002332d99a0ed87b3d03d367ca8c58098fa5a8cf6f"
+    },
+    {
+      "name": "statistics_false_branch_literal",
+      "raw_offset": 27396,
+      "bytes": 4,
+      "expected_hex": "0600a146",
+      "sha256": "b3cf4139217d728b2ac3acbd2dbf7a39928c416af7ac7f4f75250fefe52a4702"
+    },
+    {
+      "name": "statistics_false_branch_literal_consumer",
+      "raw_offset": 27200,
+      "bytes": 2,
+      "expected_hex": "db30",
+      "sha256": "484a252cc47f36a8f8ac669f72f21b2313c538189813306727b75979fd1d80ea"
+    },
+    {
+      "name": "statistics_false_word_literal",
+      "raw_offset": 27708,
+      "bytes": 4,
+      "expected_hex": "060792a5",
+      "sha256": "d26ec3cd281824566f8aaf06ae23f4a9359def071d872cfa308e94c0884a4698"
+    },
+    {
+      "name": "statistics_false_word_literal_consumer_A",
+      "raw_offset": 27488,
+      "bytes": 2,
+      "expected_hex": "d336",
+      "sha256": "59dc0d4eafe361c66df98bee62df24153af6d9d847fe7a15e5966f15a9d4f783"
+    },
+    {
+      "name": "statistics_false_word_literal_consumer_B",
+      "raw_offset": 27604,
+      "bytes": 2,
+      "expected_hex": "d319",
+      "sha256": "c09d34d57ae08d1f9ecee7a2750e27621e7c7cbb188c3340d650fcedf05cad77"
     }
   ],
   "required_retired_entries": [
@@ -302,8 +460,9 @@
     }
   ],
   "limitations": [
-    "These208 bytes are five separate spans; do not span a live gap or a retained12-byte entry trampoline.",
+    "These246 bytes are seven separate spans; do not span a live gap, shared literal or retained12-byte entry trampoline.",
     "All original active callers must already be retired by the existing console and table-adapter patches before installing these exports.",
+    "Statistics private pools add38 bytes only after the sole statistics caller582a is replaced by three NOPs. Shared literal6d78..6d7c and its live MOV.L consumer6d50 must remain unchanged.",
     "Typed linear instruction/pointer scans are supporting evidence, not a complete proof against arbitrary dynamically constructed execution. Exact source identity, function boundaries and known consumers are checked together.",
     "No emulator or physical-console execution performed by this audit."
   ],
@@ -378,5 +537,47 @@
     27404,
     27728,
     339612
-  ]
+  ],
+  "statistics_pool": {
+    "retired_parent_span": [
+      27748,
+      27930
+    ],
+    "parent_proof": "audit_statistics_cave.py and contracts/statistics_cave.json",
+    "required_prepared_nop": {
+      "raw_offset": 22570,
+      "bytes": 6,
+      "hex": "000900090009"
+    },
+    "false_literal_halves": [
+      {
+        "false_instruction_raw": 27398,
+        "literal_raw": 27396,
+        "value": 100704582,
+        "load_raw": [
+          27200
+        ]
+      },
+      {
+        "false_instruction_raw": 27710,
+        "literal_raw": 27708,
+        "value": 101159589,
+        "load_raw": [
+          27488,
+          27604
+        ]
+      }
+    ],
+    "shared_literal": {
+      "raw_offset": 28024,
+      "value": 100911072,
+      "consumers": [
+        27780,
+        27984
+      ],
+      "live_consumer": 27984,
+      "live_instruction_hex": "d309"
+    },
+    "new_bytes": 38
+  }
 }

@@ -62,6 +62,8 @@ SECTIONS {
   .console_fs_init 0x06009620 : {
     _console_fs_init_start = .;
     *console_console_controls.o(.text.chord .text.consume_actions)
+    *input_twc_pad_hw.o(.rodata.select.*)
+    *adapters_twc_game_adapters.o(.text.fail)
     _console_fs_init_used_end = .;
     . = 0x9c;
     _console_fs_init_end = .;
@@ -69,8 +71,10 @@ SECTIONS {
   .console_fs_read 0x060096c8 : {
     _console_fs_read_start = .;
     *console_console_controls.o(.text.twc_console_controls_timing)
-    *backend_twc_cd_reader.o(.text.le32 .text.twc_cd_read_bytes)
-    *console_lz_codec.o(.text.word)
+    *backend_twc_cd_reader.o(.text.le32)
+    *console_kit_cache.o(.text.twc_kit_cache_put)
+    *input_twc_native_input.o(.rodata.system_config.* .rodata.game_profile.*)
+    *kernel.o(.text.native_clock_service)
     _console_fs_read_used_end = .;
     . = 0x9c;
     _console_fs_read_end = .;
@@ -82,6 +86,50 @@ SECTIONS {
     . = 0x114;
     _console_fs_protected_end = .;
   }
+  .console_statistics 0x06006c64 : {
+    _console_statistics_start = .;
+    *kernel.o(.text.native_start_service .text.native_backup_reset_service
+      .text.native_backup_access_service)
+    _console_statistics_used_end = .;
+    . = 0xb6;
+    _console_statistics_end = .;
+  }
+  .console_credit_data 0x06064930 : {
+    _console_credit_data_start = .;
+    *console_kit_cache.o(.text.eligible .text.twc_kit_cache_get)
+    _console_credit_data_used_end = .;
+    . = 0x74;
+    _console_credit_data_end = .;
+  }
+  .console_fs_error 0x060649ac : {
+    _console_fs_error_start = .;
+    *console_kit_cache.o(.text.twc_kit_cache_reset)
+    _console_fs_error_used_end = .;
+    . = 0x10;
+    _console_fs_error_end = .;
+  }
+  .console_acct_tail 0x06009ad4 : {
+    _console_acct_tail_start = .;
+    *kernel.o(.text.twc_console_fault)
+    _console_acct_tail_used_end = .;
+    . = 0x18;
+    _console_acct_tail_end = .;
+  }
+  .console_capa_tail 0x06009af8 : {
+    _console_capa_tail_start = .;
+    *backend_twc_cd_reader.o(.text.twc_cd_fail)
+    *adapters_twc_game_adapters.o(.rodata.load_table.str1.4)
+    _console_capa_tail_used_end = .;
+    . = 0x18;
+    _console_capa_tail_end = .;
+  }
+  .console_table_pool 0x06009b2c : {
+    _console_table_pool_start = .;
+    *backend_twc_cd_reader.o(.text.twc_cd_read_bytes)
+    _console_table_pool_used_end = .;
+    . = 0x1c;
+    _console_table_pool_end = .;
+  }
   /* ACCT decoder ends exactly at6648; CAPA begins at7000. The blob is
    * carried in original FF bytes at rawfa000 and installed after takeover. */
   .console_runtime 0x002f6648 : {
@@ -90,6 +138,8 @@ SECTIONS {
     *console_console_controls.o(.text.read_keys .text.player_keys .text.twc_console_abort_task)
     KEEP(*console_console_controls_tail.o(.text*))
     *console_lz_codec.o(.text.twc_lz_unpack)
+    *console_kit_cache.o(.text.access_cache)
+    *kernel.o(.text.backup_result .text.native_backup_base_service)
     . = ALIGN(4);
     _console_runtime_binary_end = .;
   }
@@ -155,6 +205,18 @@ ASSERT(_console_fs_protected_start == 0x06009770 && _console_fs_protected_end ==
 ASSERT(_console_fs_init_used_end <= _console_fs_init_end, "FS init tail overflow")
 ASSERT(_console_fs_read_used_end <= _console_fs_read_end, "FS read tail overflow")
 ASSERT(_console_fs_protected_used_end <= _console_fs_protected_end, "FS protected tail overflow")
+ASSERT(_console_statistics_start == 0x06006c64 && _console_statistics_end == 0x06006d1a, "Statistics cave moved")
+ASSERT(_console_credit_data_start == 0x06064930 && _console_credit_data_end == 0x060649a4, "Credit data cave moved")
+ASSERT(_console_fs_error_start == 0x060649ac && _console_fs_error_end == 0x060649bc, "FS error cave moved")
+ASSERT(_console_acct_tail_start == 0x06009ad4 && _console_acct_tail_end == 0x06009aec, "ACCT tail cave moved")
+ASSERT(_console_capa_tail_start == 0x06009af8 && _console_capa_tail_end == 0x06009b10, "CAPA tail cave moved")
+ASSERT(_console_table_pool_start == 0x06009b2c && _console_table_pool_end == 0x06009b48, "Table pool cave moved")
+ASSERT(_console_statistics_used_end <= _console_statistics_end, "Statistics cave overflow")
+ASSERT(_console_credit_data_used_end <= _console_credit_data_end, "Credit data cave overflow")
+ASSERT(_console_fs_error_used_end <= _console_fs_error_end, "FS error cave overflow")
+ASSERT(_console_acct_tail_used_end <= _console_acct_tail_end, "ACCT tail cave overflow")
+ASSERT(_console_capa_tail_used_end <= _console_capa_tail_end, "CAPA tail cave overflow")
+ASSERT(_console_table_pool_used_end <= _console_table_pool_end, "Table pool cave overflow")
 ASSERT(_kernel_start >= 0x06000d00, "Kernel overwrites retained retail BIOS")
 ASSERT(_kernel_end <= 0x06003d00, "Resident code/data/scratch overlaps private STV window")
 ASSERT(_twc_stv_window + 0x300 == 0x06004000, "Incorrect private window end")

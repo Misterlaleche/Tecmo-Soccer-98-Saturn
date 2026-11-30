@@ -112,7 +112,12 @@ def decode(raw,b):
       'private_players_current_previous_pressed_released':private,
       'sgl_players_current_pressed_released_active_low':sgl,
       'pending_actions':report[17],
-      'active_task':u(0x0607828c),'tasks':tasks,'adapter':adapter}
+      'active_task':u(0x0607828c),'tasks':tasks,'adapter':adapter,
+      'display':{'font_mode':u(0x060764fc,1),'scene':u(0x060792a5,1),
+        'match_active':u(0x060792af,1),'console_screen':u(0x0600948e,1),
+        'startup_sync':u(0x060ffc13,1),'publish_block':u(0x060ffc1b,1),
+        'tvmd_shadow':u(0x060ffcc0,2),'color_enable':u(0x060ffdd0,2),
+        'color_select':u(0x060ffdd2,2),'rgb_offset':[u(0x060ffdd4,2),u(0x060ffdd6,2),u(0x060ffdd8,2)]}}
 
 def main():
     global ip

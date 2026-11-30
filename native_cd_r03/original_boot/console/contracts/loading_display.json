@@ -73,7 +73,8 @@
       -256
     ],
     "CRAM_writes": 0,
-    "restoration": "current SGL shadow on exit, followed by CRT reapply; no visible map save/restore"
+    "restoration": "current SGL shadow on exit, followed by CRT reapply; no visible map save/restore",
+    "register_representation": "34 unsigned-byte halfword offsets plus34 unsigned-short values; same write order and values as the prior pair table. Exact host MMIO-order and register/VRAM/scratch comparison passed11cases."
   },
   "early_activation": "Native610 remains after completed SGL shadow DMA when that DMA is enabled. TVSTAT VBlank and ffc1b&1==0 always remain required. Only sequence1 with built-in FONT_MODE0 may bypass ffc13 and the full-black fade: original SGL clears VRAM, installs the font and initializes VDP1 before unmasking interrupts. All normal/native-font phases retain the original busy guard. First nonREAD activation snapshots actual copied CD bytes, covering direct CAPA without turning stale CONSOLE completion into full progress.",
   "return_activation": "phaseREAD and last caller060051f8 allows title load whose blank uses BGON/TVMD instead of color-offset. Stop at completion or next scene.",
@@ -190,6 +191,34 @@
       "bytes": 288,
       "expected_hex": "01000000000000000000000001001327feeeeeeefeeeeeeefeeeeeee044155fe00130000000000001010100000000000800cc00cc000c000c0000000000000003b3b3b3b3d3c3f3e000000000000000020202020202020202020202020202020282828282828283828282828282828280000000000000000000100000001000000000000000000000001000000010000000000000000000000000000000000000000000000000000000000000001ffff0000000000000000000000000001ff8000000000027e01be00000000027e01be0000000000000000000000000000000000230000000000000000000000000000050605050505050503070102000400000000000000000000000000000000000000000000000000000000000000000000",
       "sha256": "420481b0cf5f23371a742ea4092356d0467001e0f2e5b6d900d3c08e889247ee"
+    },
+    {
+      "name": "VIEW_completed_audio_call",
+      "raw_offset": 34548,
+      "bytes": 36,
+      "expected_hex": "2fe62fd62fc62fb62fa62f962f864f22d3307ffc430be406db2f4b0be4014b0be4024b0b",
+      "sha256": "ff67c3223b0446a39e4eb647feaed1ca9fdc39d51f5ff5eeaec69ebd2c85b2f5"
+    },
+    {
+      "name": "VIEW_loader_pointer",
+      "raw_offset": 34760,
+      "bytes": 4,
+      "expected_hex": "06009884",
+      "sha256": "16b6e575a33e4a88752ae6be9f52580166acf8832b034baa2fe5d57d75957da5"
+    },
+    {
+      "name": "VIEW_preparation_before_MSG_IN",
+      "raw_offset": 32708,
+      "bytes": 118,
+      "expected_hex": "d82ed92fda2f9b3a9d3aa0190009b5e50009600e88018b11490be402480b00094e0be43c4a0be40867d3e60065b34c0b6463d225420b0009a050e0014e0be401d322430be402600e20088be0d220e3102f3667d3e60065b3420b64637f044a0be40f490be403d30f430be400d219420be400a0320009",
+      "sha256": "77909c6f7d4883a1fc89bd5e42c47c8ce81e5ab52ede314ab59e6f085716fb7e"
+    },
+    {
+      "name": "VIEW_transition_pointer_pool",
+      "raw_offset": 32872,
+      "bytes": 52,
+      "expected_hex": "0603c7e006051a400600a146060086f4060054f0060086d80603e75e060055780600a11006006e34060055860600a19c06006fda",
+      "sha256": "450a25caec938718033e400d86b7855463b996c0ec8bf5086463a9024016e365"
     }
   ],
   "first_sgl_vblank": {
@@ -267,5 +296,75 @@
     },
     "progress": "No elapsed-time fill: zero until copied bytes advance; native CAPA direct I/O shares the initial byte baseline.",
     "validation_scope": "Exact source order and host MMIO behavior; remaining pre-IRQ blackout and absence of visual artifacts require a fresh same-build cold capture."
+  },
+  "view_preparation_activation": {
+    "gate": "fullblack && phase==READ_DONE && last_caller==0600870c, under the unchanged VBlank/SGL/paused/options/trap guards",
+    "progress": "Snapshot copied-byte baseline at activation; remain zero during native preparation; next real read resets its baseline normally.",
+    "retained_native_operations": [
+      {
+        "raw_call": 32796,
+        "target": 100704668,
+        "fifth_argument": 16,
+        "meaning": "native window transition"
+      },
+      {
+        "raw_call": 32802,
+        "target": 100704528,
+        "argument": 15,
+        "meaning": "native wait"
+      },
+      {
+        "raw_call": 32812,
+        "target": 100911072,
+        "argument": 0,
+        "meaning": "native next asset setup, beginning MSG_IN reads"
+      }
+    ],
+    "source_completed_call": {
+      "entry": 100697844,
+      "loader": 100702340,
+      "call": 100697864,
+      "delay_argument": 6,
+      "return_pc": 100697868
+    },
+    "baseline_trace": {
+      "build": "J",
+      "BIN_sha256": "cb35af362ce0e1db99217a1a579b9ae0915da0412b35677bf665ae5ec9b1f365",
+      "log_path": "work/j_match_trace_live.jsonl",
+      "log_sha256": "a266218678690dec986c300f58153ae7f9170b15b1255f189ebafa36a9717374",
+      "meta_sha256": "b689a945a5a25137a15de367ca002c6b9501ded7ab6ba75a6605a966e0257c49",
+      "samples": 23,
+      "native_frame_span_inclusive": [
+        3190,
+        3208
+      ],
+      "unique_phase": [
+        5
+      ],
+      "unique_sequence": [
+        34
+      ],
+      "unique_completed_name": [
+        "SE_06.SEQ"
+      ],
+      "unique_caller": [
+        "0600870c"
+      ],
+      "copied_bytes_constant": 2601712,
+      "next_read_first_observation": {
+        "frame": 3209,
+        "name": "MSG_IN.DAT",
+        "caller": "0x603c784"
+      },
+      "limitation": "Asynchronous read-only observations bracket transitions; no exact emulator instruction timestamps."
+    },
+    "report_field_crosscheck": {
+      "source_run": "j_confirm",
+      "MCA_sha256": "a6b24c7324f57a263b1f4aa03b6e7ac4e8e948e4a2f11c0a832c5845d599b357",
+      "last_caller": "0x600870c",
+      "file_record_caller": "0x600870c"
+    },
+    "audio_integration": "The proposed audio optimization skips only a repeated BIN; SE_06.SEQ remains a real read and preserves the0870c caller. No synthetic report metadata is allowed.",
+    "fresh_candidate_visual_acceptance": "pending K capture"
   }
 }

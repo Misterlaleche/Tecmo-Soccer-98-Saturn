@@ -34,8 +34,19 @@ class ConsolePayload(unittest.TestCase):
             cls.fs_exports[name] = bytes.fromhex("0009") * ((hi-lo)//2)
             for suffix, value in (("start",lo),("used_end",hi),("end",hi)):
                 cls.symbols["_"+name+"_"+suffix] = {"address":0x06000000+value}
+        cls.extra_exports = {}
+        for name, lo, hi in (("console_statistics",0x6c64,0x6d1a),
+                             ("console_credit_data",0x64930,0x649a4),
+                             ("console_fs_error",0x649ac,0x649bc),
+                             ("console_acct_tail",0x9ad4,0x9aec),
+                             ("console_capa_tail",0x9af8,0x9b10),
+                             ("console_table_pool",0x9b2c,0x9b48)):
+            cls.extra_exports[name] = bytes.fromhex("0009")*((hi-lo)//2)
+            for suffix,value in (("start",lo),("used_end",hi),("end",hi)):
+                cls.symbols["_"+name+"_"+suffix] = {"address":0x06000000+value}
         for name, at in (("_twc_fs_init",0x06001000),("_twc_fs_read",0x06001100),
-                         ("_twc_fs_read_protected",0x06001200)):
+                         ("_twc_fs_read_protected",0x06001200),
+                         ("_twc_load_acct_table",0x06001300),("_twc_load_capa_table",0x06001400)):
             cls.symbols[name] = {"address":at}
         cls.runtime = bytes.fromhex("0009") * 8
         cls.resident = bytes.fromhex("000b0009") + bytes(1600)
@@ -49,19 +60,21 @@ class ConsolePayload(unittest.TestCase):
         for offset in (0x8b50,0x8b54,0x8b60,0x8b6c):
             struct.pack_into(">I",program,offset-0x4000,struct.unpack_from(">I",epr,offset)[0]+0x3700)
         for at, name in ((0x9614,"_twc_fs_init"),(0x96bc,"_twc_fs_read"),
-                         (0x9764,"_twc_fs_read_protected")):
+                         (0x9764,"_twc_fs_read_protected"),
+                         (0x9ac8,"_twc_load_acct_table"),(0x9aec,"_twc_load_capa_table")):
             program[at-0x4000:at+12-0x4000] = (bytes.fromhex("d001402b00090009")
                                                 +struct.pack(">I",self.symbols[name]["address"]))
         return program
 
-    def patch(self, epr=None, program=None, resident=None, runtime=None, fs_exports=None):
+    def patch(self, epr=None, program=None, resident=None, runtime=None, fs_exports=None, extra_exports=None):
         epr = self.epr if epr is None else epr
         if program is None:
             program = self.prepared_program(epr)
         return MODULE.patch_console(program, epr, self.symbols,
             self.resident if resident is None else resident,self.auxiliary,
             self.runtime if runtime is None else runtime,
-            self.fs_exports if fs_exports is None else fs_exports)
+            self.fs_exports if fs_exports is None else fs_exports,
+            self.extra_exports if extra_exports is None else extra_exports)
 
     def test_complete_patch_does_not_cross_audited_extents(self):
         original = self.prepared_program()
@@ -146,6 +159,24 @@ class ConsolePayload(unittest.TestCase):
         exports["console_fs_protected"] += b"\0\0"
         with self.assertRaisesRegex(ValueError, "FS export"):
             self.patch(fs_exports=exports)
+
+    def test_retired_extra_caves_keep_their_original_neighbors(self):
+        output, changes = self.patch()
+        spans = [(0x6c64,0x6d1a),(0x64930,0x649a4),(0x649ac,0x649bc),
+                 (0x9ad4,0x9aec),(0x9af8,0x9b10),(0x9b2c,0x9b48)]
+        rows = [r for r in changes if r["kind"] == "console_retired_extra_span"]
+        self.assertEqual([(r["raw_offset"],r["bytes"]) for r in rows],[(lo,hi-lo) for lo,hi in spans])
+        prepared = self.prepared_program()
+        for lo,hi in spans:
+            with self.subTest(span=(lo,hi)):
+                self.assertEqual(output[lo-0x4000-4:lo-0x4000],prepared[lo-0x4000-4:lo-0x4000])
+                self.assertEqual(output[hi-0x4000:hi-0x4000+4],prepared[hi-0x4000:hi-0x4000+4])
+
+    def test_active_original_table_loader_blocks_auxiliary_installation(self):
+        prepared=self.prepared_program()
+        prepared[0x9ac8-0x4000:0x9ad4-0x4000]=self.epr[0x9ac8:0x9ad4]
+        with self.assertRaisesRegex(ValueError,"original entry"):
+            self.patch(program=prepared)
 
     def test_oversized_unaligned_or_already_used_carrier_is_rejected(self):
         for runtime in (b"", self.runtime[:-1], bytes(0x9bc)):

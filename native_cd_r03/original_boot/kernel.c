@@ -8,6 +8,24 @@
 #ifndef TWC_CONSOLE_MODE
 #define TWC_CONSOLE_MODE 0
 #endif
+#ifndef TWC_CONSOLE_CD_COMPRESSION
+#define TWC_CONSOLE_CD_COMPRESSION 0
+#endif
+#ifndef TWC_CONSOLE_KIT_CACHE
+#define TWC_CONSOLE_KIT_CACHE 0
+#endif
+#if TWC_CONSOLE_KIT_CACHE
+#if !TWC_CONSOLE_MODE
+#error Selector kit reuse requires the console profile
+#endif
+#include "console/kit_cache.h"
+#endif
+#if TWC_CONSOLE_CD_COMPRESSION
+#if !TWC_CONSOLE_MODE
+#error Packed game resources require the console profile
+#endif
+#include "console/lz_codec.h"
+#endif
 #if TWC_CONSOLE_MODE
 #include "console/twc_console.h"
 #include "console/console_controls.h"
@@ -232,17 +250,34 @@ static int valid_name_pointer(const char *name)
            (p >= 0x00200000u && p <= 0x002ffff4u);
 }
 
+#if TWC_ENABLE_RETAIL_HANDOFF
+static unsigned __attribute__((noinline)) reset_result(unsigned result, u32 caller)
+{
+    twc_kernel_report.reset_result = result;
+    if (result != 0u) {
+        twc_boot_status_reset(TWC_BOOT_STATUS_RESET,
+                              twc_kernel_report.reset_calls, result);
+        stop(result, caller);
+    }
+    return result;
+}
+#endif
+
 unsigned __attribute__((noinline, used, externally_visible)) twc_fs_init(void)
 {
     void *return_pc = __builtin_return_address(0);
     ++twc_kernel_report.fs_init_calls;
     R8(0x0607931cu) = 0u;
+#if TWC_CONSOLE_KIT_CACHE
+    twc_kit_cache_reset();
+#endif
     if (twc_cd_init() != 0)
         stop(0x10000000u | twc_cd_status.code, (u32)return_pc);
     twc_kernel_report.fs_ready = 1u;
     twc_kernel_report.phase = TWC_KERNEL_FS_READY;
 #if TWC_CONSOLE_MODE
     twc_console_boot();
+    reset_result(twc_retail_handoff_display_off(), (u32)return_pc);
 #endif
     return 0u;
 }
@@ -251,8 +286,12 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
 {
     TwcCdFile file;
     volatile TwcFsRecord *record;
-    u32 i, capacity;
+    u32 i, capacity, actual;
     int result;
+#if TWC_CONSOLE_CD_COMPRESSION || TWC_CONSOLE_KIT_CACHE
+    /* Bit0 is a local cache hit; the high bit is the ISO packed-asset flag. */
+    u32 flags = 0u, expected = 0u;
+#endif
 #if TWC_RTC_IO_REBASE
     u32 rtc_cookie;
 #endif
@@ -281,32 +320,80 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
 #if TWC_RTC_IO_REBASE
     rtc_cookie = twc_rtc_guard_begin();
 #endif
-    result = twc_cd_find_root(name, &file);
-    if (result != 0) {
-        record->result = twc_cd_status.code;
-        stop(0x12000000u | twc_cd_status.code, caller);
+    capacity = destination_capacity(destination);
+#if TWC_CONSOLE_MODE
+    if (kind == 3u) capacity = TWC_CONSOLE_OVERLAY_LIMIT - TWC_CONSOLE_OVERLAY_ADDRESS;
+#endif
+#if TWC_CONSOLE_KIT_CACHE
+    file.lba = 0u; /* Report-only marker: this request performs no CD I/O. */
+    file.size = twc_kit_cache_get(name, destination, capacity, &expected);
+    if (file.size) flags = 1u;
+    else
+#endif
+    {
+        result = twc_cd_find_root(name, &file);
+        if (result != 0) {
+            record->result = twc_cd_status.code;
+            stop(0x12000000u | twc_cd_status.code, caller);
+        }
+#if TWC_CONSOLE_CD_COMPRESSION
+        flags = file.lba & TWC_CD_FILE_PACKED;
+        file.lba &= ~TWC_CD_FILE_PACKED;
+#endif
     }
     record->file_bytes = file.size;
     record->lba = file.lba;
     twc_kernel_report.last_size = file.size;
     twc_kernel_report.last_lba = file.lba;
-    capacity = destination_capacity(destination);
-#if TWC_CONSOLE_MODE
-    /* The module has a smaller lifetime/ownership reservation than ordinary
-     * game files. Reject an oversized directory entry BEFORE copying bytes. */
-    if (kind == 3u) capacity = TWC_CONSOLE_OVERLAY_LIMIT - TWC_CONSOLE_OVERLAY_ADDRESS;
-#endif
     if (capacity == 0u || file.size > capacity) {
         record->result = TWC_CD_NO_CAPACITY;
         stop(0x13000000u | TWC_CD_NO_CAPACITY, caller);
     }
+#if TWC_CONSOLE_CD_COMPRESSION
+    if (flags & TWC_CD_FILE_PACKED) {
+        u32 address = (u32)destination & 0x1fffffffu;
+        /* The decoder performs byte stores. It is only valid for ordinary
+         * assets in work RAM, never executable overlays, SCSP or VDP memory. */
+        if (kind > 2u || !((address >= 0x00200000u && address < 0x00300000u)
+                           || (address >= 0x06004000u && address < 0x06100000u))) {
+            record->result = 0x15000001u;
+            stop(0x15000001u, caller);
+        }
+    }
+#endif
+#if TWC_CONSOLE_KIT_CACHE
+    if (flags != 1u) {
+#endif
     result = twc_cd_read_bytes(file.lba, file.size, destination, capacity);
     if (result != 0) {
         record->result = twc_cd_status.code;
         stop(0x14000000u | twc_cd_status.code, caller);
     }
-    record->fnv1a32 = fnv((const volatile u8 *)destination, file.size);
-    twc_kernel_report.last_fnv1a32 = record->fnv1a32;
+#if TWC_CONSOLE_CD_COMPRESSION
+    if (flags & TWC_CD_FILE_PACKED) {
+        expected = twc_lz_unpack(destination, &file.size, capacity);
+        if (expected == 0u || expected == TWC_LZ_ERROR) {
+            record->result = 0x15000002u;
+            stop(0x15000002u, caller);
+        }
+        record->file_bytes = twc_kernel_report.last_size = file.size;
+    }
+#endif
+#if TWC_CONSOLE_KIT_CACHE
+    }
+#endif
+    actual = fnv((const volatile u8 *)destination, file.size);
+    record->fnv1a32 = actual;
+    twc_kernel_report.last_fnv1a32 = actual;
+#if TWC_CONSOLE_CD_COMPRESSION || TWC_CONSOLE_KIT_CACHE
+    if (expected && actual != expected) {
+        record->result = 0x15000003u;
+        stop(0x15000003u, caller);
+    }
+#endif
+#if TWC_CONSOLE_KIT_CACHE
+    if (flags != 1u) twc_kit_cache_put(name, destination, file.size, actual);
+#endif
     record->result = 0u;
     ++twc_kernel_report.completed_reads;
 #if TWC_RTC_IO_REBASE
@@ -358,16 +445,8 @@ twc_fs_read_protected(const char *name, void *destination, unsigned ignored)
 static unsigned reset_service(void)
 {
     void *return_pc = __builtin_return_address(0);
-    unsigned result;
     ++twc_kernel_report.reset_calls;
-    result = twc_retail_handoff_reset();
-    twc_kernel_report.reset_result = result;
-    if (result != 0u) {
-        twc_boot_status_reset(TWC_BOOT_STATUS_RESET,
-                              twc_kernel_report.reset_calls, result);
-        stop(result, (u32)return_pc);
-    }
-    return result;
+    return reset_result(twc_retail_handoff_reset(), (u32)return_pc);
 }
 #endif
 

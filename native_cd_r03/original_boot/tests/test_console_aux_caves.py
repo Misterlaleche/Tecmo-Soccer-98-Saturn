@@ -33,12 +33,13 @@ class AuxCaveTests(unittest.TestCase):
             struct.pack_into(">H", prepared, at-0x4000, op)
         for at in contract["required_poll_pointer_offsets"]:
             struct.pack_into(">I", prepared, at-0x4000, 0x06008e8c)
+        prepared[0x582a-0x4000:0x5830-0x4000] = bytes.fromhex("000900090009")
         return prepared
 
-    def test_exact_original_has_five_separate_bounded_spans(self):
+    def test_exact_original_has_seven_separate_bounded_spans(self):
         result = audit.audit_aux_caves(self.epr)
-        self.assertEqual(result["total_bytes"], 208)
-        self.assertEqual([r["bytes"] for r in result["spans"]], [116, 16, 24, 24, 28])
+        self.assertEqual(result["total_bytes"], 246)
+        self.assertEqual([r["bytes"] for r in result["spans"]], [116, 16, 24, 24, 28, 10, 28])
         self.assertFalse(result["prepared_retirement_verified"])
 
     def test_unpatched_original_cannot_claim_retirement(self):
@@ -65,6 +66,28 @@ class AuxCaveTests(unittest.TestCase):
         prepared[0x8bf8-0x4000:0x8bfa-0x4000] = self.epr[0x8bf8:0x8bfa]
         with self.assertRaisesRegex(ValueError, "credit caller remains active"):
             audit.audit_aux_caves(self.epr, prepared)
+
+    def test_statistics_pool_requires_retired_original_caller(self):
+        prepared = self.prepared_model()
+        prepared[0x582a-0x4000:0x5830-0x4000] = self.epr[0x582a:0x5830]
+        with self.assertRaisesRegex(ValueError, "Statistics caller must be NOP"):
+            audit.audit_aux_caves(self.epr, prepared)
+
+    def test_statistics_shared_literal_and_live_consumer_survive(self):
+        for at in (0x6d78, 0x6d50):
+            prepared = self.prepared_model()
+            prepared[at-0x4000] ^= 1
+            with self.assertRaisesRegex(ValueError, "Statistics shared literal or live consumer changed"):
+                audit.audit_aux_caves(self.epr, prepared)
+
+    def test_statistics_private_consumers_and_false_decodes_classified(self):
+        result = audit.audit_aux_caves(self.epr)
+        self.assertEqual(result["statistics_pool"]["false_instruction_offsets"], [0x6b06, 0x6c3e])
+        self.assertEqual(result["statistics_pool"]["shared_literal_consumers"], [0x6c84, 0x6d50])
+        self.assertEqual(result["statistics_pool"]["new_bytes"], 38)
+        for row in result["spans"][-2:]:
+            self.assertEqual(row["references"]["pointers"], [])
+            self.assertFalse(row["start_raw"] <= 0x6d78 < row["end_raw"])
 
 
 if __name__ == "__main__":

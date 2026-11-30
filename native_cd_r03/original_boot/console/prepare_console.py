@@ -8,13 +8,19 @@ HERE = Path(__file__).resolve().parent
 SOURCE_SHA = "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
 BASE = 0x06000000
 START, END = 0x4000, 0xfc000
+EXTRA_EXPORTS = (("console_statistics",0x6c64,0x6d1a),
+                 ("console_credit_data",0x64930,0x649a4),
+                 ("console_fs_error",0x649ac,0x649bc),
+                 ("console_acct_tail",0x9ad4,0x9aec),
+                 ("console_capa_tail",0x9af8,0x9b10),
+                 ("console_table_pool",0x9b2c,0x9b48))
 
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def patch_console(program, epr, symbols, resident, auxiliary, runtime=None, fs_exports=None):
+def patch_console(program, epr, symbols, resident, auxiliary, runtime=None, fs_exports=None, extra_exports=None):
     if len(epr) != 1048576 or sha(epr) != SOURCE_SHA:
         raise ValueError("Console patches require the verified World Cup98 source")
     if len(program) != END-START:
@@ -38,6 +44,14 @@ def patch_console(program, epr, symbols, resident, auxiliary, runtime=None, fs_e
                 or symbols["_"+name+"_end"]["address"] != BASE+hi
                 or not BASE+lo <= symbols["_"+name+"_used_end"]["address"] <= BASE+hi):
             raise ValueError("Console FS export exceeds its original function tail: " + name)
+    if extra_exports is None or set(extra_exports) != {name for name,_,_ in EXTRA_EXPORTS}:
+        raise ValueError("Console extra exports are incomplete")
+    for name, lo, hi in EXTRA_EXPORTS:
+        if (len(extra_exports[name]) != hi-lo
+                or symbols["_"+name+"_start"]["address"] != BASE+lo
+                or symbols["_"+name+"_end"]["address"] != BASE+hi
+                or not BASE+lo <= symbols["_"+name+"_used_end"]["address"] <= BASE+hi):
+            raise ValueError("Console extra export exceeds its audited span: " + name)
     for row in fs_caves["required_prepared_entries"]:
         at = row["raw_offset"]
         target = symbols[row["symbol"]]["address"]
@@ -169,6 +183,19 @@ def patch_console(program, epr, symbols, resident, auxiliary, runtime=None, fs_e
     # page, not a game-options or match screen. Its delay had no START poll.
     edit(0x582a, bytes.fromhex("d387430b0009"), bytes.fromhex("000900090009"),
          "console_skip_obsolete_credit_statistics")
+    from console.audit_statistics_cave import validate_statistics_install
+    from console.audit_aux_caves import audit_aux_caves
+    validate_statistics_install(output,epr,extra_exports["console_statistics"],
+                                poll_address=symbols["_twc_console_poll"]["address"])
+    auxiliary_audit = audit_aux_caves(epr,output)
+    for row in auxiliary_audit["required_retired_entries"]:
+        target = struct.unpack_from(">I",output,row["raw_offset"]-START+8)[0]
+        if target != symbols[row["symbol"]]["address"]:
+            raise ValueError("Retired original entry does not reach its linked adapter")
+    for name, lo, hi in EXTRA_EXPORTS:
+        edit(lo,epr[lo:hi],extra_exports[name],"console_retired_extra_span",
+             linked_section="."+name,
+             retirement_proof="statistics_cave" if name=="console_statistics" else "retired_aux_data")
     for at, original, text in ((0x648f8,b"INSERT COIN(S)\0",b"P1 Press Start"),
                                (0x64908,b"INSERT MORE COIN(S)\0",b"P2 Press Start")):
         replacement = text + bytes(len(original)-len(text))

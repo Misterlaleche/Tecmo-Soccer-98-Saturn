@@ -7,5 +7,7 @@
  * Success changes *bytes to original size and returns its expected FNV32.
  * The caller must compare that FNV before publishing READ_DONE.
  * Zero and all-ones FNV are reserved and rejected by the encoder/decoder. */
+/* Word-aligned destination and stored byte count; invalid input writes nothing
+ * until alignment, footer and capacity have been checked. */
 unsigned twc_lz_unpack(void *destination, unsigned *bytes, unsigned capacity);
 #endif

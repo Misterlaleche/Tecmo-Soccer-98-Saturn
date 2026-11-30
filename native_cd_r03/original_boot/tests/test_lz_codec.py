@@ -56,5 +56,17 @@ class CodecTests(unittest.TestCase):
             body=token+b'\0'*((-len(token))%4)
             broken=body+struct.pack('>5I',pack.MAGIC,32,len(token),0,123)
             result,_,_=self.decode(broken,64); self.assertEqual(result,0xffffffff)
+    def test_unaligned_destination_is_rejected_before_any_write(self):
+        data=b'align-safe-footer'*1000; wrapped=pack.pack(data)
+        for offset in (1,2,3):
+            array=(ctypes.c_ubyte*(len(data)+64))()
+            start=16+((-ctypes.addressof(array))%4)+offset
+            ctypes.memset(array,0xa5,len(array))
+            ctypes.memmove(ctypes.byref(array,start),wrapped,len(wrapped))
+            before=bytes(array); size=ctypes.c_uint(len(wrapped))
+            result=self.call(ctypes.byref(array,start),ctypes.byref(size),len(data))
+            self.assertEqual(result,0xffffffff)
+            self.assertEqual(size.value,len(wrapped))
+            self.assertEqual(bytes(array),before)
 
 if __name__=='__main__': unittest.main()

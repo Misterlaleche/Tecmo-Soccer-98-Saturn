@@ -83,5 +83,19 @@ class LoadingDisplaySource(unittest.TestCase):
         self.assertEqual(after.count(bytes.fromhex('6002400b0009')),1)
         self.assertEqual(((0x5e748+4)&~3)+4*0x77,0x5e928)
 
+    def test_view_caller_and_preparation_are_exact_before_the_next_load(self):
+        self.assertEqual(self.literal(0x8704),0x06009884)
+        self.assertEqual(self.epr[0x8708:0x870c].hex(),'430be406')
+        self.assertEqual(self.literal(0x8010),0x0600a19c)
+        self.assertEqual(self.epr[0x8012:0x8016].hex(),'e3102f36')
+        self.assertEqual(self.word(0x801c),0x420b)
+        self.assertEqual(self.literal(0x7fc8),0x0600a110)
+        self.assertEqual(self.epr[0x8022:0x8026].hex(),'4a0be40f')
+        self.assertEqual(self.literal(0x802a),0x0603c7e0)
+        self.assertEqual(self.epr[0x802c:0x8030].hex(),'430be400')
+        record=self.contract['view_preparation_activation']
+        self.assertEqual(record['source_completed_call']['return_pc'],0x0600870c)
+        self.assertEqual(record['baseline_trace']['native_frame_span_inclusive'],[3190,3208])
+
 
 if __name__=='__main__':unittest.main()
