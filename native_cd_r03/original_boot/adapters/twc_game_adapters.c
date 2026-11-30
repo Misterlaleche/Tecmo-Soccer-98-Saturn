@@ -1,6 +1,9 @@
 #include "twc_smpc.h"
 #include "twc_game_adapters.h"
 #include "twc_cd.h"
+#if TWC_CONSOLE_CD_COMPRESSION
+#include "../console/transport.h"
+#endif
 
 #define R8(A) (*(volatile unsigned char *)(A))
 #define WAIT_LIMIT 0x01000000u
@@ -43,17 +46,21 @@ static unsigned fnv(const volatile unsigned char *data, unsigned bytes)
 
 static void load_table(unsigned raw_offset, unsigned bytes, unsigned expected)
 {
-    TwcCdFile file;
     twc_game_adapter_report.magic = 0x54574134u;
     ++twc_game_adapter_report.table_calls;
     twc_game_adapter_report.table_last_raw_offset = raw_offset;
     twc_game_adapter_report.table_last_bytes = bytes;
+#if TWC_CONSOLE_CD_COMPRESSION
+    twc_transport_unpack(raw_offset == 0xa0000u ? TWC_STREAM_ACCT : TWC_STREAM_CAPA, (void *)0x00200000u);
+#else
+    TwcCdFile file;
     if (twc_cd_find_root("PROGRAM.BIN", &file) != 0)
         fail(0x54420000u | twc_cd_status.code);
     if (file.size != 0xf8000u) fail(0x54421001u);
     if (twc_cd_read_at(file.lba, file.size, raw_offset - 0x4000u,
                        (void *)0x00200000u, bytes, 0x100000u) != 0)
         fail(0x54422000u | twc_cd_status.code);
+#endif
     twc_game_adapter_report.table_last_fnv1a32 =
         fnv((const volatile unsigned char *)0x00200000u, bytes);
     if (twc_game_adapter_report.table_last_fnv1a32 != expected)

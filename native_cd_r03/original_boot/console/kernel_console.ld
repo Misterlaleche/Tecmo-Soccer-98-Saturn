@@ -147,9 +147,11 @@ SECTIONS {
     *console_console_controls.o(.text.read_keys .text.player_keys .text.twc_console_abort_task)
     KEEP(*console_console_controls_tail.o(.text*))
     *console_lz_codec.o(.text.twc_lz_unpack)
+    *console_transport.o(.text* .rodata*)
     *console_kit_cache.o(.text.access_cache)
     *console_audio_reuse.o(.text* .rodata*)
-    *kernel.o(.text.fnv)
+    *console_motion_reuse.o(.text* .rodata*)
+    *kernel.o(.text.twc_kernel_fnv)
     *kernel.o(.text.native_backup_reset_service)
     *kernel.o(.text.backup_result)
     . = ALIGN(4);

@@ -1,0 +1,213 @@
+{
+  "schema": 1,
+  "build": "AE CD/MODE",
+  "reviewed": true,
+  "reviewer": "ChatGPT independent visual reviewer /root/loading_review",
+  "bin_sha256": "cad7f87c6b5b7abaa1ac6e604b328d482ed09e2851d5768b66a44a6a0e65f247",
+  "freeze_manifest_sha256": "d52fe21acec3ab8680ee5d28477d3ebd55faa7ca55c9c341ea3524abf11e01d1",
+  "no_emulator_launched": true,
+  "no_build_launched": true,
+  "capture_receipts_and_original_media_modified": false,
+  "all_decoded_frames_checked": 4348,
+  "source_identities": [
+    {
+      "run": "ae_cold_video",
+      "receipt_sha256": "7d14afda745ee4fc9f2cf1eb822fab71e324063d61eb4f38dddb9054a897d6b1",
+      "video_sha256": "87d54c3d359ea70e19564bfede052886ead72f5dfb51e9328ad3d4b4c05f045e",
+      "video_and_receipt_unchanged": true,
+      "frozen_cue_and_input_images_match": true
+    },
+    {
+      "run": "ae_select_video",
+      "receipt_sha256": "8304ecb77d273088dd77f0e1ca4d50470bad364dd09e7acd807a3f4313f5d7f1",
+      "video_sha256": "abde0a4a23fc3349f78576f6f99a1c0e1f43c842000d00c979a4da8cb4d77e65",
+      "video_and_receipt_unchanged": true,
+      "frozen_cue_and_input_images_match": true
+    },
+    {
+      "run": "ae_view_video",
+      "receipt_sha256": "3f883669023cdb98ef99f9e690f8bf01c1d46e13062a9e4a06c8fb48e6da5302",
+      "video_sha256": "02e2838afe59d1a3861eb30ad98dac68b109cc2cc7ae329e713c33018a8173a4",
+      "video_and_receipt_unchanged": true,
+      "frozen_cue_and_input_images_match": true
+    },
+    {
+      "run": "ae_match_video",
+      "receipt_sha256": "43f0b22abdd1639a732152254f8e5c285e9abcbc3fc2f0d7695aaea16b5d56cc",
+      "video_sha256": "274769ec453f0dd8e9c648f157e5d6c988ae77b9ff776d139b4333ba347923fa",
+      "video_and_receipt_unchanged": true,
+      "frozen_cue_and_input_images_match": true
+    },
+    {
+      "run": "ae_bios",
+      "receipt_sha256": "c017d5767d06e17ec750324917754d820b4a39f139be7a2637a624e1c318fa61",
+      "video_sha256": "3816477edbe21283f20c19c3277d36bfe667da195ad12e9f38f015f65826922c",
+      "video_and_receipt_unchanged": true,
+      "frozen_cue_and_input_images_match": true
+    }
+  ],
+  "bootstrap": {
+    "first_full_loading_frame": 707,
+    "first_full_loading_seconds": 11.828483,
+    "last_loading_frame": 896,
+    "first_frame_after_removal": 897,
+    "removal_seconds": 14.998317,
+    "loading_visible_frames": 190,
+    "loading_visible_seconds": 3.169834,
+    "first_tecmo_frame": 1222,
+    "first_tecmo_seconds": 20.4204,
+    "post_loader_near_black": {
+      "first_frame": 897,
+      "last_frame": 1221,
+      "frames": 325,
+      "seconds": 5.422083,
+      "strict_black_frames": 323,
+      "one_pixel_exceptions": [
+        967,
+        968
+      ]
+    },
+    "complete_first_loader_visually_reviewed": true,
+    "progress_bar_advances": true,
+    "prior_white_strip": {
+      "frame": 686,
+      "seconds": 11.478133,
+      "approximate_seconds": 0.016683333333333335,
+      "decoded_rgb_sha256": "6cd31624e48f7ee6732472bfbed605b552c96919cb40d31fcd8687cfa58669c2",
+      "identical_to_documented_v9_2_rgb_hash": true,
+      "scope": "One-frame right white strip before the loader, already documented in v9.2; cause not established"
+    }
+  },
+  "native_loading": {
+    "observed_in_visual_samples": false,
+    "all_frame_boot_loader_template_matches_outside_cold": 0,
+    "scanned_native_transition_frames": 2328,
+    "template_scope": "Detects this bootstrap design at its known position. Visual contact sheets and exact black-frame runs supplement it; no claim to OCR every possible loading design."
+  },
+  "transitions": {
+    "ae_select_video": {
+      "strict_black_intervals": [
+        {
+          "first_frame": 110,
+          "last_frame": 553,
+          "frames": 444,
+          "start_seconds": 1.835167,
+          "end_exclusive_seconds": 9.242567,
+          "seconds": 7.4074
+        }
+      ],
+      "near_black_intervals": [
+        {
+          "first_frame": 108,
+          "last_frame": 554,
+          "frames": 447,
+          "start_seconds": 1.8018,
+          "end_exclusive_seconds": 9.25925,
+          "seconds": 7.45745
+        }
+      ]
+    },
+    "ae_view_video": {
+      "strict_black_intervals": [
+        {
+          "first_frame": 223,
+          "last_frame": 277,
+          "frames": 55,
+          "start_seconds": 3.720383,
+          "end_exclusive_seconds": 4.637967,
+          "seconds": 0.917584
+        },
+        {
+          "first_frame": 388,
+          "last_frame": 578,
+          "frames": 191,
+          "start_seconds": 6.473133,
+          "end_exclusive_seconds": 9.65965,
+          "seconds": 3.186517
+        }
+      ],
+      "near_black_intervals": [
+        {
+          "first_frame": 223,
+          "last_frame": 277,
+          "frames": 55,
+          "start_seconds": 3.720383,
+          "end_exclusive_seconds": 4.637967,
+          "seconds": 0.917584
+        },
+        {
+          "first_frame": 388,
+          "last_frame": 578,
+          "frames": 191,
+          "start_seconds": 6.473133,
+          "end_exclusive_seconds": 9.65965,
+          "seconds": 3.186517
+        }
+      ]
+    },
+    "ae_match_video": {
+      "strict_black_intervals": [
+        {
+          "first_frame": 114,
+          "last_frame": 493,
+          "frames": 380,
+          "start_seconds": 1.9019,
+          "end_exclusive_seconds": 8.241567,
+          "seconds": 6.339667
+        }
+      ],
+      "near_black_intervals": [
+        {
+          "first_frame": 114,
+          "last_frame": 493,
+          "frames": 380,
+          "start_seconds": 1.9019,
+          "end_exclusive_seconds": 8.241567,
+          "seconds": 6.339667
+        }
+      ]
+    }
+  },
+  "match": {
+    "teams": "Brazil\u2013Korea",
+    "grass_and_stripes_visible": true,
+    "center_line_and_circle_visible": true,
+    "empty_black_ground_regions_seen_in_reviewed_frames": false,
+    "opening_camera_motion_retained": true,
+    "scoreboard_alignment_file": "/workspace/scratch/925ea4057de6/reviews/visual_ae/scoreboard_alignment.json",
+    "scoreboard_offset_histogram": {
+      "0": 71
+    },
+    "scope": "Opening presentation and kickoff only"
+  },
+  "historical_comparison": {
+    "reference": "v9.2 V CD/MODE",
+    "reference_metrics_path": "/workspace/scratch/2f91e6fc1137/tecmo-v9/docs/evidence/console_v9_2_20261130/visual_v_match/video_metrics.json",
+    "reference_metrics_sha256": "ac253997bb0d7e0ec31a89c22f1ce0f59b2308fe3ca4451bbda1f56990a721e8",
+    "reference_review_path": "/workspace/scratch/2f91e6fc1137/tecmo-v9/docs/evidence/console_v9_2_20261130/visual_v_match/observations.md",
+    "reference_video_sha256": "5400d625c741e4629abddce5c7f2d1bb02dd6fabbec9f5efb3366057f3d7bb02",
+    "historical_video_redecoded": false,
+    "reference_teams": "Brazil\u2013Korea, as documented by the historical visual review",
+    "candidate_teams": "Brazil\u2013Korea, visually inspected in AE",
+    "definition": "Near-black: at most25pixels with any RGB component above12",
+    "reference_frames": 532,
+    "candidate_frames": 380,
+    "observed_difference_frames": 152,
+    "reference_seconds": 8.875533,
+    "candidate_seconds": 6.339667,
+    "observed_difference_seconds": 2.535866,
+    "observed_reduction_percent": 28.57142857142857,
+    "controlled_same_inputs_experiment": false,
+    "limitations": [
+      "Different captures, source states and executions. Identical displayed matchup does not establish a controlled route/input/clock comparison.",
+      "Do not attribute the entire difference to one optimization or infer physical Saturn times.",
+      "The separate analysis_video/baseline_match_video summary is another historical capture (533 strict/534 near-black); it is not this v9.2V reference."
+    ]
+  },
+  "bios_review_file": "/workspace/scratch/925ea4057de6/reviews/visual_ae/bios_visual_review.json",
+  "bios_terminal_review": "Initial Tecmo World Cup98 title and final Saturn CD player inspected; no native continuity claimed after reset",
+  "limitations": [
+    "Normalized Mednafen framebuffer, not physical video synchronization.",
+    "No proof of every frame of every route, full match duration, all stadiums, or SAROO from these AE clips."
+  ]
+}

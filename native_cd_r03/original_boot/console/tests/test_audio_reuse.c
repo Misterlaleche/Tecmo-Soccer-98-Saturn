@@ -21,9 +21,9 @@ unsigned audio_read32(unsigned address)
     return ((unsigned)memory[n]<<24)|((unsigned)memory[n+1]<<16)
         |((unsigned)memory[n+2]<<8)|memory[n+3];
 }
-unsigned audio_prefix_fnv(unsigned address,unsigned bytes)
+unsigned twc_kernel_fnv(const volatile unsigned char *address,unsigned bytes)
 {
-    if(address!=0x25a0b000u || bytes!=PREFIX) abort();
+    if(address!=(const volatile unsigned char *)0x25a0b000u || bytes!=PREFIX) abort();
     ++fnv_calls;
     return twc_fnv1a32(memory,bytes);
 }
@@ -33,7 +33,6 @@ void audio_write16(unsigned address,unsigned value)
     ++stores; memory[PREFIX]=(unsigned char)(value>>8); memory[PREFIX+1]=(unsigned char)value;
 }
 #define TWC_AUDIO_REUSE_READ32(a) audio_read32(a)
-#define TWC_AUDIO_REUSE_PREFIX_FNV(a,n) audio_prefix_fnv(a,n)
 #define TWC_AUDIO_REUSE_WRITE16(a,v) audio_write16(a,v)
 #include "../audio_reuse.c"
 

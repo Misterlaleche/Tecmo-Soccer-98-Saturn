@@ -1,0 +1,32 @@
+{
+  "af_bios": {
+    "video_sha256": "5c129dc02eafc0d17a10ac01443fa5db6abcd4a894bc9b09dac9d5ee04a8d746",
+    "reviewer": "ChatGPT independent visual reviewer /root/loading_review/af_bios_visual",
+    "reviewed": true,
+    "visual_endpoint": "Saturn CD player",
+    "game_title_visible_at_start": true,
+    "bios_cdplayer_visible_at_end": true,
+    "frames": {
+      "initial_title": {
+        "path": "/tmp/tecmo-v93-runs/af_bios/review_frames/initial_title.png",
+        "sha256": "18dbc55d9dbc11ee61bbdd27f8caee6d3a9ba787b1eb852ccff7ff80a666e672",
+        "frame": 0,
+        "seconds": 0.0,
+        "decoded_rgb_sha256": "0936eac140d179ae2e9befa84a440ad4aade7e0d74b441c7f07b52f1955e51f2",
+        "source": "Exact decoded capture.mp4 frame in RGB24; no image transformations"
+      },
+      "final_bios": {
+        "path": "/tmp/tecmo-v93-runs/af_bios/review_frames/final_bios.png",
+        "sha256": "67b68d69fe4346929e0660797f4122af316f14b9c215037448bc53b94cb7c00e",
+        "frame": 348,
+        "seconds": 5.833333,
+        "decoded_rgb_sha256": "8c3619484cdbbfe4275982e26ad3129bebeb1d57a215dd43f63c43e715fc6076",
+        "source": "Exact decoded capture.mp4 frame in RGB24; no image transformations"
+      }
+    },
+    "run_receipt_sha256": "a5155fee3c2993de4b03068e9a9cc5ecb797369be8b77b1add1b0ee7f11372cf",
+    "bin_sha256": "a0f4113cb75a5980f7d590414344a3d4b89c9f17aafa15ac5d3d566bace590ce",
+    "capture_and_receipt_unchanged": true,
+    "scope": "Inspected exact decoded frame0: Tecmo World Cup98 title with PRESS START BUTTON; frame348: Saturn CD player showing TRACKS1, TIME01:40 and Start Application. Native game continuity is not claimed after BIOS reset."
+  }
+}

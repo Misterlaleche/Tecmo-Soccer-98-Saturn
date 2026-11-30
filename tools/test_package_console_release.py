@@ -135,16 +135,137 @@ class ReleaseIdentity(unittest.TestCase):
         subprocess.run(['git', '-c', 'user.name=Release Test', '-c',
                         'user.email=release-test@example.invalid', 'commit', '-qm',
                         'second target generated header'], cwd=self.repo, check=True)
-        inventory = json.loads((self.freeze / 'freeze_manifest.json').read_text())
-        for name in ['payload_manifest.json', 'payload_generated.h',
-                     'source_snapshot/native_cd_r03/original_boot/payload_generated.h']:
+        self.refresh_frozen_inputs(['payload_manifest.json', 'payload_generated.h',
+                                    'source_snapshot/' + name])
+
+    def refresh_frozen_inputs(self, names):
+        inventory_path = self.freeze / 'freeze_manifest.json'
+        inventory = json.loads(inventory_path.read_text())
+        for name in names:
             inventory['files'] = [r for r in inventory['files'] if r['path'] != name]
             path = self.freeze / name
-            inventory['files'].append(dict(path=name, bytes=path.stat().st_size, sha256=sha(path)))
-        (self.freeze / 'freeze_manifest.json').write_text(json.dumps(inventory))
-        self.audit['freeze'].update(manifest_sha256=sha(payload),
-            inventory_sha256=sha(self.freeze / 'freeze_manifest.json'))
+            if path.is_file():
+                inventory['files'].append(dict(path=name, bytes=path.stat().st_size, sha256=sha(path)))
+        inventory_path.write_text(json.dumps(inventory))
+        self.audit['freeze'].update(manifest_sha256=sha(self.freeze / 'payload_manifest.json'),
+                                    inventory_sha256=sha(inventory_path))
         self.refresh_audit()
+
+    def add_boot_transport(self):
+        self.add_generated_header()
+        # One literal A and a length-18 copy at distance 1.
+        raw = b'A' * 19
+        packed = b'JOLZ' + bytes.fromhex('000000138041000f')
+        (self.freeze / 'cd').mkdir()
+        (self.freeze / 'cd/PROGRAM.BIN').write_bytes(raw)
+        (self.freeze / 'cd/BOOTPG.BIN').write_bytes(packed)
+        self.header_names = ['payload_generated.h',
+                             'source_snapshot/native_cd_r03/original_boot/payload_generated.h']
+        for name in self.header_names:
+            header = self.freeze / name
+            text = header.read_text().replace('PROGRAM_BYTES 4u', 'PROGRAM_BYTES 19u')
+            text = text.replace('PROGRAM_FNV 0x00000001u', 'PROGRAM_FNV 0xcc069872u')
+            header.write_text(text + '#define TWC_BOOT_PROGRAM_JOLZ 1\n')
+        payload = self.freeze / 'payload_manifest.json'
+        data = json.loads(payload.read_text())
+        data.update(copied_bytes=19, program_fnv1a32='cc069872',
+                    program_sha256=sha(self.freeze / 'cd/PROGRAM.BIN'),
+                    console_mode_enabled=True, console_cd_compression_enabled=True)
+        data['boot_program_transport'] = dict(encoding='JOLZ', logical_name='PROGRAM.BIN',
+            logical_bytes=19, logical_sha256=data['program_sha256'], logical_fnv1a32='cc069872',
+            stored_name='BOOTPG.BIN', stored_bytes=12, stored_sha256=sha(self.freeze / 'cd/BOOTPG.BIN'),
+            codec_sha256='a' * 64, round_trip_verified=True)
+        payload.write_text(json.dumps(data))
+        self.refresh_frozen_inputs(self.header_names + ['payload_manifest.json', 'cd/PROGRAM.BIN', 'cd/BOOTPG.BIN'])
+
+    def test_jolz_package_retains_raw_and_auxiliary_and_verifies_generated_header(self):
+        self.add_boot_transport()
+        result = self.package()
+        self.assertEqual(result['compiled_generated_inputs_verified'], 1)
+        with zipfile.ZipFile(self.output) as archive:
+            self.assertEqual(archive.read('build/cd/PROGRAM.BIN'), b'A' * 19)
+            self.assertEqual(archive.read('build/cd/BOOTPG.BIN'), b'JOLZ' + bytes.fromhex('000000138041000f'))
+            self.assertEqual(archive.read('build/payload_generated.h'), archive.read('build/' + self.header_names[1]))
+
+    def test_jolz_metadata_must_identify_the_prepared_and_frozen_bytes(self):
+        self.add_boot_transport()
+        path = self.freeze / 'payload_manifest.json'
+        baseline = path.read_text()
+        for key, bad in [('encoding', 'TWZ1'), ('logical_name', 'BOOTPG.BIN'), ('stored_name', 'OTHER.BIN'),
+                         ('logical_bytes', 18), ('stored_bytes', 10), ('logical_sha256', 'b' * 64),
+                         ('stored_sha256', 'c' * 64), ('logical_fnv1a32', '00000001'), ('round_trip_verified', False)]:
+            with self.subTest(key=key):
+                payload = json.loads(baseline)
+                payload['boot_program_transport'][key] = bad
+                path.write_text(json.dumps(payload))
+                self.refresh_frozen_inputs(['payload_manifest.json'])
+                self.rejected_before_zip()
+
+    def test_jolz_requires_both_frozen_files_and_exact_generated_macro(self):
+        self.add_boot_transport()
+        names = self.header_names + ['cd/PROGRAM.BIN', 'cd/BOOTPG.BIN']
+        originals = {name: (self.freeze / name).read_bytes() for name in names}
+        for mode in ('missing_macro', 'changed_macro', 'changed_kernel_constant', 'missing_snapshot',
+                     'missing_raw', 'changed_raw', 'missing_auxiliary', 'changed_auxiliary'):
+            with self.subTest(mode=mode):
+                self.output.unlink(missing_ok=True)
+                for name, data in originals.items():
+                    (self.freeze / name).write_bytes(data)
+                if mode in ('missing_macro', 'changed_macro', 'changed_kernel_constant'):
+                    for name in self.header_names:
+                        data = originals[name]
+                        if mode == 'changed_kernel_constant':
+                            data = data.replace(b'KERNEL_BYTES 8u', b'KERNEL_BYTES 9u')
+                        else:
+                            new = b'' if mode == 'missing_macro' else b'#define TWC_BOOT_PROGRAM_JOLZ 2\n'
+                            data = data.replace(b'#define TWC_BOOT_PROGRAM_JOLZ 1\n', new)
+                        (self.freeze / name).write_bytes(data)
+                elif mode == 'missing_snapshot':
+                    (self.freeze / self.header_names[1]).unlink()
+                else:
+                    name = 'cd/PROGRAM.BIN' if mode.endswith('raw') else 'cd/BOOTPG.BIN'
+                    if mode.startswith('missing'):
+                        (self.freeze / name).unlink()
+                    else:
+                        (self.freeze / name).write_bytes(originals[name][:-1] + b'z')
+                self.refresh_frozen_inputs(names)
+                self.rejected_before_zip()
+
+    def test_jolz_auxiliary_must_be_present_in_package_inventory(self):
+        self.add_boot_transport()
+        path = self.freeze / 'freeze_manifest.json'
+        data = json.loads(path.read_text())
+        data['files'] = [r for r in data['files'] if r['path'] != 'cd/BOOTPG.BIN']
+        path.write_text(json.dumps(data))
+        self.audit['freeze']['inventory_sha256'] = sha(path)
+        self.refresh_audit()
+        self.rejected_before_zip()
+
+    def test_jolz_recomputes_fnv_even_if_payload_transport_and_macros_agree(self):
+        self.add_boot_transport()
+        manifest = self.freeze / 'payload_manifest.json'
+        data = json.loads(manifest.read_text())
+        data['boot_program_transport']['logical_fnv1a32'] = data['program_fnv1a32'] = '12345678'
+        manifest.write_text(json.dumps(data))
+        for name in self.header_names:
+            header = self.freeze / name
+            header.write_text(header.read_text().replace('0xcc069872u', '0x12345678u'))
+        self.refresh_frozen_inputs(self.header_names + ['payload_manifest.json'])
+        self.rejected_before_zip()
+
+    def test_rehashed_auxiliary_still_requires_correct_jolz_header(self):
+        self.add_boot_transport()
+        path = self.freeze / 'cd/BOOTPG.BIN'
+        original = path.read_bytes()
+        manifest = self.freeze / 'payload_manifest.json'
+        for prefix in (b'BAD!' + original[4:8], b'JOLZ' + bytes.fromhex('00000012')):
+            with self.subTest(prefix=prefix):
+                path.write_bytes(prefix + original[8:])
+                data = json.loads(manifest.read_text())
+                data['boot_program_transport']['stored_sha256'] = sha(path)
+                manifest.write_text(json.dumps(data))
+                self.refresh_frozen_inputs(['cd/BOOTPG.BIN', 'payload_manifest.json'])
+                self.rejected_before_zip()
 
     def test_generated_header_is_verified_as_a_derived_input(self):
         self.add_generated_header()

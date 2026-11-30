@@ -34,6 +34,7 @@
 #error Packed game resources require the console profile
 #endif
 #include "console/lz_codec.h"
+#include "console/motion_reuse.h"
 #endif
 #if TWC_CONSOLE_MODE
 #include "console/twc_console.h"
@@ -113,14 +114,14 @@ extern void twc_trap_63c(void), twc_trap_640(void), twc_trap_644(void), twc_trap
 extern void twc_trap_674(void), twc_trap_688(unsigned command);
 extern void twc_service660(void), twc_service668(void), twc_service66c(void), twc_service634(void);
 
-#if TWC_CONSOLE_AUDIO_REUSE
+#if TWC_CONSOLE_CD_COMPRESSION || TWC_CONSOLE_AUDIO_REUSE
 /* The console linker places this in the installed low-RAM runtime. Its
  * first boot call is after the complete runtime copy below. */
 __attribute__((noinline,noclone))
 #endif
-static u32 fnv(const volatile u8 *p, u32 bytes)
+u32 twc_kernel_fnv(const volatile u8 *p, u32 bytes)
 {
-#if TWC_CONSOLE_AUDIO_REUSE
+#if TWC_CONSOLE_CD_COMPRESSION || TWC_CONSOLE_AUDIO_REUSE
     return twc_fnv1a32(p, bytes);
 #else
     u32 h = 2166136261u;
@@ -316,7 +317,7 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
     u32 i, capacity, actual;
     int result;
 #if TWC_CONSOLE_CD_COMPRESSION || TWC_CONSOLE_KIT_CACHE
-    /* Bit0 is a local cache hit; the high bit is the ISO packed-asset flag. */
+    /* Bit0 skips the full resource transfer; the high bit is the ISO packed-asset flag. */
     u32 flags = 0u, expected = 0u;
 #endif
 #if TWC_RTC_IO_REBASE
@@ -387,9 +388,14 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
                            || (address >= 0x06004000u && address < 0x06100000u))) {
             read_fail(record, 0x15000001u, 0x15000001u);
         }
+        expected = twc_motion_reuse(record, capacity);
+        if (expected) {
+            file.size = record->file_bytes;
+            flags = 1u;
+        }
     }
 #endif
-#if TWC_CONSOLE_KIT_CACHE
+#if TWC_CONSOLE_CD_COMPRESSION || TWC_CONSOLE_KIT_CACHE
     if (flags != 1u) {
 #endif
     result = twc_cd_read_bytes(file.lba, file.size, destination, capacity);
@@ -402,13 +408,15 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
         if (expected == 0u || expected == TWC_LZ_ERROR) {
             read_fail(record, 0x15000002u, 0x15000002u);
         }
-        record->file_bytes = twc_kernel_report.last_size = file.size;
     }
 #endif
-#if TWC_CONSOLE_KIT_CACHE
+#if TWC_CONSOLE_CD_COMPRESSION || TWC_CONSOLE_KIT_CACHE
     }
 #endif
-    actual = fnv((const volatile u8 *)destination, file.size);
+#if TWC_CONSOLE_CD_COMPRESSION
+    record->file_bytes = twc_kernel_report.last_size = file.size;
+#endif
+    actual = twc_kernel_fnv((const volatile u8 *)destination, file.size);
     record->fnv1a32 = actual;
     twc_kernel_report.last_fnv1a32 = actual;
 #if TWC_CONSOLE_CD_COMPRESSION || TWC_CONSOLE_KIT_CACHE
@@ -509,8 +517,8 @@ twc_kernel_boot(void)
     twc_kernel_report.window_address = TWC_STV_BASE;
     twc_kernel_report.window_bytes = TWC_STV_WINDOW_BYTES;
     twc_kernel_report.preserved_retail_before = R32(TWC_LOADER_REPORT + 0x20u);
-    twc_kernel_report.preserved_retail_before_original = fnv((const volatile u8 *)0x26000000u, 0xb00u);
-    twc_kernel_report.copied_program_fnv1a32 = fnv((const volatile u8 *)0x26004000u, 0xf8000u);
+    twc_kernel_report.preserved_retail_before_original = twc_kernel_fnv((const volatile u8 *)0x26000000u, 0xb00u);
+    twc_kernel_report.copied_program_fnv1a32 = twc_kernel_fnv((const volatile u8 *)0x26004000u, 0xf8000u);
 
     for (i = 0u; i < TWC_STV_WINDOW_BYTES; ++i) twc_stv_window[i] = 0u;
     /* Bind only audited program service-pointer loads, plus668-8=>660.

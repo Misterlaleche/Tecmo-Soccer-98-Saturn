@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "scope": "Read-only comparison of exact cold-boot software captures; sound disabled; no hardware timing claim",
+  "identity": "identity.json",
+  "timing_method": "Zero-based decoded frame indices; durations from frame PTS and end-exclusive boundary, not whole-clip average frame rate",
+  "near_black_definition": "At most 25 pixels with any RGB channel >12; strict black means all RGB components<=12",
+  "runs": {
+    "aa": {
+      "first_loading_frame": 707,
+      "last_loading_frame_inclusive": 980,
+      "loading_frames": 274,
+      "loading_begin_pts": 11.828483,
+      "loading_end_exclusive_pts": 16.399717,
+      "loading_duration_seconds": 4.571234,
+      "trailing_near_black_first_frame": 981,
+      "trailing_near_black_last_frame_inclusive": 1317,
+      "trailing_near_black_frames": 337,
+      "trailing_near_black_seconds": 5.622283,
+      "first_tecmo_frame": 1318,
+      "first_tecmo_pts": 22.022,
+      "preloader_band_frame": 686,
+      "preloader_band_pts": 11.478133,
+      "strict_black_exceptions": [
+        {
+          "frame": 1051,
+          "nonblack_pixels": 1,
+          "bright_pixels": 1
+        },
+        {
+          "frame": 1052,
+          "nonblack_pixels": 1,
+          "bright_pixels": 1
+        }
+      ],
+      "source_frame_metrics_sha256": "b78c32dad4d03cac6a40dd240db11b20729dea4d3bfb9ca73cbdbcf19e6ed6c2"
+    },
+    "ac": {
+      "first_loading_frame": 707,
+      "last_loading_frame_inclusive": 896,
+      "loading_frames": 190,
+      "loading_begin_pts": 11.828483,
+      "loading_end_exclusive_pts": 14.998317,
+      "loading_duration_seconds": 3.169834,
+      "trailing_near_black_first_frame": 897,
+      "trailing_near_black_last_frame_inclusive": 1233,
+      "trailing_near_black_frames": 337,
+      "trailing_near_black_seconds": 5.622283,
+      "first_tecmo_frame": 1234,
+      "first_tecmo_pts": 20.6206,
+      "preloader_band_frame": 686,
+      "preloader_band_pts": 11.478133,
+      "strict_black_exceptions": [
+        {
+          "frame": 967,
+          "nonblack_pixels": 1,
+          "bright_pixels": 1
+        },
+        {
+          "frame": 968,
+          "nonblack_pixels": 1,
+          "bright_pixels": 1
+        }
+      ],
+      "source_frame_metrics_sha256": "e8c32c7c0527e5045d8efd65cafb0c48600ac562253d88ae45a1a94ab4d0d253"
+    }
+  },
+  "comparison": {
+    "loading_frames_saved": 84,
+    "loading_seconds_saved": 1.4014,
+    "loading_reduction_percent": 30.656934306569344,
+    "first_tecmo_seconds_earlier": 1.4014,
+    "trailing_near_black_frames_delta": 0,
+    "trailing_near_black_seconds_delta": 0.0,
+    "all_preloader_frames_0_through_706_pixel_and_pts_equal": true,
+    "all_trailing_near_black_frames_pixel_equal_after_84_frame_alignment": true
+  },
+  "visual_review": {
+    "inspected_contact": "boundaries_compact.png",
+    "inspected_exact_frame_pairs": [
+      [
+        707,
+        707
+      ],
+      [
+        980,
+        896
+      ],
+      [
+        981,
+        897
+      ],
+      [
+        1317,
+        1233
+      ],
+      [
+        1318,
+        1234
+      ],
+      [
+        1336,
+        1252
+      ]
+    ],
+    "observations": [
+      "Both first loader images have the complete same artwork with an empty progress bar.",
+      "Both final loader images retain the same layout and a full progress bar.",
+      "The aligned first Tecmo fade frame has identical decoded pixels; later sampled fully lit logos have the same visible shape and placement.",
+      "A single loader interval precedes the native black interval; no second loader is visible in the reviewed contacts.",
+      "The early one-frame white strip at frame686 is pixel-identical in both runs; its hardware/boot-phase cause is not established."
+    ],
+    "limits": [
+      "Selected boundaries and existing full-clip contact sheets were reviewed; this is not a physical-sync test.",
+      "The time saved is bootstrap LOADING, not the unchanged 5.622283s native near-black interval after it.",
+      "Decoded H.264 frames at later aligned full-art/full-logo samples can differ slightly, so visual layout identity is not claimed as full-video byte identity."
+    ]
+  }
+}

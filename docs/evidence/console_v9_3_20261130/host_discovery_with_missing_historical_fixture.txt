@@ -1,0 +1,127 @@
+............................................................................................................................................................................EEEEEEE.........................................
+======================================================================
+ERROR: test_altered_entry_target_is_rejected (test_payload_layout.PayloadLayout.test_altered_entry_target_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_payload_layout.py", line 39, in test_altered_entry_target_is_rejected
+    kernel = bytearray((PROTOTYPE / "kernel.bin").read_bytes())
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/prototypes/boot_transfer/full_timing_build/kernel.bin'
+
+======================================================================
+ERROR: test_boot_body_cannot_be_truncated_in_symbols (test_payload_layout.PayloadLayout.test_boot_body_cannot_be_truncated_in_symbols)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_payload_layout.py", line 55, in test_boot_body_cannot_be_truncated_in_symbols
+    symbols = prepare.elf_symbols(PROTOTYPE / "combined.elf")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/prepare_payload.py", line 44, in elf_symbols
+    data = path.read_bytes()
+           ^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/prototypes/boot_transfer/full_timing_build/combined.elf'
+
+======================================================================
+ERROR: test_old_84_byte_transfer_is_rejected (test_payload_layout.PayloadLayout.test_old_84_byte_transfer_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_payload_layout.py", line 32, in test_old_84_byte_transfer_is_rejected
+    self.verify(transfer=(PROTOTYPE / "transfer.bin").read_bytes()[:84])
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/prototypes/boot_transfer/full_timing_build/transfer.bin'
+
+======================================================================
+ERROR: test_private_window_boundary_cannot_move (test_payload_layout.PayloadLayout.test_private_window_boundary_cannot_move)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_payload_layout.py", line 49, in test_private_window_boundary_cannot_move
+    symbols = prepare.elf_symbols(PROTOTYPE / "combined.elf")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/prepare_payload.py", line 44, in elf_symbols
+    data = path.read_bytes()
+           ^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/prototypes/boot_transfer/full_timing_build/combined.elf'
+
+======================================================================
+ERROR: test_transient_elf_cannot_be_labeled_legacy (test_payload_layout.PayloadLayout.test_transient_elf_cannot_be_labeled_legacy)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_payload_layout.py", line 46, in test_transient_elf_cannot_be_labeled_legacy
+    self.verify(transient=False)
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_payload_layout.py", line 19, in verify
+    elf, prepare.elf_symbols(elf) if symbols is None else symbols,
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/prepare_payload.py", line 44, in elf_symbols
+    data = path.read_bytes()
+           ^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/prototypes/boot_transfer/full_timing_build/combined.elf'
+
+======================================================================
+ERROR: test_truncated_kernel_export_is_rejected (test_payload_layout.PayloadLayout.test_truncated_kernel_export_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_payload_layout.py", line 36, in test_truncated_kernel_export_is_rejected
+    self.verify(kernel=(PROTOTYPE / "kernel.bin").read_bytes()[:-4])
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/prototypes/boot_transfer/full_timing_build/kernel.bin'
+
+======================================================================
+ERROR: test_whole_checked_transfer_is_required (test_payload_layout.PayloadLayout.test_whole_checked_transfer_is_required)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_payload_layout.py", line 25, in test_whole_checked_transfer_is_required
+    report = self.verify()
+             ^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/tests/test_payload_layout.py", line 19, in verify
+    elf, prepare.elf_symbols(elf) if symbols is None else symbols,
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/prepare_payload.py", line 44, in elf_symbols
+    data = path.read_bytes()
+           ^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/prototypes/boot_transfer/full_timing_build/combined.elf'
+
+----------------------------------------------------------------------
+Ran 220 tests in 95.339s
+
+FAILED (errors=7)

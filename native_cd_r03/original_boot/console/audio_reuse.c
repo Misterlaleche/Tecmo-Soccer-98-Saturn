@@ -5,11 +5,7 @@
 #define TWC_AUDIO_REUSE_WRITE16(a,v) (*(volatile unsigned short *)(a) = (v))
 #endif
 #ifndef TWC_AUDIO_REUSE_PREFIX_FNV
-static unsigned prefix_fnv(unsigned address, unsigned bytes)
-{
-    return twc_fnv1a32((const volatile unsigned char *)address, bytes);
-}
-#define TWC_AUDIO_REUSE_PREFIX_FNV(a,n) prefix_fnv(a,n)
+#define TWC_AUDIO_REUSE_PREFIX_FNV(a,n) twc_kernel_fnv((const volatile u8 *)(a), (n))
 #endif
 
 unsigned twc_audio_reuse(volatile TwcFsRecord *record)

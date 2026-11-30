@@ -1,0 +1,28 @@
+{
+  "ae_bios": {
+    "video_sha256": "3816477edbe21283f20c19c3277d36bfe667da195ad12e9f38f015f65826922c",
+    "reviewer": "ChatGPT independent visual reviewer /root/loading_review",
+    "reviewed": true,
+    "visual_endpoint": "Saturn CD player",
+    "game_title_visible_at_start": true,
+    "bios_cdplayer_visible_at_end": true,
+    "frames": {
+      "initial_title": {
+        "path": "/tmp/tecmo-v93-runs/ae_bios/review_frames/initial_title.png",
+        "sha256": "8203d176535bae0a0dedafe86f5c56e922292bcb6adf148c066db8e2b276e226",
+        "frame": 0,
+        "seconds": 0.0,
+        "source": "Exact decoded capture.mp4 frame, no image transformations"
+      },
+      "final_bios": {
+        "path": "/tmp/tecmo-v93-runs/ae_bios/review_frames/final_bios.png",
+        "sha256": "aed28a8d75bdc89e1a0b7b5502dd784bb8f1fecf14a36226eff0187e70bab2c8",
+        "frame": 346,
+        "seconds": 5.8,
+        "source": "Exact decoded capture.mp4 frame, no image transformations"
+      }
+    },
+    "scope": "Inspected exact decoded frame0: Tecmo World Cup98 title; frame346: Saturn CD player showing TRACKS1, TIME01:40 and Start Application. Native game continuity is not claimed after BIOS reset.",
+    "run_receipt_sha256": "c017d5767d06e17ec750324917754d820b4a39f139be7a2637a624e1c318fa61"
+  }
+}

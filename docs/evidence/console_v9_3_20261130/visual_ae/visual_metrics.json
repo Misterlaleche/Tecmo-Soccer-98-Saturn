@@ -1,0 +1,873 @@
+{
+  "schema": 1,
+  "script_sha256": "6a4f8ab367cfc821fd2f88ba2d575ba38067f56c3b18506f2dc920e3ff07dc7f",
+  "videos": {
+    "ae_cold_video": {
+      "video": "/tmp/tecmo-v93-runs/ae_cold_video/capture.mp4",
+      "video_sha256": "87d54c3d359ea70e19564bfede052886ead72f5dfb51e9328ad3d4b4c05f045e",
+      "receipt_sha256": "7d14afda745ee4fc9f2cf1eb822fab71e324063d61eb4f38dddb9054a897d6b1",
+      "inputs_unchanged": true,
+      "frame_count": 1673,
+      "metadata": {
+        "width": 640,
+        "height": 480,
+        "avg_frame_rate": "573600/9581",
+        "duration": "27.944583",
+        "nb_frames": "1673"
+      },
+      "timing": "Decoded MP4 best_effort_timestamp_time; endpoint from stream duration",
+      "strict_black_intervals": [
+        {
+          "first_frame": 0,
+          "last_frame": 109,
+          "frames": 110,
+          "start_seconds": 0.0,
+          "end_exclusive_seconds": 1.835167,
+          "seconds": 1.835167
+        },
+        {
+          "first_frame": 559,
+          "last_frame": 561,
+          "frames": 3,
+          "start_seconds": 9.342667,
+          "end_exclusive_seconds": 9.392717,
+          "seconds": 0.05005
+        },
+        {
+          "first_frame": 681,
+          "last_frame": 685,
+          "frames": 5,
+          "start_seconds": 11.394717,
+          "end_exclusive_seconds": 11.478133,
+          "seconds": 0.083416
+        },
+        {
+          "first_frame": 687,
+          "last_frame": 706,
+          "frames": 20,
+          "start_seconds": 11.494817,
+          "end_exclusive_seconds": 11.828483,
+          "seconds": 0.333666
+        },
+        {
+          "first_frame": 897,
+          "last_frame": 966,
+          "frames": 70,
+          "start_seconds": 14.998317,
+          "end_exclusive_seconds": 16.16615,
+          "seconds": 1.167833
+        },
+        {
+          "first_frame": 969,
+          "last_frame": 1221,
+          "frames": 253,
+          "start_seconds": 16.199517,
+          "end_exclusive_seconds": 20.4204,
+          "seconds": 4.220883
+        },
+        {
+          "first_frame": 1549,
+          "last_frame": 1672,
+          "frames": 124,
+          "start_seconds": 25.87585,
+          "end_exclusive_seconds": 27.944583,
+          "seconds": 2.068733
+        }
+      ],
+      "near_black_intervals": [
+        {
+          "first_frame": 0,
+          "last_frame": 109,
+          "frames": 110,
+          "start_seconds": 0.0,
+          "end_exclusive_seconds": 1.835167,
+          "seconds": 1.835167
+        },
+        {
+          "first_frame": 559,
+          "last_frame": 561,
+          "frames": 3,
+          "start_seconds": 9.342667,
+          "end_exclusive_seconds": 9.392717,
+          "seconds": 0.05005
+        },
+        {
+          "first_frame": 681,
+          "last_frame": 685,
+          "frames": 5,
+          "start_seconds": 11.394717,
+          "end_exclusive_seconds": 11.478133,
+          "seconds": 0.083416
+        },
+        {
+          "first_frame": 687,
+          "last_frame": 706,
+          "frames": 20,
+          "start_seconds": 11.494817,
+          "end_exclusive_seconds": 11.828483,
+          "seconds": 0.333666
+        },
+        {
+          "first_frame": 897,
+          "last_frame": 1221,
+          "frames": 325,
+          "start_seconds": 14.998317,
+          "end_exclusive_seconds": 20.4204,
+          "seconds": 5.422083
+        },
+        {
+          "first_frame": 1549,
+          "last_frame": 1672,
+          "frames": 124,
+          "start_seconds": 25.87585,
+          "end_exclusive_seconds": 27.944583,
+          "seconds": 2.068733
+        }
+      ],
+      "loader_template_intervals": [
+        {
+          "first_frame": 707,
+          "last_frame": 896,
+          "frames": 190,
+          "start_seconds": 11.828483,
+          "end_exclusive_seconds": 14.998317,
+          "seconds": 3.169834
+        }
+      ],
+      "best_loader_template_difference": 0.0,
+      "compared_all_decoded_rgb_hashes_with_existing_metrics": true,
+      "extracts": [
+        {
+          "frame": 680,
+          "seconds": 11.36135,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00680.png",
+          "sha256": "ec7cde7becaaf107b6bd30c20b274864941e95c221887608459e0c14d298be7f"
+        },
+        {
+          "frame": 685,
+          "seconds": 11.46145,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00685.png",
+          "sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "frame": 686,
+          "seconds": 11.478133,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00686.png",
+          "sha256": "357d54c623bf534bc3da51606c63d6e9e938ea17b5448fcf23df95e1341517bc"
+        },
+        {
+          "frame": 687,
+          "seconds": 11.494817,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00687.png",
+          "sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "frame": 706,
+          "seconds": 11.8118,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00706.png",
+          "sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "frame": 707,
+          "seconds": 11.828483,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00707.png",
+          "sha256": "001e5d9b546e34ddd36621c01dff5081faaaa94a8b175a36b04a78117f81a3d0"
+        },
+        {
+          "frame": 708,
+          "seconds": 11.845167,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00708.png",
+          "sha256": "6adf82db5680bea975ad0eff5697b92d81ef74cb752d046eaa167e7615af222d"
+        },
+        {
+          "frame": 718,
+          "seconds": 12.012,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00718.png",
+          "sha256": "e56219ddb5418f3b40e34f7e4a9a20453b3be6c276ff4726d4b039e847197386"
+        },
+        {
+          "frame": 778,
+          "seconds": 13.013,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00778.png",
+          "sha256": "ef6d74971810b5f0b639e058516477d2a61635d6020f63ce83a3ab52304c019b"
+        },
+        {
+          "frame": 838,
+          "seconds": 14.014,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00838.png",
+          "sha256": "aff4682cc3914f3df3f7c9ce938b8e4c7bf8fa4a979b17d4c0c92d5e897b45fa"
+        },
+        {
+          "frame": 895,
+          "seconds": 14.96495,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00895.png",
+          "sha256": "03edb864068702db936c7ddd9cc274d46be3b4b36ae6d2c2092ed378999e7611"
+        },
+        {
+          "frame": 896,
+          "seconds": 14.981633,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00896.png",
+          "sha256": "03edb864068702db936c7ddd9cc274d46be3b4b36ae6d2c2092ed378999e7611"
+        },
+        {
+          "frame": 897,
+          "seconds": 14.998317,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00897.png",
+          "sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "frame": 966,
+          "seconds": 16.149467,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00966.png",
+          "sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "frame": 967,
+          "seconds": 16.16615,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00967.png",
+          "sha256": "b8a30fb7ed9f5445c868e8fb272ae715903900744d07a260cb2ed8f668505b30"
+        },
+        {
+          "frame": 968,
+          "seconds": 16.182833,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00968.png",
+          "sha256": "b8a30fb7ed9f5445c868e8fb272ae715903900744d07a260cb2ed8f668505b30"
+        },
+        {
+          "frame": 969,
+          "seconds": 16.199517,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_00969.png",
+          "sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "frame": 1220,
+          "seconds": 20.387033,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_01220.png",
+          "sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "frame": 1221,
+          "seconds": 20.403717,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_01221.png",
+          "sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "frame": 1222,
+          "seconds": 20.4204,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_01222.png",
+          "sha256": "12df6f03d0878f1a2528a71f4371337561826c58f90c2584072abfc94e4b45ec"
+        },
+        {
+          "frame": 1223,
+          "seconds": 20.437083,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_01223.png",
+          "sha256": "b34005700707ebb60a50d7c9ac9c85c116eda58e84d94313db8766e5ad9f3a15"
+        },
+        {
+          "frame": 1224,
+          "seconds": 20.453767,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_01224.png",
+          "sha256": "584c6048aaf0d6d524bcdae8f9fd157cf618b95962e4deb766e6070ed5502ad9"
+        },
+        {
+          "frame": 1233,
+          "seconds": 20.603917,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_01233.png",
+          "sha256": "5641409eeadbee7d39b5a29d1f1fca72f290a9fd1bff04eca15235e87bf697ac"
+        },
+        {
+          "frame": 1234,
+          "seconds": 20.6206,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_01234.png",
+          "sha256": "7b51d33e87ce3aa6d62d5378c639da5db9fee84e8ded931d80bbdb9f710c35ad"
+        },
+        {
+          "frame": 1258,
+          "seconds": 21.021,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/frame_01258.png",
+          "sha256": "bb9a12e33de5a250fe73d639ece23a953ca4bace93df1c7ccde5e28603f3d05a"
+        }
+      ],
+      "contact": {
+        "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_cold_video/boundaries_contact.png",
+        "sha256": "bad42257626662a41c4bb5d9b32b8a7e04eef231279b00e249d7f2491a5190b2"
+      }
+    },
+    "ae_select_video": {
+      "video": "/tmp/tecmo-v93-runs/ae_select_video/capture.mp4",
+      "video_sha256": "abde0a4a23fc3349f78576f6f99a1c0e1f43c842000d00c979a4da8cb4d77e65",
+      "receipt_sha256": "8304ecb77d273088dd77f0e1ca4d50470bad364dd09e7acd807a3f4313f5d7f1",
+      "inputs_unchanged": true,
+      "frame_count": 708,
+      "metadata": {
+        "width": 640,
+        "height": 480,
+        "avg_frame_rate": "60000/1001",
+        "duration": "11.811800",
+        "nb_frames": "708"
+      },
+      "timing": "Decoded MP4 best_effort_timestamp_time; endpoint from stream duration",
+      "strict_black_intervals": [
+        {
+          "first_frame": 110,
+          "last_frame": 553,
+          "frames": 444,
+          "start_seconds": 1.835167,
+          "end_exclusive_seconds": 9.242567,
+          "seconds": 7.4074
+        }
+      ],
+      "near_black_intervals": [
+        {
+          "first_frame": 108,
+          "last_frame": 554,
+          "frames": 447,
+          "start_seconds": 1.8018,
+          "end_exclusive_seconds": 9.25925,
+          "seconds": 7.45745
+        }
+      ],
+      "loader_template_intervals": [],
+      "best_loader_template_difference": 49.79459722222222,
+      "compared_all_decoded_rgb_hashes_with_existing_metrics": true,
+      "extracts": [
+        {
+          "frame": 0,
+          "seconds": 0.0,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_select_video/frame_00000.png",
+          "sha256": "fb0b9c6eb147fc60d52da4433f14f889ecff2eccc6ceace5ef13e37310c829f9"
+        },
+        {
+          "frame": 100,
+          "seconds": 1.668333,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_select_video/frame_00100.png",
+          "sha256": "51567ececc07d0f8b44eb102eef77b6353744c4ba2ff1dffd31d9bb3c8db8c9f"
+        },
+        {
+          "frame": 107,
+          "seconds": 1.785117,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_select_video/frame_00107.png",
+          "sha256": "3721a1d6fc190e72b6cd12b86a8c3bc1528491324e74468b3fdf1c8ab1a56fc6"
+        },
+        {
+          "frame": 108,
+          "seconds": 1.8018,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_select_video/frame_00108.png",
+          "sha256": "d7a1d255f8484670d54ee7456a3d297cffd96431d588f196f0c002f605e6aee4"
+        },
+        {
+          "frame": 109,
+          "seconds": 1.818483,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_select_video/frame_00109.png",
+          "sha256": "f574730ba42c7b583d0338332d7aca810e7d77c588d2494c6f91339cc1e0218d"
+        },
+        {
+          "frame": 110,
+          "seconds": 1.835167,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_select_video/frame_00110.png",
+          "sha256": "91145d800c8d1673c97079ce86975103cdc26975d422272d73a18d6d025b1686"
+        },
+        {
+          "frame": 553,
+          "seconds": 9.225883,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_select_video/frame_00553.png",
+          "sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "frame": 554,
+          "seconds": 9.242567,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_select_video/frame_00554.png",
+          "sha256": "37a4a2bbe8da02c1a58c7c32009ab986be31de4ad36532d95d9d2b40eee1f56d"
+        },
+        {
+          "frame": 555,
+          "seconds": 9.25925,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_select_video/frame_00555.png",
+          "sha256": "cccd80dd61a60207677de6e67c289a21290e3b14afcd315985f824327c29330d"
+        },
+        {
+          "frame": 560,
+          "seconds": 9.342667,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_select_video/frame_00560.png",
+          "sha256": "c1af8d3b67c5a494903b4e68fb1baf5dc8a756ef09a3b87affe7ee2544f2f753"
+        },
+        {
+          "frame": 600,
+          "seconds": 10.01,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_select_video/frame_00600.png",
+          "sha256": "1f450f780fc43daa8a8203c399172e21ece9cf2b96f9d6e72098b1de6a7a858a"
+        },
+        {
+          "frame": 707,
+          "seconds": 11.795117,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_select_video/frame_00707.png",
+          "sha256": "adf7d6bb4a71ed0707526336c56283f2c09d6bf369fdb88364b5dcce971e010f"
+        }
+      ],
+      "contact": {
+        "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_select_video/boundaries_contact.png",
+        "sha256": "542be73b73af92eb860dfaca6f4f2826596893ff5f0b493b6d8771a1870fcd53"
+      }
+    },
+    "ae_view_video": {
+      "video": "/tmp/tecmo-v93-runs/ae_view_video/capture.mp4",
+      "video_sha256": "02e2838afe59d1a3861eb30ad98dac68b109cc2cc7ae329e713c33018a8173a4",
+      "receipt_sha256": "3f883669023cdb98ef99f9e690f8bf01c1d46e13062a9e4a06c8fb48e6da5302",
+      "inputs_unchanged": true,
+      "frame_count": 944,
+      "metadata": {
+        "width": 640,
+        "height": 480,
+        "avg_frame_rate": "60000/1001",
+        "duration": "15.749067",
+        "nb_frames": "944"
+      },
+      "timing": "Decoded MP4 best_effort_timestamp_time; endpoint from stream duration",
+      "strict_black_intervals": [
+        {
+          "first_frame": 223,
+          "last_frame": 277,
+          "frames": 55,
+          "start_seconds": 3.720383,
+          "end_exclusive_seconds": 4.637967,
+          "seconds": 0.917584
+        },
+        {
+          "first_frame": 388,
+          "last_frame": 578,
+          "frames": 191,
+          "start_seconds": 6.473133,
+          "end_exclusive_seconds": 9.65965,
+          "seconds": 3.186517
+        }
+      ],
+      "near_black_intervals": [
+        {
+          "first_frame": 223,
+          "last_frame": 277,
+          "frames": 55,
+          "start_seconds": 3.720383,
+          "end_exclusive_seconds": 4.637967,
+          "seconds": 0.917584
+        },
+        {
+          "first_frame": 388,
+          "last_frame": 578,
+          "frames": 191,
+          "start_seconds": 6.473133,
+          "end_exclusive_seconds": 9.65965,
+          "seconds": 3.186517
+        }
+      ],
+      "loader_template_intervals": [],
+      "best_loader_template_difference": 49.37784722222222,
+      "compared_all_decoded_rgb_hashes_with_existing_metrics": true,
+      "extracts": [
+        {
+          "frame": 0,
+          "seconds": 0.0,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00000.png",
+          "sha256": "7e99c4f0697c5db7e920305fefd248e0972e3d7cd42a5bf0b6a67717927c670a"
+        },
+        {
+          "frame": 180,
+          "seconds": 3.003,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00180.png",
+          "sha256": "c8662aca9b7cc03a849f9f5e59bb4f5dcda705c782c9297217b0df0c9f4d99e5"
+        },
+        {
+          "frame": 218,
+          "seconds": 3.636967,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00218.png",
+          "sha256": "4beb6d52e350a23662f1745ff90e941244dd5da32319d4e7d772340f4b3d2685"
+        },
+        {
+          "frame": 222,
+          "seconds": 3.7037,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00222.png",
+          "sha256": "d8bb0e809d6134f3db0de019282ef93bee0bd8ea02ab9798b476f1337424a07f"
+        },
+        {
+          "frame": 223,
+          "seconds": 3.720383,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00223.png",
+          "sha256": "0fd9108f8b8bc56d0be8ad3b85578ad736c6af3620a760530a3f9fe0353ddd7f"
+        },
+        {
+          "frame": 277,
+          "seconds": 4.621283,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00277.png",
+          "sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "frame": 278,
+          "seconds": 4.637967,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00278.png",
+          "sha256": "878454dbb36ceb0f4f722b094364543c24394d11d86523217f1fe661e1d579a3"
+        },
+        {
+          "frame": 279,
+          "seconds": 4.65465,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00279.png",
+          "sha256": "bd5ddb04a9b8c48573fe1e1df9b3bfea1f7b01f9da15bcc4ea30d96b4282267b"
+        },
+        {
+          "frame": 320,
+          "seconds": 5.338667,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00320.png",
+          "sha256": "9f2435bcac9fb951eb2a67741f7aa9b178763430998af2399fbc66782c2efc05"
+        },
+        {
+          "frame": 360,
+          "seconds": 6.006,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00360.png",
+          "sha256": "6a218aa6544b4d84475afb23193d0a795e64b4627433300d3401c9e8cfae3ea1"
+        },
+        {
+          "frame": 387,
+          "seconds": 6.45645,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00387.png",
+          "sha256": "97fdb08586ab48aff8974f37a6a11e3c9d09e790530fa71ea20154e8d898d5b1"
+        },
+        {
+          "frame": 388,
+          "seconds": 6.473133,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00388.png",
+          "sha256": "cea098805e4d87351ecee56c6712cf2fdff05f61f91b22b71dbf506730b40ee6"
+        },
+        {
+          "frame": 578,
+          "seconds": 9.642967,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00578.png",
+          "sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "frame": 579,
+          "seconds": 9.65965,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00579.png",
+          "sha256": "aa90c1c19fb882dbf398e0e64a7a386aa2188c9e0584e435f79d373cacdff915"
+        },
+        {
+          "frame": 580,
+          "seconds": 9.676333,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00580.png",
+          "sha256": "6871e4771f556805ef910e845fd50088a71369e043fc694bd835debc0d64d906"
+        },
+        {
+          "frame": 600,
+          "seconds": 10.01,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00600.png",
+          "sha256": "6b7adf78daa36b6c79c23985d6751672ba4369ca74490c9493e994376cd33d37"
+        },
+        {
+          "frame": 720,
+          "seconds": 12.012,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00720.png",
+          "sha256": "8337d5a82d0ce429e57808b59279e162a4544b3fb2a2384c3c4e3aa23a616e31"
+        },
+        {
+          "frame": 943,
+          "seconds": 15.732383,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/frame_00943.png",
+          "sha256": "727e4060a9526d66cd574059b3074b6ad30e1b6b7e72c88f0b5e20416706e791"
+        }
+      ],
+      "contact": {
+        "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_view_video/boundaries_contact.png",
+        "sha256": "818cc1af188f79a5315f01394db06c65bee83174502b18916c62cafefd85ce69"
+      }
+    },
+    "ae_match_video": {
+      "video": "/tmp/tecmo-v93-runs/ae_match_video/capture.mp4",
+      "video_sha256": "274769ec453f0dd8e9c648f157e5d6c988ae77b9ff776d139b4333ba347923fa",
+      "receipt_sha256": "43f0b22abdd1639a732152254f8e5c285e9abcbc3fc2f0d7695aaea16b5d56cc",
+      "inputs_unchanged": true,
+      "frame_count": 676,
+      "metadata": {
+        "width": 640,
+        "height": 480,
+        "avg_frame_rate": "60000/1001",
+        "duration": "11.277933",
+        "nb_frames": "676"
+      },
+      "timing": "Decoded MP4 best_effort_timestamp_time; endpoint from stream duration",
+      "strict_black_intervals": [
+        {
+          "first_frame": 114,
+          "last_frame": 493,
+          "frames": 380,
+          "start_seconds": 1.9019,
+          "end_exclusive_seconds": 8.241567,
+          "seconds": 6.339667
+        }
+      ],
+      "near_black_intervals": [
+        {
+          "first_frame": 114,
+          "last_frame": 493,
+          "frames": 380,
+          "start_seconds": 1.9019,
+          "end_exclusive_seconds": 8.241567,
+          "seconds": 6.339667
+        }
+      ],
+      "loader_template_intervals": [],
+      "best_loader_template_difference": 48.32965277777778,
+      "compared_all_decoded_rgb_hashes_with_existing_metrics": true,
+      "extracts": [
+        {
+          "frame": 0,
+          "seconds": 0.0,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00000.png",
+          "sha256": "5f05f773b559df65cfa0d570f9dc211ee39a37bca2e38a47c90f28fa0fa9d6f0"
+        },
+        {
+          "frame": 100,
+          "seconds": 1.668333,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00100.png",
+          "sha256": "dd4c9e63515fb0872ede65f30612bf837fe717977805a0d3b0fd13cdfaf6d6ab"
+        },
+        {
+          "frame": 112,
+          "seconds": 1.868533,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00112.png",
+          "sha256": "c3671dbcd99682efea3af2991aae3f3a3c7360ef75bb8df678beb1afb15de86d"
+        },
+        {
+          "frame": 113,
+          "seconds": 1.885217,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00113.png",
+          "sha256": "c49476742e751fb12dd4ff6a7fecd803d3e305b5cf2da1a5f10a438fcddc443e"
+        },
+        {
+          "frame": 114,
+          "seconds": 1.9019,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00114.png",
+          "sha256": "3d173adf67bd8753af6c1207504a32b3fd26c77a7ea50717d254b9a96bda8771"
+        },
+        {
+          "frame": 493,
+          "seconds": 8.224883,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00493.png",
+          "sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "frame": 494,
+          "seconds": 8.241567,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00494.png",
+          "sha256": "994a8bc35fb0d2ff3f39ee0da2749ada59f8aa62f61bb66093b0e83f4f2602b1"
+        },
+        {
+          "frame": 495,
+          "seconds": 8.25825,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00495.png",
+          "sha256": "641954a05b4f878013f9e176b48ebb4dfec4573579169614aea7cdf2301b34f0"
+        },
+        {
+          "frame": 500,
+          "seconds": 8.341667,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00500.png",
+          "sha256": "9a6baa8a7e34152cd14f508d6b0167e0b0b3936356d2d6d034f3c54b6344c9d6"
+        },
+        {
+          "frame": 530,
+          "seconds": 8.842167,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00530.png",
+          "sha256": "8b3c9a062a1ae9b8d8f6493c59f3a00ddcd25377b20f96daf0daf80fa7329235"
+        },
+        {
+          "frame": 560,
+          "seconds": 9.342667,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00560.png",
+          "sha256": "f6be88f6cb770dc303d5f1d54305b6556626541d0b839f48f0bdea70a2946d5c"
+        },
+        {
+          "frame": 580,
+          "seconds": 9.676333,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00580.png",
+          "sha256": "278a23f8bab6c80f95c36714bc4269eccc72e6142d16ee6e33901a5c3ff3bfc4"
+        },
+        {
+          "frame": 600,
+          "seconds": 10.01,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00600.png",
+          "sha256": "fcb812cee0a7ac09f09b142788a8824ec07d2b88910fb44d2b36dfb5b22971a5"
+        },
+        {
+          "frame": 610,
+          "seconds": 10.176833,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00610.png",
+          "sha256": "2fea683112d8c6fa94b6d0e9df0a6bf38d5a1f19a6ceaec001b28c6ffcdb23d6"
+        },
+        {
+          "frame": 620,
+          "seconds": 10.343667,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00620.png",
+          "sha256": "acb0a395512d954c526b903673ecc3005c835f70e43b940f756c673e670ec9cc"
+        },
+        {
+          "frame": 630,
+          "seconds": 10.5105,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00630.png",
+          "sha256": "f34f9024e9602c20f7e68d05a4390910687f80d6890136ca2415c0ff79cce1ea"
+        },
+        {
+          "frame": 640,
+          "seconds": 10.677333,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00640.png",
+          "sha256": "8ce492c8174f353d607dfa736e7708e952dcdcbcea9fe8f83b57ae1605450ed4"
+        },
+        {
+          "frame": 645,
+          "seconds": 10.76075,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00645.png",
+          "sha256": "62d744647562c8edd1e24ac145e5213805839878869a84e0c1250ba8904b6108"
+        },
+        {
+          "frame": 650,
+          "seconds": 10.844167,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00650.png",
+          "sha256": "2085983b2abbe79cb892a9da9fcc069c6666205e2dc342959842e52b5bb69be6"
+        },
+        {
+          "frame": 655,
+          "seconds": 10.927583,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00655.png",
+          "sha256": "d41677815c0884f31524a5153835152236c91e62a1c91f7e05f4b8c8bc5fe2af"
+        },
+        {
+          "frame": 660,
+          "seconds": 11.011,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00660.png",
+          "sha256": "dce824d03446d8114e72228c54600c72129ef6b3a68dfb8712aec2b09ce9fec8"
+        },
+        {
+          "frame": 665,
+          "seconds": 11.094417,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00665.png",
+          "sha256": "cb9f54dbf05a20eb34006740f1290b17dbfff8a889c7ada8e19b1ad1fd70dc8c"
+        },
+        {
+          "frame": 670,
+          "seconds": 11.177833,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00670.png",
+          "sha256": "643fc510b20cdad5fdeb8d0a360fff28bbc79283aed7e440e1223f87a9d69c8f"
+        },
+        {
+          "frame": 675,
+          "seconds": 11.26125,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/frame_00675.png",
+          "sha256": "ac159dc6aa6be4d0c63f34f89072325cc89f6b3e7517d45dfd50ff5b7244f538"
+        }
+      ],
+      "contact": {
+        "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_match_video/boundaries_contact.png",
+        "sha256": "86ac225ea33571f44c95e9050755b94be2e06328ef217cf2494cea9f7bc420a2"
+      }
+    },
+    "ae_bios": {
+      "video": "/tmp/tecmo-v93-runs/ae_bios/capture.mp4",
+      "video_sha256": "3816477edbe21283f20c19c3277d36bfe667da195ad12e9f38f015f65826922c",
+      "receipt_sha256": "c017d5767d06e17ec750324917754d820b4a39f139be7a2637a624e1c318fa61",
+      "inputs_unchanged": true,
+      "frame_count": 347,
+      "metadata": {
+        "width": 640,
+        "height": 480,
+        "avg_frame_rate": "20820/349",
+        "duration": "5.816667",
+        "nb_frames": "347"
+      },
+      "timing": "Decoded MP4 best_effort_timestamp_time; endpoint from stream duration",
+      "strict_black_intervals": [
+        {
+          "first_frame": 30,
+          "last_frame": 104,
+          "frames": 75,
+          "start_seconds": 0.516667,
+          "end_exclusive_seconds": 1.766667,
+          "seconds": 1.25
+        }
+      ],
+      "near_black_intervals": [
+        {
+          "first_frame": 30,
+          "last_frame": 104,
+          "frames": 75,
+          "start_seconds": 0.516667,
+          "end_exclusive_seconds": 1.766667,
+          "seconds": 1.25
+        }
+      ],
+      "loader_template_intervals": [],
+      "best_loader_template_difference": 49.921680555555554,
+      "compared_all_decoded_rgb_hashes_with_existing_metrics": true,
+      "extracts": [
+        {
+          "frame": 0,
+          "seconds": 0.0,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_bios/frame_00000.png",
+          "sha256": "8203d176535bae0a0dedafe86f5c56e922292bcb6adf148c066db8e2b276e226"
+        },
+        {
+          "frame": 29,
+          "seconds": 0.483333,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_bios/frame_00029.png",
+          "sha256": "4f6d080351793589df29d0e7683cdaa9afd13c05fa31287732a0e87a3d1e22c4"
+        },
+        {
+          "frame": 30,
+          "seconds": 0.516667,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_bios/frame_00030.png",
+          "sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "frame": 104,
+          "seconds": 1.75,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_bios/frame_00104.png",
+          "sha256": "441da7236f6ffdd8fb4cdfa2d9ce7b8d8df8cf2f7a8e82c530714d92266ce613"
+        },
+        {
+          "frame": 105,
+          "seconds": 1.766667,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_bios/frame_00105.png",
+          "sha256": "bf799fb3f408046dbb74ef3c89cc9a33c6e9b7639a74890e5e9627964998aebe"
+        },
+        {
+          "frame": 119,
+          "seconds": 2.0,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_bios/frame_00119.png",
+          "sha256": "11a015933f11aa57a78871bfcf9333b925a10af67da580c8fed5dacceab526e1"
+        },
+        {
+          "frame": 239,
+          "seconds": 4.0,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_bios/frame_00239.png",
+          "sha256": "d56163d3f4d69e8e58653545e82b46fded1b82482dcd85b7b40a6f81775ca05c"
+        },
+        {
+          "frame": 346,
+          "seconds": 5.8,
+          "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_bios/frame_00346.png",
+          "sha256": "aed28a8d75bdc89e1a0b7b5502dd784bb8f1fecf14a36226eff0187e70bab2c8"
+        }
+      ],
+      "contact": {
+        "path": "/workspace/scratch/925ea4057de6/reviews/visual_ae/ae_bios/boundaries_contact.png",
+        "sha256": "b2c7ed95a15c8558176ab528f1ee0ac615a781447511403b76bf81abfd8a2e2a"
+      }
+    }
+  },
+  "loader_template": {
+    "path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/analysis_video/ae_cold_video/frame_00718.png",
+    "sha256": "e56219ddb5418f3b40e34f7e4a9a20453b3be6c276ff4726d4b039e847197386",
+    "roi_xywh": [
+      160,
+      170,
+      320,
+      75
+    ],
+    "threshold_mean_absolute_rgb_difference": 2.0
+  },
+  "scope": "Existing normalized MP4s only. No emulator or build. Frame indices are zero-based."
+}

@@ -5,7 +5,12 @@
  * Zero means absent; all-ones falls back. Larger LBAs also use the full scan.
  * The additional VS/audio entries remove the former post-selection misses. */
 static const char fast_names[][12] = {
-    "PROGRAM.BIN", "CONSOLE.BIN", "MSG_OUT.DAT", "SG_DRV.DAT",
+#if TWC_CONSOLE_CD_COMPRESSION
+    "STREAMS.BIN",
+#else
+    "PROGRAM.BIN",
+#endif
+    "CONSOLE.BIN", "MSG_OUT.DAT", "SG_DRV.DAT",
     "SE_06.BIN", "SE_06.SEQ", "CEL_OUT.DAT", "TEXGM.DAT",
     "MOTION.DAT", "CUP_CEL.DAT", "POL_CUP.DAT", "CEL_VIEW.DAT",
     "MSG_VIEW.DAT", "FIELD6.DAT", "MSG_IN.DAT", "TEXSTDM1.DAT",

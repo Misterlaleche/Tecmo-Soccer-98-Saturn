@@ -11,6 +11,15 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+PREPARED_STREAM_FILES = ("build/STREAMS.BIN", "build/streams_generated.h", "build/streams.json")
+
+
+def artifact_identity(name, data):
+    return {"name": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def prepared_stream_identities(project):
+    return [artifact_identity(name, (project / name).read_bytes()) for name in PREPARED_STREAM_FILES]
 
 
 def record_packed_assets(project):
@@ -54,6 +63,49 @@ def record_packed_assets(project):
     temporary = path.with_suffix(".json.tmp")
     temporary.write_text(json.dumps(report,indent=2)+"\n")
     temporary.replace(path)
+
+
+def check_verified_boot_transport(project, verification):
+    """Tie both program identities to the file bytes extracted from this ISO."""
+    payload = json.loads((project / "payload_manifest.json").read_text())
+    transport = payload["boot_program_transport"]
+    files = {row["iso_path"]: row for row in verification["files"]}
+    for kind, name in (("logical", "PROGRAM.BIN"), ("stored", "BOOTPG.BIN")):
+        row = files.get("/" + name + ";1")
+        identity = (transport[kind + "_bytes"], transport[kind + "_sha256"])
+        if (transport[kind + "_name"] != name or not row or not row["matches_source"]
+                or identity != (row["bytes"], row["sha256"])):
+            raise ValueError("Verified ISO identity differs from boot transport: " + name)
+        if kind == "logical" and identity != (payload["copied_bytes"], payload["program_sha256"]):
+            raise ValueError("Verified ISO identity differs from prepared PROGRAM.BIN")
+
+
+def check_verified_stream_transport(project, verification):
+    """Bind the ISO bytes and freeze inputs to the installed stream metadata."""
+    payload = json.loads((project / "payload_manifest.json").read_bytes())
+    entry = payload["stream_transport"]
+    names = (*PREPARED_STREAM_FILES, "cd/STREAMS.BIN")
+    data = {name: (project / name).read_bytes() for name in names}
+    prepared = json.loads(data["build/streams.json"])
+    if not entry["final_program_spans_verified"] or any(entry[k] != v for k, v in prepared.items()):
+        raise ValueError("Installed stream receipt differs from mastering inputs")
+    expected = {
+        "build/STREAMS.BIN": entry["stored_sha256"],
+        "build/streams_generated.h": entry["header_sha256"],
+        "build/streams.json": entry["manifest_sha256"],
+        "cd/STREAMS.BIN": entry["stored_sha256"],
+    }
+    checked = []
+    for name in names:
+        row = artifact_identity(name, data[name])
+        if row["sha256"] != expected[name] or (name.endswith(".BIN") and row["bytes"] != entry["stored_bytes"]):
+            raise ValueError("Stream artifact differs from installed receipt: " + name)
+        checked.append(row)
+    rows = [r for r in verification["files"] if r["iso_path"] == "/STREAMS.BIN;1"]
+    if (len(rows) != 1 or not rows[0]["matches_source"]
+            or (rows[0]["bytes"], rows[0]["sha256"]) != (entry["stored_bytes"], entry["stored_sha256"])):
+        raise ValueError("Verified ISO identity differs from STREAMS.BIN")
+    return checked
 
 
 def parse_args(argv=None):
@@ -143,6 +195,13 @@ def main():
     sdk = Path(os.environ.get("JO_SDK_DIR", ROOT / "cd_environment/sdk/joengine-2026.7"))
     cc = sdk / "Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0"
     objcopy = sdk / "Compiler/LINUX/bin/sh-none-elf-objcopy"
+    report_path = HERE / "build_report.json"
+    verification_path = HERE / "disc_verification.json"
+    # No receipt from a previous invocation may authorize a new freeze.
+    report_path.unlink(missing_ok=True)
+    verification_path.unlink(missing_ok=True)
+    completed = False
+    stream_artifacts = []
     build = HERE / "build"
     build.mkdir(exist_ok=True)
     commands = []
@@ -195,7 +254,7 @@ def main():
         sources += ["console/console_gateway.c", "console/console_crt.c", "console/console_crt_hook.s",
                     "console/console_controls.c", "console/console_controls_tail.s", "console/console_runtime.c"]
     if args.console_cd_compression:
-        sources += ["console/lz_codec.c"]
+        sources += ["console/lz_codec.c", "console/transport.c", "console/motion_reuse.c"]
     if args.console_kit_cache:
         sources += ["console/kit_cache.c"]
     if args.console_audio_reuse:
@@ -204,6 +263,10 @@ def main():
         sources += ["console/demo_stop.s"]
     objects = []
     try:
+        if args.console_cd_compression:
+            run([sys.executable, HERE / "console/prepare_streams.py", "prepare", "--project", HERE,
+                 "--epr", args.epr])
+            compiled_streams = prepared_stream_identities(HERE)
         if args.console_mode:
             from console.build_overlay import build_overlay
             build_overlay(HERE, build, cc, objcopy, flags, run, saroo=args.saroo)
@@ -258,6 +321,11 @@ def main():
                  build / "transition.o", "-o", build / "transition.elf"])
             run([objcopy, "-O", "binary", build / "transition.elf", build / "transition.bin"])
         if args.kernel_only:
+            if args.console_cd_compression:
+                stream_artifacts = prepared_stream_identities(HERE)
+                if stream_artifacts != compiled_streams:
+                    raise ValueError("Prepared streams changed during kernel build")
+            completed = True
             return
         run([sys.executable, HERE / "prepare_payload.py", "--epr", args.epr,
              *(["--game-adapters"] if args.game_adapters else []),
@@ -276,6 +344,11 @@ def main():
              *(["--console-demo-loop"] if args.console_demo_loop else []),
              *(["--saroo"] if args.saroo else []),
              *(["--console-mode"] if args.console_mode else [])])
+        run([sys.executable, HERE / "console/boot_program.py", "--project", HERE,
+             "--codec", sdk / "Compiler/COMMON/jo_lz.py",
+             *(["--jolz"] if args.console_cd_compression else [])])
+        run([sys.executable, HERE / "console/prepare_streams.py",
+             "install" if args.console_cd_compression else "raw", "--project", HERE])
         mastering_env = os.environ.copy()
         # A previous packed build must not contaminate a raw comparison build.
         mastering_env.pop("TWC_PACKED_ASSETS", None)
@@ -288,11 +361,20 @@ def main():
             mastering_env["TWC_PACKED_ASSETS"] = str(packed_report)
         run([sys.executable, ROOT / "cd_environment/build_project.py", HERE,
              f"TWC_CONSOLE_MODE={int(args.console_mode)}"], env=mastering_env)
-        run([sys.executable, ROOT / "native_cd_r03/tools/verify_disc.py", HERE, "--output", HERE / "disc_verification.json"])
+        run([sys.executable, ROOT / "native_cd_r03/tools/verify_disc.py", HERE, "--output", verification_path])
+        verification = json.loads(verification_path.read_text())
+        if not verification["passed"] or not verification["checks"] or not all(verification["checks"].values()):
+            raise ValueError("Current disc verification is incomplete")
+        if args.console_cd_compression:
+            check_verified_boot_transport(HERE, verification)
+            stream_artifacts = check_verified_stream_transport(HERE, verification)
+            if stream_artifacts[:-1] != compiled_streams:
+                raise ValueError("Installed streams differ from compile-time inputs")
+        completed = True
     finally:
         log.close()
         text = (HERE / "build.log").read_text()
-        report = {"schema": 1, "kernel_only": args.kernel_only,
+        report = {"schema": 1, "completed": completed, "kernel_only": args.kernel_only,
                   "retail_handoff_enabled": args.retail_handoff, "config634_enabled": args.config634,
                   "game_adapters_enabled": args.game_adapters,
                   "native_input_enabled": args.native_input, "native_input_region_word": args.region_word,
@@ -315,23 +397,27 @@ def main():
                   "target": "SAROO" if args.saroo else "CD_MODE",
                   "commands": commands, "diagnostics": [line for line in text.splitlines() if "warning:" in line.lower() or "error:" in line.lower()],
                   "artifacts": []}
-        artifacts = ["build/kernel.elf", "build/kernel.bin", "build/transition.bin",
-                     "build/console_overlay.elf", "build/console_overlay.bin", "build/console_resident.bin",
-                     "build/console_aux.bin", "build/console_runtime.bin",
-                     "build/console_fs_init.bin", "build/console_fs_read.bin", "build/console_fs_protected.bin"]
-        if args.console_mode:
+        artifacts = ["build/kernel.elf", "build/kernel.bin", "build/transition.bin"]
+        if completed and args.console_mode:
+            artifacts += ["build/console_overlay.elf", "build/console_overlay.bin", "build/console_resident.bin",
+                          "build/console_aux.bin", "build/console_runtime.bin", "build/console_fs_init.bin",
+                          "build/console_fs_read.bin", "build/console_fs_protected.bin"]
             from console.prepare_console import EXTRA_EXPORTS
             artifacts += ["build/"+name+".bin" for name,_,_ in EXTRA_EXPORTS]
         if not args.kernel_only:
-            artifacts += ["game.elf", "game.raw", "game.ip.bin", "game.iso", "game.bin", "game.cue"]
+            artifacts += ["game.elf", "game.raw", "game.ip.bin", "game.iso", "game.bin", "game.cue",
+                          "payload_manifest.json", "disc_verification.json", "cd/PROGRAM.BIN"]
             if args.console_cd_compression:
-                artifacts.append("build/packed_assets.json")
-        for name in artifacts:
-            p = HERE / name
-            if p.exists():
-                data = p.read_bytes()
-                report["artifacts"].append({"name": name, "bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()})
-        (HERE / "build_report.json").write_text(json.dumps(report, indent=2) + "\n")
+                artifacts += ["build/packed_assets.json", "cd/BOOTPG.BIN"]
+        if completed:
+            report["artifacts"].extend(stream_artifacts)
+            for name in artifacts:
+                p = HERE / name
+                if p.exists():
+                    report["artifacts"].append(artifact_identity(name, p.read_bytes()))
+        pending = report_path.with_suffix(".json.tmp")
+        pending.write_text(json.dumps(report, indent=2) + "\n")
+        pending.replace(report_path)
     print(json.dumps({"project": str(HERE), "cue": str(HERE / "game.cue"), "retail_handoff": args.retail_handoff,
                       "config634": args.config634, "game_adapters": args.game_adapters,
                       "native_input": args.native_input,

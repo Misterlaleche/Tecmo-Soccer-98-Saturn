@@ -1,0 +1,59 @@
+{
+  "scope": "Exact native LWRAM MOTION bytes in each final captured state, independent of the loader checksum. The surrounding native-state and input lineage is checked separately.",
+  "original_motion_bytes": 547512,
+  "original_motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+  "rows": [
+    {
+      "run": "ae_match_ready",
+      "mca_sha256": "a52798cad4cf211f6a0ae4f1ef8020b417369a350048c822af29cc7e757915be",
+      "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+      "matches_original_bytes": true,
+      "motion_pointer": "0x002857f0",
+      "motion_header_field": "0x002857f0"
+    },
+    {
+      "run": "af_match_ready",
+      "mca_sha256": "7311df42398c5b60c956995786740289aa35d06e7731da7869dfae23ea210957",
+      "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+      "matches_original_bytes": true,
+      "motion_pointer": "0x002857f0",
+      "motion_header_field": "0x002857f0"
+    },
+    {
+      "run": "ae_extra_p2_confirm",
+      "mca_sha256": "b83bafb5b61c2f75a2f91021b4dfb0d6777b5b1c5aec662a1f2803ad380b534a",
+      "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+      "matches_original_bytes": true,
+      "motion_pointer": "0x002857f0",
+      "motion_header_field": "0x002857f0"
+    },
+    {
+      "run": "af_extra_p2_confirm",
+      "mca_sha256": "2729c525a9f55e7a5f1ec2dbcc58ef6820c857a6a8741aa356e7130e68580d8e",
+      "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+      "matches_original_bytes": true,
+      "motion_pointer": "0x002857f0",
+      "motion_header_field": "0x002857f0"
+    },
+    {
+      "run": "ae_extra_reentry_match",
+      "mca_sha256": "16829bdffe67fc32ba1b98bf489fa82a849de3af6475e3b61942ac0cf541955d",
+      "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+      "matches_original_bytes": true,
+      "motion_pointer": "0x002857f0",
+      "motion_header_field": "0x002857f0"
+    },
+    {
+      "run": "ae_extra_timeout_match",
+      "mca_sha256": "e3b304f67702ffc08eada1cada125c34d0fc7935a4d2f2c9226ef2b827734291",
+      "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+      "matches_original_bytes": true,
+      "motion_pointer": "0x002857f0",
+      "motion_header_field": "0x002857f0"
+    }
+  ],
+  "schema": 2,
+  "motion_pointer_address": "0x060764f8",
+  "motion_data_header_field_address": "0x00200008",
+  "analysis_correction": "An initial draft labelled the word at 0x06076504 as MOTION. It belongs to STDM1 stadium data. The MOTION pointer is the word at 0x060764f8; both it and the MOTION header field at 0x00200008 were reread from the unmodified MCA files. This is an analysis correction, not a game change."
+}

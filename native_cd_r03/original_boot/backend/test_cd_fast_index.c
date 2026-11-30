@@ -48,6 +48,7 @@ static void fixture(void)
     pvd[0]=1; memcpy(pvd+1,"CD001",5); pvd[6]=1;
     pvd[156]=34; pvd[181]=2; both(pvd+158,20); both(pvd+166,8192);
     add("OTHER.DAT",77,8); add("OTHER.DAT",78,12);
+    add("STREAMS.BIN",90,8192);
     for(i=0;i<23;++i) add(named[i],100+i,4096+i*4);
     for(i=0;i<19;++i) {
         sprintf(name,"TEXTM%u.DAT",i); add(name,200+i,55668);
@@ -87,6 +88,11 @@ int main(void)
     }
     check(twc_cd_find_root("MSG_VS.DAT",&file)==0 && file.lba==118,"VS message cached");
     check(twc_cd_find_root("CEL_VS.DAT",&file)==0 && file.lba==117,"VS cells cached");
+#if TWC_CONSOLE_CD_COMPRESSION
+    check(twc_cd_find_root("STREAMS.BIN",&file)==0 && file.lba==90, "stream container extent cached");
+#else
+    check(twc_cd_find_root("PROGRAM.BIN",&file)==0 && file.lba==100, "raw program extent cached");
+#endif
     check(io==before,"all hot lookups issue no metadata read after prewarm");
     check(twc_cd_find_root("TEXTM01.DAT",&file)==0 && file.lba==700,"leading zero cannot alias TEXTM1");
     check(twc_cd_find_root("BG_TM1.BIN",&file)==0 && file.lba==701,"short banner cannot alias BG_TM01");
@@ -108,6 +114,7 @@ int main(void)
     memcpy(directory+33,"SORA9.DAT",9);
     check(twc_cd_find_root("SORA9.DAT",&file)==0 && file.lba==77,"unknown numeric family member does not alias");
     check(twc_cd_find_root(0,&file)<0 && twc_cd_status.code==TWC_CD_BAD_NAME,"null name rejected");
+#if TWC_CONSOLE_CD_COMPRESSION
     fixture();
     for (i=0;i<used;++i) if (i+12<=used && !memcmp(directory+i,"TEXTM1.DAT;1",12)) directory[i+11]='2';
     check(twc_cd_find_root("TEXTM1.DAT",&file)==0 && file.lba==(TWC_CD_FILE_PACKED|201),"version2 cold lookup carries explicit encoding bit");
@@ -128,6 +135,7 @@ int main(void)
     check(twc_cd_find_root("TEXTM1.DAT",&file)==0 && file.lba==8190,"last representable raw extent exact");
     before=io;
     check(twc_cd_find_root("TEXTM1.DAT",&file)==0 && file.lba==8190 && io==before,"last raw extent never acquires packed flag");
+#endif
     printf("%u checks, %u failures (exact-name ISO cache)\n",checks,failures);
     return failures!=0;
 }

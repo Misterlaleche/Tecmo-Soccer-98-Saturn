@@ -25,6 +25,12 @@ static unsigned load_error;
 static unsigned loaded_bytes, current_stage;
 static int report_ready, diagnostic_visible;
 
+#ifdef TWC_BOOT_PROGRAM_JOLZ
+#define BOOT_PROGRAM_FILE "BOOTPG.BIN"
+#else
+#define BOOT_PROGRAM_FILE "PROGRAM.BIN"
+#endif
+
 #define BOOT_TOTAL_BYTES (TWC_KERNEL_BYTES + TWC_PROGRAM_BYTES + TWC_TRANSITION_BYTES)
 
 /* The bitmap is reserved once, before I/O. Direct CPU writes remain usable
@@ -111,8 +117,21 @@ static int load_exact(const char *name, unsigned char *destination,
 {
     jo_file file;
     int n;
+#ifdef TWC_BOOT_PROGRAM_JOLZ
+    static int previous_sectors;
+#endif
     boot_stage(stage, name);
-    if (!jo_fs_open(&file, name)) return 1;
+#ifdef TWC_BOOT_PROGRAM_JOLZ
+    /* The preceding kernel open exposes the current batch. Jo keeps its own
+       allocation size per handle, so restore the global even on open failure. */
+    if (stage == 0x30u) jo_fs_set_read_sector_count(16);
+#endif
+    n = jo_fs_open(&file, name);
+#ifdef TWC_BOOT_PROGRAM_JOLZ
+    if (stage == 0x30u) jo_fs_set_read_sector_count(previous_sectors);
+    else if (n) previous_sectors = (unsigned)file.read_buffer_size / 2048u;
+#endif
+    if (!n) return 1;
     if (file.size != (int)expected_bytes) {
         boot_stage(stage + 2u, name);
         jo_fs_close(&file);
@@ -278,7 +297,7 @@ static void run_probe(void)
         load_error = 0x45u;
         return;
     }
-    load_error = (unsigned)load_exact("PROGRAM.BIN", STAGE, TWC_PROGRAM_BYTES, TWC_PROGRAM_FNV, 0x30u);
+    load_error = (unsigned)load_exact(BOOT_PROGRAM_FILE, STAGE, TWC_PROGRAM_BYTES, TWC_PROGRAM_FNV, 0x30u);
     if (load_error != 0u) { load_error += 0x20u; return; }
     REPORT_WORD(0x7c) = 1u;
     load_error = (unsigned)load_exact("TRANSFER.BIN", TRANSITION, TWC_TRANSITION_BYTES, TWC_TRANSITION_FNV, 0x40u);

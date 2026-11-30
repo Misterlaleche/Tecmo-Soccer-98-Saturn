@@ -1,0 +1,86 @@
+[
+  {
+    "tag": "ad",
+    "stage": "select",
+    "frames": 158,
+    "bounds": [
+      157,
+      159
+    ],
+    "deltas": {
+      "read_calls": 1,
+      "commands": 240,
+      "sectors_read": 228,
+      "batches": 3,
+      "bytes_copied": 466312,
+      "fifo_bytes": 466944
+    },
+    "FNV": "0x0",
+    "start_frame": 1604,
+    "complete_frame": 1762,
+    "scope": "Asynchronous frame and CD counter intervals; source identities verified separately by compare_loading_runs.py"
+  },
+  {
+    "tag": "ad",
+    "stage": "match_ready",
+    "frames": 158,
+    "bounds": [
+      157,
+      159
+    ],
+    "deltas": {
+      "read_calls": 1,
+      "commands": 240,
+      "sectors_read": 228,
+      "batches": 3,
+      "bytes_copied": 466312,
+      "fifo_bytes": 466944
+    },
+    "FNV": "0xb3b80281",
+    "start_frame": 3244,
+    "complete_frame": 3402,
+    "scope": "Asynchronous frame and CD counter intervals; source identities verified separately by compare_loading_runs.py"
+  },
+  {
+    "tag": "ae",
+    "stage": "select",
+    "frames": 151,
+    "bounds": [
+      151,
+      152
+    ],
+    "deltas": {
+      "read_calls": 1,
+      "commands": 236,
+      "sectors_read": 228,
+      "batches": 2,
+      "bytes_copied": 466312,
+      "fifo_bytes": 466944
+    },
+    "FNV": "0x0",
+    "start_frame": 1596,
+    "complete_frame": 1747,
+    "scope": "Asynchronous frame and CD counter intervals; source identities verified separately by compare_loading_runs.py"
+  },
+  {
+    "tag": "ae",
+    "stage": "match_ready",
+    "frames": 100,
+    "bounds": [
+      100,
+      101
+    ],
+    "deltas": {
+      "read_calls": 2,
+      "commands": 131,
+      "sectors_read": 123,
+      "batches": 2,
+      "bytes_copied": 248728,
+      "fifo_bytes": 251904
+    },
+    "FNV": "0xb3b80281",
+    "start_frame": 3249,
+    "complete_frame": 3349,
+    "scope": "Asynchronous frame and CD counter intervals; source identities verified separately by compare_loading_runs.py"
+  }
+]

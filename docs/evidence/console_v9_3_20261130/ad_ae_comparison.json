@@ -1,0 +1,2176 @@
+{
+  "schema": 1,
+  "config": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/compare_ad_ae.json",
+  "config_sha256": "553d40d6ae9fbb904b556f592ba6f42256407989207558c13a423120d587b08c",
+  "analyzer_sha256": "c8eaeff769d3225561571245d8e74c3360da072faffe814287034238e2efeeea",
+  "state_parser_sha256": "568c6cae5902da6107e85ce07f1307a1be49126d31e0b1cd0a3ac52623589006",
+  "native_fps": "60000/1001",
+  "scope": "Software native-frame input-to-readiness and table intervals; not visual-black or hardware timings",
+  "limits": [
+    "Rows are asynchronous and fields may be sampled across a state transition; frame brackets are retained.",
+    "No manifest pass is inferred for an unsampled completed raw-read digest.",
+    "Table post-copy processing includes decompression where present; it is not a pure FNV benchmark.",
+    "A changed opponent or resource list prevents clean attribution of the whole transition.",
+    "P1/P2 confirmation waits remain pending audio-duration validation; this script does not alter them."
+  ],
+  "baseline": {
+    "build": {
+      "label": "AD tablas y JOLZ",
+      "directory": "/tmp/tecmo-v93-runs/build_ad_reuse",
+      "bin_sha256": "ee56a5eb4682e975888674be2a7ec6c0e4833520f02321080eda736bcc5762e3",
+      "iso_sha256": "d26847554550446412f6f63b8c6ed69c0b0e8112ed4d04b867f4850b6dec3283",
+      "manifest_sha256": "3c7fa447a754c6f79f2e3d1a07b48a42d7af619ed204e3ecf891b28a74a5a422",
+      "freeze_sha256": "01762c4007688082e687b6d96ef279bbeced404ea24a9ce9ef122855f32ed589",
+      "verified_freeze_entries": 191,
+      "program_sha256": "5b6cfbaa48c9d3b80ad4d2881d574c844bead2194cdc069259a1ded2b44d2af0",
+      "kernel_sha256": "5907613df031c30bf7a14fcbde2e7892c3dfe9f60ee940137be0f851bd40b338",
+      "runtime_sha256": "c1f9eb8e05f3e7398edfba87bc4d6545db3f793e464ad6f34bc02881aa62d1e2",
+      "runtime_span": [
+        3106376,
+        3108644
+      ],
+      "target_profile": "CD_MODE",
+      "tables": {
+        "ACCT": {
+          "raw_offset": 655360,
+          "raw_bytes": 229376,
+          "raw_sha256": "f8f1fcc104aafa10339db56696fd596fd46131b676c8b1aad97fd25b4638f46d",
+          "fnv": "38d4533c",
+          "stored_bytes": 13024,
+          "encoding": "TWZ1"
+        },
+        "CAPA": {
+          "raw_offset": 786432,
+          "raw_bytes": 32768,
+          "raw_sha256": "b8c9a63fff5dc109228cfd136640abb6386a40f724eff3c7755af2dba470eddc",
+          "fnv": "98a6882f",
+          "stored_bytes": 3400,
+          "encoding": "TWZ1"
+        }
+      }
+    },
+    "runs": {
+      "title": {
+        "directory": "/tmp/tecmo-v93-runs/ad_title",
+        "log_path": "/tmp/tecmo-v93-runs/ad_title_live.jsonl",
+        "log_sha256": "04fcb6abca2839cb9d540b5939ee3090e5557647dc9e8bda8ff357fca4219fe5",
+        "meta_sha256": "b2a2d31bab45016a954019188bb05825f87eac69265b13411c9335dac1e552a5",
+        "run_sha256": "f4ea8beb0ea2cc37cf3f4e6288b1a1e877c8d8f7bb1fb34380a8a81f1df71012",
+        "source_run": null,
+        "source_mca_sha256": null,
+        "final_mca": {
+          "path": "/tmp/tecmo-v93-runs/ad_title/emulator_state/mcs/game.28bd811f1e4e50815c1451b5cd37ffbb.mca",
+          "bytes": 1508209,
+          "sha256": "0a808d1eff12c0f48391139c13595a201fa61706857bfaf5389b67a40a990a07"
+        },
+        "exact_kernel_and_runtime_in_final_mca": true,
+        "final_mca_teams": [
+          0,
+          0
+        ],
+        "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+        "sound_enabled": true,
+        "native_frame_range": [
+          0,
+          937
+        ],
+        "observer_interval_host_seconds": 0.01,
+        "rows": 1186,
+        "input_schedule_sha256": null,
+        "input_schedule": null,
+        "tables": [
+          {
+            "table": "CAPA",
+            "table_call_number": 1,
+            "raw_offset": "0xc0000",
+            "logical_bytes": 32768,
+            "stored_bytes": 3400,
+            "encoding": "TWZ1",
+            "logical_sha256": "b8c9a63fff5dc109228cfd136640abb6386a40f724eff3c7755af2dba470eddc",
+            "verified_fnv": "98a6882f",
+            "call_to_adapter_hash_complete": {
+              "first_observed_frame": 11,
+              "last_observed_frame": 22,
+              "frames": 11,
+              "seconds": 0.18351666666666666,
+              "start_bracket": [
+                10,
+                11
+              ],
+              "end_bracket": [
+                21,
+                22
+              ],
+              "elapsed_frame_bounds": [
+                10,
+                12
+              ]
+            },
+            "call_to_all_bytes_copied": {
+              "first_observed_frame": 11,
+              "last_observed_frame": 19,
+              "frames": 8,
+              "seconds": 0.13346666666666668,
+              "start_bracket": [
+                10,
+                11
+              ],
+              "end_bracket": [
+                18,
+                19
+              ],
+              "elapsed_frame_bounds": [
+                7,
+                9
+              ]
+            },
+            "bytes_copied_to_adapter_hash_complete": {
+              "first_observed_frame": 19,
+              "last_observed_frame": 22,
+              "frames": 3,
+              "seconds": 0.05005,
+              "start_bracket": [
+                18,
+                19
+              ],
+              "end_bracket": [
+                21,
+                22
+              ],
+              "elapsed_frame_bounds": [
+                2,
+                4
+              ]
+            },
+            "physical_read_counter_delta": {
+              "commands": 6,
+              "sectors_read": 2,
+              "batches": 1,
+              "fifo_bytes": 4096,
+              "bytes_copied": 3400,
+              "display_off_paces": 0,
+              "read_calls": 1
+            },
+            "physical_counter_boundaries": {
+              "before_frame": 10,
+              "final_same_read_frame": 21,
+              "physical_read_number": 2
+            },
+            "to_next_native_file_request": {
+              "first_observed_frame": 11,
+              "last_observed_frame": 22,
+              "frames": 11,
+              "seconds": 0.18351666666666666,
+              "start_bracket": [
+                10,
+                11
+              ],
+              "end_bracket": [
+                21,
+                22
+              ],
+              "elapsed_frame_bounds": [
+                10,
+                12
+              ]
+            },
+            "scope": "Adapter complete includes transport, optional TWZ1 decode and full table FNV; original table importer runs after table_completed. Post-copy interval is not pure checksum when compressed."
+          }
+        ]
+      },
+      "menu": {
+        "directory": "/tmp/tecmo-v93-runs/ad_menu",
+        "log_path": "/tmp/tecmo-v93-runs/ad_menu_live.jsonl",
+        "log_sha256": "df1ddc5659acc0e2dc1ae332e4a3d8e37300807d74f027d674949dc5ffb8f0c3",
+        "meta_sha256": "ffb978ff691c2ef1f0bf3ecce2473fb0bce07a725c2f9e994baa87b9a3c0fabe",
+        "run_sha256": "77485a753d7999c5bfaa42101cc2aab619490364840dfcd05edf1e03363ad893",
+        "source_run": "/tmp/tecmo-v93-runs/ad_title",
+        "source_mca_sha256": "0a808d1eff12c0f48391139c13595a201fa61706857bfaf5389b67a40a990a07",
+        "final_mca": {
+          "path": "/tmp/tecmo-v93-runs/ad_menu/emulator_state/mcs/game.28bd811f1e4e50815c1451b5cd37ffbb.mca",
+          "bytes": 1509898,
+          "sha256": "36c0d496bcc9bb0a2d7e62396ad19399439d5a5f9ca158d8cd16379b7c0b0eac"
+        },
+        "exact_kernel_and_runtime_in_final_mca": true,
+        "final_mca_teams": [
+          0,
+          0
+        ],
+        "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+        "sound_enabled": true,
+        "native_frame_range": [
+          956,
+          1205
+        ],
+        "observer_interval_host_seconds": 0.01,
+        "rows": 304,
+        "input_schedule_sha256": "943c9e3ec6c20c277bcf0ee51112392e295fb398fb9bdbb23ce733816e667b18",
+        "input_schedule": "450 40 1\n850 40 0\n",
+        "tables": [],
+        "configured_resume_lineage_verified": true
+      },
+      "select": {
+        "directory": "/tmp/tecmo-v93-runs/ad_select",
+        "log_path": "/tmp/tecmo-v93-runs/ad_select_live.jsonl",
+        "log_sha256": "f04d24717d986abfe8cefb80f65c771691b4c8fb00ea9277b8e0debdb6b53fce",
+        "meta_sha256": "50de5a72a5140957dbdbb0baf87e54146dce52f3647fa01199c444453949c52d",
+        "run_sha256": "c245bc2b6d878632d4e8e2d5c0ca220acbb5bd6c4ca570f725eac8f60a78871b",
+        "source_run": "/tmp/tecmo-v93-runs/ad_menu",
+        "source_mca_sha256": "36c0d496bcc9bb0a2d7e62396ad19399439d5a5f9ca158d8cd16379b7c0b0eac",
+        "final_mca": {
+          "path": "/tmp/tecmo-v93-runs/ad_select/emulator_state/mcs/game.28bd811f1e4e50815c1451b5cd37ffbb.mca",
+          "bytes": 1599056,
+          "sha256": "108da1c693f6f6e8b423c31ff4e420ed6e395a2be1261e19dbe4247c08d4174d"
+        },
+        "exact_kernel_and_runtime_in_final_mca": true,
+        "final_mca_teams": [
+          0,
+          13
+        ],
+        "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+        "sound_enabled": true,
+        "native_frame_range": [
+          1216,
+          2018
+        ],
+        "observer_interval_host_seconds": 0.01,
+        "rows": 1040,
+        "input_schedule_sha256": "7c97b7807808bbef665a53053dd2433015dc2f52c08522f1be425a9947c7ce6f",
+        "input_schedule": "1500 89 1\n1850 89 0\n",
+        "tables": [],
+        "transition": {
+          "first_observed_frame": 1309,
+          "last_observed_frame": 1798,
+          "frames": 489,
+          "seconds": 8.15815,
+          "start_bracket": [
+            1308,
+            1309
+          ],
+          "end_bracket": [
+            1797,
+            1798
+          ],
+          "elapsed_frame_bounds": [
+            488,
+            490
+          ],
+          "ready_kind": "Original suspended input task",
+          "teams_at_input": [
+            0,
+            0
+          ],
+          "teams_at_ready": [
+            0,
+            13
+          ],
+          "countdown_at_input": 0,
+          "physical_counter_delta": {
+            "commands": 618,
+            "sectors_read": 558,
+            "batches": 15,
+            "fifo_bytes": 1142784,
+            "bytes_copied": 1131996,
+            "display_off_paces": 0,
+            "read_calls": 11
+          },
+          "completed_requests": 11,
+          "requests": [
+            {
+              "sequence": 9,
+              "name": "MSG_OUT.DAT",
+              "stored_bytes": 7960,
+              "logical_bytes": 12640,
+              "logical_sha256": "9843d1f34fb7ab696dd43d44b8b01fe2065ed97c90fe5e514c230a916400df4c",
+              "encoding": "TWZ1",
+              "first_frame": 1325,
+              "last_frame": 1335,
+              "complete_fnv_observed": "24cb274c",
+              "expected_fnv": "24cb274c",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 10,
+              "name": "SG_DRV.DAT",
+              "stored_bytes": 23920,
+              "logical_bytes": 23920,
+              "logical_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+              "encoding": "raw",
+              "first_frame": 1336,
+              "last_frame": 1353,
+              "complete_fnv_observed": "596d57f9",
+              "expected_fnv": "596d57f9",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 11,
+              "name": "SE_06.BIN",
+              "stored_bytes": 418364,
+              "logical_bytes": 418364,
+              "logical_sha256": "bf3cde9260c23f44447f22055944085ed06decff927c286a771dd839780c4342",
+              "encoding": "raw",
+              "first_frame": 1354,
+              "last_frame": 1482,
+              "complete_fnv_observed": null,
+              "expected_fnv": "78ab7ea1",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 12,
+              "name": "SE_06.SEQ",
+              "stored_bytes": 688,
+              "logical_bytes": 688,
+              "logical_sha256": "3611c2a0ced3ecec20a81b2c0987c06fb56e876647708345b2f7b8c8844e9efc",
+              "encoding": "raw",
+              "first_frame": 1483,
+              "last_frame": 1489,
+              "complete_fnv_observed": null,
+              "expected_fnv": "8ba61b5b",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 13,
+              "name": "CEL_OUT.DAT",
+              "stored_bytes": 41188,
+              "logical_bytes": 82140,
+              "logical_sha256": "f49044ebd6a3abf2aaccf3e41b0d389f0c2cb5105026a67a6f524730ec02392d",
+              "encoding": "TWZ1",
+              "first_frame": 1490,
+              "last_frame": 1515,
+              "complete_fnv_observed": "e7ccafda",
+              "expected_fnv": "e7ccafda",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 14,
+              "name": "TEXGM.DAT",
+              "stored_bytes": 109416,
+              "logical_bytes": 281216,
+              "logical_sha256": "bb14ed195067e5196e078c7a8395ddf9bcda0cdd8363e9df5524dcdc13cb5022",
+              "encoding": "TWZ1",
+              "first_frame": 1516,
+              "last_frame": 1570,
+              "complete_fnv_observed": "479236ad",
+              "expected_fnv": "479236ad",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 15,
+              "name": "TEXTM0.DAT",
+              "stored_bytes": 23056,
+              "logical_bytes": 55668,
+              "logical_sha256": "ce15cea47917c5574de0260255a07471b0a3b3965e90a959d2b4d6858cd120b4",
+              "encoding": "TWZ1",
+              "first_frame": 1570,
+              "last_frame": 1586,
+              "complete_fnv_observed": "90532c46",
+              "expected_fnv": "90532c46",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 16,
+              "name": "TEXTM17.DAT",
+              "stored_bytes": 24128,
+              "logical_bytes": 55668,
+              "logical_sha256": "76927505ed6baabab5cd19f78371966b67fcefcd9fed708c52c3c42a59d33230",
+              "encoding": "TWZ1",
+              "first_frame": 1587,
+              "last_frame": 1603,
+              "complete_fnv_observed": "267bd4c0",
+              "expected_fnv": "267bd4c0",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 17,
+              "name": "MOTION.DAT",
+              "stored_bytes": 466312,
+              "logical_bytes": 547512,
+              "logical_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+              "encoding": "TWZ1",
+              "first_frame": 1604,
+              "last_frame": 1761,
+              "complete_fnv_observed": null,
+              "expected_fnv": "b3b80281",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 18,
+              "name": "CUP_CEL.DAT",
+              "stored_bytes": 13376,
+              "logical_bytes": 25392,
+              "logical_sha256": "266b28ccdd83267beaea5e647841b98a36489f56624cc0c45ac25fa766d6c88d",
+              "encoding": "TWZ1",
+              "first_frame": 1762,
+              "last_frame": 1773,
+              "complete_fnv_observed": null,
+              "expected_fnv": "9e6b08b2",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 19,
+              "name": "POL_CUP.DAT",
+              "stored_bytes": 3588,
+              "logical_bytes": 5912,
+              "logical_sha256": "6b3915888efd01e7318a7398db51904954b97972a6c9c01b89715db7453f504b",
+              "encoding": "TWZ1",
+              "first_frame": 1774,
+              "last_frame": 1798,
+              "complete_fnv_observed": "590b8928",
+              "expected_fnv": "590b8928",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            }
+          ]
+        },
+        "configured_resume_lineage_verified": true
+      },
+      "view": {
+        "directory": "/tmp/tecmo-v93-runs/ad_view_ready",
+        "log_path": "/tmp/tecmo-v93-runs/ad_view_ready_live.jsonl",
+        "log_sha256": "dd037581d0a4a7065850b6dae24ee3b68cebba9942bebcea42a0aafb406fb458",
+        "meta_sha256": "1d78dd115400d108f3fe2d82d1742b38989c44bc440444e35286498eb52f7767",
+        "run_sha256": "63e2d29760bc16065faff66922665b933813f194f78ccb9cb07dffd69e6ff8f0",
+        "source_run": "/tmp/tecmo-v93-runs/ad_select",
+        "source_mca_sha256": "108da1c693f6f6e8b423c31ff4e420ed6e395a2be1261e19dbe4247c08d4174d",
+        "final_mca": {
+          "path": "/tmp/tecmo-v93-runs/ad_view_ready/emulator_state/mcs/game.28bd811f1e4e50815c1451b5cd37ffbb.mca",
+          "bytes": 1608129,
+          "sha256": "b3deba4d4dc5ed493af6446f34ccd5c1fc65d5a4ee8838745a346930cec47231"
+        },
+        "exact_kernel_and_runtime_in_final_mca": true,
+        "final_mca_teams": [
+          0,
+          13
+        ],
+        "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+        "sound_enabled": true,
+        "native_frame_range": [
+          2041,
+          2823
+        ],
+        "observer_interval_host_seconds": 0.01,
+        "rows": 1011,
+        "input_schedule_sha256": "7c97b7807808bbef665a53053dd2433015dc2f52c08522f1be425a9947c7ce6f",
+        "input_schedule": "1500 89 1\n1850 89 0\n",
+        "tables": [],
+        "transition": {
+          "first_observed_frame": 2122,
+          "last_observed_frame": 2629,
+          "frames": 507,
+          "seconds": 8.45845,
+          "start_bracket": [
+            2122,
+            2122
+          ],
+          "end_bracket": [
+            2628,
+            2629
+          ],
+          "elapsed_frame_bounds": [
+            506,
+            507
+          ],
+          "ready_kind": "Original suspended input task",
+          "teams_at_input": [
+            0,
+            13
+          ],
+          "teams_at_ready": [
+            0,
+            13
+          ],
+          "countdown_at_input": 15,
+          "physical_counter_delta": {
+            "commands": 182,
+            "sectors_read": 126,
+            "batches": 14,
+            "fifo_bytes": 258048,
+            "bytes_copied": 243060,
+            "display_off_paces": 0,
+            "read_calls": 14
+          },
+          "completed_requests": 15,
+          "requests": [
+            {
+              "sequence": 20,
+              "name": "MSG_VS.DAT",
+              "stored_bytes": 7000,
+              "logical_bytes": 24576,
+              "logical_sha256": "9bb423ef9dfe093e129bee0685716f4d3ccb68a4e6407b93c0b7a9174d536229",
+              "encoding": "TWZ1",
+              "first_frame": 2260,
+              "last_frame": 2270,
+              "complete_fnv_observed": null,
+              "expected_fnv": "90e7968f",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 21,
+              "name": "BG_TM00.BIN",
+              "stored_bytes": 5628,
+              "logical_bytes": 9364,
+              "logical_sha256": "c96aea72aff304cb94b690b339667feacc8730c5ccbf50a0637f063653d21366",
+              "encoding": "TWZ1",
+              "first_frame": 2270,
+              "last_frame": 2279,
+              "complete_fnv_observed": null,
+              "expected_fnv": "12604b00",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 22,
+              "name": "BG_TM17.BIN",
+              "stored_bytes": 6140,
+              "logical_bytes": 9492,
+              "logical_sha256": "934ca40f5f4a1d87e65df5cff0deae1a52ea4e52b5b8a23b8b21ca7347cccf30",
+              "encoding": "TWZ1",
+              "first_frame": 2280,
+              "last_frame": 2288,
+              "complete_fnv_observed": "10124b2d",
+              "expected_fnv": "10124b2d",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 23,
+              "name": "CEL_VS.DAT",
+              "stored_bytes": 41152,
+              "logical_bytes": 71324,
+              "logical_sha256": "1d0e4c364683afe5d8cb757d4eb6c28ed524d196fdf406639f7357225b6a5787",
+              "encoding": "TWZ1",
+              "first_frame": 2289,
+              "last_frame": 2424,
+              "complete_fnv_observed": "4168cce0",
+              "expected_fnv": "4168cce0",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 24,
+              "name": "MSG_IN.DAT",
+              "stored_bytes": 10336,
+              "logical_bytes": 29312,
+              "logical_sha256": "3c72fc516b23fd00669d85a3c564e7da65edf64a8f05963bb0f9064f071aa768",
+              "encoding": "TWZ1",
+              "first_frame": 2424,
+              "last_frame": 2436,
+              "complete_fnv_observed": "5ebae264",
+              "expected_fnv": "5ebae264",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 25,
+              "name": "FIELD6.DAT",
+              "stored_bytes": 56208,
+              "logical_bytes": 189892,
+              "logical_sha256": "e13fc3f70d0b73e4a32753cf965034a035dee5dae3be478431c2953f29395527",
+              "encoding": "TWZ1",
+              "first_frame": 2436,
+              "last_frame": 2471,
+              "complete_fnv_observed": "cc51c9ef",
+              "expected_fnv": "cc51c9ef",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 26,
+              "name": "SORA0.DAT",
+              "stored_bytes": 11696,
+              "logical_bytes": 27108,
+              "logical_sha256": "8c62dc21b75b8ed2958d50b96576ea1279f717db9fee3a36222d4c678d933c24",
+              "encoding": "TWZ1",
+              "first_frame": 2471,
+              "last_frame": 2483,
+              "complete_fnv_observed": null,
+              "expected_fnv": "e8788903",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 27,
+              "name": "TEXGK0.DAT",
+              "stored_bytes": 18116,
+              "logical_bytes": 30044,
+              "logical_sha256": "e4fc11c126627f05283044a131e039e9f8be93d88fa2d3e9a91ecaa0fdaf31e3",
+              "encoding": "TWZ1",
+              "first_frame": 2484,
+              "last_frame": 2497,
+              "complete_fnv_observed": "ca95d08e",
+              "expected_fnv": "ca95d08e",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 28,
+              "name": "TEXSTDM1.DAT",
+              "stored_bytes": 29404,
+              "logical_bytes": 52000,
+              "logical_sha256": "b1281c7e6d3fb17a89b7f8b6205051895a719ca1b49061c6b27d751775bf543c",
+              "encoding": "TWZ1",
+              "first_frame": 2497,
+              "last_frame": 2514,
+              "complete_fnv_observed": null,
+              "expected_fnv": "c50b494f",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 29,
+              "name": "STDM1.DAT",
+              "stored_bytes": 1456,
+              "logical_bytes": 3328,
+              "logical_sha256": "9771eb1d8e84e0c12433ee094dd46aa772aace5aac127dbc495852c47555b475",
+              "encoding": "TWZ1",
+              "first_frame": 2514,
+              "last_frame": 2522,
+              "complete_fnv_observed": null,
+              "expected_fnv": "3f82e04f",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 30,
+              "name": "CEL_VIEW.DAT",
+              "stored_bytes": 26936,
+              "logical_bytes": 56924,
+              "logical_sha256": "67584a9c5bf769d51760139d9e971e2b6bc5632cd5464ec9f65e0a3c80edbb3e",
+              "encoding": "TWZ1",
+              "first_frame": 2522,
+              "last_frame": 2539,
+              "complete_fnv_observed": null,
+              "expected_fnv": "aa4261dc",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 31,
+              "name": "MSG_VIEW.DAT",
+              "stored_bytes": 4380,
+              "logical_bytes": 8576,
+              "logical_sha256": "190168714688bc2229c5d563698a2d47dccf871e29c639a95950ffafa030fbc9",
+              "encoding": "TWZ1",
+              "first_frame": 2540,
+              "last_frame": 2549,
+              "complete_fnv_observed": "7ef689b1",
+              "expected_fnv": "7ef689b1",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 32,
+              "name": "SG_DRV.DAT",
+              "stored_bytes": 23920,
+              "logical_bytes": 23920,
+              "logical_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+              "encoding": "raw",
+              "first_frame": 2550,
+              "last_frame": 2568,
+              "complete_fnv_observed": "596d57f9",
+              "expected_fnv": "596d57f9",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 33,
+              "name": "SE_06.BIN",
+              "stored_bytes": 418364,
+              "logical_bytes": 418364,
+              "logical_sha256": "bf3cde9260c23f44447f22055944085ed06decff927c286a771dd839780c4342",
+              "encoding": "raw",
+              "first_frame": 2569,
+              "last_frame": 2605,
+              "complete_fnv_observed": null,
+              "expected_fnv": "78ab7ea1",
+              "completion_digest_matches": null,
+              "lba_zero_observed": true
+            },
+            {
+              "sequence": 34,
+              "name": "SE_06.SEQ",
+              "stored_bytes": 688,
+              "logical_bytes": 688,
+              "logical_sha256": "3611c2a0ced3ecec20a81b2c0987c06fb56e876647708345b2f7b8c8844e9efc",
+              "encoding": "raw",
+              "first_frame": 2606,
+              "last_frame": 2629,
+              "complete_fnv_observed": "8ba61b5b",
+              "expected_fnv": "8ba61b5b",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            }
+          ]
+        },
+        "configured_resume_lineage_verified": true
+      },
+      "match": {
+        "directory": "/tmp/tecmo-v93-runs/ad_match_ready",
+        "log_path": "/tmp/tecmo-v93-runs/ad_match_ready_live.jsonl",
+        "log_sha256": "002e318a5173259a5639e2ec1961c9d7054249c2577ebc245d55e11c9be4ae2e",
+        "meta_sha256": "767991165947f7b07596837f76db8df914da6a6e666eb9a64ef1411c05314a06",
+        "run_sha256": "f5b3dde4c9fc58e33a87478aef4709fbe20f83ef73a7f735e0b80df12e42afdd",
+        "source_run": "/tmp/tecmo-v93-runs/ad_view_ready",
+        "source_mca_sha256": "b3deba4d4dc5ed493af6446f34ccd5c1fc65d5a4ee8838745a346930cec47231",
+        "final_mca": {
+          "path": "/tmp/tecmo-v93-runs/ad_match_ready/emulator_state/mcs/game.28bd811f1e4e50815c1451b5cd37ffbb.mca",
+          "bytes": 1725147,
+          "sha256": "318db5891b245406634c6c8f3f9a692787ed6b75bc3f65794d613a03c93d8dfd"
+        },
+        "exact_kernel_and_runtime_in_final_mca": true,
+        "final_mca_teams": [
+          0,
+          13
+        ],
+        "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+        "sound_enabled": true,
+        "native_frame_range": [
+          2835,
+          3637
+        ],
+        "observer_interval_host_seconds": 0.01,
+        "rows": 1031,
+        "input_schedule_sha256": "7c97b7807808bbef665a53053dd2433015dc2f52c08522f1be425a9947c7ce6f",
+        "input_schedule": "1500 89 1\n1850 89 0\n",
+        "tables": [
+          {
+            "table": "ACCT",
+            "table_call_number": 2,
+            "raw_offset": "0xa0000",
+            "logical_bytes": 229376,
+            "stored_bytes": 13024,
+            "encoding": "TWZ1",
+            "logical_sha256": "f8f1fcc104aafa10339db56696fd596fd46131b676c8b1aad97fd25b4638f46d",
+            "verified_fnv": "38d4533c",
+            "call_to_adapter_hash_complete": {
+              "first_observed_frame": 3218,
+              "last_observed_frame": 3244,
+              "frames": 26,
+              "seconds": 0.4337666666666667,
+              "start_bracket": [
+                3217,
+                3218
+              ],
+              "end_bracket": [
+                3243,
+                3244
+              ],
+              "elapsed_frame_bounds": [
+                25,
+                27
+              ]
+            },
+            "call_to_all_bytes_copied": {
+              "first_observed_frame": 3218,
+              "last_observed_frame": 3228,
+              "frames": 10,
+              "seconds": 0.16683333333333333,
+              "start_bracket": [
+                3217,
+                3218
+              ],
+              "end_bracket": [
+                3227,
+                3228
+              ],
+              "elapsed_frame_bounds": [
+                9,
+                11
+              ]
+            },
+            "bytes_copied_to_adapter_hash_complete": {
+              "first_observed_frame": 3228,
+              "last_observed_frame": 3244,
+              "frames": 16,
+              "seconds": 0.26693333333333336,
+              "start_bracket": [
+                3227,
+                3228
+              ],
+              "end_bracket": [
+                3243,
+                3244
+              ],
+              "elapsed_frame_bounds": [
+                15,
+                17
+              ]
+            },
+            "physical_read_counter_delta": {
+              "commands": 11,
+              "sectors_read": 7,
+              "batches": 1,
+              "fifo_bytes": 14336,
+              "bytes_copied": 13024,
+              "display_off_paces": 0,
+              "read_calls": 1
+            },
+            "physical_counter_boundaries": {
+              "before_frame": 3217,
+              "final_same_read_frame": 3243,
+              "physical_read_number": 42
+            },
+            "to_next_native_file_request": {
+              "first_observed_frame": 3218,
+              "last_observed_frame": 3244,
+              "frames": 26,
+              "seconds": 0.4337666666666667,
+              "start_bracket": [
+                3217,
+                3218
+              ],
+              "end_bracket": [
+                3243,
+                3244
+              ],
+              "elapsed_frame_bounds": [
+                25,
+                27
+              ]
+            },
+            "scope": "Adapter complete includes transport, optional TWZ1 decode and full table FNV; original table importer runs after table_completed. Post-copy interval is not pure checksum when compressed."
+          }
+        ],
+        "transition": {
+          "first_observed_frame": 2928,
+          "last_observed_frame": 3402,
+          "frames": 474,
+          "seconds": 7.9079,
+          "start_bracket": [
+            2927,
+            2928
+          ],
+          "end_bracket": [
+            3401,
+            3402
+          ],
+          "elapsed_frame_bounds": [
+            473,
+            475
+          ],
+          "ready_kind": "Match controller active, not kickoff/fully lit",
+          "teams_at_input": [
+            0,
+            13
+          ],
+          "teams_at_ready": [
+            0,
+            13
+          ],
+          "countdown_at_input": 6,
+          "physical_counter_delta": {
+            "commands": 574,
+            "sectors_read": 510,
+            "batches": 16,
+            "fifo_bytes": 1044480,
+            "bytes_copied": 1030332,
+            "display_off_paces": 0,
+            "read_calls": 9
+          },
+          "completed_requests": 8,
+          "requests": [
+            {
+              "sequence": 35,
+              "name": "MSG_IN.DAT",
+              "stored_bytes": 10336,
+              "logical_bytes": 29312,
+              "logical_sha256": "3c72fc516b23fd00669d85a3c564e7da65edf64a8f05963bb0f9064f071aa768",
+              "encoding": "TWZ1",
+              "first_frame": 2978,
+              "last_frame": 2990,
+              "complete_fnv_observed": "5ebae264",
+              "expected_fnv": "5ebae264",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 36,
+              "name": "SG_DRV.DAT",
+              "stored_bytes": 23920,
+              "logical_bytes": 23920,
+              "logical_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+              "encoding": "raw",
+              "first_frame": 2990,
+              "last_frame": 3008,
+              "complete_fnv_observed": "596d57f9",
+              "expected_fnv": "596d57f9",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 37,
+              "name": "SE_00.BIN",
+              "stored_bytes": 465000,
+              "logical_bytes": 465000,
+              "logical_sha256": "d45a3dad019d5e7af5e7c6df7f51e4bb78beb60f91a6b7c4a3277109ead14038",
+              "encoding": "raw",
+              "first_frame": 3008,
+              "last_frame": 3148,
+              "complete_fnv_observed": null,
+              "expected_fnv": "ab6d0b37",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 38,
+              "name": "SE_00.SEQ",
+              "stored_bytes": 2580,
+              "logical_bytes": 2580,
+              "logical_sha256": "df17c5fd92d44d5d4aa87049ac2fb859d66e2c96ebff937e9684823349270e9a",
+              "encoding": "raw",
+              "first_frame": 3149,
+              "last_frame": 3162,
+              "complete_fnv_observed": null,
+              "expected_fnv": "5c296d74",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 39,
+              "name": "BG_TM00.BIN",
+              "stored_bytes": 5628,
+              "logical_bytes": 9364,
+              "logical_sha256": "c96aea72aff304cb94b690b339667feacc8730c5ccbf50a0637f063653d21366",
+              "encoding": "TWZ1",
+              "first_frame": 3163,
+              "last_frame": 3172,
+              "complete_fnv_observed": null,
+              "expected_fnv": "12604b00",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 40,
+              "name": "BG_TM17.BIN",
+              "stored_bytes": 6140,
+              "logical_bytes": 9492,
+              "logical_sha256": "934ca40f5f4a1d87e65df5cff0deae1a52ea4e52b5b8a23b8b21ca7347cccf30",
+              "encoding": "TWZ1",
+              "first_frame": 3173,
+              "last_frame": 3181,
+              "complete_fnv_observed": "10124b2d",
+              "expected_fnv": "10124b2d",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 41,
+              "name": "CEL_IN.DAT",
+              "stored_bytes": 37392,
+              "logical_bytes": 76796,
+              "logical_sha256": "f30a019251564f4b9f803cc0d8272b76dca5038b904796611ab4836bfd80c73b",
+              "encoding": "TWZ1",
+              "first_frame": 3182,
+              "last_frame": 3243,
+              "complete_fnv_observed": "8bcddca6",
+              "expected_fnv": "8bcddca6",
+              "completion_digest_matches": true,
+              "lba_zero_observed": true
+            },
+            {
+              "sequence": 42,
+              "name": "MOTION.DAT",
+              "stored_bytes": 466312,
+              "logical_bytes": 547512,
+              "logical_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+              "encoding": "TWZ1",
+              "first_frame": 3244,
+              "last_frame": 3402,
+              "complete_fnv_observed": "b3b80281",
+              "expected_fnv": "b3b80281",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            }
+          ]
+        },
+        "configured_resume_lineage_verified": true
+      }
+    }
+  },
+  "candidate": {
+    "build": {
+      "label": "AE MOTION parcial y lote128",
+      "directory": "/tmp/tecmo-v93-runs/build_ae_reuse",
+      "bin_sha256": "cad7f87c6b5b7abaa1ac6e604b328d482ed09e2851d5768b66a44a6a0e65f247",
+      "iso_sha256": "2577769ec1ad86ffdfdc4de6b5dda21f2fc1b09adcdf3adec7010dbbd9455fb7",
+      "manifest_sha256": "29199476547a8cf8368f67e8277461f0fa915bbccec55ba58c041f3a89197b60",
+      "freeze_sha256": "d52fe21acec3ab8680ee5d28477d3ebd55faa7ca55c9c341ea3524abf11e01d1",
+      "verified_freeze_entries": 194,
+      "program_sha256": "1e13ff116d53e72db7a0c381179d19f5ea2d637a2f2f94940588df5c256a775c",
+      "kernel_sha256": "771dad0d62eed411a56df4d6126bad0a6ddfffba47f360bdb9341c5a57de67d1",
+      "runtime_sha256": "8dfc0df1b8b35a91362cd4ce539453b40e5cf4533cfe859dab510740ff80ec83",
+      "runtime_span": [
+        3106376,
+        3108836
+      ],
+      "target_profile": "CD_MODE",
+      "tables": {
+        "ACCT": {
+          "raw_offset": 655360,
+          "raw_bytes": 229376,
+          "raw_sha256": "f8f1fcc104aafa10339db56696fd596fd46131b676c8b1aad97fd25b4638f46d",
+          "fnv": "38d4533c",
+          "stored_bytes": 13024,
+          "encoding": "TWZ1"
+        },
+        "CAPA": {
+          "raw_offset": 786432,
+          "raw_bytes": 32768,
+          "raw_sha256": "b8c9a63fff5dc109228cfd136640abb6386a40f724eff3c7755af2dba470eddc",
+          "fnv": "98a6882f",
+          "stored_bytes": 3400,
+          "encoding": "TWZ1"
+        }
+      }
+    },
+    "runs": {
+      "title": {
+        "directory": "/tmp/tecmo-v93-runs/ae_title",
+        "log_path": "/tmp/tecmo-v93-runs/ae_title_live.jsonl",
+        "log_sha256": "f43355beb58f1d91735e8c47ee8407d52fea606061d416f596c55d071601f079",
+        "meta_sha256": "2f785ff98b046436158391384536bec4fd2749006bc095e091e1d61e70d79405",
+        "run_sha256": "e6a9a59fcdf98b1968866d7091be4c93225c111e54add19f3a58510a0ff85e4c",
+        "source_run": null,
+        "source_mca_sha256": null,
+        "final_mca": {
+          "path": "/tmp/tecmo-v93-runs/ae_title/emulator_state/mcs/game.146d6e1b1b2740097909183fdaa68f12.mca",
+          "bytes": 1559098,
+          "sha256": "2708eef55730d1d1b94cc750af98cccd5df6c6401710f7c132fd628e81876822"
+        },
+        "exact_kernel_and_runtime_in_final_mca": true,
+        "final_mca_teams": [
+          0,
+          0
+        ],
+        "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+        "sound_enabled": true,
+        "native_frame_range": [
+          0,
+          935
+        ],
+        "observer_interval_host_seconds": 0.01,
+        "rows": 1193,
+        "input_schedule_sha256": null,
+        "input_schedule": null,
+        "tables": [
+          {
+            "table": "CAPA",
+            "table_call_number": 1,
+            "raw_offset": "0xc0000",
+            "logical_bytes": 32768,
+            "stored_bytes": 3400,
+            "encoding": "TWZ1",
+            "logical_sha256": "b8c9a63fff5dc109228cfd136640abb6386a40f724eff3c7755af2dba470eddc",
+            "verified_fnv": "98a6882f",
+            "call_to_adapter_hash_complete": {
+              "first_observed_frame": 11,
+              "last_observed_frame": 21,
+              "frames": 10,
+              "seconds": 0.16683333333333333,
+              "start_bracket": [
+                10,
+                11
+              ],
+              "end_bracket": [
+                21,
+                21
+              ],
+              "elapsed_frame_bounds": [
+                10,
+                11
+              ]
+            },
+            "call_to_all_bytes_copied": {
+              "first_observed_frame": 11,
+              "last_observed_frame": 19,
+              "frames": 8,
+              "seconds": 0.13346666666666668,
+              "start_bracket": [
+                10,
+                11
+              ],
+              "end_bracket": [
+                19,
+                19
+              ],
+              "elapsed_frame_bounds": [
+                8,
+                9
+              ]
+            },
+            "bytes_copied_to_adapter_hash_complete": {
+              "first_observed_frame": 19,
+              "last_observed_frame": 21,
+              "frames": 2,
+              "seconds": 0.03336666666666667,
+              "start_bracket": [
+                19,
+                19
+              ],
+              "end_bracket": [
+                21,
+                21
+              ],
+              "elapsed_frame_bounds": [
+                2,
+                2
+              ]
+            },
+            "physical_read_counter_delta": {
+              "commands": 6,
+              "sectors_read": 2,
+              "batches": 1,
+              "fifo_bytes": 4096,
+              "bytes_copied": 3400,
+              "display_off_paces": 0,
+              "read_calls": 1
+            },
+            "physical_counter_boundaries": {
+              "before_frame": 10,
+              "final_same_read_frame": 21,
+              "physical_read_number": 2
+            },
+            "to_next_native_file_request": {
+              "first_observed_frame": 11,
+              "last_observed_frame": 21,
+              "frames": 10,
+              "seconds": 0.16683333333333333,
+              "start_bracket": [
+                10,
+                11
+              ],
+              "end_bracket": [
+                21,
+                21
+              ],
+              "elapsed_frame_bounds": [
+                10,
+                11
+              ]
+            },
+            "scope": "Adapter complete includes transport, optional TWZ1 decode and full table FNV; original table importer runs after table_completed. Post-copy interval is not pure checksum when compressed."
+          }
+        ]
+      },
+      "menu": {
+        "directory": "/tmp/tecmo-v93-runs/ae_menu",
+        "log_path": "/tmp/tecmo-v93-runs/ae_menu_live.jsonl",
+        "log_sha256": "d5fb056c5f611101be8c66eef300bd017518bde557590f30e9405e8ef8eb56de",
+        "meta_sha256": "6032636871fec7bc674d4f1b626141fc9cb32323e74b1db12439916254151c50",
+        "run_sha256": "9b45fb9c2dfc2d80b0d7a20a065e71f9b98fd92bc435fd08976aeb8a6aed881b",
+        "source_run": "/tmp/tecmo-v93-runs/ae_title",
+        "source_mca_sha256": "2708eef55730d1d1b94cc750af98cccd5df6c6401710f7c132fd628e81876822",
+        "final_mca": {
+          "path": "/tmp/tecmo-v93-runs/ae_menu/emulator_state/mcs/game.146d6e1b1b2740097909183fdaa68f12.mca",
+          "bytes": 1561293,
+          "sha256": "e9d127fb930e088722f60407b94081c5a51c5ce9f6ac39ad2527d1c05a8b1430"
+        },
+        "exact_kernel_and_runtime_in_final_mca": true,
+        "final_mca_teams": [
+          0,
+          0
+        ],
+        "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+        "sound_enabled": true,
+        "native_frame_range": [
+          952,
+          1204
+        ],
+        "observer_interval_host_seconds": 0.01,
+        "rows": 313,
+        "input_schedule_sha256": "943c9e3ec6c20c277bcf0ee51112392e295fb398fb9bdbb23ce733816e667b18",
+        "input_schedule": "450 40 1\n850 40 0\n",
+        "tables": [],
+        "configured_resume_lineage_verified": true
+      },
+      "select": {
+        "directory": "/tmp/tecmo-v93-runs/ae_select",
+        "log_path": "/tmp/tecmo-v93-runs/ae_select_live.jsonl",
+        "log_sha256": "bcd3c30d8ea02ce7094386e5217d2d481d32276a207ca66ca7f0a917d9fea911",
+        "meta_sha256": "aa70321e20af5104f2e0cbf4040f3ded0fd66a1f03dacd307dead44962d27b32",
+        "run_sha256": "25f3f90cd191d52f5c9e7eed2feeb6b4525e994bbb673c91b34c18ea26bdfc2a",
+        "source_run": "/tmp/tecmo-v93-runs/ae_menu",
+        "source_mca_sha256": "e9d127fb930e088722f60407b94081c5a51c5ce9f6ac39ad2527d1c05a8b1430",
+        "final_mca": {
+          "path": "/tmp/tecmo-v93-runs/ae_select/emulator_state/mcs/game.146d6e1b1b2740097909183fdaa68f12.mca",
+          "bytes": 1648840,
+          "sha256": "4d20b86d8b3faab90f48388b0cbd4d3da91ca70e55067519818faead66b55803"
+        },
+        "exact_kernel_and_runtime_in_final_mca": true,
+        "final_mca_teams": [
+          0,
+          7
+        ],
+        "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+        "sound_enabled": true,
+        "native_frame_range": [
+          1220,
+          2019
+        ],
+        "observer_interval_host_seconds": 0.01,
+        "rows": 1036,
+        "input_schedule_sha256": "7c97b7807808bbef665a53053dd2433015dc2f52c08522f1be425a9947c7ce6f",
+        "input_schedule": "1500 89 1\n1850 89 0\n",
+        "tables": [],
+        "transition": {
+          "first_observed_frame": 1308,
+          "last_observed_frame": 1785,
+          "frames": 477,
+          "seconds": 7.95795,
+          "start_bracket": [
+            1307,
+            1308
+          ],
+          "end_bracket": [
+            1784,
+            1785
+          ],
+          "elapsed_frame_bounds": [
+            476,
+            478
+          ],
+          "ready_kind": "Original suspended input task",
+          "teams_at_input": [
+            0,
+            0
+          ],
+          "teams_at_ready": [
+            0,
+            7
+          ],
+          "countdown_at_input": 0,
+          "physical_counter_delta": {
+            "commands": 609,
+            "sectors_read": 557,
+            "batches": 13,
+            "fifo_bytes": 1140736,
+            "bytes_copied": 1129968,
+            "display_off_paces": 0,
+            "read_calls": 11
+          },
+          "completed_requests": 11,
+          "requests": [
+            {
+              "sequence": 9,
+              "name": "MSG_OUT.DAT",
+              "stored_bytes": 7960,
+              "logical_bytes": 12640,
+              "logical_sha256": "9843d1f34fb7ab696dd43d44b8b01fe2065ed97c90fe5e514c230a916400df4c",
+              "encoding": "TWZ1",
+              "first_frame": 1324,
+              "last_frame": 1334,
+              "complete_fnv_observed": "24cb274c",
+              "expected_fnv": "24cb274c",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 10,
+              "name": "SG_DRV.DAT",
+              "stored_bytes": 23920,
+              "logical_bytes": 23920,
+              "logical_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+              "encoding": "raw",
+              "first_frame": 1335,
+              "last_frame": 1353,
+              "complete_fnv_observed": "596d57f9",
+              "expected_fnv": "596d57f9",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 11,
+              "name": "SE_06.BIN",
+              "stored_bytes": 418364,
+              "logical_bytes": 418364,
+              "logical_sha256": "bf3cde9260c23f44447f22055944085ed06decff927c286a771dd839780c4342",
+              "encoding": "raw",
+              "first_frame": 1354,
+              "last_frame": 1475,
+              "complete_fnv_observed": null,
+              "expected_fnv": "78ab7ea1",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 12,
+              "name": "SE_06.SEQ",
+              "stored_bytes": 688,
+              "logical_bytes": 688,
+              "logical_sha256": "3611c2a0ced3ecec20a81b2c0987c06fb56e876647708345b2f7b8c8844e9efc",
+              "encoding": "raw",
+              "first_frame": 1475,
+              "last_frame": 1481,
+              "complete_fnv_observed": null,
+              "expected_fnv": "8ba61b5b",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 13,
+              "name": "CEL_OUT.DAT",
+              "stored_bytes": 41188,
+              "logical_bytes": 82140,
+              "logical_sha256": "f49044ebd6a3abf2aaccf3e41b0d389f0c2cb5105026a67a6f524730ec02392d",
+              "encoding": "TWZ1",
+              "first_frame": 1482,
+              "last_frame": 1508,
+              "complete_fnv_observed": "e7ccafda",
+              "expected_fnv": "e7ccafda",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 14,
+              "name": "TEXGM.DAT",
+              "stored_bytes": 109416,
+              "logical_bytes": 281216,
+              "logical_sha256": "bb14ed195067e5196e078c7a8395ddf9bcda0cdd8363e9df5524dcdc13cb5022",
+              "encoding": "TWZ1",
+              "first_frame": 1508,
+              "last_frame": 1562,
+              "complete_fnv_observed": "479236ad",
+              "expected_fnv": "479236ad",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 15,
+              "name": "TEXTM0.DAT",
+              "stored_bytes": 23056,
+              "logical_bytes": 55668,
+              "logical_sha256": "ce15cea47917c5574de0260255a07471b0a3b3965e90a959d2b4d6858cd120b4",
+              "encoding": "TWZ1",
+              "first_frame": 1562,
+              "last_frame": 1579,
+              "complete_fnv_observed": null,
+              "expected_fnv": "90532c46",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 16,
+              "name": "TEXTM7.DAT",
+              "stored_bytes": 22100,
+              "logical_bytes": 55668,
+              "logical_sha256": "66ccf413f9fe3ca98b7ff9c00cf228f5e740656433ff2f2b305c8fe9bdf5c8ac",
+              "encoding": "TWZ1",
+              "first_frame": 1579,
+              "last_frame": 1595,
+              "complete_fnv_observed": "d6ec5be1",
+              "expected_fnv": "d6ec5be1",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 17,
+              "name": "MOTION.DAT",
+              "stored_bytes": 466312,
+              "logical_bytes": 547512,
+              "logical_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+              "encoding": "TWZ1",
+              "first_frame": 1596,
+              "last_frame": 1747,
+              "complete_fnv_observed": null,
+              "expected_fnv": "b3b80281",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 18,
+              "name": "CUP_CEL.DAT",
+              "stored_bytes": 13376,
+              "logical_bytes": 25392,
+              "logical_sha256": "266b28ccdd83267beaea5e647841b98a36489f56624cc0c45ac25fa766d6c88d",
+              "encoding": "TWZ1",
+              "first_frame": 1747,
+              "last_frame": 1759,
+              "complete_fnv_observed": "9e6b08b2",
+              "expected_fnv": "9e6b08b2",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 19,
+              "name": "POL_CUP.DAT",
+              "stored_bytes": 3588,
+              "logical_bytes": 5912,
+              "logical_sha256": "6b3915888efd01e7318a7398db51904954b97972a6c9c01b89715db7453f504b",
+              "encoding": "TWZ1",
+              "first_frame": 1760,
+              "last_frame": 1785,
+              "complete_fnv_observed": "590b8928",
+              "expected_fnv": "590b8928",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            }
+          ]
+        },
+        "configured_resume_lineage_verified": true
+      },
+      "view": {
+        "directory": "/tmp/tecmo-v93-runs/ae_view_ready",
+        "log_path": "/tmp/tecmo-v93-runs/ae_view_ready_live.jsonl",
+        "log_sha256": "3babe98e1e016e92d74a3917bc1ce8d96776f51246346508d35984dfefa046df",
+        "meta_sha256": "ca77886d9ed4e188c03dea002fe3db9d16b7e6bb14abfcce90589c98c0423a5b",
+        "run_sha256": "06eee0f4c28c99accf02e980e7d4452f926211ef6ec78075c8da7e2e63b8bb57",
+        "source_run": "/tmp/tecmo-v93-runs/ae_select",
+        "source_mca_sha256": "4d20b86d8b3faab90f48388b0cbd4d3da91ca70e55067519818faead66b55803",
+        "final_mca": {
+          "path": "/tmp/tecmo-v93-runs/ae_view_ready/emulator_state/mcs/game.146d6e1b1b2740097909183fdaa68f12.mca",
+          "bytes": 1660869,
+          "sha256": "4691a0a19ed00462b54413048437321ae00431e6dd9951667ca2880edd6f1815"
+        },
+        "exact_kernel_and_runtime_in_final_mca": true,
+        "final_mca_teams": [
+          0,
+          7
+        ],
+        "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+        "sound_enabled": true,
+        "native_frame_range": [
+          2033,
+          2834
+        ],
+        "observer_interval_host_seconds": 0.01,
+        "rows": 1045,
+        "input_schedule_sha256": "7c97b7807808bbef665a53053dd2433015dc2f52c08522f1be425a9947c7ce6f",
+        "input_schedule": "1500 89 1\n1850 89 0\n",
+        "tables": [],
+        "transition": {
+          "first_observed_frame": 2124,
+          "last_observed_frame": 2631,
+          "frames": 507,
+          "seconds": 8.45845,
+          "start_bracket": [
+            2123,
+            2124
+          ],
+          "end_bracket": [
+            2631,
+            2631
+          ],
+          "elapsed_frame_bounds": [
+            507,
+            508
+          ],
+          "ready_kind": "Original suspended input task",
+          "teams_at_input": [
+            0,
+            7
+          ],
+          "teams_at_ready": [
+            0,
+            7
+          ],
+          "countdown_at_input": 15,
+          "physical_counter_delta": {
+            "commands": 181,
+            "sectors_read": 125,
+            "batches": 14,
+            "fifo_bytes": 256000,
+            "bytes_copied": 240672,
+            "display_off_paces": 0,
+            "read_calls": 14
+          },
+          "completed_requests": 15,
+          "requests": [
+            {
+              "sequence": 20,
+              "name": "MSG_VS.DAT",
+              "stored_bytes": 7000,
+              "logical_bytes": 24576,
+              "logical_sha256": "9bb423ef9dfe093e129bee0685716f4d3ccb68a4e6407b93c0b7a9174d536229",
+              "encoding": "TWZ1",
+              "first_frame": 2262,
+              "last_frame": 2271,
+              "complete_fnv_observed": null,
+              "expected_fnv": "90e7968f",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 21,
+              "name": "BG_TM00.BIN",
+              "stored_bytes": 5628,
+              "logical_bytes": 9364,
+              "logical_sha256": "c96aea72aff304cb94b690b339667feacc8730c5ccbf50a0637f063653d21366",
+              "encoding": "TWZ1",
+              "first_frame": 2272,
+              "last_frame": 2282,
+              "complete_fnv_observed": "12604b00",
+              "expected_fnv": "12604b00",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 22,
+              "name": "BG_TM07.BIN",
+              "stored_bytes": 5648,
+              "logical_bytes": 9300,
+              "logical_sha256": "4d7c96bcb72f059cfd26937d1004ff9f2749b0eeb80189aee69ccfc5bd88e094",
+              "encoding": "TWZ1",
+              "first_frame": 2282,
+              "last_frame": 2289,
+              "complete_fnv_observed": null,
+              "expected_fnv": "2873c823",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 23,
+              "name": "CEL_VS.DAT",
+              "stored_bytes": 41152,
+              "logical_bytes": 71324,
+              "logical_sha256": "1d0e4c364683afe5d8cb757d4eb6c28ed524d196fdf406639f7357225b6a5787",
+              "encoding": "TWZ1",
+              "first_frame": 2290,
+              "last_frame": 2426,
+              "complete_fnv_observed": "4168cce0",
+              "expected_fnv": "4168cce0",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 24,
+              "name": "MSG_IN.DAT",
+              "stored_bytes": 10336,
+              "logical_bytes": 29312,
+              "logical_sha256": "3c72fc516b23fd00669d85a3c564e7da65edf64a8f05963bb0f9064f071aa768",
+              "encoding": "TWZ1",
+              "first_frame": 2426,
+              "last_frame": 2437,
+              "complete_fnv_observed": "5ebae264",
+              "expected_fnv": "5ebae264",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 25,
+              "name": "FIELD6.DAT",
+              "stored_bytes": 56208,
+              "logical_bytes": 189892,
+              "logical_sha256": "e13fc3f70d0b73e4a32753cf965034a035dee5dae3be478431c2953f29395527",
+              "encoding": "TWZ1",
+              "first_frame": 2438,
+              "last_frame": 2472,
+              "complete_fnv_observed": "cc51c9ef",
+              "expected_fnv": "cc51c9ef",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 26,
+              "name": "SORA0.DAT",
+              "stored_bytes": 11696,
+              "logical_bytes": 27108,
+              "logical_sha256": "8c62dc21b75b8ed2958d50b96576ea1279f717db9fee3a36222d4c678d933c24",
+              "encoding": "TWZ1",
+              "first_frame": 2473,
+              "last_frame": 2485,
+              "complete_fnv_observed": null,
+              "expected_fnv": "e8788903",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 27,
+              "name": "TEXGK1.DAT",
+              "stored_bytes": 16220,
+              "logical_bytes": 30044,
+              "logical_sha256": "711e50f3bd1e09f82de887362c69629a4cbe437bca10480fc849fd5ab4a14bb2",
+              "encoding": "TWZ1",
+              "first_frame": 2486,
+              "last_frame": 2497,
+              "complete_fnv_observed": null,
+              "expected_fnv": "86f6b809",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 28,
+              "name": "TEXSTDM1.DAT",
+              "stored_bytes": 29404,
+              "logical_bytes": 52000,
+              "logical_sha256": "b1281c7e6d3fb17a89b7f8b6205051895a719ca1b49061c6b27d751775bf543c",
+              "encoding": "TWZ1",
+              "first_frame": 2498,
+              "last_frame": 2516,
+              "complete_fnv_observed": null,
+              "expected_fnv": "c50b494f",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 29,
+              "name": "STDM1.DAT",
+              "stored_bytes": 1456,
+              "logical_bytes": 3328,
+              "logical_sha256": "9771eb1d8e84e0c12433ee094dd46aa772aace5aac127dbc495852c47555b475",
+              "encoding": "TWZ1",
+              "first_frame": 2516,
+              "last_frame": 2523,
+              "complete_fnv_observed": null,
+              "expected_fnv": "3f82e04f",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 30,
+              "name": "CEL_VIEW.DAT",
+              "stored_bytes": 26936,
+              "logical_bytes": 56924,
+              "logical_sha256": "67584a9c5bf769d51760139d9e971e2b6bc5632cd5464ec9f65e0a3c80edbb3e",
+              "encoding": "TWZ1",
+              "first_frame": 2524,
+              "last_frame": 2542,
+              "complete_fnv_observed": "aa4261dc",
+              "expected_fnv": "aa4261dc",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 31,
+              "name": "MSG_VIEW.DAT",
+              "stored_bytes": 4380,
+              "logical_bytes": 8576,
+              "logical_sha256": "190168714688bc2229c5d563698a2d47dccf871e29c639a95950ffafa030fbc9",
+              "encoding": "TWZ1",
+              "first_frame": 2542,
+              "last_frame": 2551,
+              "complete_fnv_observed": "7ef689b1",
+              "expected_fnv": "7ef689b1",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 32,
+              "name": "SG_DRV.DAT",
+              "stored_bytes": 23920,
+              "logical_bytes": 23920,
+              "logical_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+              "encoding": "raw",
+              "first_frame": 2552,
+              "last_frame": 2570,
+              "complete_fnv_observed": "596d57f9",
+              "expected_fnv": "596d57f9",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 33,
+              "name": "SE_06.BIN",
+              "stored_bytes": 418364,
+              "logical_bytes": 418364,
+              "logical_sha256": "bf3cde9260c23f44447f22055944085ed06decff927c286a771dd839780c4342",
+              "encoding": "raw",
+              "first_frame": 2570,
+              "last_frame": 2608,
+              "complete_fnv_observed": null,
+              "expected_fnv": "78ab7ea1",
+              "completion_digest_matches": null,
+              "lba_zero_observed": true
+            },
+            {
+              "sequence": 34,
+              "name": "SE_06.SEQ",
+              "stored_bytes": 688,
+              "logical_bytes": 688,
+              "logical_sha256": "3611c2a0ced3ecec20a81b2c0987c06fb56e876647708345b2f7b8c8844e9efc",
+              "encoding": "raw",
+              "first_frame": 2609,
+              "last_frame": 2631,
+              "complete_fnv_observed": "8ba61b5b",
+              "expected_fnv": "8ba61b5b",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            }
+          ]
+        },
+        "configured_resume_lineage_verified": true
+      },
+      "match": {
+        "directory": "/tmp/tecmo-v93-runs/ae_match_ready",
+        "log_path": "/tmp/tecmo-v93-runs/ae_match_ready_live.jsonl",
+        "log_sha256": "746827d798a637dfe6955c441dccb6e0293fe659fce0e9d317c3cf89fa8cf019",
+        "meta_sha256": "b55ac4f16ac0c2557171b1a146a51a3e1376fbfd6fd419cc2a27b2ee09e51a73",
+        "run_sha256": "1102dfa44cd6153479f2a0f1267c994b6de6806f5a7e0b4f118628d1533a27f1",
+        "source_run": "/tmp/tecmo-v93-runs/ae_view_ready",
+        "source_mca_sha256": "4691a0a19ed00462b54413048437321ae00431e6dd9951667ca2880edd6f1815",
+        "final_mca": {
+          "path": "/tmp/tecmo-v93-runs/ae_match_ready/emulator_state/mcs/game.146d6e1b1b2740097909183fdaa68f12.mca",
+          "bytes": 1780688,
+          "sha256": "a52798cad4cf211f6a0ae4f1ef8020b417369a350048c822af29cc7e757915be"
+        },
+        "exact_kernel_and_runtime_in_final_mca": true,
+        "final_mca_teams": [
+          0,
+          7
+        ],
+        "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+        "sound_enabled": true,
+        "native_frame_range": [
+          2849,
+          3651
+        ],
+        "observer_interval_host_seconds": 0.01,
+        "rows": 1061,
+        "input_schedule_sha256": "7c97b7807808bbef665a53053dd2433015dc2f52c08522f1be425a9947c7ce6f",
+        "input_schedule": "1500 89 1\n1850 89 0\n",
+        "tables": [
+          {
+            "table": "ACCT",
+            "table_call_number": 2,
+            "raw_offset": "0xa0000",
+            "logical_bytes": 229376,
+            "stored_bytes": 13024,
+            "encoding": "TWZ1",
+            "logical_sha256": "f8f1fcc104aafa10339db56696fd596fd46131b676c8b1aad97fd25b4638f46d",
+            "verified_fnv": "38d4533c",
+            "call_to_adapter_hash_complete": {
+              "first_observed_frame": 3222,
+              "last_observed_frame": 3248,
+              "frames": 26,
+              "seconds": 0.4337666666666667,
+              "start_bracket": [
+                3222,
+                3222
+              ],
+              "end_bracket": [
+                3248,
+                3248
+              ],
+              "elapsed_frame_bounds": [
+                26,
+                26
+              ]
+            },
+            "call_to_all_bytes_copied": {
+              "first_observed_frame": 3222,
+              "last_observed_frame": 3233,
+              "frames": 11,
+              "seconds": 0.18351666666666666,
+              "start_bracket": [
+                3222,
+                3222
+              ],
+              "end_bracket": [
+                3232,
+                3233
+              ],
+              "elapsed_frame_bounds": [
+                10,
+                11
+              ]
+            },
+            "bytes_copied_to_adapter_hash_complete": {
+              "first_observed_frame": 3233,
+              "last_observed_frame": 3248,
+              "frames": 15,
+              "seconds": 0.25025,
+              "start_bracket": [
+                3232,
+                3233
+              ],
+              "end_bracket": [
+                3248,
+                3248
+              ],
+              "elapsed_frame_bounds": [
+                15,
+                16
+              ]
+            },
+            "physical_read_counter_delta": {
+              "commands": 11,
+              "sectors_read": 7,
+              "batches": 1,
+              "fifo_bytes": 14336,
+              "bytes_copied": 13024,
+              "display_off_paces": 0,
+              "read_calls": 1
+            },
+            "physical_counter_boundaries": {
+              "before_frame": 3222,
+              "final_same_read_frame": 3255,
+              "physical_read_number": 42
+            },
+            "to_next_native_file_request": {
+              "first_observed_frame": 3222,
+              "last_observed_frame": 3249,
+              "frames": 27,
+              "seconds": 0.45045,
+              "start_bracket": [
+                3222,
+                3222
+              ],
+              "end_bracket": [
+                3248,
+                3249
+              ],
+              "elapsed_frame_bounds": [
+                26,
+                27
+              ]
+            },
+            "scope": "Adapter complete includes transport, optional TWZ1 decode and full table FNV; original table importer runs after table_completed. Post-copy interval is not pure checksum when compressed."
+          }
+        ],
+        "transition": {
+          "first_observed_frame": 2939,
+          "last_observed_frame": 3349,
+          "frames": 410,
+          "seconds": 6.840166666666667,
+          "start_bracket": [
+            2939,
+            2939
+          ],
+          "end_bracket": [
+            3349,
+            3349
+          ],
+          "elapsed_frame_bounds": [
+            410,
+            410
+          ],
+          "ready_kind": "Match controller active, not kickoff/fully lit",
+          "teams_at_input": [
+            0,
+            7
+          ],
+          "teams_at_ready": [
+            0,
+            7
+          ],
+          "countdown_at_input": 6,
+          "physical_counter_delta": {
+            "commands": 461,
+            "sectors_read": 405,
+            "batches": 14,
+            "fifo_bytes": 829440,
+            "bytes_copied": 812256,
+            "display_off_paces": 0,
+            "read_calls": 10
+          },
+          "completed_requests": 8,
+          "requests": [
+            {
+              "sequence": 35,
+              "name": "MSG_IN.DAT",
+              "stored_bytes": 10336,
+              "logical_bytes": 29312,
+              "logical_sha256": "3c72fc516b23fd00669d85a3c564e7da65edf64a8f05963bb0f9064f071aa768",
+              "encoding": "TWZ1",
+              "first_frame": 2989,
+              "last_frame": 3000,
+              "complete_fnv_observed": null,
+              "expected_fnv": "5ebae264",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 36,
+              "name": "SG_DRV.DAT",
+              "stored_bytes": 23920,
+              "logical_bytes": 23920,
+              "logical_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+              "encoding": "raw",
+              "first_frame": 3001,
+              "last_frame": 3019,
+              "complete_fnv_observed": "596d57f9",
+              "expected_fnv": "596d57f9",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 37,
+              "name": "SE_00.BIN",
+              "stored_bytes": 465000,
+              "logical_bytes": 465000,
+              "logical_sha256": "d45a3dad019d5e7af5e7c6df7f51e4bb78beb60f91a6b7c4a3277109ead14038",
+              "encoding": "raw",
+              "first_frame": 3019,
+              "last_frame": 3153,
+              "complete_fnv_observed": null,
+              "expected_fnv": "ab6d0b37",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 38,
+              "name": "SE_00.SEQ",
+              "stored_bytes": 2580,
+              "logical_bytes": 2580,
+              "logical_sha256": "df17c5fd92d44d5d4aa87049ac2fb859d66e2c96ebff937e9684823349270e9a",
+              "encoding": "raw",
+              "first_frame": 3153,
+              "last_frame": 3167,
+              "complete_fnv_observed": null,
+              "expected_fnv": "5c296d74",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 39,
+              "name": "BG_TM00.BIN",
+              "stored_bytes": 5628,
+              "logical_bytes": 9364,
+              "logical_sha256": "c96aea72aff304cb94b690b339667feacc8730c5ccbf50a0637f063653d21366",
+              "encoding": "TWZ1",
+              "first_frame": 3168,
+              "last_frame": 3177,
+              "complete_fnv_observed": null,
+              "expected_fnv": "12604b00",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 40,
+              "name": "BG_TM07.BIN",
+              "stored_bytes": 5648,
+              "logical_bytes": 9300,
+              "logical_sha256": "4d7c96bcb72f059cfd26937d1004ff9f2749b0eeb80189aee69ccfc5bd88e094",
+              "encoding": "TWZ1",
+              "first_frame": 3177,
+              "last_frame": 3185,
+              "complete_fnv_observed": null,
+              "expected_fnv": "2873c823",
+              "completion_digest_matches": null,
+              "lba_zero_observed": false
+            },
+            {
+              "sequence": 41,
+              "name": "CEL_IN.DAT",
+              "stored_bytes": 37392,
+              "logical_bytes": 76796,
+              "logical_sha256": "f30a019251564f4b9f803cc0d8272b76dca5038b904796611ab4836bfd80c73b",
+              "encoding": "TWZ1",
+              "first_frame": 3186,
+              "last_frame": 3248,
+              "complete_fnv_observed": "8bcddca6",
+              "expected_fnv": "8bcddca6",
+              "completion_digest_matches": true,
+              "lba_zero_observed": true
+            },
+            {
+              "sequence": 42,
+              "name": "MOTION.DAT",
+              "stored_bytes": 466312,
+              "logical_bytes": 547512,
+              "logical_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+              "encoding": "TWZ1",
+              "first_frame": 3249,
+              "last_frame": 3349,
+              "complete_fnv_observed": "b3b80281",
+              "expected_fnv": "b3b80281",
+              "completion_digest_matches": true,
+              "lba_zero_observed": false
+            }
+          ]
+        },
+        "configured_resume_lineage_verified": true
+      }
+    }
+  },
+  "same_resource_catalog": true,
+  "resource_counts": {
+    "baseline": 234,
+    "candidate": 234
+  },
+  "comparison": {
+    "transitions": {
+      "select": {
+        "baseline_frames": 489,
+        "candidate_frames": 477,
+        "frames_saved": 12,
+        "seconds_saved": 0.2002,
+        "reduction_percent": 2.4539877300613497,
+        "same_teams": false,
+        "same_request_content": false,
+        "input_schedule_identical": true,
+        "same_bios": true,
+        "resource_mismatches": [
+          {
+            "request_ordinal": 8,
+            "baseline": {
+              "name": "TEXTM17.DAT",
+              "stored_bytes": 24128,
+              "logical_bytes": 55668
+            },
+            "candidate": {
+              "name": "TEXTM7.DAT",
+              "stored_bytes": 22100,
+              "logical_bytes": 55668
+            }
+          }
+        ],
+        "physical_counter_delta_candidate_minus_baseline": {
+          "commands": -9,
+          "sectors_read": -1,
+          "batches": -2,
+          "fifo_bytes": -2048,
+          "bytes_copied": -2028,
+          "display_off_paces": 0,
+          "read_calls": 0
+        },
+        "attribution": "Observed route difference; team/resource mismatch prevents a clean whole-transition causal attribution"
+      },
+      "view": {
+        "baseline_frames": 507,
+        "candidate_frames": 507,
+        "frames_saved": 0,
+        "seconds_saved": 0.0,
+        "reduction_percent": 0.0,
+        "same_teams": false,
+        "same_request_content": false,
+        "input_schedule_identical": true,
+        "same_bios": true,
+        "resource_mismatches": [
+          {
+            "request_ordinal": 3,
+            "baseline": {
+              "name": "BG_TM17.BIN",
+              "stored_bytes": 6140,
+              "logical_bytes": 9492
+            },
+            "candidate": {
+              "name": "BG_TM07.BIN",
+              "stored_bytes": 5648,
+              "logical_bytes": 9300
+            }
+          },
+          {
+            "request_ordinal": 8,
+            "baseline": {
+              "name": "TEXGK0.DAT",
+              "stored_bytes": 18116,
+              "logical_bytes": 30044
+            },
+            "candidate": {
+              "name": "TEXGK1.DAT",
+              "stored_bytes": 16220,
+              "logical_bytes": 30044
+            }
+          }
+        ],
+        "physical_counter_delta_candidate_minus_baseline": {
+          "commands": -1,
+          "sectors_read": -1,
+          "batches": 0,
+          "fifo_bytes": -2048,
+          "bytes_copied": -2388,
+          "display_off_paces": 0,
+          "read_calls": 0
+        },
+        "attribution": "Observed route difference; team/resource mismatch prevents a clean whole-transition causal attribution"
+      },
+      "match": {
+        "baseline_frames": 474,
+        "candidate_frames": 410,
+        "frames_saved": 64,
+        "seconds_saved": 1.0677333333333334,
+        "reduction_percent": 13.50210970464135,
+        "same_teams": false,
+        "same_request_content": false,
+        "input_schedule_identical": true,
+        "same_bios": true,
+        "resource_mismatches": [
+          {
+            "request_ordinal": 6,
+            "baseline": {
+              "name": "BG_TM17.BIN",
+              "stored_bytes": 6140,
+              "logical_bytes": 9492
+            },
+            "candidate": {
+              "name": "BG_TM07.BIN",
+              "stored_bytes": 5648,
+              "logical_bytes": 9300
+            }
+          }
+        ],
+        "physical_counter_delta_candidate_minus_baseline": {
+          "commands": -113,
+          "sectors_read": -105,
+          "batches": -2,
+          "fifo_bytes": -215040,
+          "bytes_copied": -218076,
+          "display_off_paces": 0,
+          "read_calls": 1
+        },
+        "attribution": "Observed route difference; team/resource mismatch prevents a clean whole-transition causal attribution"
+      }
+    },
+    "tables": [
+      {
+        "stage": "title",
+        "table": "CAPA",
+        "same_logical_content": true,
+        "baseline_frames": 11,
+        "candidate_frames": 10,
+        "frames_saved": 1,
+        "seconds_saved": 0.016683333333333335,
+        "baseline_stored_bytes": 3400,
+        "candidate_stored_bytes": 3400,
+        "baseline_physical": {
+          "commands": 6,
+          "sectors_read": 2,
+          "batches": 1,
+          "fifo_bytes": 4096,
+          "bytes_copied": 3400,
+          "display_off_paces": 0,
+          "read_calls": 1
+        },
+        "candidate_physical": {
+          "commands": 6,
+          "sectors_read": 2,
+          "batches": 1,
+          "fifo_bytes": 4096,
+          "bytes_copied": 3400,
+          "display_off_paces": 0,
+          "read_calls": 1
+        }
+      },
+      {
+        "stage": "match",
+        "table": "ACCT",
+        "same_logical_content": true,
+        "baseline_frames": 26,
+        "candidate_frames": 26,
+        "frames_saved": 0,
+        "seconds_saved": 0.0,
+        "baseline_stored_bytes": 13024,
+        "candidate_stored_bytes": 13024,
+        "baseline_physical": {
+          "commands": 11,
+          "sectors_read": 7,
+          "batches": 1,
+          "fifo_bytes": 14336,
+          "bytes_copied": 13024,
+          "display_off_paces": 0,
+          "read_calls": 1
+        },
+        "candidate_physical": {
+          "commands": 11,
+          "sectors_read": 7,
+          "batches": 1,
+          "fifo_bytes": 14336,
+          "bytes_copied": 13024,
+          "display_off_paces": 0,
+          "read_calls": 1
+        }
+      }
+    ]
+  }
+}

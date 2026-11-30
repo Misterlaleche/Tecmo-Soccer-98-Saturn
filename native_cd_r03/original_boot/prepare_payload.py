@@ -719,11 +719,12 @@ def main():
         raise ValueError("Audio reuse flag does not match the linked helper")
     if ("_twc_demo_stop_then_cleanup" in symbols) != args.console_demo_loop:
         raise ValueError("Demo loop flag does not match its natural-exit stop veneer")
-    if args.console_audio_reuse:
-        for name in ("_twc_audio_reuse", "_fnv"):
+    reuse_helpers = [name for name in ("_twc_motion_reuse", "_twc_audio_reuse") if name in symbols]
+    if reuse_helpers:
+        for name in [*reuse_helpers, "_twc_kernel_fnv"]:
             entry = symbols[name]
             if not (0x002f6648 <= entry["address"] < entry["address"] + entry["bytes"] <= 0x002f7000):
-                raise ValueError("Audio helper/hash exceeds the installed runtime: " + name)
+                raise ValueError("Reuse helper/hash exceeds the installed runtime: " + name)
     if args.console_kit_cache:
         cache_state = symbols["_twc_kit_cache_active"]
         if (cache_state["bytes"] != 4 or not symbols["_kernel_bss_start"]["address"]

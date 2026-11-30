@@ -1,6 +1,56 @@
 # Estado de continuidad — 30 de noviembre de 2026
 
-## Trabajo v9.3 recuperado — ampliar las mejoras antes de entregar
+## Cierre v9.3 — AE CD/MODE y AF SAROO
+
+Las dos imágenes finales están aceptadas en software y preparadas para
+ensayo físico. [CONSOLE_V9_3](CONSOLE_V9_3.md) y el
+[índice de evidencia](evidence/console_v9_3_20261130/README.md) reúnen los
+cambios, sus resultados y los límites. Los binarios exactos son:
+
+- AE CD/MODE: `cad7f87c6b5b7abaa1ac6e604b328d482ed09e2851d5768b66a44a6a0e65f247`.
+- AF SAROO: `a0f4113cb75a5980f7d590414344a3d4b89c9f17aafa15ac5d3d566bace590ce`.
+
+Cada BIN tiene 17.374.224 bytes. Ambos se llaman `TecmoWorldCup98.bin` /
+`.cue`, en carpetas separadas. Los freezes mantienen sus nombres técnicos e
+inventarios originales: 194 entradas y 110 fuentes cada uno. El kernel acaba
+en `0x06003ccc` (AE) / `0x06003cc8` (AF); runtime en `0x002f6fe4`, con sólo
+28 bytes libres. No ampliar estas reservas en el siguiente trabajo.
+
+Se integran BOOTPG JOLZ, tablas ACCT/CAPA TWZ1, reutilización MOTION guardada
+por hashes completos, lotes CD de 128 sectores, reutilización SE06 y
+bucle/parada nativos de la demo. Se mantienen las esperas originales de confirmación de 60 cuadros.
+La comparación controlada del transporte inicial ahorra 84 cuadros/1,4014 s;
+la solicitud MOTION pasa de 158 a 100 cuadros y de 466.312 a 248.728 bytes
+útiles copiados, sin relleno de sectores, con los 547.512 bytes finales
+idénticos al original. El FIFO pasa de 228 a 123 sectores. Las grabaciones finales
+miden LOADING de 3,169834 s, negro posterior de 5,422083 s y negro previo
+al partido de 6,339667 s. Las comparaciones globales con v9.2 son históricas, no A/B con
+idénticas entradas; la guía distingue V/AE y W/AF.
+
+Pasaron 52 grupos de host, identidad 27/20, siete controles por perfil,
+demo con 27 + 16 condiciones y seis casos breves de audio por perfil. La
+música sigue más allá de 59,42 s y acaba con el montaje; los enlaces tienen unos 129 ms de
+silencio. Los helpers largos conservaron su rechazo heurístico y se validaron
+por auditoría independiente, sin retocar recibos. La búsqueda adicional de
+220 pruebas conserva siete errores por fixture histórico ausente.
+
+Se revisaron césped, líneas, marcador, loader inicial completo y BIOS. AE y
+AF alcanzan estado de partido con P1/P2 activos; AE además cubre nueva partida
+con cambio de equipo y timeout. No es una prueba de un partido completo
+de dos jugadores ni de todos los estadios. Persisten la franja blanca previa de un cuadro y los
+negros indicados. Falta prueba de vídeo/audio/tiempos en hardware real.
+
+El código de producción quedó en el commit local `988662b`. La publicación
+de este checkpoint en GitHub fue rechazada por la revisión automática de
+autorización; no reintentar por otra herramienta. El respaldo conserva un
+bundle incremental desde `ee69ea8` y un parche, además de evidencia raw y
+freezes exactos en archivo separado. Se puede continuar desde esos archivos
+sin atribuir al remoto commits no publicados.
+
+Siguiente comprobación útil: ensayo de estas dos imágenes exactas en el
+hardware del usuario y contraste auditivo de eventos concretos con el arcade.
+
+## Historial: trabajo v9.3 recuperado antes del cierre
 
 El entorno vuelve a responder. Se han conservado las fuentes con reutilización
 verificada de SE_06, FNV con lecturas alineadas, bucle nativo de la música de
@@ -15,7 +65,7 @@ la segunda caída; sus informes permanecen como evidencia histórica, sin
 reasignarlos a imágenes reconstruidas. Véase
 [evidencia recuperada](evidence/console_v9_3_20261130_preopt/README.md).
 
-**No hay entrega v9.3 final aceptada.** El usuario pide ampliar estos ahorros.
+**En ese punto aún no había entrega v9.3 final aceptada.** El usuario pide ampliar estos ahorros.
 Siguiente trabajo: localizar y reducir los costes de transporte/lectura y
 procesamiento restantes; cerrar el análisis de audio AA conservado y validar
 las imágenes finales nuevas, incluido vídeo, césped, controles y demo.

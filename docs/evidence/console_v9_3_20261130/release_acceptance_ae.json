@@ -1,0 +1,121 @@
+{
+  "schema": 1,
+  "passed": true,
+  "scope": "Software release acceptance of this exact frozen image; not physical Saturn, MODE or SAROO acceptance. Raw recordings and original rejected long-run heuristic flags are preserved.",
+  "physical_saturn_tested": false,
+  "target": "CD_MODE",
+  "bin_bytes": 17374224,
+  "bin_sha256": "cad7f87c6b5b7abaa1ac6e604b328d482ed09e2851d5768b66a44a6a0e65f247",
+  "required_runs": [
+    "ae_title",
+    "ae_menu",
+    "ae_select",
+    "ae_view_ready",
+    "ae_match_ready",
+    "ae_pause",
+    "ae_pause_hold",
+    "ae_resume",
+    "ae_chord_title",
+    "ae_bios",
+    "ae_cold_video",
+    "ae_title_idle",
+    "ae_demo_mid",
+    "ae_demo_start_exit",
+    "ae_extra_p2_join",
+    "ae_extra_p2_confirm",
+    "ae_return",
+    "ae_extra_reentry_menu",
+    "ae_extra_reentry_select",
+    "ae_extra_reentry_right",
+    "ae_extra_reentry_view",
+    "ae_extra_reentry_match",
+    "ae_extra_timeout_wait",
+    "ae_extra_timeout_match",
+    "ae_match_video",
+    "ae_select_video",
+    "ae_view_video"
+  ],
+  "identity_audit": {
+    "path": "identity_ae.json",
+    "sha256": "2028e357df8dbad2c2242426736b3554209aa9e6f7402d0ea3a6d0a88eb07cb8"
+  },
+  "checks": {
+    "identity_captures": 27,
+    "host_contract_groups": 52,
+    "control_cases": 7,
+    "demo_independent_identity_checks": 27,
+    "demo_behavior_checks": 16,
+    "audio_control_cases": 6,
+    "decoded_visual_frames": 4348,
+    "static_freeze_entries": 194,
+    "motion_original_bytes_equal_in_reviewed_routes": true
+  },
+  "evidence": [
+    {
+      "path": "host_gate.json",
+      "sha256": "51e2e5d73349d9911a3cd671fc7a8fe76b1d50e17131b34e3364a67a63c4b45c"
+    },
+    {
+      "path": "identity_ae.json",
+      "sha256": "2028e357df8dbad2c2242426736b3554209aa9e6f7402d0ea3a6d0a88eb07cb8"
+    },
+    {
+      "path": "audio_ae/timing.json",
+      "sha256": "bf50315a62734becc5f769d135208cb27c4ac786cb123965dc55732f3414133d"
+    },
+    {
+      "path": "audio_ae/behavior.json",
+      "sha256": "1ab09b5a5a0e07c3f4077d6ab405d811e0a24f7ad4a1b74ddc110d3e85b748ba"
+    },
+    {
+      "path": "audio_ae/controls_behavior.json",
+      "sha256": "421e7f3b2b5d482cda764d30de44c9d6506f487bdfcc30cec7a0ee63b23c3175"
+    },
+    {
+      "path": "visual_ae/visual_review.json",
+      "sha256": "14cac5ae26ef2e6e4b5c5d218fbf8f63b2e2d0dbc5ac5d704e2cdb61dcef76e2"
+    },
+    {
+      "path": "motion_routes_memory.json",
+      "sha256": "43d5ec3a26ee34dd06b88cdd5fb8f702c1a2128dca9c1ce9bdde285cbf8d6cff"
+    },
+    {
+      "path": "controls_ae_dual-ready.json",
+      "sha256": "27eb4782a8236a60384071d5e52e373a1df95d1202c390b3f3fa75ca9942bf62"
+    },
+    {
+      "path": "controls_ae_p2-join.json",
+      "sha256": "c5bbaf4d130aa117affc3bdd3759c5be56f56ad7ab50c05240d3fc21c8cf66be"
+    },
+    {
+      "path": "controls_ae_pause-enter.json",
+      "sha256": "8fad8a725ed03342ce269e5bcdf703f5e8169e3bcc1039976da9bfb0e26c8db2"
+    },
+    {
+      "path": "controls_ae_pause-hold.json",
+      "sha256": "9bce1659e1eb14b93b6fcf823aa897dcc8c6da2a55775fb3af3a477a59c258b8"
+    },
+    {
+      "path": "controls_ae_resume.json",
+      "sha256": "c1423056dd9c821743b86441e04040079c1158f91cc404dd5e215819f22f01c3"
+    },
+    {
+      "path": "controls_ae_title-chord.json",
+      "sha256": "d8af9bb24b1236cb7ea4c5c59cd8922f10d7270e5ea611338c26209d0d0c6679"
+    },
+    {
+      "path": "controls_ae_title-menu.json",
+      "sha256": "cfb61822ae3268ec5622293343f80ac492a65ded970578699a94acbac27528a2"
+    }
+  ],
+  "limits": [
+    "No physical Saturn/MODE/SAROO testing.",
+    "Full unittest discovery: 213 passed, 7 errors because the historical full_timing_build fixture is absent; the official 52-group gate passed.",
+    "Both complete demo runs retain helper_exit=1 and resume_verified=false due source_frame_count_exceeds_short_fresh_boot; independent PCM/trace/source/code audit passed without changing receipts.",
+    "Not exhaustive listening of every voice/effect; measured loop junctions retain about 129 ms of digital silence.",
+    "One-frame white strip before the initial loader remains.",
+    "Near-black intervals remain: 5.422083 seconds after loader and 6.339667 seconds before match in reviewed recordings.",
+    "Full match, all stadiums and every control/mode combination not certified by these short routes.",
+    "Reentry with changed team and selection timeout were additionally checked on AE only."
+  ]
+}

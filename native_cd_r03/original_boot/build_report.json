@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "completed": true,
   "kernel_only": false,
   "retail_handoff_enabled": true,
   "config634_enabled": true,
@@ -24,6 +25,15 @@
   "saroo_enabled": true,
   "target": "SAROO",
   "commands": [
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/console/prepare_streams.py",
+      "prepare",
+      "--project",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot",
+      "--epr",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/intake_r02/recovered/epr20819.24"
+    ],
     [
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
       "-m2",
@@ -1474,6 +1484,98 @@
       "-DTWC_TIMING_FULL=1",
       "-DTWC_TRANSIENT_BOOT=1",
       "-c",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/console/transport.c",
+      "-o",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_transport.o"
+    ],
+    [
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+      "-m2",
+      "-mb",
+      "-Os",
+      "-std=gnu99",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-common",
+      "-fno-pic",
+      "-fno-tree-loop-distribute-patterns",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Werror=incompatible-pointer-types",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/backend",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/adapters",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/input",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/common",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build",
+      "-DTWC_CONSOLE_MODE=1",
+      "-DTWC_CONSOLE_CD_COMPRESSION=1",
+      "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
+      "-DTWC_TARGET_SAROO=1",
+      "-DTWC_ENABLE_RETAIL_HANDOFF=1",
+      "-DTWC_ENABLE_CONFIG634=1",
+      "-DTWC_ENABLE_NATIVE_INPUT=1",
+      "-DTWC_NATIVE_REGION_WORD=16384u",
+      "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
+      "-DTWC_START_EDGE_LATCH=1",
+      "-DTWC_ACTION_EDGE_LATCH=1",
+      "-DTWC_TIMING_BEGIN=0",
+      "-DTWC_TIMING_FULL=1",
+      "-DTWC_TRANSIENT_BOOT=1",
+      "-c",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/console/motion_reuse.c",
+      "-o",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_motion_reuse.o"
+    ],
+    [
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+      "-m2",
+      "-mb",
+      "-Os",
+      "-std=gnu99",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-common",
+      "-fno-pic",
+      "-fno-tree-loop-distribute-patterns",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Werror=incompatible-pointer-types",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/backend",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/adapters",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/input",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/common",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build",
+      "-DTWC_CONSOLE_MODE=1",
+      "-DTWC_CONSOLE_CD_COMPRESSION=1",
+      "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
+      "-DTWC_TARGET_SAROO=1",
+      "-DTWC_ENABLE_RETAIL_HANDOFF=1",
+      "-DTWC_ENABLE_CONFIG634=1",
+      "-DTWC_ENABLE_NATIVE_INPUT=1",
+      "-DTWC_NATIVE_REGION_WORD=16384u",
+      "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
+      "-DTWC_START_EDGE_LATCH=1",
+      "-DTWC_ACTION_EDGE_LATCH=1",
+      "-DTWC_TIMING_BEGIN=0",
+      "-DTWC_TIMING_FULL=1",
+      "-DTWC_TRANSIENT_BOOT=1",
+      "-c",
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/console/kit_cache.c",
       "-o",
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_kit_cache.o"
@@ -1678,6 +1780,8 @@
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_console_controls_tail.o",
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_console_runtime.o",
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_lz_codec.o",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_transport.o",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_motion_reuse.o",
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_kit_cache.o",
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_audio_reuse.o",
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_demo_stop.o",
@@ -1830,6 +1934,22 @@
     ],
     [
       "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/console/boot_program.py",
+      "--project",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot",
+      "--codec",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/sdk/joengine-2026.7/Compiler/COMMON/jo_lz.py",
+      "--jolz"
+    ],
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/console/prepare_streams.py",
+      "install",
+      "--project",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot"
+    ],
+    [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/console/pack_assets.py",
       "--cd-dir",
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/cd",
@@ -1856,19 +1976,39 @@
   "diagnostics": [],
   "artifacts": [
     {
+      "name": "build/STREAMS.BIN",
+      "bytes": 268640,
+      "sha256": "0d37e1b3cf5fd785d2444ad34a860a9fd17d95a7b9073b463ccca403444faf5a"
+    },
+    {
+      "name": "build/streams_generated.h",
+      "bytes": 324,
+      "sha256": "b7702f7a7a8329ec6d4a00ad5435795010f4b91118cee5da5a1418158966beb5"
+    },
+    {
+      "name": "build/streams.json",
+      "bytes": 1453,
+      "sha256": "2af137710327255cdc4f2a38ccb61186f9b005f251d4b2a22f4b6b91a2ea7a59"
+    },
+    {
+      "name": "cd/STREAMS.BIN",
+      "bytes": 268640,
+      "sha256": "0d37e1b3cf5fd785d2444ad34a860a9fd17d95a7b9073b463ccca403444faf5a"
+    },
+    {
       "name": "build/kernel.elf",
-      "bytes": 26776,
-      "sha256": "673f3a84ae4d1f20efde6f35d812e2a54e66e573244e1c438c8c9460b8f36aa7"
+      "bytes": 27336,
+      "sha256": "6434ad10e75b6d07d25d5b58a7f86678226baa034517f82ae6b628cbb40c4b31"
     },
     {
       "name": "build/kernel.bin",
-      "bytes": 10844,
-      "sha256": "5a6736481c72ef36a5ffe930c2f2a8b21678233096f2eb23373b167833bc259d"
+      "bytes": 10804,
+      "sha256": "f540ca78c9030f781e1ce846ef11c875e966317162c2015d9d2e99d91a373a23"
     },
     {
       "name": "build/transition.bin",
       "bytes": 572,
-      "sha256": "755c6b9993f7f997f3137e5e8e18c4113af60e318873b9b1aea410ca289a1c2f"
+      "sha256": "b1e359fb337e402ebb45250dd23ac0f4098b593d52ec0ab065d9afcdfbed914d"
     },
     {
       "name": "build/console_overlay.elf",
@@ -1883,47 +2023,47 @@
     {
       "name": "build/console_resident.bin",
       "bytes": 1604,
-      "sha256": "f244e36c35bc99808303df774887239b98694c74c74dfb3de86151ab043400b8"
+      "sha256": "61b0e588b28db3865a2de4b11c794b09cf1705adf4397c71640a7233f5b1b5f1"
     },
     {
       "name": "build/console_aux.bin",
       "bytes": 258,
-      "sha256": "20c7541a296336bdd1a31d2914672c41c10cc5e39051dd1a3cce5b8ce8e895f6"
+      "sha256": "b0e50933a74bf317409f4ca5a86c308f53b5da95b7bf319265ed6b5205d9d1b5"
     },
     {
       "name": "build/console_runtime.bin",
-      "bytes": 1984,
-      "sha256": "c2c6efacbd7c97c031a5766f64f46ac6481dc0c1eeb440ece5a60c0ee5009ee5"
+      "bytes": 2428,
+      "sha256": "0d98c209130604fd16a473c64217a4e0ffbedb27696f9e2ee13659f2f318e15b"
     },
     {
       "name": "build/console_fs_init.bin",
       "bytes": 156,
-      "sha256": "737dc80a21efd4143fcc5abd4776fc57099bb90220b286b3aaa59a333ed8973f"
+      "sha256": "ce3d6f338d0e672b9a535f06e3123a926f0a3c779ba37ea3dbd20b428336ef74"
     },
     {
       "name": "build/console_fs_read.bin",
       "bytes": 156,
-      "sha256": "80dc3da710dd397aa3f58f9f292f9b283b4d9c5a9b1067709b24f48874de81b3"
+      "sha256": "e849580bde3d5d7557f7d80be7d756807619cd6cddb5552695799eb07e77218a"
     },
     {
       "name": "build/console_fs_protected.bin",
       "bytes": 276,
-      "sha256": "78f38d0592cef7ba2b745b065a61714bb94660709b3eb08079af9efafb92e7c8"
+      "sha256": "60f4b9aaa02b7be09530adee28905d1cdf0cbec2e03ff621017e4135587681b0"
     },
     {
       "name": "build/console_statistics.bin",
       "bytes": 182,
-      "sha256": "a160ed779700ae65b2cc09513740e4836fe209585e2eb273038b50873631f2b6"
+      "sha256": "39d8c9b284bd279215f836336651e3924885e4ad501452311c02939e3ee0225c"
     },
     {
       "name": "build/console_credit_data.bin",
       "bytes": 116,
-      "sha256": "55fa51a3464491a413140a3d02e1eb9345cd1f52ba51cec7a6c6a1b7f49aafc4"
+      "sha256": "b0298cfb068009543e727b0ea8580c7ac784ad67528299e941b03cb4e37c1da6"
     },
     {
       "name": "build/console_fs_error.bin",
       "bytes": 16,
-      "sha256": "7586f2776619e0d907fab44ea765fd5b69643990c3bd81f97868fb7976a2a86a"
+      "sha256": "26c19a4bd4e465e36207895b41cc0c95eb980a6bce7ca26a2cbb73a59ed2f718"
     },
     {
       "name": "build/console_acct_tail.bin",
@@ -1933,12 +2073,12 @@
     {
       "name": "build/console_capa_tail.bin",
       "bytes": 24,
-      "sha256": "b93fbd0cc79c4d64b792e30198096441e8bc7dd696182386de3ab4d59bb562c0"
+      "sha256": "78c8ac04ae5bda2ee4b77cfc6168c1dc4789f79f4a0bc8412a11f4c62c3f7f23"
     },
     {
       "name": "build/console_table_pool.bin",
       "bytes": 28,
-      "sha256": "af2a882fed1aeba1f438c6c59b02e8aa6bc74cd236b0397bde2baf5a1be22292"
+      "sha256": "178ed66efd4b4a6c3b454b5ffdb2d567067c4a7f464dc0a11d0c7b7a59dfa88b"
     },
     {
       "name": "build/console_statistics_pool_b.bin",
@@ -1947,13 +2087,13 @@
     },
     {
       "name": "game.elf",
-      "bytes": 48796,
-      "sha256": "124f6c9adc28dc8ccdd8067a10bebfb5f02978a0ca30a841b4708147d01b9a8d"
+      "bytes": 49012,
+      "sha256": "7e96d548fbc2f09943e091b9802b1b0d6b8c56777f5d2f3c9bc2e0810b037ff8"
     },
     {
       "name": "game.raw",
-      "bytes": 37498,
-      "sha256": "6658c9787bae9de26d8c030b59f34034b8182ba7094b574dee93846cff931cbe"
+      "bytes": 37598,
+      "sha256": "3392c720a875ff7bfe4439341c926ef5e8112cd053575916996cc8b5b2e08c94"
     },
     {
       "name": "game.ip.bin",
@@ -1962,13 +2102,13 @@
     },
     {
       "name": "game.iso",
-      "bytes": 14450688,
-      "sha256": "7c6332077aceb6741b86c817020798ee5d7b30289860b1624ed9d0d0bfc6f50f"
+      "bytes": 15128576,
+      "sha256": "253b7d9de091cd8eb5fde1caf78d9db4d0183ec6b5ec4a069cbc30cb042ebc80"
     },
     {
       "name": "game.bin",
-      "bytes": 16595712,
-      "sha256": "b3e70393291b5bca14dc1e2fddc0526d1326a1f0ef306a2afcc935682c622ad6"
+      "bytes": 17374224,
+      "sha256": "a0f4113cb75a5980f7d590414344a3d4b89c9f17aafa15ac5d3d566bace590ce"
     },
     {
       "name": "game.cue",
@@ -1976,9 +2116,29 @@
       "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
     },
     {
+      "name": "payload_manifest.json",
+      "bytes": 394146,
+      "sha256": "736938a2dd7d106faddc7612f6c73c30421f83a17aa6245a7b952286b1e84a8d"
+    },
+    {
+      "name": "disc_verification.json",
+      "bytes": 82057,
+      "sha256": "43756a11e5abe78b2b0412004544b973300bd88b4246b2d6536cb2a1c5ba8e00"
+    },
+    {
+      "name": "cd/PROGRAM.BIN",
+      "bytes": 1015808,
+      "sha256": "ad464a6937b873992329bb3d8162c6f8ed9ca938d88f06d3ea95b677e6bd8cde"
+    },
+    {
       "name": "build/packed_assets.json",
       "bytes": 117356,
       "sha256": "41415dd76fa3b4e9cd7cf60b44d96912cd686604feba31e2c7073277bec4555a"
+    },
+    {
+      "name": "cd/BOOTPG.BIN",
+      "bytes": 405764,
+      "sha256": "b41d9d508eba1cb929d0a329f659ddd9901017146eedafbd1098fedb2afc0749"
     }
   ]
 }

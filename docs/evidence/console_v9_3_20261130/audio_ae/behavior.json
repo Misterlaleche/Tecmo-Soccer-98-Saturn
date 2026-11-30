@@ -1,0 +1,153 @@
+{
+  "schema": "twc98-ae-demo-behavior-review-v1",
+  "scope": "Fresh complete AE raw capture, no emulator/build and no audition. Behavioral checks supplement identity-only analyzer checks.",
+  "expected_bin_sha256": "cad7f87c6b5b7abaa1ac6e604b328d482ed09e2851d5768b66a44a6a0e65f247",
+  "script_sha256": "219fe80d2abe1a33069fc447fc9338644ec6ad64e34d58f55707fa7cf2d97ef9",
+  "timing_sha256": "bf50315a62734becc5f769d135208cb27c4ac786cb123965dc55732f3414133d",
+  "wav_sha256": "2c19101cc1f9db72f2fcf80f0c1f41dff12d0c323b79ad55528c2f2318ffcc37",
+  "pcm_sha256": "620324544182fa590a0771be47a7e8f9f95eae3e11520c92ec2820fff572b231",
+  "checks": {
+    "all_27_identity_and_continuity_checks_pass": true,
+    "protected_inputs_unchanged": true,
+    "one_uncensored_complete_montage_with_neutral_input": true,
+    "scene_sequence_title_demo_logo_title": true,
+    "three_complete_pcm_periods_and_partial_fourth": true,
+    "nonzero_pcm_after_first_complete_period": true,
+    "signal_continues_through_montage_busy_fall": true,
+    "no_one_second_silence_between_first_signal_and_busy_fall": true,
+    "period_spread_under_one_nominal_frame": true,
+    "final_tempo_matches_corrected_repeat": true,
+    "final_seq0_loop_pointer_matches_exact_derived_bank": true,
+    "derived_bank_complete_unique_in_scsp": true,
+    "processed_seq0_stop_after_start": true,
+    "final_seq0_is_stopped": true,
+    "pcm_tail_after_final_signal_is_exact_zero_at_least_one_second": true,
+    "wav_and_pcm_hashes_reverified": true
+  },
+  "all_behavior_checks_pass": true,
+  "passages": [
+    {
+      "index": 1,
+      "start_sample": 631868,
+      "end_exclusive_sample": 3246542,
+      "start_seconds": 14.328072562358276,
+      "end_exclusive_seconds": 73.61773242630386,
+      "signal_span_samples": 2614674,
+      "signal_span_seconds": 59.28965986394558,
+      "complete": true
+    },
+    {
+      "index": 2,
+      "start_sample": 3252248,
+      "end_exclusive_sample": 5867028,
+      "start_seconds": 73.74712018140589,
+      "end_exclusive_seconds": 133.03918367346938,
+      "signal_span_samples": 2614780,
+      "signal_span_seconds": 59.29206349206349,
+      "complete": true
+    },
+    {
+      "index": 3,
+      "start_sample": 5872728,
+      "end_exclusive_sample": 8487392,
+      "start_seconds": 133.16843537414965,
+      "end_exclusive_seconds": 192.45786848072564,
+      "signal_span_samples": 2614664,
+      "signal_span_seconds": 59.28943310657596,
+      "complete": true
+    },
+    {
+      "index": 4,
+      "start_sample": 8493078,
+      "end_exclusive_sample": 8647755,
+      "start_seconds": 192.58680272108845,
+      "end_exclusive_seconds": 196.09421768707483,
+      "signal_span_samples": 154677,
+      "signal_span_seconds": 3.5074149659863947,
+      "complete": false
+    }
+  ],
+  "period_samples": [
+    2620380,
+    2620480,
+    2620350
+  ],
+  "period_seconds": [
+    59.41904761904762,
+    59.42131519274376,
+    59.41836734693877
+  ],
+  "period_spread_samples": 130,
+  "period_spread_seconds": 0.0029478458049886623,
+  "internal_zero_gaps": [
+    {
+      "first_sample_frame": 3246542,
+      "end_exclusive_sample_frame": 3252248,
+      "sample_frames": 5706,
+      "seconds": 0.1293877551020408
+    },
+    {
+      "first_sample_frame": 5867028,
+      "end_exclusive_sample_frame": 5872728,
+      "sample_frames": 5700,
+      "seconds": 0.1292517006802721
+    },
+    {
+      "first_sample_frame": 8487392,
+      "end_exclusive_sample_frame": 8493078,
+      "sample_frames": 5686,
+      "seconds": 0.1289342403628118
+    }
+  ],
+  "sum_internal_zero_gaps_seconds": 0.3875736961451247,
+  "post_first_period": {
+    "sample_frames": 5395507,
+    "any_nonzero_frames": 5380758,
+    "rms_left": 11343.391097568921,
+    "rms_right": 11083.143685352688
+  },
+  "pcm_envelope_comparison": [
+    {
+      "reference_passage": 1,
+      "candidate_passage": 2,
+      "blocks": 5928,
+      "block_ms": 10,
+      "zero_lag_correlation": 0.9339194689553534,
+      "best_correlation_within_50ms": 0.9339194689553534,
+      "best_lag_ms": 0
+    },
+    {
+      "reference_passage": 1,
+      "candidate_passage": 3,
+      "blocks": 5928,
+      "block_ms": 10,
+      "zero_lag_correlation": 0.9498702967681197,
+      "best_correlation_within_50ms": 0.9498702967681197,
+      "best_lag_ms": 0
+    }
+  ],
+  "signal_end_after_busy_fall_seconds_bounds": [
+    0.048367687074829746,
+    0.06505102040816269
+  ],
+  "zero_tail_seconds": 8.059773242630385,
+  "first_passage_difference_vs_historical_baseline_samples": -3,
+  "original_helper_status": {
+    "emulator_exit_code": 0,
+    "helper_exit": 1,
+    "resume_verified": false,
+    "audio_recording_validated": false,
+    "observer_success": false,
+    "failing_resume_checks": [
+      "source_frame_count_exceeds_short_fresh_boot"
+    ],
+    "unchanged_by_this_analysis": true
+  },
+  "limits": [
+    "PCM-defined passage landmarks are not exact event-loop instruction times.",
+    "RMS envelope correlations describe repeated temporal structure, not timbre or listening quality.",
+    "Endpoint tempo plus period durations do not form a continuous trace of every tempo write.",
+    "Processed history is circular and does not provide exact command times.",
+    "No synchronized video, full audition, physical Saturn, or final SAROO validation."
+  ]
+}

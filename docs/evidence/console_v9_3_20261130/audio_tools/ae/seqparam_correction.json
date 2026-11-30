@@ -1,0 +1,21 @@
+{
+  "original_analyzer": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/analysis_capture/post_reset/analyze_demo_capture.py",
+  "original_sha256": "9edf7d5f80d246c2a1326a932077c39934b3bd89cef85507fc6ac31199a0b089",
+  "corrected_analyzer": "/workspace/scratch/925ea4057de6/reviews/audio_ae/analyze_demo_capture_seqparam_v93.py",
+  "corrected_sha256": "0a101b74146a0811e631467a9b0da8b94b07facc69d42b2bb9e75c70ee46c8f9",
+  "original_unchanged": true,
+  "exact_expression_before": "'sequence_parameter':ring[i*16+1]",
+  "exact_expression_after": "'sequence_parameter':(ring[i*16+2] & 7)",
+  "before_test_exit": 1,
+  "after_test_exit": 0,
+  "driver_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+  "driver_evidence": {
+    "132c_1330": "Read command then ADDQ.L #2,A0, so parameter0 begins at record+2",
+    "1348_1354": "Copy command word and following parameter longs verbatim into history",
+    "18f2_1910": "Start/stop read (A0)+ into D0 as the sequence control number",
+    "4108": "ANDI.W #7,D0, then select 0x60-stride sequence work"
+  },
+  "observed_negative_fixture": "ae_return:02000700000000000000000000000ed0",
+  "observed_seq0_fixture": "ae_demo:020000000000000000000000000062d7",
+  "ae_natural_exit_result_changes": false
+}

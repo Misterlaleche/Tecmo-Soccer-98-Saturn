@@ -177,6 +177,8 @@ int main(void)
     reset();
     check(twc_cd_hw_read_sectors(100, 0, destination) < 0 && !twc_cd_status.commands, "zero sectors rejected before hardware");
     reset();
+    check(twc_cd_hw_read_sectors(100, 128, destination) == 0, "128-sector transport burst is supported");
+    reset();
     check(twc_cd_hw_read_sectors(100, TWC_CD_BATCH_SECTORS, destination) == 0, "full configured cap succeeds");
     check(arrivals == TWC_CD_BATCH_SECTORS && words == TWC_CD_BATCH_SECTORS * 512, "full cap exact arrivals/words");
     check(destination[0] == 0x98760000u && destination[TWC_CD_BATCH_SECTORS * 512 - 1] == (0x98760000u | (TWC_CD_BATCH_SECTORS * 512 - 1)), "full cap FIFO endpoints preserved");

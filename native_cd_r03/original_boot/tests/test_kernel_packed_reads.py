@@ -26,6 +26,7 @@ HARNESS=r'''
 #include "backend/twc_cd.h"
 #include "console/twc_console.h"
 #include "console/lz_codec.h"
+#include "console/motion_reuse.h"
 #include "fixtures.h"
 volatile TwcKernelReport twc_kernel_report;
 TwcCdReport twc_cd_status;
@@ -67,6 +68,7 @@ void twc_kit_cache_put(const char *name,const void *src,unsigned size,unsigned v
     assert(verified==twc_kernel_report.last_fnv1a32 && size==twc_kernel_report.last_size);
     assert(!memcmp(src,encoded?logical_data:raw_data,size));
 }
+void twc_transport_unpack(unsigned index,void *dst) {(void)index;(void)dst;assert(!"non-MOTION extent");}
 __FUNCTIONS__
 int main(int argc,char **argv) {
     void *low=mmap((void *)0x00200000u,0x100000,PROT_READ|PROT_WRITE,MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED,-1,0);
@@ -143,7 +145,7 @@ class KernelPackedReads(unittest.TestCase):
     def setUpClass(cls):
         cls.temp=tempfile.TemporaryDirectory(prefix="twc-kernel-packed-");cls.addClassCleanup(cls.temp.cleanup)
         path=Path(cls.temp.name);source=(BOOT/"kernel.c").read_text()
-        functions="\n".join(function(source,n) for n in ("fnv","destination_capacity","valid_name_pointer","read_fail","read_file"))
+        functions="\n".join(function(source,n) for n in ("twc_kernel_fnv","destination_capacity","valid_name_pointer","read_fail","read_file"))
         spec=importlib.util.spec_from_file_location("packed_reader_fixture",BOOT/"console/pack_assets.py")
         codec=importlib.util.module_from_spec(spec);spec.loader.exec_module(codec)
         logical=(b"TWC98-KIT-"*5567)[:55668];packed=codec.pack(logical);raw=b"UNCHANGED RAW FILE"*2
@@ -151,7 +153,7 @@ class KernelPackedReads(unittest.TestCase):
         (path/"fixtures.h").write_text(array("logical_data",logical)+array("packed_data",packed)+array("raw_data",raw)+f"#define LOGICAL_FNV 0x{codec.fnv(logical):08x}u\n")
         (path/"test.c").write_text(HARNESS.replace("__FUNCTIONS__",functions));cls.binary=path/"test"
         run=subprocess.run(["cc","-std=c99","-O2","-Wall","-Wextra","-Wno-pointer-to-int-cast",
-            "-I",str(BOOT),"-I",str(path),str(path/"test.c"),str(BOOT/"console/lz_codec.c"),"-o",str(cls.binary)],capture_output=True,text=True)
+            "-I",str(BOOT),"-I",str(path),str(path/"test.c"),str(BOOT/"console/lz_codec.c"),str(BOOT/"console/motion_reuse.c"),"-o",str(cls.binary)],capture_output=True,text=True)
         if run.returncode:raise RuntimeError(run.stderr)
 
     def run_case(self,name):

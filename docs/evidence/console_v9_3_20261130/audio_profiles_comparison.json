@@ -1,0 +1,91 @@
+{
+  "schema": "twc98-ae-af-audio-comparison-v1",
+  "script_sha256": "74c0d31993c66b0c0e0bfa674dfbf7eb776c4c398d2072ce817d215633b822ef",
+  "inputs": [
+    {
+      "profile": "AE CD_MODE",
+      "timing": "/workspace/scratch/925ea4057de6/reviews/audio_ae/final/timing.json",
+      "timing_sha256": "bf50315a62734becc5f769d135208cb27c4ac786cb123965dc55732f3414133d",
+      "bin_sha256": "cad7f87c6b5b7abaa1ac6e604b328d482ed09e2851d5768b66a44a6a0e65f247",
+      "wav_sha256": "2c19101cc1f9db72f2fcf80f0c1f41dff12d0c323b79ad55528c2f2318ffcc37"
+    },
+    {
+      "profile": "AF SAROO",
+      "timing": "/workspace/scratch/925ea4057de6/reviews/audio_af/timing.json",
+      "timing_sha256": "a871b2ad166a10e030bb015b92999b8afbe5bf2439a36547452a0e36945e8a32",
+      "bin_sha256": "a0f4113cb75a5980f7d590414344a3d4b89c9f17aafa15ac5d3d566bace590ce",
+      "wav_sha256": "12fcab547af232a1d7ec0d211cfe3c91073c0dac21f26246d33e6dd7a9954a42"
+    }
+  ],
+  "both_identity_audits_pass": true,
+  "both_behavior_audits_pass": true,
+  "demo_resources_identical": true,
+  "resources": {
+    "SE_05.BIN;1": {
+      "bytes": 398936,
+      "sha256": "ea520e1e048450941d822afab3caeadea7e6b180072ccbc54277a71a02b0b6a9"
+    },
+    "SE_05.SEQ;1": {
+      "bytes": 10072,
+      "sha256": "05377dd70972ba04f1ccf1147b859b83bb300a8a3118d43f3dd8e0ae8105c84d"
+    },
+    "SG_DRV.DAT;1": {
+      "bytes": 23920,
+      "sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000"
+    }
+  },
+  "final_sequence0_tempo_records_identical": true,
+  "final_sequence0_event_records_identical": true,
+  "processed_command_records_identical": true,
+  "ae_period_samples": [
+    2620380,
+    2620480,
+    2620350
+  ],
+  "af_period_samples": [
+    2620380,
+    2620478,
+    2620351
+  ],
+  "af_minus_ae_period_samples": [
+    0,
+    -2,
+    1
+  ],
+  "ae_gap_samples": [
+    5706,
+    5700,
+    5686
+  ],
+  "af_gap_samples": [
+    5700,
+    5694,
+    5688
+  ],
+  "cross_profile_rms_correlations": [
+    {
+      "passage": 1,
+      "rms_block_ms": 10,
+      "blocks": 5928,
+      "zero_lag_rms_correlation": 0.9887135127950862
+    },
+    {
+      "passage": 2,
+      "rms_block_ms": 10,
+      "blocks": 5929,
+      "zero_lag_rms_correlation": 0.9757181841050975
+    },
+    {
+      "passage": 3,
+      "rms_block_ms": 10,
+      "blocks": 5928,
+      "zero_lag_rms_correlation": 0.9781078186207557
+    }
+  ],
+  "full_pcm_identical": false,
+  "limits": [
+    "Separate native runs and separate exact-image identities, no cross-profile savestate transfer.",
+    "PCM envelopes and periods are timing evidence, not audition or bit-identical synthesis.",
+    "No physical Saturn/MODE/SAROO result is asserted."
+  ]
+}

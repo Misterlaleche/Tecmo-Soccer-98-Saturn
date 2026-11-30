@@ -27,10 +27,47 @@ def inside(root, name):
     return path
 
 
-def verify_generated_header(freeze, payload, frozen_sources):
+def verify_boot_program_transport(freeze, payload, frozen_paths):
+    """Check the prepared program and Jo container using the frozen inputs."""
+    if 'boot_program_transport' not in payload:
+        if 'cd/BOOTPG.BIN' in frozen_paths:
+            raise ValueError('Frozen boot transport lacks its prepared identity')
+        return False
+    transport = payload['boot_program_transport']
+    if (not isinstance(transport, dict) or transport.get('encoding') != 'JOLZ'
+            or transport.get('round_trip_verified') is not True
+            or payload.get('console_mode_enabled') is not True
+            or payload.get('console_cd_compression_enabled') is not True
+            or transport.get('logical_name') != 'PROGRAM.BIN' or transport.get('stored_name') != 'BOOTPG.BIN'):
+        raise ValueError('Invalid Jo boot transport profile or filenames')
+    if not {'cd/PROGRAM.BIN', 'cd/BOOTPG.BIN', 'payload_generated.h'}.issubset(frozen_paths):
+        raise ValueError('Jo boot transport files are missing from the freeze inventory')
+
+    raw = inside(freeze, 'cd/PROGRAM.BIN').read_bytes()
+    fnv = 2166136261
+    for byte in raw:
+        fnv = ((fnv ^ byte) * 16777619) & 0xffffffff
+    logical = (len(raw), hashlib.sha256(raw).hexdigest(), f'{fnv:08x}')
+    if (logical != (payload.get('copied_bytes'), payload.get('program_sha256'), payload.get('program_fnv1a32'))
+            or logical != (transport.get('logical_bytes'), transport.get('logical_sha256'),
+                           transport.get('logical_fnv1a32'))):
+        raise ValueError('Frozen PROGRAM.BIN differs from the prepared boot transport identity')
+    packed = inside(freeze, 'cd/BOOTPG.BIN').read_bytes()
+    if (not 8 < len(packed) < len(raw) or packed[:4] != b'JOLZ'
+            or int.from_bytes(packed[4:8], 'big') != len(raw)
+            or (len(packed), hashlib.sha256(packed).hexdigest())
+               != (transport.get('stored_bytes'), transport.get('stored_sha256'))):
+        raise ValueError('Frozen BOOTPG.BIN differs from its stored identity or JOLZ header')
+    return True
+
+
+def verify_generated_header(freeze, payload, frozen_sources, frozen_paths):
     """Validate the one derived compile input against its frozen payload."""
     name = 'native_cd_r03/original_boot/payload_generated.h'
+    jolz = verify_boot_program_transport(freeze, payload, frozen_paths)
     if name not in frozen_sources:
+        if jolz:
+            raise ValueError('Jo boot transport requires the compiled generated header snapshot')
         return []
     artifact = inside(freeze, 'payload_generated.h')
     if digest(artifact) != frozen_sources[name]:
@@ -41,7 +78,10 @@ def verify_generated_header(freeze, payload, frozen_sources):
                                  ('TRANSITION', 'transition_bytes', 'transition_fnv1a32')]:
         header += [f"#define TWC_{label}_BYTES {payload[size]}u",
                    f"#define TWC_{label}_FNV 0x{int(payload[checksum], 16):08x}u"]
-    header += [f"#define TWC_KERNEL_END 0x{payload['kernel_symbols']['_kernel_end']['address']:08x}u", '']
+    header.append(f"#define TWC_KERNEL_END 0x{payload['kernel_symbols']['_kernel_end']['address']:08x}u")
+    if jolz:
+        header.append('#define TWC_BOOT_PROGRAM_JOLZ 1')
+    header.append('')
     if artifact.read_bytes() != '\n'.join(header).encode('ascii'):
         raise ValueError('Generated header constants differ from the frozen payload manifest')
     return [dict(path=name, artifact='payload_generated.h', sha256=frozen_sources.pop(name),
@@ -129,7 +169,8 @@ def main():
     if not frozen_sources:
         raise ValueError('Frozen consumed-source inventory is required')
     payload = json.loads((freeze / 'payload_manifest.json').read_text())
-    generated_inputs = verify_generated_header(freeze, payload, frozen_sources)
+    frozen_paths = {row['path'] for row in frozen['files']}
+    generated_inputs = verify_generated_header(freeze, payload, frozen_sources, frozen_paths)
     if not frozen_sources:
         raise ValueError('Published non-generated compiled sources are required')
     target = 'CD_MODE' if a.target == 'MODE' else a.target

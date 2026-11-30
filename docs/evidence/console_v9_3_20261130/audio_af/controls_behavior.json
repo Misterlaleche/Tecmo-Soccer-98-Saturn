@@ -1,0 +1,1488 @@
+{
+  "schema": "twc98-short-audio-behavior-v1",
+  "script_sha256": "ee5e304afb826e4b4b47542c7156030dd0ca1c3101292646c32cc652dc6719ff",
+  "passed": true,
+  "captures": {
+    "pause": {
+      "independent_audit": "/workspace/scratch/925ea4057de6/reviews/audio_af/pause_independent.json",
+      "independent_audit_sha256": "94f24b07eb586edad4b5d48faab442bcc1113d22552668f5dc69837f4ae1741b",
+      "checks": {
+        "independent_audit_verified": true,
+        "wav_pcm_hashes_reverified": true,
+        "source_history_prefix_retained": true,
+        "native_frames_advance": true,
+        "pcm_has_signal": true,
+        "signal_reaches_last_sample": true,
+        "sequence7_remains_active": true,
+        "enters_pause": true
+      },
+      "passed": true,
+      "before": {
+        "path": "/tmp/tecmo-v93-runs/af_match_ready/emulator_state/mcs/game.37b0ff7e7491e4a94580d955f1cbffd0.mca",
+        "sha256": "7311df42398c5b60c956995786740289aa35d06e7731da7869dfae23ea210957",
+        "scene": 5,
+        "screen": 0,
+        "match_active": 1,
+        "montage_busy": 0,
+        "timer": 90,
+        "frames": 3624,
+        "clock": 3633,
+        "sequence_status": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "history_next_offset": 256,
+        "history_zero_suffix": true,
+        "history": [
+          {
+            "hex": "0d000000000000000000000000000001",
+            "command_id": 13,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0c000000000000000000000000000001",
+            "command_id": 12,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "08000000000000000000000000000000",
+            "command_id": 8,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0500073c000000000000000000000ad6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000740070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000700010500000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 7
+          },
+          {
+            "hex": "0500067f0000000000000000000001f6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "010006001d0100000000000000000001",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0500053c0000000000000000000000cb",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000540070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000500021e00000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 5
+          },
+          {
+            "hex": "0500067f0000000000000000000001d3",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000600130100000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0200050000000000000000000000036e",
+            "command_id": 2,
+            "sequence_parameter": 5
+          }
+        ],
+        "driver_prefix_matches": true
+      },
+      "after": {
+        "path": "/tmp/tecmo-v93-runs/af_pause/emulator_state/mcs/game.37b0ff7e7491e4a94580d955f1cbffd0.mca",
+        "sha256": "0c688d974bab597ee25f21f2c9d6d0126684a7f96c4265416fc385ca8eb809ef",
+        "scene": 5,
+        "screen": 4,
+        "match_active": 1,
+        "montage_busy": 0,
+        "timer": 90,
+        "frames": 3819,
+        "clock": 3663,
+        "sequence_status": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "history_next_offset": 256,
+        "history_zero_suffix": true,
+        "history": [
+          {
+            "hex": "0d000000000000000000000000000001",
+            "command_id": 13,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0c000000000000000000000000000001",
+            "command_id": 12,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "08000000000000000000000000000000",
+            "command_id": 8,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0500073c000000000000000000000ad6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000740070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000700010500000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 7
+          },
+          {
+            "hex": "0500067f0000000000000000000001f6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "010006001d0100000000000000000001",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0500053c0000000000000000000000cb",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000540070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000500021e00000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 5
+          },
+          {
+            "hex": "0500067f0000000000000000000001d3",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000600130100000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0200050000000000000000000000036e",
+            "command_id": 2,
+            "sequence_parameter": 5
+          }
+        ],
+        "driver_prefix_matches": true
+      },
+      "new_processed_commands": [],
+      "pcm": {
+        "wav_sha256": "33a9baa08fb1024f9d2357f00f99fb6e32c0e2c279cee6254faf5ddecb518ef0",
+        "pcm_sha256": "0f834c40f3790c9eb5975bd71beff8f676d4ab67733389f905160ea7633c1122",
+        "sample_frames": 143467,
+        "duration_seconds": 3.253219954648526,
+        "first_nonzero_seconds": 0.0,
+        "final_signal_end_seconds": 3.253219954648526,
+        "zero_tail_seconds": 0.0,
+        "rms_channels": [
+          3365.983664316505,
+          3365.983664316505
+        ]
+      }
+    },
+    "pause_hold": {
+      "independent_audit": "/workspace/scratch/925ea4057de6/reviews/audio_af/pause_hold_independent.json",
+      "independent_audit_sha256": "c7bf13df51f0816053681c6de8a12319968d8eb711c8e8f12ae17c652e1e84fb",
+      "checks": {
+        "independent_audit_verified": true,
+        "wav_pcm_hashes_reverified": true,
+        "source_history_prefix_retained": true,
+        "native_frames_advance": true,
+        "pcm_has_signal": true,
+        "signal_reaches_last_sample": true,
+        "sequence7_remains_active": true,
+        "pause_clock_and_timer_hold": true
+      },
+      "passed": true,
+      "before": {
+        "path": "/tmp/tecmo-v93-runs/af_pause/emulator_state/mcs/game.37b0ff7e7491e4a94580d955f1cbffd0.mca",
+        "sha256": "0c688d974bab597ee25f21f2c9d6d0126684a7f96c4265416fc385ca8eb809ef",
+        "scene": 5,
+        "screen": 4,
+        "match_active": 1,
+        "montage_busy": 0,
+        "timer": 90,
+        "frames": 3819,
+        "clock": 3663,
+        "sequence_status": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "history_next_offset": 256,
+        "history_zero_suffix": true,
+        "history": [
+          {
+            "hex": "0d000000000000000000000000000001",
+            "command_id": 13,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0c000000000000000000000000000001",
+            "command_id": 12,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "08000000000000000000000000000000",
+            "command_id": 8,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0500073c000000000000000000000ad6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000740070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000700010500000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 7
+          },
+          {
+            "hex": "0500067f0000000000000000000001f6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "010006001d0100000000000000000001",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0500053c0000000000000000000000cb",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000540070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000500021e00000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 5
+          },
+          {
+            "hex": "0500067f0000000000000000000001d3",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000600130100000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0200050000000000000000000000036e",
+            "command_id": 2,
+            "sequence_parameter": 5
+          }
+        ],
+        "driver_prefix_matches": true
+      },
+      "after": {
+        "path": "/tmp/tecmo-v93-runs/af_pause_hold/emulator_state/mcs/game.37b0ff7e7491e4a94580d955f1cbffd0.mca",
+        "sha256": "bb07d84cda7c90066534691b96db7533344fe48579aa7ea047367574f63d83b2",
+        "scene": 5,
+        "screen": 4,
+        "match_active": 1,
+        "montage_busy": 0,
+        "timer": 90,
+        "frames": 4015,
+        "clock": 3663,
+        "sequence_status": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "history_next_offset": 256,
+        "history_zero_suffix": true,
+        "history": [
+          {
+            "hex": "0d000000000000000000000000000001",
+            "command_id": 13,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0c000000000000000000000000000001",
+            "command_id": 12,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "08000000000000000000000000000000",
+            "command_id": 8,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0500073c000000000000000000000ad6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000740070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000700010500000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 7
+          },
+          {
+            "hex": "0500067f0000000000000000000001f6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "010006001d0100000000000000000001",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0500053c0000000000000000000000cb",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000540070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000500021e00000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 5
+          },
+          {
+            "hex": "0500067f0000000000000000000001d3",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000600130100000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0200050000000000000000000000036e",
+            "command_id": 2,
+            "sequence_parameter": 5
+          }
+        ],
+        "driver_prefix_matches": true
+      },
+      "new_processed_commands": [],
+      "pcm": {
+        "wav_sha256": "dc120a20593341423951afef5aa27a3ba6bee330fd477fd93c68e6c8b86ef48a",
+        "pcm_sha256": "0667f7ba0e12ffbe2e15cca563e5222236f9085d51fca663b22f5744dfcb9f20",
+        "sample_frames": 144204,
+        "duration_seconds": 3.2699319727891156,
+        "first_nonzero_seconds": 0.0,
+        "final_signal_end_seconds": 3.2699319727891156,
+        "zero_tail_seconds": 0.0,
+        "rms_channels": [
+          3347.56399298205,
+          3347.56399298205
+        ]
+      }
+    },
+    "resume": {
+      "independent_audit": "/workspace/scratch/925ea4057de6/reviews/audio_af/resume_independent.json",
+      "independent_audit_sha256": "0b97fabe368dfd09b82f60f76ebca24ea029afbb21ba3360c826d40638f71b78",
+      "checks": {
+        "independent_audit_verified": true,
+        "wav_pcm_hashes_reverified": true,
+        "source_history_prefix_retained": true,
+        "native_frames_advance": true,
+        "pcm_has_signal": true,
+        "signal_reaches_last_sample": true,
+        "sequence7_remains_active": true,
+        "resume_clock_advances": true
+      },
+      "passed": true,
+      "before": {
+        "path": "/tmp/tecmo-v93-runs/af_pause_hold/emulator_state/mcs/game.37b0ff7e7491e4a94580d955f1cbffd0.mca",
+        "sha256": "bb07d84cda7c90066534691b96db7533344fe48579aa7ea047367574f63d83b2",
+        "scene": 5,
+        "screen": 4,
+        "match_active": 1,
+        "montage_busy": 0,
+        "timer": 90,
+        "frames": 4015,
+        "clock": 3663,
+        "sequence_status": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "history_next_offset": 256,
+        "history_zero_suffix": true,
+        "history": [
+          {
+            "hex": "0d000000000000000000000000000001",
+            "command_id": 13,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0c000000000000000000000000000001",
+            "command_id": 12,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "08000000000000000000000000000000",
+            "command_id": 8,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0500073c000000000000000000000ad6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000740070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000700010500000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 7
+          },
+          {
+            "hex": "0500067f0000000000000000000001f6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "010006001d0100000000000000000001",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0500053c0000000000000000000000cb",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000540070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000500021e00000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 5
+          },
+          {
+            "hex": "0500067f0000000000000000000001d3",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000600130100000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0200050000000000000000000000036e",
+            "command_id": 2,
+            "sequence_parameter": 5
+          }
+        ],
+        "driver_prefix_matches": true
+      },
+      "after": {
+        "path": "/tmp/tecmo-v93-runs/af_resume/emulator_state/mcs/game.37b0ff7e7491e4a94580d955f1cbffd0.mca",
+        "sha256": "ef97ef52841107905392fc4bccd4b23b43bd25236a72184383d39b2c41e21af6",
+        "scene": 5,
+        "screen": 0,
+        "match_active": 1,
+        "montage_busy": 0,
+        "timer": 90,
+        "frames": 4215,
+        "clock": 3804,
+        "sequence_status": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "history_next_offset": 304,
+        "history_zero_suffix": true,
+        "history": [
+          {
+            "hex": "0d000000000000000000000000000001",
+            "command_id": 13,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0c000000000000000000000000000001",
+            "command_id": 12,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "08000000000000000000000000000000",
+            "command_id": 8,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0500073c000000000000000000000ad6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000740070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000700010500000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 7
+          },
+          {
+            "hex": "0500067f0000000000000000000001f6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "010006001d0100000000000000000001",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0500053c0000000000000000000000cb",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000540070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000500021e00000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 5
+          },
+          {
+            "hex": "0500067f0000000000000000000001d3",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000600130100000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0200050000000000000000000000036e",
+            "command_id": 2,
+            "sequence_parameter": 5
+          },
+          {
+            "hex": "0500063c000000000000000000001228",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000001",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000600021e00000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 6
+          }
+        ],
+        "driver_prefix_matches": true
+      },
+      "new_processed_commands": [
+        {
+          "hex": "0500063c000000000000000000001228",
+          "command_id": 5,
+          "sequence_parameter": null
+        },
+        {
+          "hex": "0e000640070100000000000000000001",
+          "command_id": 14,
+          "sequence_parameter": null
+        },
+        {
+          "hex": "01000600021e00000000000000000000",
+          "command_id": 1,
+          "sequence_parameter": 6
+        }
+      ],
+      "pcm": {
+        "wav_sha256": "0cc710cbd220b376539576278c5e736b5462bb8eeac3eb7485249101043ab338",
+        "pcm_sha256": "d680e79de3ac1d01182ed611a11ea59acc968cf9b4da3d62581fbeef0dd500a9",
+        "sample_frames": 147147,
+        "duration_seconds": 3.3366666666666664,
+        "first_nonzero_seconds": 0.0,
+        "final_signal_end_seconds": 3.3366666666666664,
+        "zero_tail_seconds": 0.0,
+        "rms_channels": [
+          3874.804352222278,
+          3874.804352222278
+        ]
+      }
+    },
+    "return": {
+      "independent_audit": "/workspace/scratch/925ea4057de6/reviews/audio_af/return_independent.json",
+      "independent_audit_sha256": "74a8fe24c7aef581624787f3dc2cbb24ca6579694495a3aa169ef7b4ab3a71da",
+      "checks": {
+        "independent_audit_verified": true,
+        "wav_pcm_hashes_reverified": true,
+        "source_history_prefix_retained": true,
+        "native_frames_advance": true,
+        "pcm_has_signal": true,
+        "returns_to_title": true,
+        "all_eight_sequences_stopped": true,
+        "final_zero_tail_at_least_one_second": true,
+        "sequence7_stop_processed": true
+      },
+      "passed": true,
+      "before": {
+        "path": "/tmp/tecmo-v93-runs/af_pause_hold/emulator_state/mcs/game.37b0ff7e7491e4a94580d955f1cbffd0.mca",
+        "sha256": "bb07d84cda7c90066534691b96db7533344fe48579aa7ea047367574f63d83b2",
+        "scene": 5,
+        "screen": 4,
+        "match_active": 1,
+        "montage_busy": 0,
+        "timer": 90,
+        "frames": 4015,
+        "clock": 3663,
+        "sequence_status": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "history_next_offset": 256,
+        "history_zero_suffix": true,
+        "history": [
+          {
+            "hex": "0d000000000000000000000000000001",
+            "command_id": 13,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0c000000000000000000000000000001",
+            "command_id": 12,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "08000000000000000000000000000000",
+            "command_id": 8,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0500073c000000000000000000000ad6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000740070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000700010500000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 7
+          },
+          {
+            "hex": "0500067f0000000000000000000001f6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "010006001d0100000000000000000001",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0500053c0000000000000000000000cb",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000540070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000500021e00000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 5
+          },
+          {
+            "hex": "0500067f0000000000000000000001d3",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000600130100000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0200050000000000000000000000036e",
+            "command_id": 2,
+            "sequence_parameter": 5
+          }
+        ],
+        "driver_prefix_matches": true
+      },
+      "after": {
+        "path": "/tmp/tecmo-v93-runs/af_return/emulator_state/mcs/game.37b0ff7e7491e4a94580d955f1cbffd0.mca",
+        "sha256": "fb832e9bf86efe9969e3964992bcceded2efcdfc29900748ed426cbbc00e7cdf",
+        "scene": 1,
+        "screen": 0,
+        "match_active": 0,
+        "montage_busy": 0,
+        "timer": 90,
+        "frames": 4350,
+        "clock": 3930,
+        "sequence_status": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "history_next_offset": 272,
+        "history_zero_suffix": true,
+        "history": [
+          {
+            "hex": "0d000000000000000000000000000001",
+            "command_id": 13,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0c000000000000000000000000000001",
+            "command_id": 12,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "08000000000000000000000000000000",
+            "command_id": 8,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0500073c000000000000000000000ad6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000740070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000700010500000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 7
+          },
+          {
+            "hex": "0500067f0000000000000000000001f6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "010006001d0100000000000000000001",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0500053c0000000000000000000000cb",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000540070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000500021e00000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 5
+          },
+          {
+            "hex": "0500067f0000000000000000000001d3",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000600130100000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0200050000000000000000000000036e",
+            "command_id": 2,
+            "sequence_parameter": 5
+          },
+          {
+            "hex": "02000700000000000000000000001072",
+            "command_id": 2,
+            "sequence_parameter": 7
+          }
+        ],
+        "driver_prefix_matches": true
+      },
+      "new_processed_commands": [
+        {
+          "hex": "02000700000000000000000000001072",
+          "command_id": 2,
+          "sequence_parameter": 7
+        }
+      ],
+      "pcm": {
+        "wav_sha256": "d4bb77b51c8d0a759a22c96dfa86a38e7a890c26c0f3f710fbf37a2ee690481a",
+        "pcm_sha256": "5dd8861c97ff2e98bbd1284d81b4bff20f57e98c06cd9f798e57e9af3d493483",
+        "sample_frames": 246473,
+        "duration_seconds": 5.588956916099773,
+        "first_nonzero_seconds": 0.0,
+        "final_signal_end_seconds": 1.1911791383219954,
+        "zero_tail_seconds": 4.397777777777778,
+        "rms_channels": [
+          1552.2669355840019,
+          1552.2669355840019
+        ]
+      }
+    },
+    "chord_title": {
+      "independent_audit": "/workspace/scratch/925ea4057de6/reviews/audio_af/chord_title_independent.json",
+      "independent_audit_sha256": "4adcf5502334b6da4ea4e2becaa66d6cc7f275124e3fe87b8251fed4ef02064c",
+      "checks": {
+        "independent_audit_verified": true,
+        "wav_pcm_hashes_reverified": true,
+        "source_history_prefix_retained": true,
+        "native_frames_advance": true,
+        "pcm_has_signal": true,
+        "returns_to_title": true,
+        "all_eight_sequences_stopped": true,
+        "final_zero_tail_at_least_one_second": true,
+        "sequence7_stop_processed": true
+      },
+      "passed": true,
+      "before": {
+        "path": "/tmp/tecmo-v93-runs/af_resume/emulator_state/mcs/game.37b0ff7e7491e4a94580d955f1cbffd0.mca",
+        "sha256": "ef97ef52841107905392fc4bccd4b23b43bd25236a72184383d39b2c41e21af6",
+        "scene": 5,
+        "screen": 0,
+        "match_active": 1,
+        "montage_busy": 0,
+        "timer": 90,
+        "frames": 4215,
+        "clock": 3804,
+        "sequence_status": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          1
+        ],
+        "history_next_offset": 304,
+        "history_zero_suffix": true,
+        "history": [
+          {
+            "hex": "0d000000000000000000000000000001",
+            "command_id": 13,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0c000000000000000000000000000001",
+            "command_id": 12,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "08000000000000000000000000000000",
+            "command_id": 8,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0500073c000000000000000000000ad6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000740070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000700010500000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 7
+          },
+          {
+            "hex": "0500067f0000000000000000000001f6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "010006001d0100000000000000000001",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0500053c0000000000000000000000cb",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000540070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000500021e00000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 5
+          },
+          {
+            "hex": "0500067f0000000000000000000001d3",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000600130100000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0200050000000000000000000000036e",
+            "command_id": 2,
+            "sequence_parameter": 5
+          },
+          {
+            "hex": "0500063c000000000000000000001228",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000001",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000600021e00000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 6
+          }
+        ],
+        "driver_prefix_matches": true
+      },
+      "after": {
+        "path": "/tmp/tecmo-v93-runs/af_chord_title/emulator_state/mcs/game.37b0ff7e7491e4a94580d955f1cbffd0.mca",
+        "sha256": "61fb840e380856a4411e0422f9b2433d48c13d689c025617d50bd19d0f4b7055",
+        "scene": 1,
+        "screen": 0,
+        "match_active": 0,
+        "montage_busy": 0,
+        "timer": 90,
+        "frames": 4619,
+        "clock": 4209,
+        "sequence_status": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "history_next_offset": 384,
+        "history_zero_suffix": true,
+        "history": [
+          {
+            "hex": "0d000000000000000000000000000001",
+            "command_id": 13,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0c000000000000000000000000000001",
+            "command_id": 12,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "08000000000000000000000000000000",
+            "command_id": 8,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0500073c000000000000000000000ad6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000740070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000700010500000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 7
+          },
+          {
+            "hex": "0500067f0000000000000000000001f6",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "010006001d0100000000000000000001",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0500053c0000000000000000000000cb",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000540070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000500021e00000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 5
+          },
+          {
+            "hex": "0500067f0000000000000000000001d3",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000600130100000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0200050000000000000000000000036e",
+            "command_id": 2,
+            "sequence_parameter": 5
+          },
+          {
+            "hex": "0500063c000000000000000000001228",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000640070100000000000000000001",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000600021e00000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "0500057f000000000000000000000294",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0e000540070100000000000000000000",
+            "command_id": 14,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000500081400000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 5
+          },
+          {
+            "hex": "020006000000000000000000000000ea",
+            "command_id": 2,
+            "sequence_parameter": 6
+          },
+          {
+            "hex": "02000700000000000000000000000017",
+            "command_id": 2,
+            "sequence_parameter": 7
+          }
+        ],
+        "driver_prefix_matches": true
+      },
+      "new_processed_commands": [
+        {
+          "hex": "0500057f000000000000000000000294",
+          "command_id": 5,
+          "sequence_parameter": null
+        },
+        {
+          "hex": "0e000540070100000000000000000000",
+          "command_id": 14,
+          "sequence_parameter": null
+        },
+        {
+          "hex": "01000500081400000000000000000000",
+          "command_id": 1,
+          "sequence_parameter": 5
+        },
+        {
+          "hex": "020006000000000000000000000000ea",
+          "command_id": 2,
+          "sequence_parameter": 6
+        },
+        {
+          "hex": "02000700000000000000000000000017",
+          "command_id": 2,
+          "sequence_parameter": 7
+        }
+      ],
+      "pcm": {
+        "wav_sha256": "47e0c823fe1f9ec92f86ca499c82925864e1b163f2056c941fbb5dd673ea9242",
+        "pcm_sha256": "4c6a8acb3d40e9ef4097ddf8cf8856673cac708c6d8b07de60e9085f9e070d62",
+        "sample_frames": 297237,
+        "duration_seconds": 6.740068027210884,
+        "first_nonzero_seconds": 0.0,
+        "final_signal_end_seconds": 0.5603174603174603,
+        "zero_tail_seconds": 6.179750566893424,
+        "rms_channels": [
+          1660.101265593787,
+          1660.101265593787
+        ]
+      }
+    },
+    "demo_start_exit": {
+      "independent_audit": "/workspace/scratch/925ea4057de6/reviews/audio_af/demo_start_exit_independent.json",
+      "independent_audit_sha256": "6a64a5dc6de32e224b5b66defb307d5d0099ff850facd98acd734c9279073e8c",
+      "checks": {
+        "independent_audit_verified": true,
+        "wav_pcm_hashes_reverified": true,
+        "source_history_prefix_retained": true,
+        "native_frames_advance": true,
+        "pcm_has_signal": true,
+        "returns_to_title": true,
+        "all_eight_sequences_stopped": true,
+        "final_zero_tail_at_least_one_second": true,
+        "demo_was_running": true,
+        "demo_stop_processed_and_menu_open": true
+      },
+      "passed": true,
+      "before": {
+        "path": "/tmp/tecmo-v93-runs/af_demo_mid/emulator_state/mcs/game.37b0ff7e7491e4a94580d955f1cbffd0.mca",
+        "sha256": "43ac8e419f7528a18448366e1ac55d45224f4b5ff147b1a0d400e75f52cfd85c",
+        "scene": 3,
+        "screen": 0,
+        "match_active": 0,
+        "montage_busy": 1,
+        "timer": 90,
+        "frames": 2292,
+        "clock": 2298,
+        "sequence_status": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "history_next_offset": 80,
+        "history_zero_suffix": true,
+        "history": [
+          {
+            "hex": "0d000000000000000000000000000001",
+            "command_id": 13,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0c000000000000000000000000000001",
+            "command_id": 12,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "08000000000000000000000000000000",
+            "command_id": 8,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0500007f0000000000000000000017ac",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000000010100000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 0
+          }
+        ],
+        "driver_prefix_matches": true
+      },
+      "after": {
+        "path": "/tmp/tecmo-v93-runs/af_demo_start_exit/emulator_state/mcs/game.37b0ff7e7491e4a94580d955f1cbffd0.mca",
+        "sha256": "397819ffd7767fae120515de6adbf75f17c49de6c7c087ed81226a1d0ff9c52b",
+        "scene": 1,
+        "screen": 1,
+        "match_active": 0,
+        "montage_busy": 0,
+        "timer": 90,
+        "frames": 2627,
+        "clock": 2634,
+        "sequence_status": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "history_next_offset": 96,
+        "history_zero_suffix": true,
+        "history": [
+          {
+            "hex": "0d000000000000000000000000000001",
+            "command_id": 13,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0c000000000000000000000000000001",
+            "command_id": 12,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "08000000000000000000000000000000",
+            "command_id": 8,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "0500007f0000000000000000000017ac",
+            "command_id": 5,
+            "sequence_parameter": null
+          },
+          {
+            "hex": "01000000010100000000000000000000",
+            "command_id": 1,
+            "sequence_parameter": 0
+          },
+          {
+            "hex": "02000000000000000000000000001187",
+            "command_id": 2,
+            "sequence_parameter": 0
+          }
+        ],
+        "driver_prefix_matches": true
+      },
+      "new_processed_commands": [
+        {
+          "hex": "02000000000000000000000000001187",
+          "command_id": 2,
+          "sequence_parameter": 0
+        }
+      ],
+      "pcm": {
+        "wav_sha256": "c9815a68cc40992f33cf36d52fc922e1c1e06a6c9ca83cd3e0ed125597f1e0f0",
+        "pcm_sha256": "93018a9e0203fb705a562cf06feecbcbc236f9a7f7ec700387dbd12efc9141c1",
+        "sample_frames": 246470,
+        "duration_seconds": 5.588888888888889,
+        "first_nonzero_seconds": 0.0,
+        "final_signal_end_seconds": 0.9352154195011337,
+        "zero_tail_seconds": 4.653673469387755,
+        "rms_channels": [
+          2381.092591875186,
+          2381.092591875186
+        ]
+      }
+    }
+  },
+  "limits": [
+    "No listening or synchronized video; generated emulator PCM only.",
+    "Command history is circular; additions are attributed only when the full source prefix survives.",
+    "Sequence control number is byte2 low3 bits, never the reserved header byte1.",
+    "A stop in history establishes processing by the endpoint, not an exact PCM stop timestamp.",
+    "Pause actor/control validation beyond recorded fields is separate."
+  ]
+}

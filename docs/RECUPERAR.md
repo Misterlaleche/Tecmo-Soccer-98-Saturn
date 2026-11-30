@@ -1,14 +1,37 @@
 # Recuperar el proyecto y reconstruir los discos
 
-## Checkpoint de trabajo v9.3 recuperado
+## Checkpoint final v9.3
 
-Las fuentes actuales incluyen las optimizaciones y la corrección de demo de
-v9.3, todavía sin entrega final. El estado y los límites de evidencia están
-en [ESTADO](ESTADO.md) y en la [evidencia recuperada](evidence/console_v9_3_20261130_preopt/README.md).
-Los flags adicionales sobre la receta v9.2 son `--console-audio-reuse` y
-`--console-demo-loop`; el segundo perfil añade `--saroo`. Congelar cada perfil
-antes de compilar otro. Las reconstrucciones con distinto SHA necesitan
-capturas propias. La última entrega cerrada sigue siendo v9.2.
+La entrega vigente es **AE CD/MODE y AF SAROO**, aceptada en software y
+pendiente de hardware físico. [CONSOLE_V9_3](CONSOLE_V9_3.md) contiene el
+comando completo y las identidades; su
+[evidencia](evidence/console_v9_3_20261130/README.md) distingue todas las
+capturas finales de las comparaciones históricas.
+
+La subida del checkpoint fue bloqueada por la revisión automática de
+autorización. Si el remoto sigue en `ee69ea8d067e82644ea250226f0c9de2ac742662`,
+usar el ZIP de recuperación de código: incluye bundle incremental, parche,
+hashes y comandos exactos con el commit final. El bundle necesita esa base;
+no es un clon autónomo ni contiene ROM, BIOS o SDK. Se comprueba su recuperación
+en un repositorio aislado antes de entregar. No asumir que una referencia
+remota contiene los cambios sólo porque exista un commit local.
+
+El respaldo de evidencias separado conserva freezes AE/AF, estados, vídeos,
+PCM, trazas, scripts y eventos con manifiesto relativo. Los recibos retienen
+sus rutas absolutas históricas y no se reescriben. El auditor actual no ofrece
+un mapa de relocalización: hay que restaurar las rutas originales o enlaces
+equivalentes verificados antes de ejecutarlo. Otra ubicación requiere un
+adaptador de rutas y validación propia. La prueba del bundle aislado verifica
+las fuentes, no esa relocalización de estados. Para reanudar las capturas
+se necesitan sus discos exactos y el mismo emulador/BIOS aportados. Una
+reconstrucción con otro hash requiere capturas nuevas, aunque sus payloads
+coincidan.
+
+Los flags sobre la receta v9.2 añaden `--console-audio-reuse` y
+`--console-demo-loop`; el perfil SAROO añade `--saroo`. El transporte nuevo
+BOOTPG/STREAMS se prepara con los scripts actuales al habilitar la compresión.
+Congelar cada perfil antes de compilar el siguiente. Los límites de kernel y
+runtime permanecen sin ampliar.
 
 ## 1. Qué conserva este repositorio
 
@@ -35,7 +58,7 @@ implementación y recursos completos de validación auditiva exhaustiva.
 
 ### Elegir la identidad antes de reconstruir
 
-La última entrega cerrada es **v9.2: V para CD/MODE y W para SAROO**. Ambos perfiles
+La entrega anterior **v9.2: V para CD/MODE y W para SAROO** conserva su identidad. Ambos perfiles
 tienen identidad 17/17, auditoría de 16 estados nativos y seis casos de
 controles correctos en software. La [guía v9.2](CONSOLE_V9_2.md) reúne las
 instrucciones de compilación, límites y resultados; su
@@ -72,6 +95,8 @@ No sustituye retrospectivamente las imágenes de los estados históricos.
 
 | Imagen | SHA-256 de `game.bin` | Uso |
 | --- | --- | --- |
+| v9.3 AE CD/MODE | `cad7f87c6b5b7abaa1ac6e604b328d482ed09e2851d5768b66a44a6a0e65f247` | Cargas reducidas, demo completa y 27 capturas propias verificadas |
+| v9.3 AF SAROO | `a0f4113cb75a5980f7d590414344a3d4b89c9f17aafa15ac5d3d566bace590ce` | Perfil SAROO independiente, demo completa y 20 capturas verificadas |
 | v9.2 V CD/MODE | `e1d9cde6fbc3a550cdccb54feb522ed22f6ca02f524e22c97fc35fe54a71909d` | Loader inicial único y completo; 17 capturas propias verificadas en software |
 | v9.2 W SAROO | `f7122de00b200061e7125c4063dde86909891e9795e8fe8e2ac4ade1aabc2f2b` | Perfil SAROO con la misma corrección; 17 capturas propias verificadas en software |
 | v9.1 N CD/MODE, histórico | `77025c5922c4696af13871fc15bb760ed4da27ff78d6cda3825cd2541aa11851` | Regresión física comunicada; conserva 17 capturas históricas |

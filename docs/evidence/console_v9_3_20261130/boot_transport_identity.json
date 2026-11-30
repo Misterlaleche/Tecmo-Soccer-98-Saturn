@@ -1,0 +1,161 @@
+{
+  "scope": "Read-only receipts, actual file hashes, and bootstrap payload identity; no emulator or build",
+  "runs": {
+    "aa": {
+      "run_path": "/tmp/tecmo-v93-runs/aa_boot_video/run.json",
+      "run_sha256": "ce5e0b704059f5e4c26cd0e68afea949e3dd60cf539b9b5e903aba55edcfcd24",
+      "build": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/aa_recovered",
+      "bin_sha256": "b5ad847acd27dca969d92ae3ea9037964ab66cc5b0743f520fc3241b5ed03b22",
+      "video": "/tmp/tecmo-v93-runs/aa_boot_video/capture.mp4",
+      "video_sha256": "0fa9861513dfe8d52bb3f3904ab3c4e27aa5ae81b1c94d5f86289fb1fe28de43",
+      "mca_path": "/tmp/tecmo-v93-runs/aa_boot_video/emulator_state/mcs/game.ea56f9369705f14e7be1794e62fbf5ed.mca",
+      "mca_sha256": "78caf4ccb63dec23d1b44ad15e2f7f51c3f161c305d417c5d33427cbbcede857",
+      "same_input_before_after": true,
+      "sound_enabled": false,
+      "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+      "kernel_sha256": "c709161c68e3ff605fb25f7c0edd37cd6e29543a1db64c4ddd719b61f9b166f8",
+      "program_sha256": "90d8cc6bac3326c540e31f47044264825364ecbb171013c2b17c637f73911267",
+      "transition_sha256": "74c4db6513924be4e03fe533fa2d9dbbcac64e327a35db09d9adb3a048f90e95",
+      "runtime_sha256": "0ba113ca8902078b8b9f27aad7007c44c77acd6b3e5e33b270603a58b2f8e14f",
+      "payload_manifest_sha256": "68a47eb0a8ad3882860003693b770a7bbab9be2d6f41996ea194f7ed89711213",
+      "metrics_path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/aa_boot_video_review/video_metrics.json",
+      "metrics_sha256": "656d51e3807f3cf54a882fcb09c7d642f90ff9e2d946949a7ea54fa1c27c6847",
+      "frame_metrics_sha256": "b78c32dad4d03cac6a40dd240db11b20729dea4d3bfb9ca73cbdbcf19e6ed6c2",
+      "selected": [
+        {
+          "frame": 686,
+          "seconds": 11.478133,
+          "path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/boot_comparison/aa_boundaries/frame_00686.png",
+          "decoded_rgb_sha256": "6cd31624e48f7ee6732472bfbed605b552c96919cb40d31fcd8687cfa58669c2",
+          "png_sha256": "a5997c8e2a239a81a2f2de42c1492c58939af9df7c7e26bbb20d826751d9edad"
+        },
+        {
+          "frame": 707,
+          "seconds": 11.828483,
+          "path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/boot_comparison/aa_boundaries/frame_00707.png",
+          "decoded_rgb_sha256": "95d1b56c8fcede695415d21c91bf1517b1d80b312c225bd3cc6f04247361fc00",
+          "png_sha256": "410972175c25a03366c0eb85413848edfacf49bd654f910dab1cd9af63c41506"
+        },
+        {
+          "frame": 980,
+          "seconds": 16.383033,
+          "path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/boot_comparison/aa_boundaries/frame_00980.png",
+          "decoded_rgb_sha256": "dc6299de3b1037fbfeded25c84af9e86a12a7ecda4685c877bd3e26c1633c69a",
+          "png_sha256": "3c79bae295f34c169f701e671f4ed1d1690150e9740158b46f5e11c3d341c056"
+        },
+        {
+          "frame": 981,
+          "seconds": 16.399717,
+          "path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/boot_comparison/aa_boundaries/frame_00981.png",
+          "decoded_rgb_sha256": "0b150fd32588b1daca5569992ebe559c0102c837306b1af4c44d35128ec58366",
+          "png_sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+        },
+        {
+          "frame": 1317,
+          "seconds": 22.005317,
+          "path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/boot_comparison/aa_boundaries/frame_01317.png",
+          "decoded_rgb_sha256": "0b150fd32588b1daca5569992ebe559c0102c837306b1af4c44d35128ec58366",
+          "png_sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+        },
+        {
+          "frame": 1318,
+          "seconds": 22.022,
+          "path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/boot_comparison/aa_boundaries/frame_01318.png",
+          "decoded_rgb_sha256": "e78c33bdc34d8a48c87beed88f2bd78a71db530cce70d47c74cd32920d4962ed",
+          "png_sha256": "2cd89d7cc4de10a66a40413b8a657a623de35e1667a2512eaa2ae971b22274a9"
+        },
+        {
+          "frame": 1336,
+          "seconds": 22.3223,
+          "path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/boot_comparison/aa_boundaries/frame_01336.png",
+          "decoded_rgb_sha256": "51d9262db42d38dd8bc9e1d72a9172e1910b3fdfd1b273171763bd96dfe6b971",
+          "png_sha256": "fdde2ee28074a83e243d3e7c290bd8bb1a3eff2f7d2d2234d275427c5a23a07d"
+        }
+      ]
+    },
+    "ac": {
+      "run_path": "/tmp/tecmo-v93-runs/ac_boot_video/run.json",
+      "run_sha256": "c21d692ec0051f9ccc1259d9643eb173005f9e9f93d9754bf7e89634ddcf725b",
+      "build": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/build_ac_jolz",
+      "bin_sha256": "a43956e067f1fd1b1a422083234d359f1f9c13967dc4586b8d44dc6d3a3f426e",
+      "video": "/tmp/tecmo-v93-runs/ac_boot_video/capture.mp4",
+      "video_sha256": "1c92a4e56e2410efe3cd8b53f6c27e77b24c090a9f51928466c27ee901f27a3a",
+      "mca_path": "/tmp/tecmo-v93-runs/ac_boot_video/emulator_state/mcs/game.2cf933c475c757104bfa0cdf21ccc8b4.mca",
+      "mca_sha256": "1b3326372b450444ff06f7723d6f85c15c4a6c48d94896a915ff9120da17253e",
+      "same_input_before_after": true,
+      "sound_enabled": false,
+      "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+      "kernel_sha256": "c709161c68e3ff605fb25f7c0edd37cd6e29543a1db64c4ddd719b61f9b166f8",
+      "program_sha256": "90d8cc6bac3326c540e31f47044264825364ecbb171013c2b17c637f73911267",
+      "transition_sha256": "74c4db6513924be4e03fe533fa2d9dbbcac64e327a35db09d9adb3a048f90e95",
+      "runtime_sha256": "0ba113ca8902078b8b9f27aad7007c44c77acd6b3e5e33b270603a58b2f8e14f",
+      "payload_manifest_sha256": "f7fad1fbaf9f37b988291240e0c3606948f88f090f33ce7ba7970be708d5f6fa",
+      "metrics_path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/ac_boot_video_review/video_metrics.json",
+      "metrics_sha256": "91173611eb24664da073117568d36f0da981c4cc9606f42c59de1fa3acc8e36b",
+      "frame_metrics_sha256": "e8c32c7c0527e5045d8efd65cafb0c48600ac562253d88ae45a1a94ab4d0d253",
+      "selected": [
+        {
+          "frame": 686,
+          "seconds": 11.478133,
+          "path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/boot_comparison/ac_boundaries/frame_00686.png",
+          "decoded_rgb_sha256": "6cd31624e48f7ee6732472bfbed605b552c96919cb40d31fcd8687cfa58669c2",
+          "png_sha256": "a5997c8e2a239a81a2f2de42c1492c58939af9df7c7e26bbb20d826751d9edad"
+        },
+        {
+          "frame": 707,
+          "seconds": 11.828483,
+          "path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/boot_comparison/ac_boundaries/frame_00707.png",
+          "decoded_rgb_sha256": "95d1b56c8fcede695415d21c91bf1517b1d80b312c225bd3cc6f04247361fc00",
+          "png_sha256": "410972175c25a03366c0eb85413848edfacf49bd654f910dab1cd9af63c41506"
+        },
+        {
+          "frame": 896,
+          "seconds": 14.981633,
+          "path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/boot_comparison/ac_boundaries/frame_00896.png",
+          "decoded_rgb_sha256": "a6e016425434531030eef9f7d25c6966516504d8885c5757bb04c7bbd7a6cb80",
+          "png_sha256": "86a4689ca5ab09bdb0ad70197d52d9c564afb03fe1604041c387e90d44329fb7"
+        },
+        {
+          "frame": 897,
+          "seconds": 14.998317,
+          "path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/boot_comparison/ac_boundaries/frame_00897.png",
+          "decoded_rgb_sha256": "0b150fd32588b1daca5569992ebe559c0102c837306b1af4c44d35128ec58366",
+          "png_sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+        },
+        {
+          "frame": 1233,
+          "seconds": 20.603917,
+          "path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/boot_comparison/ac_boundaries/frame_01233.png",
+          "decoded_rgb_sha256": "0b150fd32588b1daca5569992ebe559c0102c837306b1af4c44d35128ec58366",
+          "png_sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+        },
+        {
+          "frame": 1234,
+          "seconds": 20.6206,
+          "path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/boot_comparison/ac_boundaries/frame_01234.png",
+          "decoded_rgb_sha256": "e78c33bdc34d8a48c87beed88f2bd78a71db530cce70d47c74cd32920d4962ed",
+          "png_sha256": "2cd89d7cc4de10a66a40413b8a657a623de35e1667a2512eaa2ae971b22274a9"
+        },
+        {
+          "frame": 1252,
+          "seconds": 20.9209,
+          "path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/boot_comparison/ac_boundaries/frame_01252.png",
+          "decoded_rgb_sha256": "cb939557ee3352eb2b8fcc488655218fc2dc38344e4b0c1363762b765624f0b0",
+          "png_sha256": "74e609e8e725f4c02c75c2a767a90ff43207559eabc933317fca1332ac9e2164"
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "kernel_sha256": true,
+    "program_sha256": true,
+    "transition_sha256": true,
+    "runtime_sha256": true,
+    "bios_sha256": true,
+    "BOOTPG_decodes_exact_PROGRAM": true,
+    "BOOTPG_bytes": 405404,
+    "BOOTPG_sha256": "624da382f0ad621f57e6c61dcfc884adb2db2d2f8483ae015f8d4ea94ace4064",
+    "all_preloader_frames_pixel_and_pts_equal": true,
+    "trailing_near_black_pixels_equal_after_alignment": true
+  }
+}

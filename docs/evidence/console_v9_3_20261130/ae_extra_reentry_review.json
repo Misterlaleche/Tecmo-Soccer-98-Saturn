@@ -1,0 +1,873 @@
+{
+  "schema": 1,
+  "tag": "ae",
+  "phase": "reentry",
+  "status": "pass",
+  "build": "/tmp/tecmo-v93-runs/build_ae_reuse",
+  "freeze": {
+    "status": "pass",
+    "inventory_sha256": "d52fe21acec3ab8680ee5d28477d3ebd55faa7ca55c9c341ea3524abf11e01d1",
+    "files_checked": 194,
+    "source_files_checked": 110,
+    "bin_sha256": "cad7f87c6b5b7abaa1ac6e604b328d482ed09e2851d5768b66a44a6a0e65f247",
+    "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+    "manifest_sha256": "29199476547a8cf8368f67e8277461f0fa915bbccec55ba58c041f3a89197b60"
+  },
+  "coordinator_sha256": "4beb8ada0282078e62724624bdf443acfbd8e9f776a1d28345a622ac2ecfea6b",
+  "runner_sha256": "c62902740eb1324a8c1083758e80338de5bf97588e618bce83f49724999bead4",
+  "real_mednafen": "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/mednafen/AppDir/AppRun",
+  "real_mednafen_sha256": "b943527d09894d9e41da18d5d8b37ed4bdc1379ea1cb7f745853106aa61a3d25",
+  "scope": "Native capture provenance, live control state and PCM recording. No video, audible-quality or physical Saturn acceptance.",
+  "captures": [
+    {
+      "destination": "/tmp/tecmo-v93-runs/ae_extra_reentry_menu",
+      "source": "/tmp/tecmo-v93-runs/ae_return",
+      "seconds": 4,
+      "event": "start.events",
+      "two_pads": false,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/run_state_extended.py",
+        "/tmp/tecmo-v93-runs/build_ae_reuse/game.cue",
+        "--resume-run",
+        "/tmp/tecmo-v93-runs/ae_return",
+        "--out-dir",
+        "/tmp/tecmo-v93-runs/ae_extra_reentry_menu",
+        "--seconds",
+        "4",
+        "--bios",
+        "/workspace/scratch/2f91e6fc1137/project_sources/02-mpr-17933-2-.bin",
+        "--audio",
+        "--mednafen",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/mednafen/AppDir/AppRun",
+        "--input-preload",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so",
+        "--input-script",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/events/start.events"
+      ],
+      "status": "pass",
+      "source_state": {
+        "run": "ae_return",
+        "scene": 1,
+        "screen": 0,
+        "selected_players": 0,
+        "match_active": 0,
+        "task2": {
+          "packed": 1,
+          "saved_sp": 101480380,
+          "entry": 100716820,
+          "stack_low": 101479424,
+          "frame": {
+            "pr": 100716912,
+            "r14": 100685364,
+            "r13": 0,
+            "r12": 160,
+            "r11": 100685040,
+            "r10": 100685312,
+            "r9": 100685240,
+            "r8": 14
+          }
+        },
+        "native_frames": 4376,
+        "credits": {
+          "coins0": 0,
+          "coins1": 0,
+          "coins_processed": 0,
+          "credits_awarded": 0,
+          "credits": 0
+        },
+        "errors": {
+          "kernel": 0,
+          "reset": 0,
+          "cd": 0,
+          "adapter": 0,
+          "backup": 0
+        },
+        "selector_countdown": 90
+      },
+      "log": "/tmp/tecmo-v93-runs/ae_extra_reentry_menu.capture.log",
+      "runner_returncode": 0,
+      "capture_preserved": true,
+      "final_state": {
+        "run": "ae_extra_reentry_menu",
+        "scene": 1,
+        "screen": 1,
+        "selected_players": 0,
+        "match_active": 0,
+        "task2": {
+          "packed": 1,
+          "saved_sp": 101480380,
+          "entry": 100716820,
+          "stack_low": 101479424,
+          "frame": {
+            "pr": 100716912,
+            "r14": 100685364,
+            "r13": 0,
+            "r12": 160,
+            "r11": 100685040,
+            "r10": 100685312,
+            "r9": 100685240,
+            "r8": 14
+          }
+        },
+        "native_frames": 4644,
+        "credits": {
+          "coins0": 0,
+          "coins1": 0,
+          "coins_processed": 0,
+          "credits_awarded": 0,
+          "credits": 0
+        },
+        "errors": {
+          "kernel": 0,
+          "reset": 0,
+          "cd": 0,
+          "adapter": 0,
+          "backup": 0
+        },
+        "selector_countdown": 90
+      },
+      "audio": {
+        "path": "/tmp/tecmo-v93-runs/ae_extra_reentry_menu/capture.wav",
+        "sha256": "2d35b0a270f12ab0eadad7ddcf126c51b707183940c68394c029763494e9227f",
+        "bytes": 788752,
+        "format_valid": true,
+        "format": "pcm_s16le",
+        "channels": 2,
+        "sample_width": 2,
+        "sample_rate": 44100,
+        "sample_frames": 197177,
+        "pcm_bytes": 788708,
+        "pcm_sha256": "484a929fd45a5858dad0f53bb36a3a8929df4917ccf39261466de724df04323a",
+        "duration_seconds": 4.471133786848073,
+        "channels_statistics": [
+          {
+            "channel": 0,
+            "samples": 197177,
+            "minimum": 0,
+            "maximum": 0,
+            "mean": 0.0,
+            "peak_absolute": 0,
+            "peak_normalized": 0.0,
+            "rms": 0.0,
+            "rms_ac": 0.0,
+            "zero_samples": 197177,
+            "nonzero_samples": 0,
+            "full_scale_samples": 0,
+            "windows_100ms": 45,
+            "windows_with_nonzero_pcm": 0
+          },
+          {
+            "channel": 1,
+            "samples": 197177,
+            "minimum": 0,
+            "maximum": 0,
+            "mean": 0.0,
+            "peak_absolute": 0,
+            "peak_normalized": 0.0,
+            "rms": 0.0,
+            "rms_ac": 0.0,
+            "zero_samples": 197177,
+            "nonzero_samples": 0,
+            "full_scale_samples": 0,
+            "windows_100ms": 45,
+            "windows_with_nonzero_pcm": 0
+          }
+        ],
+        "nonzero_pcm_detected": false,
+        "signal_classification": "digital_silence",
+        "musical_correctness_evaluated": false,
+        "interpretation": "PCM measurements only; no claim about correct music, voices, effects or hardware audio"
+      },
+      "inspection": "/tmp/tecmo-v93-runs/ae_extra_reentry_menu.inspection.json"
+    },
+    {
+      "destination": "/tmp/tecmo-v93-runs/ae_extra_reentry_select",
+      "source": "/tmp/tecmo-v93-runs/ae_extra_reentry_menu",
+      "seconds": 12,
+      "event": "confirm.events",
+      "two_pads": false,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/run_state_extended.py",
+        "/tmp/tecmo-v93-runs/build_ae_reuse/game.cue",
+        "--resume-run",
+        "/tmp/tecmo-v93-runs/ae_extra_reentry_menu",
+        "--out-dir",
+        "/tmp/tecmo-v93-runs/ae_extra_reentry_select",
+        "--seconds",
+        "12",
+        "--bios",
+        "/workspace/scratch/2f91e6fc1137/project_sources/02-mpr-17933-2-.bin",
+        "--audio",
+        "--mednafen",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/mednafen/AppDir/AppRun",
+        "--input-preload",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so",
+        "--input-script",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/events/confirm.events"
+      ],
+      "status": "pass",
+      "source_state": {
+        "run": "ae_extra_reentry_menu",
+        "scene": 1,
+        "screen": 1,
+        "selected_players": 0,
+        "match_active": 0,
+        "task2": {
+          "packed": 1,
+          "saved_sp": 101480380,
+          "entry": 100716820,
+          "stack_low": 101479424,
+          "frame": {
+            "pr": 100716912,
+            "r14": 100685364,
+            "r13": 0,
+            "r12": 160,
+            "r11": 100685040,
+            "r10": 100685312,
+            "r9": 100685240,
+            "r8": 14
+          }
+        },
+        "native_frames": 4644,
+        "credits": {
+          "coins0": 0,
+          "coins1": 0,
+          "coins_processed": 0,
+          "credits_awarded": 0,
+          "credits": 0
+        },
+        "errors": {
+          "kernel": 0,
+          "reset": 0,
+          "cd": 0,
+          "adapter": 0,
+          "backup": 0
+        },
+        "selector_countdown": 90
+      },
+      "log": "/tmp/tecmo-v93-runs/ae_extra_reentry_select.capture.log",
+      "runner_returncode": 0,
+      "capture_preserved": true,
+      "final_state": {
+        "run": "ae_extra_reentry_select",
+        "scene": 5,
+        "screen": 0,
+        "selected_players": 1,
+        "match_active": 0,
+        "task2": {
+          "packed": 8388609,
+          "saved_sp": 101480360,
+          "entry": 100697574,
+          "stack_low": 101479424,
+          "frame": {
+            "pr": 100998072,
+            "r14": 101147986,
+            "r13": 100900696,
+            "r12": 0,
+            "r11": 4294967295,
+            "r10": 0,
+            "r9": 100685364,
+            "r8": 243
+          }
+        },
+        "native_frames": 5427,
+        "credits": {
+          "coins0": 0,
+          "coins1": 0,
+          "coins_processed": 0,
+          "credits_awarded": 0,
+          "credits": 0
+        },
+        "errors": {
+          "kernel": 0,
+          "reset": 0,
+          "cd": 0,
+          "adapter": 0,
+          "backup": 0
+        },
+        "selector_countdown": 17
+      },
+      "audio": {
+        "path": "/tmp/tecmo-v93-runs/ae_extra_reentry_select/capture.wav",
+        "sha256": "f51fccbe30746b7c40b5f463d6557b1c2ff146098612f273447716eee0a43922",
+        "bytes": 2304360,
+        "format_valid": true,
+        "format": "pcm_s16le",
+        "channels": 2,
+        "sample_width": 2,
+        "sample_rate": 44100,
+        "sample_frames": 576079,
+        "pcm_bytes": 2304316,
+        "pcm_sha256": "0dec6698987c43e33b8345e52e8970a5f8e589c5da297b79e3f6d53a6572f1fe",
+        "duration_seconds": 13.063015873015873,
+        "channels_statistics": [
+          {
+            "channel": 0,
+            "samples": 576079,
+            "minimum": -27648,
+            "maximum": 27647,
+            "mean": -19.373308174746867,
+            "peak_absolute": 27648,
+            "peak_normalized": 0.84375,
+            "rms": 3747.4537066424373,
+            "rms_ac": 3747.4036289621254,
+            "zero_samples": 429567,
+            "nonzero_samples": 146512,
+            "full_scale_samples": 0,
+            "windows_100ms": 131,
+            "windows_with_nonzero_pcm": 34
+          },
+          {
+            "channel": 1,
+            "samples": 576079,
+            "minimum": -27648,
+            "maximum": 27647,
+            "mean": -19.373308174746867,
+            "peak_absolute": 27648,
+            "peak_normalized": 0.84375,
+            "rms": 3747.4537066424373,
+            "rms_ac": 3747.4036289621254,
+            "zero_samples": 429567,
+            "nonzero_samples": 146512,
+            "full_scale_samples": 0,
+            "windows_100ms": 131,
+            "windows_with_nonzero_pcm": 34
+          }
+        ],
+        "nonzero_pcm_detected": true,
+        "signal_classification": "varying_pcm",
+        "musical_correctness_evaluated": false,
+        "interpretation": "PCM measurements only; no claim about correct music, voices, effects or hardware audio"
+      },
+      "inspection": "/tmp/tecmo-v93-runs/ae_extra_reentry_select.inspection.json"
+    },
+    {
+      "destination": "/tmp/tecmo-v93-runs/ae_extra_reentry_right",
+      "source": "/tmp/tecmo-v93-runs/ae_extra_reentry_select",
+      "seconds": 3,
+      "event": "right.events",
+      "two_pads": false,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/run_state_extended.py",
+        "/tmp/tecmo-v93-runs/build_ae_reuse/game.cue",
+        "--resume-run",
+        "/tmp/tecmo-v93-runs/ae_extra_reentry_select",
+        "--out-dir",
+        "/tmp/tecmo-v93-runs/ae_extra_reentry_right",
+        "--seconds",
+        "3",
+        "--bios",
+        "/workspace/scratch/2f91e6fc1137/project_sources/02-mpr-17933-2-.bin",
+        "--audio",
+        "--mednafen",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/mednafen/AppDir/AppRun",
+        "--input-preload",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so",
+        "--input-script",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/events/right.events"
+      ],
+      "status": "pass",
+      "source_state": {
+        "run": "ae_extra_reentry_select",
+        "scene": 5,
+        "screen": 0,
+        "selected_players": 1,
+        "match_active": 0,
+        "task2": {
+          "packed": 8388609,
+          "saved_sp": 101480360,
+          "entry": 100697574,
+          "stack_low": 101479424,
+          "frame": {
+            "pr": 100998072,
+            "r14": 101147986,
+            "r13": 100900696,
+            "r12": 0,
+            "r11": 4294967295,
+            "r10": 0,
+            "r9": 100685364,
+            "r8": 243
+          }
+        },
+        "native_frames": 5427,
+        "credits": {
+          "coins0": 0,
+          "coins1": 0,
+          "coins_processed": 0,
+          "credits_awarded": 0,
+          "credits": 0
+        },
+        "errors": {
+          "kernel": 0,
+          "reset": 0,
+          "cd": 0,
+          "adapter": 0,
+          "backup": 0
+        },
+        "selector_countdown": 17
+      },
+      "log": "/tmp/tecmo-v93-runs/ae_extra_reentry_right.capture.log",
+      "runner_returncode": 0,
+      "capture_preserved": true,
+      "final_state": {
+        "run": "ae_extra_reentry_right",
+        "scene": 5,
+        "screen": 0,
+        "selected_players": 1,
+        "match_active": 0,
+        "task2": {
+          "packed": 8388609,
+          "saved_sp": 101480360,
+          "entry": 100697574,
+          "stack_low": 101479424,
+          "frame": {
+            "pr": 100998072,
+            "r14": 101147986,
+            "r13": 100900696,
+            "r12": 1,
+            "r11": 4294967295,
+            "r10": 0,
+            "r9": 100685364,
+            "r8": 243
+          }
+        },
+        "native_frames": 5615,
+        "credits": {
+          "coins0": 0,
+          "coins1": 0,
+          "coins_processed": 0,
+          "credits_awarded": 0,
+          "credits": 0
+        },
+        "errors": {
+          "kernel": 0,
+          "reset": 0,
+          "cd": 0,
+          "adapter": 0,
+          "backup": 0
+        },
+        "selector_countdown": 14
+      },
+      "audio": {
+        "path": "/tmp/tecmo-v93-runs/ae_extra_reentry_right/capture.wav",
+        "sha256": "55b8d5284b98632dd533e52fd10a7e871818b56cef7e92f21bf5d988a2ce10a2",
+        "bytes": 553316,
+        "format_valid": true,
+        "format": "pcm_s16le",
+        "channels": 2,
+        "sample_width": 2,
+        "sample_rate": 44100,
+        "sample_frames": 138318,
+        "pcm_bytes": 553272,
+        "pcm_sha256": "6ce0335552d1dfd5577021a1d969a3bb015542f43fb2551973e0007e6f5752d0",
+        "duration_seconds": 3.1364625850340135,
+        "channels_statistics": [
+          {
+            "channel": 0,
+            "samples": 138318,
+            "minimum": -27648,
+            "maximum": 27647,
+            "mean": -64.60532251767665,
+            "peak_absolute": 27648,
+            "peak_normalized": 0.84375,
+            "rms": 7259.291701298928,
+            "rms_ac": 7259.004212483271,
+            "zero_samples": 12,
+            "nonzero_samples": 138306,
+            "full_scale_samples": 0,
+            "windows_100ms": 32,
+            "windows_with_nonzero_pcm": 32
+          },
+          {
+            "channel": 1,
+            "samples": 138318,
+            "minimum": -27648,
+            "maximum": 27647,
+            "mean": -64.60532251767665,
+            "peak_absolute": 27648,
+            "peak_normalized": 0.84375,
+            "rms": 7259.291701298928,
+            "rms_ac": 7259.004212483271,
+            "zero_samples": 12,
+            "nonzero_samples": 138306,
+            "full_scale_samples": 0,
+            "windows_100ms": 32,
+            "windows_with_nonzero_pcm": 32
+          }
+        ],
+        "nonzero_pcm_detected": true,
+        "signal_classification": "varying_pcm",
+        "musical_correctness_evaluated": false,
+        "interpretation": "PCM measurements only; no claim about correct music, voices, effects or hardware audio"
+      },
+      "inspection": "/tmp/tecmo-v93-runs/ae_extra_reentry_right.inspection.json"
+    },
+    {
+      "destination": "/tmp/tecmo-v93-runs/ae_extra_reentry_view",
+      "source": "/tmp/tecmo-v93-runs/ae_extra_reentry_right",
+      "seconds": 12,
+      "event": "confirm.events",
+      "two_pads": false,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/run_state_extended.py",
+        "/tmp/tecmo-v93-runs/build_ae_reuse/game.cue",
+        "--resume-run",
+        "/tmp/tecmo-v93-runs/ae_extra_reentry_right",
+        "--out-dir",
+        "/tmp/tecmo-v93-runs/ae_extra_reentry_view",
+        "--seconds",
+        "12",
+        "--bios",
+        "/workspace/scratch/2f91e6fc1137/project_sources/02-mpr-17933-2-.bin",
+        "--audio",
+        "--mednafen",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/mednafen/AppDir/AppRun",
+        "--input-preload",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so",
+        "--input-script",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/events/confirm.events"
+      ],
+      "status": "pass",
+      "source_state": {
+        "run": "ae_extra_reentry_right",
+        "scene": 5,
+        "screen": 0,
+        "selected_players": 1,
+        "match_active": 0,
+        "task2": {
+          "packed": 8388609,
+          "saved_sp": 101480360,
+          "entry": 100697574,
+          "stack_low": 101479424,
+          "frame": {
+            "pr": 100998072,
+            "r14": 101147986,
+            "r13": 100900696,
+            "r12": 1,
+            "r11": 4294967295,
+            "r10": 0,
+            "r9": 100685364,
+            "r8": 243
+          }
+        },
+        "native_frames": 5615,
+        "credits": {
+          "coins0": 0,
+          "coins1": 0,
+          "coins_processed": 0,
+          "credits_awarded": 0,
+          "credits": 0
+        },
+        "errors": {
+          "kernel": 0,
+          "reset": 0,
+          "cd": 0,
+          "adapter": 0,
+          "backup": 0
+        },
+        "selector_countdown": 14
+      },
+      "log": "/tmp/tecmo-v93-runs/ae_extra_reentry_view.capture.log",
+      "runner_returncode": 0,
+      "capture_preserved": true,
+      "final_state": {
+        "run": "ae_extra_reentry_view",
+        "scene": 5,
+        "screen": 0,
+        "selected_players": 1,
+        "match_active": 0,
+        "task2": {
+          "packed": 8388609,
+          "saved_sp": 101480380,
+          "entry": 100697844,
+          "stack_low": 101479424,
+          "frame": {
+            "pr": 100698258,
+            "r14": 0,
+            "r13": 101276621,
+            "r12": 101154676,
+            "r11": 100900696,
+            "r10": 100681936,
+            "r9": 0,
+            "r8": 0
+          }
+        },
+        "native_frames": 6431,
+        "credits": {
+          "coins0": 0,
+          "coins1": 0,
+          "coins_processed": 0,
+          "credits_awarded": 0,
+          "credits": 0
+        },
+        "errors": {
+          "kernel": 0,
+          "reset": 0,
+          "cd": 0,
+          "adapter": 0,
+          "backup": 0
+        },
+        "selector_countdown": 7
+      },
+      "audio": {
+        "path": "/tmp/tecmo-v93-runs/ae_extra_reentry_view/capture.wav",
+        "sha256": "ed5ad6f41af16f6f328554bff24356222177da7c102fd4bb5abc9ed70052c71b",
+        "bytes": 2401484,
+        "format_valid": true,
+        "format": "pcm_s16le",
+        "channels": 2,
+        "sample_width": 2,
+        "sample_rate": 44100,
+        "sample_frames": 600360,
+        "pcm_bytes": 2401440,
+        "pcm_sha256": "aee63147831df73a99a33f7353da5911b7f50c9f00ae9b0799ac04d398bd9473",
+        "duration_seconds": 13.61360544217687,
+        "channels_statistics": [
+          {
+            "channel": 0,
+            "samples": 600360,
+            "minimum": -27648,
+            "maximum": 27647,
+            "mean": -24.584051235925113,
+            "peak_absolute": 27648,
+            "peak_normalized": 0.84375,
+            "rms": 5959.97250856355,
+            "rms_ac": 5959.921805465079,
+            "zero_samples": 112006,
+            "nonzero_samples": 488354,
+            "full_scale_samples": 0,
+            "windows_100ms": 137,
+            "windows_with_nonzero_pcm": 117
+          },
+          {
+            "channel": 1,
+            "samples": 600360,
+            "minimum": -27648,
+            "maximum": 27647,
+            "mean": -24.584051235925113,
+            "peak_absolute": 27648,
+            "peak_normalized": 0.84375,
+            "rms": 5959.97250856355,
+            "rms_ac": 5959.921805465079,
+            "zero_samples": 112006,
+            "nonzero_samples": 488354,
+            "full_scale_samples": 0,
+            "windows_100ms": 137,
+            "windows_with_nonzero_pcm": 117
+          }
+        ],
+        "nonzero_pcm_detected": true,
+        "signal_classification": "varying_pcm",
+        "musical_correctness_evaluated": false,
+        "interpretation": "PCM measurements only; no claim about correct music, voices, effects or hardware audio"
+      },
+      "inspection": "/tmp/tecmo-v93-runs/ae_extra_reentry_view.inspection.json"
+    },
+    {
+      "destination": "/tmp/tecmo-v93-runs/ae_extra_reentry_match",
+      "source": "/tmp/tecmo-v93-runs/ae_extra_reentry_view",
+      "seconds": 12,
+      "event": "confirm.events",
+      "two_pads": false,
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/run_state_extended.py",
+        "/tmp/tecmo-v93-runs/build_ae_reuse/game.cue",
+        "--resume-run",
+        "/tmp/tecmo-v93-runs/ae_extra_reentry_view",
+        "--out-dir",
+        "/tmp/tecmo-v93-runs/ae_extra_reentry_match",
+        "--seconds",
+        "12",
+        "--bios",
+        "/workspace/scratch/2f91e6fc1137/project_sources/02-mpr-17933-2-.bin",
+        "--audio",
+        "--mednafen",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/mednafen/AppDir/AppRun",
+        "--input-preload",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/boot_analysis/input_injection/build/libtwc_sdl_input.so",
+        "--input-script",
+        "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/events/confirm.events"
+      ],
+      "status": "pass",
+      "source_state": {
+        "run": "ae_extra_reentry_view",
+        "scene": 5,
+        "screen": 0,
+        "selected_players": 1,
+        "match_active": 0,
+        "task2": {
+          "packed": 8388609,
+          "saved_sp": 101480380,
+          "entry": 100697844,
+          "stack_low": 101479424,
+          "frame": {
+            "pr": 100698258,
+            "r14": 0,
+            "r13": 101276621,
+            "r12": 101154676,
+            "r11": 100900696,
+            "r10": 100681936,
+            "r9": 0,
+            "r8": 0
+          }
+        },
+        "native_frames": 6431,
+        "credits": {
+          "coins0": 0,
+          "coins1": 0,
+          "coins_processed": 0,
+          "credits_awarded": 0,
+          "credits": 0
+        },
+        "errors": {
+          "kernel": 0,
+          "reset": 0,
+          "cd": 0,
+          "adapter": 0,
+          "backup": 0
+        },
+        "selector_countdown": 7
+      },
+      "log": "/tmp/tecmo-v93-runs/ae_extra_reentry_match.capture.log",
+      "runner_returncode": 0,
+      "capture_preserved": true,
+      "final_state": {
+        "run": "ae_extra_reentry_match",
+        "scene": 5,
+        "screen": 0,
+        "selected_players": 1,
+        "match_active": 1,
+        "task2": {
+          "packed": 8388609,
+          "saved_sp": 101480380,
+          "entry": 100716820,
+          "stack_low": 101479424,
+          "frame": {
+            "pr": 100716912,
+            "r14": 100685364,
+            "r13": 0,
+            "r12": 160,
+            "r11": 100685040,
+            "r10": 100685312,
+            "r9": 100685240,
+            "r8": 14
+          }
+        },
+        "native_frames": 7243,
+        "credits": {
+          "coins0": 0,
+          "coins1": 0,
+          "coins_processed": 0,
+          "credits_awarded": 0,
+          "credits": 0
+        },
+        "errors": {
+          "kernel": 0,
+          "reset": 0,
+          "cd": 0,
+          "adapter": 0,
+          "backup": 0
+        },
+        "selector_countdown": 90
+      },
+      "audio": {
+        "path": "/tmp/tecmo-v93-runs/ae_extra_reentry_match/capture.wav",
+        "sha256": "1e4dd698ae801fe32333b460d682d545e74e359d6a89f4932b13740cdb63dc6d",
+        "bytes": 2389712,
+        "format_valid": true,
+        "format": "pcm_s16le",
+        "channels": 2,
+        "sample_width": 2,
+        "sample_rate": 44100,
+        "sample_frames": 597417,
+        "pcm_bytes": 2389668,
+        "pcm_sha256": "b086203f818064054f7076255dbf87bfcfeeab8d244b96e9bd99c06b13bc8e42",
+        "duration_seconds": 13.54687074829932,
+        "channels_statistics": [
+          {
+            "channel": 0,
+            "samples": 597417,
+            "minimum": -27648,
+            "maximum": 27647,
+            "mean": -8.711760796897309,
+            "peak_absolute": 27648,
+            "peak_normalized": 0.84375,
+            "rms": 3600.7331322069795,
+            "rms_ac": 3600.722593396623,
+            "zero_samples": 272690,
+            "nonzero_samples": 324727,
+            "full_scale_samples": 0,
+            "windows_100ms": 136,
+            "windows_with_nonzero_pcm": 78
+          },
+          {
+            "channel": 1,
+            "samples": 597417,
+            "minimum": -27648,
+            "maximum": 27647,
+            "mean": -8.711760796897309,
+            "peak_absolute": 27648,
+            "peak_normalized": 0.84375,
+            "rms": 3600.7331322069795,
+            "rms_ac": 3600.722593396623,
+            "zero_samples": 272690,
+            "nonzero_samples": 324727,
+            "full_scale_samples": 0,
+            "windows_100ms": 136,
+            "windows_with_nonzero_pcm": 78
+          }
+        ],
+        "nonzero_pcm_detected": true,
+        "signal_classification": "varying_pcm",
+        "musical_correctness_evaluated": false,
+        "interpretation": "PCM measurements only; no claim about correct music, voices, effects or hardware audio"
+      },
+      "inspection": "/tmp/tecmo-v93-runs/ae_extra_reentry_match.inspection.json"
+    }
+  ],
+  "final_run": "/tmp/tecmo-v93-runs/ae_extra_reentry_match",
+  "final_state": {
+    "run": "ae_extra_reentry_match",
+    "scene": 5,
+    "screen": 0,
+    "selected_players": 1,
+    "match_active": 1,
+    "task2": {
+      "packed": 8388609,
+      "saved_sp": 101480380,
+      "entry": 100716820,
+      "stack_low": 101479424,
+      "frame": {
+        "pr": 100716912,
+        "r14": 100685364,
+        "r13": 0,
+        "r12": 160,
+        "r11": 100685040,
+        "r10": 100685312,
+        "r9": 100685240,
+        "r8": 14
+      }
+    },
+    "native_frames": 7243,
+    "credits": {
+      "coins0": 0,
+      "coins1": 0,
+      "coins_processed": 0,
+      "credits_awarded": 0,
+      "credits": 0
+    },
+    "errors": {
+      "kernel": 0,
+      "reset": 0,
+      "cd": 0,
+      "adapter": 0,
+      "backup": 0
+    },
+    "selector_countdown": 90
+  }
+}

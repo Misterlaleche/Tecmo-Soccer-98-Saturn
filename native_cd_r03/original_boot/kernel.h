@@ -6,6 +6,8 @@ typedef unsigned int u32;
 typedef unsigned short u16;
 typedef unsigned char u8;
 
+u32 twc_kernel_fnv(const volatile u8 *p, u32 bytes);
+
 #define TWC_KERNEL_BASE 0x06000d00u
 #define TWC_STV_BASE 0x06003d00u
 #define TWC_STV_BIAS 0x3700u

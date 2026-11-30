@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "passed": true,
+  "scope": "Software release acceptance of this exact frozen image; not physical Saturn, MODE or SAROO acceptance. Raw recordings and original rejected long-run heuristic flags are preserved.",
+  "physical_saturn_tested": false,
+  "target": "SAROO",
+  "bin_bytes": 17374224,
+  "bin_sha256": "a0f4113cb75a5980f7d590414344a3d4b89c9f17aafa15ac5d3d566bace590ce",
+  "required_runs": [
+    "af_title",
+    "af_menu",
+    "af_select",
+    "af_view_ready",
+    "af_match_ready",
+    "af_pause",
+    "af_pause_hold",
+    "af_resume",
+    "af_chord_title",
+    "af_bios",
+    "af_cold_video",
+    "af_title_idle",
+    "af_demo_mid",
+    "af_demo_start_exit",
+    "af_extra_p2_join",
+    "af_extra_p2_confirm",
+    "af_match_video",
+    "af_return",
+    "af_select_video",
+    "af_view_video"
+  ],
+  "identity_audit": {
+    "path": "identity_af.json",
+    "sha256": "1ff0ad99811966dcfdfb7143284dfccdf29b127a7afe7103a123eb32a2deb8cf"
+  },
+  "checks": {
+    "identity_captures": 20,
+    "host_contract_groups": 52,
+    "control_cases": 7,
+    "demo_independent_identity_checks": 27,
+    "demo_behavior_checks": 16,
+    "audio_control_cases": 6,
+    "decoded_visual_frames": 4367,
+    "static_freeze_entries": 194,
+    "motion_original_bytes_equal_in_reviewed_routes": true
+  },
+  "evidence": [
+    {
+      "path": "host_gate.json",
+      "sha256": "51e2e5d73349d9911a3cd671fc7a8fe76b1d50e17131b34e3364a67a63c4b45c"
+    },
+    {
+      "path": "identity_af.json",
+      "sha256": "1ff0ad99811966dcfdfb7143284dfccdf29b127a7afe7103a123eb32a2deb8cf"
+    },
+    {
+      "path": "audio_af/timing.json",
+      "sha256": "a871b2ad166a10e030bb015b92999b8afbe5bf2439a36547452a0e36945e8a32"
+    },
+    {
+      "path": "audio_af/behavior.json",
+      "sha256": "7e14ad368ca3ab78896ba1570a5fca0b046eca830c08e1ba5e05e09c18087d8a"
+    },
+    {
+      "path": "audio_af/controls_behavior.json",
+      "sha256": "df6e82b54c72236d70fe2d9730c1028d717d79284727f8d522ba8f44cd84fd5c"
+    },
+    {
+      "path": "visual_af/visual_review.json",
+      "sha256": "35f3adcdf5533573f252e22c7dd12796726362e709e73fd956bf6fb113392fdb"
+    },
+    {
+      "path": "motion_routes_memory.json",
+      "sha256": "43d5ec3a26ee34dd06b88cdd5fb8f702c1a2128dca9c1ce9bdde285cbf8d6cff"
+    },
+    {
+      "path": "controls_af_dual-ready.json",
+      "sha256": "47ea9c5d9bfb50cbe503ca1214142641da9c92ff406890673a13895664e00d94"
+    },
+    {
+      "path": "controls_af_p2-join.json",
+      "sha256": "91a3d4bd0b896ddf7d400d608ef9bb75398b399714e3a723d6f120339a07206d"
+    },
+    {
+      "path": "controls_af_pause-enter.json",
+      "sha256": "777216243050e2909286a166a7826dfa967a93d9a7300249e5d07eabc614fb28"
+    },
+    {
+      "path": "controls_af_pause-hold.json",
+      "sha256": "54622684edb3901d20de9b2de6089b0854c47086412377ce1d44ae923445fac2"
+    },
+    {
+      "path": "controls_af_resume.json",
+      "sha256": "2745d491421a0ecd6b2039a5944b21b29d7d0487264132303e20796ca160b4c4"
+    },
+    {
+      "path": "controls_af_title-chord.json",
+      "sha256": "b15e22bad08589fb454c7a03bc7ffc53225cd0b2150061315d73397c35fb4319"
+    },
+    {
+      "path": "controls_af_title-menu.json",
+      "sha256": "0b81f1b83a8d2b670169b2f6e13766fa042b474d999aef376b757d287c2be260"
+    }
+  ],
+  "limits": [
+    "No physical Saturn/MODE/SAROO testing.",
+    "Full unittest discovery: 213 passed, 7 errors because the historical full_timing_build fixture is absent; the official 52-group gate passed.",
+    "Both complete demo runs retain helper_exit=1 and resume_verified=false due source_frame_count_exceeds_short_fresh_boot; independent PCM/trace/source/code audit passed without changing receipts.",
+    "Not exhaustive listening of every voice/effect; measured loop junctions retain about 129 ms of digital silence.",
+    "One-frame white strip before the initial loader remains.",
+    "Near-black intervals remain: 5.422083 seconds after loader and 6.339667 seconds before match in reviewed recordings.",
+    "Full match, all stadiums and every control/mode combination not certified by these short routes.",
+    "Reentry with changed team and selection timeout were additionally checked on AE only."
+  ]
+}

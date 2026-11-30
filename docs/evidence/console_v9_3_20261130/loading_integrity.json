@@ -1,0 +1,77 @@
+{
+  "motion_bytes": 547512,
+  "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+  "states": [
+    {
+      "path": "/tmp/tecmo-v93-runs/ad_select/emulator_state/mcs/game.28bd811f1e4e50815c1451b5cd37ffbb.mca",
+      "sha256": "108da1c693f6f6e8b423c31ff4e420ed6e395a2be1261e19dbe4247c08d4174d",
+      "motion_exact": true,
+      "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+      "imported_pointer": "0x2857f0",
+      "expected_pointer": "0x2857f0"
+    },
+    {
+      "path": "/tmp/tecmo-v93-runs/ad_match_ready/emulator_state/mcs/game.28bd811f1e4e50815c1451b5cd37ffbb.mca",
+      "sha256": "318db5891b245406634c6c8f3f9a692787ed6b75bc3f65794d613a03c93d8dfd",
+      "motion_exact": true,
+      "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+      "imported_pointer": "0x2857f0",
+      "expected_pointer": "0x2857f0"
+    },
+    {
+      "path": "/tmp/tecmo-v93-runs/ae_select/emulator_state/mcs/game.146d6e1b1b2740097909183fdaa68f12.mca",
+      "sha256": "4d20b86d8b3faab90f48388b0cbd4d3da91ca70e55067519818faead66b55803",
+      "motion_exact": true,
+      "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+      "imported_pointer": "0x2857f0",
+      "expected_pointer": "0x2857f0"
+    },
+    {
+      "path": "/tmp/tecmo-v93-runs/ae_match_ready/emulator_state/mcs/game.146d6e1b1b2740097909183fdaa68f12.mca",
+      "sha256": "a52798cad4cf211f6a0ae4f1ef8020b417369a350048c822af29cc7e757915be",
+      "motion_exact": true,
+      "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+      "imported_pointer": "0x2857f0",
+      "expected_pointer": "0x2857f0"
+    }
+  ],
+  "freezes": [
+    {
+      "path": "/tmp/tecmo-v93-runs/build_ad_reuse",
+      "files": 191,
+      "invalid": [],
+      "sources_equal": 98,
+      "sources_different": [
+        "native_cd_r03/original_boot/backend/twc_cd.h",
+        "native_cd_r03/original_boot/build_original.py",
+        "native_cd_r03/original_boot/console/audio_reuse.c",
+        "native_cd_r03/original_boot/console/kernel_console.ld",
+        "native_cd_r03/original_boot/console/prepare_streams.py",
+        "native_cd_r03/original_boot/console/transport.h",
+        "native_cd_r03/original_boot/kernel.c",
+        "native_cd_r03/original_boot/kernel.h",
+        "native_cd_r03/original_boot/payload_generated.h",
+        "native_cd_r03/original_boot/prepare_payload.py"
+      ],
+      "kernel_end": "0x6003cac",
+      "runtime_end": "0x2f6f24"
+    },
+    {
+      "path": "/tmp/tecmo-v93-runs/build_ae_reuse",
+      "files": 194,
+      "invalid": [],
+      "sources_equal": 110,
+      "sources_different": [],
+      "kernel_end": "0x6003ccc",
+      "runtime_end": "0x2f6fe4"
+    }
+  ],
+  "prewrite": {
+    "path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/next_optimization/backend_review/aa_recovered_prewrite/aa_match_prewrite2_motion_prewrite.bin",
+    "sha256": "881f8f27ce1afb028078eff9400074e4783cef6df32a379c2f9698635e99b397",
+    "length": 547512,
+    "acct_exact": true,
+    "first_guard_exact": true,
+    "last_guard_exact": true
+  }
+}

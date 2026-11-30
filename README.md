@@ -2,7 +2,40 @@
 
 Port en desarrollo de **Tecmo World Cup '98 de Sega ST-V a Sega Saturn**, con carga desde CD y dispositivos que presentan una unidad de CD, como MODE. El trabajo ejecuta el programa SH-2 original y adapta sus dependencias del cartucho y del hardware arcade.
 
-## Estado actual — v9, carga y controles de consola
+## Estado actual — v9.3, cargas reducidas y demo con música
+
+**AE CD/MODE y AF SAROO están cerrados en software con sus discos exactos.**
+El LOADING inicial medido baja de 4,57 a 3,17 s. El tramo casi negro previo
+al partido se observa en 6,34 s, frente a 8,88 s en la referencia histórica
+CD/MODE y 8,91 s en SAROO. Son grabaciones de Mednafen con los límites de
+comparación explicados en la guía; no tiempos de hardware físico.
+
+La música de la demo repite cada 59,42 s hasta terminar el montaje y se
+para al salir. Los enlaces conservan aproximadamente 129 ms de silencio.
+Sólo hay LOADING durante el bootstrap inicial; selección, VIEW y partido
+conservan sus pantallas originales.
+
+| Perfil | BIN SHA-256 | Capturas con identidad verificada |
+| --- | --- | ---: |
+| CD/MODE AE | `cad7f87c6b5b7abaa1ac6e604b328d482ed09e2851d5768b66a44a6a0e65f247` | 27 |
+| SAROO AF | `a0f4113cb75a5980f7d590414344a3d4b89c9f17aafa15ac5d3d566bace590ce` | 20 |
+
+Ambos BIN miden 17.374.224 bytes y se entregan como `TecmoWorldCup98.bin`
+y `TecmoWorldCup98.cue` en carpetas separadas. Pasan 52 grupos de host,
+siete casos de controles y una auditoría completa de demo por perfil.
+La búsqueda general adicional conserva siete errores por un fixture
+histórico ausente; no se presenta toda esa búsqueda como correcta.
+
+Se mantienen menú sin monedas, opciones/CRT, pausa/Resume, P2 y regresos a
+título/BIOS. Persisten negros y una franja blanca de un cuadro antes del
+loader. La señal, el audio y los tiempos de estas dos imágenes en
+Saturn/MODE y SAROO reales siguen pendientes de prueba.
+
+[Guía v9.3](docs/CONSOLE_V9_3.md) ·
+[Aceptación y evidencia](docs/evidence/console_v9_3_20261130/README.md) ·
+[Estado](docs/ESTADO.md) · [Recuperación](docs/RECUPERAR.md)
+
+## Historial v9 — carga y controles de consola
 
 V9 incorpora pantallas arcade de carga con progreso, compresión sin pérdida,
 caché de tres equipaciones recientes, espera VS reducida y el aviso dorado
@@ -123,7 +156,7 @@ mantienen su identidad propia.
 
 El registro siguiente corresponde al diagnóstico anterior a la confirmación
 del usuario de que su Saturn ya arrancaba. Sus limitaciones y cifras describen
-ese checkpoint, no el estado actual v9.
+ese checkpoint, no el estado actual v9.3.
 
 **En ese momento el arranque físico y la usabilidad seguían sin validar.** El usuario
 había comunicado que Saturn permanecía en la pantalla de Jo Engine y que v5 tardaba
