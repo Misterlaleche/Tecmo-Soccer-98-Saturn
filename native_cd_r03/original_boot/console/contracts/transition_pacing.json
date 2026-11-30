@@ -1,0 +1,17 @@
+{
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "profile": "console",
+  "purpose": "Shorten the fixed VS presentation after team confirmation; preserve loading, fades, confirmation animation and the original A-to-skip polling.",
+  "raw_offset": 34684,
+  "expected_hex": "00d2",
+  "replacement_hex": "003c",
+  "original_periods": 210,
+  "new_periods": 60,
+  "unchanged_intro_periods": 30,
+  "literal_consumers": [34500],
+  "guard_offset": 34488,
+  "guard_hex": "d23c420be40ad33c430be41e945ab1470009d33a430be40a4f26d239422b6ef6",
+  "call_target": "0x06008958",
+  "polling": "Routine8958 checks fresh A edges for selected players, yields one scheduler period, and returns by the requested bound. It performs no file I/O and does not own the match clock.",
+  "scope": "The console version uses this shorter VS hold for both live and attract presentations. The112 full-brightness text-card durations fromv8 remain unchanged."
+}

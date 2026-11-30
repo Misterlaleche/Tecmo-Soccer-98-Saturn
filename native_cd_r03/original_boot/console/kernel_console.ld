@@ -57,15 +57,39 @@ SECTIONS {
     . = 0x644;
     _console_resident_end = .;
   }
+  /* Original FS entries retain their guarded12-byte jumps. Their retired
+   * bodies are separate caves, including their private name helper/literals. */
+  .console_fs_init 0x06009620 : {
+    _console_fs_init_start = .;
+    *console_console_controls.o(.text.chord .text.consume_actions)
+    _console_fs_init_used_end = .;
+    . = 0x9c;
+    _console_fs_init_end = .;
+  }
+  .console_fs_read 0x060096c8 : {
+    _console_fs_read_start = .;
+    *console_console_controls.o(.text.twc_console_controls_timing)
+    *backend_twc_cd_reader.o(.text.le32 .text.twc_cd_read_bytes)
+    *console_lz_codec.o(.text.word)
+    _console_fs_read_used_end = .;
+    . = 0x9c;
+    _console_fs_read_end = .;
+  }
+  .console_fs_protected 0x06009770 : {
+    _console_fs_protected_start = .;
+    *backend_twc_cd_reader.o(.rodata.fast_names)
+    _console_fs_protected_used_end = .;
+    . = 0x114;
+    _console_fs_protected_end = .;
+  }
   /* ACCT decoder ends exactly at6648; CAPA begins at7000. The blob is
    * carried in original FF bytes at rawfa000 and installed after takeover. */
   .console_runtime 0x002f6648 : {
     _console_runtime_start = .;
     KEEP(*console_console_runtime.o(.text* .rodata* .data*))
-    *console_console_controls.o(.text.read_keys .text.player_keys .text.chord
-      .text.consume_actions .text.twc_console_controls_timing .text.twc_console_abort_task)
+    *console_console_controls.o(.text.read_keys .text.player_keys .text.twc_console_abort_task)
     KEEP(*console_console_controls_tail.o(.text*))
-    *backend_twc_cd_reader.o(.text.le32 .text.twc_cd_read_bytes)
+    *console_lz_codec.o(.text.twc_lz_unpack)
     . = ALIGN(4);
     _console_runtime_binary_end = .;
   }
@@ -125,6 +149,12 @@ ASSERT(_cd_scratch_end == 0x002ff800, "CD scratch must be exactly2048 bytes")
 ASSERT(_console_runtime_start == 0x002f6648, "Runtime start exceeds ACCT allocation proof")
 ASSERT(_console_runtime_binary_end > _console_runtime_start, "Runtime export is missing")
 ASSERT(_console_runtime_end <= 0x002f7000, "Runtime overlaps original CAPA data")
+ASSERT(_console_fs_init_start == 0x06009620 && _console_fs_init_end == 0x060096bc, "FS init tail moved")
+ASSERT(_console_fs_read_start == 0x060096c8 && _console_fs_read_end == 0x06009764, "FS read tail moved")
+ASSERT(_console_fs_protected_start == 0x06009770 && _console_fs_protected_end == 0x06009884, "FS protected tail moved")
+ASSERT(_console_fs_init_used_end <= _console_fs_init_end, "FS init tail overflow")
+ASSERT(_console_fs_read_used_end <= _console_fs_read_end, "FS read tail overflow")
+ASSERT(_console_fs_protected_used_end <= _console_fs_protected_end, "FS protected tail overflow")
 ASSERT(_kernel_start >= 0x06000d00, "Kernel overwrites retained retail BIOS")
 ASSERT(_kernel_end <= 0x06003d00, "Resident code/data/scratch overlaps private STV window")
 ASSERT(_twc_stv_window + 0x300 == 0x06004000, "Incorrect private window end")

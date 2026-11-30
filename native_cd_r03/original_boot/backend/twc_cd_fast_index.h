@@ -18,6 +18,9 @@ static const struct { char stem[6]; twc_cd_u8 count, base; } fast_families[] = {
 #define TWC_CD_FAST_COUNT 88u
 static twc_cd_u32 fast_extents[TWC_CD_FAST_COUNT];
 static twc_cd_u32 fast_ready;
+#if TWC_CONSOLE_CD_COMPRESSION
+static twc_cd_u32 fast_encoded[(TWC_CD_FAST_COUNT+31)/32];
+#endif
 
 static int fast_slot(const char *name, twc_cd_u32 n)
 {

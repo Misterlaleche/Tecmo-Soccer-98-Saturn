@@ -42,6 +42,16 @@ class BuildProfiles(unittest.TestCase):
                                    "--input-before-intback", "--console-mode"])
         self.assertTrue(args.console_mode)
 
+    def test_asset_compression_cannot_enable_itself_without_console(self):
+        self.rejected(["--console-cd-compression"], "--console-cd-compression requires --console-mode")
+
+    def test_asset_compression_is_explicit_for_the_console_profile(self):
+        profile = NATIVE + ["--game-adapters", "--transient-boot", "--timing-full",
+                           "--start-edge-latch", "--action-edge-latch", "--rtc-io-rebase",
+                           "--input-before-intback", "--console-mode"]
+        self.assertFalse(self.parse(profile).console_cd_compression)
+        self.assertTrue(self.parse(profile + ["--console-cd-compression"]).console_cd_compression)
+
     def test_full_profile_is_explicit_and_preserves_start_report(self):
         args = self.parse(NATIVE + ["--transient-boot", "--timing-full",
                                    "--start-edge-latch", "--rtc-io-rebase"])

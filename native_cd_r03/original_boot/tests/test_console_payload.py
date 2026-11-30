@@ -27,24 +27,44 @@ class ConsolePayload(unittest.TestCase):
                        "_twc_console_join_poll": {"address": 0x002f6648},
                        "_console_runtime_start": {"address": 0x002f6648},
                        "_console_runtime_binary_end": {"address": 0x002f6658}}
+        cls.fs_exports = {}
+        for name, lo, hi in (("console_fs_init",0x9620,0x96bc),
+                             ("console_fs_read",0x96c8,0x9764),
+                             ("console_fs_protected",0x9770,0x9884)):
+            cls.fs_exports[name] = bytes.fromhex("0009") * ((hi-lo)//2)
+            for suffix, value in (("start",lo),("used_end",hi),("end",hi)):
+                cls.symbols["_"+name+"_"+suffix] = {"address":0x06000000+value}
+        for name, at in (("_twc_fs_init",0x06001000),("_twc_fs_read",0x06001100),
+                         ("_twc_fs_read_protected",0x06001200)):
+            cls.symbols[name] = {"address":at}
         cls.runtime = bytes.fromhex("0009") * 8
         cls.resident = bytes.fromhex("000b0009") + bytes(1600)
         cls.auxiliary = bytes.fromhex("0009") + bytes(240) + bytes.fromhex("06003d3c06003d4406004a6c") + bytes(4)
         cls.flow = json.loads((BOOT / "console/contracts/flow.json").read_text())
         cls.attract = json.loads((BOOT / "console/contracts/attract.json").read_text())
 
-    def patch(self, epr=None, program=None, resident=None, runtime=None):
+    def prepared_program(self, epr=None):
+        epr = self.epr if epr is None else epr
+        program = bytearray(epr[0x4000:0xfc000])
+        for offset in (0x8b50,0x8b54,0x8b60,0x8b6c):
+            struct.pack_into(">I",program,offset-0x4000,struct.unpack_from(">I",epr,offset)[0]+0x3700)
+        for at, name in ((0x9614,"_twc_fs_init"),(0x96bc,"_twc_fs_read"),
+                         (0x9764,"_twc_fs_read_protected")):
+            program[at-0x4000:at+12-0x4000] = (bytes.fromhex("d001402b00090009")
+                                                +struct.pack(">I",self.symbols[name]["address"]))
+        return program
+
+    def patch(self, epr=None, program=None, resident=None, runtime=None, fs_exports=None):
         epr = self.epr if epr is None else epr
         if program is None:
-            program = bytearray(epr[0x4000:0xfc000])
-            for offset in (0x8b50,0x8b54,0x8b60,0x8b6c):
-                struct.pack_into(">I",program,offset-0x4000,struct.unpack_from(">I",epr,offset)[0]+0x3700)
+            program = self.prepared_program(epr)
         return MODULE.patch_console(program, epr, self.symbols,
             self.resident if resident is None else resident,self.auxiliary,
-            self.runtime if runtime is None else runtime)
+            self.runtime if runtime is None else runtime,
+            self.fs_exports if fs_exports is None else fs_exports)
 
     def test_complete_patch_does_not_cross_audited_extents(self):
-        original = self.epr[0x4000:0xfc000]
+        original = self.prepared_program()
         output, changes = self.patch()
         covered = set()
         for row in changes:
@@ -100,13 +120,38 @@ class ConsolePayload(unittest.TestCase):
         self.assertEqual(len(carrier), 1)
         self.assertEqual(carrier[0]["runtime_destination"], 0x002f6648)
 
+    def test_fs_tail_exports_preserve_the_next_live_function(self):
+        output, changes = self.patch()
+        tails = [r for r in changes if r["kind"] == "console_retired_fs_tail"]
+        self.assertEqual([(r["raw_offset"], r["bytes"]) for r in tails],
+                         [(0x9620, 156), (0x96c8, 156), (0x9770, 276)])
+        prepared = self.prepared_program()
+        for at in (0x9614,0x96bc,0x9764):
+            self.assertEqual(output[at-0x4000:at+12-0x4000], prepared[at-0x4000:at+12-0x4000])
+        self.assertEqual(output[0x9884-0x4000:0x98a2-0x4000], self.epr[0x9884:0x98a2])
+
+    def test_original_fs_entries_must_be_disabled_before_their_tails_are_used(self):
+        program = bytearray(self.epr[0x4000:0xfc000])
+        for at in (0x8b50,0x8b54,0x8b60,0x8b6c):
+            struct.pack_into(">I",program,at-0x4000,struct.unpack_from(">I",self.epr,at)[0]+0x3700)
+        with self.assertRaisesRegex(ValueError, "FS entr"):
+            self.patch(program=program)
+
+    def test_incomplete_or_oversized_fs_exports_are_rejected(self):
+        exports = dict(self.fs_exports)
+        exports.pop("console_fs_read")
+        with self.assertRaisesRegex(ValueError, "FS exports"):
+            self.patch(fs_exports=exports)
+        exports = dict(self.fs_exports)
+        exports["console_fs_protected"] += b"\0\0"
+        with self.assertRaisesRegex(ValueError, "FS export"):
+            self.patch(fs_exports=exports)
+
     def test_oversized_unaligned_or_already_used_carrier_is_rejected(self):
         for runtime in (b"", self.runtime[:-1], bytes(0x9bc)):
             with self.subTest(size=len(runtime)), self.assertRaises(ValueError):
                 self.patch(runtime=runtime)
-        program = bytearray(self.epr[0x4000:0xfc000])
-        for at in (0x8b50,0x8b54,0x8b60,0x8b6c):
-            struct.pack_into(">I",program,at-0x4000,struct.unpack_from(">I",self.epr,at)[0]+0x3700)
+        program = self.prepared_program()
         program[0xfa000-0x4000] = 0
         with self.assertRaises(ValueError):
             self.patch(program=program)
@@ -119,6 +164,16 @@ class ConsolePayload(unittest.TestCase):
             at = row["epr_offset"]-0x4000
             self.assertEqual(output[at:at+2].hex(), row["replacement"])
             self.assertEqual(row["new_scheduler_periods"]-row["fade_in_period_budget"],180)
+
+    def test_vs_hold_is_shortened_without_altering_intro_or_skip_poll(self):
+        output, changes = self.patch()
+        self.assertEqual(output[0x877c-0x4000:0x877e-0x4000], bytes.fromhex("003c"))
+        self.assertEqual(output[0x86b8-0x4000:0x86d4-0x4000], self.epr[0x86b8:0x86d4])
+        self.assertEqual(output[0x8958-0x4000:0x8a00-0x4000], self.epr[0x8958:0x8a00])
+        holds = [r for r in changes if r["kind"] == "console_vs_hold"]
+        self.assertEqual(len(holds), 1)
+        self.assertEqual(holds[0]["original_periods"], 210)
+        self.assertEqual(holds[0]["periods"], 60)
 
     def test_shared_literals_are_preserved_at_the_new_pc_relative_destinations(self):
         output,_ = self.patch()

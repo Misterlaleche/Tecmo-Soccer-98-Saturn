@@ -103,15 +103,36 @@ def main():
                 errors[key].append(lba)
     reader = base.pycdlib.PyCdlib()
     reader.open(str(project / "game.iso"))
+    iso_metadata=json.loads((project/'game.iso.meta.json').read_text())
+    encoded_manifest=iso_metadata.get('asset_encoding')
+    asset_rows={}
+    logical_checks=[]
+    if encoded_manifest:
+        manifest_path=project/'build/packed_assets.json'
+        manifest_bytes=manifest_path.read_bytes()
+        if digest(manifest_bytes)!=encoded_manifest['manifest_sha256']:
+            raise ValueError('Packed-asset manifest does not match mastered ISO')
+        asset_rows={r['name']:r for r in json.loads(manifest_bytes)['assets']}
+        codec_spec=importlib.util.spec_from_file_location('twz1_check',project/'console/pack_assets.py')
+        codec=importlib.util.module_from_spec(codec_spec);codec_spec.loader.exec_module(codec)
     files = []
     try:
         for path in sorted((project / "cd").rglob("*")):
             if not path.is_file():
                 continue
-            name = "/" + path.relative_to(project / "cd").as_posix().upper() + ";1"
+            relative=path.relative_to(project/'cd').as_posix().upper()
+            asset=asset_rows.get(relative)
+            version=asset['iso_version'] if asset else 1
+            name = "/" + relative + ";" + str(version)
             recovered = io.BytesIO()
             reader.get_file_from_iso_fp(recovered, iso_path=name)
             data = recovered.getvalue()
+            if asset:
+                decoded=codec.unpack(data) if asset['encoded'] else data
+                logical_checks.append(len(decoded)==asset['original_bytes']
+                    and digest(decoded)==asset['original_sha256']
+                    and digest(data)==asset['stored_sha256']
+                    and (len(data)<len(decoded) if asset['encoded'] else data==decoded))
             files.append(dict(iso_path=name, bytes=len(data), sha256=digest(data),
                               extent_lba=reader.get_record(iso_path=name).extent_location(),
                               matches_source=data == path.read_bytes()))
@@ -129,6 +150,8 @@ def main():
         "ip_matches_system_area": iso[:len(ip)] == ip,
         "remaining_system_area_zero": iso[len(ip):32768] == bytes(32768 - len(ip)),
         "all_iso_files_match_sources": bool(files) and all(f["matches_source"] for f in files),
+        "packed_assets_round_trip_and_raw_unchanged": not encoded_manifest or
+            (len(logical_checks)==234 and all(logical_checks)),
         "boot_executable_matches_raw": (project / "cd/0.bin").read_bytes() == raw,
         "elf_layout_valid": all(elf["checks"].values()),
     }

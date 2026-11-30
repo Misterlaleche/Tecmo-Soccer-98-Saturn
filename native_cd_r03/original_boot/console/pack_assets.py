@@ -16,6 +16,18 @@ import struct
 
 MAGIC=0x54575a31
 
+# Only resources whose original importers stage in CPU work RAM. Audio,
+# direct VRAM fonts/flags and all unaudited resources retain their exact bytes.
+RAM_ASSETS={
+    'TECMO.DAT','TITLE_W.BIN','TITLE_S.BIN','MSG_OUT.DAT','CEL_OUT.DAT',
+    'TEXGM.DAT','MOTION.DAT','CUP_CEL.DAT','POL_CUP.DAT','MSG_VS.DAT',
+    'CEL_VS.DAT','MSG_VIEW.DAT','CEL_VIEW.DAT','FIELD6.DAT','MSG_IN.DAT',
+    'CEL_IN.DAT','TEXSTDM1.DAT','STDM1.DAT',
+    *(f'{family}{i}.DAT' for family in ('TEXTM','TEXHM') for i in range(19)),
+    *(f'TEXGK{i}.DAT' for i in range(3)), *(f'SORA{i}.DAT' for i in range(5)),
+    *(f'BG_TM{i:02d}.BIN' for i in range(19))
+}
+
 def fnv(data):
     value=2166136261
     for byte in data: value=((value^byte)*16777619)&0xffffffff
@@ -102,14 +114,20 @@ def main():
         target=args.cd_dir/source.name
         original=source.read_bytes()
         if not target.is_file() or target.read_bytes()!=original: raise ValueError('CD input differs from raw source: '+source.name)
-        packed=pack(original); target.write_bytes(packed)
+        candidate=pack(original) if source.name in RAM_ASSETS else original
+        encoded=source.name in RAM_ASSETS and len(candidate)<len(original)
+        packed=candidate if encoded else original
+        target.write_bytes(packed)
         rows.append({'name':source.name,'original_bytes':len(original),'stored_bytes':len(packed),
+            'encoded':encoded,'iso_version':2 if encoded else 1,
             'original_sha256':hashlib.sha256(original).hexdigest(),'stored_sha256':hashlib.sha256(packed).hexdigest(),
             'original_fnv1a32':f'{fnv(original):08x}'})
     if len(rows)!=234: raise ValueError(f'Expected234 assets, saw{len(rows)}')
     args.report.parent.mkdir(parents=True,exist_ok=True)
     result={'format':'TWZ1','assets':rows,'original_bytes':sum(x['original_bytes'] for x in rows),
             'stored_bytes':sum(x['stored_bytes'] for x in rows),'round_trip_verified':True,
+            'encoded_count':sum(x['encoded'] for x in rows),
+            'raw_assets_unchanged':True,'no_container_larger_than_original':True,
             'executable_images_untouched':['PROGRAM.BIN','KERNEL.BIN','TRANSFER.BIN','CONSOLE.BIN']}
     args.report.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k!='assets'}))

@@ -137,7 +137,7 @@ void twc_console_crt_apply(void)
             r += 0x68u/4u; out += 0x80u/4u;
         }
     }
-    if (CRT_STATE->screen >= TWC_CONSOLE_OPTIONS) {
+    if (CRT_STATE->screen >= TWC_CONSOLE_OPTIONS && CRT_STATE->screen <= TWC_CONSOLE_CRT) {
         /* Original printer3e110 writes25e7c000, the NBG0 pattern map.
          * Retain NBG0 and its transparency; make all sprite priorities0. */
         d[0x20u/2u] = (TwcConsoleU16)((s[0x20u/2u] & 0xff00u) | 1u);

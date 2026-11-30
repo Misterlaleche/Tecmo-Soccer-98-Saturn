@@ -7,6 +7,7 @@ PyCdlib masters the ISO9660 filesystem. Saturn IP.BIN occupies the reserved
 from pathlib import Path
 import hashlib
 import json
+import os
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -42,6 +43,32 @@ def main():
     boot = ip.read_bytes()
     if not boot.startswith(b"SEGA SEGASATURN") or len(boot) > 32768:
         raise ValueError("Invalid Saturn boot system area")
+    versions, encoding = {}, None
+    manifest_name = os.environ.get("TWC_PACKED_ASSETS")
+    if manifest_name:
+        manifest_path = Path(manifest_name).resolve()
+        manifest_bytes = manifest_path.read_bytes()
+        manifest = json.loads(manifest_bytes)
+        if manifest.get("format") != "TWZ1" or len(manifest.get("assets", [])) != 234:
+            raise ValueError("Invalid packed-asset manifest")
+        for item in manifest["assets"]:
+            name = item["name"]
+            if name != Path(name).name or name != name.upper() or name in versions:
+                raise ValueError("Packed-asset filename is not unique and root-only")
+            data = (source / name).read_bytes()
+            version = 2 if item["encoded"] else 1
+            if (item["iso_version"] != version or len(data) != item["stored_bytes"]
+                    or hashlib.sha256(data).hexdigest() != item["stored_sha256"]):
+                raise ValueError("Packed-asset content/version mismatch: " + name)
+            if item["encoded"]:
+                if len(data) >= item["original_bytes"] or data[-20:-16] != b"TWZ1":
+                    raise ValueError("Encoded asset must be smaller and have its explicit format")
+            elif item["stored_sha256"] != item["original_sha256"]:
+                raise ValueError("Raw asset bytes changed")
+            versions[name] = version
+        encoding = {"format": "TWZ1", "manifest": str(manifest_path),
+                    "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
+                    "encoded_count": sum(v == 2 for v in versions.values())}
 
     def metadata_name(flag):
         return Path(values[flag]).name.upper() if flag in values else ""
@@ -57,7 +84,7 @@ def main():
         if path.is_symlink():
             raise ValueError(f"Symlink not accepted: {path}")
         relative = path.relative_to(source).as_posix().upper()
-        destination = "/" + relative + (";1" if path.is_file() else "")
+        destination = "/" + relative + (";"+str(versions.get(relative, 1)) if path.is_file() else "")
         if destination in seen:
             raise ValueError(f"ISO filename collision: {destination}")
         seen.add(destination)
@@ -66,7 +93,8 @@ def main():
     # Add 0.BIN first, then the remaining files in deterministic name order.
     files = sorted((p for p in paths if p.is_file()), key=lambda p: (p.name.upper() != "0.BIN", p.relative_to(source).as_posix().upper()))
     for path in files:
-        destination = "/" + path.relative_to(source).as_posix().upper() + ";1"
+        relative = path.relative_to(source).as_posix().upper()
+        destination = "/" + relative + ";" + str(versions.get(relative, 1))
         iso.add_file(str(path), iso_path=destination)
         records.append({"source": str(path), "iso_path": destination, "bytes": path.stat().st_size,
                         "sha256": hashlib.sha256(path.read_bytes()).hexdigest()})
@@ -85,6 +113,7 @@ def main():
         item["extent_lba"] = check.get_record(iso_path=item["iso_path"]).extent_location()
     check.close()
     metadata = {"builder": "PyCdlib 1.22.0 Jo Engine adapter", "argv": argv,
+                "asset_encoding": encoding,
                 "boot_file": str(ip), "boot_bytes": len(boot), "boot_sha256": hashlib.sha256(boot).hexdigest(),
                 "system_area_bytes": 32768, "trailing_padding_sectors": 150,
                 "iso_bytes": output.stat().st_size, "iso_sha256": hashlib.sha256(output.read_bytes()).hexdigest(),

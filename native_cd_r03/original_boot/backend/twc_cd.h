@@ -28,6 +28,9 @@ enum {
 };
 
 typedef struct { twc_cd_u32 lba, size; } TwcCdFile;
+/* Console compression profile: ISO version2 denotes a TWZ1 asset.
+ * Only find_root sets this bit; callers must clear it before any physical I/O. */
+#define TWC_CD_FILE_PACKED 0x80000000u
 typedef struct { char name[12]; twc_cd_u32 lba, size; } TwcCdIndexEntry;
 typedef struct {
     twc_cd_u32 code, last_lba, hirq, response;

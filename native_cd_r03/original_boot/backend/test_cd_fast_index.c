@@ -98,6 +98,12 @@ int main(void)
     memcpy(directory+33,"SORA9.DAT",9);
     check(twc_cd_find_root("SORA9.DAT",&file)==0 && file.lba==77,"unknown numeric family member does not alias");
     check(twc_cd_find_root(0,&file)<0 && twc_cd_status.code==TWC_CD_BAD_NAME,"null name rejected");
+    fixture();
+    for (i=0;i<used;++i) if (i+12<=used && !memcmp(directory+i,"TEXTM1.DAT;1",12)) directory[i+11]='2';
+    check(twc_cd_find_root("TEXTM1.DAT",&file)==0 && file.lba==(TWC_CD_FILE_PACKED|201),"version2 cold lookup carries explicit encoding bit");
+    before=io;
+    check(twc_cd_find_root("TEXTM1.DAT",&file)==0 && file.lba==(TWC_CD_FILE_PACKED|201) && io==before,"encoding flag survives cached extent");
+    check(twc_cd_find_root("TEXHM1.DAT",&file)==0 && file.lba==301,"raw file never acquires encoding bit");
     printf("%u checks, %u failures (exact-name ISO cache)\n",checks,failures);
     return failures!=0;
 }

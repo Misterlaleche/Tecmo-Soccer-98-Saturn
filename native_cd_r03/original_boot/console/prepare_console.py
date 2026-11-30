@@ -14,7 +14,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def patch_console(program, epr, symbols, resident, auxiliary, runtime=None):
+def patch_console(program, epr, symbols, resident, auxiliary, runtime=None, fs_exports=None):
     if len(epr) != 1048576 or sha(epr) != SOURCE_SHA:
         raise ValueError("Console patches require the verified World Cup98 source")
     if len(program) != END-START:
@@ -27,7 +27,24 @@ def patch_console(program, epr, symbols, resident, auxiliary, runtime=None):
             auxiliary[0xf2:0xfe] != bytes.fromhex("06003d3c06003d4406004a6c")):
         raise ValueError("Console auxiliary export must preserve the relocated shared literals")
     from console.audit_runtime_memory import audit_runtime_memory
+    from console.audit_fs_caves import audit_fs_caves, FS_EXPORTS
     memory = audit_runtime_memory(epr)
+    fs_caves = audit_fs_caves(epr)
+    if fs_exports is None or set(fs_exports) != {name for name,_,_ in FS_EXPORTS}:
+        raise ValueError("Console FS exports are incomplete")
+    for name, lo, hi in FS_EXPORTS:
+        if (len(fs_exports[name]) != hi-lo
+                or symbols["_"+name+"_start"]["address"] != BASE+lo
+                or symbols["_"+name+"_end"]["address"] != BASE+hi
+                or not BASE+lo <= symbols["_"+name+"_used_end"]["address"] <= BASE+hi):
+            raise ValueError("Console FS export exceeds its original function tail: " + name)
+    for row in fs_caves["required_prepared_entries"]:
+        at = row["raw_offset"]
+        target = symbols[row["symbol"]]["address"]
+        expected = bytes.fromhex(row["jump_prefix_hex"])+struct.pack(">I",target)
+        if (target & 1 or not 0x06000d00 <= target < 0x06003d00
+                or program[at-START:at-START+12] != expected):
+            raise ValueError("Original FS entry remains active before tail reuse: " + row["symbol"])
     runtime_start, runtime_limit = memory["runtime_span"]
     if (runtime is None or not 0 < len(runtime) <= runtime_limit-runtime_start or len(runtime) & 3
             or symbols["_console_runtime_start"]["address"] != runtime_start
@@ -139,6 +156,10 @@ def patch_console(program, epr, symbols, resident, auxiliary, runtime=None):
             raise ValueError("Console control hook is not the audited persistent pointer")
         edit(raw, bytes.fromhex(expected), struct.pack(">I",target),
              "console_"+name, replacement_symbol=hook["symbol"])
+    for name, lo, hi in FS_EXPORTS:
+        edit(lo,epr[lo:hi],fs_exports[name],"console_retired_fs_tail",
+             linked_section="."+name, original_entries_verified_disabled=True,
+             audit_source_sha256=fs_caves["source_epr_sha256"])
     carrier = memory["carrier_raw_span"][0]
     edit(carrier, bytes([255])*len(runtime), runtime, "console_runtime_carrier",
          runtime_destination=runtime_start, runtime_reservation=memory["runtime_span"],
@@ -152,6 +173,21 @@ def patch_console(program, epr, symbols, resident, auxiliary, runtime=None):
                                (0x64908,b"INSERT MORE COIN(S)\0",b"P2 Press Start")):
         replacement = text + bytes(len(original)-len(text))
         edit(at,original,replacement,"console_coin_prompt_to_press_start")
+    pacing = json.loads((HERE / "contracts/transition_pacing.json").read_text())
+    hold, guard_at = pacing["raw_offset"], pacing["guard_offset"]
+    guard = bytes.fromhex(pacing["guard_hex"])
+    consumers = [at for at in range(0x4000,0x764d0,2)
+                 if (struct.unpack_from(">H",epr,at)[0] >> 12 == 9
+                     and at+4+2*(epr[at+1]) == hold)]
+    if (pacing["source_epr_sha256"] != SOURCE_SHA or hold != 0x877c
+            or pacing["expected_hex"] != "00d2" or pacing["replacement_hex"] != "003c"
+            or pacing["original_periods"] != 210 or pacing["new_periods"] != 60
+            or consumers != [0x86c4] or consumers != pacing["literal_consumers"]
+            or epr[guard_at:guard_at+len(guard)] != guard):
+        raise ValueError("Console VS hold differs from its unique original consumer")
+    edit(hold, bytes.fromhex(pacing["expected_hex"]), bytes.fromhex(pacing["replacement_hex"]),
+         "console_vs_hold", original_periods=210, periods=60,
+         purpose="Shorter fixed VS presentation; original intro, fade and A-skip polling retained")
     if len(attract["entries"]) != 112:
         raise ValueError("Incomplete text-card wait inventory")
     seen = set()

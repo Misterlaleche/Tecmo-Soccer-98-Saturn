@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "decision": "Console Jo bootstrap352x224 uses native systemclock1 before its ownVDP initialization. Original SGL mode0x1c can then skip SYS_CHGSYSCK; no SGL instruction is modified.",
+  "make_profile": {
+    "console": "TWC_CONSOLE_MODE=1 TWC_BOOT_NATIVE_CLOCK=1",
+    "comparison": "TWC_CONSOLE_MODE=1 TWC_BOOT_NATIVE_CLOCK=0",
+    "non_console": "unchanged SDK default320x240",
+    "logical_art": [
+      320,
+      224
+    ],
+    "bitmap_stride_pixels": 512,
+    "native_clock_center_x": 16
+  },
+  "guards": [
+    {
+      "name": "native_SGL_mode_1c",
+      "raw_offset": 22256,
+      "bytes": 16,
+      "expected_hex": "2fe6e601d52f4f22d32f7ffc430be41c",
+      "sha256": "c8a13c8816defd50f2214b7c4bbce53db0be7f2a748b1565ce6188de2e0728b8"
+    },
+    {
+      "name": "SGL_compares_current_system_clock",
+      "raw_offset": 344260,
+      "bytes": 80,
+      "expected_hex": "2fe66063936f2fd62fc64f227ff82f5280f400022039cbf0400ee200d134e31fde3224392e206d4d621260d340214021c90132008907e401d02e620260d340214021420b2409d32c430b0009dc2be500",
+      "sha256": "a4067b3ebdec0281cb7ebffc17039613e35f2e13c10944bb1f8e3ca0111daa7a"
+    },
+    {
+      "name": "BIOS_clock_pointer_literals",
+      "raw_offset": 344496,
+      "bytes": 12,
+      "expected_hex": "060ffcb00600032406000320",
+      "sha256": "3ec166114fd8c78fb074af5989ba9252277acc4662db014769ae5cfdd033f2a2"
+    }
+  ],
+  "SDK_sources": [
+    {
+      "path": "cd_environment/sdk/joengine-2026.7/jo_engine/core.c",
+      "sha256": "a2d9a59e681e9348843c1303759a80e7da3f8312f74aab7f71bff9e4eb8d6982"
+    },
+    {
+      "path": "cd_environment/sdk/joengine-2026.7/jo_engine/jo/conf.h",
+      "sha256": "ea1bb5a56ca74a9bc21d068eda589c453c8db660145803eb28c40d96f9175e55"
+    },
+    {
+      "path": "cd_environment/sdk/joengine-2026.7/Compiler/COMMON/jo_engine_makefile",
+      "sha256": "180291ad20858520b57010f0835a1f1dbc19d493b751f051a98a7cd0d9e5b39f"
+    },
+    {
+      "path": "cd_environment/sdk/joengine-2026.7/jo_engine/jo/vdp2.h",
+      "sha256": "e13d78836aa85d8099b9eef3b1375a1afa276a0e0ad90d9767e02cec3c3ded28"
+    }
+  ],
+  "handoff_guards": {
+    "display_bit": 32768,
+    "VBlank_status_bit": 8,
+    "retained_mode_mask": 1,
+    "timeout_iterations": 16777216,
+    "timeout_code": 403459,
+    "console_blank_location": "after twc_console_boot at end twc_fs_init; before native SGL",
+    "old_non_console_location": "twc_retail_handoff_reset",
+    "unchanged": "BIOS identity, slave/VDP1/DMA/SCU/SMPC reset guards remain in the original takeover sequence"
+  },
+  "limits": [
+    "Clock equality removes only the BIOS clock-change reset. Native SGL VRAM clear, font decode and synchronizations still run.",
+    "No claim of zero black frames until matched cold captures validate the actual build.",
+    "A different width must rebuild SDK objects; the SDK tracks CCFLAGS in its configuration stamp."
+  ],
+  "SDK_source_evidence": {
+    "core.c": "jo_core_init: JO_TV_WIDTH352/704 invokes JO_BIOS_CHANGE_SYSTEM_CLOCK(JO_BIOS_SYSTEM_CLOCK_352) before jo_core_init_vdp. Comment explicitly states clock change resets VDPs/SCU/slave.",
+    "conf.h": "JO_SCREEN_WIDTH maps to JO_TV_WIDTH, default320.",
+    "jo_engine_makefile": "JO_SCREEN_WIDTH is passed as -DJO_SCREEN_WIDTH to all compiled SDK sources.",
+    "vdp2.h": "bitmap pixel index is x+y*JO_VDP2_WIDTH, independent of display width."
+  }
+}

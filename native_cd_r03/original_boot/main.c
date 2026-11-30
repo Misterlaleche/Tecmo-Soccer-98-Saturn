@@ -2,6 +2,8 @@
 #include <stdint.h>
 #include "payload_generated.h"
 #include "boot_status.h"
+#include "arcade_draw.h"
+#include "boot_load.h"
 
 #if JO_VDP2_PRINTF_MAP_OFFSET != 0x76000 || JO_VDP2_PRINTF_CELL_OFFSET != 0x60000 || JO_VDP2_PRINTF_CELL_SIZE != 0x2000
 #error Boot diagnostics require the audited Jo Engine 2026.7 console layout
@@ -18,19 +20,79 @@
 #define REPORT_WORD(B) REPORT[(B) / 4u]
 #define TIMEOUT 0x01000000u
 
-static unsigned startup_frames;
 static int launched;
 static unsigned load_error;
+static unsigned loaded_bytes, current_stage;
+static int report_ready, diagnostic_visible;
+
+#define BOOT_TOTAL_BYTES (TWC_KERNEL_BYTES + TWC_PROGRAM_BYTES + TWC_TRANSITION_BYTES)
+
+/* The bitmap is reserved once, before I/O. Direct CPU writes remain usable
+ * on a failure after Jo interrupts/DMA have been quiesced. */
+static void boot_rectangle(void *context, unsigned x, unsigned y,
+                           unsigned width, unsigned height, unsigned short color)
+{
+    volatile unsigned short *bitmap = __jo_vdp2_nbg1_bitmap;
+    unsigned row, column;
+    (void)context;
+    if (!bitmap) return;
+    for (row=0; row<height; ++row)
+        for (column=0; column<width; ++column)
+            bitmap[(y+row)*JO_VDP2_WIDTH+x+column+(JO_TV_WIDTH-320u)/2u] = color;
+}
+
+static void progress(void *context, unsigned done, unsigned total)
+{
+    (void)context;
+    if (report_ready) REPORT_WORD(0x9c) = done;
+    twc_arcade_draw_progress(boot_rectangle, 0, done, total);
+}
+
+static void diagnostic_hex(unsigned x, unsigned y, unsigned value)
+{
+    char digits[9];
+    unsigned i;
+    for (i=0; i<8; ++i) {
+        unsigned n=value & 15u;
+        digits[7u-i]=(char)(n<10u ? '0'+n : 'A'+n-10u);
+        value >>= 4;
+    }
+    digits[8]=0;
+    twc_arcade_text(boot_rectangle,0,digits,x,y,2,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
+}
+
+static void show_load_error(unsigned error)
+{
+    diagnostic_visible=1;
+    if (report_ready) {
+        REPORT_WORD(0x0c)=error;
+        REPORT_WORD(0x08)=0x80000000u | error;
+    }
+    boot_rectangle(0,0,0,320,224,TWC_ARCADE_NAVY);
+    twc_arcade_text(boot_rectangle,0,"BOOT ERROR",16,30,3,TWC_ARCADE_GOLD,TWC_ARCADE_ORANGE,0);
+    twc_arcade_text(boot_rectangle,0,"CODE",16,80,1,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
+    diagnostic_hex(100,76,error);
+    twc_arcade_text(boot_rectangle,0,"STAGE",16,112,1,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
+    diagnostic_hex(100,108,current_stage);
+    twc_arcade_text(boot_rectangle,0,"FLAGS",16,144,1,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
+    diagnostic_hex(100,140,report_ready ? REPORT_WORD(0x1c) : 0);
+    twc_arcade_text(boot_rectangle,0,"RESET TO RETRY",16,190,1,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
+}
 
 static void boot_stage(unsigned stage, const char *label)
 {
-    twc_boot_status_hex(TWC_BOOT_STATUS_STAGE, stage);
-    twc_boot_status_label(TWC_BOOT_STATUS_LABEL, label);
+    current_stage=stage;
+    if (report_ready) REPORT_WORD(0x98)=stage;
+    if (diagnostic_visible) {
+        twc_boot_status_hex(TWC_BOOT_STATUS_STAGE, stage);
+        twc_boot_status_label(TWC_BOOT_STATUS_LABEL, label);
+    }
 }
 
 static void boot_flags(void)
 {
-    twc_boot_status_hex(TWC_BOOT_STATUS_FLAGS, REPORT_WORD(0x1c));
+    if (diagnostic_visible)
+        twc_boot_status_hex(TWC_BOOT_STATUS_FLAGS, REPORT_WORD(0x1c));
 }
 
 static uint32_t fnv1a32(const volatile unsigned char *p, unsigned n)
@@ -39,6 +101,9 @@ static uint32_t fnv1a32(const volatile unsigned char *p, unsigned n)
     while (n-- != 0u) { h ^= *p++; h *= 0x01000193u; }
     return h;
 }
+
+static int read_chunk(void *context, void *destination, unsigned bytes)
+{ return jo_fs_read_next_bytes((jo_file *)context, (char *)destination, bytes); }
 
 static int load_exact(const char *name, unsigned char *destination,
                       unsigned expected_bytes, uint32_t expected_hash,
@@ -54,12 +119,13 @@ static int load_exact(const char *name, unsigned char *destination,
         return 2;
     }
     boot_stage(stage + 1u, name);
-    n = jo_fs_read_next_bytes(&file, (char *)destination, expected_bytes);
+    n = (int)twc_boot_load(&file, read_chunk, destination, expected_bytes,
+                          expected_hash, progress, loaded_bytes, BOOT_TOTAL_BYTES);
     boot_stage(stage + 2u, name);
     jo_fs_close(&file);
-    if (n != (int)expected_bytes) return 3;
+    if (n != 0) return n;
     boot_stage(stage + 3u, name);
-    if (fnv1a32(destination, expected_bytes) != expected_hash) return 4;
+    loaded_bytes += expected_bytes;
     return 0;
 }
 
@@ -93,10 +159,7 @@ static int next_vblank_out(void)
 static void fatal(unsigned error) __attribute__((noreturn));
 static void fatal(unsigned error)
 {
-    REPORT_WORD(0x0c) = error;
-    REPORT_WORD(0x08) = 0x80000000u | error;
-    boot_flags();
-    twc_boot_status_hex(TWC_BOOT_STATUS_ERROR, error);
+    show_load_error(error);
     for (;;) { __asm__ volatile ("nop"); }
 }
 
@@ -184,6 +247,8 @@ static void run_probe(void)
     boot_stage(0x10u, "LOW RAM CHECK");
     if ((uintptr_t)&__jo_low_work_ram_end != 0x00200000u) { load_error = 1u; return; }
     for (i = 0; i < 64u; ++i) REPORT[i] = 0u;
+    report_ready=1;
+    REPORT_WORD(0x98)=current_stage;
     REPORT_WORD(0x00) = 0x54574234u; /* TWB4 */
     REPORT_WORD(0x04) = 2u;
     REPORT_WORD(0x08) = 1u;
@@ -227,50 +292,25 @@ static void run_probe(void)
 
 static void tick(void)
 {
-    ++startup_frames;
-    if (!launched) twc_boot_status_hex(TWC_BOOT_STATUS_FRAMES, startup_frames);
-    if (startup_frames == 120u && !launched) {
-        launched = 1;
+    /* Allow the already drawn initial screen to publish before heavy I/O.
+     * This is one presentation boundary, never a simulated loading timer. */
+    if (!launched) { launched=1; return; }
+    if (launched==1) {
+        launched = 2;
         run_probe();
     }
-    if (load_error != 0u) {
-        twc_boot_status_hex(TWC_BOOT_STATUS_ERROR, load_error);
-        jo_printf(1, 12, "LOAD FAILED %X - no takeover", load_error);
-    }
+    if (load_error != 0u && !diagnostic_visible) show_load_error(load_error);
 }
 
 void jo_main(void)
 {
     jo_core_init(JO_COLOR_Black);
     jo_clear_screen();
-    jo_printf(1, 1, "TWC98 RESIDENT BRIDGE / R03");
-    jo_printf(1, 3, "MODE/CD original program experiment");
-    jo_printf(1, 5, "Runs original SH2 startup at06004000");
-    jo_printf(1, 6, "Unknown ST-V services record and stop");
-    jo_printf(1, 8, "Takeover after 120 frames");
-    jo_printf(1, 9, "Terminal screen stays here; report");
-    jo_printf(1, 10, "is recorded in resident kernel RAM.");
-    jo_printf(1, 14, "A development build, not full gameplay.");
-    jo_printf(1, 16, "BOOT DIAGNOSTIC");
-    jo_printf(1, 17, "STAGE 00000000");
-    jo_printf(1, 18, "FLAGS 00000000 ERR 00000000");
-    jo_printf(1, 19, "RESET 00000000");
-    jo_printf(1, 20, "ROM00 00000000 ROM04 00000000");
-    jo_printf(1, 21, "ROM600 00000000 A00 00000000");
-    jo_printf(1, 22, "API280 00000000 300 00000000");
-    jo_printf(1, 23, "API340 00000000");
-    jo_printf(1, 24, "FRAMES 00000000");
-    jo_printf(1, 25, "PHOTO THIS SCREEN IF IT STOPS");
+    jo_vdp2_clear_bitmap_nbg1(TWC_ARCADE_NAVY);
+    twc_arcade_draw_loading(boot_rectangle,0,0,BOOT_TOTAL_BYTES);
     boot_stage(0x01u, "SDK READY");
-    /* Observations only: the existing resident reset guard decides validity. */
-    twc_boot_status_hex(TWC_BOOT_STATUS_CELLS(7u, 20u), REG32(0x20000000u));
-    twc_boot_status_hex(TWC_BOOT_STATUS_CELLS(22u, 20u), REG32(0x20000004u));
-    twc_boot_status_hex(TWC_BOOT_STATUS_CELLS(8u, 21u), REG32(0x20000600u));
-    twc_boot_status_hex(TWC_BOOT_STATUS_CELLS(21u, 21u), REG32(0x20000a00u));
-    twc_boot_status_hex(TWC_BOOT_STATUS_CELLS(8u, 22u), REG32(0x26000280u));
-    twc_boot_status_hex(TWC_BOOT_STATUS_CELLS(21u, 22u), REG32(0x26000300u));
-    twc_boot_status_hex(TWC_BOOT_STATUS_CELLS(8u, 23u), REG32(0x26000340u));
-    boot_stage(0x02u, "WAIT 120 FRAMES");
+    /* Normal NBG0 remains blank. The audited boot_status map is still
+     * available to the resident kernel's early reset-error hex renderer. */
     jo_core_add_callback(tick);
     jo_core_run();
 }

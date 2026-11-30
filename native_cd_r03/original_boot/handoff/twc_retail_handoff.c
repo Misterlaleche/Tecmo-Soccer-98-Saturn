@@ -32,8 +32,8 @@ static void copy_words(u32 destination, u32 source, unsigned count)
 
 unsigned twc_retail_handoff_reset(void)
 {
-    unsigned i, j, n;
-    u32 mask, mode;
+    unsigned i, j;
+    u32 mask;
     void (*set_scu_handler)(u32, u32);
     void (*set_priority_table)(const void *);
     void (*set_scu_mask)(u32);
@@ -104,13 +104,12 @@ unsigned twc_retail_handoff_reset(void)
     set_scu_mask = (void (*)(u32))R32(0x26000340u);
     set_scu_mask(mask);
 
-    mode = R16(0x25f80000u);
-    if (mode & 0x8000u) {
-        n = WAIT_LIMIT;
-        while (!(R16(0x25f80004u) & 8u) && --n) { }
-        if (!n) return 0x62803u;
-        R16(0x25f80000u) = (u16)(mode & 1u);
+#if !TWC_CONSOLE_MODE
+    {
+        unsigned result=twc_retail_handoff_display_off();
+        if (result) return result;
     }
+#endif
     __asm__ volatile ("ldc %0,gbr\n\tldc %1,sr"
                       : : "r"(0xfffffe00u), "r"(0u) : "memory");
     return 0u;

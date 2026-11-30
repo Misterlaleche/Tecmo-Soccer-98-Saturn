@@ -5,11 +5,55 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+
+
+def record_packed_assets(project):
+    """Publish mastered bytes only after checking the complete raw/packed map."""
+    path = project / "payload_manifest.json"
+    report = json.loads(path.read_text())
+    manifest_bytes = (project / "build/packed_assets.json").read_bytes()
+    packed = json.loads(manifest_bytes)
+    resources = report["resources"]
+    rows = packed["assets"]
+    by_name = {row["name"]:row for row in rows}
+    if (packed["format"] != "TWZ1" or not packed["round_trip_verified"]
+            or len(resources) != 234 or len(rows) != 234 or len(by_name) != 234
+            or {row["name"] for row in resources} != set(by_name)):
+        raise ValueError("Packed resource inventory differs from the prepared catalog")
+    for item in resources:
+        name = item["name"]
+        if not re.fullmatch(r"[A-Z0-9_]{1,8}\.[A-Z0-9_]{1,3}",name):
+            raise ValueError("Packed resource inventory contains an invalid name")
+        row = by_name[name]
+        if (item["bytes"] != row["original_bytes"] or item["sha256"] != row["original_sha256"]):
+            raise ValueError("Packed logical identity differs from prepared resource: " + name)
+        data = (project / "cd" / name).read_bytes()
+        if len(data) != row["stored_bytes"] or hashlib.sha256(data).hexdigest() != row["stored_sha256"]:
+            raise ValueError("Packed stored identity differs from CD bytes: " + name)
+        encoded = row["encoded"]
+        if (row["iso_version"] != (2 if encoded else 1)
+                or (not 0 < len(data) < item["bytes"] if encoded else
+                    (len(data) != item["bytes"] or row["stored_sha256"] != item["sha256"]))):
+            raise ValueError("Packed stored resource violates exact-write policy: " + name)
+        item.update(logical_bytes=item["bytes"], logical_sha256=item["sha256"],
+                    logical_fnv1a32=row["original_fnv1a32"],
+                    bytes=row["stored_bytes"], sha256=row["stored_sha256"],
+                    encoding="TWZ1" if encoded else "raw", iso_version=row["iso_version"])
+    report["console_cd_compression_enabled"] = True
+    report["packed_assets"] = {"format":"TWZ1", "manifest":"build/packed_assets.json",
+                               "manifest_sha256":hashlib.sha256(manifest_bytes).hexdigest(),
+                               "encoded_count":sum(row["encoded"] for row in rows),
+                               "physical_bytes":sum(row["stored_bytes"] for row in rows),
+                               "logical_bytes":sum(row["original_bytes"] for row in rows)}
+    temporary = path.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(report,indent=2)+"\n")
+    temporary.replace(path)
 
 
 def parse_args(argv=None):
@@ -31,12 +75,16 @@ def parse_args(argv=None):
                     help="run native610 before SGL submits INTBACK, preserving both VBlank paths")
     ap.add_argument("--console-mode", action="store_true",
                     help="coinless console menu, saved game options, CRT centering and readable attract cards")
+    ap.add_argument("--console-cd-compression", action="store_true",
+                    help="lossless in-place TWZ1 assets marked by ISO version2; requires console mode")
     ap.add_argument("--kernel-only", action="store_true",
                     help="compile/link/export the bridge only; do not prepare or build a disc")
     ap.add_argument("--region-word", type=lambda v: int(v, 0), default=0x4000,
                     help="source-derived native credit policy: default USA ST-V0x4000; recorded in build report")
     ap.add_argument("--epr", type=Path, default=ROOT / "intake_r02/recovered/epr20819.24")
     args = ap.parse_args(argv)
+    if args.console_cd_compression and not args.console_mode:
+        ap.error("--console-cd-compression requires --console-mode")
     if args.console_mode and not all((args.retail_handoff, args.game_adapters,
             args.native_input, args.native_backup, args.rtc_io_rebase,
             args.start_edge_latch, args.action_edge_latch, args.timing_full,
@@ -84,12 +132,12 @@ def main():
     commands = []
     log = (HERE / "build.log").open("w")
 
-    def run(cmd):
+    def run(cmd, env=None):
         cmd = [str(c) for c in cmd]
         commands.append(cmd)
         log.write("COMMAND " + repr(cmd) + "\n")
         log.flush()
-        subprocess.run(cmd, cwd=HERE, stdout=log, stderr=subprocess.STDOUT, check=True)
+        subprocess.run(cmd, cwd=HERE, stdout=log, stderr=subprocess.STDOUT, check=True, env=env)
 
     flags = ["-m2", "-mb", "-Os", "-std=gnu99", "-ffreestanding", "-fno-builtin", "-fno-common", "-fno-pic",
              "-fno-tree-loop-distribute-patterns", "-ffunction-sections", "-fdata-sections", "-fno-unwind-tables",
@@ -99,6 +147,7 @@ def main():
              "-I" + str(HERE / "common"),
              "-I" + str(build),
              f"-DTWC_CONSOLE_MODE={int(args.console_mode)}",
+             f"-DTWC_CONSOLE_CD_COMPRESSION={int(args.console_cd_compression)}",
              f"-DTWC_ENABLE_RETAIL_HANDOFF={int(args.retail_handoff)}", f"-DTWC_ENABLE_CONFIG634={int(args.config634)}",
              f"-DTWC_ENABLE_NATIVE_INPUT={int(args.native_input)}", f"-DTWC_NATIVE_REGION_WORD={args.region_word}u",
              f"-DTWC_ENABLE_NATIVE_BACKUP={int(args.native_backup)}",
@@ -126,6 +175,8 @@ def main():
     if args.console_mode:
         sources += ["console/console_gateway.c", "console/console_crt.c", "console/console_crt_hook.s",
                     "console/console_controls.c", "console/console_controls_tail.s", "console/console_runtime.c"]
+    if args.console_cd_compression:
+        sources += ["console/lz_codec.c"]
     objects = []
     try:
         if args.console_mode:
@@ -167,6 +218,9 @@ def main():
                      build / "kernel.elf", build / "console_aux.bin"])
                 run([objcopy, "-O", "binary", "--only-section=.console_runtime",
                      build / "kernel.elf", build / "console_runtime.bin"])
+                for section in ("console_fs_init", "console_fs_read", "console_fs_protected"):
+                    run([objcopy, "-O", "binary", "--only-section=."+section,
+                         build / "kernel.elf", build / (section+".bin")])
         else:
             run([objcopy, "-O", "binary", build / "kernel.elf", build / "kernel.bin"])
             run([cc, "-m2", "-mb", "-c", HERE / "transition.s", "-o", build / "transition.o"])
@@ -188,7 +242,17 @@ def main():
              *(["--transient-boot"] if args.transient_boot else []),
              *(["--input-before-intback"] if args.input_before_intback else []),
              *(["--console-mode"] if args.console_mode else [])])
-        run([sys.executable, ROOT / "cd_environment/build_project.py", HERE])
+        mastering_env = os.environ.copy()
+        # A previous packed build must not contaminate a raw comparison build.
+        mastering_env.pop("TWC_PACKED_ASSETS", None)
+        if args.console_cd_compression:
+            packed_report = build / "packed_assets.json"
+            run([sys.executable, HERE / "console/pack_assets.py", "--cd-dir", HERE / "cd",
+                 "--assets", ROOT / "native_cd_r03/assets/filesystem", "--report", packed_report])
+            record_packed_assets(HERE)
+            mastering_env["TWC_PACKED_ASSETS"] = str(packed_report)
+        run([sys.executable, ROOT / "cd_environment/build_project.py", HERE,
+             f"TWC_CONSOLE_MODE={int(args.console_mode)}"], env=mastering_env)
         run([sys.executable, ROOT / "native_cd_r03/tools/verify_disc.py", HERE, "--output", HERE / "disc_verification.json"])
     finally:
         log.close()
@@ -208,13 +272,17 @@ def main():
                   "transient_boot_enabled": args.transient_boot,
                   "input_before_intback_enabled": args.input_before_intback,
                   "console_mode_enabled": args.console_mode,
+                  "console_cd_compression_enabled": args.console_cd_compression,
                   "commands": commands, "diagnostics": [line for line in text.splitlines() if "warning:" in line.lower() or "error:" in line.lower()],
                   "artifacts": []}
         artifacts = ["build/kernel.elf", "build/kernel.bin", "build/transition.bin",
                      "build/console_overlay.elf", "build/console_overlay.bin", "build/console_resident.bin",
-                     "build/console_aux.bin", "build/console_runtime.bin"]
+                     "build/console_aux.bin", "build/console_runtime.bin",
+                     "build/console_fs_init.bin", "build/console_fs_read.bin", "build/console_fs_protected.bin"]
         if not args.kernel_only:
             artifacts += ["game.elf", "game.raw", "game.ip.bin", "game.iso", "game.bin", "game.cue"]
+            if args.console_cd_compression:
+                artifacts.append("build/packed_assets.json")
         for name in artifacts:
             p = HERE / name
             if p.exists():
@@ -235,6 +303,7 @@ def main():
                       "transient_boot": args.transient_boot,
                       "input_before_intback": args.input_before_intback,
                       "console_mode": args.console_mode,
+                      "console_cd_compression": args.console_cd_compression,
                       "diagnostics": report["diagnostics"]}))
 
 

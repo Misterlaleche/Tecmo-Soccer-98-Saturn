@@ -147,12 +147,19 @@ int twc_cd_find_root(const char *name, TwcCdFile *file)
         if (!packed) return twc_cd_fail(TWC_CD_NOT_FOUND);
         if (packed != ~0u) {
             file->lba = (packed & 16383u)-1;
+#if TWC_CONSOLE_CD_COMPRESSION
+            if (fast_encoded[(unsigned)requested >> 5] & (1u << (requested & 31)))
+                file->lba |= TWC_CD_FILE_PACKED;
+#endif
             file->size = (packed >> 14) << 2;
             return 0;
         }
     }
     warming = !fast_ready;
     if (warming) for (s = 0; s < TWC_CD_FAST_COUNT; ++s) fast_extents[s] = 0;
+#if TWC_CONSOLE_CD_COMPRESSION
+    if (warming) for (s = 0; s < (TWC_CD_FAST_COUNT+31)/32; ++s) fast_encoded[s] = 0;
+#endif
 #endif
     if (!root) {
         if (sector(16)) return -1;
@@ -187,10 +194,19 @@ int twc_cd_find_root(const char *name, TwcCdFile *file)
             twc_cd_u32 j, length, matches;
 #if TWC_CONSOLE_MODE
             int candidate;
+#if TWC_CONSOLE_CD_COMPRESSION
+            twc_cd_u32 encoded=0;
+#endif
 #endif
             if (p[0] < 34 || pos + p[0] > 2048 || pos + p[0] > remaining || p[32] > p[0] - 33)
                 return twc_cd_fail(TWC_CD_BAD_DIRECTORY);
             length = p[32];
+#if TWC_CONSOLE_CD_COMPRESSION
+            if (length >= 2 && p[33+length-2] == ';' && p[33+length-1] == '2') {
+                encoded = TWC_CD_FILE_PACKED;
+                length -= 2;
+            } else
+#endif
             if (length >= 2 && p[33 + length - 2] == ';' && p[33 + length - 1] == '1') length -= 2;
             matches = 0;
             if (length == n) {
@@ -208,8 +224,15 @@ int twc_cd_find_root(const char *name, TwcCdFile *file)
                 if (file_lba > TWC_CD_MAX_LBA || (file_bytes &&
                     ((file_bytes-1) >> 11) > TWC_CD_MAX_LBA-file_lba))
                     return twc_cd_fail(TWC_CD_BAD_LBA);
-                if (candidate >= 0 && !fast_extents[candidate])
+                if (candidate >= 0 && !fast_extents[candidate]) {
                     fast_extents[candidate] = fast_pack(file_lba, file_bytes);
+#if TWC_CONSOLE_CD_COMPRESSION
+                    if (encoded) fast_encoded[(unsigned)candidate >> 5] |= 1u << (candidate & 31);
+#endif
+                }
+#if TWC_CONSOLE_CD_COMPRESSION
+                file_lba |= encoded;
+#endif
                 if (matches && !found) {
                     file->lba = file_lba; file->size = file_bytes;
                     root_hints.sectors[key] = (twc_cd_u8)s;

@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "scope": "Static source reconstruction after executor loss; fresh emulator acceptance required. Historical F/G captures are not present and are not asserted by this contract.",
+  "font": {
+    "mode_address": 101147900,
+    "mode0": {
+      "bpp": 8,
+      "vram_base": 635830272,
+      "pattern": "ASCII*2",
+      "CHCTLA_NBG0": 16,
+      "PNCN0": 49164
+    },
+    "mode1": {
+      "bpp": 4,
+      "descriptors": 101124820,
+      "bytes_per_descriptor": 8,
+      "one_cell_flag": 32768,
+      "rows": 2,
+      "style_word": 101278272
+    }
+  },
+  "map": {
+    "first_page": 635944960,
+    "second_page": 635953152,
+    "page_columns": 64,
+    "page_rows": 64,
+    "row_bytes": 128,
+    "cell_bytes": 2,
+    "panel_columns_inclusive": [
+      92,
+      123
+    ],
+    "panel_rows_inclusive": [
+      10,
+      17
+    ],
+    "address_formula": "7c000+128*y+2*(x&63)+((x&64)<<7)",
+    "writes_per_clear": 256
+  },
+  "bounds": {
+    "native_visible_width": 704,
+    "CRT_max_shift_pixels": 32,
+    "max_positive_sample": 735,
+    "last_positive_column": 91,
+    "negative_wrap_first_column": 124,
+    "negative_wrap_last_column": 127,
+    "reserved_unwritten_wrap_columns": [
+      124,
+      127
+    ],
+    "assumptions": [
+      "Original native NBG0 source scroll0 and unit zoom outside overlay.",
+      "Loading overrides scroll688px and zoom0.5; viewport96..607 maps exactly to columns92..123.",
+      "Only during native black/loading; original scrolling scenes remain outside activation."
+    ],
+    "limitation": "Bounds depend on the original NBG0 configuration and gated phases. Exact source guard plus fresh states/captures are required; lack of a pointer literal alone is not an allocation proof."
+  },
+  "loading_override": {
+    "horizontal_scroll_16_16": 45088768,
+    "zoom_x_16_16": 32768,
+    "zoom_y_16_16": 32768,
+    "window": [
+      96,
+      160,
+      607,
+      287
+    ],
+    "BGON": 1,
+    "NBG0_color_offset_B": [
+      255,
+      128,
+      -256
+    ],
+    "CRAM_writes": 0,
+    "restoration": "current SGL shadow on exit, followed by CRT reapply; no visible map save/restore"
+  },
+  "early_activation": "Native610 after SGL publish and DMA, TVSTAT VBlank, ffc13==0, ffc1b&1==0. Full color-offset black first, phaseREAD or sequence1. First nonREAD activation snapshots CD bytes, covering direct CAPA without treating stale CONSOLE completion as100%.",
+  "return_activation": "phaseREAD and last caller060051f8 allows title load whose blank uses BGON/TVMD instead of color-offset. Stop at completion or next scene.",
+  "pause": {
+    "map_columns": [
+      26,
+      61
+    ],
+    "map_rows": [
+      20,
+      31
+    ],
+    "scratch_start": 3141632,
+    "borrowed_bytes": 864,
+    "scratch_limit": 3143680,
+    "condition": "only while cooperative scheduler is stopped; VBlank input continues"
+  },
+  "join": "Preserve original unsigned R0 from06008ba0, restore all3 pointer table entries and native style. Mutations use native060 cache view, not260 aliases.",
+  "guards": [
+    {
+      "name": "native_map_cell_page_addressing",
+      "raw_offset": 249856,
+      "bytes": 42,
+      "expected_hex": "605ce34030338d04666c655c4500a005345c70c092914000340c342c4608460846084600346c000b2471",
+      "sha256": "7f3569a5be2ce99de4a4717a671014b6036f1eaca53038eb079c58cfaf98e3dc"
+    },
+    {
+      "name": "native_map_page_offset",
+      "raw_offset": 250170,
+      "bytes": 2,
+      "expected_hex": "2000",
+      "sha256": "869f1dfb999a452f497a4cf7f44db2d6ee661f74a9e7e05251bc1420e50672d4"
+    },
+    {
+      "name": "native_font_mode_and_glyph_descriptor",
+      "raw_offset": 254224,
+      "bytes": 328,
+      "expected_hex": "2fe62fd62fc66c53d3362fb62fa62f962f864f227fec2f42430b6b63de326503d332e400623022288f166a5e4a158d026d43a07f000966b3d32d65c367f277012f7277ff67704700430b64e37d0162de32a38bf0a06e0009dd264a15604368b380f48f67780165f2d3237501d2232f52d12375ff6550353c4508645d4400342c6941854181f6639d8542231881f4854381f88b3767d166b3d31565c3279b430b64e366b3d31269c385f6790167d16593270b430b64e36683d30d65c385f467d1270b430b64e36683d309659385f867d1270b430b64e3a0277c02ffff060534a40609621c0605409425e7c000060764fc0603d000060962400000ffe006070ad400008000979366b363d165c32799273bd347430b64e36683d34565c385f467d1270b430b64e37c0184f4700180f4600e30a38b987f144f2668f669f66af66bf66cf66df6000b6ef6",
+      "sha256": "95be36aa36145fe4b835b7968ea8cf04eab4e03b33a87c3748d4b36c6ae8390b"
+    },
+    {
+      "name": "native_NBG0_map_setup",
+      "raw_offset": 247272,
+      "bytes": 66,
+      "expected_hex": "2fe66e53d330e5004f227ff81f412f61430b6453d62d54f1d32d430be500d22d420be401d32c67e366e365e3430b64e3d22a22e263f1d12a21317f084f26000b6ef6",
+      "sha256": "758a122478ca3792571a42852557be64290325cc5b7cd96b2f2687429ce80769"
+    },
+    {
+      "name": "native_initial_map_and_style",
+      "raw_offset": 248324,
+      "bytes": 104,
+      "expected_hex": "d311e60023b265a3bdec64d3d50fe600be0964d3d20e420be403d30e430be403d30de2002321d20d420be402d30c430be403480be453490be402e50bd20a420be400a05ce505ffff0609624425e780000605ac940605acac060962400605bbe40605bbf00605bc04",
+      "sha256": "25524a68afad3e7b93eddd9322e4b4f4b6d43ce484f14cd567bc3abdd0042349"
+    },
+    {
+      "name": "native_full_black_offset",
+      "raw_offset": 253522,
+      "bytes": 32,
+      "expected_hex": "2fe64f229e53d32e66e365e3430b64e3e200d42ce001242181414f26000b6ef6",
+      "sha256": "f39f5428d9a9f52de193a8f720db866e9f10081a29ff697f088f630e400803ef"
+    },
+    {
+      "name": "native_color_offset_A_writer",
+      "raw_offset": 372972,
+      "bytes": 14,
+      "expected_hex": "6043c1ea6053c1eb6063000bc1ec",
+      "sha256": "9dd10a94d9deb0509b42f4e7ef05a8c5f10bbe6d4a2ec85092925e6636dd1a98"
+    },
+    {
+      "name": "SGL_VDP2_clear_font_setup",
+      "raw_offset": 397992,
+      "bytes": 288,
+      "expected_hex": "4f22c4b0e11f2149c980201bc0b02f16c7934108001ec220d57dc7d1967fb0e16403c7b7d57de630b0aa6403b0a87568d078c285d079c27861f6c7a9001cc0c1e00821088d01e00cc1d0d471d5729666b0c80009e1805013c903880189fbc77d6403d56fd66fe3805033c903880189fb503ce0001303e39c43088031e38013401351136290e91303e009130ce1805013c903880189fbd464e580655cd063c279c27a6603b03ce700d461e518b050e700d460e503d660b033e700d45cd55f96ca6053c27dc27ee3805033c903880189fb503ce0001303e39c43088031e38013401351136290ba1303e009130cd054c27fd054c280d054c283d054c284e000c2bbc2bcc2bdc2bed152e000c021b1b82101c56091034f26201b000bc16080000090",
+      "sha256": "300e4b5632f20784d4b39e60a3e5ce7ba9e834980b7b63996836b7a81babc2d7"
+    },
+    {
+      "name": "native_join_original_and_prompt_table",
+      "raw_offset": 35744,
+      "bytes": 744,
+      "expected_hex": "2fe62fd62fc62fb62fa64f22de247ffcd3246031600d88038d69ed04d4226543615021188907e000d120804125006212d41d420b0009da1edb1e9c2fd3196031600d88018b38e01001ec611c21d88b1184e3e508b0d96403b217e40085a1600d20c940158b5060b2400be40088018b4ba03b000984e7e508b0c76403b205e401b132e40085a1600d20c940158b3c60b2400be40188018b37a02700090800ffff060764dc06097148060793040600066c06077f6c060006642fe2e50484e3b0a46403b111e40062f272106320633c23d88901b1dae40162a1622d22c942158b1360b2400be40088018b0ea00ee0017e1061e0611c21d88b03b2eae400a0040009b0f2e400b1c1e401e0007f044f266af66bf66cf66df6000b6ef62fe64f22d41e6543635023388b07d21ce001804125006322d419430b0009de19d31a6031600d88018b1b84e3e504b05f6403b0cce400d2156321911f633d231943158b05d3136032400be40088018939d0116000600cc8048938b189e401a0350009e01000ec600cc8048b16e50884e3b03e6403b17ce400a01700090800060793040600066c060764dc0609714806077f6c06000664060764ec84e7e508b0276403b165e401b092e400d33e62319178622d221942158b09d23c6022400be40188018b03e0014f26000b6ef6e0004f26000b6ef64f22d0356000600cc8048b02e400a2684f26b072e400e401a1404f262fe62fd62fc62fb66c53d22d65ccd12d6ecc2fa645094f224e007ff463537310655c2f306020c91f66036b6c35b08f1b3e1c84e16d03da24604c88008905880189078802890aa00f0009d42066d3a00965e084e266d3d41ea004650366d384e46503d41c4a0b000962f0622c32b08b1864ccd314e702d218e6224400343c1f41844480f884412f0065f084f8655c6403644c7f0c4f266af66bf66cf66df6422b6ef67f0c4f266af66bf66cf66df6000b6ef60800ffff06077f6e06000664060764ec06076518060651050603e110060648f8060649080606491c06009f58",
+      "sha256": "a2dba42a4bcd0d3066b820c473d3497bb482d789c2138d56ac68975547128a68"
+    }
+  ]
+}

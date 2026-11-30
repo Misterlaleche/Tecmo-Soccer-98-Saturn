@@ -62,7 +62,7 @@ def elf_symbols(path):
 
 
 def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
-                       console_resident=None, console_aux=None, console_runtime=None):
+                       console_resident=None, console_aux=None, console_runtime=None, console_fs_exports=None):
     """Reject mixed, truncated or sparse exports before creating CD payloads."""
     base, limit, transfer_base = 0x06000d00, 0x06003d00, 0x002ff000
     end = symbols["_kernel_end"]["address"]
@@ -85,8 +85,20 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
     if ("_console_state" in symbols) != (console_resident is not None):
         raise ValueError("Console feature flag does not match the linked persistent state")
     if console_resident is not None:
+        from console.audit_fs_caves import FS_EXPORTS
         if not transient or console_runtime is None:
             raise ValueError("Console runtime requires the complete transient export")
+        if console_fs_exports is None or set(console_fs_exports) != {n for n,_,_ in FS_EXPORTS}:
+            raise ValueError("Console FS exports are incomplete")
+        fs_bounds = {}
+        for name, lo, hi in FS_EXPORTS:
+            address = 0x06000000+lo
+            if (symbols["_"+name+"_start"]["address"] != address
+                    or symbols["_"+name+"_end"]["address"] != 0x06000000+hi
+                    or not address <= symbols["_"+name+"_used_end"]["address"] <= 0x06000000+hi
+                    or len(console_fs_exports[name]) != hi-lo):
+                raise ValueError("Console FS export exceeds its audited tail: " + name)
+            fs_bounds["."+name] = (address,hi-lo)
         if (console_aux is None or len(console_aux) != 0x102 or
                 symbols["_console_aux_start"]["address"] != 0x06008a9e or
                 symbols["_console_aux_end"]["address"] != 0x06008ba0 or
@@ -118,7 +130,7 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
             raise ValueError("Console CD scratch reservation differs")
         if not (base <= symbols["_kernel_bss_start"]["address"] <= symbols["_kernel_bss_end"]["address"] <= limit):
             raise ValueError("Kernel BSS clear can reach consumed TRANSFER scratch")
-    elif console_aux is not None or console_runtime is not None:
+    elif console_aux is not None or console_runtime is not None or console_fs_exports is not None:
         raise ValueError("Console auxiliary/runtime region without console feature")
 
     data = elf_path.read_bytes()
@@ -130,11 +142,13 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
     allowed = {".text", ".data"} | ({".transfer"} if transient else set())
     if console_resident is not None:
         allowed.update((".console",".console_aux",".console_runtime"))
+        allowed.update(fs_bounds)
     expected_kernel = bytearray(len(kernel))
     expected_transfer = None
     expected_console = None
     expected_aux = None
     expected_runtime = None
+    expected_fs = {}
     noload = []
     allocated = []
     for row in rows:
@@ -154,7 +168,11 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
             raise ValueError("Unexported initialized ELF section: " + name)
         chunk = data[row[4]:row[4] + row[5]]
         allocated.append({"section": name, "address": row[3], "bytes": row[5]})
-        if name == ".console_runtime":
+        if console_resident is not None and name in fs_bounds:
+            if (row[3],row[5]) != fs_bounds[name]:
+                raise ValueError("FS export does not exactly cover its linked section: " + name)
+            expected_fs[name[1:]] = chunk
+        elif name == ".console_runtime":
             if row[3] != runtime_start or row[5] != len(console_runtime):
                 raise ValueError("Runtime export does not exactly cover its linked section")
             expected_runtime = chunk
@@ -183,6 +201,8 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
         raise ValueError("Console auxiliary bytes differ from their linked initialized section")
     if console_runtime != expected_runtime:
         raise ValueError("Console runtime bytes differ from their linked initialized section")
+    if console_resident is not None and console_fs_exports != expected_fs:
+        raise ValueError("Console FS bytes differ from their linked initialized sections")
     if console_resident is not None and not any(r["section"] == ".cd_scratch" for r in noload):
         raise ValueError("Console CD scratch must be NOLOAD, not initialized transfer bytes")
     body = symbols["_twc_kernel_boot"]
@@ -212,9 +232,12 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
             bad = [r for r in low_references if not transfer_base <= r[1] < 0x002ff800]
             if boot_refs != [(base+8,body["address"])] or bad:
                 raise ValueError("Unexpected resident reference into temporary boot/palette memory")
-            for label, address, blob in (("runtime",runtime_start,console_runtime),
+            persistent_blobs = [("runtime",runtime_start,console_runtime),
                                          ("console",0x06008e88,console_resident),
-                                         ("auxiliary",0x06008a9e,console_aux)):
+                                         ("auxiliary",0x06008a9e,console_aux)]
+            persistent_blobs += [(name,fs_bounds["."+name][0],blob)
+                                 for name,blob in console_fs_exports.items()]
+            for label, address, blob in persistent_blobs:
                 if any(struct.unpack_from(">I",blob,at)[0] == body["address"]
                        for at in range(0,len(blob)-3,2)):
                     raise ValueError("Persistent " + label + " references the consumed boot entry")
@@ -327,7 +350,7 @@ def verify_edge_profile(symbols, kernel, start_enabled, actions_enabled):
 
 def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_trace=False,
             start_edge_latch=False, input_before_intback=False, action_edge_latch=False,
-            console_resident=None, console_aux=None, console_runtime=None):
+            console_resident=None, console_aux=None, console_runtime=None, console_fs_exports=None):
     if action_edge_latch and not start_edge_latch:
         raise ValueError("Action edge retention requires the START edge profile")
     if len(epr) != 1048576 or sha(epr) != EPR_SHA256:
@@ -557,7 +580,8 @@ def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_tra
                         "review_scope": "Exact-source call-order adaptation; arbitrary dynamic mid-block targets and physical Saturn timing are not proven"})
     if console_resident is not None:
         from console.prepare_console import patch_console
-        result, console_patches = patch_console(result, epr, symbols, console_resident, console_aux, console_runtime)
+        result, console_patches = patch_console(result, epr, symbols, console_resident, console_aux,
+                                                console_runtime, console_fs_exports)
         superseded = [p for p in patches if 0x8a9e <= p["raw_offset"] < 0x8ba0]
         if ([p["raw_offset"] for p in superseded] != [0x8b50,0x8b54,0x8b60,0x8b6c] or
                 any(p["kind"] != "instruction_referenced_pointer_literal" for p in superseded)):
@@ -642,14 +666,20 @@ def main():
     console_resident = (HERE / "build/console_resident.bin").read_bytes() if args.console_mode else None
     console_aux = (HERE / "build/console_aux.bin").read_bytes() if args.console_mode else None
     console_runtime = (HERE / "build/console_runtime.bin").read_bytes() if args.console_mode else None
+    console_fs_exports = None
+    if args.console_mode:
+        from console.audit_fs_caves import FS_EXPORTS
+        console_fs_exports = {name: (HERE / ("build/"+name+".bin")).read_bytes() for name,_,_ in FS_EXPORTS}
     program, patches = prepare(epr, symbols, args.game_adapters, args.native_input,
                                args.rtc_guard_trace, args.start_edge_latch, args.input_before_intback,
-                               args.action_edge_latch, console_resident, console_aux, console_runtime)
+                               args.action_edge_latch, console_resident, console_aux, console_runtime,
+                               console_fs_exports)
     kernel = (HERE / "build/kernel.bin").read_bytes()
     edge_profile = verify_edge_profile(symbols, kernel, args.start_edge_latch, args.action_edge_latch)
     transfer = (HERE / "build/transition.bin").read_bytes()
     boot_layout = verify_boot_layout(HERE / "build/kernel.elf", symbols, kernel, transfer,
-                                     args.transient_boot, console_resident, console_aux, console_runtime)
+                                     args.transient_boot, console_resident, console_aux, console_runtime,
+                                     console_fs_exports)
     trap_layout, trap_stubs = trap_inventory(symbols, kernel)
     if args.start_edge_latch:
         if symbols["_twc_pending_start_edges"]["address"] != symbols["_twc_kernel_report"]["address"] + 68:
@@ -672,9 +702,12 @@ def main():
     cd.mkdir(exist_ok=True)
     console_overlay = None
     runtime_memory = None
+    fs_caves = None
     if args.console_mode:
         from console.audit_runtime_memory import audit_runtime_memory
+        from console.audit_fs_caves import audit_fs_caves
         runtime_memory = audit_runtime_memory(epr)
+        fs_caves = audit_fs_caves(epr)
         console_overlay = (HERE / "build/console_overlay.bin").read_bytes()
         if (not 16 < len(console_overlay) <= 0x10000 or struct.unpack_from(">4I",console_overlay) !=
                 (0x54434f38,1,len(console_overlay),0x00200010)):
@@ -751,6 +784,10 @@ def main():
                      "runtime_span": [symbols["_console_runtime_start"]["address"], symbols["_console_runtime_end"]["address"]],
                      "runtime_carrier_raw_span": [0xfa000,0xfa000+len(console_runtime)],
                      "runtime_memory_audit": runtime_memory,
+                     "fs_cave_audit": fs_caves,
+                     "fs_exports": [{"section":"."+name,"bytes":len(blob),"sha256":sha(blob),
+                                     "address":symbols["_"+name+"_start"]["address"]}
+                                    for name,blob in console_fs_exports.items()],
                      "cd_scratch_span": [0x002ff000,0x002ff800],
                      "control_pointer_hooks": [0x06004228,0x060068c8],
                      "crt_command_buffers_span": [symbols["_console_crt_mutable_start"]["address"],

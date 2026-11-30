@@ -11,7 +11,7 @@ class FastPathTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             exe = pathlib.Path(tmp)/'check'
             cmd = ['cc', '-std=c99', '-O2', '-Wall', '-Wextra', '-Werror',
-                   '-DTWC_CONSOLE_MODE=1', *definitions,
+                   '-DTWC_CONSOLE_MODE=1', '-DTWC_CONSOLE_CD_COMPRESSION=1', *definitions,
                    *[str(BACKEND/s) for s in sources], '-o', str(exe)]
             subprocess.run(cmd, check=True, capture_output=True, text=True)
             result = subprocess.run([str(exe)], capture_output=True, text=True)
