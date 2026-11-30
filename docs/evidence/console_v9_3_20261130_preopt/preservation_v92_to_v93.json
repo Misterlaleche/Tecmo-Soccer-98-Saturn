@@ -1,0 +1,734 @@
+{
+  "baseline": "9a8dff70b715078eaa53ea00bcfd41a218bba742",
+  "snapshots": {
+    "v": "/workspace/scratch/2f91e6fc1137/tecmo-audio-v92/build_v_recovered",
+    "w": "/workspace/scratch/2f91e6fc1137/tecmo-audio-v92/build_w_recovered",
+    "aa": "/tmp/tecmo-v93-runs/build_aa_reuse",
+    "ab": "/tmp/tecmo-v93-runs/build_ab_reuse"
+  },
+  "sources": {
+    "main.c": {
+      "sha256_all_four": "8ebb2f90210bd358d78a752e59fa5d594c283f2f7f55696db7787431cb4ecb23",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/main.c"
+      ]
+    },
+    "arcade_draw.h": {
+      "sha256_all_four": "5c3f429461fa87ae13125e4cbc2b3702fc83ffcae9b457c10c081c6f92e45db8",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/arcade_draw.h"
+      ]
+    },
+    "boot_load.h": {
+      "sha256_all_four": "84c049df2dee464980b4593521b3f892c4c5104edc97547d4f32f2a0c39a747a",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/boot_load.h"
+      ]
+    },
+    "boot_status.h": {
+      "sha256_all_four": "f9052b4091935586a7c2502541e77251d712f1a1de2e380748ddde607b9842ae",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/boot_status.h"
+      ]
+    },
+    "handoff/twc_retail_handoff.c": {
+      "sha256_all_four": "34c1ef3873227ace2bebf6c07860a6a19e0252704753dac8d6b73c4dab11a25d",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/handoff/twc_retail_handoff.c"
+      ]
+    },
+    "handoff/twc_retail_handoff.h": {
+      "sha256_all_four": "cac2fc630f4cf57c2be52ce08b65ef86cb22cce5fd401fe298f7861d1aab7e9a",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/handoff/twc_retail_handoff.h"
+      ]
+    },
+    "console/console_controls.c": {
+      "sha256_all_four": "0f5f7fa3ad432b4f8800f340374243279d4717c503f8e59d39e552e03b26408f",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/console/console_controls.c"
+      ]
+    },
+    "console/console_controls.h": {
+      "sha256_all_four": "57cd39d41c4b42cccd9d49e5698c277cd47207d5da92ca4fee6794260d142bb2",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/console/console_controls.h"
+      ]
+    },
+    "console/console_controls_tail.s": {
+      "sha256_all_four": "4eeaefd1e0d08ac17a80d244cee7ce138deb7ffcdb0810a42054ed97f8b77761",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/console/console_controls_tail.s"
+      ]
+    },
+    "console/console_runtime.c": {
+      "sha256_all_four": "a898dc5ae5d2cda011a91d529a1fe5890e3cc0f1a8c36a387c9c65a8d632015f",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/console/console_runtime.c"
+      ]
+    },
+    "console/console_runtime.h": {
+      "sha256_all_four": "76b00a8a3c2715d8bd070e69ce35fce09e99f60e495a100e074791bbac8dc025",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/console/console_runtime.h"
+      ]
+    },
+    "console/console_gateway.c": {
+      "sha256_all_four": "f451b2ed1c55ccf2a74934751ec67305783e18794ee03b5be050f2e192bfa92d",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/console/console_gateway.c"
+      ]
+    },
+    "console/console_crt.c": {
+      "sha256_all_four": "dbf61146c227dd400bf91cea3604c57c3041b7adde904ee5060383e193d8cf8f",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/console/console_crt.c"
+      ]
+    },
+    "console/console_crt_hook.s": {
+      "sha256_all_four": "c270a0836fc9ec355c36f6cf1f2e7d9ff447065b02d23c14c70a05bd831f5fe7",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/console/console_crt_hook.s"
+      ]
+    },
+    "console/console_ui.c": {
+      "sha256_all_four": "2ce8eb57f4730831da92ec02c807c0152fec962d33263c242036a96e68942b1c",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/console/console_ui.c"
+      ]
+    },
+    "console/console_settings.c": {
+      "sha256_all_four": "0ad6bcb054142a97aced52b981219651c828ddd7811ad93ad1a7de44241c8945",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/console/console_settings.c"
+      ]
+    },
+    "console/contracts/control_hooks.json": {
+      "sha256_all_four": "c155772fdf5067777e6c4e1942b2bbb5b620474974de1ac558492a7cbe8ee3e1",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/console/contracts/control_hooks.json"
+      ]
+    },
+    "console/contracts/loading_display.json": {
+      "sha256_all_four": "196c9804d5545bcd267ead3f7b861e214cdbd1178e20975b60fb3b9002983b00",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/console/contracts/loading_display.json"
+      ]
+    },
+    "console/contracts/transition_pacing.json": {
+      "sha256_all_four": "f9d22af6ce199c0b92f404182a4379e3c0467c419b621c709d22eca19039a0d5",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/console/contracts/transition_pacing.json"
+      ]
+    },
+    "console/contracts/bootstrap_clock.json": {
+      "sha256_all_four": "2494e2d0b37b97773dc0e9e2b4c52cf35e7516adfc76747e5b5a9766c4cd1219",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/console/contracts/bootstrap_clock.json"
+      ]
+    },
+    "input/twc_native_input.c": {
+      "sha256_all_four": "19e7a7e9c5e324f94ae8ad5b9aafc66216f47d11fc39841c3b0deedd3122e9b0",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/input/twc_native_input.c"
+      ]
+    },
+    "input/twc_native_input.h": {
+      "sha256_all_four": "1a43b0d1bb953a3e22a49304364b27daef92a073c5249b03edd317900ebc51c8",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/input/twc_native_input.h"
+      ]
+    },
+    "input/twc_pad.c": {
+      "sha256_all_four": "32219f4cd44b3f0f9580b4b785650061b0c91c4dc10f22651595b3dc279a66f0",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/input/twc_pad.c"
+      ]
+    },
+    "input/twc_pad.h": {
+      "sha256_all_four": "751d206c9efd7e07e9152de78446d36986e2331b9d17be6781dad45c4ba4ce97",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/input/twc_pad.h"
+      ]
+    },
+    "input/twc_pad_cpu.s": {
+      "sha256_all_four": "eff172368e7f5185606a510d53907aa6ea19b7edbeffc721521769f1ebae6fec",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/asset_tools/stv_services/twc_pad_cpu.s",
+        "native_cd_r03/original_boot/input/twc_pad_cpu.s"
+      ]
+    },
+    "input/twc_pad_hw.c": {
+      "sha256_all_four": "5375a7aeb990a7173d2973c136abc457d92520bfe4a044b8f5b2a7610673a101",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/asset_tools/stv_services/twc_pad_hw.c",
+        "native_cd_r03/original_boot/input/twc_pad_hw.c"
+      ]
+    },
+    "input/twc_stv_bridge.c": {
+      "sha256_all_four": "300bdae392911eaa907a87d198033a2d577b06e0d5b79ca63564cc8ef21fe4c8",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/original_boot/input/twc_stv_bridge.c",
+        "native_cd_r03/original_boot/prototypes/timing_build/input/twc_stv_bridge.c"
+      ]
+    },
+    "input/twc_stv_bridge.h": {
+      "sha256_all_four": "730c6c41e193849457f5e619728dd856f59ba83f917ac40aee04a727f9e6eb29",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/asset_tools/stv_services/twc_stv_bridge.h",
+        "native_cd_r03/original_boot/input/twc_stv_bridge.h"
+      ]
+    },
+    "input/twc_stv_clock.c": {
+      "sha256_all_four": "c7793d6ec429798a0dc0923f404258b427e8e802af9b0c300e2182a28842499d",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/asset_tools/stv_services/twc_stv_clock.c",
+        "native_cd_r03/original_boot/input/twc_stv_clock.c"
+      ]
+    },
+    "input/twc_stv_clock.h": {
+      "sha256_all_four": "cb5bec496171363a9b312ed5f32dd706a5845f5d85670bacc167d6a3f41cb20b",
+      "git_paths_for_identical_blob": [
+        "native_cd_r03/asset_tools/stv_services/twc_stv_clock.h",
+        "native_cd_r03/original_boot/input/twc_stv_clock.h"
+      ]
+    }
+  },
+  "profile_comparisons": {
+    "v_aa": {
+      "bin_sha256": [
+        "e1d9cde6fbc3a550cdccb54feb522ed22f6ca02f524e22c97fc35fe54a71909d",
+        "735c79bae290c796643b24eb3bd6a829497ed00b4fbb767babfe8c35c90a2f37"
+      ],
+      "objects": {
+        "overlay_overlay_entry.o": {
+          "same": true,
+          "sha256": "367456c08facc8648b397b24c0511950b8d47911ffb41fe11635525067868341"
+        },
+        "input_twc_pad.o": {
+          "same": true,
+          "sha256": "6088046cdeccf417269c6b7d7f28683109090f7cff9e505514dcf1dff9f451d3"
+        },
+        "input_twc_pad_cpu.o": {
+          "same": true,
+          "sha256": "fae881b1541365d6459f7d84a5edc07aea1ab0a4cb1ac3704f838bb3a4032ba3"
+        },
+        "console_console_crt_hook.o": {
+          "same": true,
+          "sha256": "9a242eb884ac737c35f46238fc15a1c54730dd10b89c8121b373513f6b7f97d1"
+        },
+        "overlay_console_ui.o": {
+          "same": true,
+          "sha256": "9732c628f4e83f1a8b9ee6e1e781072c5cbeb9430379c601097426f3ea170b53"
+        },
+        "console_console_runtime.o": {
+          "same": true,
+          "sha256": "8a4c04b1f5c6abb0c77c523b15a5ec1e2a29750294f7decf9e8fcd30b07e9de8"
+        },
+        "input_twc_pad_hw.o": {
+          "same": true,
+          "sha256": "ef15ca21795ddc1f42b37bdefaee3a0806c129ff1b75e12ed921bde95a8ea39b"
+        },
+        "input_twc_stv_clock.o": {
+          "same": true,
+          "sha256": "8027fa111a64640791613be90df887150aa2abf5048f0ac20dca5b92276cc58c"
+        },
+        "console_console_gateway.o": {
+          "same": true,
+          "sha256": "5706858ca21f6a557af408de618d4add200c4a165caedc22838b6475e2239387"
+        },
+        "handoff_twc_retail_handoff.o": {
+          "same": true,
+          "sha256": "ed43caa1b05c061a8e42facffe35754d79d1f7bec60ceefe4df014677cbbed0c"
+        },
+        "overlay_console_storage.o": {
+          "same": true,
+          "sha256": "8157a7424e392e0483a796785e347a9d99e600168903c17dbf482ee2849f92df"
+        },
+        "console_console_controls.o": {
+          "same": true,
+          "sha256": "5807f147db3fada5995fef6e858e7544008f22be863569e70449ef26e8b5a602"
+        },
+        "input_twc_native_input.o": {
+          "same": true,
+          "sha256": "b8d4b7e25d526784096852420062faac1f53c9771415f880f2c45e8e8c7bcf82"
+        },
+        "input_twc_stv_bridge.o": {
+          "same": true,
+          "sha256": "2bfbaf824884ba55201456830454c4748b8e21141429fd8ce427b84e3028d644"
+        },
+        "console_console_crt.o": {
+          "same": true,
+          "sha256": "ef3ce1a279af889acee0d7ffc30e97562953cb032e61fcdd70b7dd00e2e6f8d1"
+        },
+        "console_console_controls_tail.o": {
+          "same": true,
+          "sha256": "312c531c521f36c1600434fb9a110a27f3a72098a2a68dbf4111959db7e5ff4d"
+        },
+        "overlay_console_settings.o": {
+          "same": true,
+          "sha256": "5ad1e420aba8a85f240d09d7cac8c7d1aec4752a276628a2a76e3a5395b081b8"
+        }
+      },
+      "video_literals": [
+        {
+          "at": "0x6d78",
+          "target": "0603c7e0",
+          "live_consumers": [
+            "0x6d50"
+          ]
+        },
+        {
+          "at": "0x8068",
+          "target": "0603c7e0",
+          "live_consumers": [
+            "0x7f96",
+            "0x802a"
+          ]
+        },
+        {
+          "at": "0x82c8",
+          "target": "0603c7e0",
+          "live_consumers": [
+            "0x81fc"
+          ]
+        },
+        {
+          "at": "0x84f0",
+          "target": "0603c7e0",
+          "live_consumers": [
+            "0x8400"
+          ]
+        },
+        {
+          "at": "0x890c",
+          "target": "0600a19c",
+          "live_consumers": [
+            "0x88c0"
+          ]
+        }
+      ],
+      "control_hook_targets_old_new": {
+        "_twc_console_scheduler": [
+          "0x6000e94",
+          "0x6000e94"
+        ],
+        "_twc_console_join_poll": [
+          "0x2f67f8",
+          "0x2f67f8"
+        ]
+      },
+      "reset_stats_old_new": [
+        "0x6006c64",
+        "0x2f6da4"
+      ],
+      "full_iso_root_files_compared": 242,
+      "changed_root_file_payloads": [
+        "0.BIN;1",
+        "KERNEL.BIN;1",
+        "PROGRAM.BIN;1",
+        "SE_05.SEQ;1",
+        "TRANSFER.BIN;1"
+      ],
+      "boot_possible_sha_changes": {
+        "game.raw": [
+          "9da3ddb91bf4a2c5fa2166c180d452b943d62011e2d13b7f5cbaf7f6d25cbffb",
+          "b0b359a133b5b314dc76898a78ae6037f778a82c07f896dbffddacab9d056f7e"
+        ]
+      },
+      "retired_renderer_symbols_absent": true,
+      "prompts_exact": true,
+      "linked_functions": {
+        "_boot_rectangle": {
+          "address_old_new": [
+            "0x6005ae0",
+            "0x6005ae0"
+          ],
+          "bytes_old_new": [
+            76,
+            76
+          ],
+          "identical_final_function_bytes": true
+        },
+        "_progress": {
+          "address_old_new": [
+            "0x600768c",
+            "0x600768c"
+          ],
+          "bytes_old_new": [
+            252,
+            252
+          ],
+          "identical_final_function_bytes": true
+        },
+        "_tick": {
+          "address_old_new": [
+            "0x600a890",
+            "0x600a890"
+          ],
+          "bytes_old_new": [
+            1448,
+            1448
+          ],
+          "identical_final_function_bytes": false
+        },
+        "_twc_console_join_poll": {
+          "address_old_new": [
+            "0x2f67f8",
+            "0x2f67f8"
+          ],
+          "bytes_old_new": [
+            132,
+            132
+          ],
+          "identical_final_function_bytes": true
+        },
+        "_twc_console_scheduler": {
+          "address_old_new": [
+            "0x6000e94",
+            "0x6000e94"
+          ],
+          "bytes_old_new": [
+            672,
+            672
+          ],
+          "identical_final_function_bytes": false
+        },
+        "_twc_console_pause_begin": {
+          "address_old_new": [
+            "0x2f6750",
+            "0x2f6750"
+          ],
+          "bytes_old_new": [
+            24,
+            24
+          ],
+          "identical_final_function_bytes": false
+        },
+        "_twc_console_pause_draw": {
+          "address_old_new": [
+            "0x2f6788",
+            "0x2f6788"
+          ],
+          "bytes_old_new": [
+            84,
+            84
+          ],
+          "identical_final_function_bytes": true
+        },
+        "_twc_console_pause_end": {
+          "address_old_new": [
+            "0x2f67dc",
+            "0x2f67dc"
+          ],
+          "bytes_old_new": [
+            28,
+            28
+          ],
+          "identical_final_function_bytes": false
+        },
+        "_native_backup_reset_service": {
+          "address_old_new": [
+            "0x6006c64",
+            "0x2f6da4"
+          ],
+          "bytes_old_new": [
+            52,
+            52
+          ],
+          "identical_final_function_bytes": false
+        },
+        "_native_start_service": {
+          "address_old_new": [
+            "0x6006ccc",
+            "0x6006cb0"
+          ],
+          "bytes_old_new": [
+            76,
+            76
+          ],
+          "identical_final_function_bytes": false
+        },
+        "_native_backup_access_service": {
+          "address_old_new": [
+            "0x6006c98",
+            "0x6006c7c"
+          ],
+          "bytes_old_new": [
+            52,
+            52
+          ],
+          "identical_final_function_bytes": false
+        }
+      }
+    },
+    "w_ab": {
+      "bin_sha256": [
+        "f7122de00b200061e7125c4063dde86909891e9795e8fe8e2ac4ade1aabc2f2b",
+        "b3e70393291b5bca14dc1e2fddc0526d1326a1f0ef306a2afcc935682c622ad6"
+      ],
+      "objects": {
+        "overlay_overlay_entry.o": {
+          "same": true,
+          "sha256": "367456c08facc8648b397b24c0511950b8d47911ffb41fe11635525067868341"
+        },
+        "input_twc_pad.o": {
+          "same": true,
+          "sha256": "6088046cdeccf417269c6b7d7f28683109090f7cff9e505514dcf1dff9f451d3"
+        },
+        "input_twc_pad_cpu.o": {
+          "same": true,
+          "sha256": "fae881b1541365d6459f7d84a5edc07aea1ab0a4cb1ac3704f838bb3a4032ba3"
+        },
+        "console_console_crt_hook.o": {
+          "same": true,
+          "sha256": "9a242eb884ac737c35f46238fc15a1c54730dd10b89c8121b373513f6b7f97d1"
+        },
+        "overlay_console_ui.o": {
+          "same": true,
+          "sha256": "9732c628f4e83f1a8b9ee6e1e781072c5cbeb9430379c601097426f3ea170b53"
+        },
+        "console_console_runtime.o": {
+          "same": true,
+          "sha256": "8a4c04b1f5c6abb0c77c523b15a5ec1e2a29750294f7decf9e8fcd30b07e9de8"
+        },
+        "input_twc_pad_hw.o": {
+          "same": true,
+          "sha256": "ef15ca21795ddc1f42b37bdefaee3a0806c129ff1b75e12ed921bde95a8ea39b"
+        },
+        "input_twc_stv_clock.o": {
+          "same": true,
+          "sha256": "8027fa111a64640791613be90df887150aa2abf5048f0ac20dca5b92276cc58c"
+        },
+        "console_console_gateway.o": {
+          "same": true,
+          "sha256": "5706858ca21f6a557af408de618d4add200c4a165caedc22838b6475e2239387"
+        },
+        "handoff_twc_retail_handoff.o": {
+          "same": true,
+          "sha256": "c04b87f88e8b1482237516b32666a655c2af998caf7afdaa8c9048eaf9e48136"
+        },
+        "overlay_console_storage.o": {
+          "same": true,
+          "sha256": "85603612ab3bd7d4f819cf45952aa61ba1e83d1ad7841ef398a7dec0667f928a"
+        },
+        "console_console_controls.o": {
+          "same": true,
+          "sha256": "5807f147db3fada5995fef6e858e7544008f22be863569e70449ef26e8b5a602"
+        },
+        "input_twc_native_input.o": {
+          "same": true,
+          "sha256": "b8d4b7e25d526784096852420062faac1f53c9771415f880f2c45e8e8c7bcf82"
+        },
+        "input_twc_stv_bridge.o": {
+          "same": true,
+          "sha256": "2bfbaf824884ba55201456830454c4748b8e21141429fd8ce427b84e3028d644"
+        },
+        "console_console_crt.o": {
+          "same": true,
+          "sha256": "ef3ce1a279af889acee0d7ffc30e97562953cb032e61fcdd70b7dd00e2e6f8d1"
+        },
+        "console_console_controls_tail.o": {
+          "same": true,
+          "sha256": "312c531c521f36c1600434fb9a110a27f3a72098a2a68dbf4111959db7e5ff4d"
+        },
+        "overlay_console_settings.o": {
+          "same": true,
+          "sha256": "5ad1e420aba8a85f240d09d7cac8c7d1aec4752a276628a2a76e3a5395b081b8"
+        }
+      },
+      "video_literals": [
+        {
+          "at": "0x6d78",
+          "target": "0603c7e0",
+          "live_consumers": [
+            "0x6d50"
+          ]
+        },
+        {
+          "at": "0x8068",
+          "target": "0603c7e0",
+          "live_consumers": [
+            "0x7f96",
+            "0x802a"
+          ]
+        },
+        {
+          "at": "0x82c8",
+          "target": "0603c7e0",
+          "live_consumers": [
+            "0x81fc"
+          ]
+        },
+        {
+          "at": "0x84f0",
+          "target": "0603c7e0",
+          "live_consumers": [
+            "0x8400"
+          ]
+        },
+        {
+          "at": "0x890c",
+          "target": "0600a19c",
+          "live_consumers": [
+            "0x88c0"
+          ]
+        }
+      ],
+      "control_hook_targets_old_new": {
+        "_twc_console_scheduler": [
+          "0x6000e94",
+          "0x6000e94"
+        ],
+        "_twc_console_join_poll": [
+          "0x2f67f8",
+          "0x2f67f8"
+        ]
+      },
+      "reset_stats_old_new": [
+        "0x6006c64",
+        "0x2f6da4"
+      ],
+      "full_iso_root_files_compared": 242,
+      "changed_root_file_payloads": [
+        "0.BIN;1",
+        "KERNEL.BIN;1",
+        "PROGRAM.BIN;1",
+        "SE_05.SEQ;1",
+        "TRANSFER.BIN;1"
+      ],
+      "boot_possible_sha_changes": {
+        "game.raw": [
+          "800d7794014217d074e96bab6f73f4dee2f61d9802cb6bf8a4ef3cc84d1d8618",
+          "6658c9787bae9de26d8c030b59f34034b8182ba7094b574dee93846cff931cbe"
+        ]
+      },
+      "retired_renderer_symbols_absent": true,
+      "prompts_exact": true,
+      "linked_functions": {
+        "_boot_rectangle": {
+          "address_old_new": [
+            "0x6005ae0",
+            "0x6005ae0"
+          ],
+          "bytes_old_new": [
+            76,
+            76
+          ],
+          "identical_final_function_bytes": true
+        },
+        "_progress": {
+          "address_old_new": [
+            "0x600768c",
+            "0x600768c"
+          ],
+          "bytes_old_new": [
+            252,
+            252
+          ],
+          "identical_final_function_bytes": true
+        },
+        "_tick": {
+          "address_old_new": [
+            "0x600a890",
+            "0x600a890"
+          ],
+          "bytes_old_new": [
+            1448,
+            1448
+          ],
+          "identical_final_function_bytes": false
+        },
+        "_twc_console_join_poll": {
+          "address_old_new": [
+            "0x2f67f8",
+            "0x2f67f8"
+          ],
+          "bytes_old_new": [
+            132,
+            132
+          ],
+          "identical_final_function_bytes": true
+        },
+        "_twc_console_scheduler": {
+          "address_old_new": [
+            "0x6000e94",
+            "0x6000e94"
+          ],
+          "bytes_old_new": [
+            672,
+            672
+          ],
+          "identical_final_function_bytes": false
+        },
+        "_twc_console_pause_begin": {
+          "address_old_new": [
+            "0x2f6750",
+            "0x2f6750"
+          ],
+          "bytes_old_new": [
+            24,
+            24
+          ],
+          "identical_final_function_bytes": false
+        },
+        "_twc_console_pause_draw": {
+          "address_old_new": [
+            "0x2f6788",
+            "0x2f6788"
+          ],
+          "bytes_old_new": [
+            84,
+            84
+          ],
+          "identical_final_function_bytes": true
+        },
+        "_twc_console_pause_end": {
+          "address_old_new": [
+            "0x2f67dc",
+            "0x2f67dc"
+          ],
+          "bytes_old_new": [
+            28,
+            28
+          ],
+          "identical_final_function_bytes": false
+        },
+        "_native_backup_reset_service": {
+          "address_old_new": [
+            "0x6006c64",
+            "0x2f6da4"
+          ],
+          "bytes_old_new": [
+            52,
+            52
+          ],
+          "identical_final_function_bytes": false
+        },
+        "_native_start_service": {
+          "address_old_new": [
+            "0x6006ccc",
+            "0x6006cb0"
+          ],
+          "bytes_old_new": [
+            76,
+            76
+          ],
+          "identical_final_function_bytes": false
+        },
+        "_native_backup_access_service": {
+          "address_old_new": [
+            "0x6006c98",
+            "0x6006c7c"
+          ],
+          "bytes_old_new": [
+            52,
+            52
+          ],
+          "identical_final_function_bytes": false
+        }
+      }
+    }
+  },
+  "interpretation": "Static source/linked-byte/asset comparison. The SYS_EXECDMP chord and the relocated backup-statistics reset use distinct service pointers. No runtime P2, BIOS, pitch or video claim."
+}

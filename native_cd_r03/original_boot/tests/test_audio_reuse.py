@@ -1,4 +1,4 @@
-"""Static source proof and real-byte host proposal; no emulator or production hook."""
+"""Static source proof and real-byte execution of the production helper; no emulator claims."""
 from copy import deepcopy
 import importlib.util
 import json
@@ -47,7 +47,7 @@ class AudioReuseTests(unittest.TestCase):
         contract=deepcopy(self.contract);contract["reset_SH2_RAM_writes"][0]["end"]+=2
         with self.assertRaises(ValueError):audit.audit_audio_reuse(self.epr,self.assets,contract)
 
-    def test_real_byte_proposal_and_zero_write_fallback(self):
+    def test_production_helper_real_bytes_and_zero_write_fallback(self):
         compiler=shutil.which("cc")
         if not compiler:self.skipTest("A host C compiler is required")
         with tempfile.TemporaryDirectory(prefix="twc-audio-reuse-") as temporary:

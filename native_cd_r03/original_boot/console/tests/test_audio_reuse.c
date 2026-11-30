@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include "../../common/twc_fnv.h"
 
 #define SIZE 418364u
 #define PREFIX 418362u
@@ -13,25 +14,55 @@ static unsigned hash(const unsigned char *p, unsigned bytes)
     while(bytes--) value=(value^*p++)*16777619u;
     return value;
 }
-static unsigned audio_read32(unsigned address)
+unsigned audio_read32(unsigned address)
 {
     unsigned n=address-0x25a0b000u;
     if(n!=12u) abort();
     return ((unsigned)memory[n]<<24)|((unsigned)memory[n+1]<<16)
         |((unsigned)memory[n+2]<<8)|memory[n+3];
 }
-static unsigned audio_prefix_fnv(unsigned address,unsigned bytes)
+unsigned audio_prefix_fnv(unsigned address,unsigned bytes)
 {
     if(address!=0x25a0b000u || bytes!=PREFIX) abort();
     ++fnv_calls;
-    return hash(memory,bytes);
+    return twc_fnv1a32(memory,bytes);
 }
-static void audio_write16(unsigned address,unsigned value)
+void audio_write16(unsigned address,unsigned value)
 {
     if(address!=0x25a7123au || value!=0xff37u) abort();
     ++stores; memory[PREFIX]=(unsigned char)(value>>8); memory[PREFIX+1]=(unsigned char)value;
 }
-#include "audio_reuse_proposal.c"
+#define TWC_AUDIO_REUSE_READ32(a) audio_read32(a)
+#define TWC_AUDIO_REUSE_PREFIX_FNV(a,n) audio_prefix_fnv(a,n)
+#define TWC_AUDIO_REUSE_WRITE16(a,v) audio_write16(a,v)
+#include "../audio_reuse.c"
+
+/* Exercise the linked helper with the same fixed-width request record as
+ * read_file. The physical reader is intentionally outside this host test. */
+static unsigned audio_reuse_proposal(const char *name, unsigned kind,
+                                     unsigned caller, unsigned destination,
+                                     unsigned bytes)
+{
+    TwcFsRecord record = {0};
+    TwcFsRecord before;
+    unsigned result, i;
+    if (!name) return twc_audio_reuse(NULL);
+    record.kind = kind; record.caller = caller;
+    record.destination = destination; record.file_bytes = bytes;
+    record.lba = 0x1234u; record.result = 0xffffffffu;
+    for (i = 0; i < sizeof(record.name); ++i) {
+        record.name[i] = name[i];
+        if (!name[i]) break;
+    }
+    before = record;
+    result = twc_audio_reuse(&record);
+    if (result) {
+        if (result != 0x78ab7ea1u || record.lba != 0) abort();
+        before.lba = 0;
+    }
+    if (memcmp(&before, &record, sizeof(record))) abort();
+    return result != 0;
+}
 
 #define CHECK(c) do {if(!(c)){fprintf(stderr,"line%d: %s\n",__LINE__,#c);return 1;}}while(0)
 static void reset(void)
@@ -81,7 +112,8 @@ int main(int argc,char **argv)
         CHECK(!fnv_calls && !stores && !memcmp(saved,memory,sizeof(saved)));
       }
     }
-    /* A correct fingerprint never permits an incorrect sample prefix. */
+    /* A matching fingerprint still rejects these corruptions anywhere in
+     * the checked prefix. FNV32 is not a collision-free identity proof. */
     { static const unsigned off[]={0,16,0x10000,PREFIX-1};
       for(i=0;i<sizeof(off)/sizeof(off[0]);++i){
         reset();memory[off[i]]^=0x5a;memcpy(saved,memory,sizeof(saved));
@@ -93,6 +125,6 @@ int main(int argc,char **argv)
     reset();memory[PREFIX]=0x12;memory[PREFIX+1]=0x34;
     CHECK(audio_reuse_proposal("SE_06.BIN",1,0x06009994u,0x25a0b000u,SIZE));
     CHECK(!memcmp(memory,original,SIZE));
-    puts("21 checked reuse/fallback cases; production reader is not modified");
+    puts("21 checked production reuse/fallback cases; physical reader tested separately");
     return 0;
 }

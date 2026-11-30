@@ -1,5 +1,6 @@
 #ifndef TWC_RESIDENT_KERNEL_H
 #define TWC_RESIDENT_KERNEL_H
+#include "common/twc_fnv.h"
 
 typedef unsigned int u32;
 typedef unsigned short u16;

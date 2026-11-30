@@ -88,8 +88,8 @@ SECTIONS {
   }
   .console_statistics 0x06006c64 : {
     _console_statistics_start = .;
-    *kernel.o(.text.native_start_service .text.native_backup_reset_service
-      .text.native_backup_access_service)
+    KEEP(*console_demo_stop.o(.text.twc_demo_stop))
+    *kernel.o(.text.native_start_service .text.native_backup_access_service)
     _console_statistics_used_end = .;
     . = 0xb6;
     _console_statistics_end = .;
@@ -148,6 +148,9 @@ SECTIONS {
     KEEP(*console_console_controls_tail.o(.text*))
     *console_lz_codec.o(.text.twc_lz_unpack)
     *console_kit_cache.o(.text.access_cache)
+    *console_audio_reuse.o(.text* .rodata*)
+    *kernel.o(.text.fnv)
+    *kernel.o(.text.native_backup_reset_service)
     *kernel.o(.text.backup_result)
     . = ALIGN(4);
     _console_runtime_binary_end = .;

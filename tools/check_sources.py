@@ -40,6 +40,7 @@ def main():
         bridge = ROOT / "native_cd_r03/asset_tools/stv_services"
         cd = ROOT / "native_cd_r03/asset_tools/cd_backend"
         cases = [
+            ("bounded_wide_fnv", [boot / "common/test_fnv.c"]),
             ("native_input", [native / "test_native_input.c", native / "twc_native_input.c"]),
             ("pad", ["-DTWC_PAD_HOST_TEST", bridge / "test_pad.c", bridge / "twc_pad.c", bridge / "twc_pad_hw.c"]),
             ("bridge610", ["-I" + str(native), bridge / "test_bridge.c", bridge / "twc_pad.c",

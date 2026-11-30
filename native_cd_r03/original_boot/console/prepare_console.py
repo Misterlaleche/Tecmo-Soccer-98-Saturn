@@ -21,7 +21,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def patch_console(program, epr, symbols, resident, auxiliary, runtime=None, fs_exports=None, extra_exports=None):
+def patch_console(program, epr, symbols, resident, auxiliary, runtime=None, fs_exports=None, extra_exports=None, demo_loop=False):
     if len(epr) != 1048576 or sha(epr) != SOURCE_SHA:
         raise ValueError("Console patches require the verified World Cup98 source")
     if len(program) != END-START:
@@ -142,6 +142,23 @@ def patch_console(program, epr, symbols, resident, auxiliary, runtime=None, fs_e
                             runtime_address=BASE+offset, bytes=len(after),
                             original_hex=before.hex(), replacement_hex=after.hex(),
                             original_sha256=sha(before), replacement_sha256=sha(after), **evidence))
+
+    if demo_loop:
+        from console.seq_loop import program_patches
+        for row in program_patches(epr):
+            edit(row["epr_offset"], bytes.fromhex(row["expected_hex"]),
+                 bytes.fromhex(row["replacement_hex"]), row["kind"],
+                 sequence_resource="SE_05.SEQ", original_native_bytes=10070,
+                 native_bytes=10072, original_source_guard=row)
+        stop_symbol = symbols.get("_twc_demo_stop_then_cleanup", {})
+        veneer = bytes.fromhex("4f22d003400b00094f26d002402b000906004a0806006df2")
+        if (stop_symbol.get("address") != 0x06006c64
+                or extra_exports["console_statistics"][:len(veneer)] != veneer):
+            raise ValueError("Demo exit veneer differs from the audited task-stack ABI")
+        edit(0x6b3e, bytes.fromhex("b1580009"), bytes.fromhex("b0910009"),
+             "console_demo_natural_exit_stop", original_cleanup=0x06006df2,
+             stop_function=0x06004a08, veneer_address=0x06006c64,
+             tailcall_preserves_original_sp_and_pr=True, original_epilogue=0x06006b42)
 
     cave = flow["credit_cave"]
     before = epr[0x8e88:0x94cc]

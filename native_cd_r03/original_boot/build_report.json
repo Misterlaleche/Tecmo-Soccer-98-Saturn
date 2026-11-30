@@ -19,6 +19,8 @@
   "console_mode_enabled": true,
   "console_cd_compression_enabled": true,
   "console_kit_cache_enabled": true,
+  "console_audio_reuse_enabled": true,
+  "console_demo_loop_enabled": true,
   "saroo_enabled": true,
   "target": "SAROO",
   "commands": [
@@ -49,6 +51,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -95,6 +98,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -141,6 +145,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -187,6 +192,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -257,6 +263,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -302,6 +309,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -347,6 +355,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -392,6 +401,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -437,6 +447,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -482,6 +493,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -527,6 +539,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -572,6 +585,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -617,6 +631,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -662,6 +677,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -707,6 +723,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -752,6 +769,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -797,6 +815,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -842,6 +861,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -887,6 +907,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -932,6 +953,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -977,6 +999,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -1022,6 +1045,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -1067,6 +1091,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -1112,6 +1137,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -1157,6 +1183,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -1202,6 +1229,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -1247,6 +1275,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -1292,6 +1321,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -1337,6 +1367,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -1382,6 +1413,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -1427,6 +1459,7 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -1472,6 +1505,99 @@
       "-DTWC_CONSOLE_MODE=1",
       "-DTWC_CONSOLE_CD_COMPRESSION=1",
       "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
+      "-DTWC_TARGET_SAROO=1",
+      "-DTWC_ENABLE_RETAIL_HANDOFF=1",
+      "-DTWC_ENABLE_CONFIG634=1",
+      "-DTWC_ENABLE_NATIVE_INPUT=1",
+      "-DTWC_NATIVE_REGION_WORD=16384u",
+      "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
+      "-DTWC_START_EDGE_LATCH=1",
+      "-DTWC_ACTION_EDGE_LATCH=1",
+      "-DTWC_TIMING_BEGIN=0",
+      "-DTWC_TIMING_FULL=1",
+      "-DTWC_TRANSIENT_BOOT=1",
+      "-c",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/console/audio_reuse.c",
+      "-o",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_audio_reuse.o"
+    ],
+    [
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+      "-m2",
+      "-mb",
+      "-Os",
+      "-std=gnu99",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-common",
+      "-fno-pic",
+      "-fno-tree-loop-distribute-patterns",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Werror=incompatible-pointer-types",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/backend",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/adapters",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/input",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/common",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build",
+      "-DTWC_CONSOLE_MODE=1",
+      "-DTWC_CONSOLE_CD_COMPRESSION=1",
+      "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
+      "-DTWC_TARGET_SAROO=1",
+      "-DTWC_ENABLE_RETAIL_HANDOFF=1",
+      "-DTWC_ENABLE_CONFIG634=1",
+      "-DTWC_ENABLE_NATIVE_INPUT=1",
+      "-DTWC_NATIVE_REGION_WORD=16384u",
+      "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
+      "-DTWC_START_EDGE_LATCH=1",
+      "-DTWC_ACTION_EDGE_LATCH=1",
+      "-DTWC_TIMING_BEGIN=0",
+      "-DTWC_TIMING_FULL=1",
+      "-DTWC_TRANSIENT_BOOT=1",
+      "-c",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/console/demo_stop.s",
+      "-o",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_demo_stop.o"
+    ],
+    [
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+      "-m2",
+      "-mb",
+      "-Os",
+      "-std=gnu99",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-common",
+      "-fno-pic",
+      "-fno-tree-loop-distribute-patterns",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Werror=incompatible-pointer-types",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/backend",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/adapters",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/input",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/common",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build",
+      "-DTWC_CONSOLE_MODE=1",
+      "-DTWC_CONSOLE_CD_COMPRESSION=1",
+      "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_CONSOLE_AUDIO_REUSE=1",
       "-DTWC_TARGET_SAROO=1",
       "-DTWC_ENABLE_RETAIL_HANDOFF=1",
       "-DTWC_ENABLE_CONFIG634=1",
@@ -1553,6 +1679,8 @@
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_console_runtime.o",
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_lz_codec.o",
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_kit_cache.o",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_audio_reuse.o",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/console_demo_stop.o",
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/start_edges.o",
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/transition.o",
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/entry_stub.o",
@@ -1695,6 +1823,8 @@
       "--transient-boot",
       "--input-before-intback",
       "--console-kit-cache",
+      "--console-audio-reuse",
+      "--console-demo-loop",
       "--saroo",
       "--console-mode"
     ],
@@ -1706,7 +1836,8 @@
       "--assets",
       "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/assets/filesystem",
       "--report",
-      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/packed_assets.json"
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build/packed_assets.json",
+      "--console-demo-loop"
     ],
     [
       "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
@@ -1726,18 +1857,18 @@
   "artifacts": [
     {
       "name": "build/kernel.elf",
-      "bytes": 26112,
-      "sha256": "24c068b74c2072b0d3f1432e345635713464de7a751bfb589e2f177a3e28d015"
+      "bytes": 26776,
+      "sha256": "673f3a84ae4d1f20efde6f35d812e2a54e66e573244e1c438c8c9460b8f36aa7"
     },
     {
       "name": "build/kernel.bin",
-      "bytes": 10828,
-      "sha256": "ea542f6ac486df51e0b70084d491bcd30531924bad250d3843b9e2be60796193"
+      "bytes": 10844,
+      "sha256": "5a6736481c72ef36a5ffe930c2f2a8b21678233096f2eb23373b167833bc259d"
     },
     {
       "name": "build/transition.bin",
-      "bytes": 604,
-      "sha256": "b611d9576639a29d5a2fd1c1c892210f01f9c8c897b48df85fd8d3350561b933"
+      "bytes": 572,
+      "sha256": "755c6b9993f7f997f3137e5e8e18c4113af60e318873b9b1aea410ca289a1c2f"
     },
     {
       "name": "build/console_overlay.elf",
@@ -1752,27 +1883,27 @@
     {
       "name": "build/console_resident.bin",
       "bytes": 1604,
-      "sha256": "b35207a0b6c3fc73bf932229d0d645d3c66f67ea9130eab358f69a038efe5448"
+      "sha256": "f244e36c35bc99808303df774887239b98694c74c74dfb3de86151ab043400b8"
     },
     {
       "name": "build/console_aux.bin",
       "bytes": 258,
-      "sha256": "ad73e51abcbc27ae1e1225af0ee4511371fac30aa180b516ce6b8c35ca08bf9c"
+      "sha256": "20c7541a296336bdd1a31d2914672c41c10cc5e39051dd1a3cce5b8ce8e895f6"
     },
     {
       "name": "build/console_runtime.bin",
-      "bytes": 1508,
-      "sha256": "84c677f4ee4be23ec8a0065155182dabe53be7f902cebf0494e9d917b03f8161"
+      "bytes": 1984,
+      "sha256": "c2c6efacbd7c97c031a5766f64f46ac6481dc0c1eeb440ece5a60c0ee5009ee5"
     },
     {
       "name": "build/console_fs_init.bin",
       "bytes": 156,
-      "sha256": "c7420ff23ae4fe5f6905d22695849fa4ad4c1b74b1d3c55df14d69a679110309"
+      "sha256": "737dc80a21efd4143fcc5abd4776fc57099bb90220b286b3aaa59a333ed8973f"
     },
     {
       "name": "build/console_fs_read.bin",
       "bytes": 156,
-      "sha256": "8adf472652a4d148e3881af8f6713fc42d30aa020391218de602b13aa2d31568"
+      "sha256": "80dc3da710dd397aa3f58f9f292f9b283b4d9c5a9b1067709b24f48874de81b3"
     },
     {
       "name": "build/console_fs_protected.bin",
@@ -1782,7 +1913,7 @@
     {
       "name": "build/console_statistics.bin",
       "bytes": 182,
-      "sha256": "d21569c860b5e50ce56cbc9c349150b7e01d4f3056769150bec3803164e5183b"
+      "sha256": "a160ed779700ae65b2cc09513740e4836fe209585e2eb273038b50873631f2b6"
     },
     {
       "name": "build/console_credit_data.bin",
@@ -1792,7 +1923,7 @@
     {
       "name": "build/console_fs_error.bin",
       "bytes": 16,
-      "sha256": "91bc48c68f4c17add82cd9a67a97081a5cb471c55e7e86a925114ba6526d0952"
+      "sha256": "7586f2776619e0d907fab44ea765fd5b69643990c3bd81f97868fb7976a2a86a"
     },
     {
       "name": "build/console_acct_tail.bin",
@@ -1802,12 +1933,12 @@
     {
       "name": "build/console_capa_tail.bin",
       "bytes": 24,
-      "sha256": "2d6918856f629d2a65ded33e62ba517dacb689b9d302b2f294269a5cb38bf6c3"
+      "sha256": "b93fbd0cc79c4d64b792e30198096441e8bc7dd696182386de3ab4d59bb562c0"
     },
     {
       "name": "build/console_table_pool.bin",
       "bytes": 28,
-      "sha256": "f31f0b9fe8ca34dc914266bddc3d6386983cb9b581266cd8fd496c1c60e719fd"
+      "sha256": "af2a882fed1aeba1f438c6c59b02e8aa6bc74cd236b0397bde2baf5a1be22292"
     },
     {
       "name": "build/console_statistics_pool_b.bin",
@@ -1817,12 +1948,12 @@
     {
       "name": "game.elf",
       "bytes": 48796,
-      "sha256": "e6f207d5f9772312f4ca54277f08223bf208440f3b45f4a44af0e65bff5cbd94"
+      "sha256": "124f6c9adc28dc8ccdd8067a10bebfb5f02978a0ca30a841b4708147d01b9a8d"
     },
     {
       "name": "game.raw",
       "bytes": 37498,
-      "sha256": "800d7794014217d074e96bab6f73f4dee2f61d9802cb6bf8a4ef3cc84d1d8618"
+      "sha256": "6658c9787bae9de26d8c030b59f34034b8182ba7094b574dee93846cff931cbe"
     },
     {
       "name": "game.ip.bin",
@@ -1832,12 +1963,12 @@
     {
       "name": "game.iso",
       "bytes": 14450688,
-      "sha256": "f38831d5c1ed3025b48b8568e7f91c202ef1c6be53496416d24f180aed4f7535"
+      "sha256": "7c6332077aceb6741b86c817020798ee5d7b30289860b1624ed9d0d0bfc6f50f"
     },
     {
       "name": "game.bin",
       "bytes": 16595712,
-      "sha256": "f7122de00b200061e7125c4063dde86909891e9795e8fe8e2ac4ade1aabc2f2b"
+      "sha256": "b3e70393291b5bca14dc1e2fddc0526d1326a1f0ef306a2afcc935682c622ad6"
     },
     {
       "name": "game.cue",
@@ -1846,8 +1977,8 @@
     },
     {
       "name": "build/packed_assets.json",
-      "bytes": 87055,
-      "sha256": "94b19d1c7611dcdcd64e21e0162baafeb134346d7a94c86fa05ab0ad78a85666"
+      "bytes": 117356,
+      "sha256": "41415dd76fa3b4e9cd7cf60b44d96912cd686604feba31e2c7073277bec4555a"
     }
   ]
 }

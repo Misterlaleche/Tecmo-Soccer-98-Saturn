@@ -108,11 +108,17 @@ def main():
     ap.add_argument('--cd-dir',type=Path,required=True)
     ap.add_argument('--assets',type=Path,default=Path(__file__).resolve().parents[2]/'assets/filesystem')
     ap.add_argument('--report',type=Path,required=True)
+    ap.add_argument('--console-demo-loop',action='store_true')
     args=ap.parse_args(); rows=[]
     for source in sorted(args.assets.iterdir()):
         if not source.is_file() or source.suffix.upper() not in ('.DAT','.BIN','.SEQ'): continue
         target=args.cd_dir/source.name
         original=source.read_bytes()
+        source_sha=hashlib.sha256(original).hexdigest()
+        transformation=None
+        if args.console_demo_loop and source.name == 'SE_05.SEQ':
+            from seq_loop import transform_demo_seq
+            original, transformation=transform_demo_seq(original)
         if not target.is_file() or target.read_bytes()!=original: raise ValueError('CD input differs from raw source: '+source.name)
         candidate=pack(original) if source.name in RAM_ASSETS else original
         encoded=source.name in RAM_ASSETS and len(candidate)<len(original)
@@ -121,13 +127,18 @@ def main():
         rows.append({'name':source.name,'original_bytes':len(original),'stored_bytes':len(packed),
             'encoded':encoded,'iso_version':2 if encoded else 1,
             'original_sha256':hashlib.sha256(original).hexdigest(),'stored_sha256':hashlib.sha256(packed).hexdigest(),
-            'original_fnv1a32':f'{fnv(original):08x}'})
+            'original_fnv1a32':f'{fnv(original):08x}',
+            'catalog_source_sha256':source_sha,
+            'transformation':transformation['schema'] if transformation else None})
     if len(rows)!=234: raise ValueError(f'Expected234 assets, saw{len(rows)}')
     args.report.parent.mkdir(parents=True,exist_ok=True)
     result={'format':'TWZ1','assets':rows,'original_bytes':sum(x['original_bytes'] for x in rows),
             'stored_bytes':sum(x['stored_bytes'] for x in rows),'round_trip_verified':True,
             'encoded_count':sum(x['encoded'] for x in rows),
-            'raw_assets_unchanged':True,'no_container_larger_than_original':True,
+            'raw_assets_unchanged':not args.console_demo_loop,
+            'unadapted_raw_assets_unchanged':True,
+            'derived_raw_assets':['SE_05.SEQ'] if args.console_demo_loop else [],
+            'no_container_larger_than_original':True,
             'executable_images_untouched':['PROGRAM.BIN','KERNEL.BIN','TRANSFER.BIN','CONSOLE.BIN']}
     args.report.write_text(json.dumps(result,indent=2)+'\n')
     print(json.dumps({k:v for k,v in result.items() if k!='assets'}))

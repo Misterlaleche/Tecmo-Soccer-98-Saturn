@@ -14,6 +14,15 @@
 #ifndef TWC_CONSOLE_KIT_CACHE
 #define TWC_CONSOLE_KIT_CACHE 0
 #endif
+#ifndef TWC_CONSOLE_AUDIO_REUSE
+#define TWC_CONSOLE_AUDIO_REUSE 0
+#endif
+#if TWC_CONSOLE_AUDIO_REUSE
+#if !TWC_CONSOLE_KIT_CACHE
+#error Audio bank reuse requires the checked local-cache reader path
+#endif
+#include "console/audio_reuse.h"
+#endif
 #if TWC_CONSOLE_KIT_CACHE
 #if !TWC_CONSOLE_MODE
 #error Selector kit reuse requires the console profile
@@ -104,11 +113,20 @@ extern void twc_trap_63c(void), twc_trap_640(void), twc_trap_644(void), twc_trap
 extern void twc_trap_674(void), twc_trap_688(unsigned command);
 extern void twc_service660(void), twc_service668(void), twc_service66c(void), twc_service634(void);
 
+#if TWC_CONSOLE_AUDIO_REUSE
+/* The console linker places this in the installed low-RAM runtime. Its
+ * first boot call is after the complete runtime copy below. */
+__attribute__((noinline,noclone))
+#endif
 static u32 fnv(const volatile u8 *p, u32 bytes)
 {
+#if TWC_CONSOLE_AUDIO_REUSE
+    return twc_fnv1a32(p, bytes);
+#else
     u32 h = 2166136261u;
     while (bytes--) { h ^= *p++; h *= 16777619u; }
     return h;
+#endif
 }
 
 static void stop(u32 error, u32 caller) __attribute__((noreturn));
@@ -353,6 +371,13 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
     if (capacity == 0u || file.size > capacity) {
         read_fail(record, TWC_CD_NO_CAPACITY, 0x13000000u | TWC_CD_NO_CAPACITY);
     }
+#if TWC_CONSOLE_AUDIO_REUSE
+    if (!flags) {
+        expected = twc_audio_reuse(record);
+        if (expected) flags = 1u;
+    }
+    twc_kernel_report.last_lba = record->lba;
+#endif
 #if TWC_CONSOLE_CD_COMPRESSION
     if (flags & TWC_CD_FILE_PACKED) {
         u32 address = (u32)destination & 0x1fffffffu;

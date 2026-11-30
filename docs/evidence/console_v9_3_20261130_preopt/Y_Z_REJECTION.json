@@ -1,0 +1,11 @@
+{
+  "status": "rejected_for_release",
+  "candidates": [
+    "build_y_reuse",
+    "build_z_reuse"
+  ],
+  "reason": "Full native PCM playback found repeat-tempo drift: event loop retained tempo-table pointer0008, which re-enters a zero-duration tempo entry and leaves tempo500000 rather than410958. First pass preserved; second became slower. Static event tick checks missed separate native tempo counter semantics.",
+  "preserve_as_diagnostic_evidence": true,
+  "replacement_plan": "Change only derived SE_05.SEQ tempo-loop offset003e from0008 to0010, guard source+driver and verify full repeat durations in fresh builds/captures.",
+  "scope": "Loading optimizations and native exit hook have no identified defect; exact identities still require fresh acceptance."
+}

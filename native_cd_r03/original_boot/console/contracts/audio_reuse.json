@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
-  "scope": "Proposal only: guarded reuse of existing SE_06 sample bytes after native sound reinitialization. No production reader hook or sound behavior is changed by this contract.",
+  "scope": "Guarded reuse of existing SE_06 sample bytes after native sound reinitialization. The static audit proves source preimages; an enabled build separately verifies the linked reader hook and runtime location.",
   "request": {
     "name": "SE_06.BIN",
     "kind": 1,

@@ -1,5 +1,26 @@
 # Estado de continuidad — 30 de noviembre de 2026
 
+## Trabajo v9.3 recuperado — ampliar las mejoras antes de entregar
+
+El entorno vuelve a responder. Se han conservado las fuentes con reutilización
+verificada de SE_06, FNV con lecturas alineadas, bucle nativo de la música de
+demo con corrección de tempo y parada al finalizar. AB SAROO conserva exactamente
+el BIN `b3e70393291b5bca14dc1e2fddc0526d1326a1f0ef306a2afcc935682c622ad6`;
+se ha congelado de nuevo fuera de temporales antes de seguir.
+
+La comparación histórica AA/v9.2, con los mismos equipos y recursos, midió
+533→489, 635→507 y 562→518 frames en entrada a selección, selección→VIEW
+y VIEW→controlador de partido. Las capturas raw en `/tmp` se perdieron en
+la segunda caída; sus informes permanecen como evidencia histórica, sin
+reasignarlos a imágenes reconstruidas. Véase
+[evidencia recuperada](evidence/console_v9_3_20261130_preopt/README.md).
+
+**No hay entrega v9.3 final aceptada.** El usuario pide ampliar estos ahorros.
+Siguiente trabajo: localizar y reducir los costes de transporte/lectura y
+procesamiento restantes; cerrar el análisis de audio AA conservado y validar
+las imágenes finales nuevas, incluido vídeo, césped, controles y demo.
+La regla sigue siendo LOADING sólo durante el arranque inicial.
+
 ## Revisión adicional de audio — entorno operativo e imágenes recuperadas
 
 El entorno ha vuelto a ejecutar GCC SH-2 y Mednafen. V CD/MODE y W SAROO se

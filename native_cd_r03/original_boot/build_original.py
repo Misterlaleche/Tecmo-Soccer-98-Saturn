@@ -79,6 +79,10 @@ def parse_args(argv=None):
                     help="lossless in-place TWZ1 assets marked by ISO version2; requires console mode")
     ap.add_argument("--console-kit-cache", action="store_true",
                     help="reuse three verified kits only during the audited selector wait; requires console mode")
+    ap.add_argument("--console-audio-reuse", action="store_true",
+                    help="verify and reuse the resident SE_06 sample bank; requires the checked kit-cache reader path")
+    ap.add_argument("--console-demo-loop", action="store_true",
+                    help="repeat the original demo song inside its native sequencer until the demo exits")
     ap.add_argument("--saroo", action="store_true",
                     help="explicit SAROO cart timing and retail internal-BUP profile; requires console mode")
     ap.add_argument("--kernel-only", action="store_true",
@@ -93,6 +97,10 @@ def parse_args(argv=None):
         ap.error("--console-cd-compression requires --console-mode")
     if args.console_kit_cache and not args.console_mode:
         ap.error("--console-kit-cache requires --console-mode")
+    if args.console_audio_reuse and not args.console_kit_cache:
+        ap.error("--console-audio-reuse requires --console-kit-cache")
+    if args.console_demo_loop and not args.console_mode:
+        ap.error("--console-demo-loop requires --console-mode")
     if args.console_mode and not all((args.retail_handoff, args.game_adapters,
             args.native_input, args.native_backup, args.rtc_io_rebase,
             args.start_edge_latch, args.action_edge_latch, args.timing_full,
@@ -157,6 +165,7 @@ def main():
              f"-DTWC_CONSOLE_MODE={int(args.console_mode)}",
              f"-DTWC_CONSOLE_CD_COMPRESSION={int(args.console_cd_compression)}",
              f"-DTWC_CONSOLE_KIT_CACHE={int(args.console_kit_cache)}",
+             f"-DTWC_CONSOLE_AUDIO_REUSE={int(args.console_audio_reuse)}",
              f"-DTWC_TARGET_SAROO={int(args.saroo)}",
              f"-DTWC_ENABLE_RETAIL_HANDOFF={int(args.retail_handoff)}", f"-DTWC_ENABLE_CONFIG634={int(args.config634)}",
              f"-DTWC_ENABLE_NATIVE_INPUT={int(args.native_input)}", f"-DTWC_NATIVE_REGION_WORD={args.region_word}u",
@@ -189,6 +198,10 @@ def main():
         sources += ["console/lz_codec.c"]
     if args.console_kit_cache:
         sources += ["console/kit_cache.c"]
+    if args.console_audio_reuse:
+        sources += ["console/audio_reuse.c"]
+    if args.console_demo_loop:
+        sources += ["console/demo_stop.s"]
     objects = []
     try:
         if args.console_mode:
@@ -259,6 +272,8 @@ def main():
              *(["--transient-boot"] if args.transient_boot else []),
              *(["--input-before-intback"] if args.input_before_intback else []),
              *(["--console-kit-cache"] if args.console_kit_cache else []),
+             *(["--console-audio-reuse"] if args.console_audio_reuse else []),
+             *(["--console-demo-loop"] if args.console_demo_loop else []),
              *(["--saroo"] if args.saroo else []),
              *(["--console-mode"] if args.console_mode else [])])
         mastering_env = os.environ.copy()
@@ -267,7 +282,8 @@ def main():
         if args.console_cd_compression:
             packed_report = build / "packed_assets.json"
             run([sys.executable, HERE / "console/pack_assets.py", "--cd-dir", HERE / "cd",
-                 "--assets", ROOT / "native_cd_r03/assets/filesystem", "--report", packed_report])
+                 "--assets", ROOT / "native_cd_r03/assets/filesystem", "--report", packed_report,
+                 *(["--console-demo-loop"] if args.console_demo_loop else [])])
             record_packed_assets(HERE)
             mastering_env["TWC_PACKED_ASSETS"] = str(packed_report)
         run([sys.executable, ROOT / "cd_environment/build_project.py", HERE,
@@ -293,6 +309,8 @@ def main():
                   "console_mode_enabled": args.console_mode,
                   "console_cd_compression_enabled": args.console_cd_compression,
                   "console_kit_cache_enabled": args.console_kit_cache,
+                  "console_audio_reuse_enabled": args.console_audio_reuse,
+                  "console_demo_loop_enabled": args.console_demo_loop,
                   "saroo_enabled": args.saroo,
                   "target": "SAROO" if args.saroo else "CD_MODE",
                   "commands": commands, "diagnostics": [line for line in text.splitlines() if "warning:" in line.lower() or "error:" in line.lower()],
@@ -330,6 +348,8 @@ def main():
                       "console_mode": args.console_mode,
                       "console_cd_compression": args.console_cd_compression,
                       "console_kit_cache": args.console_kit_cache,
+                      "console_audio_reuse": args.console_audio_reuse,
+                      "console_demo_loop": args.console_demo_loop,
                       "saroo": args.saroo,
                       "target": "SAROO" if args.saroo else "CD_MODE",
                       "diagnostics": report["diagnostics"]}))

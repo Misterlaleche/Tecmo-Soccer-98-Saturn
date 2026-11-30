@@ -1,0 +1,1804 @@
+{
+  "schema": 1,
+  "build": "AA",
+  "profile": "CD_MODE",
+  "bin_sha256": "735c79bae290c796643b24eb3bd6a829497ed00b4fbb767babfe8c35c90a2f37",
+  "manifest_sha256": "68a47eb0a8ad3882860003693b770a7bbab9be2d6f41996ea194f7ed89711213",
+  "scope": "Read-only analysis of final AA sound1 observer traces, native frames at 60000/1001 Hz; not actual video-black duration or Saturn hardware timing. Baseline V fresh recovered traces.",
+  "transitions": [
+    {
+      "run": "aa_select",
+      "log_sha256": "08c0cc06e81ac31c2cce0e139254d1c78025b2d66f041d6e301e1c31c4b7a6b8",
+      "meta_sha256": "3abc8e04a2a249de2347e30a3eb900c2c16c9bfa5567a74a85d7eb1102d15fc4",
+      "observer_success": true,
+      "rows": 1044,
+      "source_initial_countdown": 0,
+      "teams_ready": [
+        0,
+        1
+      ],
+      "teams_equal_baseline": true,
+      "input_to_ready": {
+        "edge_frame": 1227,
+        "ready_frame": 1716,
+        "observed_frames": 489,
+        "seconds_at_60000_over_1001": 8.15815,
+        "edge_bracket": [
+          1226,
+          1227
+        ],
+        "ready_bracket": [
+          1715,
+          1716
+        ],
+        "bounds_frames": [
+          488,
+          490
+        ],
+        "countdown_at_input": 0,
+        "no_new_completed_file_before_input": true,
+        "ready_criterion": {
+          "entry": "0x60085e6",
+          "stack": "0x60c77a8",
+          "return_pc": "0x6051bb8",
+          "label": "selector ready for input"
+        }
+      },
+      "baseline_comparison": {
+        "run": "baseline_select",
+        "baseline_frames": 533,
+        "baseline_seconds": 8.892216666666666,
+        "saved_frames": 44,
+        "saved_seconds": 0.7340666666666666,
+        "reduction_percent": 8.25515947467167
+      },
+      "logical_reads": 11,
+      "physical_counters": {
+        "commands": 618,
+        "sectors_read": 558,
+        "batches": 15,
+        "fifo_bytes": 1142784,
+        "bytes_copied": 1131892,
+        "display_off_paces": 0,
+        "read_calls": 11
+      },
+      "all_kernel_errors": [
+        0
+      ],
+      "all_cd_errors": [
+        0
+      ],
+      "reads": [
+        {
+          "sequence": 9,
+          "name": "MSG_OUT.DAT",
+          "caller": "0x0603c784",
+          "destination": "0x002b0000",
+          "stored_bytes": 7960,
+          "logical_bytes": 12640,
+          "expected_fnv": "24cb274c",
+          "request_start_frames": [
+            1242,
+            1243
+          ],
+          "completed_frames": [
+            1251,
+            1252
+          ],
+          "elapsed_frames_bounds": [
+            8,
+            10
+          ],
+          "physical": {
+            "sectors_read": 4,
+            "batches": 1,
+            "fifo_bytes": 8192,
+            "bytes_copied": 7960
+          },
+          "full_fnv_observed": "24cb274c",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            1251,
+            1251
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            0,
+            1
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 10,
+          "name": "SG_DRV.DAT",
+          "caller": "0x060098a2",
+          "destination": "0x0028c000",
+          "stored_bytes": 23920,
+          "logical_bytes": 23920,
+          "expected_fnv": "596d57f9",
+          "request_start_frames": [
+            1253,
+            1254
+          ],
+          "completed_frames": [
+            1266,
+            1267
+          ],
+          "elapsed_frames_bounds": [
+            12,
+            14
+          ],
+          "physical": {
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23920
+          },
+          "full_fnv_observed": "596d57f9",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            1266,
+            1266
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            0,
+            1
+          ],
+          "post_io_scope": "Common FNV and accounting"
+        },
+        {
+          "sequence": 11,
+          "name": "SE_06.BIN",
+          "caller": "0x06009994",
+          "destination": "0x25a0b000",
+          "stored_bytes": 418364,
+          "logical_bytes": 418364,
+          "expected_fnv": "78ab7ea1",
+          "request_start_frames": [
+            1271,
+            1272
+          ],
+          "completed_frames": [
+            1400,
+            1401
+          ],
+          "elapsed_frames_bounds": [
+            128,
+            130
+          ],
+          "physical": {
+            "sectors_read": 205,
+            "batches": 3,
+            "fifo_bytes": 419840,
+            "bytes_copied": 418364
+          },
+          "full_fnv_observed": null,
+          "full_fnv_observation_note": "Successful completion observed; digest not sampled before next record. Mandatory common FNV success inferred from production reader, not directly observed.",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            1381,
+            1382
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            18,
+            20
+          ],
+          "post_io_scope": "Common FNV and accounting only (raw audio bank)"
+        },
+        {
+          "sequence": 12,
+          "name": "SE_06.SEQ",
+          "caller": "0x06008418",
+          "destination": "0x25a7123a",
+          "stored_bytes": 688,
+          "logical_bytes": 688,
+          "expected_fnv": "8ba61b5b",
+          "request_start_frames": [
+            1400,
+            1401
+          ],
+          "completed_frames": [
+            1408,
+            1408
+          ],
+          "elapsed_frames_bounds": [
+            7,
+            8
+          ],
+          "physical": {
+            "sectors_read": 1,
+            "batches": 1,
+            "fifo_bytes": 2048,
+            "bytes_copied": 688
+          },
+          "full_fnv_observed": null,
+          "full_fnv_observation_note": "Successful completion observed; digest not sampled before next record. Mandatory common FNV success inferred from production reader, not directly observed.",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            1408,
+            1408
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            0,
+            0
+          ],
+          "post_io_scope": "Common FNV and accounting"
+        },
+        {
+          "sequence": 13,
+          "name": "CEL_OUT.DAT",
+          "caller": "0x060078ea",
+          "destination": "0x0028c000",
+          "stored_bytes": 41188,
+          "logical_bytes": 82140,
+          "expected_fnv": "e7ccafda",
+          "request_start_frames": [
+            1408,
+            1408
+          ],
+          "completed_frames": [
+            1430,
+            1431
+          ],
+          "elapsed_frames_bounds": [
+            22,
+            23
+          ],
+          "physical": {
+            "sectors_read": 21,
+            "batches": 1,
+            "fifo_bytes": 43008,
+            "bytes_copied": 41188
+          },
+          "full_fnv_observed": "e7ccafda",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            1423,
+            1424
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            6,
+            8
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 14,
+          "name": "TEXGM.DAT",
+          "caller": "0x060072c6",
+          "destination": "0x00200000",
+          "stored_bytes": 109416,
+          "logical_bytes": 281216,
+          "expected_fnv": "479236ad",
+          "request_start_frames": [
+            1433,
+            1434
+          ],
+          "completed_frames": [
+            1484,
+            1485
+          ],
+          "elapsed_frames_bounds": [
+            50,
+            52
+          ],
+          "physical": {
+            "sectors_read": 54,
+            "batches": 1,
+            "fifo_bytes": 110592,
+            "bytes_copied": 109416
+          },
+          "full_fnv_observed": "479236ad",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            1464,
+            1465
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            19,
+            21
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 15,
+          "name": "TEXTM0.DAT",
+          "caller": "0x060072e4",
+          "destination": "0x0028c000",
+          "stored_bytes": 23056,
+          "logical_bytes": 55668,
+          "expected_fnv": "90532c46",
+          "request_start_frames": [
+            1487,
+            1488
+          ],
+          "completed_frames": [
+            1503,
+            1504
+          ],
+          "elapsed_frames_bounds": [
+            15,
+            17
+          ],
+          "physical": {
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23056
+          },
+          "full_fnv_observed": "90532c46",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            1499,
+            1500
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            3,
+            5
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 16,
+          "name": "TEXTM1.DAT",
+          "caller": "0x0600731e",
+          "destination": "0x0029a000",
+          "stored_bytes": 24024,
+          "logical_bytes": 55668,
+          "expected_fnv": "44e7838b",
+          "request_start_frames": [
+            1504,
+            1505
+          ],
+          "completed_frames": [
+            1521,
+            1521
+          ],
+          "elapsed_frames_bounds": [
+            16,
+            17
+          ],
+          "physical": {
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 24024
+          },
+          "full_fnv_observed": "44e7838b",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            1516,
+            1517
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            4,
+            5
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 17,
+          "name": "MOTION.DAT",
+          "caller": "0x060078b2",
+          "destination": "0x00200000",
+          "stored_bytes": 466312,
+          "logical_bytes": 547512,
+          "expected_fnv": "b3b80281",
+          "request_start_frames": [
+            1521,
+            1522
+          ],
+          "completed_frames": [
+            1679,
+            1680
+          ],
+          "elapsed_frames_bounds": [
+            157,
+            159
+          ],
+          "physical": {
+            "sectors_read": 228,
+            "batches": 3,
+            "fifo_bytes": 466944,
+            "bytes_copied": 466312
+          },
+          "full_fnv_observed": "b3b80281",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            1641,
+            1641
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            38,
+            39
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 18,
+          "name": "CUP_CEL.DAT",
+          "caller": "0x0600892a",
+          "destination": "0x002a8000",
+          "stored_bytes": 13376,
+          "logical_bytes": 25392,
+          "expected_fnv": "9e6b08b2",
+          "request_start_frames": [
+            1680,
+            1680
+          ],
+          "completed_frames": [
+            1691,
+            1692
+          ],
+          "elapsed_frames_bounds": [
+            11,
+            12
+          ],
+          "physical": {
+            "sectors_read": 7,
+            "batches": 1,
+            "fifo_bytes": 14336,
+            "bytes_copied": 13376
+          },
+          "full_fnv_observed": "9e6b08b2",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            1689,
+            1690
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            1,
+            3
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 19,
+          "name": "POL_CUP.DAT",
+          "caller": "0x06008940",
+          "destination": "0x002a8000",
+          "stored_bytes": 3588,
+          "logical_bytes": 5912,
+          "expected_fnv": "590b8928",
+          "request_start_frames": [
+            1692,
+            1692
+          ],
+          "completed_frames": [
+            1699,
+            1700
+          ],
+          "elapsed_frames_bounds": [
+            7,
+            8
+          ],
+          "physical": {
+            "sectors_read": 2,
+            "batches": 1,
+            "fifo_bytes": 4096,
+            "bytes_copied": 3588
+          },
+          "full_fnv_observed": "590b8928",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            1699,
+            1700
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            0,
+            1
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting",
+          "timing_note": "Overlapping asynchronous event brackets are clamped to nonnegative elapsed time."
+        }
+      ],
+      "native_dark_shadow_segments": {
+        "predicate": "RGB offsets256/256/256, color_enable83, color_select0",
+        "scope": "Register shadow only; use video separately for actual visible darkness",
+        "segments": [
+          {
+            "start_frames": [
+              1241,
+              1242
+            ],
+            "end_frames": [
+              1699,
+              1700
+            ],
+            "duration_frames_bounds": [
+              457,
+              459
+            ]
+          }
+        ]
+      },
+      "first_full_light_shadow_after_ready": {
+        "frames": [
+          1715,
+          1716
+        ],
+        "elapsed_from_input_observed": 489
+      },
+      "ordinary_file_totals": {
+        "sectors_read": 558,
+        "batches": 15,
+        "fifo_bytes": 1142784,
+        "bytes_copied": 1131892
+      },
+      "extra_physical_beyond_ordinary_files": {
+        "sectors_read": 0,
+        "batches": 0,
+        "fifo_bytes": 0,
+        "bytes_copied": 0
+      },
+      "all_io_accounted": {
+        "sectors_read": true,
+        "batches": true,
+        "fifo_bytes": true,
+        "bytes_copied": true
+      },
+      "resource_identity_comparison": {
+        "fields": [
+          "bytes",
+          "sha256",
+          "logical_bytes",
+          "logical_sha256",
+          "logical_fnv1a32",
+          "encoding"
+        ],
+        "all_observed_names_in_both_manifests": true,
+        "changed_resources": [],
+        "all_same": true
+      }
+    },
+    {
+      "run": "aa_view_ready",
+      "log_sha256": "cd2103687b74a021bebb998cbc068cf931ff3f4dc9429a2e8107eb436917f0ff",
+      "meta_sha256": "8d04581b3598ecf8947aaf9af95e796548c07b31264b78cd5c21e7eb7a84451d",
+      "observer_success": true,
+      "rows": 1040,
+      "source_initial_countdown": 17,
+      "teams_ready": [
+        0,
+        1
+      ],
+      "teams_equal_baseline": true,
+      "input_to_ready": {
+        "edge_frame": 2044,
+        "ready_frame": 2551,
+        "observed_frames": 507,
+        "seconds_at_60000_over_1001": 8.45845,
+        "edge_bracket": [
+          2043,
+          2044
+        ],
+        "ready_bracket": [
+          2550,
+          2551
+        ],
+        "bounds_frames": [
+          506,
+          508
+        ],
+        "countdown_at_input": 15,
+        "no_new_completed_file_before_input": true,
+        "ready_criterion": {
+          "entry": "0x60086f4",
+          "stack": "0x60c77bc",
+          "return_pc": "0x6008892",
+          "label": "VIEW ready for input"
+        }
+      },
+      "baseline_comparison": {
+        "run": "baseline_confirm",
+        "baseline_frames": 635,
+        "baseline_seconds": 10.593916666666667,
+        "saved_frames": 128,
+        "saved_seconds": 2.135466666666667,
+        "reduction_percent": 20.15748031496063
+      },
+      "logical_reads": 15,
+      "physical_counters": {
+        "commands": 181,
+        "sectors_read": 125,
+        "batches": 14,
+        "fifo_bytes": 256000,
+        "bytes_copied": 239500,
+        "display_off_paces": 0,
+        "read_calls": 14
+      },
+      "all_kernel_errors": [
+        0
+      ],
+      "all_cd_errors": [
+        0
+      ],
+      "reads": [
+        {
+          "sequence": 20,
+          "name": "MSG_VS.DAT",
+          "caller": "0x0603c784",
+          "destination": "0x002b0000",
+          "stored_bytes": 7000,
+          "logical_bytes": 24576,
+          "expected_fnv": "90e7968f",
+          "request_start_frames": [
+            2182,
+            2182
+          ],
+          "completed_frames": [
+            2191,
+            2192
+          ],
+          "elapsed_frames_bounds": [
+            9,
+            10
+          ],
+          "physical": {
+            "sectors_read": 4,
+            "batches": 1,
+            "fifo_bytes": 8192,
+            "bytes_copied": 7000
+          },
+          "full_fnv_observed": "90e7968f",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            2190,
+            2190
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            1,
+            2
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 21,
+          "name": "BG_TM00.BIN",
+          "caller": "0x06052902",
+          "destination": "0x0028c000",
+          "stored_bytes": 5628,
+          "logical_bytes": 9364,
+          "expected_fnv": "12604b00",
+          "request_start_frames": [
+            2192,
+            2192
+          ],
+          "completed_frames": [
+            2201,
+            2202
+          ],
+          "elapsed_frames_bounds": [
+            9,
+            10
+          ],
+          "physical": {
+            "sectors_read": 3,
+            "batches": 1,
+            "fifo_bytes": 6144,
+            "bytes_copied": 5628
+          },
+          "full_fnv_observed": null,
+          "full_fnv_observation_note": "Successful completion observed; digest not sampled before next record. Mandatory common FNV success inferred from production reader, not directly observed.",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            2200,
+            2201
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            0,
+            2
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 22,
+          "name": "BG_TM01.BIN",
+          "caller": "0x06052912",
+          "destination": "0x0028c000",
+          "stored_bytes": 4476,
+          "logical_bytes": 7316,
+          "expected_fnv": "15aa5bf4",
+          "request_start_frames": [
+            2201,
+            2202
+          ],
+          "completed_frames": [
+            2210,
+            2210
+          ],
+          "elapsed_frames_bounds": [
+            8,
+            9
+          ],
+          "physical": {
+            "sectors_read": 3,
+            "batches": 1,
+            "fifo_bytes": 6144,
+            "bytes_copied": 4476
+          },
+          "full_fnv_observed": null,
+          "full_fnv_observation_note": "Successful completion observed; digest not sampled before next record. Mandatory common FNV success inferred from production reader, not directly observed.",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            2209,
+            2210
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            0,
+            1
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 23,
+          "name": "CEL_VS.DAT",
+          "caller": "0x06052922",
+          "destination": "0x0028c000",
+          "stored_bytes": 41152,
+          "logical_bytes": 71324,
+          "expected_fnv": "4168cce0",
+          "request_start_frames": [
+            2210,
+            2210
+          ],
+          "completed_frames": [
+            2231,
+            2232
+          ],
+          "elapsed_frames_bounds": [
+            21,
+            22
+          ],
+          "physical": {
+            "sectors_read": 21,
+            "batches": 1,
+            "fifo_bytes": 43008,
+            "bytes_copied": 41152
+          },
+          "full_fnv_observed": "4168cce0",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            2225,
+            2226
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            5,
+            7
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 24,
+          "name": "MSG_IN.DAT",
+          "caller": "0x0603c784",
+          "destination": "0x002b0000",
+          "stored_bytes": 10336,
+          "logical_bytes": 29312,
+          "expected_fnv": "5ebae264",
+          "request_start_frames": [
+            2346,
+            2346
+          ],
+          "completed_frames": [
+            2356,
+            2357
+          ],
+          "elapsed_frames_bounds": [
+            10,
+            11
+          ],
+          "physical": {
+            "sectors_read": 6,
+            "batches": 1,
+            "fifo_bytes": 12288,
+            "bytes_copied": 10336
+          },
+          "full_fnv_observed": "5ebae264",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            2354,
+            2355
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            1,
+            3
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 25,
+          "name": "FIELD6.DAT",
+          "caller": "0x06006f2e",
+          "destination": "0x00200000",
+          "stored_bytes": 56208,
+          "logical_bytes": 189892,
+          "expected_fnv": "cc51c9ef",
+          "request_start_frames": [
+            2358,
+            2358
+          ],
+          "completed_frames": [
+            2388,
+            2389
+          ],
+          "elapsed_frames_bounds": [
+            30,
+            31
+          ],
+          "physical": {
+            "sectors_read": 28,
+            "batches": 1,
+            "fifo_bytes": 57344,
+            "bytes_copied": 56208
+          },
+          "full_fnv_observed": "cc51c9ef",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            2376,
+            2377
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            11,
+            13
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 26,
+          "name": "SORA0.DAT",
+          "caller": "0x0600712c",
+          "destination": "0x00220000",
+          "stored_bytes": 11696,
+          "logical_bytes": 27108,
+          "expected_fnv": "e8788903",
+          "request_start_frames": [
+            2392,
+            2393
+          ],
+          "completed_frames": [
+            2404,
+            2405
+          ],
+          "elapsed_frames_bounds": [
+            11,
+            13
+          ],
+          "physical": {
+            "sectors_read": 6,
+            "batches": 1,
+            "fifo_bytes": 12288,
+            "bytes_copied": 11696
+          },
+          "full_fnv_observed": "e8788903",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            2403,
+            2404
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            0,
+            2
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 27,
+          "name": "TEXGK1.DAT",
+          "caller": "0x060073e2",
+          "destination": "0x002a8000",
+          "stored_bytes": 16220,
+          "logical_bytes": 30044,
+          "expected_fnv": "86f6b809",
+          "request_start_frames": [
+            2405,
+            2406
+          ],
+          "completed_frames": [
+            2417,
+            2418
+          ],
+          "elapsed_frames_bounds": [
+            11,
+            13
+          ],
+          "physical": {
+            "sectors_read": 8,
+            "batches": 1,
+            "fifo_bytes": 16384,
+            "bytes_copied": 16220
+          },
+          "full_fnv_observed": null,
+          "full_fnv_observation_note": "Successful completion observed; digest not sampled before next record. Mandatory common FNV success inferred from production reader, not directly observed.",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            2415,
+            2416
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            1,
+            3
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 28,
+          "name": "TEXSTDM1.DAT",
+          "caller": "0x0600725c",
+          "destination": "0x00267800",
+          "stored_bytes": 29404,
+          "logical_bytes": 52000,
+          "expected_fnv": "c50b494f",
+          "request_start_frames": [
+            2417,
+            2418
+          ],
+          "completed_frames": [
+            2434,
+            2435
+          ],
+          "elapsed_frames_bounds": [
+            16,
+            18
+          ],
+          "physical": {
+            "sectors_read": 15,
+            "batches": 1,
+            "fifo_bytes": 30720,
+            "bytes_copied": 29404
+          },
+          "full_fnv_observed": "c50b494f",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            2431,
+            2433
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            1,
+            4
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 29,
+          "name": "STDM1.DAT",
+          "caller": "0x0600728a",
+          "destination": "0x060bc000",
+          "stored_bytes": 1456,
+          "logical_bytes": 3328,
+          "expected_fnv": "3f82e04f",
+          "request_start_frames": [
+            2435,
+            2436
+          ],
+          "completed_frames": [
+            2443,
+            2444
+          ],
+          "elapsed_frames_bounds": [
+            7,
+            9
+          ],
+          "physical": {
+            "sectors_read": 1,
+            "batches": 1,
+            "fifo_bytes": 2048,
+            "bytes_copied": 1456
+          },
+          "full_fnv_observed": null,
+          "full_fnv_observation_note": "Successful completion observed; digest not sampled before next record. Mandatory common FNV success inferred from production reader, not directly observed.",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            2442,
+            2443
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            0,
+            2
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 30,
+          "name": "CEL_VIEW.DAT",
+          "caller": "0x06007908",
+          "destination": "0x0028c000",
+          "stored_bytes": 26936,
+          "logical_bytes": 56924,
+          "expected_fnv": "aa4261dc",
+          "request_start_frames": [
+            2443,
+            2444
+          ],
+          "completed_frames": [
+            2461,
+            2462
+          ],
+          "elapsed_frames_bounds": [
+            17,
+            19
+          ],
+          "physical": {
+            "sectors_read": 14,
+            "batches": 1,
+            "fifo_bytes": 28672,
+            "bytes_copied": 26936
+          },
+          "full_fnv_observed": "aa4261dc",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            2457,
+            2457
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            4,
+            5
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 31,
+          "name": "MSG_VIEW.DAT",
+          "caller": "0x0603c784",
+          "destination": "0x002b0000",
+          "stored_bytes": 4380,
+          "logical_bytes": 8576,
+          "expected_fnv": "7ef689b1",
+          "request_start_frames": [
+            2462,
+            2462
+          ],
+          "completed_frames": [
+            2470,
+            2471
+          ],
+          "elapsed_frames_bounds": [
+            8,
+            9
+          ],
+          "physical": {
+            "sectors_read": 3,
+            "batches": 1,
+            "fifo_bytes": 6144,
+            "bytes_copied": 4380
+          },
+          "full_fnv_observed": "7ef689b1",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            2470,
+            2470
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            0,
+            1
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 32,
+          "name": "SG_DRV.DAT",
+          "caller": "0x060098a2",
+          "destination": "0x0028c000",
+          "stored_bytes": 23920,
+          "logical_bytes": 23920,
+          "expected_fnv": "596d57f9",
+          "request_start_frames": [
+            2471,
+            2472
+          ],
+          "completed_frames": [
+            2484,
+            2485
+          ],
+          "elapsed_frames_bounds": [
+            12,
+            14
+          ],
+          "physical": {
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23920
+          },
+          "full_fnv_observed": "596d57f9",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            2483,
+            2484
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            0,
+            2
+          ],
+          "post_io_scope": "Common FNV and accounting"
+        },
+        {
+          "sequence": 33,
+          "name": "SE_06.BIN",
+          "caller": "0x06009994",
+          "destination": "0x25a0b000",
+          "stored_bytes": 418364,
+          "logical_bytes": 418364,
+          "expected_fnv": "78ab7ea1",
+          "request_start_frames": [
+            2490,
+            2490
+          ],
+          "completed_frames": [
+            2527,
+            2528
+          ],
+          "elapsed_frames_bounds": [
+            37,
+            38
+          ],
+          "physical": {
+            "sectors_read": 0,
+            "batches": 0,
+            "fifo_bytes": 0,
+            "bytes_copied": 0
+          },
+          "full_fnv_observed": null,
+          "full_fnv_observation_note": "Successful completion observed; digest not sampled before next record. Mandatory common FNV success inferred from production reader, not directly observed.",
+          "hit_lba_zero_observed": true,
+          "guard_hit_marker_frames": [
+            2508,
+            2508
+          ],
+          "prefix_guard_frames_bounds": [
+            18,
+            18
+          ],
+          "after_hit_common_fnv_frames_bounds": [
+            19,
+            20
+          ],
+          "all_physical_counters_constant_during_hit": true,
+          "physical_counter_scope": "While SE_06 sequence33 remains the active record. The first sample proving completion has already begun SEQ sequence34 and adds its read call/commands; bank payload sectors/bytes remain zero through this sample.",
+          "counter_increase_at_next_sequence_sample": {
+            "commands": 2,
+            "sectors_read": 0,
+            "batches": 0,
+            "fifo_bytes": 0,
+            "bytes_copied": 0,
+            "display_off_paces": 0,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 34,
+          "name": "SE_06.SEQ",
+          "caller": "0x0600870c",
+          "destination": "0x25a7123a",
+          "stored_bytes": 688,
+          "logical_bytes": 688,
+          "expected_fnv": "8ba61b5b",
+          "request_start_frames": [
+            2527,
+            2528
+          ],
+          "completed_frames": [
+            2534,
+            2535
+          ],
+          "elapsed_frames_bounds": [
+            6,
+            8
+          ],
+          "physical": {
+            "sectors_read": 1,
+            "batches": 1,
+            "fifo_bytes": 2048,
+            "bytes_copied": 688
+          },
+          "full_fnv_observed": "8ba61b5b",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            2534,
+            2535
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            0,
+            1
+          ],
+          "post_io_scope": "Common FNV and accounting",
+          "timing_note": "Overlapping asynchronous event brackets are clamped to nonnegative elapsed time."
+        }
+      ],
+      "native_dark_shadow_segments": {
+        "predicate": "RGB offsets256/256/256, color_enable83, color_select0",
+        "scope": "Register shadow only; use video separately for actual visible darkness",
+        "segments": [
+          {
+            "start_frames": [
+              2180,
+              2180
+            ],
+            "end_frames": [
+              2235,
+              2236
+            ],
+            "duration_frames_bounds": [
+              55,
+              56
+            ]
+          },
+          {
+            "start_frames": [
+              2343,
+              2344
+            ],
+            "end_frames": [
+              2534,
+              2535
+            ],
+            "duration_frames_bounds": [
+              190,
+              192
+            ]
+          }
+        ]
+      },
+      "first_full_light_shadow_after_ready": {
+        "frames": [
+          2550,
+          2551
+        ],
+        "elapsed_from_input_observed": 507
+      },
+      "ordinary_file_totals": {
+        "sectors_read": 125,
+        "batches": 14,
+        "fifo_bytes": 256000,
+        "bytes_copied": 239500
+      },
+      "extra_physical_beyond_ordinary_files": {
+        "sectors_read": 0,
+        "batches": 0,
+        "fifo_bytes": 0,
+        "bytes_copied": 0
+      },
+      "all_io_accounted": {
+        "sectors_read": true,
+        "batches": true,
+        "fifo_bytes": true,
+        "bytes_copied": true
+      },
+      "resource_identity_comparison": {
+        "fields": [
+          "bytes",
+          "sha256",
+          "logical_bytes",
+          "logical_sha256",
+          "logical_fnv1a32",
+          "encoding"
+        ],
+        "all_observed_names_in_both_manifests": true,
+        "changed_resources": [],
+        "all_same": true
+      }
+    },
+    {
+      "run": "aa_match_ready",
+      "log_sha256": "aca85889ac0ca3a38d5580379b0b2b13ba66e49044cb6b72df3afcde233d0604",
+      "meta_sha256": "ea76092f85fc91831ed337f820103074449fd845327baba3aa6375475b4e8025",
+      "observer_success": true,
+      "rows": 1052,
+      "source_initial_countdown": 7,
+      "teams_ready": [
+        0,
+        1
+      ],
+      "teams_equal_baseline": true,
+      "input_to_ready": {
+        "edge_frame": 2858,
+        "ready_frame": 3376,
+        "observed_frames": 518,
+        "seconds_at_60000_over_1001": 8.641966666666667,
+        "edge_bracket": [
+          2857,
+          2858
+        ],
+        "ready_bracket": [
+          3376,
+          3376
+        ],
+        "bounds_frames": [
+          518,
+          519
+        ],
+        "countdown_at_input": 6,
+        "no_new_completed_file_before_input": true,
+        "ready_criterion": {
+          "entry": "0x0600d114",
+          "match_active": 1,
+          "completed_reads_min": 42,
+          "label": "native match controller active after final load; fade may still be in progress"
+        }
+      },
+      "baseline_comparison": {
+        "run": "baseline_match",
+        "baseline_frames": 562,
+        "baseline_seconds": 9.376033333333334,
+        "saved_frames": 44,
+        "saved_seconds": 0.7340666666666666,
+        "reduction_percent": 7.829181494661921
+      },
+      "logical_reads": 8,
+      "physical_counters": {
+        "commands": 683,
+        "sectors_read": 615,
+        "batches": 17,
+        "fifo_bytes": 1259520,
+        "bytes_copied": 1245020,
+        "display_off_paces": 0,
+        "read_calls": 9
+      },
+      "all_kernel_errors": [
+        0
+      ],
+      "all_cd_errors": [
+        0
+      ],
+      "reads": [
+        {
+          "sequence": 35,
+          "name": "MSG_IN.DAT",
+          "caller": "0x0603c784",
+          "destination": "0x002b0000",
+          "stored_bytes": 10336,
+          "logical_bytes": 29312,
+          "expected_fnv": "5ebae264",
+          "request_start_frames": [
+            2907,
+            2908
+          ],
+          "completed_frames": [
+            2919,
+            2920
+          ],
+          "elapsed_frames_bounds": [
+            11,
+            13
+          ],
+          "physical": {
+            "sectors_read": 6,
+            "batches": 1,
+            "fifo_bytes": 12288,
+            "bytes_copied": 10336
+          },
+          "full_fnv_observed": "5ebae264",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            2917,
+            2918
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            1,
+            3
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 36,
+          "name": "SG_DRV.DAT",
+          "caller": "0x060098a2",
+          "destination": "0x0028c000",
+          "stored_bytes": 23920,
+          "logical_bytes": 23920,
+          "expected_fnv": "596d57f9",
+          "request_start_frames": [
+            2920,
+            2920
+          ],
+          "completed_frames": [
+            2933,
+            2934
+          ],
+          "elapsed_frames_bounds": [
+            13,
+            14
+          ],
+          "physical": {
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23920
+          },
+          "full_fnv_observed": "596d57f9",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            2932,
+            2933
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            0,
+            2
+          ],
+          "post_io_scope": "Common FNV and accounting"
+        },
+        {
+          "sequence": 37,
+          "name": "SE_00.BIN",
+          "caller": "0x06009994",
+          "destination": "0x25a0b000",
+          "stored_bytes": 465000,
+          "logical_bytes": 465000,
+          "expected_fnv": "ab6d0b37",
+          "request_start_frames": [
+            2938,
+            2938
+          ],
+          "completed_frames": [
+            3078,
+            3079
+          ],
+          "elapsed_frames_bounds": [
+            140,
+            141
+          ],
+          "physical": {
+            "sectors_read": 228,
+            "batches": 3,
+            "fifo_bytes": 466944,
+            "bytes_copied": 465000
+          },
+          "full_fnv_observed": null,
+          "full_fnv_observation_note": "Successful completion observed; digest not sampled before next record. Mandatory common FNV success inferred from production reader, not directly observed.",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            3057,
+            3058
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            20,
+            22
+          ],
+          "post_io_scope": "Common FNV and accounting only (raw audio bank)"
+        },
+        {
+          "sequence": 38,
+          "name": "SE_00.SEQ",
+          "caller": "0x060085c4",
+          "destination": "0x25a7c866",
+          "stored_bytes": 2580,
+          "logical_bytes": 2580,
+          "expected_fnv": "5c296d74",
+          "request_start_frames": [
+            3078,
+            3079
+          ],
+          "completed_frames": [
+            3093,
+            3093
+          ],
+          "elapsed_frames_bounds": [
+            14,
+            15
+          ],
+          "physical": {
+            "sectors_read": 2,
+            "batches": 2,
+            "fifo_bytes": 4096,
+            "bytes_copied": 2580
+          },
+          "full_fnv_observed": null,
+          "full_fnv_observation_note": "Successful completion observed; digest not sampled before next record. Mandatory common FNV success inferred from production reader, not directly observed.",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            3093,
+            3093
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            0,
+            0
+          ],
+          "post_io_scope": "Common FNV and accounting"
+        },
+        {
+          "sequence": 39,
+          "name": "BG_TM00.BIN",
+          "caller": "0x06006dba",
+          "destination": "0x0028c000",
+          "stored_bytes": 5628,
+          "logical_bytes": 9364,
+          "expected_fnv": "12604b00",
+          "request_start_frames": [
+            3093,
+            3093
+          ],
+          "completed_frames": [
+            3103,
+            3103
+          ],
+          "elapsed_frames_bounds": [
+            10,
+            10
+          ],
+          "physical": {
+            "sectors_read": 3,
+            "batches": 1,
+            "fifo_bytes": 6144,
+            "bytes_copied": 5628
+          },
+          "full_fnv_observed": null,
+          "full_fnv_observation_note": "Successful completion observed; digest not sampled before next record. Mandatory common FNV success inferred from production reader, not directly observed.",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            3101,
+            3102
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            1,
+            2
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 40,
+          "name": "BG_TM01.BIN",
+          "caller": "0x06006dc8",
+          "destination": "0x0028c000",
+          "stored_bytes": 4476,
+          "logical_bytes": 7316,
+          "expected_fnv": "15aa5bf4",
+          "request_start_frames": [
+            3103,
+            3103
+          ],
+          "completed_frames": [
+            3110,
+            3111
+          ],
+          "elapsed_frames_bounds": [
+            7,
+            8
+          ],
+          "physical": {
+            "sectors_read": 3,
+            "batches": 1,
+            "fifo_bytes": 6144,
+            "bytes_copied": 4476
+          },
+          "full_fnv_observed": null,
+          "full_fnv_observation_note": "Successful completion observed; digest not sampled before next record. Mandatory common FNV success inferred from production reader, not directly observed.",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            3110,
+            3111
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            0,
+            1
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting",
+          "timing_note": "Overlapping asynchronous event brackets are clamped to nonnegative elapsed time."
+        },
+        {
+          "sequence": 41,
+          "name": "CEL_IN.DAT",
+          "caller": "0x060078cc",
+          "destination": "0x0028c000",
+          "stored_bytes": 37392,
+          "logical_bytes": 76796,
+          "expected_fnv": "8bcddca6",
+          "request_start_frames": [
+            3125,
+            3126
+          ],
+          "completed_frames": [
+            3145,
+            3146
+          ],
+          "elapsed_frames_bounds": [
+            19,
+            21
+          ],
+          "physical": {
+            "sectors_read": 19,
+            "batches": 1,
+            "fifo_bytes": 38912,
+            "bytes_copied": 37392
+          },
+          "full_fnv_observed": "8bcddca6",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            3140,
+            3141
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            4,
+            6
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        },
+        {
+          "sequence": 42,
+          "name": "MOTION.DAT",
+          "caller": "0x060078b2",
+          "destination": "0x00200000",
+          "stored_bytes": 466312,
+          "logical_bytes": 547512,
+          "expected_fnv": "b3b80281",
+          "request_start_frames": [
+            3218,
+            3218
+          ],
+          "completed_frames": [
+            3376,
+            3376
+          ],
+          "elapsed_frames_bounds": [
+            158,
+            158
+          ],
+          "physical": {
+            "sectors_read": 228,
+            "batches": 3,
+            "fifo_bytes": 466944,
+            "bytes_copied": 466312
+          },
+          "full_fnv_observed": "b3b80281",
+          "full_fnv_observation_note": "Digest sampled directly",
+          "hit_lba_zero_observed": false,
+          "physical_copy_complete_frames": [
+            3337,
+            3338
+          ],
+          "after_physical_until_complete_frames_bounds": [
+            38,
+            39
+          ],
+          "post_io_scope": "Decoder plus common FNV and accounting"
+        }
+      ],
+      "native_dark_shadow_segments": {
+        "predicate": "RGB offsets256/256/256, color_enable83, color_select0",
+        "scope": "Register shadow only; use video separately for actual visible darkness",
+        "segments": [
+          {
+            "start_frames": [
+              2888,
+              2889
+            ],
+            "end_frames": [
+              3376,
+              3376
+            ],
+            "duration_frames_bounds": [
+              487,
+              488
+            ]
+          }
+        ]
+      },
+      "first_full_light_shadow_after_ready": {
+        "frames": [
+          3390,
+          3391
+        ],
+        "elapsed_from_input_observed": 533
+      },
+      "ordinary_file_totals": {
+        "sectors_read": 501,
+        "batches": 13,
+        "fifo_bytes": 1026048,
+        "bytes_copied": 1015644
+      },
+      "extra_physical_beyond_ordinary_files": {
+        "sectors_read": 114,
+        "batches": 4,
+        "fifo_bytes": 233472,
+        "bytes_copied": 229376
+      },
+      "additional_io": [
+        {
+          "name": "CEL_IN root directory lookup",
+          "frames": [
+            3111,
+            3126
+          ],
+          "directory_lbas": [
+            23,
+            24
+          ],
+          "physical": {
+            "sectors_read": 2,
+            "batches": 2,
+            "fifo_bytes": 4096,
+            "bytes_copied": 0
+          },
+          "scope": "Directory hardware reads before stable metadata; no payload bytes or extra read_at call"
+        },
+        {
+          "name": "ACCT_TBL from PROGRAM.BIN",
+          "request_start_frames": [
+            3147,
+            3148
+          ],
+          "physical_copy_complete_frames": [
+            3209,
+            3210
+          ],
+          "adapter_verified_frames": [
+            3217,
+            3218
+          ],
+          "source_program_offset": "0x0009c000",
+          "source_epr_offset": "0x000a0000",
+          "destination": "0x00200000",
+          "bytes": 229376,
+          "expected_fnv": "38d4533c",
+          "observed_fnv": "38d4533c",
+          "physical": {
+            "sectors_read": 112,
+            "batches": 2,
+            "fifo_bytes": 229376,
+            "bytes_copied": 229376
+          },
+          "read_calls": 1,
+          "scope": "Direct adapter read with its own bytewise hash and original parser; no FsRecord sequence increment"
+        }
+      ],
+      "all_io_accounted": {
+        "sectors_read": true,
+        "batches": true,
+        "fifo_bytes": true,
+        "bytes_copied": true
+      },
+      "resource_identity_comparison": {
+        "fields": [
+          "bytes",
+          "sha256",
+          "logical_bytes",
+          "logical_sha256",
+          "logical_fnv1a32",
+          "encoding"
+        ],
+        "all_observed_names_in_both_manifests": true,
+        "changed_resources": [],
+        "all_same": true
+      }
+    }
+  ],
+  "all_resource_manifest_differences": [
+    {
+      "name": "SE_05.SEQ",
+      "changes": {
+        "sha256": [
+          "6c77375ae13bec5ba5759e88b36b7ba6b8f6ca23eccb875f9beddc0df28f067b",
+          "05377dd70972ba04f1ccf1147b859b83bb300a8a3118d43f3dd8e0ae8105c84d"
+        ],
+        "logical_sha256": [
+          "6c77375ae13bec5ba5759e88b36b7ba6b8f6ca23eccb875f9beddc0df28f067b",
+          "05377dd70972ba04f1ccf1147b859b83bb300a8a3118d43f3dd8e0ae8105c84d"
+        ],
+        "logical_fnv1a32": [
+          "37945d20",
+          "2e607a1d"
+        ]
+      }
+    }
+  ]
+}

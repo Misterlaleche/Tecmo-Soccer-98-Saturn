@@ -1,5 +1,15 @@
 # Recuperar el proyecto y reconstruir los discos
 
+## Checkpoint de trabajo v9.3 recuperado
+
+Las fuentes actuales incluyen las optimizaciones y la corrección de demo de
+v9.3, todavía sin entrega final. El estado y los límites de evidencia están
+en [ESTADO](ESTADO.md) y en la [evidencia recuperada](evidence/console_v9_3_20261130_preopt/README.md).
+Los flags adicionales sobre la receta v9.2 son `--console-audio-reuse` y
+`--console-demo-loop`; el segundo perfil añade `--saroo`. Congelar cada perfil
+antes de compilar otro. Las reconstrucciones con distinto SHA necesitan
+capturas propias. La última entrega cerrada sigue siendo v9.2.
+
 ## 1. Qué conserva este repositorio
 
 El código fuente, los scripts, los contratos de hardware, los mapas de memoria, los manifiestos de parches, las comprobaciones y el historial técnico están versionados. `docs/source_manifest.json` registra el SHA-256 de los archivos de este checkpoint. Los informes de las ejecuciones anteriores conservan sus rutas y hashes originales como evidencia histórica.
@@ -25,7 +35,7 @@ implementación y recursos completos de validación auditiva exhaustiva.
 
 ### Elegir la identidad antes de reconstruir
 
-El checkpoint vigente es **v9.2: V para CD/MODE y W para SAROO**. Ambos perfiles
+La última entrega cerrada es **v9.2: V para CD/MODE y W para SAROO**. Ambos perfiles
 tienen identidad 17/17, auditoría de 16 estados nativos y seis casos de
 controles correctos en software. La [guía v9.2](CONSOLE_V9_2.md) reúne las
 instrucciones de compilación, límites y resultados; su

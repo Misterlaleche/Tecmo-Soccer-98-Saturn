@@ -28,7 +28,7 @@
     {
       "iso_path": "/0.BIN;1",
       "bytes": 37498,
-      "sha256": "800d7794014217d074e96bab6f73f4dee2f61d9802cb6bf8a4ef3cc84d1d8618",
+      "sha256": "6658c9787bae9de26d8c030b59f34034b8182ba7094b574dee93846cff931cbe",
       "extent_lba": 29,
       "matches_source": true
     },
@@ -405,8 +405,8 @@
     },
     {
       "iso_path": "/KERNEL.BIN;1",
-      "bytes": 10828,
-      "sha256": "ea542f6ac486df51e0b70084d491bcd30531924bad250d3843b9e2be60796193",
+      "bytes": 10844,
+      "sha256": "5a6736481c72ef36a5ffe930c2f2a8b21678233096f2eb23373b167833bc259d",
       "extent_lba": 932,
       "matches_source": true
     },
@@ -742,7 +742,7 @@
     {
       "iso_path": "/PROGRAM.BIN;1",
       "bytes": 1015808,
-      "sha256": "ee01f77e1e7dd921f196664ed959140a6787668418341ecaa30bff31bffc5011",
+      "sha256": "136544d7cfb1249d53788a07ddc5f31304bdc198e61ad5b9e98f694fc8b74156",
       "extent_lba": 1883,
       "matches_source": true
     },
@@ -1057,7 +1057,7 @@
     {
       "iso_path": "/SE_05.SEQ;1",
       "bytes": 10072,
-      "sha256": "6c77375ae13bec5ba5759e88b36b7ba6b8f6ca23eccb875f9beddc0df28f067b",
+      "sha256": "05377dd70972ba04f1ccf1147b859b83bb300a8a3118d43f3dd8e0ae8105c84d",
       "extent_lba": 4581,
       "matches_source": true
     },
@@ -1588,8 +1588,8 @@
     },
     {
       "iso_path": "/TRANSFER.BIN;1",
-      "bytes": 604,
-      "sha256": "b611d9576639a29d5a2fd1c1c892210f01f9c8c897b48df85fd8d3350561b933",
+      "bytes": 572,
+      "sha256": "755c6b9993f7f997f3137e5e8e18c4113af60e318873b9b1aea410ca289a1c2f",
       "extent_lba": 6545,
       "matches_source": true
     },
@@ -1722,7 +1722,7 @@
   ],
   "elf": {
     "path": "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/game.elf",
-    "sha256": "e6f207d5f9772312f4ca54277f08223bf208440f3b45f4a44af0e65bff5cbd94",
+    "sha256": "124f6c9adc28dc8ccdd8067a10bebfb5f02978a0ca30a841b4708147d01b9a8d",
     "entry": "0x6004000",
     "checks": {
       "executable_sh2_big_endian": true,
@@ -2947,11 +2947,11 @@
   "images": {
     "game.iso": {
       "bytes": 14450688,
-      "sha256": "f38831d5c1ed3025b48b8568e7f91c202ef1c6be53496416d24f180aed4f7535"
+      "sha256": "7c6332077aceb6741b86c817020798ee5d7b30289860b1624ed9d0d0bfc6f50f"
     },
     "game.bin": {
       "bytes": 16595712,
-      "sha256": "f7122de00b200061e7125c4063dde86909891e9795e8fe8e2ac4ade1aabc2f2b"
+      "sha256": "b3e70393291b5bca14dc1e2fddc0526d1326a1f0ef306a2afcc935682c622ad6"
     },
     "game.cue": {
       "bytes": 88,

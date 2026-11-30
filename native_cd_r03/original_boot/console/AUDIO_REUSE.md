@@ -1,11 +1,13 @@
-# Propuesta acotada de reutilización de SE_06
+# Reutilización acotada de SE_06
 
 ## Resultado y alcance
 
 La recarga de `SE_06.BIN` al entrar en VIEW puede evitar el CD si el banco
 actual de muestras supera una comprobación completa de contenido. Esta es
-una propuesta comprobada con el código C de host y los bytes originales;
-**no está integrada en el lector ni tiene una medida de ganancia runtime**.
+una integración opcional mediante `--console-audio-reuse`, que requiere
+`--console-kit-cache`. Las pruebas de host ejecutan el helper de producción
+con los bytes originales. Las mediciones de ejecución se registran por
+separado contra cada BIN congelada; la auditoría estática no las sustituye.
 
 Se conservan `SG_DRV.DAT`, el reinicio original de sonido, todos sus comandos
 y esperas DMA, y la lectura posterior de `SE_06.SEQ`. No se reserva otra copia
@@ -58,11 +60,13 @@ esa suposición: vuelve a calcular el FNV del prefijo actual en cada intento.
 El driver tiene datos de trabajo mutables y no se reutiliza por una bandera
 de «ya cargado».
 
-## Criterio y operación propuestos
+## Criterio y operación
 
-La propuesta C ejecutada por host está en
-[audio_reuse_proposal.c](tests/audio_reuse_proposal.c). No forma parte del
-enlace de producción. Exige todos estos valores:
+El helper enlazado está en [audio_reuse.c](audio_reuse.c). Recibe el
+registro real de petición después del lookup y del control de capacidad;
+se llama sólo para archivos raw sin otro acierto de caché. La búsqueda
+de kits anterior mantiene su invalidación para toda lectura no-kit.
+El helper exige todos estos valores:
 
 - Nombre exacto `SE_06.BIN`, con terminador y sin sufijos ni cambio de caja.
 - Lectura ordinaria `kind=1`, caller `06009994`, destino `25a0b000` y tamaño
@@ -83,7 +87,7 @@ comparten `001c002e`.
 | SE_06.BIN | `008e00b2` |
 | SE_07.BIN | `008e0112` |
 
-Si cualquier condición falla, la propuesta no escribe RAM y el lector debe
+Si cualquier condición falla, el helper no escribe RAM y el lector debe
 seguir su ruta CD habitual. Si todas coinciden, repone únicamente el
 halfword `ff37` en `25a7123a`. Después, el FNV completo común del lector debe
 seguir comprobando `78ab7ea1`, y la lectura normal de SEQ vuelve a escribir
@@ -119,3 +123,16 @@ de otros bancos, corrupción fuera de la huella y reconstrucción exacta del
 halfword final. Los tests estáticos rechazan cambiar el reinicio, el recurso,
 la palabra final o una envolvente que invadiera el banco. Esto no sustituye
 una captura nueva con el helper integrado ni una prueba de audio audible.
+
+## Integración y espacio
+
+El acierto marca `record.lba=0` y devuelve `78ab7ea1` al lector. El lector
+conserva la comprobación FNV completa, la contabilización lógica, el
+tratamiento de errores y la salida RTC; no llama al lector físico del banco.
+El lookup ISO sigue realizándose, y SG_DRV/SEQ conservan sus lecturas.
+
+El código vive en el runtime instalado antes del arranque original. Para
+no superar el pequeño margen del kernel, este perfil materializa `fnv`
+y la sitúa en ese mismo runtime. Las dos llamadas de boot siguen a la
+copia completa del runtime desde el carrier de PROGRAM; la tercera
+pertenece al lector posterior. No se añade BSS de audio ni buffer de muestras.

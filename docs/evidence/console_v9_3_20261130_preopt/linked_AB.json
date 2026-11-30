@@ -1,0 +1,224 @@
+{
+  "schema": "twc98-linked-demo-exit-review-v1",
+  "snapshot": "/tmp/tecmo-v93-runs/build_ab_reuse",
+  "passed": true,
+  "checks": [
+    {
+      "name": "frozen_bin_identity",
+      "passed": true,
+      "sha256": "b3e70393291b5bca14dc1e2fddc0526d1326a1f0ef306a2afcc935682c622ad6"
+    },
+    {
+      "name": "original_epr_identity",
+      "passed": true,
+      "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+    },
+    {
+      "name": "program_matches_frozen_manifest",
+      "passed": true
+    },
+    {
+      "name": "enabled_flags_and_target",
+      "passed": true
+    },
+    {
+      "name": "manifest_symbols_match_actual_elf",
+      "passed": true
+    },
+    {
+      "name": "all_mode1_sector_payloads_match_iso",
+      "passed": true
+    },
+    {
+      "name": "iso_primary_descriptor",
+      "passed": true
+    },
+    {
+      "name": "disc_program_matches_reviewed_program",
+      "passed": true
+    },
+    {
+      "name": "disc_derived_sequence_identity",
+      "passed": true,
+      "sha256": "05377dd70972ba04f1ccf1147b859b83bb300a8a3118d43f3dd8e0ae8105c84d",
+      "bytes": 10072,
+      "lba": 4581
+    },
+    {
+      "name": "disc_loop_markers",
+      "passed": true
+    },
+    {
+      "name": "sound_driver_identity",
+      "passed": true
+    },
+    {
+      "name": "tempo_init_and_repeat_targets",
+      "passed": true,
+      "song": 56,
+      "header_offset": 16,
+      "first": [
+        0,
+        500000
+      ],
+      "repeated": [
+        6840,
+        410958
+      ]
+    },
+    {
+      "name": "natural_exit_source_preimage",
+      "passed": true
+    },
+    {
+      "name": "natural_exit_actual_bsr",
+      "passed": true,
+      "runtime_address": 100690750,
+      "target": 100691044,
+      "bytes_hex": "b0910009"
+    },
+    {
+      "name": "natural_exit_neighbors_and_return_zero_preserved",
+      "passed": true
+    },
+    {
+      "name": "original_sound_stop_preserved",
+      "passed": true,
+      "raw_start": 18952,
+      "raw_end": 18976,
+      "sha256": "41d8c6b6aa340344cd6c2eea4491ed53165875c5b8d2902da7aabc32537575e8"
+    },
+    {
+      "name": "original_cleanup_preserved",
+      "passed": true,
+      "raw_start": 28146,
+      "raw_end": 28212,
+      "sha256": "09f1e22662a88727f621d50a6d6c1ea12ef1d9250ff030897a8905b84122db1a"
+    },
+    {
+      "name": "live_code_after_statistics_preserved",
+      "passed": true,
+      "raw_start": 27930,
+      "raw_end": 28028,
+      "sha256": "714cc19400aee0f229ead29c5f41718114621c7a152178b98ae404d2bf7852a7"
+    },
+    {
+      "name": "statistics_elf_export_program_identical",
+      "passed": true
+    },
+    {
+      "name": "veneer_actual_bytes_and_placement",
+      "passed": true,
+      "bytes_hex": "4f22d003400b00094f26d002402b000906004a0806006df2",
+      "sha256": "40b1ae681cd2b214c5f5b76ca70e5474697385416bc843a2eb9f3cbf4a71f364"
+    },
+    {
+      "name": "statistics_bounds",
+      "passed": true,
+      "used_end": 100691196,
+      "unused_bytes": 30
+    },
+    {
+      "name": "remaining_statistics_helpers",
+      "passed": true
+    },
+    {
+      "name": "runtime_elf_export_carrier_identical",
+      "passed": true
+    },
+    {
+      "name": "runtime_bounds",
+      "passed": true,
+      "initialized_end": 3108360,
+      "bss_end": 3108392,
+      "unused_bytes": 472
+    },
+    {
+      "name": "relocated_reset_actual_object_identity",
+      "passed": true,
+      "address": 3108260,
+      "bytes": 52,
+      "sha256": "2fdf344d24506fa41f98ce046d2a362ea94b9fa4ad6b593d95829a196e3bc66a",
+      "relocations": [
+        {
+          "offset": 32,
+          "symbol": "_twc_backup_reset_stats",
+          "value": 100676212
+        },
+        {
+          "offset": 36,
+          "symbol": "_twc_native_backup_state",
+          "value": 100677676
+        },
+        {
+          "offset": 40,
+          "symbol": "_twc_stv_window",
+          "value": 100678912
+        },
+        {
+          "offset": 48,
+          "symbol": "_backup_result",
+          "value": 3108312
+        }
+      ]
+    },
+    {
+      "name": "reset_source_abi_preserved",
+      "passed": true
+    },
+    {
+      "name": "boot_transfer_matches_actual_elf",
+      "passed": true
+    },
+    {
+      "name": "boot_installs_relocated_reset_service",
+      "passed": true,
+      "load_instruction": 3142000,
+      "store_instruction": 3142002,
+      "destination": 100679028,
+      "installed_pointer": 3108260
+    },
+    {
+      "name": "boot_copy_and_bss_bounds_cover_relocated_reset",
+      "passed": true,
+      "literals": {
+        "002ff190": "002f6648",
+        "002ff194": "260fa000",
+        "002ff198": "002f6e08",
+        "002ff19c": "002f6e08",
+        "002ff1a0": "002f6e28"
+      }
+    },
+    {
+      "name": "native_sequence_extent_099dc",
+      "passed": true,
+      "native_bytes": 10072
+    },
+    {
+      "name": "native_sequence_extent_65197",
+      "passed": true,
+      "native_bytes": 10072
+    }
+  ],
+  "identities": {
+    "game.bin": "b3e70393291b5bca14dc1e2fddc0526d1326a1f0ef306a2afcc935682c622ad6",
+    "game.iso": "7c6332077aceb6741b86c817020798ee5d7b30289860b1624ed9d0d0bfc6f50f",
+    "build/kernel.elf": "673f3a84ae4d1f20efde6f35d812e2a54e66e573244e1c438c8c9460b8f36aa7",
+    "build/kernel.o": "e2543bc8bd7e756ee098145824ba3f28c0ab024c1783d4cd3e0d942bc62dedaf",
+    "build/kernel.map": "5c4bf78788ec260d862a3471979934dc534befa0ce70367db54a205669f1c3c4",
+    "build/console_statistics.bin": "a160ed779700ae65b2cc09513740e4836fe209585e2eb273038b50873631f2b6",
+    "build/console_runtime.bin": "c2c6efacbd7c97c031a5766f64f46ac6481dc0c1eeb440ece5a60c0ee5009ee5",
+    "cd/PROGRAM.BIN": "136544d7cfb1249d53788a07ddc5f31304bdc198e61ad5b9e98f694fc8b74156",
+    "cd/TRANSFER.BIN": "755c6b9993f7f997f3137e5e8e18c4113af60e318873b9b1aea410ca289a1c2f",
+    "payload_manifest.json": "927b006e310b4bc2bebebefdb467160252fe147030ed389135400df095769a0f"
+  },
+  "scope": "Static frozen image only. Original EPR used solely as guarded reference.",
+  "target_profile": "SAROO",
+  "limitations": [
+    "No emulator or build run by this review.",
+    "No new broad test suite result is asserted.",
+    "No listening, natural-exit runtime execution or physical-hardware claim.",
+    "Source snapshot does not include test files; parent reports their separate run."
+  ],
+  "abi": "Veneer saves PR around the original stop, restores SP/PR before tail-jumping original cleanup. R8..R14 are untouched. Original return-zero/epilogue remain."
+}

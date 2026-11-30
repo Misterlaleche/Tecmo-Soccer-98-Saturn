@@ -382,7 +382,7 @@ def verify_edge_profile(symbols, kernel, start_enabled, actions_enabled):
 def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_trace=False,
             start_edge_latch=False, input_before_intback=False, action_edge_latch=False,
             console_resident=None, console_aux=None, console_runtime=None,
-            console_fs_exports=None, console_extra_exports=None):
+            console_fs_exports=None, console_extra_exports=None, console_demo_loop=False):
     if action_edge_latch and not start_edge_latch:
         raise ValueError("Action edge retention requires the START edge profile")
     if len(epr) != 1048576 or sha(epr) != EPR_SHA256:
@@ -613,7 +613,8 @@ def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_tra
     if console_resident is not None:
         from console.prepare_console import patch_console
         result, console_patches = patch_console(result, epr, symbols, console_resident, console_aux,
-                                                console_runtime, console_fs_exports, console_extra_exports)
+                                                console_runtime, console_fs_exports, console_extra_exports,
+                                                demo_loop=console_demo_loop)
         superseded = [p for p in patches if 0x8a9e <= p["raw_offset"] < 0x8ba0]
         if ([p["raw_offset"] for p in superseded] != [0x8b50,0x8b54,0x8b60,0x8b6c] or
                 any(p["kind"] != "instruction_referenced_pointer_literal" for p in superseded)):
@@ -652,6 +653,8 @@ def main():
     ap.add_argument("--input-before-intback", action="store_true")
     ap.add_argument("--console-mode", action="store_true")
     ap.add_argument("--console-kit-cache", action="store_true")
+    ap.add_argument("--console-audio-reuse", action="store_true")
+    ap.add_argument("--console-demo-loop", action="store_true")
     ap.add_argument("--saroo", action="store_true")
     args = ap.parse_args()
     if args.timing_full and args.timing_begin:
@@ -660,6 +663,10 @@ def main():
         ap.error("--action-edge-latch requires --start-edge-latch")
     if args.console_kit_cache and not args.console_mode:
         ap.error("--console-kit-cache requires --console-mode")
+    if args.console_audio_reuse and not args.console_kit_cache:
+        ap.error("--console-audio-reuse requires --console-kit-cache")
+    if args.console_demo_loop and not args.console_mode:
+        ap.error("--console-demo-loop requires --console-mode")
     if args.saroo and not args.console_mode:
         ap.error("--saroo requires --console-mode")
     epr = args.epr.read_bytes()
@@ -708,6 +715,15 @@ def main():
         raise ValueError("Console mode requires the complete native production profile")
     if ("_twc_kit_cache_active" in symbols) != args.console_kit_cache:
         raise ValueError("Selector cache flag does not match the linked persistent state")
+    if ("_twc_audio_reuse" in symbols) != args.console_audio_reuse:
+        raise ValueError("Audio reuse flag does not match the linked helper")
+    if ("_twc_demo_stop_then_cleanup" in symbols) != args.console_demo_loop:
+        raise ValueError("Demo loop flag does not match its natural-exit stop veneer")
+    if args.console_audio_reuse:
+        for name in ("_twc_audio_reuse", "_fnv"):
+            entry = symbols[name]
+            if not (0x002f6648 <= entry["address"] < entry["address"] + entry["bytes"] <= 0x002f7000):
+                raise ValueError("Audio helper/hash exceeds the installed runtime: " + name)
     if args.console_kit_cache:
         cache_state = symbols["_twc_kit_cache_active"]
         if (cache_state["bytes"] != 4 or not symbols["_kernel_bss_start"]["address"]
@@ -727,7 +743,7 @@ def main():
     program, patches = prepare(epr, symbols, args.game_adapters, args.native_input,
                                args.rtc_guard_trace, args.start_edge_latch, args.input_before_intback,
                                args.action_edge_latch, console_resident, console_aux, console_runtime,
-                               console_fs_exports, console_extra_exports)
+                               console_fs_exports, console_extra_exports, args.console_demo_loop)
     kernel = (HERE / "build/kernel.bin").read_bytes()
     edge_profile = verify_edge_profile(symbols, kernel, args.start_edge_latch, args.action_edge_latch)
     transfer = (HERE / "build/transition.bin").read_bytes()
@@ -760,6 +776,7 @@ def main():
     statistics_cave = None
     auxiliary_caves = None
     selector_cache = None
+    audio_reuse = None
     bootstrap_clock = None
     if args.console_mode:
         from console.audit_runtime_memory import audit_runtime_memory
@@ -779,6 +796,16 @@ def main():
                 "hit_completed_reads": "One logical completed request after verifying the copied bytes with FNV",
                 "hit_physical_cd_counters": "Unchanged: no root lookup, sector read or hardware command",
                 "policy": "Three FIFO entries; exact selector wait lifetime and exact kit destinations only"}
+        if args.console_audio_reuse:
+            from console.audit_audio_reuse import audit_audio_reuse
+            assets_dir = ROOT / "native_cd_r03/assets/filesystem"
+            audio_assets = {p.name:p.read_bytes() for p in assets_dir.glob("SE_*")}
+            audio_assets["SG_DRV.DAT"] = (assets_dir / "SG_DRV.DAT").read_bytes()
+            audio_reuse = audit_audio_reuse(epr, audio_assets)
+            audio_reuse.update(integrated=True, hit_lba=0,
+                linked_helper=symbols["_twc_audio_reuse"],
+                physical_io="No bank-sector read on a hit; ordinary ISO lookup and original driver/SEQ reads remain",
+                scope="Static build proof; actual hit/fallback and timing require emulator or hardware evidence")
         bootstrap_clock = json.loads((HERE / "console/contracts/bootstrap_clock.json").read_text())
         stack = bootstrap_clock["bios_entry_stack"]
         if (bootstrap_clock["source_epr_sha256"] != sha(epr)
@@ -800,6 +827,7 @@ def main():
         # This is a generated payload, so historical builds must not inherit it.
         (cd / "CONSOLE.BIN").unlink()
     files = []
+    demo_seq_report = None
     catalog_root = ROOT / "native_cd_r03/assets/filesystem"
     catalog = json.loads((catalog_root / "catalog_manifest.json").read_text())
     decoded_root = ROOT / "native_cd_r03/assets"
@@ -819,6 +847,12 @@ def main():
             if len(data) != decoded[name]["bytes"] or sha(data) != decoded[name]["sha256"]:
                 raise ValueError(f"Decoded replacement mismatch: {name}")
             treatment = "verified_protection_decoded_original_resource"
+        if args.console_demo_loop and name == "SE_05.SEQ":
+            from console.seq_loop import transform_demo_seq
+            data, demo_seq_report = transform_demo_seq(data)
+            if sha((catalog_root / "SG_DRV.DAT").read_bytes()) != demo_seq_report["required_driver_sha256"]:
+                raise ValueError("Demo sequence looping requires the verified original sound driver")
+            treatment = "derived_native_demo_sequence_loop"
         (cd / name).write_bytes(data)
         files.append({"name": name, "bytes": len(data), "sha256": sha(data), "treatment": treatment,
                       "original_catalog_sha256": item["sha256"]})
@@ -861,6 +895,8 @@ def main():
         "input_before_intback_enabled": args.input_before_intback,
         "console_mode_enabled": args.console_mode,
         "console_kit_cache_enabled": args.console_kit_cache,
+        "console_audio_reuse_enabled": args.console_audio_reuse,
+        "console_demo_loop_enabled": args.console_demo_loop,
         "saroo_enabled": args.saroo, "target": target_profile["name"],
         "target_profile": target_profile,
         "console": ({"abi": 1, "state_address": 0x06009480, "state_bytes": 64,
@@ -879,6 +915,8 @@ def main():
                      "statistics_cave_audit": statistics_cave,
                      "auxiliary_cave_audit": auxiliary_caves,
                      "selector_cache": selector_cache,
+                     "audio_reuse": audio_reuse,
+                     "demo_sequence_loop": demo_seq_report,
                      "fs_exports": [{"section":"."+name,"bytes":len(blob),"sha256":sha(blob),
                                      "address":symbols["_"+name+"_start"]["address"]}
                                     for name,blob in console_fs_exports.items()],

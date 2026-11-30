@@ -1,4 +1,4 @@
-"""Exact-source audit for an unintegrated, content-checked SE06 reuse proposal."""
+"""Exact-source preimage audit for content-checked SE06 reuse. Linking/execution are verified separately."""
 from pathlib import Path
 import argparse
 import hashlib

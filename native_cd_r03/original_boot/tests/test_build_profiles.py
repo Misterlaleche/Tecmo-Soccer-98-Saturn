@@ -35,6 +35,16 @@ class BuildProfiles(unittest.TestCase):
     def test_console_requires_complete_production_profile(self):
         self.rejected(["--console-mode"], "--console-mode requires")
 
+    def test_demo_loop_requires_console(self):
+        self.rejected(["--console-demo-loop"], "--console-demo-loop requires --console-mode")
+
+    def test_demo_loop_is_an_explicit_console_resource_adaptation(self):
+        profile = NATIVE + ["--game-adapters", "--transient-boot", "--timing-full",
+                           "--start-edge-latch", "--action-edge-latch", "--rtc-io-rebase",
+                           "--input-before-intback", "--console-mode"]
+        self.assertFalse(self.parse(profile).console_demo_loop)
+        self.assertTrue(self.parse(profile + ["--console-demo-loop"]).console_demo_loop)
+
     def test_console_is_explicit_on_full_native_profile(self):
         args = self.parse(NATIVE + ["--game-adapters", "--transient-boot",
                                    "--timing-full", "--start-edge-latch",

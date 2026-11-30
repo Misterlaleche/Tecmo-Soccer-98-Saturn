@@ -1,0 +1,6063 @@
+{
+  "schema": 2,
+  "generation": "post_reset",
+  "created_utc": "2026-11-30T17:14:23.993052+00:00",
+  "analyzer_path": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/analysis_capture/post_reset/analyze_demo_capture.py",
+  "analyzer_sha256": "9edf7d5f80d246c2a1326a932077c39934b3bd89cef85507fc6ac31199a0b089",
+  "expected_bin_sha256": "735c79bae290c796643b24eb3bd6a829497ed00b4fbb767babfe8c35c90a2f37",
+  "run": "/tmp/tecmo-v93-runs/aa_demo",
+  "baseline_build": "/tmp/tecmo-v93-runs/build_aa_reuse",
+  "protected_sha256_before_analysis": {
+    "/tmp/tecmo-v93-runs/aa_demo/run.json": "8a512bae2c5cc30fbc977f6cf248eee5a75141b505608bc9b3e4130ee90efc8b",
+    "/tmp/tecmo-v93-runs/aa_demo/capture.wav": "deb433e4826076a52b20aaccb23ac9dc90a9a9f535da18fe0ba460911b2895bd",
+    "/tmp/tecmo-v93-runs/aa_title/run.json": "60d0e0ce91d845a468c9f86a89958b010ab2dd98177cc1f79e726ce4a5e9f5b0",
+    "/tmp/tecmo-v93-runs/aa_title/emulator_state/mcs/game.fd7bd2ce2846f58ca0665e74a1fb7e52.mca": "bdc94c589d72feffe64ca68d680c3424d2d719184c36fdc2db35e0d6da931ec0",
+    "/tmp/tecmo-v93-runs/aa_demo/emulator_state/mcs/game.fd7bd2ce2846f58ca0665e74a1fb7e52.mca": "b21d9e71ebf4b8a34bef9434ae3a67ea07b64a91822e861562d3d0966da89ba2",
+    "/tmp/tecmo-v93-runs/aa_demo_live.jsonl": "fa65231755d9bf83064aca5ba714ccb08a6da069c0523c0506b9daa682ead1b0",
+    "/tmp/tecmo-v93-runs/aa_demo_live_meta.json": "c60e4452f3fd25bfeb3fcbec113f2130df1e5cf667ef3a45c8d6bc20a47df7cb",
+    "/tmp/tecmo-v93-runs/build_aa_reuse/payload_manifest.json": "68a47eb0a8ad3882860003693b770a7bbab9be2d6f41996ea194f7ed89711213",
+    "/tmp/tecmo-v93-runs/build_aa_reuse/build/kernel.bin": "c709161c68e3ff605fb25f7c0edd37cd6e29543a1db64c4ddd719b61f9b166f8",
+    "/tmp/tecmo-v93-runs/build_aa_reuse/game.bin": "735c79bae290c796643b24eb3bd6a829497ed00b4fbb767babfe8c35c90a2f37",
+    "/tmp/tecmo-v93-runs/build_aa_reuse/game.iso": "a62be519ae0ab0a7ba3c2eb9710dcb9b3dcc3751b914b8500c163c861c94a945",
+    "/tmp/tecmo-v93-runs/build_aa_reuse/game.cue": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+    "/workspace/scratch/2f91e6fc1137/project_sources/02-mpr-17933-2-.bin": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f"
+  },
+  "original_helper_status": {
+    "emulator_exit_code": 0,
+    "helper_exit": 1,
+    "resume_verified": false,
+    "audio_recording_validated": false,
+    "observer_success": false,
+    "failing_resume_checks": [
+      "source_frame_count_exceeds_short_fresh_boot"
+    ],
+    "unchanged_by_this_analysis": true
+  },
+  "independent_checks": {
+    "bin_matches_requested_sha256": true,
+    "cue_bios_and_images_match_receipt": true,
+    "source_receipt_hash_matches": true,
+    "source_state_hash_matches_both_receipts": true,
+    "source_copy_before_run_matches_source": true,
+    "result_state_hash_matches_receipt": true,
+    "both_states_exact_initialized_kernel": true,
+    "report_identity_matches_manifest": true,
+    "observer_trace_hash_matches_metadata": true,
+    "observer_attached_without_read_error": true,
+    "first_observed_counts_continue_source": true,
+    "first_observed_file_cd_sound_gate_match_source": true,
+    "first_observed_scene_matches_source": true,
+    "trace_native_frames_monotonic": true,
+    "trace_completed_sequence_monotonic": true,
+    "last_observed_frame_read_file_sound_match_result_state": true,
+    "no_observed_error": true,
+    "no_injected_or_observed_controller_press": true,
+    "emulator_exit_zero": true,
+    "pcm_hash_matches_receipt": true,
+    "wav_hash_matches_receipt": true,
+    "pcm_native_frame_delta_agree_within_one_nominal_frame": true,
+    "observer_build_manifest_matches_exact_build": true,
+    "observer_kernel_matches_exact_build": true,
+    "source_and_result_disc_identities_match": true,
+    "capture_sound_enabled": true,
+    "receipt_images_unchanged_during_capture": true
+  },
+  "all_independent_checks_pass": true,
+  "source": {
+    "path": "/tmp/tecmo-v93-runs/aa_title/emulator_state/mcs/game.fd7bd2ce2846f58ca0665e74a1fb7e52.mca",
+    "sha256": "bdc94c589d72feffe64ca68d680c3424d2d719184c36fdc2db35e0d6da931ec0",
+    "kernel_matches": true,
+    "report_header": [
+      1415007028,
+      5,
+      208
+    ],
+    "frames": 856,
+    "samples": 856,
+    "clock": 858,
+    "frame_error": 0,
+    "main": 453,
+    "error": 0,
+    "phase": 5,
+    "sequence": 7,
+    "completed": 7,
+    "file": {
+      "caller": 100684280,
+      "destination": 2097152,
+      "bytes": 315936,
+      "lba": 6436,
+      "result": 0,
+      "fnv": 1884904413,
+      "kind": 2,
+      "name": "TITLE_W.BIN"
+    },
+    "cd": {
+      "code": 0,
+      "last_lba": 6532,
+      "hirq": 3905,
+      "response": 0,
+      "commands": 536,
+      "sectors_read": 416,
+      "batches": 29,
+      "fifo_bytes": 851968,
+      "bytes_copied": 807712,
+      "display_off_paces": 0,
+      "read_calls": 8,
+      "last_command": 1536,
+      "requested_bytes": 221448,
+      "capacity": 1009224
+    },
+    "adapter": [
+      1415004468,
+      0,
+      2,
+      1,
+      1,
+      0,
+      6,
+      6,
+      1,
+      786432,
+      32768,
+      2561050671,
+      1
+    ],
+    "scene": 1,
+    "match_active": 0,
+    "console_screen": 0,
+    "selected": 0,
+    "demo_audio_gate": {
+      "mode_7650e": 0,
+      "enabled_7652c": 1,
+      "config_3e98": 526589
+    },
+    "montage": {
+      "variant": 0,
+      "bank": 0,
+      "busy": 0,
+      "script_start": 0,
+      "script_cursor": 0,
+      "task7_wait": 0
+    },
+    "scsp_fields": {
+      "SlotRegs": {
+        "bytes": 1024,
+        "sha256": "c9066e94f80771c876fc259cbfb76f0d8c71ee07e83c9b4f43aa9c62ed26e765"
+      },
+      "Slots->CurrentAddr": {
+        "bytes": 64,
+        "sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b"
+      },
+      "Slots->EnvLevel": {
+        "bytes": 128,
+        "sha256": "4e618403338d51c98507e257e2eed1720ed8e9be84fe759707da3dd0a2257001"
+      },
+      "MasterVolume": {
+        "bytes": 2,
+        "sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+      },
+      "MVOL": {
+        "bytes": 1,
+        "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8"
+      },
+      "RAM": {
+        "bytes": 524288,
+        "sha256": "b00eb70e631a1f70d6246fe459ff86df74f9b64802cb769a7608c0efb4546030"
+      }
+    },
+    "m68k_pc": 4322
+  },
+  "final": {
+    "path": "/tmp/tecmo-v93-runs/aa_demo/emulator_state/mcs/game.fd7bd2ce2846f58ca0665e74a1fb7e52.mca",
+    "sha256": "b21d9e71ebf4b8a34bef9434ae3a67ea07b64a91822e861562d3d0966da89ba2",
+    "kernel_matches": true,
+    "report_header": [
+      1415007028,
+      5,
+      208
+    ],
+    "frames": 13118,
+    "samples": 13118,
+    "clock": 13155,
+    "frame_error": 0,
+    "main": 8543,
+    "error": 0,
+    "phase": 4,
+    "sequence": 156,
+    "completed": 155,
+    "file": {
+      "caller": 100684280,
+      "destination": 2097152,
+      "bytes": 221448,
+      "lba": 6436,
+      "result": 4294967295,
+      "fnv": 0,
+      "kind": 2,
+      "name": "TITLE_W.BIN"
+    },
+    "cd": {
+      "code": 0,
+      "last_lba": 6436,
+      "hirq": 4033,
+      "response": 768,
+      "commands": 5374,
+      "sectors_read": 4017,
+      "batches": 317,
+      "fifo_bytes": 8226816,
+      "bytes_copied": 7785220,
+      "display_off_paces": 0,
+      "read_calls": 158,
+      "last_command": 20736,
+      "requested_bytes": 221448,
+      "capacity": 1009224
+    },
+    "adapter": [
+      1415004468,
+      0,
+      4,
+      2,
+      2,
+      0,
+      6,
+      6,
+      2,
+      655360,
+      229376,
+      953439036,
+      2
+    ],
+    "scene": 1,
+    "match_active": 0,
+    "console_screen": 0,
+    "selected": 0,
+    "demo_audio_gate": {
+      "mode_7650e": 1,
+      "enabled_7652c": 1,
+      "config_3e98": 526589
+    },
+    "montage": {
+      "variant": 1,
+      "bank": 5,
+      "busy": 0,
+      "script_start": 101137473,
+      "script_cursor": 101138339,
+      "task7_wait": 0
+    },
+    "scsp_fields": {
+      "SlotRegs": {
+        "bytes": 1024,
+        "sha256": "ae45b40826acb7a3ee6443fba2771e905e15dd9b8de3fce67a83c428dd2c03e2"
+      },
+      "Slots->CurrentAddr": {
+        "bytes": 64,
+        "sha256": "50b6abca3f2a9ed5f017c31afbae4f388956847814db06dc13a164f9b0f8283a"
+      },
+      "Slots->EnvLevel": {
+        "bytes": 128,
+        "sha256": "4e618403338d51c98507e257e2eed1720ed8e9be84fe759707da3dd0a2257001"
+      },
+      "MasterVolume": {
+        "bytes": 2,
+        "sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+      },
+      "MVOL": {
+        "bytes": 1,
+        "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8"
+      },
+      "RAM": {
+        "bytes": 524288,
+        "sha256": "9a7e1d92a95123da9e53cc7b7c5b4baa3cd20cfb213b93602981daf499b4cda2"
+      }
+    },
+    "m68k_pc": 4888
+  },
+  "first_observed": {
+    "frames": 874,
+    "clock": 876,
+    "main": 472,
+    "completed": 7,
+    "sequence": 7,
+    "file": {
+      "caller": 100684280,
+      "destination": 2097152,
+      "bytes": 315936,
+      "lba": 6436,
+      "result": 0,
+      "fnv": 1884904413,
+      "kind": 2,
+      "name": "TITLE_W.BIN"
+    },
+    "cd": {
+      "code": 0,
+      "last_lba": 6532,
+      "hirq": 3905,
+      "response": 0,
+      "commands": 536,
+      "sectors_read": 416,
+      "batches": 29,
+      "fifo_bytes": 851968,
+      "bytes_copied": 807712,
+      "display_off_paces": 0,
+      "read_calls": 8,
+      "last_command": 1536,
+      "requested_bytes": 221448,
+      "capacity": 1009224
+    },
+    "adapter": [
+      1415004468,
+      0,
+      2,
+      1,
+      1,
+      0,
+      6,
+      6,
+      1,
+      786432,
+      32768,
+      2561050671,
+      1
+    ],
+    "demo_audio_gate": {
+      "mode_7650e": 0,
+      "enabled_7652c": 1,
+      "config_3e98": 526589
+    },
+    "display": {
+      "font_mode": 1,
+      "scene": 1,
+      "match_active": 0,
+      "console_screen": 0,
+      "startup_sync": 0,
+      "publish_block": 0,
+      "tvmd_shadow": 33219,
+      "color_enable": 83,
+      "color_select": 0,
+      "rgb_offset": [
+        511,
+        511,
+        511
+      ]
+    },
+    "host_elapsed": 0.468278
+  },
+  "trace": {
+    "rows": 15696,
+    "first_frame": 874,
+    "last_frame": 13118,
+    "distinct_frames": 12197,
+    "unobserved_native_frame_numbers_between_first_last": 48,
+    "adjacent_frame_deltas": {
+      "1": 12157,
+      "0": 3499,
+      "2": 30,
+      "3": 9
+    },
+    "sequences_first_last": [
+      7,
+      156
+    ],
+    "sequences_observed": 150,
+    "sequences_missing": [],
+    "new_transactions": 149,
+    "new_transactions_explicit_phase5": 127,
+    "new_transactions_bounded_by_completion_counter": 148,
+    "scene_changes": [
+      {
+        "bracket": {
+          "previous_observed_frame": 874,
+          "first_observed_frame": 874,
+          "nominal_seconds_from_source": [
+            0.3003,
+            0.3003
+          ]
+        },
+        "scene": 1,
+        "match_active": 0,
+        "console_screen": 0,
+        "sequence": 7,
+        "file": "TITLE_W.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 1062,
+          "first_observed_frame": 1063,
+          "nominal_seconds_from_source": [
+            3.4367666666666667,
+            3.45345
+          ]
+        },
+        "scene": 3,
+        "match_active": 0,
+        "console_screen": 0,
+        "sequence": 8,
+        "file": "SG_DRV.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12713,
+          "first_observed_frame": 12714,
+          "nominal_seconds_from_source": [
+            197.81428333333332,
+            197.83096666666665
+          ]
+        },
+        "scene": 0,
+        "match_active": 0,
+        "console_screen": 0,
+        "sequence": 155,
+        "file": "TECMO.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 13067,
+          "first_observed_frame": 13068,
+          "nominal_seconds_from_source": [
+            203.72018333333332,
+            203.73686666666666
+          ]
+        },
+        "scene": 1,
+        "match_active": 0,
+        "console_screen": 0,
+        "sequence": 155,
+        "file": "TECMO.DAT"
+      }
+    ],
+    "gate_changes": [
+      {
+        "bracket": {
+          "previous_observed_frame": 874,
+          "first_observed_frame": 874,
+          "nominal_seconds_from_source": [
+            0.3003,
+            0.3003
+          ]
+        },
+        "gate": {
+          "mode_7650e": 0,
+          "enabled_7652c": 1,
+          "config_3e98": 526589
+        }
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 1062,
+          "first_observed_frame": 1063,
+          "nominal_seconds_from_source": [
+            3.4367666666666667,
+            3.45345
+          ]
+        },
+        "gate": {
+          "mode_7650e": 1,
+          "enabled_7652c": 1,
+          "config_3e98": 526589
+        }
+      }
+    ],
+    "sound_adapter_changes": [
+      {
+        "bracket": {
+          "previous_observed_frame": 874,
+          "first_observed_frame": 874,
+          "nominal_seconds_from_source": [
+            0.3003,
+            0.3003
+          ]
+        },
+        "adapter_words": [
+          1415004468,
+          0,
+          2,
+          1,
+          1,
+          0,
+          6,
+          6
+        ],
+        "sequence": 7,
+        "file": "TITLE_W.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 1075,
+          "first_observed_frame": 1076,
+          "nominal_seconds_from_source": [
+            3.65365,
+            3.6703333333333332
+          ]
+        },
+        "adapter_words": [
+          1415004468,
+          0,
+          3,
+          1,
+          1,
+          16,
+          7,
+          6
+        ],
+        "sequence": 8,
+        "file": "SG_DRV.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 1076,
+          "first_observed_frame": 1077,
+          "nominal_seconds_from_source": [
+            3.6703333333333332,
+            3.6870166666666666
+          ]
+        },
+        "adapter_words": [
+          1415004468,
+          0,
+          3,
+          2,
+          1,
+          16,
+          7,
+          7
+        ],
+        "sequence": 8,
+        "file": "SG_DRV.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 1077,
+          "first_observed_frame": 1078,
+          "nominal_seconds_from_source": [
+            3.6870166666666666,
+            3.7037
+          ]
+        },
+        "adapter_words": [
+          1415004468,
+          0,
+          4,
+          2,
+          1,
+          0,
+          6,
+          7
+        ],
+        "sequence": 8,
+        "file": "SG_DRV.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 1078,
+          "first_observed_frame": 1079,
+          "nominal_seconds_from_source": [
+            3.7037,
+            3.7203833333333334
+          ]
+        },
+        "adapter_words": [
+          1415004468,
+          0,
+          4,
+          2,
+          2,
+          0,
+          6,
+          6
+        ],
+        "sequence": 8,
+        "file": "SG_DRV.DAT"
+      }
+    ]
+  },
+  "pcm": {
+    "path": "/tmp/tecmo-v93-runs/aa_demo/capture.wav",
+    "sha256": "deb433e4826076a52b20aaccb23ac9dc90a9a9f535da18fe0ba460911b2895bd",
+    "pcm_sha256": "0db2b1caa7b326eddb8ec1988be31a432e3458f8914db500e2835859fcf433bd",
+    "sample_frames": 9021583,
+    "duration_seconds": 204.57104308390024,
+    "channels": 2,
+    "rate": 44100,
+    "channels_identical": false,
+    "both_zero_sample_frames": 1059319,
+    "any_nonzero_sample_frames": 7962264,
+    "exact_zero_interval_count": 637,
+    "zero_intervals_at_least_100ms": [
+      {
+        "first_sample_frame": 0,
+        "end_exclusive_sample_frame": 744413,
+        "sample_frames": 744413,
+        "start_seconds": 0.0,
+        "end_exclusive_seconds": 16.880113378684808,
+        "seconds": 16.880113378684808
+      },
+      {
+        "first_sample_frame": 3359106,
+        "end_exclusive_sample_frame": 3364809,
+        "sample_frames": 5703,
+        "start_seconds": 76.17020408163265,
+        "end_exclusive_seconds": 76.2995238095238,
+        "seconds": 0.12931972789115645
+      },
+      {
+        "first_sample_frame": 5979618,
+        "end_exclusive_sample_frame": 5985318,
+        "sample_frames": 5700,
+        "start_seconds": 135.59224489795918,
+        "end_exclusive_seconds": 135.72149659863945,
+        "seconds": 0.1292517006802721
+      },
+      {
+        "first_sample_frame": 8600024,
+        "end_exclusive_sample_frame": 8605715,
+        "sample_frames": 5691,
+        "start_seconds": 195.0118820861678,
+        "end_exclusive_seconds": 195.14092970521543,
+        "seconds": 0.12904761904761905
+      },
+      {
+        "first_sample_frame": 8728613,
+        "end_exclusive_sample_frame": 9021583,
+        "sample_frames": 292970,
+        "start_seconds": 197.92773242630386,
+        "end_exclusive_seconds": 204.57104308390024,
+        "seconds": 6.643310657596372
+      }
+    ],
+    "short_zero_interval_count": 632,
+    "longest_short_zero_samples": 293,
+    "nonzero_signal_detected": true,
+    "first_nonzero_sample_frame": 744413,
+    "last_nonzero_sample_frame": 8728612,
+    "signal_window_start_seconds": 16.880113378684808,
+    "signal_window_end_exclusive_seconds": 197.92773242630386,
+    "signal_window_duration_seconds": 181.04761904761904,
+    "final_pcm16_rail_sample_count": 0,
+    "listening_performed": false,
+    "musical_semantics_evaluated": false
+  },
+  "nominal_alignment": {
+    "formula": "seconds=(native_frame-source_native_frame)/(60000/1001)",
+    "fps": "60000/1001",
+    "source_frame": 856,
+    "native_frame_delta": 12262,
+    "nominal_frame_duration_seconds": 204.57103333333333,
+    "pcm_samples_minus_nominal": 0.43,
+    "sample_difference_exact": "43/100",
+    "pcm_cut_projected_native_frame": 12719.800145432799,
+    "scope": "Counter/PCM duration agreement and a nominal projection from the copied-state source, not independently recorded audiovisual timestamps or exact call timing. Host timestamps are not used for elapsed emulated time.",
+    "within_one_sample": true,
+    "duration_consistency_tolerance_samples": 735.735,
+    "duration_consistency_tolerance_note": "One nominal video frame, declared before comparing candidates; exact residual is retained. Sub-sample equality is not required of independent PCM resampling/phase rounding."
+  },
+  "cut_context_observations": [
+    {
+      "frames": 12716,
+      "clock": 12753,
+      "main": 8213,
+      "phase": 4,
+      "completed": 154,
+      "sequence": 155,
+      "file": {
+        "caller": 100684080,
+        "destination": 2097152,
+        "bytes": 0,
+        "lba": 0,
+        "result": 4294967295,
+        "fnv": 0,
+        "kind": 2,
+        "name": "TECMO.DAT"
+      },
+      "adapter": [
+        1415004468,
+        0,
+        4,
+        2,
+        2,
+        0,
+        6,
+        6,
+        2,
+        655360,
+        229376,
+        953439036,
+        2
+      ],
+      "demo_audio_gate": {
+        "mode_7650e": 1,
+        "enabled_7652c": 1,
+        "config_3e98": 526589
+      },
+      "display": {
+        "font_mode": 1,
+        "scene": 0,
+        "match_active": 0,
+        "console_screen": 0,
+        "startup_sync": 1,
+        "publish_block": 0,
+        "tvmd_shadow": 33219,
+        "color_enable": 83,
+        "color_select": 0,
+        "rgb_offset": [
+          256,
+          256,
+          256
+        ]
+      }
+    },
+    {
+      "frames": 12716,
+      "clock": 12753,
+      "main": 8213,
+      "phase": 4,
+      "completed": 154,
+      "sequence": 155,
+      "file": {
+        "caller": 100684080,
+        "destination": 2097152,
+        "bytes": 0,
+        "lba": 0,
+        "result": 4294967295,
+        "fnv": 0,
+        "kind": 2,
+        "name": "TECMO.DAT"
+      },
+      "adapter": [
+        1415004468,
+        0,
+        4,
+        2,
+        2,
+        0,
+        6,
+        6,
+        2,
+        655360,
+        229376,
+        953439036,
+        2
+      ],
+      "demo_audio_gate": {
+        "mode_7650e": 1,
+        "enabled_7652c": 1,
+        "config_3e98": 526589
+      },
+      "display": {
+        "font_mode": 1,
+        "scene": 0,
+        "match_active": 0,
+        "console_screen": 0,
+        "startup_sync": 0,
+        "publish_block": 0,
+        "tvmd_shadow": 33219,
+        "color_enable": 83,
+        "color_select": 0,
+        "rgb_offset": [
+          256,
+          256,
+          256
+        ]
+      }
+    },
+    {
+      "frames": 12717,
+      "clock": 12753,
+      "main": 8213,
+      "phase": 4,
+      "completed": 154,
+      "sequence": 155,
+      "file": {
+        "caller": 100684080,
+        "destination": 2097152,
+        "bytes": 0,
+        "lba": 0,
+        "result": 4294967295,
+        "fnv": 0,
+        "kind": 2,
+        "name": "TECMO.DAT"
+      },
+      "adapter": [
+        1415004468,
+        0,
+        4,
+        2,
+        2,
+        0,
+        6,
+        6,
+        2,
+        655360,
+        229376,
+        953439036,
+        2
+      ],
+      "demo_audio_gate": {
+        "mode_7650e": 1,
+        "enabled_7652c": 1,
+        "config_3e98": 526589
+      },
+      "display": {
+        "font_mode": 1,
+        "scene": 0,
+        "match_active": 0,
+        "console_screen": 0,
+        "startup_sync": 1,
+        "publish_block": 0,
+        "tvmd_shadow": 33219,
+        "color_enable": 83,
+        "color_select": 0,
+        "rgb_offset": [
+          256,
+          256,
+          256
+        ]
+      }
+    },
+    {
+      "frames": 12718,
+      "clock": 12753,
+      "main": 8213,
+      "phase": 4,
+      "completed": 154,
+      "sequence": 155,
+      "file": {
+        "caller": 100684080,
+        "destination": 2097152,
+        "bytes": 0,
+        "lba": 0,
+        "result": 4294967295,
+        "fnv": 0,
+        "kind": 2,
+        "name": "TECMO.DAT"
+      },
+      "adapter": [
+        1415004468,
+        0,
+        4,
+        2,
+        2,
+        0,
+        6,
+        6,
+        2,
+        655360,
+        229376,
+        953439036,
+        2
+      ],
+      "demo_audio_gate": {
+        "mode_7650e": 1,
+        "enabled_7652c": 1,
+        "config_3e98": 526589
+      },
+      "display": {
+        "font_mode": 1,
+        "scene": 0,
+        "match_active": 0,
+        "console_screen": 0,
+        "startup_sync": 0,
+        "publish_block": 0,
+        "tvmd_shadow": 33219,
+        "color_enable": 83,
+        "color_select": 0,
+        "rgb_offset": [
+          256,
+          256,
+          256
+        ]
+      }
+    },
+    {
+      "frames": 12719,
+      "clock": 12756,
+      "main": 8213,
+      "phase": 4,
+      "completed": 154,
+      "sequence": 155,
+      "file": {
+        "caller": 100684080,
+        "destination": 2097152,
+        "bytes": 0,
+        "lba": 0,
+        "result": 4294967295,
+        "fnv": 0,
+        "kind": 2,
+        "name": "TECMO.DAT"
+      },
+      "adapter": [
+        1415004468,
+        0,
+        4,
+        2,
+        2,
+        0,
+        6,
+        6,
+        2,
+        655360,
+        229376,
+        953439036,
+        2
+      ],
+      "demo_audio_gate": {
+        "mode_7650e": 1,
+        "enabled_7652c": 1,
+        "config_3e98": 526589
+      },
+      "display": {
+        "font_mode": 1,
+        "scene": 0,
+        "match_active": 0,
+        "console_screen": 0,
+        "startup_sync": 1,
+        "publish_block": 0,
+        "tvmd_shadow": 33219,
+        "color_enable": 83,
+        "color_select": 0,
+        "rgb_offset": [
+          256,
+          256,
+          256
+        ]
+      }
+    },
+    {
+      "frames": 12720,
+      "clock": 12756,
+      "main": 8213,
+      "phase": 4,
+      "completed": 154,
+      "sequence": 155,
+      "file": {
+        "caller": 100684080,
+        "destination": 2097152,
+        "bytes": 0,
+        "lba": 0,
+        "result": 4294967295,
+        "fnv": 0,
+        "kind": 2,
+        "name": "TECMO.DAT"
+      },
+      "adapter": [
+        1415004468,
+        0,
+        4,
+        2,
+        2,
+        0,
+        6,
+        6,
+        2,
+        655360,
+        229376,
+        953439036,
+        2
+      ],
+      "demo_audio_gate": {
+        "mode_7650e": 1,
+        "enabled_7652c": 1,
+        "config_3e98": 526589
+      },
+      "display": {
+        "font_mode": 1,
+        "scene": 0,
+        "match_active": 0,
+        "console_screen": 0,
+        "startup_sync": 0,
+        "publish_block": 0,
+        "tvmd_shadow": 33219,
+        "color_enable": 83,
+        "color_select": 0,
+        "rgb_offset": [
+          256,
+          256,
+          256
+        ]
+      }
+    },
+    {
+      "frames": 12721,
+      "clock": 12756,
+      "main": 8213,
+      "phase": 4,
+      "completed": 154,
+      "sequence": 155,
+      "file": {
+        "caller": 100684080,
+        "destination": 2097152,
+        "bytes": 0,
+        "lba": 0,
+        "result": 4294967295,
+        "fnv": 0,
+        "kind": 2,
+        "name": "TECMO.DAT"
+      },
+      "adapter": [
+        1415004468,
+        0,
+        4,
+        2,
+        2,
+        0,
+        6,
+        6,
+        2,
+        655360,
+        229376,
+        953439036,
+        2
+      ],
+      "demo_audio_gate": {
+        "mode_7650e": 1,
+        "enabled_7652c": 1,
+        "config_3e98": 526589
+      },
+      "display": {
+        "font_mode": 1,
+        "scene": 0,
+        "match_active": 0,
+        "console_screen": 0,
+        "startup_sync": 0,
+        "publish_block": 0,
+        "tvmd_shadow": 33219,
+        "color_enable": 83,
+        "color_select": 0,
+        "rgb_offset": [
+          256,
+          256,
+          256
+        ]
+      }
+    },
+    {
+      "frames": 12721,
+      "clock": 12756,
+      "main": 8213,
+      "phase": 4,
+      "completed": 154,
+      "sequence": 155,
+      "file": {
+        "caller": 100684080,
+        "destination": 2097152,
+        "bytes": 0,
+        "lba": 0,
+        "result": 4294967295,
+        "fnv": 0,
+        "kind": 2,
+        "name": "TECMO.DAT"
+      },
+      "adapter": [
+        1415004468,
+        0,
+        4,
+        2,
+        2,
+        0,
+        6,
+        6,
+        2,
+        655360,
+        229376,
+        953439036,
+        2
+      ],
+      "demo_audio_gate": {
+        "mode_7650e": 1,
+        "enabled_7652c": 1,
+        "config_3e98": 526589
+      },
+      "display": {
+        "font_mode": 1,
+        "scene": 0,
+        "match_active": 0,
+        "console_screen": 0,
+        "startup_sync": 1,
+        "publish_block": 0,
+        "tvmd_shadow": 33219,
+        "color_enable": 83,
+        "color_select": 0,
+        "rgb_offset": [
+          256,
+          256,
+          256
+        ]
+      }
+    },
+    {
+      "frames": 12722,
+      "clock": 12759,
+      "main": 8213,
+      "phase": 4,
+      "completed": 154,
+      "sequence": 155,
+      "file": {
+        "caller": 100684080,
+        "destination": 2097152,
+        "bytes": 15812,
+        "lba": 5080,
+        "result": 4294967295,
+        "fnv": 0,
+        "kind": 2,
+        "name": "TECMO.DAT"
+      },
+      "adapter": [
+        1415004468,
+        0,
+        4,
+        2,
+        2,
+        0,
+        6,
+        6,
+        2,
+        655360,
+        229376,
+        953439036,
+        2
+      ],
+      "demo_audio_gate": {
+        "mode_7650e": 1,
+        "enabled_7652c": 1,
+        "config_3e98": 526589
+      },
+      "display": {
+        "font_mode": 1,
+        "scene": 0,
+        "match_active": 0,
+        "console_screen": 0,
+        "startup_sync": 0,
+        "publish_block": 0,
+        "tvmd_shadow": 33219,
+        "color_enable": 83,
+        "color_select": 0,
+        "rgb_offset": [
+          256,
+          256,
+          256
+        ]
+      }
+    },
+    {
+      "frames": 12723,
+      "clock": 12759,
+      "main": 8213,
+      "phase": 4,
+      "completed": 154,
+      "sequence": 155,
+      "file": {
+        "caller": 100684080,
+        "destination": 2097152,
+        "bytes": 15812,
+        "lba": 5080,
+        "result": 4294967295,
+        "fnv": 0,
+        "kind": 2,
+        "name": "TECMO.DAT"
+      },
+      "adapter": [
+        1415004468,
+        0,
+        4,
+        2,
+        2,
+        0,
+        6,
+        6,
+        2,
+        655360,
+        229376,
+        953439036,
+        2
+      ],
+      "demo_audio_gate": {
+        "mode_7650e": 1,
+        "enabled_7652c": 1,
+        "config_3e98": 526589
+      },
+      "display": {
+        "font_mode": 1,
+        "scene": 0,
+        "match_active": 0,
+        "console_screen": 0,
+        "startup_sync": 1,
+        "publish_block": 0,
+        "tvmd_shadow": 33219,
+        "color_enable": 83,
+        "color_select": 0,
+        "rgb_offset": [
+          256,
+          256,
+          256
+        ]
+      }
+    }
+  ],
+  "source_to_final_cd_deltas": {
+    "commands": 4838,
+    "sectors_read": 3601,
+    "batches": 288,
+    "fifo_bytes": 7374848,
+    "bytes_copied": 6977508,
+    "read_calls": 150
+  },
+  "limits": [
+    "No video captured in this run: no new black-pixel durations or audiovisual scene labels.",
+    "No true audition or reference soundtrack comparison.",
+    "Observed gate/SMPC values do not log every SCSP music command.",
+    "RAM observations are asynchronous and contain frame gaps; brackets do not establish exact CPU instruction times.",
+    "Montage cursor is a visual-script pointer, not the SCSP musical-event cursor.",
+    "The original helper failure is retained. The independent evidence combines early baseline retention, whole-run monotone progression, exact image/kernel identity and PCM/native-frame duration agreement; it does not rewrite the capture receipt."
+  ],
+  "montage": {
+    "changes": [
+      {
+        "bracket": {
+          "previous_observed_frame": 874,
+          "first_observed_frame": 874,
+          "nominal_seconds_from_source": [
+            0.3003,
+            0.3003
+          ]
+        },
+        "scene": 1,
+        "montage": {
+          "variant": 0,
+          "bank": 0,
+          "busy": 0,
+          "script_start": 0,
+          "script_cursor": 0,
+          "task7_wait": 0
+        },
+        "sequence": 7,
+        "file": "TITLE_W.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 1062,
+          "first_observed_frame": 1063,
+          "nominal_seconds_from_source": [
+            3.4367666666666667,
+            3.45345
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 0,
+          "script_start": 0,
+          "script_cursor": 0,
+          "task7_wait": 0
+        },
+        "sequence": 8,
+        "file": "SG_DRV.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 1770,
+          "first_observed_frame": 1771,
+          "nominal_seconds_from_source": [
+            15.248566666666667,
+            15.26525
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137477,
+          "task7_wait": 0
+        },
+        "sequence": 24,
+        "file": "MSG_OPE2.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 1834,
+          "first_observed_frame": 1835,
+          "nominal_seconds_from_source": [
+            16.3163,
+            16.332983333333335
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137482,
+          "task7_wait": 1
+        },
+        "sequence": 25,
+        "file": "MOJI25.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 1835,
+          "first_observed_frame": 1836,
+          "nominal_seconds_from_source": [
+            16.332983333333335,
+            16.349666666666668
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137486,
+          "task7_wait": 184
+        },
+        "sequence": 25,
+        "file": "MOJI25.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2020,
+          "first_observed_frame": 2020,
+          "nominal_seconds_from_source": [
+            19.4194,
+            19.4194
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137488,
+          "task7_wait": 1
+        },
+        "sequence": 25,
+        "file": "MOJI25.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2023,
+          "first_observed_frame": 2024,
+          "nominal_seconds_from_source": [
+            19.46945,
+            19.486133333333335
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137491,
+          "task7_wait": 0
+        },
+        "sequence": 26,
+        "file": "MSG_OPE2.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2075,
+          "first_observed_frame": 2076,
+          "nominal_seconds_from_source": [
+            20.336983333333333,
+            20.353666666666665
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137496,
+          "task7_wait": 1
+        },
+        "sequence": 27,
+        "file": "MOJI24.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2076,
+          "first_observed_frame": 2077,
+          "nominal_seconds_from_source": [
+            20.353666666666665,
+            20.37035
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137500,
+          "task7_wait": 184
+        },
+        "sequence": 27,
+        "file": "MOJI24.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2261,
+          "first_observed_frame": 2261,
+          "nominal_seconds_from_source": [
+            23.440083333333334,
+            23.440083333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137502,
+          "task7_wait": 1
+        },
+        "sequence": 27,
+        "file": "MOJI24.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2264,
+          "first_observed_frame": 2265,
+          "nominal_seconds_from_source": [
+            23.490133333333333,
+            23.506816666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137503,
+          "task7_wait": 0
+        },
+        "sequence": 27,
+        "file": "MOJI24.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2265,
+          "first_observed_frame": 2266,
+          "nominal_seconds_from_source": [
+            23.506816666666666,
+            23.5235
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137505,
+          "task7_wait": 0
+        },
+        "sequence": 28,
+        "file": "MSG_OPE2.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2311,
+          "first_observed_frame": 2311,
+          "nominal_seconds_from_source": [
+            24.27425,
+            24.27425
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137510,
+          "task7_wait": 1
+        },
+        "sequence": 29,
+        "file": "MOJI22.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2311,
+          "first_observed_frame": 2312,
+          "nominal_seconds_from_source": [
+            24.27425,
+            24.290933333333335
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137514,
+          "task7_wait": 184
+        },
+        "sequence": 29,
+        "file": "MOJI22.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2495,
+          "first_observed_frame": 2496,
+          "nominal_seconds_from_source": [
+            27.343983333333334,
+            27.360666666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137516,
+          "task7_wait": 1
+        },
+        "sequence": 29,
+        "file": "MOJI22.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2499,
+          "first_observed_frame": 2500,
+          "nominal_seconds_from_source": [
+            27.410716666666666,
+            27.4274
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137519,
+          "task7_wait": 0
+        },
+        "sequence": 30,
+        "file": "MSG_OPE2.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2548,
+          "first_observed_frame": 2548,
+          "nominal_seconds_from_source": [
+            28.2282,
+            28.2282
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137524,
+          "task7_wait": 1
+        },
+        "sequence": 31,
+        "file": "MOJI23.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2548,
+          "first_observed_frame": 2549,
+          "nominal_seconds_from_source": [
+            28.2282,
+            28.244883333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137528,
+          "task7_wait": 184
+        },
+        "sequence": 31,
+        "file": "MOJI23.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2732,
+          "first_observed_frame": 2733,
+          "nominal_seconds_from_source": [
+            31.297933333333333,
+            31.314616666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137530,
+          "task7_wait": 1
+        },
+        "sequence": 31,
+        "file": "MOJI23.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2736,
+          "first_observed_frame": 2737,
+          "nominal_seconds_from_source": [
+            31.36466666666667,
+            31.38135
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137537,
+          "task7_wait": 0
+        },
+        "sequence": 32,
+        "file": "TEXHM1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2770,
+          "first_observed_frame": 2771,
+          "nominal_seconds_from_source": [
+            31.9319,
+            31.948583333333332
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137539,
+          "task7_wait": 0
+        },
+        "sequence": 34,
+        "file": "REPLAY12.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2819,
+          "first_observed_frame": 2819,
+          "nominal_seconds_from_source": [
+            32.749383333333334,
+            32.749383333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137551,
+          "task7_wait": 1
+        },
+        "sequence": 34,
+        "file": "REPLAY12.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2964,
+          "first_observed_frame": 2965,
+          "nominal_seconds_from_source": [
+            35.16846666666667,
+            35.18515
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137553,
+          "task7_wait": 1
+        },
+        "sequence": 34,
+        "file": "REPLAY12.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2967,
+          "first_observed_frame": 2968,
+          "nominal_seconds_from_source": [
+            35.218516666666666,
+            35.2352
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137554,
+          "task7_wait": 0
+        },
+        "sequence": 34,
+        "file": "REPLAY12.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 2968,
+          "first_observed_frame": 2969,
+          "nominal_seconds_from_source": [
+            35.2352,
+            35.25188333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137558,
+          "task7_wait": 0
+        },
+        "sequence": 35,
+        "file": "MSG_OPE1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3015,
+          "first_observed_frame": 3015,
+          "nominal_seconds_from_source": [
+            36.01931666666667,
+            36.01931666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137563,
+          "task7_wait": 2
+        },
+        "sequence": 36,
+        "file": "MOJI19.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3017,
+          "first_observed_frame": 3018,
+          "nominal_seconds_from_source": [
+            36.052683333333334,
+            36.06936666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137567,
+          "task7_wait": 184
+        },
+        "sequence": 36,
+        "file": "MOJI19.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3201,
+          "first_observed_frame": 3202,
+          "nominal_seconds_from_source": [
+            39.122416666666666,
+            39.1391
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137569,
+          "task7_wait": 1
+        },
+        "sequence": 36,
+        "file": "MOJI19.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3205,
+          "first_observed_frame": 3206,
+          "nominal_seconds_from_source": [
+            39.18915,
+            39.20583333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137576,
+          "task7_wait": 0
+        },
+        "sequence": 37,
+        "file": "TEXHM1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3240,
+          "first_observed_frame": 3240,
+          "nominal_seconds_from_source": [
+            39.773066666666665,
+            39.773066666666665
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137578,
+          "task7_wait": 0
+        },
+        "sequence": 39,
+        "file": "REPLAY13.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3275,
+          "first_observed_frame": 3276,
+          "nominal_seconds_from_source": [
+            40.35698333333333,
+            40.373666666666665
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137590,
+          "task7_wait": 1
+        },
+        "sequence": 39,
+        "file": "REPLAY13.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3491,
+          "first_observed_frame": 3491,
+          "nominal_seconds_from_source": [
+            43.96058333333333,
+            43.96058333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137594,
+          "task7_wait": 1
+        },
+        "sequence": 39,
+        "file": "REPLAY13.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3495,
+          "first_observed_frame": 3495,
+          "nominal_seconds_from_source": [
+            44.027316666666664,
+            44.027316666666664
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137595,
+          "task7_wait": 0
+        },
+        "sequence": 39,
+        "file": "REPLAY13.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3495,
+          "first_observed_frame": 3496,
+          "nominal_seconds_from_source": [
+            44.027316666666664,
+            44.044
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137599,
+          "task7_wait": 0
+        },
+        "sequence": 40,
+        "file": "MSG_OPE1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3541,
+          "first_observed_frame": 3542,
+          "nominal_seconds_from_source": [
+            44.79475,
+            44.81143333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137604,
+          "task7_wait": 2
+        },
+        "sequence": 41,
+        "file": "MOJI18.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3544,
+          "first_observed_frame": 3545,
+          "nominal_seconds_from_source": [
+            44.8448,
+            44.86148333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137608,
+          "task7_wait": 184
+        },
+        "sequence": 41,
+        "file": "MOJI18.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3727,
+          "first_observed_frame": 3730,
+          "nominal_seconds_from_source": [
+            47.89785,
+            47.9479
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137610,
+          "task7_wait": 1
+        },
+        "sequence": 41,
+        "file": "MOJI18.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3732,
+          "first_observed_frame": 3733,
+          "nominal_seconds_from_source": [
+            47.98126666666667,
+            47.99795
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137617,
+          "task7_wait": 0
+        },
+        "sequence": 42,
+        "file": "TEXHM1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3767,
+          "first_observed_frame": 3767,
+          "nominal_seconds_from_source": [
+            48.56518333333333,
+            48.56518333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137619,
+          "task7_wait": 0
+        },
+        "sequence": 44,
+        "file": "REPLAY15.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3808,
+          "first_observed_frame": 3809,
+          "nominal_seconds_from_source": [
+            49.2492,
+            49.265883333333335
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137631,
+          "task7_wait": 1
+        },
+        "sequence": 44,
+        "file": "REPLAY15.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3974,
+          "first_observed_frame": 3975,
+          "nominal_seconds_from_source": [
+            52.018633333333334,
+            52.03531666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137633,
+          "task7_wait": 1
+        },
+        "sequence": 44,
+        "file": "REPLAY15.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3977,
+          "first_observed_frame": 3978,
+          "nominal_seconds_from_source": [
+            52.06868333333333,
+            52.085366666666665
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137634,
+          "task7_wait": 0
+        },
+        "sequence": 44,
+        "file": "REPLAY15.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 3978,
+          "first_observed_frame": 3979,
+          "nominal_seconds_from_source": [
+            52.085366666666665,
+            52.10205
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137638,
+          "task7_wait": 0
+        },
+        "sequence": 45,
+        "file": "MSG_OPE1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4022,
+          "first_observed_frame": 4023,
+          "nominal_seconds_from_source": [
+            52.819433333333336,
+            52.83611666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137643,
+          "task7_wait": 2
+        },
+        "sequence": 46,
+        "file": "MOJI16.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4025,
+          "first_observed_frame": 4026,
+          "nominal_seconds_from_source": [
+            52.869483333333335,
+            52.88616666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137647,
+          "task7_wait": 184
+        },
+        "sequence": 46,
+        "file": "MOJI16.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4209,
+          "first_observed_frame": 4210,
+          "nominal_seconds_from_source": [
+            55.93921666666667,
+            55.9559
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137649,
+          "task7_wait": 1
+        },
+        "sequence": 46,
+        "file": "MOJI16.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4213,
+          "first_observed_frame": 4214,
+          "nominal_seconds_from_source": [
+            56.00595,
+            56.02263333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137656,
+          "task7_wait": 0
+        },
+        "sequence": 47,
+        "file": "TEXHM1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4247,
+          "first_observed_frame": 4248,
+          "nominal_seconds_from_source": [
+            56.57318333333333,
+            56.589866666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137658,
+          "task7_wait": 0
+        },
+        "sequence": 49,
+        "file": "REPLAY16.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4285,
+          "first_observed_frame": 4286,
+          "nominal_seconds_from_source": [
+            57.20715,
+            57.22383333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137670,
+          "task7_wait": 1
+        },
+        "sequence": 49,
+        "file": "REPLAY16.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4401,
+          "first_observed_frame": 4402,
+          "nominal_seconds_from_source": [
+            59.14241666666667,
+            59.1591
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137672,
+          "task7_wait": 1
+        },
+        "sequence": 49,
+        "file": "REPLAY16.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4405,
+          "first_observed_frame": 4405,
+          "nominal_seconds_from_source": [
+            59.20915,
+            59.20915
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137673,
+          "task7_wait": 0
+        },
+        "sequence": 49,
+        "file": "REPLAY16.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4405,
+          "first_observed_frame": 4406,
+          "nominal_seconds_from_source": [
+            59.20915,
+            59.225833333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137677,
+          "task7_wait": 0
+        },
+        "sequence": 50,
+        "file": "MSG_OPE1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4453,
+          "first_observed_frame": 4454,
+          "nominal_seconds_from_source": [
+            60.00995,
+            60.026633333333336
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137682,
+          "task7_wait": 2
+        },
+        "sequence": 51,
+        "file": "MOJI17.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4456,
+          "first_observed_frame": 4457,
+          "nominal_seconds_from_source": [
+            60.06,
+            60.076683333333335
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137686,
+          "task7_wait": 184
+        },
+        "sequence": 51,
+        "file": "MOJI17.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4640,
+          "first_observed_frame": 4641,
+          "nominal_seconds_from_source": [
+            63.129733333333334,
+            63.14641666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137688,
+          "task7_wait": 1
+        },
+        "sequence": 51,
+        "file": "MOJI17.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4645,
+          "first_observed_frame": 4645,
+          "nominal_seconds_from_source": [
+            63.21315,
+            63.21315
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137694,
+          "task7_wait": 0
+        },
+        "sequence": 52,
+        "file": "TEXHM1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4678,
+          "first_observed_frame": 4679,
+          "nominal_seconds_from_source": [
+            63.7637,
+            63.78038333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137696,
+          "task7_wait": 0
+        },
+        "sequence": 54,
+        "file": "MSG_OPE1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4723,
+          "first_observed_frame": 4724,
+          "nominal_seconds_from_source": [
+            64.51445,
+            64.53113333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137707,
+          "task7_wait": 0
+        },
+        "sequence": 56,
+        "file": "REPLAY21.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4760,
+          "first_observed_frame": 4761,
+          "nominal_seconds_from_source": [
+            65.13173333333333,
+            65.14841666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137713,
+          "task7_wait": 20
+        },
+        "sequence": 56,
+        "file": "REPLAY21.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 4781,
+          "first_observed_frame": 4781,
+          "nominal_seconds_from_source": [
+            65.48208333333334,
+            65.48208333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137716,
+          "task7_wait": 1
+        },
+        "sequence": 56,
+        "file": "REPLAY21.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5025,
+          "first_observed_frame": 5026,
+          "nominal_seconds_from_source": [
+            69.55281666666667,
+            69.5695
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137718,
+          "task7_wait": 1
+        },
+        "sequence": 56,
+        "file": "REPLAY21.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5030,
+          "first_observed_frame": 5030,
+          "nominal_seconds_from_source": [
+            69.63623333333334,
+            69.63623333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137723,
+          "task7_wait": 1
+        },
+        "sequence": 56,
+        "file": "REPLAY21.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5030,
+          "first_observed_frame": 5031,
+          "nominal_seconds_from_source": [
+            69.63623333333334,
+            69.65291666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137736,
+          "task7_wait": 0
+        },
+        "sequence": 57,
+        "file": "MSG_OPE2.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5078,
+          "first_observed_frame": 5079,
+          "nominal_seconds_from_source": [
+            70.43703333333333,
+            70.45371666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137741,
+          "task7_wait": 1
+        },
+        "sequence": 58,
+        "file": "MOJI26.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5079,
+          "first_observed_frame": 5080,
+          "nominal_seconds_from_source": [
+            70.45371666666666,
+            70.4704
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137745,
+          "task7_wait": 184
+        },
+        "sequence": 58,
+        "file": "MOJI26.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5263,
+          "first_observed_frame": 5264,
+          "nominal_seconds_from_source": [
+            73.52345,
+            73.54013333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137747,
+          "task7_wait": 1
+        },
+        "sequence": 58,
+        "file": "MOJI26.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5268,
+          "first_observed_frame": 5268,
+          "nominal_seconds_from_source": [
+            73.60686666666666,
+            73.60686666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137750,
+          "task7_wait": 0
+        },
+        "sequence": 59,
+        "file": "MSG_OPE1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5327,
+          "first_observed_frame": 5328,
+          "nominal_seconds_from_source": [
+            74.59118333333333,
+            74.60786666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137761,
+          "task7_wait": 1
+        },
+        "sequence": 60,
+        "file": "MOJI21.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5330,
+          "first_observed_frame": 5331,
+          "nominal_seconds_from_source": [
+            74.64123333333333,
+            74.65791666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137763,
+          "task7_wait": 1
+        },
+        "sequence": 60,
+        "file": "MOJI21.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5334,
+          "first_observed_frame": 5335,
+          "nominal_seconds_from_source": [
+            74.70796666666666,
+            74.72465
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137766,
+          "task7_wait": 65
+        },
+        "sequence": 60,
+        "file": "MOJI21.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5399,
+          "first_observed_frame": 5400,
+          "nominal_seconds_from_source": [
+            75.79238333333333,
+            75.80906666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137768,
+          "task7_wait": 1
+        },
+        "sequence": 60,
+        "file": "MOJI21.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5404,
+          "first_observed_frame": 5404,
+          "nominal_seconds_from_source": [
+            75.8758,
+            75.8758
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137773,
+          "task7_wait": 1
+        },
+        "sequence": 60,
+        "file": "MOJI21.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5404,
+          "first_observed_frame": 5405,
+          "nominal_seconds_from_source": [
+            75.8758,
+            75.89248333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137775,
+          "task7_wait": 0
+        },
+        "sequence": 61,
+        "file": "MSG_OPE2.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5454,
+          "first_observed_frame": 5455,
+          "nominal_seconds_from_source": [
+            76.70996666666667,
+            76.72665
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137780,
+          "task7_wait": 1
+        },
+        "sequence": 62,
+        "file": "MOJI29.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5455,
+          "first_observed_frame": 5456,
+          "nominal_seconds_from_source": [
+            76.72665,
+            76.74333333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137784,
+          "task7_wait": 184
+        },
+        "sequence": 62,
+        "file": "MOJI29.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5640,
+          "first_observed_frame": 5640,
+          "nominal_seconds_from_source": [
+            79.81306666666667,
+            79.81306666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137786,
+          "task7_wait": 1
+        },
+        "sequence": 62,
+        "file": "MOJI29.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5643,
+          "first_observed_frame": 5644,
+          "nominal_seconds_from_source": [
+            79.86311666666667,
+            79.8798
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137792,
+          "task7_wait": 0
+        },
+        "sequence": 63,
+        "file": "TEXTM7.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5677,
+          "first_observed_frame": 5678,
+          "nominal_seconds_from_source": [
+            80.43035,
+            80.44703333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137794,
+          "task7_wait": 0
+        },
+        "sequence": 65,
+        "file": "MSG_OPE1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5723,
+          "first_observed_frame": 5724,
+          "nominal_seconds_from_source": [
+            81.19778333333333,
+            81.21446666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137805,
+          "task7_wait": 0
+        },
+        "sequence": 67,
+        "file": "REPLAY26.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5761,
+          "first_observed_frame": 5762,
+          "nominal_seconds_from_source": [
+            81.83175,
+            81.84843333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137808,
+          "task7_wait": 1
+        },
+        "sequence": 67,
+        "file": "REPLAY26.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5762,
+          "first_observed_frame": 5763,
+          "nominal_seconds_from_source": [
+            81.84843333333333,
+            81.86511666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137814,
+          "task7_wait": 20
+        },
+        "sequence": 67,
+        "file": "REPLAY26.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5783,
+          "first_observed_frame": 5784,
+          "nominal_seconds_from_source": [
+            82.19878333333334,
+            82.21546666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137817,
+          "task7_wait": 1
+        },
+        "sequence": 67,
+        "file": "REPLAY26.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 5963,
+          "first_observed_frame": 5964,
+          "nominal_seconds_from_source": [
+            85.20178333333334,
+            85.21846666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137826,
+          "task7_wait": 1
+        },
+        "sequence": 67,
+        "file": "REPLAY26.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6063,
+          "first_observed_frame": 6064,
+          "nominal_seconds_from_source": [
+            86.87011666666666,
+            86.8868
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137835,
+          "task7_wait": 1
+        },
+        "sequence": 67,
+        "file": "REPLAY26.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6164,
+          "first_observed_frame": 6164,
+          "nominal_seconds_from_source": [
+            88.55513333333333,
+            88.55513333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137837,
+          "task7_wait": 1
+        },
+        "sequence": 67,
+        "file": "REPLAY26.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6167,
+          "first_observed_frame": 6168,
+          "nominal_seconds_from_source": [
+            88.60518333333333,
+            88.62186666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137842,
+          "task7_wait": 1
+        },
+        "sequence": 67,
+        "file": "REPLAY26.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6168,
+          "first_observed_frame": 6169,
+          "nominal_seconds_from_source": [
+            88.62186666666666,
+            88.63855
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137853,
+          "task7_wait": 0
+        },
+        "sequence": 68,
+        "file": "MSG_OPE2.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6220,
+          "first_observed_frame": 6220,
+          "nominal_seconds_from_source": [
+            89.4894,
+            89.4894
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137858,
+          "task7_wait": 1
+        },
+        "sequence": 69,
+        "file": "MOJI28.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6221,
+          "first_observed_frame": 6222,
+          "nominal_seconds_from_source": [
+            89.50608333333334,
+            89.52276666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137862,
+          "task7_wait": 184
+        },
+        "sequence": 69,
+        "file": "MOJI28.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6405,
+          "first_observed_frame": 6406,
+          "nominal_seconds_from_source": [
+            92.57581666666667,
+            92.5925
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137864,
+          "task7_wait": 1
+        },
+        "sequence": 69,
+        "file": "MOJI28.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6409,
+          "first_observed_frame": 6410,
+          "nominal_seconds_from_source": [
+            92.64255,
+            92.65923333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137867,
+          "task7_wait": 0
+        },
+        "sequence": 70,
+        "file": "MSG_OPE1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6469,
+          "first_observed_frame": 6470,
+          "nominal_seconds_from_source": [
+            93.64355,
+            93.66023333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137870,
+          "task7_wait": 0
+        },
+        "sequence": 72,
+        "file": "CUP_CEL.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6489,
+          "first_observed_frame": 6490,
+          "nominal_seconds_from_source": [
+            93.97721666666666,
+            93.9939
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137880,
+          "task7_wait": 1
+        },
+        "sequence": 73,
+        "file": "POL_CUP.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6492,
+          "first_observed_frame": 6493,
+          "nominal_seconds_from_source": [
+            94.02726666666666,
+            94.04395
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137882,
+          "task7_wait": 1
+        },
+        "sequence": 73,
+        "file": "POL_CUP.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6496,
+          "first_observed_frame": 6497,
+          "nominal_seconds_from_source": [
+            94.094,
+            94.11068333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137885,
+          "task7_wait": 65
+        },
+        "sequence": 73,
+        "file": "POL_CUP.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6562,
+          "first_observed_frame": 6562,
+          "nominal_seconds_from_source": [
+            95.1951,
+            95.1951
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137887,
+          "task7_wait": 1
+        },
+        "sequence": 73,
+        "file": "POL_CUP.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6565,
+          "first_observed_frame": 6566,
+          "nominal_seconds_from_source": [
+            95.24515,
+            95.26183333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137888,
+          "task7_wait": 0
+        },
+        "sequence": 74,
+        "file": "TEXGK1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6604,
+          "first_observed_frame": 6605,
+          "nominal_seconds_from_source": [
+            95.8958,
+            95.91248333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137892,
+          "task7_wait": 1
+        },
+        "sequence": 76,
+        "file": "STDM1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6606,
+          "first_observed_frame": 6607,
+          "nominal_seconds_from_source": [
+            95.92916666666666,
+            95.94585
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137894,
+          "task7_wait": 0
+        },
+        "sequence": 77,
+        "file": "MSG_OPE2.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6657,
+          "first_observed_frame": 6657,
+          "nominal_seconds_from_source": [
+            96.78001666666667,
+            96.78001666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137899,
+          "task7_wait": 1
+        },
+        "sequence": 78,
+        "file": "MOJI27.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6657,
+          "first_observed_frame": 6658,
+          "nominal_seconds_from_source": [
+            96.78001666666667,
+            96.7967
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137903,
+          "task7_wait": 184
+        },
+        "sequence": 78,
+        "file": "MOJI27.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6842,
+          "first_observed_frame": 6842,
+          "nominal_seconds_from_source": [
+            99.86643333333333,
+            99.86643333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137905,
+          "task7_wait": 1
+        },
+        "sequence": 78,
+        "file": "MOJI27.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6846,
+          "first_observed_frame": 6846,
+          "nominal_seconds_from_source": [
+            99.93316666666666,
+            99.93316666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137911,
+          "task7_wait": 0
+        },
+        "sequence": 79,
+        "file": "TEXTM2.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6879,
+          "first_observed_frame": 6880,
+          "nominal_seconds_from_source": [
+            100.48371666666667,
+            100.5004
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137913,
+          "task7_wait": 0
+        },
+        "sequence": 81,
+        "file": "MSG_OPE1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 6925,
+          "first_observed_frame": 6926,
+          "nominal_seconds_from_source": [
+            101.25115,
+            101.26783333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137924,
+          "task7_wait": 0
+        },
+        "sequence": 83,
+        "file": "REPLAY04.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 7001,
+          "first_observed_frame": 7002,
+          "nominal_seconds_from_source": [
+            102.51908333333333,
+            102.53576666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137930,
+          "task7_wait": 20
+        },
+        "sequence": 83,
+        "file": "REPLAY04.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 7022,
+          "first_observed_frame": 7022,
+          "nominal_seconds_from_source": [
+            102.86943333333333,
+            102.86943333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137933,
+          "task7_wait": 1
+        },
+        "sequence": 83,
+        "file": "REPLAY04.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 7306,
+          "first_observed_frame": 7307,
+          "nominal_seconds_from_source": [
+            107.6075,
+            107.62418333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137935,
+          "task7_wait": 1
+        },
+        "sequence": 83,
+        "file": "REPLAY04.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 7311,
+          "first_observed_frame": 7311,
+          "nominal_seconds_from_source": [
+            107.69091666666667,
+            107.69091666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137941,
+          "task7_wait": 1
+        },
+        "sequence": 83,
+        "file": "REPLAY04.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 7311,
+          "first_observed_frame": 7312,
+          "nominal_seconds_from_source": [
+            107.69091666666667,
+            107.7076
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137954,
+          "task7_wait": 0
+        },
+        "sequence": 84,
+        "file": "T_FLAG00.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 7433,
+          "first_observed_frame": 7434,
+          "nominal_seconds_from_source": [
+            109.72628333333333,
+            109.74296666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137959,
+          "task7_wait": 1
+        },
+        "sequence": 86,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 7434,
+          "first_observed_frame": 7435,
+          "nominal_seconds_from_source": [
+            109.74296666666666,
+            109.75965
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137963,
+          "task7_wait": 181
+        },
+        "sequence": 86,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 7615,
+          "first_observed_frame": 7616,
+          "nominal_seconds_from_source": [
+            112.76265,
+            112.77933333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137965,
+          "task7_wait": 1
+        },
+        "sequence": 86,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 7616,
+          "first_observed_frame": 7617,
+          "nominal_seconds_from_source": [
+            112.77933333333333,
+            112.79601666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137966,
+          "task7_wait": 0
+        },
+        "sequence": 86,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 7617,
+          "first_observed_frame": 7618,
+          "nominal_seconds_from_source": [
+            112.79601666666667,
+            112.8127
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137968,
+          "task7_wait": 0
+        },
+        "sequence": 87,
+        "file": "T_FLAG01.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 7704,
+          "first_observed_frame": 7704,
+          "nominal_seconds_from_source": [
+            114.24746666666667,
+            114.24746666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137973,
+          "task7_wait": 1
+        },
+        "sequence": 89,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 7705,
+          "first_observed_frame": 7706,
+          "nominal_seconds_from_source": [
+            114.26415,
+            114.28083333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137977,
+          "task7_wait": 181
+        },
+        "sequence": 89,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 7886,
+          "first_observed_frame": 7887,
+          "nominal_seconds_from_source": [
+            117.28383333333333,
+            117.30051666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137979,
+          "task7_wait": 1
+        },
+        "sequence": 89,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 7888,
+          "first_observed_frame": 7888,
+          "nominal_seconds_from_source": [
+            117.3172,
+            117.3172
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137982,
+          "task7_wait": 0
+        },
+        "sequence": 90,
+        "file": "T_FLAG02.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 7974,
+          "first_observed_frame": 7975,
+          "nominal_seconds_from_source": [
+            118.75196666666666,
+            118.76865
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137987,
+          "task7_wait": 1
+        },
+        "sequence": 92,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 7976,
+          "first_observed_frame": 7977,
+          "nominal_seconds_from_source": [
+            118.78533333333333,
+            118.80201666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137991,
+          "task7_wait": 181
+        },
+        "sequence": 92,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 8158,
+          "first_observed_frame": 8158,
+          "nominal_seconds_from_source": [
+            121.8217,
+            121.8217
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137993,
+          "task7_wait": 1
+        },
+        "sequence": 92,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 8158,
+          "first_observed_frame": 8159,
+          "nominal_seconds_from_source": [
+            121.8217,
+            121.83838333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137996,
+          "task7_wait": 0
+        },
+        "sequence": 93,
+        "file": "T_FLAG03.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 8246,
+          "first_observed_frame": 8246,
+          "nominal_seconds_from_source": [
+            123.28983333333333,
+            123.28983333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138001,
+          "task7_wait": 1
+        },
+        "sequence": 95,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 8248,
+          "first_observed_frame": 8248,
+          "nominal_seconds_from_source": [
+            123.3232,
+            123.3232
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138005,
+          "task7_wait": 181
+        },
+        "sequence": 95,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 8428,
+          "first_observed_frame": 8429,
+          "nominal_seconds_from_source": [
+            126.3262,
+            126.34288333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138007,
+          "task7_wait": 1
+        },
+        "sequence": 95,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 8430,
+          "first_observed_frame": 8430,
+          "nominal_seconds_from_source": [
+            126.35956666666667,
+            126.35956666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138010,
+          "task7_wait": 0
+        },
+        "sequence": 96,
+        "file": "T_FLAG04.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 8516,
+          "first_observed_frame": 8517,
+          "nominal_seconds_from_source": [
+            127.79433333333333,
+            127.81101666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138015,
+          "task7_wait": 1
+        },
+        "sequence": 98,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 8518,
+          "first_observed_frame": 8519,
+          "nominal_seconds_from_source": [
+            127.8277,
+            127.84438333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138019,
+          "task7_wait": 181
+        },
+        "sequence": 98,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 8700,
+          "first_observed_frame": 8700,
+          "nominal_seconds_from_source": [
+            130.86406666666667,
+            130.86406666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138021,
+          "task7_wait": 1
+        },
+        "sequence": 98,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 8700,
+          "first_observed_frame": 8701,
+          "nominal_seconds_from_source": [
+            130.86406666666667,
+            130.88075
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138024,
+          "task7_wait": 0
+        },
+        "sequence": 99,
+        "file": "T_FLAG05.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 8788,
+          "first_observed_frame": 8788,
+          "nominal_seconds_from_source": [
+            132.3322,
+            132.3322
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138029,
+          "task7_wait": 1
+        },
+        "sequence": 101,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 8790,
+          "first_observed_frame": 8790,
+          "nominal_seconds_from_source": [
+            132.36556666666667,
+            132.36556666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138033,
+          "task7_wait": 181
+        },
+        "sequence": 101,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 8971,
+          "first_observed_frame": 8971,
+          "nominal_seconds_from_source": [
+            135.38525,
+            135.38525
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138035,
+          "task7_wait": 1
+        },
+        "sequence": 101,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 8971,
+          "first_observed_frame": 8972,
+          "nominal_seconds_from_source": [
+            135.38525,
+            135.40193333333335
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138038,
+          "task7_wait": 0
+        },
+        "sequence": 102,
+        "file": "T_FLAG06.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 9059,
+          "first_observed_frame": 9059,
+          "nominal_seconds_from_source": [
+            136.85338333333334,
+            136.85338333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138043,
+          "task7_wait": 1
+        },
+        "sequence": 104,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 9060,
+          "first_observed_frame": 9061,
+          "nominal_seconds_from_source": [
+            136.87006666666667,
+            136.88675
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138047,
+          "task7_wait": 181
+        },
+        "sequence": 104,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 9242,
+          "first_observed_frame": 9242,
+          "nominal_seconds_from_source": [
+            139.90643333333333,
+            139.90643333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138049,
+          "task7_wait": 1
+        },
+        "sequence": 104,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 9242,
+          "first_observed_frame": 9243,
+          "nominal_seconds_from_source": [
+            139.90643333333333,
+            139.92311666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138052,
+          "task7_wait": 0
+        },
+        "sequence": 105,
+        "file": "T_FLAG07.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 9330,
+          "first_observed_frame": 9330,
+          "nominal_seconds_from_source": [
+            141.37456666666668,
+            141.37456666666668
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138057,
+          "task7_wait": 1
+        },
+        "sequence": 107,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 9332,
+          "first_observed_frame": 9332,
+          "nominal_seconds_from_source": [
+            141.40793333333335,
+            141.40793333333335
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138061,
+          "task7_wait": 181
+        },
+        "sequence": 107,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 9512,
+          "first_observed_frame": 9513,
+          "nominal_seconds_from_source": [
+            144.41093333333333,
+            144.42761666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138063,
+          "task7_wait": 1
+        },
+        "sequence": 107,
+        "file": "MOJI30.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 9513,
+          "first_observed_frame": 9514,
+          "nominal_seconds_from_source": [
+            144.42761666666667,
+            144.4443
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138065,
+          "task7_wait": 0
+        },
+        "sequence": 108,
+        "file": "TEXGK0.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 9553,
+          "first_observed_frame": 9554,
+          "nominal_seconds_from_source": [
+            145.09495,
+            145.11163333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138070,
+          "task7_wait": 0
+        },
+        "sequence": 111,
+        "file": "TEXTM8.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 9587,
+          "first_observed_frame": 9588,
+          "nominal_seconds_from_source": [
+            145.66218333333333,
+            145.67886666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138072,
+          "task7_wait": 0
+        },
+        "sequence": 113,
+        "file": "MSG_OPE1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 9632,
+          "first_observed_frame": 9633,
+          "nominal_seconds_from_source": [
+            146.41293333333334,
+            146.42961666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138083,
+          "task7_wait": 0
+        },
+        "sequence": 115,
+        "file": "REPLAY27.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 9680,
+          "first_observed_frame": 9680,
+          "nominal_seconds_from_source": [
+            147.21373333333332,
+            147.21373333333332
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138089,
+          "task7_wait": 20
+        },
+        "sequence": 115,
+        "file": "REPLAY27.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 9700,
+          "first_observed_frame": 9700,
+          "nominal_seconds_from_source": [
+            147.5474,
+            147.5474
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138092,
+          "task7_wait": 1
+        },
+        "sequence": 115,
+        "file": "REPLAY27.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 9985,
+          "first_observed_frame": 9985,
+          "nominal_seconds_from_source": [
+            152.30215,
+            152.30215
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138094,
+          "task7_wait": 1
+        },
+        "sequence": 115,
+        "file": "REPLAY27.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 9988,
+          "first_observed_frame": 9989,
+          "nominal_seconds_from_source": [
+            152.3522,
+            152.36888333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138100,
+          "task7_wait": 1
+        },
+        "sequence": 115,
+        "file": "REPLAY27.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 9989,
+          "first_observed_frame": 9990,
+          "nominal_seconds_from_source": [
+            152.36888333333334,
+            152.38556666666668
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138113,
+          "task7_wait": 0
+        },
+        "sequence": 115,
+        "file": "REPLAY27.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 10083,
+          "first_observed_frame": 10084,
+          "nominal_seconds_from_source": [
+            153.93711666666667,
+            153.9538
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138118,
+          "task7_wait": 1
+        },
+        "sequence": 118,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 10084,
+          "first_observed_frame": 10085,
+          "nominal_seconds_from_source": [
+            153.9538,
+            153.97048333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138122,
+          "task7_wait": 181
+        },
+        "sequence": 118,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 10265,
+          "first_observed_frame": 10266,
+          "nominal_seconds_from_source": [
+            156.97348333333332,
+            156.99016666666665
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138124,
+          "task7_wait": 1
+        },
+        "sequence": 118,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 10267,
+          "first_observed_frame": 10267,
+          "nominal_seconds_from_source": [
+            157.00685,
+            157.00685
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138127,
+          "task7_wait": 0
+        },
+        "sequence": 119,
+        "file": "T_FLAG18.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 10354,
+          "first_observed_frame": 10355,
+          "nominal_seconds_from_source": [
+            158.4583,
+            158.47498333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138132,
+          "task7_wait": 1
+        },
+        "sequence": 121,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 10355,
+          "first_observed_frame": 10356,
+          "nominal_seconds_from_source": [
+            158.47498333333334,
+            158.49166666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138136,
+          "task7_wait": 181
+        },
+        "sequence": 121,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 10536,
+          "first_observed_frame": 10537,
+          "nominal_seconds_from_source": [
+            161.49466666666666,
+            161.51135
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138138,
+          "task7_wait": 1
+        },
+        "sequence": 121,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 10538,
+          "first_observed_frame": 10538,
+          "nominal_seconds_from_source": [
+            161.52803333333333,
+            161.52803333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138141,
+          "task7_wait": 0
+        },
+        "sequence": 122,
+        "file": "T_FLAG10.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 10625,
+          "first_observed_frame": 10626,
+          "nominal_seconds_from_source": [
+            162.97948333333332,
+            162.99616666666665
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138146,
+          "task7_wait": 1
+        },
+        "sequence": 124,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 10627,
+          "first_observed_frame": 10627,
+          "nominal_seconds_from_source": [
+            163.01285,
+            163.01285
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138150,
+          "task7_wait": 181
+        },
+        "sequence": 124,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 10808,
+          "first_observed_frame": 10808,
+          "nominal_seconds_from_source": [
+            166.03253333333333,
+            166.03253333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138152,
+          "task7_wait": 1
+        },
+        "sequence": 124,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 10808,
+          "first_observed_frame": 10809,
+          "nominal_seconds_from_source": [
+            166.03253333333333,
+            166.04921666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138155,
+          "task7_wait": 0
+        },
+        "sequence": 125,
+        "file": "T_FLAG11.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 10896,
+          "first_observed_frame": 10897,
+          "nominal_seconds_from_source": [
+            167.50066666666666,
+            167.51735
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138160,
+          "task7_wait": 1
+        },
+        "sequence": 127,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 10897,
+          "first_observed_frame": 10898,
+          "nominal_seconds_from_source": [
+            167.51735,
+            167.53403333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138164,
+          "task7_wait": 181
+        },
+        "sequence": 127,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 11079,
+          "first_observed_frame": 11079,
+          "nominal_seconds_from_source": [
+            170.55371666666667,
+            170.55371666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138166,
+          "task7_wait": 1
+        },
+        "sequence": 127,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 11079,
+          "first_observed_frame": 11080,
+          "nominal_seconds_from_source": [
+            170.55371666666667,
+            170.5704
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138169,
+          "task7_wait": 0
+        },
+        "sequence": 128,
+        "file": "T_FLAG12.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 11167,
+          "first_observed_frame": 11168,
+          "nominal_seconds_from_source": [
+            172.02185,
+            172.03853333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138174,
+          "task7_wait": 1
+        },
+        "sequence": 130,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 11168,
+          "first_observed_frame": 11169,
+          "nominal_seconds_from_source": [
+            172.03853333333333,
+            172.05521666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138178,
+          "task7_wait": 181
+        },
+        "sequence": 130,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 11349,
+          "first_observed_frame": 11350,
+          "nominal_seconds_from_source": [
+            175.05821666666668,
+            175.0749
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138180,
+          "task7_wait": 1
+        },
+        "sequence": 130,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 11351,
+          "first_observed_frame": 11351,
+          "nominal_seconds_from_source": [
+            175.09158333333335,
+            175.09158333333335
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138183,
+          "task7_wait": 0
+        },
+        "sequence": 131,
+        "file": "T_FLAG17.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 11438,
+          "first_observed_frame": 11439,
+          "nominal_seconds_from_source": [
+            176.54303333333334,
+            176.55971666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138188,
+          "task7_wait": 1
+        },
+        "sequence": 133,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 11440,
+          "first_observed_frame": 11440,
+          "nominal_seconds_from_source": [
+            176.5764,
+            176.5764
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138192,
+          "task7_wait": 181
+        },
+        "sequence": 133,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 11621,
+          "first_observed_frame": 11621,
+          "nominal_seconds_from_source": [
+            179.59608333333333,
+            179.59608333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138194,
+          "task7_wait": 1
+        },
+        "sequence": 133,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 11621,
+          "first_observed_frame": 11622,
+          "nominal_seconds_from_source": [
+            179.59608333333333,
+            179.61276666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138197,
+          "task7_wait": 0
+        },
+        "sequence": 134,
+        "file": "T_FLAG14.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 11709,
+          "first_observed_frame": 11710,
+          "nominal_seconds_from_source": [
+            181.06421666666665,
+            181.0809
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138202,
+          "task7_wait": 1
+        },
+        "sequence": 136,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 11710,
+          "first_observed_frame": 11711,
+          "nominal_seconds_from_source": [
+            181.0809,
+            181.09758333333335
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138206,
+          "task7_wait": 181
+        },
+        "sequence": 136,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 11892,
+          "first_observed_frame": 11892,
+          "nominal_seconds_from_source": [
+            184.11726666666667,
+            184.11726666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138208,
+          "task7_wait": 1
+        },
+        "sequence": 136,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 11892,
+          "first_observed_frame": 11893,
+          "nominal_seconds_from_source": [
+            184.11726666666667,
+            184.13395
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138211,
+          "task7_wait": 0
+        },
+        "sequence": 137,
+        "file": "T_FLAG15.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 11980,
+          "first_observed_frame": 11981,
+          "nominal_seconds_from_source": [
+            185.5854,
+            185.60208333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138216,
+          "task7_wait": 1
+        },
+        "sequence": 139,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 11981,
+          "first_observed_frame": 11982,
+          "nominal_seconds_from_source": [
+            185.60208333333333,
+            185.61876666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138220,
+          "task7_wait": 181
+        },
+        "sequence": 139,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12163,
+          "first_observed_frame": 12163,
+          "nominal_seconds_from_source": [
+            188.63845,
+            188.63845
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138222,
+          "task7_wait": 1
+        },
+        "sequence": 139,
+        "file": "MOJI32.BIN"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12163,
+          "first_observed_frame": 12164,
+          "nominal_seconds_from_source": [
+            188.63845,
+            188.65513333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138224,
+          "task7_wait": 0
+        },
+        "sequence": 140,
+        "file": "TEXGK2.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12203,
+          "first_observed_frame": 12204,
+          "nominal_seconds_from_source": [
+            189.30578333333332,
+            189.32246666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138238,
+          "task7_wait": 0
+        },
+        "sequence": 143,
+        "file": "TEXTM2.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12236,
+          "first_observed_frame": 12237,
+          "nominal_seconds_from_source": [
+            189.85633333333334,
+            189.87301666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138240,
+          "task7_wait": 0
+        },
+        "sequence": 145,
+        "file": "REPLAY03.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12295,
+          "first_observed_frame": 12296,
+          "nominal_seconds_from_source": [
+            190.84065,
+            190.85733333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138255,
+          "task7_wait": 1
+        },
+        "sequence": 145,
+        "file": "REPLAY03.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12341,
+          "first_observed_frame": 12342,
+          "nominal_seconds_from_source": [
+            191.60808333333333,
+            191.62476666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138257,
+          "task7_wait": 1
+        },
+        "sequence": 145,
+        "file": "REPLAY03.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12345,
+          "first_observed_frame": 12346,
+          "nominal_seconds_from_source": [
+            191.67481666666666,
+            191.6915
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138263,
+          "task7_wait": 0
+        },
+        "sequence": 146,
+        "file": "TEXTM7.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12379,
+          "first_observed_frame": 12380,
+          "nominal_seconds_from_source": [
+            192.24205,
+            192.25873333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138265,
+          "task7_wait": 0
+        },
+        "sequence": 148,
+        "file": "REPLAY05.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12401,
+          "first_observed_frame": 12402,
+          "nominal_seconds_from_source": [
+            192.60908333333333,
+            192.62576666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138280,
+          "task7_wait": 1
+        },
+        "sequence": 148,
+        "file": "REPLAY05.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12447,
+          "first_observed_frame": 12448,
+          "nominal_seconds_from_source": [
+            193.37651666666667,
+            193.3932
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138282,
+          "task7_wait": 1
+        },
+        "sequence": 148,
+        "file": "REPLAY05.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12451,
+          "first_observed_frame": 12452,
+          "nominal_seconds_from_source": [
+            193.44325,
+            193.45993333333334
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138283,
+          "task7_wait": 0
+        },
+        "sequence": 148,
+        "file": "REPLAY05.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12452,
+          "first_observed_frame": 12453,
+          "nominal_seconds_from_source": [
+            193.45993333333334,
+            193.47661666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138288,
+          "task7_wait": 0
+        },
+        "sequence": 149,
+        "file": "TEXTM8.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12486,
+          "first_observed_frame": 12486,
+          "nominal_seconds_from_source": [
+            194.02716666666666,
+            194.02716666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138290,
+          "task7_wait": 0
+        },
+        "sequence": 151,
+        "file": "REPLAY06.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12508,
+          "first_observed_frame": 12508,
+          "nominal_seconds_from_source": [
+            194.3942,
+            194.3942
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138305,
+          "task7_wait": 1
+        },
+        "sequence": 151,
+        "file": "REPLAY06.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12553,
+          "first_observed_frame": 12554,
+          "nominal_seconds_from_source": [
+            195.14495,
+            195.16163333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138307,
+          "task7_wait": 1
+        },
+        "sequence": 151,
+        "file": "REPLAY06.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12557,
+          "first_observed_frame": 12558,
+          "nominal_seconds_from_source": [
+            195.21168333333333,
+            195.22836666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138313,
+          "task7_wait": 0
+        },
+        "sequence": 152,
+        "file": "TEXHM1.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12591,
+          "first_observed_frame": 12592,
+          "nominal_seconds_from_source": [
+            195.77891666666667,
+            195.7956
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138315,
+          "task7_wait": 0
+        },
+        "sequence": 154,
+        "file": "REPLAY02.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12613,
+          "first_observed_frame": 12614,
+          "nominal_seconds_from_source": [
+            196.14595,
+            196.16263333333333
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138330,
+          "task7_wait": 1
+        },
+        "sequence": 154,
+        "file": "REPLAY02.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12674,
+          "first_observed_frame": 12675,
+          "nominal_seconds_from_source": [
+            197.16363333333334,
+            197.18031666666667
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138332,
+          "task7_wait": 1
+        },
+        "sequence": 154,
+        "file": "REPLAY02.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12679,
+          "first_observed_frame": 12679,
+          "nominal_seconds_from_source": [
+            197.24705,
+            197.24705
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138336,
+          "task7_wait": 30
+        },
+        "sequence": 154,
+        "file": "REPLAY02.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12708,
+          "first_observed_frame": 12709,
+          "nominal_seconds_from_source": [
+            197.73086666666666,
+            197.74755
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101138338,
+          "task7_wait": 1
+        },
+        "sequence": 154,
+        "file": "REPLAY02.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12709,
+          "first_observed_frame": 12710,
+          "nominal_seconds_from_source": [
+            197.74755,
+            197.76423333333332
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 0,
+          "script_start": 101137473,
+          "script_cursor": 101138339,
+          "task7_wait": 0
+        },
+        "sequence": 154,
+        "file": "REPLAY02.DAT"
+      },
+      {
+        "bracket": {
+          "previous_observed_frame": 12711,
+          "first_observed_frame": 12711,
+          "nominal_seconds_from_source": [
+            197.78091666666666,
+            197.78091666666666
+          ]
+        },
+        "scene": 3,
+        "montage": {
+          "variant": 1,
+          "bank": 5,
+          "busy": 0,
+          "script_start": 101137473,
+          "script_cursor": 101138339,
+          "task7_wait": 0
+        },
+        "sequence": 154,
+        "file": "REPLAY02.DAT"
+      }
+    ],
+    "busy_windows": [
+      {
+        "begin": {
+          "previous_observed_frame": 1770,
+          "first_observed_frame": 1771,
+          "nominal_seconds_from_source": [
+            15.248566666666667,
+            15.26525
+          ]
+        },
+        "start_montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 1,
+          "script_start": 101137473,
+          "script_cursor": 101137477,
+          "task7_wait": 0
+        },
+        "start_scene": 3,
+        "censored_start": false,
+        "end": {
+          "previous_observed_frame": 12709,
+          "first_observed_frame": 12710,
+          "nominal_seconds_from_source": [
+            197.74755,
+            197.76423333333332
+          ]
+        },
+        "end_montage": {
+          "variant": 0,
+          "bank": 5,
+          "busy": 0,
+          "script_start": 101137473,
+          "script_cursor": 101138339,
+          "task7_wait": 0
+        },
+        "end_scene": 3,
+        "censored_end": false,
+        "duration_frame_bounds": [
+          10938,
+          10940
+        ],
+        "duration_seconds_bounds": [
+          182.4823,
+          182.51566666666668
+        ],
+        "end_classification": "busy fell on a neutral-input capture",
+        "zero_intervals_at_least_100ms_after_first_signal_during_busy_nominal": [
+          {
+            "start_seconds": 76.17020408163265,
+            "end_exclusive_seconds": 76.2995238095238,
+            "seconds": 0.12931972789115775
+          },
+          {
+            "start_seconds": 135.59224489795918,
+            "end_exclusive_seconds": 135.72149659863945,
+            "seconds": 0.12925170068027114
+          },
+          {
+            "start_seconds": 195.0118820861678,
+            "end_exclusive_seconds": 195.14092970521543,
+            "seconds": 0.12904761904763973
+          }
+        ],
+        "total_seconds_of_those_intervals": 0.3876190476190686
+      }
+    ],
+    "source": {
+      "variant": 0,
+      "bank": 0,
+      "busy": 0,
+      "script_start": 0,
+      "script_cursor": 0,
+      "task7_wait": 0
+    },
+    "final": {
+      "variant": 1,
+      "bank": 5,
+      "busy": 0,
+      "script_start": 101137473,
+      "script_cursor": 101138339,
+      "task7_wait": 0
+    },
+    "scope": "Live HWRAM montage states with native-frame brackets. Visual-script cursor changes are distinct from musical-event cursor changes. Busy falling edge with neutral input identifies an observed end of the scripted activity; no rendered-frame assertion."
+  },
+  "read_service_duration_seconds_bounds": [
+    63.747016666666596,
+    67.2672
+  ],
+  "sound_endpoints": {
+    "source": {
+      "mca_path": "/tmp/tecmo-v93-runs/aa_title/emulator_state/mcs/game.fd7bd2ce2846f58ca0665e74a1fb7e52.mca",
+      "mca_sha256": "bdc94c589d72feffe64ca68d680c3424d2d719184c36fdc2db35e0d6da931ec0",
+      "serialized_scsp_ram_sha256": "b00eb70e631a1f70d6246fe459ff86df74f9b64802cb769a7608c0efb4546030",
+      "word_serialization": {
+        "method": "swap each serialized 16-bit word",
+        "serialized_prefix32": "000000a0000000100000c4170000ce170000e8170000e8170000e8170000e817",
+        "cpu_prefix32": "0000a00000001000000017c4000017ce000017e8000017e8000017e8000017e8",
+        "frozen_driver_prefix32": "0000a00000001000000017c4000017ce000017e8000017e8000017e8000017e8",
+        "prefix_matches_exact_driver": true,
+        "driver_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+        "known_driver_130_map_applies": true
+      },
+      "history": {
+        "next_write_offset": 48,
+        "valid_index": true,
+        "nonzero_record_count": 3,
+        "unused_suffix_all_zero": true,
+        "ordered_nonzero_records": [
+          {
+            "slot": 0,
+            "address": "0x00800",
+            "raw_serialized_hex": "000d0000000000000000000000000100",
+            "cpu_big_endian_hex": "0d000000000000000000000000000001",
+            "nonzero": true,
+            "command_id": 13,
+            "sequence_parameter": 0
+          },
+          {
+            "slot": 1,
+            "address": "0x00810",
+            "raw_serialized_hex": "000c0000000000000000000000000100",
+            "cpu_big_endian_hex": "0c000000000000000000000000000001",
+            "nonzero": true,
+            "command_id": 12,
+            "sequence_parameter": 0
+          },
+          {
+            "slot": 2,
+            "address": "0x00820",
+            "raw_serialized_hex": "00080000000000000000000000000000",
+            "cpu_big_endian_hex": "08000000000000000000000000000000",
+            "nonzero": true,
+            "command_id": 8,
+            "sequence_parameter": 0
+          }
+        ],
+        "last_start_sequence0_index_in_order": null,
+        "stop_sequence0_records_after_last_start": [],
+        "ring_raw_file": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/analysis_capture/post_reset/aa_demo/source_scsp_ring_serialized.bin",
+        "ring_raw_sha256": "c144eb128136f5eb30aa0cfe441e87d5285a1030bd6110a72f33464a799201ab",
+        "scope": "Driver circular history only. Prefix with an all-zero suffix is recorded as observed; absence of older/overwritten commands is not independently guaranteed. Current-command buffer is not counted as already processed history."
+      },
+      "current_command_buffer_0420_hex": "00000004000000000000000000000000",
+      "position_sequence0_raw_07b0": 0,
+      "sequence_states": [
+        {
+          "sequence": 0,
+          "work_address": "0x04d7c",
+          "cpu_big_endian_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "raw_serialized_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "status_byte_at_0780_plus_2n": 0,
+          "paired_byte": 0,
+          "event_cursor": 0,
+          "saved_event_loop_start": 0,
+          "reference_return": 0,
+          "event_base": 0,
+          "next_tempo": 0,
+          "saved_tempo_loop_start": 0,
+          "reference_counter": 0,
+          "cursor_bytes_hex": "0000a00000001000000017c4000017ce"
+        },
+        {
+          "sequence": 1,
+          "work_address": "0x04d9c",
+          "cpu_big_endian_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "raw_serialized_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "status_byte_at_0780_plus_2n": 0,
+          "paired_byte": 0,
+          "event_cursor": 0,
+          "saved_event_loop_start": 0,
+          "reference_return": 0,
+          "event_base": 0,
+          "next_tempo": 0,
+          "saved_tempo_loop_start": 0,
+          "reference_counter": 0,
+          "cursor_bytes_hex": "0000a00000001000000017c4000017ce"
+        },
+        {
+          "sequence": 2,
+          "work_address": "0x04dbc",
+          "cpu_big_endian_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "raw_serialized_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "status_byte_at_0780_plus_2n": 0,
+          "paired_byte": 0,
+          "event_cursor": 0,
+          "saved_event_loop_start": 0,
+          "reference_return": 0,
+          "event_base": 0,
+          "next_tempo": 0,
+          "saved_tempo_loop_start": 0,
+          "reference_counter": 0,
+          "cursor_bytes_hex": "0000a00000001000000017c4000017ce"
+        },
+        {
+          "sequence": 3,
+          "work_address": "0x04ddc",
+          "cpu_big_endian_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "raw_serialized_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "status_byte_at_0780_plus_2n": 0,
+          "paired_byte": 0,
+          "event_cursor": 0,
+          "saved_event_loop_start": 0,
+          "reference_return": 0,
+          "event_base": 0,
+          "next_tempo": 0,
+          "saved_tempo_loop_start": 0,
+          "reference_counter": 0,
+          "cursor_bytes_hex": "0000a00000001000000017c4000017ce"
+        },
+        {
+          "sequence": 4,
+          "work_address": "0x04dfc",
+          "cpu_big_endian_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "raw_serialized_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "status_byte_at_0780_plus_2n": 0,
+          "paired_byte": 0,
+          "event_cursor": 0,
+          "saved_event_loop_start": 0,
+          "reference_return": 0,
+          "event_base": 0,
+          "next_tempo": 0,
+          "saved_tempo_loop_start": 0,
+          "reference_counter": 0,
+          "cursor_bytes_hex": "0000a00000001000000017c4000017ce"
+        },
+        {
+          "sequence": 5,
+          "work_address": "0x04e1c",
+          "cpu_big_endian_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "raw_serialized_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "status_byte_at_0780_plus_2n": 0,
+          "paired_byte": 0,
+          "event_cursor": 0,
+          "saved_event_loop_start": 0,
+          "reference_return": 0,
+          "event_base": 0,
+          "next_tempo": 0,
+          "saved_tempo_loop_start": 0,
+          "reference_counter": 0,
+          "cursor_bytes_hex": "0000a00000001000000017c4000017ce"
+        },
+        {
+          "sequence": 6,
+          "work_address": "0x04e3c",
+          "cpu_big_endian_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "raw_serialized_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "status_byte_at_0780_plus_2n": 0,
+          "paired_byte": 0,
+          "event_cursor": 0,
+          "saved_event_loop_start": 0,
+          "reference_return": 0,
+          "event_base": 0,
+          "next_tempo": 0,
+          "saved_tempo_loop_start": 0,
+          "reference_counter": 0,
+          "cursor_bytes_hex": "0000a00000001000000017c4000017ce"
+        },
+        {
+          "sequence": 7,
+          "work_address": "0x04e5c",
+          "cpu_big_endian_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "raw_serialized_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "status_byte_at_0780_plus_2n": 0,
+          "paired_byte": 0,
+          "event_cursor": 0,
+          "saved_event_loop_start": 0,
+          "reference_return": 0,
+          "event_base": 0,
+          "next_tempo": 0,
+          "saved_tempo_loop_start": 0,
+          "reference_counter": 0,
+          "cursor_bytes_hex": "0000a00000001000000017c4000017ce"
+        }
+      ],
+      "tempo_sequence0": {
+        "valid_address": true,
+        "pointer_0450": 28672,
+        "base": 37120,
+        "record_cpu_hex": "000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "resolution": 0,
+        "tempo_microseconds": 0,
+        "last_tempo_delta": 0,
+        "advance_Q8": 0,
+        "event_countdown": 0,
+        "tempo_countdown": 0,
+        "base_advance_Q8": 0,
+        "map": "Sequence0: BE32[SCSP0450]+2100; other sequences have stride60"
+      },
+      "mvol_raw_byte": "0f",
+      "m68k_pc": 4322,
+      "demo_seq_asset": {
+        "iso_identifier": "SE_05.SEQ;1",
+        "sha256": "05377dd70972ba04f1ccf1147b859b83bb300a8a3118d43f3dd8e0ae8105c84d",
+        "bytes": 10072,
+        "full_asset_match_offset": null,
+        "full_asset_match_unique": false
+      },
+      "scope": "Endpoint SCSP state, not a live musical-pointer trace. A saved loop pointer proves marker state only; backward references can also reduce event cursor. Loop repetition requires time-series/capture evidence plus static control-flow analysis."
+    },
+    "final": {
+      "mca_path": "/tmp/tecmo-v93-runs/aa_demo/emulator_state/mcs/game.fd7bd2ce2846f58ca0665e74a1fb7e52.mca",
+      "mca_sha256": "b21d9e71ebf4b8a34bef9434ae3a67ea07b64a91822e861562d3d0966da89ba2",
+      "serialized_scsp_ram_sha256": "9a7e1d92a95123da9e53cc7b7c5b4baa3cd20cfb213b93602981daf499b4cda2",
+      "word_serialization": {
+        "method": "swap each serialized 16-bit word",
+        "serialized_prefix32": "000000a0000000100000c4170000ce170000e8170000e8170000e8170000e817",
+        "cpu_prefix32": "0000a00000001000000017c4000017ce000017e8000017e8000017e8000017e8",
+        "frozen_driver_prefix32": "0000a00000001000000017c4000017ce000017e8000017e8000017e8000017e8",
+        "prefix_matches_exact_driver": true,
+        "driver_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+        "known_driver_130_map_applies": true
+      },
+      "history": {
+        "next_write_offset": 96,
+        "valid_index": true,
+        "nonzero_record_count": 6,
+        "unused_suffix_all_zero": true,
+        "ordered_nonzero_records": [
+          {
+            "slot": 0,
+            "address": "0x00800",
+            "raw_serialized_hex": "000d0000000000000000000000000100",
+            "cpu_big_endian_hex": "0d000000000000000000000000000001",
+            "nonzero": true,
+            "command_id": 13,
+            "sequence_parameter": 0
+          },
+          {
+            "slot": 1,
+            "address": "0x00810",
+            "raw_serialized_hex": "000c0000000000000000000000000100",
+            "cpu_big_endian_hex": "0c000000000000000000000000000001",
+            "nonzero": true,
+            "command_id": 12,
+            "sequence_parameter": 0
+          },
+          {
+            "slot": 2,
+            "address": "0x00820",
+            "raw_serialized_hex": "00080000000000000000000000000000",
+            "cpu_big_endian_hex": "08000000000000000000000000000000",
+            "nonzero": true,
+            "command_id": 8,
+            "sequence_parameter": 0
+          },
+          {
+            "slot": 3,
+            "address": "0x00830",
+            "raw_serialized_hex": "00057f00000000000000000000008019",
+            "cpu_big_endian_hex": "0500007f000000000000000000001980",
+            "nonzero": true,
+            "command_id": 5,
+            "sequence_parameter": 0
+          },
+          {
+            "slot": 4,
+            "address": "0x00840",
+            "raw_serialized_hex": "00010000010100000000000000000000",
+            "cpu_big_endian_hex": "01000000010100000000000000000000",
+            "nonzero": true,
+            "command_id": 1,
+            "sequence_parameter": 0
+          },
+          {
+            "slot": 5,
+            "address": "0x00850",
+            "raw_serialized_hex": "00020000000000000000000000003461",
+            "cpu_big_endian_hex": "02000000000000000000000000006134",
+            "nonzero": true,
+            "command_id": 2,
+            "sequence_parameter": 0
+          }
+        ],
+        "last_start_sequence0_index_in_order": 4,
+        "stop_sequence0_records_after_last_start": [
+          {
+            "slot": 5,
+            "address": "0x00850",
+            "raw_serialized_hex": "00020000000000000000000000003461",
+            "cpu_big_endian_hex": "02000000000000000000000000006134",
+            "nonzero": true,
+            "command_id": 2,
+            "sequence_parameter": 0
+          }
+        ],
+        "ring_raw_file": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/analysis_capture/post_reset/aa_demo/final_scsp_ring_serialized.bin",
+        "ring_raw_sha256": "a5c78780d9d9274ffce4f002269eaff6037b25882042862b52fd2aa51d4bb022",
+        "scope": "Driver circular history only. Prefix with an all-zero suffix is recorded as observed; absence of older/overwritten commands is not independently guaranteed. Current-command buffer is not counted as already processed history."
+      },
+      "current_command_buffer_0420_hex": "00014004000000000000000000000000",
+      "position_sequence0_raw_07b0": 1809,
+      "sequence_states": [
+        {
+          "sequence": 0,
+          "work_address": "0x04d7c",
+          "cpu_big_endian_hex": "0006c9770006c6a80006c9bc0006c6a60006c6a60006c69e0b00000000000000",
+          "raw_serialized_hex": "060077c90600a8c60600bcc90600a6c60600a6c606009ec6000b000000000000",
+          "status_byte_at_0780_plus_2n": 0,
+          "paired_byte": 0,
+          "event_cursor": 444791,
+          "saved_event_loop_start": 444072,
+          "reference_return": 444860,
+          "event_base": 444070,
+          "next_tempo": 444070,
+          "saved_tempo_loop_start": 444062,
+          "reference_counter": 11,
+          "cursor_bytes_hex": "0753750b0007535a0c0c074c750b0007"
+        },
+        {
+          "sequence": 1,
+          "work_address": "0x04d9c",
+          "cpu_big_endian_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "raw_serialized_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "status_byte_at_0780_plus_2n": 0,
+          "paired_byte": 0,
+          "event_cursor": 0,
+          "saved_event_loop_start": 0,
+          "reference_return": 0,
+          "event_base": 0,
+          "next_tempo": 0,
+          "saved_tempo_loop_start": 0,
+          "reference_counter": 0,
+          "cursor_bytes_hex": "0000a00000001000000017c4000017ce"
+        },
+        {
+          "sequence": 2,
+          "work_address": "0x04dbc",
+          "cpu_big_endian_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "raw_serialized_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "status_byte_at_0780_plus_2n": 0,
+          "paired_byte": 0,
+          "event_cursor": 0,
+          "saved_event_loop_start": 0,
+          "reference_return": 0,
+          "event_base": 0,
+          "next_tempo": 0,
+          "saved_tempo_loop_start": 0,
+          "reference_counter": 0,
+          "cursor_bytes_hex": "0000a00000001000000017c4000017ce"
+        },
+        {
+          "sequence": 3,
+          "work_address": "0x04ddc",
+          "cpu_big_endian_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "raw_serialized_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "status_byte_at_0780_plus_2n": 0,
+          "paired_byte": 0,
+          "event_cursor": 0,
+          "saved_event_loop_start": 0,
+          "reference_return": 0,
+          "event_base": 0,
+          "next_tempo": 0,
+          "saved_tempo_loop_start": 0,
+          "reference_counter": 0,
+          "cursor_bytes_hex": "0000a00000001000000017c4000017ce"
+        },
+        {
+          "sequence": 4,
+          "work_address": "0x04dfc",
+          "cpu_big_endian_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "raw_serialized_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "status_byte_at_0780_plus_2n": 0,
+          "paired_byte": 0,
+          "event_cursor": 0,
+          "saved_event_loop_start": 0,
+          "reference_return": 0,
+          "event_base": 0,
+          "next_tempo": 0,
+          "saved_tempo_loop_start": 0,
+          "reference_counter": 0,
+          "cursor_bytes_hex": "0000a00000001000000017c4000017ce"
+        },
+        {
+          "sequence": 5,
+          "work_address": "0x04e1c",
+          "cpu_big_endian_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "raw_serialized_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "status_byte_at_0780_plus_2n": 0,
+          "paired_byte": 0,
+          "event_cursor": 0,
+          "saved_event_loop_start": 0,
+          "reference_return": 0,
+          "event_base": 0,
+          "next_tempo": 0,
+          "saved_tempo_loop_start": 0,
+          "reference_counter": 0,
+          "cursor_bytes_hex": "0000a00000001000000017c4000017ce"
+        },
+        {
+          "sequence": 6,
+          "work_address": "0x04e3c",
+          "cpu_big_endian_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "raw_serialized_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "status_byte_at_0780_plus_2n": 0,
+          "paired_byte": 0,
+          "event_cursor": 0,
+          "saved_event_loop_start": 0,
+          "reference_return": 0,
+          "event_base": 0,
+          "next_tempo": 0,
+          "saved_tempo_loop_start": 0,
+          "reference_counter": 0,
+          "cursor_bytes_hex": "0000a00000001000000017c4000017ce"
+        },
+        {
+          "sequence": 7,
+          "work_address": "0x04e5c",
+          "cpu_big_endian_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "raw_serialized_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+          "status_byte_at_0780_plus_2n": 0,
+          "paired_byte": 0,
+          "event_cursor": 0,
+          "saved_event_loop_start": 0,
+          "reference_return": 0,
+          "event_base": 0,
+          "next_tempo": 0,
+          "saved_tempo_loop_start": 0,
+          "reference_counter": 0,
+          "cursor_bytes_hex": "0000a00000001000000017c4000017ce"
+        }
+      ],
+      "tempo_sequence0": {
+        "valid_address": true,
+        "pointer_0450": 28672,
+        "base": 37120,
+        "record_cpu_hex": "00000000010000300006454e00001ab80006c68e0000003b000005040019790e0c0000000000000000000c000097515a0000003b1e000000000007b0000007800000000000000000000000000000000000000000000000000000000000000000",
+        "resolution": 48,
+        "tempo_microseconds": 410958,
+        "last_tempo_delta": 6840,
+        "advance_Q8": 59,
+        "event_countdown": 1284,
+        "tempo_countdown": 1669390,
+        "base_advance_Q8": 59,
+        "map": "Sequence0: BE32[SCSP0450]+2100; other sequences have stride60"
+      },
+      "mvol_raw_byte": "0f",
+      "m68k_pc": 4888,
+      "demo_seq_asset": {
+        "iso_identifier": "SE_05.SEQ;1",
+        "sha256": "05377dd70972ba04f1ccf1147b859b83bb300a8a3118d43f3dd8e0ae8105c84d",
+        "bytes": 10072,
+        "full_asset_match_offset": 443990,
+        "full_asset_match_unique": true
+      },
+      "scope": "Endpoint SCSP state, not a live musical-pointer trace. A saved loop pointer proves marker state only; backward references can also reduce event cursor. Loop repetition requires time-series/capture evidence plus static control-flow analysis."
+    }
+  },
+  "sound_map_provenance": {
+    "driver_sha256_required": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+    "state_base": "0x4d7c+32*n",
+    "status_base": "0x0780+2*n",
+    "ring": "0x0800..0x1000",
+    "ring_index": "0x041a",
+    "reference": "/workspace/scratch/2f91e6fc1137/tecmo-v93-work/analysis_demo/sg_drv_130_linear_disassembly.txt",
+    "reference_sha256": "8b123d354a8db07b7c0faf0e1489ecfd31bd48a93090a8f64900c49c2487ff35",
+    "limits": "Map supplied and verified by the independent sound investigation against driver1.30; no pointer semantic inferred from numeric direction alone."
+  },
+  "observation_status": {
+    "old_pre_reset_evidence_reused": false,
+    "original_helper_false_retained": true,
+    "independent_continuation_evidence_passes": true,
+    "full_audition_performed": false,
+    "video_frame_timeline_available": false
+  },
+  "protected_inputs_unchanged_after_analysis": true
+}
