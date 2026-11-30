@@ -64,6 +64,16 @@ int main(void)
 {
     TwcCdFile file; unsigned i, before, malformed; char name[32];
     fixture();
+    check(twc_cd_kit_key(0)==0 && twc_cd_kit_key("")==0,"empty kit key rejected");
+    for (i=0;i<19;++i) {
+        sprintf(name,"TEXTM%u.DAT",i);
+        check(twc_cd_kit_key(name)==i+1,"home exact key");
+        sprintf(name,"TEXHM%u.DAT",i);
+        check(twc_cd_kit_key(name)==i+20,"away exact key");
+    }
+    check(twc_cd_kit_key("TEXTM01.DAT")==0 && twc_cd_kit_key("TEXTM19.DAT")==0
+          && twc_cd_kit_key("TEXTM1.BIN")==0 && twc_cd_kit_key("textm1.dat")==0
+          && twc_cd_kit_key("BG_TM00.BIN")==0,"invalid names cannot alias a kit");
     check(twc_cd_find_root("OTHER.DAT",&file)==0 && file.lba==77, "cold unknown keeps first duplicate");
     check(io==5,"cold lookup reads PVD and entire four-sector directory once");
     before=io;

@@ -19,7 +19,9 @@ static const struct { char stem[6]; twc_cd_u8 count, base; } fast_families[] = {
 static twc_cd_u32 fast_extents[TWC_CD_FAST_COUNT];
 static twc_cd_u32 fast_ready;
 #if TWC_CONSOLE_CD_COMPRESSION
-static twc_cd_u32 fast_encoded[(TWC_CD_FAST_COUNT+31)/32];
+/* Constant byte masks avoid SH2's variable-shift libgcc helper. */
+static const twc_cd_u8 fast_bit[8] = {1,2,4,8,16,32,64,128};
+static twc_cd_u8 fast_encoded[(TWC_CD_FAST_COUNT+7)/8];
 #endif
 
 static int fast_slot(const char *name, twc_cd_u32 n)

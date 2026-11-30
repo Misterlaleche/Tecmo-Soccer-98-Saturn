@@ -64,6 +64,10 @@ int twc_cd_read_at(twc_cd_u32 lba, twc_cd_u32 file_length,
  */
 int twc_cd_find_root(const char *name, TwcCdFile *file);
 
+/* Console selector cache keys: exact TEXTM0..18 / TEXHM0..18 names only.
+ * Returns 1..38, or zero for every other input; performs no I/O. */
+unsigned twc_cd_kit_key(const char *name);
+
 /* Optional small fixed-index lookup. No table is embedded by this component.
  * At most 234 entries, names are zero-padded or exactly 12 bytes.
  */
