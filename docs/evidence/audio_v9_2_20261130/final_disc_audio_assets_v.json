@@ -1,0 +1,584 @@
+{
+  "schema": "twc98-final-disc-audio-assets-v1",
+  "scope": "Read-only complete BIN-to-ISO user-data equality and PyCdlib extraction of original audio resources; no playback or audio engine execution.",
+  "static_audit": {
+    "path": "/workspace/scratch/2f91e6fc1137/tecmo-audio-v92/audit/audio_static_audit.json",
+    "sha256": "a040b32baf6f93f335de9fd1775c0cb7e68c365f26fa6c629d794070f08e9179"
+  },
+  "parser_module": "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/python_deps/pycdlib/__init__.py",
+  "script_sha256": "a65adde4539b4ce7f125325066a659eef49ae08b145a7db0c4605df1b1a1d529",
+  "passed": true,
+  "profiles": [
+    {
+      "profile": "V",
+      "target": "CD_MODE",
+      "build": "/workspace/scratch/2f91e6fc1137/tecmo-audio-v92/build_v_recovered",
+      "passed": true,
+      "check_count": 27,
+      "checks": [
+        {
+          "name": "exact historical final BIN identity",
+          "passed": true,
+          "expected_sha256": "e1d9cde6fbc3a550cdccb54feb522ed22f6ca02f524e22c97fc35fe54a71909d",
+          "source": "/workspace/scratch/2f91e6fc1137/tecmo-v9/docs/evidence/console_v9_2_20261130/release_acceptance_v.json"
+        },
+        {
+          "name": "freeze identity: game.bin",
+          "passed": true
+        },
+        {
+          "name": "freeze identity: game.iso",
+          "passed": true
+        },
+        {
+          "name": "freeze identity: game.cue",
+          "passed": true
+        },
+        {
+          "name": "freeze identity: payload_manifest.json",
+          "passed": true
+        },
+        {
+          "name": "target profile",
+          "passed": true
+        },
+        {
+          "name": "original ISO metadata identity",
+          "passed": true
+        },
+        {
+          "name": "single data track with zero input offset",
+          "passed": true,
+          "cue": "FILE \"game.bin\" BINARY\n  TRACK 01 MODE1/2352\n    INDEX 01 00:00:00\n    POSTGAP 00:02:00\n"
+        },
+        {
+          "name": "complete Mode1 sector count",
+          "passed": true,
+          "sectors": 7056
+        },
+        {
+          "name": "Mode1 sync mode and MSF headers on every sector",
+          "passed": true,
+          "sync_mismatches": [],
+          "mode_mismatches": [],
+          "msf_mismatches": []
+        },
+        {
+          "name": "all BIN user-data bytes equal full ISO",
+          "passed": true,
+          "extracted_iso_sha256": "9935ff0386cd4dc37399401cde390e14c47ed5e128989b46e9b32c4cb89d3a21",
+          "extracted_iso_bytes": 14450688
+        },
+        {
+          "name": "iso: exact audio directory inventory",
+          "passed": true,
+          "names": [
+            "SE_00.BIN;1",
+            "SE_00.SEQ;1",
+            "SE_03.BIN;1",
+            "SE_03.SEQ;1",
+            "SE_04.BIN;1",
+            "SE_04.SEQ;1",
+            "SE_05.BIN;1",
+            "SE_05.SEQ;1",
+            "SE_06.BIN;1",
+            "SE_06.SEQ;1",
+            "SE_07.BIN;1",
+            "SE_07.SEQ;1",
+            "SG_DRV.DAT;1"
+          ]
+        },
+        {
+          "name": "bin_user_data: exact audio directory inventory",
+          "passed": true,
+          "names": [
+            "SE_00.BIN;1",
+            "SE_00.SEQ;1",
+            "SE_03.BIN;1",
+            "SE_03.SEQ;1",
+            "SE_04.BIN;1",
+            "SE_04.SEQ;1",
+            "SE_05.BIN;1",
+            "SE_05.SEQ;1",
+            "SE_06.BIN;1",
+            "SE_06.SEQ;1",
+            "SE_07.BIN;1",
+            "SE_07.SEQ;1",
+            "SG_DRV.DAT;1"
+          ]
+        },
+        {
+          "name": "original audio inside both images: SG_DRV.DAT",
+          "passed": true
+        },
+        {
+          "name": "original audio inside both images: SE_00.SEQ",
+          "passed": true
+        },
+        {
+          "name": "original audio inside both images: SE_00.BIN",
+          "passed": true
+        },
+        {
+          "name": "original audio inside both images: SE_03.SEQ",
+          "passed": true
+        },
+        {
+          "name": "original audio inside both images: SE_03.BIN",
+          "passed": true
+        },
+        {
+          "name": "original audio inside both images: SE_04.SEQ",
+          "passed": true
+        },
+        {
+          "name": "original audio inside both images: SE_04.BIN",
+          "passed": true
+        },
+        {
+          "name": "original audio inside both images: SE_05.SEQ",
+          "passed": true
+        },
+        {
+          "name": "original audio inside both images: SE_05.BIN",
+          "passed": true
+        },
+        {
+          "name": "original audio inside both images: SE_06.SEQ",
+          "passed": true
+        },
+        {
+          "name": "original audio inside both images: SE_06.BIN",
+          "passed": true
+        },
+        {
+          "name": "original audio inside both images: SE_07.SEQ",
+          "passed": true
+        },
+        {
+          "name": "original audio inside both images: SE_07.BIN",
+          "passed": true
+        },
+        {
+          "name": "image and metadata inputs remained unchanged during audit",
+          "passed": true
+        }
+      ],
+      "images": {
+        "game.bin": {
+          "bytes": 16595712,
+          "sha256": "e1d9cde6fbc3a550cdccb54feb522ed22f6ca02f524e22c97fc35fe54a71909d"
+        },
+        "game.iso": {
+          "bytes": 14450688,
+          "sha256": "9935ff0386cd4dc37399401cde390e14c47ed5e128989b46e9b32c4cb89d3a21"
+        },
+        "game.cue": {
+          "bytes": 88,
+          "sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+        },
+        "payload_manifest.json": {
+          "bytes": 338949,
+          "sha256": "c90173cea7058f3e9fb64086c4c222932ea4d70df1e781ce212f4a2f81bce570"
+        },
+        "freeze_manifest.json": {
+          "bytes": 32315,
+          "sha256": "820c512ecf6291dbef7bdf1118be392c7903909005a7be28bd43dc54a875422c"
+        },
+        "game.iso.meta.json": {
+          "bytes": 52788,
+          "sha256": "824a86c3985c99f0ec49f1275bee688f4d249faa4efbec84319a2083cbe64180"
+        }
+      },
+      "sector_count": 7056,
+      "resource_count": 13,
+      "resource_bytes": 2231608,
+      "resources": [
+        {
+          "name": "SG_DRV.DAT",
+          "iso_path": "/SG_DRV.DAT;1",
+          "bytes": 23920,
+          "sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+          "extracted": {
+            "iso": {
+              "bytes": 23920,
+              "sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+              "extent_lba": 5013,
+              "directory_bytes": 23920
+            },
+            "bin_user_data": {
+              "bytes": 23920,
+              "sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+              "extent_lba": 5013,
+              "directory_bytes": 23920
+            }
+          },
+          "checks": {
+            "ISO_matches_original_audio_audit": true,
+            "BIN_matches_original_audio_audit": true,
+            "ISO_BIN_records_equal": true,
+            "directory_and_metadata_match": true,
+            "payload_manifest_matches_original": true,
+            "raw_audio": true
+          },
+          "passed": true
+        },
+        {
+          "name": "SE_00.SEQ",
+          "iso_path": "/SE_00.SEQ;1",
+          "bytes": 2580,
+          "sha256": "df17c5fd92d44d5d4aa87049ac2fb859d66e2c96ebff937e9684823349270e9a",
+          "extracted": {
+            "iso": {
+              "bytes": 2580,
+              "sha256": "df17c5fd92d44d5d4aa87049ac2fb859d66e2c96ebff937e9684823349270e9a",
+              "extent_lba": 4155,
+              "directory_bytes": 2580
+            },
+            "bin_user_data": {
+              "bytes": 2580,
+              "sha256": "df17c5fd92d44d5d4aa87049ac2fb859d66e2c96ebff937e9684823349270e9a",
+              "extent_lba": 4155,
+              "directory_bytes": 2580
+            }
+          },
+          "checks": {
+            "ISO_matches_original_audio_audit": true,
+            "BIN_matches_original_audio_audit": true,
+            "ISO_BIN_records_equal": true,
+            "directory_and_metadata_match": true,
+            "payload_manifest_matches_original": true,
+            "raw_audio": true
+          },
+          "passed": true
+        },
+        {
+          "name": "SE_00.BIN",
+          "iso_path": "/SE_00.BIN;1",
+          "bytes": 465000,
+          "sha256": "d45a3dad019d5e7af5e7c6df7f51e4bb78beb60f91a6b7c4a3277109ead14038",
+          "extracted": {
+            "iso": {
+              "bytes": 465000,
+              "sha256": "d45a3dad019d5e7af5e7c6df7f51e4bb78beb60f91a6b7c4a3277109ead14038",
+              "extent_lba": 3927,
+              "directory_bytes": 465000
+            },
+            "bin_user_data": {
+              "bytes": 465000,
+              "sha256": "d45a3dad019d5e7af5e7c6df7f51e4bb78beb60f91a6b7c4a3277109ead14038",
+              "extent_lba": 3927,
+              "directory_bytes": 465000
+            }
+          },
+          "checks": {
+            "ISO_matches_original_audio_audit": true,
+            "BIN_matches_original_audio_audit": true,
+            "ISO_BIN_records_equal": true,
+            "directory_and_metadata_match": true,
+            "payload_manifest_matches_original": true,
+            "raw_audio": true
+          },
+          "passed": true
+        },
+        {
+          "name": "SE_03.SEQ",
+          "iso_path": "/SE_03.SEQ;1",
+          "bytes": 112,
+          "sha256": "dbaa394d7c58731781ae72e1ad4af17a92497b0cbc2f7868f8544a644bf1f4d1",
+          "extracted": {
+            "iso": {
+              "bytes": 112,
+              "sha256": "dbaa394d7c58731781ae72e1ad4af17a92497b0cbc2f7868f8544a644bf1f4d1",
+              "extent_lba": 4191,
+              "directory_bytes": 112
+            },
+            "bin_user_data": {
+              "bytes": 112,
+              "sha256": "dbaa394d7c58731781ae72e1ad4af17a92497b0cbc2f7868f8544a644bf1f4d1",
+              "extent_lba": 4191,
+              "directory_bytes": 112
+            }
+          },
+          "checks": {
+            "ISO_matches_original_audio_audit": true,
+            "BIN_matches_original_audio_audit": true,
+            "ISO_BIN_records_equal": true,
+            "directory_and_metadata_match": true,
+            "payload_manifest_matches_original": true,
+            "raw_audio": true
+          },
+          "passed": true
+        },
+        {
+          "name": "SE_03.BIN",
+          "iso_path": "/SE_03.BIN;1",
+          "bytes": 68028,
+          "sha256": "e0b32fc93215ea83047738dfc630b0b16cef136c89ac1ae39f03625ac3c2be72",
+          "extracted": {
+            "iso": {
+              "bytes": 68028,
+              "sha256": "e0b32fc93215ea83047738dfc630b0b16cef136c89ac1ae39f03625ac3c2be72",
+              "extent_lba": 4157,
+              "directory_bytes": 68028
+            },
+            "bin_user_data": {
+              "bytes": 68028,
+              "sha256": "e0b32fc93215ea83047738dfc630b0b16cef136c89ac1ae39f03625ac3c2be72",
+              "extent_lba": 4157,
+              "directory_bytes": 68028
+            }
+          },
+          "checks": {
+            "ISO_matches_original_audio_audit": true,
+            "BIN_matches_original_audio_audit": true,
+            "ISO_BIN_records_equal": true,
+            "directory_and_metadata_match": true,
+            "payload_manifest_matches_original": true,
+            "raw_audio": true
+          },
+          "passed": true
+        },
+        {
+          "name": "SE_04.SEQ",
+          "iso_path": "/SE_04.SEQ;1",
+          "bytes": 364,
+          "sha256": "6175bc396ba9ec43d544e5b559938360ecfd1d57e1c7e9001a748aecc0a6029f",
+          "extracted": {
+            "iso": {
+              "bytes": 364,
+              "sha256": "6175bc396ba9ec43d544e5b559938360ecfd1d57e1c7e9001a748aecc0a6029f",
+              "extent_lba": 4385,
+              "directory_bytes": 364
+            },
+            "bin_user_data": {
+              "bytes": 364,
+              "sha256": "6175bc396ba9ec43d544e5b559938360ecfd1d57e1c7e9001a748aecc0a6029f",
+              "extent_lba": 4385,
+              "directory_bytes": 364
+            }
+          },
+          "checks": {
+            "ISO_matches_original_audio_audit": true,
+            "BIN_matches_original_audio_audit": true,
+            "ISO_BIN_records_equal": true,
+            "directory_and_metadata_match": true,
+            "payload_manifest_matches_original": true,
+            "raw_audio": true
+          },
+          "passed": true
+        },
+        {
+          "name": "SE_04.BIN",
+          "iso_path": "/SE_04.BIN;1",
+          "bytes": 393828,
+          "sha256": "be672f072cce5a681b7e68f010ff2268f4b5bf4a57a9256970d05ac83a834865",
+          "extracted": {
+            "iso": {
+              "bytes": 393828,
+              "sha256": "be672f072cce5a681b7e68f010ff2268f4b5bf4a57a9256970d05ac83a834865",
+              "extent_lba": 4192,
+              "directory_bytes": 393828
+            },
+            "bin_user_data": {
+              "bytes": 393828,
+              "sha256": "be672f072cce5a681b7e68f010ff2268f4b5bf4a57a9256970d05ac83a834865",
+              "extent_lba": 4192,
+              "directory_bytes": 393828
+            }
+          },
+          "checks": {
+            "ISO_matches_original_audio_audit": true,
+            "BIN_matches_original_audio_audit": true,
+            "ISO_BIN_records_equal": true,
+            "directory_and_metadata_match": true,
+            "payload_manifest_matches_original": true,
+            "raw_audio": true
+          },
+          "passed": true
+        },
+        {
+          "name": "SE_05.SEQ",
+          "iso_path": "/SE_05.SEQ;1",
+          "bytes": 10072,
+          "sha256": "6c77375ae13bec5ba5759e88b36b7ba6b8f6ca23eccb875f9beddc0df28f067b",
+          "extracted": {
+            "iso": {
+              "bytes": 10072,
+              "sha256": "6c77375ae13bec5ba5759e88b36b7ba6b8f6ca23eccb875f9beddc0df28f067b",
+              "extent_lba": 4581,
+              "directory_bytes": 10072
+            },
+            "bin_user_data": {
+              "bytes": 10072,
+              "sha256": "6c77375ae13bec5ba5759e88b36b7ba6b8f6ca23eccb875f9beddc0df28f067b",
+              "extent_lba": 4581,
+              "directory_bytes": 10072
+            }
+          },
+          "checks": {
+            "ISO_matches_original_audio_audit": true,
+            "BIN_matches_original_audio_audit": true,
+            "ISO_BIN_records_equal": true,
+            "directory_and_metadata_match": true,
+            "payload_manifest_matches_original": true,
+            "raw_audio": true
+          },
+          "passed": true
+        },
+        {
+          "name": "SE_05.BIN",
+          "iso_path": "/SE_05.BIN;1",
+          "bytes": 398936,
+          "sha256": "ea520e1e048450941d822afab3caeadea7e6b180072ccbc54277a71a02b0b6a9",
+          "extracted": {
+            "iso": {
+              "bytes": 398936,
+              "sha256": "ea520e1e048450941d822afab3caeadea7e6b180072ccbc54277a71a02b0b6a9",
+              "extent_lba": 4386,
+              "directory_bytes": 398936
+            },
+            "bin_user_data": {
+              "bytes": 398936,
+              "sha256": "ea520e1e048450941d822afab3caeadea7e6b180072ccbc54277a71a02b0b6a9",
+              "extent_lba": 4386,
+              "directory_bytes": 398936
+            }
+          },
+          "checks": {
+            "ISO_matches_original_audio_audit": true,
+            "BIN_matches_original_audio_audit": true,
+            "ISO_BIN_records_equal": true,
+            "directory_and_metadata_match": true,
+            "payload_manifest_matches_original": true,
+            "raw_audio": true
+          },
+          "passed": true
+        },
+        {
+          "name": "SE_06.SEQ",
+          "iso_path": "/SE_06.SEQ;1",
+          "bytes": 688,
+          "sha256": "3611c2a0ced3ecec20a81b2c0987c06fb56e876647708345b2f7b8c8844e9efc",
+          "extracted": {
+            "iso": {
+              "bytes": 688,
+              "sha256": "3611c2a0ced3ecec20a81b2c0987c06fb56e876647708345b2f7b8c8844e9efc",
+              "extent_lba": 4791,
+              "directory_bytes": 688
+            },
+            "bin_user_data": {
+              "bytes": 688,
+              "sha256": "3611c2a0ced3ecec20a81b2c0987c06fb56e876647708345b2f7b8c8844e9efc",
+              "extent_lba": 4791,
+              "directory_bytes": 688
+            }
+          },
+          "checks": {
+            "ISO_matches_original_audio_audit": true,
+            "BIN_matches_original_audio_audit": true,
+            "ISO_BIN_records_equal": true,
+            "directory_and_metadata_match": true,
+            "payload_manifest_matches_original": true,
+            "raw_audio": true
+          },
+          "passed": true
+        },
+        {
+          "name": "SE_06.BIN",
+          "iso_path": "/SE_06.BIN;1",
+          "bytes": 418364,
+          "sha256": "bf3cde9260c23f44447f22055944085ed06decff927c286a771dd839780c4342",
+          "extracted": {
+            "iso": {
+              "bytes": 418364,
+              "sha256": "bf3cde9260c23f44447f22055944085ed06decff927c286a771dd839780c4342",
+              "extent_lba": 4586,
+              "directory_bytes": 418364
+            },
+            "bin_user_data": {
+              "bytes": 418364,
+              "sha256": "bf3cde9260c23f44447f22055944085ed06decff927c286a771dd839780c4342",
+              "extent_lba": 4586,
+              "directory_bytes": 418364
+            }
+          },
+          "checks": {
+            "ISO_matches_original_audio_audit": true,
+            "BIN_matches_original_audio_audit": true,
+            "ISO_BIN_records_equal": true,
+            "directory_and_metadata_match": true,
+            "payload_manifest_matches_original": true,
+            "raw_audio": true
+          },
+          "passed": true
+        },
+        {
+          "name": "SE_07.SEQ",
+          "iso_path": "/SE_07.SEQ;1",
+          "bytes": 6868,
+          "sha256": "b12ab7cd59bcd3f76a14c15c8d4af0aef273b46349ae812837cd13aae6fd1f11",
+          "extracted": {
+            "iso": {
+              "bytes": 6868,
+              "sha256": "b12ab7cd59bcd3f76a14c15c8d4af0aef273b46349ae812837cd13aae6fd1f11",
+              "extent_lba": 5009,
+              "directory_bytes": 6868
+            },
+            "bin_user_data": {
+              "bytes": 6868,
+              "sha256": "b12ab7cd59bcd3f76a14c15c8d4af0aef273b46349ae812837cd13aae6fd1f11",
+              "extent_lba": 5009,
+              "directory_bytes": 6868
+            }
+          },
+          "checks": {
+            "ISO_matches_original_audio_audit": true,
+            "BIN_matches_original_audio_audit": true,
+            "ISO_BIN_records_equal": true,
+            "directory_and_metadata_match": true,
+            "payload_manifest_matches_original": true,
+            "raw_audio": true
+          },
+          "passed": true
+        },
+        {
+          "name": "SE_07.BIN",
+          "iso_path": "/SE_07.BIN;1",
+          "bytes": 442848,
+          "sha256": "d4711dfec8800848ee41f95e710a1e84a3308d5663f026c55356d8539e3293fc",
+          "extracted": {
+            "iso": {
+              "bytes": 442848,
+              "sha256": "d4711dfec8800848ee41f95e710a1e84a3308d5663f026c55356d8539e3293fc",
+              "extent_lba": 4792,
+              "directory_bytes": 442848
+            },
+            "bin_user_data": {
+              "bytes": 442848,
+              "sha256": "d4711dfec8800848ee41f95e710a1e84a3308d5663f026c55356d8539e3293fc",
+              "extent_lba": 4792,
+              "directory_bytes": 442848
+            }
+          },
+          "checks": {
+            "ISO_matches_original_audio_audit": true,
+            "BIN_matches_original_audio_audit": true,
+            "ISO_BIN_records_equal": true,
+            "directory_and_metadata_match": true,
+            "payload_manifest_matches_original": true,
+            "raw_audio": true
+          },
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "both_profiles_audited": false,
+  "audible_output_evaluated": false,
+  "all_music_effects_voices_verified": false,
+  "limits": [
+    "EDC/ECC is not recalculated by this resource-specific audit; the complete BIN SHA256 is checked against its accepted historical image.",
+    "Identical resources do not certify playback timing, event coverage, musical correctness or physical device audio."
+  ]
+}

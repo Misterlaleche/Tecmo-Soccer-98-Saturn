@@ -1,0 +1,21 @@
+{
+  "created_utc": "2026-11-30T15:16:47.751675+00:00",
+  "label": "W SAROO recovered byte-identically",
+  "method": "Re-master surviving original CD files with same mkisofs script, original argv and packed manifest; process-local clock fixed to original 2026-11-30T13:27:40Z and TZ CET-1. ISO and metadata equality verified, then JoEngineIsoToBin two-argument conversion. No game source changes.",
+  "mastering_time_utc": "2026-11-30T13:27:40Z",
+  "iso_timezone_quarter_hours": 4,
+  "files": {
+    "game.iso": {
+      "bytes": 14450688,
+      "sha256": "f38831d5c1ed3025b48b8568e7f91c202ef1c6be53496416d24f180aed4f7535",
+      "historical_match": true
+    },
+    "game.bin": {
+      "bytes": 16595712,
+      "sha256": "f7122de00b200061e7125c4063dde86909891e9795e8fe8e2ac4ade1aabc2f2b",
+      "historical_match": true
+    }
+  },
+  "iso_metadata_sha256": "32c1d6fcde149083b6844fce697eb1b35ba3063a3934e97a7d698a455cc4ec15",
+  "iso_metadata_byte_identical_to_survivor": true
+}

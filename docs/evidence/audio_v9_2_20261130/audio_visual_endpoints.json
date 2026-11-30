@@ -1,0 +1,88 @@
+{
+  "reviewed": true,
+  "frames": [
+    {
+      "run": "v_title_av",
+      "source_movie_sha256": "952b14e097c1d5bb7b4d6a5769e5ffc82c333e73010d26672b32e1fcc8fd59fb",
+      "frame_sha256": "0f88cd1420dfff3489f1dc06c9d8550b2d0196a4bfffe773abec4e5dd6fd1010",
+      "observed": "Original Tecmo World Cup98 title visible",
+      "reviewer": "root assistant, explicit view_image of frame.png",
+      "scope": "One endpoint frame only; no native raster sync measurement, no auditory evaluation"
+    },
+    {
+      "run": "v_selector_av",
+      "source_movie_sha256": "ef8fe8d41f54ce2f7bcbc96a7e59f54d1160c33d624b0dd03c134ba4dfb94e8d",
+      "frame_sha256": "dfcf2da8a5690535eba39b8ec8abf6cb0280f259bd9a23e00dca8aa01eb4f37c",
+      "observed": "TEAM SELECT with model, trophy and flags visible",
+      "reviewer": "root assistant, explicit view_image of frame.png",
+      "scope": "One endpoint frame only; no native raster sync measurement, no auditory evaluation"
+    },
+    {
+      "run": "v_match_av",
+      "source_movie_sha256": "b6bb35da03e1693d592e179e1b1acf42abf9c152e0da36cbb5db5f5ec125d98e",
+      "frame_sha256": "2956cfc325a571455b055da573f46959bbd7d9ac63cc42f4ea08acb4b57a0668",
+      "observed": "Native match field with textured grass, lines, players and scoreboard visible",
+      "reviewer": "root assistant, explicit view_image of frame.png",
+      "scope": "One endpoint frame only; no native raster sync measurement, no auditory evaluation"
+    },
+    {
+      "run": "v_pause_av",
+      "source_movie_sha256": "fc0114e97971d798b7a1e26bee68cab90f46dc681c3ac3ecafc4fe68ff66a090",
+      "frame_sha256": "654ddc1e3673f663c93d3796fb5f3d870112a70fa0a7fd4bb807f5fcd56d5c50",
+      "observed": "PAUSED/RESUME/RETURN TO TITLE displayed over field",
+      "reviewer": "root assistant, explicit view_image of frame.png",
+      "scope": "One endpoint frame only; no native raster sync measurement, no auditory evaluation"
+    },
+    {
+      "run": "v_resume_av",
+      "source_movie_sha256": "1100939793b1089381166b8312661a952afa30b21f92caab5087e326febcf20b",
+      "frame_sha256": "8379393e0b3f42e6d823269156be15861db060da11b701029c46141d9fac43aa",
+      "observed": "Pause text removed; live field and advanced timer visible",
+      "reviewer": "root assistant, explicit view_image of frame.png",
+      "scope": "One endpoint frame only; no native raster sync measurement, no auditory evaluation"
+    },
+    {
+      "run": "w_title_av",
+      "source_movie_sha256": "73bd7f3c83c242dd9405b2fe832a5028ac323563d9b3c38b385beed087937894",
+      "frame_sha256": "c131fc60799e2330d4e2c7dbc3be15e780a4e035e54d8d7b08ee134cd3a700aa",
+      "observed": "Original Tecmo World Cup98 title visible",
+      "reviewer": "root assistant, explicit view_image of frame.png",
+      "scope": "One endpoint frame only; no native raster sync measurement, no auditory evaluation"
+    },
+    {
+      "run": "w_selector_av",
+      "source_movie_sha256": "e234521c055eecaf4dcf33838bb2e3dcf0dd30f15b4f8e59e3663c462b165519",
+      "frame_sha256": "4e365beb349dfb2420130fd1547e13e16c08976faee782b5026d8272e934d790",
+      "observed": "TEAM SELECT with model, trophy and flags visible",
+      "reviewer": "root assistant, explicit view_image of frame.png",
+      "scope": "One endpoint frame only; no native raster sync measurement, no auditory evaluation"
+    },
+    {
+      "run": "w_match_av",
+      "source_movie_sha256": "7aaad28c6131569fd388baf8d93c4f8f770f6d7aca06c44a4471804c31a4cea1",
+      "frame_sha256": "e59cec605c459ba53706561259f7f8f439dc9b1f75f726633352a17ebc91b6e3",
+      "observed": "Native match field with textured grass, lines, players and scoreboard visible",
+      "reviewer": "root assistant, explicit view_image of frame.png",
+      "scope": "One endpoint frame only; no native raster sync measurement, no auditory evaluation"
+    },
+    {
+      "run": "w_pause_av",
+      "source_movie_sha256": "aee7eff086683847f37334d734ba86bcb46a6a3718cf4ebcc3ebc3f4f5428df4",
+      "frame_sha256": "d8f8c3b435f623a465621863abc99889e1784a1e57de918b08716a408bedf089",
+      "observed": "PAUSED/RESUME/RETURN TO TITLE displayed over field",
+      "reviewer": "root assistant, explicit view_image of frame.png",
+      "scope": "One endpoint frame only; no native raster sync measurement, no auditory evaluation"
+    },
+    {
+      "run": "w_resume_av",
+      "source_movie_sha256": "c97248574c34c6c30ac9079f0be22047b7b398e5ccfa8ee6971932fae2688ed5",
+      "frame_sha256": "e15f698136b8fe2c92f26ac8157858afa0f9df9d7dfafc9de47e18b14701b109",
+      "observed": "Pause text removed; live field and advanced timer visible",
+      "reviewer": "root assistant, explicit view_image of frame.png",
+      "scope": "One endpoint frame only; no native raster sync measurement, no auditory evaluation"
+    }
+  ],
+  "native_loading_visible_in_reviewed_frames": false,
+  "physical_sync_verified": false,
+  "listening_performed": false
+}

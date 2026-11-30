@@ -1,0 +1,807 @@
+{
+  "schema": "twc98-audio-static-audit-v1",
+  "git_head": "07d16567375ada339507222336e38b8f75857dfa",
+  "scope": "Read-only source, original chip, exported resource, surviving CD directory and linked ELF audit; no build, emulation, playback or delivered BIN verification.",
+  "boot_snapshot": "/workspace/scratch/2f91e6fc1137/tecmo-audio-v92/survivor_w",
+  "target": "SAROO",
+  "manifest_sha256": "a30a8980d03cc7d06b2097ad336b5915b8970cbd4aea98da346d63ba0d535e00",
+  "static_checks_passed": true,
+  "check_count": 31,
+  "checks": [
+    {
+      "name": "verified World Cup EPR",
+      "passed": true,
+      "sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
+    },
+    {
+      "name": "surviving PROGRAM hash matches manifest",
+      "passed": true,
+      "sha256": "ee01f77e1e7dd921f196664ed959140a6787668418341ecaa30bff31bffc5011"
+    },
+    {
+      "name": "surviving KERNEL hash matches manifest",
+      "passed": true,
+      "sha256": "ea542f6ac486df51e0b70084d491bcd30531924bad250d3843b9e2be60796193"
+    },
+    {
+      "name": "four source data chips verified",
+      "passed": true,
+      "chips": [
+        {
+          "name": "mpr20821.12",
+          "bytes": 4194304,
+          "crc32": "2d930d23",
+          "sha1": "5fcaf4257f3639cb3aa407d2936f616499a09d97",
+          "sha256": "d18b65bd0a0ed643ecb31b15da70f5ec3f22a9571d7e01f23c97309ce1de3af1"
+        },
+        {
+          "name": "mpr20822.13",
+          "bytes": 4194304,
+          "crc32": "8b33a5e2",
+          "sha1": "d5689ac8aad63509febe9aa4077351be09b2d8d4",
+          "sha256": "94840806901d44d0d1da5fed36f039238e0503e4d6b4fbc883c59c69c2d72c40"
+        },
+        {
+          "name": "mpr20823.14",
+          "bytes": 4194304,
+          "crc32": "6e6d4e95",
+          "sha1": "c387d03ba27580c62ac0bf780915fdf41552df6f",
+          "sha256": "b780be75b93172c10eef5a6a8246eaf0cb2c928bcf3fc72d9b4842d88e92048d"
+        },
+        {
+          "name": "mpr20824.15",
+          "bytes": 4194304,
+          "crc32": "4cf18a25",
+          "sha1": "310961a5f114fea8938a3f514dffd5231e910a5a",
+          "sha256": "81e8849739119bfb95c0018a3dc99251739a573bd03b86188f6520007a825dfa"
+        }
+      ]
+    },
+    {
+      "name": "exact original audio catalog",
+      "passed": true,
+      "names": [
+        "SG_DRV.DAT",
+        "SE_00.SEQ",
+        "SE_00.BIN",
+        "SE_03.SEQ",
+        "SE_03.BIN",
+        "SE_04.SEQ",
+        "SE_04.BIN",
+        "SE_05.SEQ",
+        "SE_05.BIN",
+        "SE_06.SEQ",
+        "SE_06.BIN",
+        "SE_07.SEQ",
+        "SE_07.BIN"
+      ]
+    },
+    {
+      "name": "exact original bytes: SG_DRV.DAT",
+      "passed": true
+    },
+    {
+      "name": "exact original bytes: SE_00.SEQ",
+      "passed": true
+    },
+    {
+      "name": "exact original bytes: SE_00.BIN",
+      "passed": true
+    },
+    {
+      "name": "exact original bytes: SE_03.SEQ",
+      "passed": true
+    },
+    {
+      "name": "exact original bytes: SE_03.BIN",
+      "passed": true
+    },
+    {
+      "name": "exact original bytes: SE_04.SEQ",
+      "passed": true
+    },
+    {
+      "name": "exact original bytes: SE_04.BIN",
+      "passed": true
+    },
+    {
+      "name": "exact original bytes: SE_05.SEQ",
+      "passed": true
+    },
+    {
+      "name": "exact original bytes: SE_05.BIN",
+      "passed": true
+    },
+    {
+      "name": "exact original bytes: SE_06.SEQ",
+      "passed": true
+    },
+    {
+      "name": "exact original bytes: SE_06.BIN",
+      "passed": true
+    },
+    {
+      "name": "exact original bytes: SE_07.SEQ",
+      "passed": true
+    },
+    {
+      "name": "exact original bytes: SE_07.BIN",
+      "passed": true
+    },
+    {
+      "name": "source sound port preimages",
+      "passed": true
+    },
+    {
+      "name": "compiled bridge and relocated shadow",
+      "passed": true,
+      "bridge_address": "0x6000e18"
+    },
+    {
+      "name": "native region preserved: audio_dispatch_and_literals",
+      "passed": true
+    },
+    {
+      "name": "native region preserved: audio_profile_maps_and_filenames",
+      "passed": true
+    },
+    {
+      "name": "native region preserved: original_DMA_copy_fill_wait",
+      "passed": true
+    },
+    {
+      "name": "native region preserved: reset_and_adjacent_sound_primitives",
+      "passed": true
+    },
+    {
+      "name": "13 located direct profile calls preserved and use available files",
+      "passed": true
+    },
+    {
+      "name": "ten original reset/profile6 guards",
+      "passed": true
+    },
+    {
+      "name": "original sound bridge compiled; no experimental audio reuse",
+      "passed": true
+    },
+    {
+      "name": "only RTC reject and timing reject remain explicit traps",
+      "passed": true
+    },
+    {
+      "name": "game adapters enabled",
+      "passed": true
+    },
+    {
+      "name": "68K original vectors",
+      "passed": true
+    },
+    {
+      "name": "reviewed current sources equal snapshot copies",
+      "passed": true
+    }
+  ],
+  "resource_count": 13,
+  "resource_bytes": 2231608,
+  "resources": [
+    {
+      "name": "SG_DRV.DAT",
+      "bytes": 23920,
+      "sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+      "fnv1a32": "596d57f9",
+      "fs_start": 10262116,
+      "fs_end_exclusive": 10286036,
+      "checks": {
+        "original_catalog_sha256": true,
+        "export_bytes_equal_source": true,
+        "snapshot_cd_bytes_equal_source": true,
+        "export_manifest": true,
+        "payload_hashes": true,
+        "payload_lengths": true,
+        "raw_iso_v1": true,
+        "not_compressed": true
+      }
+    },
+    {
+      "name": "SE_00.SEQ",
+      "bytes": 2580,
+      "sha256": "df17c5fd92d44d5d4aa87049ac2fb859d66e2c96ebff937e9684823349270e9a",
+      "fnv1a32": "5c296d74",
+      "fs_start": 10286036,
+      "fs_end_exclusive": 10288616,
+      "checks": {
+        "original_catalog_sha256": true,
+        "export_bytes_equal_source": true,
+        "snapshot_cd_bytes_equal_source": true,
+        "export_manifest": true,
+        "payload_hashes": true,
+        "payload_lengths": true,
+        "raw_iso_v1": true,
+        "not_compressed": true
+      }
+    },
+    {
+      "name": "SE_00.BIN",
+      "bytes": 465000,
+      "sha256": "d45a3dad019d5e7af5e7c6df7f51e4bb78beb60f91a6b7c4a3277109ead14038",
+      "fnv1a32": "ab6d0b37",
+      "fs_start": 10288616,
+      "fs_end_exclusive": 10753616,
+      "checks": {
+        "original_catalog_sha256": true,
+        "export_bytes_equal_source": true,
+        "snapshot_cd_bytes_equal_source": true,
+        "export_manifest": true,
+        "payload_hashes": true,
+        "payload_lengths": true,
+        "raw_iso_v1": true,
+        "not_compressed": true
+      }
+    },
+    {
+      "name": "SE_03.SEQ",
+      "bytes": 112,
+      "sha256": "dbaa394d7c58731781ae72e1ad4af17a92497b0cbc2f7868f8544a644bf1f4d1",
+      "fnv1a32": "aac03cc0",
+      "fs_start": 10753616,
+      "fs_end_exclusive": 10753728,
+      "checks": {
+        "original_catalog_sha256": true,
+        "export_bytes_equal_source": true,
+        "snapshot_cd_bytes_equal_source": true,
+        "export_manifest": true,
+        "payload_hashes": true,
+        "payload_lengths": true,
+        "raw_iso_v1": true,
+        "not_compressed": true
+      }
+    },
+    {
+      "name": "SE_03.BIN",
+      "bytes": 68028,
+      "sha256": "e0b32fc93215ea83047738dfc630b0b16cef136c89ac1ae39f03625ac3c2be72",
+      "fnv1a32": "fe91dc46",
+      "fs_start": 10753728,
+      "fs_end_exclusive": 10821756,
+      "checks": {
+        "original_catalog_sha256": true,
+        "export_bytes_equal_source": true,
+        "snapshot_cd_bytes_equal_source": true,
+        "export_manifest": true,
+        "payload_hashes": true,
+        "payload_lengths": true,
+        "raw_iso_v1": true,
+        "not_compressed": true
+      }
+    },
+    {
+      "name": "SE_04.SEQ",
+      "bytes": 364,
+      "sha256": "6175bc396ba9ec43d544e5b559938360ecfd1d57e1c7e9001a748aecc0a6029f",
+      "fnv1a32": "22631534",
+      "fs_start": 10821756,
+      "fs_end_exclusive": 10822120,
+      "checks": {
+        "original_catalog_sha256": true,
+        "export_bytes_equal_source": true,
+        "snapshot_cd_bytes_equal_source": true,
+        "export_manifest": true,
+        "payload_hashes": true,
+        "payload_lengths": true,
+        "raw_iso_v1": true,
+        "not_compressed": true
+      }
+    },
+    {
+      "name": "SE_04.BIN",
+      "bytes": 393828,
+      "sha256": "be672f072cce5a681b7e68f010ff2268f4b5bf4a57a9256970d05ac83a834865",
+      "fnv1a32": "89b4f2e9",
+      "fs_start": 10822120,
+      "fs_end_exclusive": 11215948,
+      "checks": {
+        "original_catalog_sha256": true,
+        "export_bytes_equal_source": true,
+        "snapshot_cd_bytes_equal_source": true,
+        "export_manifest": true,
+        "payload_hashes": true,
+        "payload_lengths": true,
+        "raw_iso_v1": true,
+        "not_compressed": true
+      }
+    },
+    {
+      "name": "SE_05.SEQ",
+      "bytes": 10072,
+      "sha256": "6c77375ae13bec5ba5759e88b36b7ba6b8f6ca23eccb875f9beddc0df28f067b",
+      "fnv1a32": "37945d20",
+      "fs_start": 11215948,
+      "fs_end_exclusive": 11226020,
+      "checks": {
+        "original_catalog_sha256": true,
+        "export_bytes_equal_source": true,
+        "snapshot_cd_bytes_equal_source": true,
+        "export_manifest": true,
+        "payload_hashes": true,
+        "payload_lengths": true,
+        "raw_iso_v1": true,
+        "not_compressed": true
+      }
+    },
+    {
+      "name": "SE_05.BIN",
+      "bytes": 398936,
+      "sha256": "ea520e1e048450941d822afab3caeadea7e6b180072ccbc54277a71a02b0b6a9",
+      "fnv1a32": "5e4ed1fe",
+      "fs_start": 11226020,
+      "fs_end_exclusive": 11624956,
+      "checks": {
+        "original_catalog_sha256": true,
+        "export_bytes_equal_source": true,
+        "snapshot_cd_bytes_equal_source": true,
+        "export_manifest": true,
+        "payload_hashes": true,
+        "payload_lengths": true,
+        "raw_iso_v1": true,
+        "not_compressed": true
+      }
+    },
+    {
+      "name": "SE_06.SEQ",
+      "bytes": 688,
+      "sha256": "3611c2a0ced3ecec20a81b2c0987c06fb56e876647708345b2f7b8c8844e9efc",
+      "fnv1a32": "8ba61b5b",
+      "fs_start": 11624956,
+      "fs_end_exclusive": 11625644,
+      "checks": {
+        "original_catalog_sha256": true,
+        "export_bytes_equal_source": true,
+        "snapshot_cd_bytes_equal_source": true,
+        "export_manifest": true,
+        "payload_hashes": true,
+        "payload_lengths": true,
+        "raw_iso_v1": true,
+        "not_compressed": true
+      }
+    },
+    {
+      "name": "SE_06.BIN",
+      "bytes": 418364,
+      "sha256": "bf3cde9260c23f44447f22055944085ed06decff927c286a771dd839780c4342",
+      "fnv1a32": "78ab7ea1",
+      "fs_start": 11625644,
+      "fs_end_exclusive": 12044008,
+      "checks": {
+        "original_catalog_sha256": true,
+        "export_bytes_equal_source": true,
+        "snapshot_cd_bytes_equal_source": true,
+        "export_manifest": true,
+        "payload_hashes": true,
+        "payload_lengths": true,
+        "raw_iso_v1": true,
+        "not_compressed": true
+      }
+    },
+    {
+      "name": "SE_07.SEQ",
+      "bytes": 6868,
+      "sha256": "b12ab7cd59bcd3f76a14c15c8d4af0aef273b46349ae812837cd13aae6fd1f11",
+      "fnv1a32": "1bc7bd48",
+      "fs_start": 12044008,
+      "fs_end_exclusive": 12050876,
+      "checks": {
+        "original_catalog_sha256": true,
+        "export_bytes_equal_source": true,
+        "snapshot_cd_bytes_equal_source": true,
+        "export_manifest": true,
+        "payload_hashes": true,
+        "payload_lengths": true,
+        "raw_iso_v1": true,
+        "not_compressed": true
+      }
+    },
+    {
+      "name": "SE_07.BIN",
+      "bytes": 442848,
+      "sha256": "d4711dfec8800848ee41f95e710a1e84a3308d5663f026c55356d8539e3293fc",
+      "fnv1a32": "4dd5a4d0",
+      "fs_start": 12050876,
+      "fs_end_exclusive": 12493724,
+      "checks": {
+        "original_catalog_sha256": true,
+        "export_bytes_equal_source": true,
+        "snapshot_cd_bytes_equal_source": true,
+        "export_manifest": true,
+        "payload_hashes": true,
+        "payload_lengths": true,
+        "raw_iso_v1": true,
+        "not_compressed": true
+      }
+    }
+  ],
+  "native_audio_regions": [
+    {
+      "name": "audio_dispatch_and_literals",
+      "raw_start": 39044,
+      "raw_end_exclusive": 39488,
+      "source_sha256": "6bf0432599964321f4155783bae5468705d23cd7390ec724ebc14d339ddcfea9",
+      "snapshot_sha256": "6bf0432599964321f4155783bae5468705d23cd7390ec724ebc14d339ddcfea9",
+      "different_byte_offsets": [],
+      "unexpected_byte_offsets": []
+    },
+    {
+      "name": "audio_profile_maps_and_filenames",
+      "raw_start": 413999,
+      "raw_end_exclusive": 414199,
+      "source_sha256": "81540313dbdf2cb0a38b4b6669b1df8037bdea14931de5cde85e5a184492235e",
+      "snapshot_sha256": "81540313dbdf2cb0a38b4b6669b1df8037bdea14931de5cde85e5a184492235e",
+      "different_byte_offsets": [],
+      "unexpected_byte_offsets": []
+    },
+    {
+      "name": "original_DMA_copy_fill_wait",
+      "raw_start": 381608,
+      "raw_end_exclusive": 381916,
+      "source_sha256": "34c398a6b5573995ad5f61ca08719cdfaa243af81a11db33a581f25874ea6822",
+      "snapshot_sha256": "34c398a6b5573995ad5f61ca08719cdfaa243af81a11db33a581f25874ea6822",
+      "different_byte_offsets": [],
+      "unexpected_byte_offsets": []
+    },
+    {
+      "name": "reset_and_adjacent_sound_primitives",
+      "raw_start": 382032,
+      "raw_end_exclusive": 383008,
+      "source_sha256": "797bacc28a0c776a2b110cf5001b31d1e6e6cf4d470f0414db10394a06a284ba",
+      "snapshot_sha256": "6f5e42f2603661bee4bfec9d6ab35dee0b2352ffa953560bae7cff7be1399cc2",
+      "different_byte_offsets": [
+        382052,
+        382053,
+        382206,
+        382207,
+        382484,
+        382485,
+        382486,
+        382487,
+        382490
+      ],
+      "unexpected_byte_offsets": []
+    }
+  ],
+  "direct_profile_calls": [
+    {
+      "literal": 22544,
+      "load": 22426,
+      "jsr": 22428,
+      "profile": 0,
+      "bytes_unchanged": true
+    },
+    {
+      "literal": 25976,
+      "load": 25828,
+      "jsr": 25830,
+      "profile": 4,
+      "bytes_unchanged": true
+    },
+    {
+      "literal": 26268,
+      "load": 26152,
+      "jsr": 26154,
+      "profile": 0,
+      "bytes_unchanged": true
+    },
+    {
+      "literal": 26568,
+      "load": 26392,
+      "jsr": 26394,
+      "profile": 7,
+      "bytes_unchanged": true
+    },
+    {
+      "literal": 26568,
+      "load": 26486,
+      "jsr": 26488,
+      "profile": 6,
+      "bytes_unchanged": true
+    },
+    {
+      "literal": 26784,
+      "load": 26628,
+      "jsr": 26630,
+      "profile": 0,
+      "bytes_unchanged": true
+    },
+    {
+      "literal": 27360,
+      "load": 27146,
+      "jsr": 27148,
+      "profile": 5,
+      "bytes_unchanged": true
+    },
+    {
+      "literal": 33136,
+      "load": 33006,
+      "jsr": 33008,
+      "profile": 6,
+      "bytes_unchanged": true
+    },
+    {
+      "literal": 33492,
+      "load": 33294,
+      "jsr": 33296,
+      "profile": 6,
+      "bytes_unchanged": true
+    },
+    {
+      "literal": 33760,
+      "load": 33702,
+      "jsr": 33704,
+      "profile": 0,
+      "bytes_unchanged": true
+    },
+    {
+      "literal": 34044,
+      "load": 33810,
+      "jsr": 33812,
+      "profile": 6,
+      "bytes_unchanged": true
+    },
+    {
+      "literal": 34360,
+      "load": 34238,
+      "jsr": 34240,
+      "profile": 0,
+      "bytes_unchanged": true
+    },
+    {
+      "literal": 34760,
+      "load": 34564,
+      "jsr": 34568,
+      "profile": 6,
+      "bytes_unchanged": true
+    }
+  ],
+  "direct_profile_values": [
+    0,
+    4,
+    5,
+    6,
+    7
+  ],
+  "linked_symbols": [
+    "105: 060027fc   164 FUNC    GLOBAL DEFAULT   17 _twc_sound_port_command",
+    "132: 060011e0     8 FUNC    GLOBAL DEFAULT   17 _twc_trap_630",
+    "138: 060026b8    36 FUNC    GLOBAL DEFAULT   17 _twc_wait_smpc",
+    "162: 060011e8     8 FUNC    GLOBAL DEFAULT   17 _twc_trap_688",
+    "195: 06000e18    64 FUNC    GLOBAL DEFAULT   17 _twc_sound_port_bridge"
+  ],
+  "reset_source_contract": {
+    "schema": 1,
+    "passed": true,
+    "integrated": false,
+    "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+    "guards_checked": 10,
+    "request": {
+      "name": "SE_06.BIN",
+      "kind": 1,
+      "caller": 100702612,
+      "destination": 631287808,
+      "file_bytes": 418364,
+      "sha256": "bf3cde9260c23f44447f22055944085ed06decff927c286a771dd839780c4342",
+      "full_fnv1a32": 2024504993
+    },
+    "prefix_bytes": 418362,
+    "prefix_fnv1a32": 1237292027,
+    "full_fnv1a32": 2024504993,
+    "after_sequence_fnv1a32": 4262419595,
+    "overlapping_bytes": 2,
+    "fingerprint_be32": 9306290,
+    "other_bank_names": [
+      "SE_00.BIN",
+      "SE_03.BIN",
+      "SE_04.BIN",
+      "SE_05.BIN",
+      "SE_07.BIN"
+    ],
+    "reset_SH2_RAM_writes": [
+      {
+        "start": 631266672,
+        "end": 631287808,
+        "kind": "zero fill after driver bytes"
+      },
+      {
+        "start": 631734272,
+        "end": 631767040,
+        "kind": "ring buffer zero fill"
+      },
+      {
+        "start": 631242752,
+        "end": 631266672,
+        "kind": "SG_DRV transfer"
+      },
+      {
+        "start": 631283712,
+        "end": 631283730,
+        "kind": "profile map transfer"
+      },
+      {
+        "start": 631244000,
+        "end": 631244609,
+        "kind": "bounded native command/channel initialization envelope; not a whole-range fill"
+      }
+    ],
+    "limitations": [
+      "The complete68000 driver and every DSP write are not statically proved immutable; the current bank prefix must be rehashed immediately on every attempted reuse.",
+      "A fingerprint match alone is never sufficient. Corruption anywhere else falls back to the original CD read without modifying sound RAM.",
+      "Only the two final physical padding bytes are reconstructed on a verified hit. They are immediately checked by the existing full-file FNV and later overwritten by the unchanged native sequence read.",
+      "Read-only MCA evidence is separate from this exact-source contract. No speed-up or physical Saturn result is asserted."
+    ]
+  },
+  "source_identities": [
+    {
+      "path": "adapters/twc_game_adapters.c",
+      "sha256": "36927c5a241acfd43f2a44b2d879c8a841a9fb2e0c587010e555628dd1f7e8e7",
+      "snapshot_sha256": "36927c5a241acfd43f2a44b2d879c8a841a9fb2e0c587010e555628dd1f7e8e7",
+      "equal": true
+    },
+    {
+      "path": "adapters/twc_sound_port.s",
+      "sha256": "c82cae73a9978292625034e8b619407ce4794fbaa593c4d16a7f26cd8d11f90a",
+      "snapshot_sha256": "c82cae73a9978292625034e8b619407ce4794fbaa593c4d16a7f26cd8d11f90a",
+      "equal": true
+    },
+    {
+      "path": "common/twc_smpc.c",
+      "sha256": "52972cb8b82961dd274e09f4750c4c140c6667bfd70989d7ff67790f1e5346ef",
+      "snapshot_sha256": "52972cb8b82961dd274e09f4750c4c140c6667bfd70989d7ff67790f1e5346ef",
+      "equal": true
+    },
+    {
+      "path": "handoff/twc_retail_handoff.c",
+      "sha256": "34c1ef3873227ace2bebf6c07860a6a19e0252704753dac8d6b73c4dab11a25d",
+      "snapshot_sha256": "34c1ef3873227ace2bebf6c07860a6a19e0252704753dac8d6b73c4dab11a25d",
+      "equal": true
+    },
+    {
+      "path": "kernel.c",
+      "sha256": "12488e163c6925f1f5bec0148668406976c1de38a37d742af42c2f5f460d0286",
+      "snapshot_sha256": "12488e163c6925f1f5bec0148668406976c1de38a37d742af42c2f5f460d0286",
+      "equal": true
+    },
+    {
+      "path": "console/console_controls.c",
+      "sha256": "0f5f7fa3ad432b4f8800f340374243279d4717c503f8e59d39e552e03b26408f",
+      "snapshot_sha256": "0f5f7fa3ad432b4f8800f340374243279d4717c503f8e59d39e552e03b26408f",
+      "equal": true
+    },
+    {
+      "path": "console/pack_assets.py",
+      "sha256": "cff20a8eedf3ab85cbb14678cb35fb920e942f7d10b172cfc80e79ea048263b1",
+      "snapshot_sha256": "cff20a8eedf3ab85cbb14678cb35fb920e942f7d10b172cfc80e79ea048263b1",
+      "equal": true
+    },
+    {
+      "path": "prepare_payload.py",
+      "sha256": "8d745683bf2c0bc29ecd3be70b79ed9b76fe2fcede0652fdf2b04a4b6710d7e1",
+      "snapshot_sha256": "8d745683bf2c0bc29ecd3be70b79ed9b76fe2fcede0652fdf2b04a4b6710d7e1",
+      "equal": true
+    }
+  ],
+  "driver_initial_sp": 40960,
+  "driver_reset_pc": 4096,
+  "audible_output_evaluated": false,
+  "all_music_effects_voices_verified": false,
+  "conclusion": "Original audio pipeline and all original catalog resources are present and preserved in the audited surviving SAROO snapshot. Complete semantic reproduction of all music, effects and voices is not established.",
+  "implementation_coverage": {
+    "original_68k_driver_bytes": true,
+    "six_bank_sequence_pairs": true,
+    "original_sh2_dispatch_and_profile_maps": true,
+    "saturn_sndon_sndoff_bridge": true,
+    "native_scsp_destination_capacity_checks": true,
+    "experimental_bank_reuse_enabled": false,
+    "explicit_pause_audio_command": false,
+    "audio_state_snapshot_on_pause": false,
+    "delivery_bin_asset_verification_in_this_audit": false
+  },
+  "findings": [
+    {
+      "id": "AUDIO-01",
+      "kind": "confirmed_diagnostic_interpretation_error",
+      "finding": "Historical sound_task is task12, whose original entry060532f8 writes arcade IOGA outputs. Its frozen task state is not proof of SCSP sound state preservation.",
+      "evidence": [
+        "native_cd_r03/original_boot/diagnostics/verify_console_controls.py:109",
+        "EPR060532f8..06053488",
+        "research_hw/source_excerpts.md:131",
+        "research_hw/source_excerpts.md:276-284"
+      ],
+      "production_modified": false
+    },
+    {
+      "id": "AUDIO-02",
+      "kind": "runtime_validation_gap",
+      "finding": "Pause blocks the SH2 cooperative scheduler and restores clock/RTC gates; it does not send a sound pause/mute command or snapshot/restore SCSP/68K. Audible behavior during a long pause and resume has not been evaluated here.",
+      "evidence": [
+        "native_cd_r03/original_boot/console/console_controls.c:124-176"
+      ],
+      "reproduced_audio_failure": false
+    },
+    {
+      "id": "AUDIO-03",
+      "kind": "verification_scope_limit",
+      "finding": "Raw resource reads record destination FNV but expected remains zero; only packed or cached reads enforce an expected checksum in this common path. Catalog equality is verified offline in this audit.",
+      "evidence": [
+        "native_cd_r03/original_boot/kernel.c:294-407"
+      ]
+    },
+    {
+      "id": "AUDIO-04",
+      "kind": "complete_acceptance_blocker",
+      "finding": "Historical v9.2 V/W capture acceptances explicitly use sound disabled; earlier PCM evidence belongs to other BIN hashes and does not verify every music/effect/voice event.",
+      "evidence": [
+        "docs/evidence/console_v9_2_20261130/release_acceptance_v.json",
+        "docs/evidence/console_v9_2_20261130/release_acceptance_w.json",
+        "docs/CIERRE_Y_AUDIO.md:80"
+      ]
+    },
+    {
+      "id": "AUDIO-05",
+      "kind": "bounded_reachability_limit",
+      "finding": "Legacy dispatcher cases exist for profiles1/2/8/9 absent from the original catalog. Located direct calls request0/4/5/6/7 only. No required missing file was identified; exhaustive indirect call reachability was not proven."
+    },
+    {
+      "id": "AUDIO-06",
+      "kind": "provenance_scope_limit",
+      "finding": "Inherited source_inputs.json is partial and has a stale handoff hash. The three sound-bridge source entries match; it is not used as an exhaustive final compiled-source manifest."
+    }
+  ],
+  "historical_evidence": [
+    {
+      "name": "run28_audio",
+      "bin_sha256": "65a49777bb5012ba475318fac1f314c86d289f8469f52a9a380d7af95f5344cf",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_frames": 72102,
+      "seconds": 1.6349659863945578,
+      "channels_identical": true,
+      "musical_correctness_evaluated": false,
+      "source": "native_cd_r03/boot_analysis/rtc_guard/audio_capture/run28_audio_independent_review.json",
+      "evidence_type": "read preserved historical report; no audio playback in this audit"
+    },
+    {
+      "name": "v9_m_audio_resume",
+      "bin_sha256": "1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8",
+      "sample_frames": 248680,
+      "sample_rate": 44100,
+      "channels": 2,
+      "seconds": 5.639002267573696,
+      "channels_identical": true,
+      "wav_sha256": "c4b2c323dacc441c7d6961558143a5994178244a5ef3873b62ef33c542c8c68e",
+      "musical_correctness_evaluated": false,
+      "source": "tecmo-audio-v92/audit/historical_m_audio_pcm.json",
+      "evidence_type": "read independent fresh measurement of historical WAV; not a new v9.2 capture"
+    },
+    {
+      "name": "v9.2_v_w_acceptance",
+      "sound_enabled": false,
+      "audible_output_established": false,
+      "sources": [
+        "docs/evidence/console_v9_2_20261130/release_acceptance_v.json",
+        "docs/evidence/console_v9_2_20261130/release_acceptance_w.json"
+      ]
+    }
+  ],
+  "required_for_complete_audio_acceptance": [
+    "Verify thirteen resources inside each final distribution BIN and bind captures to exact image hashes.",
+    "Cold boot and full scene progression with sound enabled, PCM and native/SCSP evidence.",
+    "Listen and compare music/effects/voices for identified arcade events.",
+    "Exercise long pause, repeated resume, return to title, P2 join and subsequent transitions with sound.",
+    "Interpret IOGA task12 separately from sound evidence.",
+    "Physical Saturn MODE/CD and SAROO audio tests for device-specific certification."
+  ],
+  "source_inputs_note": {
+    "sound_adapter_three_entries_match": true,
+    "handoff_entry_matches_current_snapshot_file": false,
+    "is_exhaustive_compiled_source_manifest": false
+  },
+  "report_markdown_sha256": "e2e0f54b2ce635987df152912af5b2b637e26f6bbf86c7c10769bee70578c14a"
+}

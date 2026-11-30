@@ -1,0 +1,517 @@
+{
+  "schema": 1,
+  "scope": "Native controls checks, relying on a separately audited immutable capture chain",
+  "script_sha256": "4da94f4033a60a07d750e3e8cd5809cc31ca066cd742a70d97938fa3d47fec45",
+  "status": "pass",
+  "case": "pause-hold",
+  "visual_acceptance": "separate review required",
+  "sound_audibility": "not established",
+  "physical_Saturn_MODE": "not tested",
+  "chain": "/workspace/scratch/2f91e6fc1137/tecmo-audio-v92/audit/identity_audio_w.json",
+  "chain_sha256": "5f024c1424bd3033dfeee8a6519a084976a5caeba972d0afca1ed2a4c8b2941c",
+  "before": {
+    "run": "w_pause_av",
+    "path": "/tmp/tecmo-audio-v92-runs/w_pause_av",
+    "receipt_sha256": "d072f445bb8a81fefc23f26e02b14dd1a72704764c332333fae7270ad2b544d4",
+    "mca_sha256": "e372e6940ef4ad123291337c47e3df5790f83137f252491910c7507c2fdeee2c",
+    "source": "/tmp/tecmo-audio-v92-runs/w_pause",
+    "native": {
+      "kernel_sha256": "ea542f6ac486df51e0b70084d491bcd30531924bad250d3843b9e2be60796193",
+      "runtime_sha256": "84c677f4ee4be23ec8a0065155182dabe53be7f902cebf0494e9d917b03f8161",
+      "kernel_bytes": 10828,
+      "runtime_bytes": 1508,
+      "runtime_end": "002f6c4c",
+      "runtime_unused_bytes": 948,
+      "runtime_unused_sha256": "7d96c054598a1301ac980080519897216e0873faaa77044e241745a94d9e2fc8",
+      "phase": 5,
+      "completed_reads": 42,
+      "read_sequence": 42,
+      "native_frames": 4797,
+      "native_clock": 4455,
+      "scene": 5,
+      "selected_players": 1,
+      "screen": 4,
+      "runtime_state_u32": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls_u32": [
+        0,
+        0,
+        5,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cd_status_u32": [
+        0,
+        1746,
+        3921,
+        256,
+        2243,
+        1923,
+        79,
+        3938304,
+        3852812,
+        0,
+        44,
+        1536,
+        466312,
+        1009224
+      ],
+      "errors": {
+        "kernel": 0,
+        "reset": 0,
+        "cd": 0,
+        "adapter": 0,
+        "backup": 0
+      },
+      "master_pc": "06000fbe"
+    },
+    "controls": {
+      "last_keys": 0,
+      "chord_latched": 0,
+      "timing_active": 5,
+      "pauses": 1,
+      "resumes": 0,
+      "returns": 0,
+      "bios_exits": 0,
+      "pause_players": 1
+    },
+    "runtime": {
+      "reserved_active": 0,
+      "paused": 1,
+      "reserved_shows": 0,
+      "reserved_ticks": 0,
+      "reserved_start_bytes": 0,
+      "reserved_loading_scope": 0,
+      "reserved_done": 0,
+      "reserved_total": 0
+    },
+    "frame": {
+      "raw_p1": 65535,
+      "raw_p2": 65535,
+      "samples": 4797,
+      "busy": 0,
+      "connected": 3,
+      "unsupported": 0,
+      "last_sf": 0,
+      "last_sr": 207,
+      "frames": 4797,
+      "clock": 4455,
+      "error": 0,
+      "commits": 2
+    },
+    "input": {
+      "magic": 1414090289,
+      "poll_sequence": 4797,
+      "credited_sequence": 4444,
+      "error": 0,
+      "raw_port0": 0,
+      "raw_port1": 0,
+      "raw_port2": 0,
+      "raw_port3": 0,
+      "raw_port4": 0,
+      "raw_port5": 0,
+      "coins0": 0,
+      "coins1": 0,
+      "coins_processed": 0,
+      "credits_awarded": 0,
+      "starts0": 1,
+      "starts1": 0,
+      "continues0": 0,
+      "continues1": 0,
+      "dropped_notifications": 0,
+      "credit_limit": 24,
+      "credits": 0,
+      "remainder": 0
+    },
+    "sound": {
+      "magic": 1415004468,
+      "error": 0,
+      "calls": 8,
+      "off_calls": 4,
+      "on_calls": 4,
+      "last_shadow": 0,
+      "last_command": 6,
+      "last_response": 6
+    },
+    "screen": 4,
+    "menu_opens": 1,
+    "new_games": 1,
+    "last_action": 7,
+    "scene": 5,
+    "players": 1,
+    "match_active": 1,
+    "clock_gate": 1,
+    "main_iterations": 2605,
+    "match_timer": 89,
+    "actors_sha256": "5c2c1abf4d125d5fc6c7f63bde2ec8ed4d1cb94782ea9951b32e41207080d5d0",
+    "task_table_sha256": "711bf39635c060f054f2df6d6cb79f3fde9f9cabbdfacb467f00f8978cd8220a",
+    "controlled_actors": [
+      {
+        "index": 8,
+        "available": true,
+        "flags": 32772,
+        "human": true,
+        "port": 0,
+        "coordinates": [
+          3995242,
+          -4531027,
+          0
+        ]
+      },
+      {
+        "index": 21,
+        "available": true,
+        "flags": 32768,
+        "human": false,
+        "port": 0,
+        "coordinates": [
+          17968840,
+          2122570,
+          0
+        ]
+      }
+    ],
+    "task2": {
+      "packed": 8388610,
+      "saved_sp": 101480380,
+      "entry": 100716820,
+      "stack_low": 101479424,
+      "frame": {
+        "pr": 100716912,
+        "r14": 100685364,
+        "r13": 0,
+        "r12": 160,
+        "r11": 100685040,
+        "r10": 100685312,
+        "r9": 100685240,
+        "r8": 14
+      }
+    },
+    "task3": {
+      "packed": 8388609,
+      "saved_sp": 101479368,
+      "entry": 100718756,
+      "stack_low": 101478400,
+      "frame": {
+        "pr": 100723522,
+        "r14": 0,
+        "r13": 1,
+        "r12": 100685364,
+        "r11": 101159930,
+        "r10": 100685364,
+        "r9": 101159928,
+        "r8": 100734644
+      }
+    },
+    "selector_countdown": 89,
+    "rtc_task": {
+      "packed": 8388611,
+      "saved_sp": 101469152,
+      "entry": 100887416,
+      "stack_low": 101468160,
+      "frame": {
+        "pr": 100887450,
+        "r14": 101147932,
+        "r13": 1,
+        "r12": 100685364,
+        "r11": 0,
+        "r10": 80,
+        "r9": 101033200,
+        "r8": 14
+      }
+    },
+    "sound_task": {
+      "packed": 8388609,
+      "saved_sp": 101470176,
+      "entry": 101004024,
+      "stack_low": 101469184,
+      "frame": {
+        "pr": 101004104,
+        "r14": 101294044,
+        "r13": 101147461,
+        "r12": 101147488,
+        "r11": 101294045,
+        "r10": 254,
+        "r9": 255,
+        "r8": 100685364
+      }
+    },
+    "m68k_pc": 4888,
+    "scsp_serialized_ram_sha256": "284097860387df2f57f2f96692f2e41f26b446a6bb055b455660d28afd9bd2a4",
+    "events": []
+  },
+  "after": {
+    "run": "w_pause_hold",
+    "path": "/tmp/tecmo-audio-v92-runs/w_pause_hold",
+    "receipt_sha256": "5b2c88998061b504ffb06197d0646b40e673cb582be0d2b72bd7dad3d80101c5",
+    "mca_sha256": "992cd5c84141cffccd17269431548bd73106345e4354126c1a88f5c3546519a6",
+    "source": "/tmp/tecmo-audio-v92-runs/w_pause_av",
+    "native": {
+      "kernel_sha256": "ea542f6ac486df51e0b70084d491bcd30531924bad250d3843b9e2be60796193",
+      "runtime_sha256": "84c677f4ee4be23ec8a0065155182dabe53be7f902cebf0494e9d917b03f8161",
+      "kernel_bytes": 10828,
+      "runtime_bytes": 1508,
+      "runtime_end": "002f6c4c",
+      "runtime_unused_bytes": 948,
+      "runtime_unused_sha256": "7d96c054598a1301ac980080519897216e0873faaa77044e241745a94d9e2fc8",
+      "phase": 5,
+      "completed_reads": 42,
+      "read_sequence": 42,
+      "native_frames": 6155,
+      "native_clock": 4455,
+      "scene": 5,
+      "selected_players": 1,
+      "screen": 4,
+      "runtime_state_u32": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "controls_u32": [
+        0,
+        0,
+        5,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "cd_status_u32": [
+        0,
+        1746,
+        3921,
+        256,
+        2243,
+        1923,
+        79,
+        3938304,
+        3852812,
+        0,
+        44,
+        1536,
+        466312,
+        1009224
+      ],
+      "errors": {
+        "kernel": 0,
+        "reset": 0,
+        "cd": 0,
+        "adapter": 0,
+        "backup": 0
+      },
+      "master_pc": "06000fc2"
+    },
+    "controls": {
+      "last_keys": 0,
+      "chord_latched": 0,
+      "timing_active": 5,
+      "pauses": 1,
+      "resumes": 0,
+      "returns": 0,
+      "bios_exits": 0,
+      "pause_players": 1
+    },
+    "runtime": {
+      "reserved_active": 0,
+      "paused": 1,
+      "reserved_shows": 0,
+      "reserved_ticks": 0,
+      "reserved_start_bytes": 0,
+      "reserved_loading_scope": 0,
+      "reserved_done": 0,
+      "reserved_total": 0
+    },
+    "frame": {
+      "raw_p1": 65535,
+      "raw_p2": 65535,
+      "samples": 6155,
+      "busy": 0,
+      "connected": 3,
+      "unsupported": 0,
+      "last_sf": 0,
+      "last_sr": 207,
+      "frames": 6155,
+      "clock": 4455,
+      "error": 0,
+      "commits": 2
+    },
+    "input": {
+      "magic": 1414090289,
+      "poll_sequence": 6155,
+      "credited_sequence": 4444,
+      "error": 0,
+      "raw_port0": 0,
+      "raw_port1": 0,
+      "raw_port2": 0,
+      "raw_port3": 0,
+      "raw_port4": 0,
+      "raw_port5": 0,
+      "coins0": 0,
+      "coins1": 0,
+      "coins_processed": 0,
+      "credits_awarded": 0,
+      "starts0": 1,
+      "starts1": 0,
+      "continues0": 0,
+      "continues1": 0,
+      "dropped_notifications": 0,
+      "credit_limit": 24,
+      "credits": 0,
+      "remainder": 0
+    },
+    "sound": {
+      "magic": 1415004468,
+      "error": 0,
+      "calls": 8,
+      "off_calls": 4,
+      "on_calls": 4,
+      "last_shadow": 0,
+      "last_command": 6,
+      "last_response": 6
+    },
+    "screen": 4,
+    "menu_opens": 1,
+    "new_games": 1,
+    "last_action": 7,
+    "scene": 5,
+    "players": 1,
+    "match_active": 1,
+    "clock_gate": 1,
+    "main_iterations": 2605,
+    "match_timer": 89,
+    "actors_sha256": "5c2c1abf4d125d5fc6c7f63bde2ec8ed4d1cb94782ea9951b32e41207080d5d0",
+    "task_table_sha256": "711bf39635c060f054f2df6d6cb79f3fde9f9cabbdfacb467f00f8978cd8220a",
+    "controlled_actors": [
+      {
+        "index": 8,
+        "available": true,
+        "flags": 32772,
+        "human": true,
+        "port": 0,
+        "coordinates": [
+          3995242,
+          -4531027,
+          0
+        ]
+      },
+      {
+        "index": 21,
+        "available": true,
+        "flags": 32768,
+        "human": false,
+        "port": 0,
+        "coordinates": [
+          17968840,
+          2122570,
+          0
+        ]
+      }
+    ],
+    "task2": {
+      "packed": 8388610,
+      "saved_sp": 101480380,
+      "entry": 100716820,
+      "stack_low": 101479424,
+      "frame": {
+        "pr": 100716912,
+        "r14": 100685364,
+        "r13": 0,
+        "r12": 160,
+        "r11": 100685040,
+        "r10": 100685312,
+        "r9": 100685240,
+        "r8": 14
+      }
+    },
+    "task3": {
+      "packed": 8388609,
+      "saved_sp": 101479368,
+      "entry": 100718756,
+      "stack_low": 101478400,
+      "frame": {
+        "pr": 100723522,
+        "r14": 0,
+        "r13": 1,
+        "r12": 100685364,
+        "r11": 101159930,
+        "r10": 100685364,
+        "r9": 101159928,
+        "r8": 100734644
+      }
+    },
+    "selector_countdown": 89,
+    "rtc_task": {
+      "packed": 8388611,
+      "saved_sp": 101469152,
+      "entry": 100887416,
+      "stack_low": 101468160,
+      "frame": {
+        "pr": 100887450,
+        "r14": 101147932,
+        "r13": 1,
+        "r12": 100685364,
+        "r11": 0,
+        "r10": 80,
+        "r9": 101033200,
+        "r8": 14
+      }
+    },
+    "sound_task": {
+      "packed": 8388609,
+      "saved_sp": 101470176,
+      "entry": 101004024,
+      "stack_low": 101469184,
+      "frame": {
+        "pr": 101004104,
+        "r14": 101294044,
+        "r13": 101147461,
+        "r12": 101147488,
+        "r11": 101294045,
+        "r10": 254,
+        "r9": 255,
+        "r8": 100685364
+      }
+    },
+    "m68k_pc": 4246,
+    "scsp_serialized_ram_sha256": "a18986d62ae96dafe3ae1198a7a69b880623c42c54122403746016087d9e53e5",
+    "events": []
+  },
+  "checks": {
+    "direct_verified_resume": true,
+    "native_frames_advance": true,
+    "native_input_sampling_continues": true,
+    "no_native_or_sound_error": true,
+    "paused_through_interval": true,
+    "no_host_input": true,
+    "clock_frozen": true,
+    "main_iterations_frozen": true,
+    "match_timer_frozen": true,
+    "actors_sha256_frozen": true,
+    "task_table_sha256_frozen": true,
+    "controls_counters_unchanged": true,
+    "no_cd_transfer": true,
+    "no_new_sound_control_commands": true
+  },
+  "deltas": {
+    "native_frames": 1358,
+    "native_clock": 0,
+    "main_iterations": 0
+  }
+}

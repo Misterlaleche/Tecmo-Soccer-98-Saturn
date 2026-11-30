@@ -1,0 +1,299 @@
+{
+  "schema": 1,
+  "run": "/tmp/tecmo-audio-v92-runs/w_selector_av",
+  "source": "/tmp/tecmo-audio-v92-runs/w_select",
+  "build": "/workspace/scratch/2f91e6fc1137/tecmo-audio-v92/build_w_recovered",
+  "manifest_sha256": "a30a8980d03cc7d06b2097ad336b5915b8970cbd4aea98da346d63ba0d535e00",
+  "reviewer_sha256": "0c8547b4412723db896c24ff464b2de331ebca4f6d14d48681dc53b26177329c",
+  "receipt_identity_checks": {
+    "process_exit_zero": true,
+    "receipt_inputs_unchanged": true,
+    "cue_identity": true,
+    "bios_identity": true,
+    "sound_enabled": true,
+    "manifest_and_run_cue_share_build": true,
+    "image_identity_1": true,
+    "image_identity_2": true,
+    "receipt_image_inventories_equal": true,
+    "cue_referenced_inputs_match_receipt": true,
+    "pinned_bin_present": true,
+    "result_state_identity": true,
+    "result_state_basename": true,
+    "source_state_identity": true,
+    "source_image_identity": true,
+    "source_operational_receipt": true,
+    "source_verified_if_resumed": true,
+    "requested_resume_has_source": true,
+    "capture_receipt_resume_verified": true,
+    "wav_hash_matches_receipt": true,
+    "pcm_hash_matches_receipt": true,
+    "movie_hash_matches_receipt": true,
+    "inputs_still_match_recorded_analysis_hashes": true
+  },
+  "identity_verified": true,
+  "media": {
+    "wav": {
+      "path": "/tmp/tecmo-audio-v92-runs/w_selector_av/capture.wav",
+      "sha256": "366d9e9d9d1363e7398d84bfdde0dac536ec3d70afe8e5036f1384d015368ad7",
+      "bytes": 565088,
+      "format": "pcm_s16le",
+      "sample_rate": 44100,
+      "channels": 2,
+      "sample_frames": 141261,
+      "pcm_bytes": 565044,
+      "pcm_sha256": "8e242e26883ec3c81d15ccd36f036a526104cb217c89640beabae12388cfaf3d",
+      "duration_seconds": 3.203197278911565,
+      "duration_exact": "47087/14700",
+      "channels_statistics": [
+        {
+          "channel": 0,
+          "samples": 141261,
+          "minimum": -27648,
+          "maximum": 27647,
+          "minimum_occurrences": 250,
+          "maximum_occurrences": 269,
+          "mean": -66.80243662440446,
+          "rms": 7754.030775423607,
+          "rms_ac": 7753.743012292674,
+          "peak_absolute": 27648,
+          "peak_normalized": 0.84375,
+          "zero_samples": 19,
+          "nonzero_samples": 141242,
+          "pcm16_rail_samples": 0,
+          "longest_zero_run_samples": 1,
+          "longest_pcm16_rail_run_samples": 0,
+          "windows_100ms": 33,
+          "windows_with_nonzero_pcm": 33
+        },
+        {
+          "channel": 1,
+          "samples": 141261,
+          "minimum": -27648,
+          "maximum": 27647,
+          "minimum_occurrences": 250,
+          "maximum_occurrences": 269,
+          "mean": -66.80243662440446,
+          "rms": 7754.030775423607,
+          "rms_ac": 7753.743012292674,
+          "peak_absolute": 27648,
+          "peak_normalized": 0.84375,
+          "zero_samples": 19,
+          "nonzero_samples": 141242,
+          "pcm16_rail_samples": 0,
+          "longest_zero_run_samples": 1,
+          "longest_pcm16_rail_run_samples": 0,
+          "windows_100ms": 33,
+          "windows_with_nonzero_pcm": 33
+        }
+      ],
+      "channels_identical": true,
+      "signal_classification": "varying_pcm",
+      "upstream_clipping_evaluated": false,
+      "clipping_scope": "Counts at final PCM16 rails and observed extrema only; upstream mixer saturation is not determined"
+    },
+    "movie": {
+      "path": "/tmp/tecmo-audio-v92-runs/movies/twc_audio_mnbd7w4p/capture.mov",
+      "sha256": "e234521c055eecaf4dcf33838bb2e3dcf0dd30f15b4f8e59e3663c462b165519",
+      "bytes": 39121555,
+      "video_frames": 192,
+      "audio_sample_frames": 141261,
+      "decoded_pcm_sha256": "8e242e26883ec3c81d15ccd36f036a526104cb217c89640beabae12388cfaf3d",
+      "metadata": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "cscd",
+            "codec_type": "video",
+            "time_base": "1/44100",
+            "duration_ts": 141261,
+            "nb_frames": "192",
+            "nb_read_frames": "192",
+            "side_data_list": [
+              {}
+            ]
+          },
+          {
+            "codec_name": "pcm_s16be",
+            "codec_type": "audio",
+            "sample_rate": "44100",
+            "channels": 2,
+            "time_base": "1/44100",
+            "duration_ts": 141261,
+            "nb_frames": "141261",
+            "nb_read_frames": "192"
+          }
+        ]
+      }
+    },
+    "comparison": {
+      "checks": {
+        "whole_sample_duration": true,
+        "decoded_length_matches_declared": true,
+        "complete_pcm_payload_equal": true,
+        "movie_unchanged": true
+      },
+      "sample_delta": 0,
+      "first_different_pcm_byte": null
+    },
+    "media_integrity_verified": true,
+    "cross_recorder_pcm_equality_established": true,
+    "listening_performed": false,
+    "musical_correctness_evaluated": false
+  },
+  "continuity": {
+    "checks": {
+      "initialized_kernels_exact": true,
+      "reports_match_manifest": true,
+      "active_native_reports": true,
+      "no_reported_native_errors": true,
+      "stable_report_identity": true,
+      "native_frames_advance": true,
+      "completed_read_baseline_retained": true
+    },
+    "state_consistency_verified": true,
+    "resume_source_available": true,
+    "video_frames": 192,
+    "native_frames_delta": 192,
+    "native_clock_delta": 195,
+    "native_frames_delta_equals_video_frames": true,
+    "independent_fresh_boot_exclusion_established": true,
+    "scope": "Independent kernel/report/counter observations; WAV-only has no recorded-frame age bound. No scene or auditory correctness is inferred."
+  },
+  "snapshots": {
+    "before": {
+      "path": "/tmp/tecmo-audio-v92-runs/w_select/emulator_state/mcs/game.2df3512c88b77476699e7b610d2293c2.mca",
+      "sha256": "5ce5ef3d3fa335b842f2975393c9fa0c2d853108dd3d10a44b69d3138602aa76",
+      "initialized_kernel_matches": true,
+      "report_identity": [
+        1415007028,
+        5,
+        208
+      ],
+      "report_matches_manifest": true,
+      "phase": 5,
+      "error": 0,
+      "trap_slot": 0,
+      "completed_reads": 19,
+      "native_frames": 2131,
+      "native_clock": 2136,
+      "frame_error": 0,
+      "sound_port_adapter_words": [
+        1415004468,
+        0,
+        4,
+        2,
+        2,
+        0,
+        6,
+        6
+      ],
+      "scsp_fields": {
+        "RAM": {
+          "bytes": 524288,
+          "sha256": "f4efc248dca6674bbdbe73092fd6a3eefd2adf8545f17a510b3ee66292ebaf23"
+        },
+        "SlotRegs": {
+          "bytes": 1024,
+          "sha256": "e54d1cbd6395d27a774b0004be3b5aff7a0d42a83ee03ba67f2b672dbc268d4d"
+        },
+        "Slots->CurrentAddr": {
+          "bytes": 64,
+          "sha256": "af731771441e7c9dfcd8d2cbca9b0fe52cef4ecef48a88afe7a4af9e6581e8c1"
+        },
+        "Slots->EnvLevel": {
+          "bytes": 128,
+          "sha256": "9669c941c8daa3b72c96fe16bb53cde3a9f43902a8a65214420d1d9ff899006d"
+        },
+        "MasterVolume": {
+          "bytes": 2,
+          "sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+        },
+        "MVOL": {
+          "bytes": 1,
+          "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8"
+        }
+      },
+      "m68k_pc": 4318
+    },
+    "after": {
+      "path": "/tmp/tecmo-audio-v92-runs/w_selector_av/emulator_state/mcs/game.2df3512c88b77476699e7b610d2293c2.mca",
+      "sha256": "9be7f2a75ac22b512be1a4916ec285335b951ca931dc7592f47918438b689383",
+      "initialized_kernel_matches": true,
+      "report_identity": [
+        1415007028,
+        5,
+        208
+      ],
+      "report_matches_manifest": true,
+      "phase": 5,
+      "error": 0,
+      "trap_slot": 0,
+      "completed_reads": 19,
+      "native_frames": 2323,
+      "native_clock": 2331,
+      "frame_error": 0,
+      "sound_port_adapter_words": [
+        1415004468,
+        0,
+        4,
+        2,
+        2,
+        0,
+        6,
+        6
+      ],
+      "scsp_fields": {
+        "RAM": {
+          "bytes": 524288,
+          "sha256": "96856e11987b2293c2c81d6852b6c5c53ff8d9b3cdba452a7f130572c9eda5a8"
+        },
+        "SlotRegs": {
+          "bytes": 1024,
+          "sha256": "e1cfee8bd1ea1718fc99d5bc89c446fc1c96734fe22e653b28313667a26e00c6"
+        },
+        "Slots->CurrentAddr": {
+          "bytes": 64,
+          "sha256": "b53e87ede37205519db2b99da286b8161dc059e3f5887c26309d0a0230584f33"
+        },
+        "Slots->EnvLevel": {
+          "bytes": 128,
+          "sha256": "44dc0b8bd5076ecbd348b016afac1d3c02f99d9da9c970854940613da371ed4a"
+        },
+        "MasterVolume": {
+          "bytes": 2,
+          "sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2"
+        },
+        "MVOL": {
+          "bytes": 1,
+          "sha256": "dc0e9c3658a1a3ed1ec94274d8b19925c93e1abb7ddba294923ad9bde30f8cb8"
+        }
+      },
+      "m68k_pc": 4322
+    }
+  },
+  "evidence_hashes": {
+    "/tmp/tecmo-audio-v92-runs/w_selector_av/run.json": "71731bf4de158deff1fad194feee69870d46341c0aca0f73c0fc988b2f7a4ac8",
+    "/tmp/tecmo-audio-v92-runs/w_selector_av/capture.wav": "366d9e9d9d1363e7398d84bfdde0dac536ec3d70afe8e5036f1384d015368ad7",
+    "/workspace/scratch/2f91e6fc1137/tecmo-audio-v92/build_w_recovered/payload_manifest.json": "a30a8980d03cc7d06b2097ad336b5915b8970cbd4aea98da346d63ba0d535e00",
+    "/workspace/scratch/2f91e6fc1137/tecmo-audio-v92/build_w_recovered/build/kernel.bin": "ea542f6ac486df51e0b70084d491bcd30531924bad250d3843b9e2be60796193",
+    "/workspace/scratch/2f91e6fc1137/tecmo-audio-v92/build_w_recovered/game.cue": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+    "/workspace/scratch/2f91e6fc1137/project_sources/02-mpr-17933-2-.bin": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+    "/workspace/scratch/2f91e6fc1137/tecmo-audio-v92/build_w_recovered/game.bin": "f7122de00b200061e7125c4063dde86909891e9795e8fe8e2ac4ade1aabc2f2b",
+    "/workspace/scratch/2f91e6fc1137/tecmo-audio-v92/build_w_recovered/game.iso": "f38831d5c1ed3025b48b8568e7f91c202ef1c6be53496416d24f180aed4f7535",
+    "/tmp/tecmo-audio-v92-runs/w_selector_av/emulator_state/mcs/game.2df3512c88b77476699e7b610d2293c2.mca": "9be7f2a75ac22b512be1a4916ec285335b951ca931dc7592f47918438b689383",
+    "/tmp/tecmo-audio-v92-runs/w_select/run.json": "b80f4bd5fba153219c9ebe19f5fd7ba4dd291616e3dbed496bc1942e75965e42",
+    "/tmp/tecmo-audio-v92-runs/w_select/emulator_state/mcs/game.2df3512c88b77476699e7b610d2293c2.mca": "5ce5ef3d3fa335b842f2975393c9fa0c2d853108dd3d10a44b69d3138602aa76",
+    "/tmp/tecmo-audio-v92-runs/movies/twc_audio_mnbd7w4p/capture.mov": "e234521c055eecaf4dcf33838bb2e3dcf0dd30f15b4f8e59e3663c462b165519"
+  },
+  "verified": true,
+  "listening_performed": false,
+  "musical_correctness_evaluated": false,
+  "limits": [
+    "Generated emulator PCM only; no physical Saturn audio.",
+    "Silence or varying PCM describes samples, not musical meaning.",
+    "Full native scene/control validation remains separate.",
+    "Sound-port counters cover SMPC control, not every SCSP musical command.",
+    "SCSP/68000 state may evolve during pause; no frozen sound-RAM requirement."
+  ]
+}

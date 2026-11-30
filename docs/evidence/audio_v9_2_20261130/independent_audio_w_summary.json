@@ -1,0 +1,233 @@
+{
+  "scope": "Independent existing-capture review, W only; no emulator execution. Exact PCM, identity and native counters are measured; no auditory or musical interpretation.",
+  "reviewer_sha256": "0c8547b4412723db896c24ff464b2de331ebca4f6d14d48681dc53b26177329c",
+  "runs": [
+    {
+      "run": "w_title_av",
+      "review_sha256": "6a464868ae13a35a2241c16ded1a9816b74ec86845c2467ed527a6306346e1c9",
+      "verified": true,
+      "duration_seconds": 2.7193424036281177,
+      "samples_per_channel": 119923,
+      "signal": "digital_silence",
+      "pcm_equal_to_mov": true,
+      "mov_available": true,
+      "rms_channels": [
+        0.0,
+        0.0
+      ],
+      "nonzero_windows": [
+        0,
+        0
+      ],
+      "window_counts": [
+        28,
+        28
+      ],
+      "pcm16_rail_samples": [
+        0,
+        0
+      ],
+      "channels_identical": true,
+      "native_frame_delta": 163,
+      "native_clock_delta": 165,
+      "sound_port_adapter_unchanged": true,
+      "sound_port_error": 0,
+      "scsp_ram_unchanged": false,
+      "source": "/tmp/tecmo-audio-v92-runs/w_title_cold28",
+      "wav_sha256": "ff5bbb0001e767717a9454eb75002dfea3067df4bba255f174c6c1b90d8b14d4",
+      "pcm_sha256": "a563984ad12f19f64af3c5acb9996be3911988b339cf2a4260e0b21172b59c5e"
+    },
+    {
+      "run": "w_selector_av",
+      "review_sha256": "d61b2989a50bf979b41910870f0ea58717457b18c83241fc04e5dfc17aa9b15e",
+      "verified": true,
+      "duration_seconds": 3.203197278911565,
+      "samples_per_channel": 141261,
+      "signal": "varying_pcm",
+      "pcm_equal_to_mov": true,
+      "mov_available": true,
+      "rms_channels": [
+        7754.030775423607,
+        7754.030775423607
+      ],
+      "nonzero_windows": [
+        33,
+        33
+      ],
+      "window_counts": [
+        33,
+        33
+      ],
+      "pcm16_rail_samples": [
+        0,
+        0
+      ],
+      "channels_identical": true,
+      "native_frame_delta": 192,
+      "native_clock_delta": 195,
+      "sound_port_adapter_unchanged": true,
+      "sound_port_error": 0,
+      "scsp_ram_unchanged": false,
+      "source": "/tmp/tecmo-audio-v92-runs/w_select",
+      "wav_sha256": "366d9e9d9d1363e7398d84bfdde0dac536ec3d70afe8e5036f1384d015368ad7",
+      "pcm_sha256": "8e242e26883ec3c81d15ccd36f036a526104cb217c89640beabae12388cfaf3d"
+    },
+    {
+      "run": "w_match_av",
+      "review_sha256": "8ee28b46e0a8968b841334a83ad9943a0dbbeb317e6056201c1c8ef25152f111",
+      "verified": true,
+      "duration_seconds": 3.0363718820861676,
+      "samples_per_channel": 133904,
+      "signal": "varying_pcm",
+      "pcm_equal_to_mov": true,
+      "mov_available": true,
+      "rms_channels": [
+        3840.289473807478,
+        3840.289473807478
+      ],
+      "nonzero_windows": [
+        31,
+        31
+      ],
+      "window_counts": [
+        31,
+        31
+      ],
+      "pcm16_rail_samples": [
+        0,
+        0
+      ],
+      "channels_identical": true,
+      "native_frame_delta": 182,
+      "native_clock_delta": 183,
+      "sound_port_adapter_unchanged": true,
+      "sound_port_error": 0,
+      "scsp_ram_unchanged": false,
+      "source": "/tmp/tecmo-audio-v92-runs/w_match",
+      "wav_sha256": "7d9b90e3a3dbaae44c3cee1412db62689d5bda66c1f4eade38947fb69d6cf8ff",
+      "pcm_sha256": "bd130723e48cbf3d5601defdcf61e73d3da3cc91947b61b1164213b8a8f344f8"
+    },
+    {
+      "run": "w_pause_av",
+      "review_sha256": "11a244865d9c8fd39c29b675948bf5c59ff6538b964e4e1a95b42500bfef58cc",
+      "verified": true,
+      "duration_seconds": 3.103106575963719,
+      "samples_per_channel": 136847,
+      "signal": "varying_pcm",
+      "pcm_equal_to_mov": true,
+      "mov_available": true,
+      "rms_channels": [
+        4755.976778983619,
+        4755.976778983619
+      ],
+      "nonzero_windows": [
+        32,
+        32
+      ],
+      "window_counts": [
+        32,
+        32
+      ],
+      "pcm16_rail_samples": [
+        0,
+        0
+      ],
+      "channels_identical": true,
+      "native_frame_delta": 186,
+      "native_clock_delta": 0,
+      "sound_port_adapter_unchanged": true,
+      "sound_port_error": 0,
+      "scsp_ram_unchanged": false,
+      "source": "/tmp/tecmo-audio-v92-runs/w_pause",
+      "wav_sha256": "4feae3967dfea7e1a1dff498715df8d8f1af83aa08d24c034bf62e1557a652a5",
+      "pcm_sha256": "1859f747c10ac1783b71805d997fe7be2ca0c1a345b9a315ff5d6ca5873f5e6f"
+    },
+    {
+      "run": "w_pause_hold",
+      "review_sha256": "1b2895c2f52b9dcaa07ca90195f939b007063655c35ebba4fe53a512434d1724",
+      "verified": true,
+      "duration_seconds": 22.65596371882086,
+      "samples_per_channel": 999128,
+      "signal": "varying_pcm",
+      "pcm_equal_to_mov": false,
+      "mov_available": false,
+      "rms_channels": [
+        4767.904186091389,
+        4767.904186091389
+      ],
+      "nonzero_windows": [
+        227,
+        227
+      ],
+      "window_counts": [
+        227,
+        227
+      ],
+      "pcm16_rail_samples": [
+        0,
+        0
+      ],
+      "channels_identical": true,
+      "native_frame_delta": 1358,
+      "native_clock_delta": 0,
+      "sound_port_adapter_unchanged": true,
+      "sound_port_error": 0,
+      "scsp_ram_unchanged": false,
+      "source": "/tmp/tecmo-audio-v92-runs/w_pause_av",
+      "wav_sha256": "2c618842f7fd567a74a8aa982e347e6de07f89d652009e7dbf7d7819e0888ee3",
+      "pcm_sha256": "bdfa0f4df595f77a6be3d4c159d823e836e617212be8a62a03176b2a2c2c7064"
+    },
+    {
+      "run": "w_resume_av",
+      "review_sha256": "7418e6b61434270a9308a935120d1564f327d1b8e3e854b279f0eccf1f21d019",
+      "verified": true,
+      "duration_seconds": 2.6526757369614513,
+      "samples_per_channel": 116983,
+      "signal": "varying_pcm",
+      "pcm_equal_to_mov": true,
+      "mov_available": true,
+      "rms_channels": [
+        3716.2492569290093,
+        3716.2492569290093
+      ],
+      "nonzero_windows": [
+        27,
+        27
+      ],
+      "window_counts": [
+        27,
+        27
+      ],
+      "pcm16_rail_samples": [
+        0,
+        0
+      ],
+      "channels_identical": true,
+      "native_frame_delta": 159,
+      "native_clock_delta": 159,
+      "sound_port_adapter_unchanged": true,
+      "sound_port_error": 0,
+      "scsp_ram_unchanged": false,
+      "source": "/tmp/tecmo-audio-v92-runs/w_resume",
+      "wav_sha256": "fe094be83a7cef37fbac0ad90c1b9337eba24f6ae35f1c1cf5939587fbf39176",
+      "pcm_sha256": "8f15066a631f6cb8c3b2a813b4355ee4442e09dbb92b54e4afe8f0fb0f9bd892"
+    }
+  ],
+  "all_reviewed_runs_verified": true,
+  "av_pcm_equality_verified": true,
+  "listening_performed": false,
+  "musical_correctness_evaluated": false,
+  "host_verification": {
+    "cases": 9,
+    "passed": 9,
+    "synthetic_only": true,
+    "emulator_invoked": false
+  },
+  "limits": [
+    "Title silence is a measured sample value, not a soundtrack-failure diagnosis.",
+    "WAV-only pause-hold has no simultaneous MOV or independently counted video frames.",
+    "No physical Saturn/MODE/SAROO audio validation.",
+    "Identical channels do not prove stereo separation.",
+    "Zero final PCM16 rail hits do not exclude earlier mixer saturation."
+  ]
+}

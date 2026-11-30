@@ -6,6 +6,23 @@ El código fuente, los scripts, los contratos de hardware, los mapas de memoria,
 
 Los binarios que contienen ROM, BIOS o recursos del juego se reconstruyen con los archivos locales indicados abajo. El checkpoint completo de trabajo R03 también se guardó por separado; su nombre y huella están en `docs/checkpoints.json`. Los informes conservados aquí permiten comprobar la identidad de cada disco y estado original cuando se dispone de ese checkpoint.
 
+### Recuperación exacta y audio posterior
+
+Después de perder los temporales del entorno, se reconstruyeron V/W hasta
+obtener exactamente los SHA-256 históricos de sus ISO y BIN. V reproduce
+los cinco payloads anteriores; sus fechas ISO se recuperaron a
+2026-11-30 13:23:39 UTC. W conserva los artefactos y usa 13:27:40 UTC.
+Ambos usan offset ISO +4 cuartos de hora y centésimas 00. Esas fechas sólo
+reproducen los contenedores; no fechan las pruebas nuevas.
+
+Los recibos y la herramienta están en
+[evidence/audio_v9_2_20261130](evidence/audio_v9_2_20261130/README.md).
+Los freezes recuperados tienen inventarios nuevos: se verifican contra sus
+propios manifiestos, sin reemplazar hashes de evidencia histórica. El paquete
+completo vuelve a incluir ambos discos y artefactos, con 28 checkpoints de
+audio nuevos y WAV/MP4. La [revisión de audio](AUDIO_V9_2.md) distingue
+implementación y recursos completos de validación auditiva exhaustiva.
+
 ### Elegir la identidad antes de reconstruir
 
 El checkpoint vigente es **v9.2: V para CD/MODE y W para SAROO**. Ambos perfiles

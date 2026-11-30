@@ -1,6 +1,32 @@
 # Estado de continuidad — 30 de noviembre de 2026
 
-## Punto actual — v9.2, CD/MODE V y SAROO W verificados en software
+## Revisión adicional de audio — entorno operativo e imágenes recuperadas
+
+El entorno ha vuelto a ejecutar GCC SH-2 y Mednafen. V CD/MODE y W SAROO se
+han recuperado **byte a byte**, con los mismos hashes de BIN/ISO de v9.2.
+La recompilación V reproduce sus cinco payloads; W conserva sus artefactos.
+No hay cambios nuevos de producción durante esta revisión de audio.
+
+La [revisión de audio](AUDIO_V9_2.md) documenta 31 condiciones estáticas,
+13 recursos originales completos, 54 comprobaciones dentro de los discos,
+28 checkpoints nuevos con sonido activado y diez comparaciones PCM MOV/WAV
+idénticas. Hay señal en selección, partido, pausa y Resume. La pausa detiene
+reloj/actores y deja continuar el sonido; el tramo final de retorno al título
+queda en silencio. Pasan cuatro casos nuevos de control por perfil.
+
+No se certifica la corrección auditiva de cada música, voz o efecto, ni audio
+físico. Los tramos de título medidos son silenciosos; se conserva ese resultado
+sin suponer una avería o una reproducción correcta. La etiqueta histórica
+`sound_task` de task12 no es evidencia SCSP: corresponde a salidas IOGA.
+
+Los paquetes individuales conservan `TecmoWorldCup98.bin` / `.cue`, separados
+por `CD_MODE` y `SAROO`. El completo añade fuentes, freezes y la evidencia
+nueva. Siguiente paso real: comprobar en Saturn/MODE y SAROO la señal física,
+el césped y la salida de audio, y contrastar repertorio/eventos con el arcade.
+La [evidencia de audio](evidence/audio_v9_2_20261130/README.md) mantiene esa
+separación respecto a la aceptación visual anterior y a la incidencia v9.1.
+
+## Vídeo v9.2 — CD/MODE V y SAROO W verificados en software
 
 El usuario ha comunicado en Saturn/MODE una pantalla inicial mal representada,
 un segundo LOADING distinto, temblor vertical y ausencia de césped con la entrega
