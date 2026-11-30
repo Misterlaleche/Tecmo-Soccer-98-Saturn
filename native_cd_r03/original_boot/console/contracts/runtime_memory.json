@@ -1,0 +1,118 @@
+{
+  "schema": 1,
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "runtime_span": [
+    3106376,
+    3108864
+  ],
+  "scratch_span": [
+    3141632,
+    3143680
+  ],
+  "carrier_raw_span": [
+    1024000,
+    1026488
+  ],
+  "carrier_original_sha256": "24a78f713e430b738efe1ce5ceae5e57bccbad7dd026fca89648b88a74659936",
+  "pointer_offsets": {
+    "runtime": [],
+    "scratch": [],
+    "carrier": [],
+    "palette": [
+      243420,
+      249420
+    ]
+  },
+  "guards": [
+    {
+      "name": "startup_BSS_clear_and_entry",
+      "raw_offset": 16384,
+      "bytes": 88,
+      "expected_hex": "4f22d50ed60e35628d04e4002540750135628bfbd50bd60c254276fd750426682542750425428ff77504d2086322430b0009d407d307432b4f26ffff060764d00610000005c00000000300000600062806004108060540a4",
+      "sha256": "e3fff64d0a1d7d7903a5b9f2dcf0432ea69511e19d92181ba78f015aef2618f8"
+    },
+    {
+      "name": "ACCT_decoder_and_bounds",
+      "raw_offset": 261824,
+      "bytes": 388,
+      "expected_hex": "2fe62fd62fc64f22d5557ff8d3551f41430b0009d45466f355f1e712d253760463217508633d4308353c65526362353c96926d53e5006c536e537e0363d462ed2430326363d474012430740163d424308ff374017c0162cd32738bed5ef16c53d2437e086321633d43083e3c2fe263f36ee273042f32613361123e1c6de36e5362d47e03242063ed62d474012420336362d4740124208ff374017c0163cd33738bed63f35ef173047e4c62332fe26ee22f3261223e1c6ce36153ee216d537d0362c463dd2420336362c474012420740162c424208ff374017101631d33e38bed56f161539339e01076086d633d3c66d366626cf37c0462c2362c6c636653760262c4636d2420330362c4740124208ff674017101631d33738fe97d0456f16c53931ced2076086763373c6673666261f371046212362c6163665376026214636d242033d36214740124208ff674017c0163cd33e3a00e7704016800c80110ffff06064dc806009a40002f000006076552060765548fd900097f084f266cf66df6000b6ef6",
+      "sha256": "9cfbe44033c53d05fa105e0b232f1135e69b472ab8a4c76e41411ebea8e5140e"
+    },
+    {
+      "name": "CAPA_decoder",
+      "raw_offset": 262212,
+      "bytes": 28,
+      "expected_hex": "4f227ffcd5182f42d318430b0009d618d51864f2d3187f04432b4f26",
+      "sha256": "211276d6528bc543e30a390fdf40e2d2016da3542bda232de2bf785dc5d55ba7"
+    },
+    {
+      "name": "CAPA_literals",
+      "raw_offset": 262316,
+      "bytes": 20,
+      "expected_hex": "06064dd406009a4000008000002f70000605d2a8",
+      "sha256": "f48444781f615e05967232cecd1f724d025f79b1762779647e91e0531831720e"
+    },
+    {
+      "name": "palette_script_queue",
+      "raw_offset": 242918,
+      "bytes": 68,
+      "expected_hex": "2fe62fd64f22d4706e42dd7a53e273021e32624273fe6e31532273026eed12324e09d27573fe64314e09644d4408440844003d4c65d3420b64e34f26e0006df6000b6ef6",
+      "sha256": "f6e3e7277e09aa7d1b1c37bb25c7ecefb19dc1d961ae8e3350665d95941fea27"
+    },
+    {
+      "name": "palette_queue_literals",
+      "raw_offset": 243420,
+      "bytes": 8,
+      "expected_hex": "002ff80006009b48",
+      "sha256": "8f4e0798ab0b51d204af2df41ab81ee77035c06b97e6a02c8c8540f7beb45563"
+    },
+    {
+      "name": "palette_load",
+      "raw_offset": 249030,
+      "bytes": 28,
+      "expected_hex": "63e6d5602f3260e681f285f2600d64f26603d35d46084608430b4600",
+      "sha256": "ce0a6347614e9feac144692e4faafb639bd17adcc2a61aeb8d7c55431e15591d"
+    },
+    {
+      "name": "palette_load_literals",
+      "raw_offset": 249420,
+      "bytes": 8,
+      "expected_hex": "002ff8000605d2a8",
+      "sha256": "479d541d8ec8250ee642949f112fa4a9072aea712b0b0679192ee10ee07426ed"
+    },
+    {
+      "name": "palette_VBlank_consumer",
+      "raw_offset": 39752,
+      "bytes": 148,
+      "expected_hex": "d63ae2026760637c33238910d038677c47084700074461036360633c43084300331c1351636073012630000be000e0ff000b00092fe64f22de2c7ffc63e0633c43158b23d52be620d3292f3262306433d329622c420842084200352c430b544162e0e301622c32378b0ee620d521d1232f1264136210622c4208420842004200352cd21d420b5441e3002e307f044f26000b6ef6",
+      "sha256": "3dd09e3ee8f95357fa62990b4feff07595d488428e86fd913449d164be654dfb"
+    },
+    {
+      "name": "palette_VBlank_literals",
+      "raw_offset": 39988,
+      "bytes": 20,
+      "expected_hex": "060793200607932425f000000605d2a80607932c",
+      "sha256": "77e3e746172a82d8a2a89b67f97ff67a2f34a3e183f9fefd265e21b958cd22bd"
+    },
+    {
+      "name": "bounded_DMA_copy",
+      "raw_offset": 381608,
+      "bytes": 132,
+      "expected_hex": "26688d37e1805013c903880189fb6043205b206bc80f8d06c8038d0ac8018905922aa0080009922aa00546099225a002460192234609e380e19c4108503ce00013038011134013511362e010c0b91323e009130cd10a35128d0ce1a44108e0118012000900090009000900090009000900090009000b0009520156015a015e0120000000",
+      "sha256": "176eec00318310f308e333bf8175fb5fad84c6d6263cc97054bc69efbbd0ffff"
+    }
+  ],
+  "lifetime": {
+    "runtime": "Copied only after TRANSFER finished PROGRAM copy, from uncached260fa000 to202f6648, before original BSS clear. TRANSFER has already purged/disabled cache; retail reset purges again before enable.",
+    "scratch": "NOLOAD2KiB in consumed TRANSFER prefix. Kernel BSS clear excludes it. No reader or pause accesses it until twc_kernel_boot has jumped away without return. TRANSFER must end<=002ff800.",
+    "upper_half_excluded": "Original0603ccc8/ccde DMA writes count*32 bytes to002ff800. Script0603b4e6 queues base+index*32 through06009b48;06009b7c copies32 bytes toCRAM. This livebank cannot become persistent index storage.",
+    "CAPA": "Original decoder06040044 copies exactly0x8000 to002f7000; excludes runtimegapandendsat2ff000.",
+    "ACCT": "Complete guarded decoder0603fec0 writes(18*2+33)*360+18*16+33*32=26184 bytes, beginning002f0000 and ending002f6648. Runtimegap is2488 bytes.",
+    "carrier": "OriginalFF span is inside startupBSS060764d0..06100000, is never kept live there, and is outside nativePROGRAM table reads a0000..d8000. PROGRAM full size/FNV includes injected runtime."
+  },
+  "limits": [
+    "No observed blank-memory argument is used as allocator proof.",
+    "Pointer scan alone does not prove safety of arbitrary computed addresses; allocator loops, DMA lengths, original startup and ordinaryCD destination guards provide the bounds.",
+    "All reservations fixed; any widening requires new original-code/data and lifetime audit."
+  ]
+}

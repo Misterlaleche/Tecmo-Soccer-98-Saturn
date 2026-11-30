@@ -64,12 +64,21 @@ static int command(twc_cd_u16 a, twc_cd_u16 b, twc_cd_u16 c,
     return end ? wait_flag(end, 0x50000u | a) : 0;
 }
 
+#if TWC_CONSOLE_MODE
+int twc_cd_hw_read_sectors_exact(twc_cd_u32 lba, twc_cd_u32 n, twc_cd_u32 *dst, twc_cd_u32 copy_bytes)
+#else
 int twc_cd_hw_read_sectors(twc_cd_u32 lba, twc_cd_u32 n, twc_cd_u32 *dst)
+#endif
 {
     twc_cd_u32 fad, i, polls;
     twc_cd_status.last_lba = lba;
     if (lba > TWC_CD_MAX_LBA || !n || n > TWC_CD_BATCH_SECTORS
         || n - 1 > TWC_CD_MAX_LBA - lba) return twc_cd_fail(TWC_CD_BAD_LBA);
+#if TWC_CONSOLE_MODE
+    if (!dst || ((twc_cd_uptr)dst & 3) || !copy_bytes || (copy_bytes & 3)
+        || copy_bytes > n*2048 || copy_bytes <= (n-1)*2048)
+        return twc_cd_fail(TWC_CD_BAD_ARGUMENT);
+#endif
     fad = lba + 150;
     /* Reset only data in ALL partitions (selector-reset bit 2). The runtime
      * exclusively owns the CD block; no retained stream may share its pool.
@@ -98,7 +107,13 @@ int twc_cd_hw_read_sectors(twc_cd_u32 lba, twc_cd_u32 n, twc_cd_u32 *dst)
     if (command(0x6300, 0, 0, (twc_cd_u16)n, 0)
         || wait_flag(DRDY, 0x70000)) return -1;
     W16(0x25890008, ~DRDY);
+#if TWC_CONSOLE_MODE
+    for (i = 0; i < copy_bytes/4; ++i) dst[i] = R32(0x25818000);
+    /* Consume sector padding before DataEnd without touching the destination. */
+    for (; i < n * 512; ++i) (void)R32(0x25818000);
+#else
     for (i = 0; i < n * 512; ++i) dst[i] = R32(0x25818000);
+#endif
     twc_cd_status.sectors_read += n;
     twc_cd_status.fifo_bytes += n << 11;
     ++twc_cd_status.batches;
@@ -106,6 +121,13 @@ int twc_cd_hw_read_sectors(twc_cd_u32 lba, twc_cd_u32 n, twc_cd_u32 *dst)
     if (command(0x0600, 0, 0, 0, 0) || wait_flag(EHST, 0x80000)) return -1;
     return 0;
 }
+
+#if TWC_CONSOLE_MODE
+int twc_cd_hw_read_sectors(twc_cd_u32 lba, twc_cd_u32 n, twc_cd_u32 *dst)
+{
+    return twc_cd_hw_read_sectors_exact(lba, n, dst, n*2048);
+}
+#endif
 
 int twc_cd_init(void)
 {
