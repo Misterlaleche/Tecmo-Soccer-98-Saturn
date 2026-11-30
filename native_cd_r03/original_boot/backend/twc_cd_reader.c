@@ -58,8 +58,8 @@ static twc_cd_u32 name_size(const char *name)
 unsigned twc_cd_kit_key(const char *name)
 {
     twc_cd_u32 n = name_size(name);
-    int slot = n ? fast_slot(name, n) : -1;
-    return slot >= 23 && slot < 61 ? (unsigned)slot - 22 : 0;
+    unsigned key = (unsigned)fast_slot(name, n)-22u;
+    return key-1u < 38u ? key : 0;
 }
 #endif
 
@@ -155,9 +155,9 @@ int twc_cd_find_root(const char *name, TwcCdFile *file)
         twc_cd_u32 packed = fast_extents[requested];
         if (!packed) return twc_cd_fail(TWC_CD_NOT_FOUND);
         if (packed != ~0u) {
-            file->lba = (packed & 16383u)-1;
+            file->lba = (packed & 8191u)-1;
 #if TWC_CONSOLE_CD_COMPRESSION
-            if (fast_encoded[(unsigned)requested >> 3] & fast_bit[requested & 7])
+            if (packed & 8192u)
                 file->lba |= TWC_CD_FILE_PACKED;
 #endif
             file->size = (packed >> 14) << 2;
@@ -166,9 +166,6 @@ int twc_cd_find_root(const char *name, TwcCdFile *file)
     }
     warming = !fast_ready;
     if (warming) for (s = 0; s < TWC_CD_FAST_COUNT; ++s) fast_extents[s] = 0;
-#if TWC_CONSOLE_CD_COMPRESSION
-    if (warming) for (s = 0; s < (TWC_CD_FAST_COUNT+7)/8; ++s) fast_encoded[s] = 0;
-#endif
 #endif
     if (!root) {
         if (sector(16)) return -1;
@@ -236,7 +233,7 @@ int twc_cd_find_root(const char *name, TwcCdFile *file)
                 if (candidate >= 0 && !fast_extents[candidate]) {
                     fast_extents[candidate] = fast_pack(file_lba, file_bytes);
 #if TWC_CONSOLE_CD_COMPRESSION
-                    if (encoded) fast_encoded[(unsigned)candidate >> 3] |= fast_bit[candidate & 7];
+                    if (encoded) fast_extents[candidate] |= 8192u;
 #endif
                 }
 #if TWC_CONSOLE_CD_COMPRESSION

@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "raw_span": [
+    27748,
+    27930
+  ],
+  "required_prepared_nop": {
+    "raw_offset": 22570,
+    "bytes": 6,
+    "hex": "000900090009"
+  },
+  "guards": [
+    {
+      "name": "retired_pointer_call",
+      "raw_offset": 22570,
+      "bytes": 6,
+      "expected_hex": "d387430b0009",
+      "sha256": "5e952a7895edba1b4f6d8266087b32343d676fd3e3bf5c7066aef85e23e39057"
+    },
+    {
+      "name": "original_entry_pointer",
+      "raw_offset": 23112,
+      "bytes": 4,
+      "expected_hex": "06006c64",
+      "sha256": "ad57c325e7953b275f4efa644cad6bfd2e839edaf02b938f9f5a3d6d3914bcb5"
+    },
+    {
+      "name": "live_literal_consumer_A",
+      "raw_offset": 27180,
+      "bytes": 2,
+      "expected_hex": "d330",
+      "sha256": "bc319d744bf490a6999b3d54324bd10ade4c7616d2652fcb1aca0ff5633d12d3"
+    },
+    {
+      "name": "live_literal_A",
+      "raw_offset": 27376,
+      "bytes": 4,
+      "expected_hex": "060792be",
+      "sha256": "3acaf73a1d3275505ae41e561576477470c5520340b717a71145b75ed618fc90"
+    },
+    {
+      "name": "live_literal_consumer_B",
+      "raw_offset": 27548,
+      "bytes": 2,
+      "expected_hex": "d22d",
+      "sha256": "918c5d3f730c41e7053733bdf07015267c2ef9fc04924eda43e81134c8b6a883"
+    },
+    {
+      "name": "preceding_return_and_shared_pool",
+      "raw_offset": 27692,
+      "bytes": 56,
+      "expected_hex": "000b6ef6012cffff06095684060792be060792a50603c7e00600511e0600a0e00600563406008a9e0600952e0600a1100600526a060051d4",
+      "sha256": "a84b05cddfd88fa00fa66d2006328432af9eae56554d02ff6f1e9b73e1635d8a"
+    },
+    {
+      "name": "retired_statistics_body",
+      "raw_offset": 27748,
+      "bytes": 182,
+      "expected_hex": "2fe62fd62fc62fb62fa62f962f864f22d33e6030600c88048b44e102d23c2210d13c410be408d33c430b0009d53bee046c50645374106240622c22e88d036ccc8454600c3c0cd336430b0009d235420be40fed00d43168439b57694379106a437a0464806390633c23e88d03644c62a0622c342c63cd644d33408b06d22a420be4017d0163dd33b38bebd328430be40f4f2668f6d22669f66af66bf66cf66df6422b6ef64f2668f669f66af66bf66cf66df6000b6ef6",
+      "sha256": "71c547945eeab76ba504ff197545ac92e955a832bc76db454c80c8ddb662e844"
+    },
+    {
+      "name": "next_live_function_and_shared_literals",
+      "raw_offset": 27930,
+      "bytes": 130,
+      "expected_hex": "4f22d31e6431d21e644dd01e4400d31e342c614020108441b3772300d21c420b0009b2bc0009b2c90009b2e40009d218422b4f264f22d309430be400b140e400b4fc0009b0d80009b1c90009b3350009a2654f26012c0607651a060792a50603c7e0060094cc060764dc060052280600a0e0060056340600a1100600526a06097148",
+      "sha256": "75237cab0ff4af9fccf5f92517f0940a15531e9058a2ac0c378c541f8462a4e4"
+    },
+    {
+      "name": "original_BSS_clear",
+      "raw_offset": 16384,
+      "bytes": 88,
+      "expected_hex": "4f22d50ed60e35628d04e4002540750135628bfbd50bd60c254276fd750426682542750425428ff77504d2086322430b0009d407d307432b4f26ffff060764d00610000005c00000000300000600062806004108060540a4",
+      "sha256": "e3fff64d0a1d7d7903a5b9f2dcf0432ea69511e19d92181ba78f015aef2618f8"
+    }
+  ],
+  "instruction_references": [
+    {
+      "raw_offset": 27378,
+      "opcode": 37566,
+      "kind": "MOV.W_PC",
+      "target_raw": 27762
+    },
+    {
+      "raw_offset": 27734,
+      "opcode": 38190,
+      "kind": "MOV.W_PC",
+      "target_raw": 27830
+    },
+    {
+      "raw_offset": 27772,
+      "opcode": 35652,
+      "kind": "COND",
+      "target_raw": 27912
+    },
+    {
+      "raw_offset": 27808,
+      "opcode": 36099,
+      "kind": "COND",
+      "target_raw": 27818
+    },
+    {
+      "raw_offset": 27854,
+      "opcode": 36099,
+      "kind": "COND",
+      "target_raw": 27864
+    },
+    {
+      "raw_offset": 27870,
+      "opcode": 35590,
+      "kind": "COND",
+      "target_raw": 27886
+    },
+    {
+      "raw_offset": 27884,
+      "opcode": 35819,
+      "kind": "COND",
+      "target_raw": 27846
+    }
+  ],
+  "pointer_references": [
+    {
+      "raw_offset": 23112,
+      "value": 100691044,
+      "target_raw": 27748
+    },
+    {
+      "raw_offset": 918052,
+      "value": 100691106,
+      "target_raw": 27810
+    },
+    {
+      "raw_offset": 918384,
+      "value": 100691138,
+      "target_raw": 27842
+    },
+    {
+      "raw_offset": 918388,
+      "value": 100691090,
+      "target_raw": 27794
+    },
+    {
+      "raw_offset": 924064,
+      "value": 100691132,
+      "target_raw": 27836
+    },
+    {
+      "raw_offset": 926308,
+      "value": 100691090,
+      "target_raw": 27794
+    }
+  ],
+  "reason": "Console skip of obsolete regional coin statistics already replaces its sole pointer call with three NOPs. Reuse only the retired body; preserve next6d1a function and literals6d6e..6d98.",
+  "classification": {
+    "external_apparent_instructions": [
+      {
+        "raw_offset": 27378,
+        "literal_base": 27376,
+        "value": 101159614,
+        "load": 27180
+      },
+      {
+        "raw_offset": 27734,
+        "literal_base": 27732,
+        "value": 100701486,
+        "load": 27548
+      }
+    ],
+    "upper_clone_pointer_input_exclusion": "All other pointers are >=d8000 and<fc000, outside ACCT/CAPA raw table inputs a0000..d8000; native startup clears their HWRAM copies as BSS.",
+    "no_fallthrough": "RTS at6c2c with restoring delay instruction6c2e precedes retained literal pool."
+  },
+  "program_raw_span": [
+    16384,
+    1032192
+  ],
+  "retained_prepared_neighbor": {
+    "raw_offset": 27728,
+    "original": 100698782,
+    "prepared_symbol": "_twc_console_poll",
+    "required_exact_symbol_argument": "poll_address",
+    "allowed_resident_span": [
+      100699788,
+      100701312
+    ]
+  }
+}

@@ -1,7 +1,8 @@
 #ifndef TWC_CD_FAST_INDEX_H
 #define TWC_CD_FAST_INDEX_H
 /* Exact names only. Extents are published after one complete validated scan.
- * Low14 bits: LBA+1. High18: bytes/4. Zero means absent; all-ones falls back.
+ * Low13 bits: LBA+1. Bit13: packed resource. High18: bytes/4.
+ * Zero means absent; all-ones falls back. Larger LBAs also use the full scan.
  * The additional VS/audio entries remove the former post-selection misses. */
 static const char fast_names[][12] = {
     "PROGRAM.BIN", "CONSOLE.BIN", "MSG_OUT.DAT", "SG_DRV.DAT",
@@ -18,11 +19,6 @@ static const struct { char stem[6]; twc_cd_u8 count, base; } fast_families[] = {
 #define TWC_CD_FAST_COUNT 88u
 static twc_cd_u32 fast_extents[TWC_CD_FAST_COUNT];
 static twc_cd_u32 fast_ready;
-#if TWC_CONSOLE_CD_COMPRESSION
-/* Constant byte masks avoid SH2's variable-shift libgcc helper. */
-static const twc_cd_u8 fast_bit[8] = {1,2,4,8,16,32,64,128};
-static twc_cd_u8 fast_encoded[(TWC_CD_FAST_COUNT+7)/8];
-#endif
 
 static int fast_slot(const char *name, twc_cd_u32 n)
 {
@@ -57,7 +53,7 @@ static int fast_slot(const char *name, twc_cd_u32 n)
 static twc_cd_u32 fast_pack(twc_cd_u32 lba, twc_cd_u32 bytes)
 {
     twc_cd_u32 packed;
-    if (lba >= 16383 || bytes > 1048572 || (bytes & 3)) return ~0u;
+    if (lba >= 8191 || bytes > 1048572 || (bytes & 3)) return ~0u;
     packed = (bytes << 12) | (lba+1);
     return packed == ~0u ? ~0u : packed;
 }

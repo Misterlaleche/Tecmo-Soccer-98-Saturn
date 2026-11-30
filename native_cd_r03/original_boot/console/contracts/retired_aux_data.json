@@ -1,0 +1,382 @@
+{
+  "schema": 1,
+  "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
+  "spans": [
+    {
+      "name": "credit_strings",
+      "start_raw": 411952,
+      "end_raw": 412068,
+      "bytes": 116,
+      "references": {
+        "pointers": [
+          {
+            "raw_offset": 37120,
+            "value": 101075248
+          },
+          {
+            "raw_offset": 37124,
+            "value": 101075256
+          },
+          {
+            "raw_offset": 37140,
+            "value": 101075268
+          },
+          {
+            "raw_offset": 37144,
+            "value": 101075272
+          },
+          {
+            "raw_offset": 37148,
+            "value": 101075276
+          },
+          {
+            "raw_offset": 37152,
+            "value": 101075292
+          },
+          {
+            "raw_offset": 37160,
+            "value": 101075304
+          },
+          {
+            "raw_offset": 37740,
+            "value": 101075256
+          },
+          {
+            "raw_offset": 37756,
+            "value": 101075268
+          },
+          {
+            "raw_offset": 37760,
+            "value": 101075272
+          },
+          {
+            "raw_offset": 37764,
+            "value": 101075292
+          },
+          {
+            "raw_offset": 37784,
+            "value": 101075332
+          },
+          {
+            "raw_offset": 37788,
+            "value": 101075248
+          },
+          {
+            "raw_offset": 38072,
+            "value": 101075268
+          },
+          {
+            "raw_offset": 38080,
+            "value": 101075272
+          },
+          {
+            "raw_offset": 38084,
+            "value": 101075292
+          }
+        ],
+        "pc_relative": [
+          {
+            "raw_offset": 414042,
+            "opcode": 48144,
+            "kind": "BSR",
+            "target_raw": 412030
+          },
+          {
+            "raw_offset": 414046,
+            "opcode": 48128,
+            "kind": "BSR",
+            "target_raw": 412002
+          }
+        ]
+      },
+      "classification": [
+        "All16 halfword-aligned full pointer references are in replaced original credit renderers8e88..94cc; interior pointers are included.",
+        "Two apparent BSRs at6515a/6515e are bytes inside the18-byte sound-driver patch pattern65153..65165, referenced as data from9904 through literal99f4 and copied with R7=18. They are not SH2 code.",
+        "The following live ON string649a4 and ROM string649a8 are excluded."
+      ]
+    },
+    {
+      "name": "fs_error_string",
+      "start_raw": 412076,
+      "end_raw": 412092,
+      "bytes": 16,
+      "references": {
+        "pointers": [
+          {
+            "raw_offset": 38712,
+            "value": 101075372
+          }
+        ],
+        "pc_relative": []
+      },
+      "classification": [
+        "Only full pointer reference is9738, inside the retired FS-read tail96c8..9764. No external PC-relative candidate exists.",
+        "Following SG_DRV.DAT string649bc stays live."
+      ]
+    },
+    {
+      "name": "acct_copy_tail",
+      "start_raw": 39636,
+      "end_raw": 39660,
+      "bytes": 24,
+      "references": {
+        "pointers": [],
+        "pc_relative": []
+      },
+      "classification": [
+        "Original12-byte entry9ac8 is already replaced by twc_load_acct_table. Tail has no full-pointer or external PC-relative references.",
+        "Decoder3fec0 is still called by the replacement adapter and is outside this reservation."
+      ]
+    },
+    {
+      "name": "capa_copy_tail",
+      "start_raw": 39672,
+      "end_raw": 39696,
+      "bytes": 24,
+      "references": {
+        "pointers": [],
+        "pc_relative": [
+          {
+            "raw_offset": 39014,
+            "opcode": 53928,
+            "kind": "MOV.L_PC",
+            "target_raw": 39688
+          }
+        ]
+      },
+      "classification": [
+        "Original12-byte entry9aec is already replaced by twc_load_capa_table. Only apparent external PC-relative reference9866 comes from the independently retired protected-FS tail9770..9884.",
+        "Live shared literal pool9b10..9b2c is preserved. Decoder40044 remains live and is excluded."
+      ]
+    },
+    {
+      "name": "table_copy_pool",
+      "start_raw": 39724,
+      "end_raw": 39752,
+      "bytes": 28,
+      "references": {
+        "pointers": [],
+        "pc_relative": [
+          {
+            "raw_offset": 39624,
+            "opcode": 54296,
+            "kind": "MOV.L_PC",
+            "target_raw": 39724
+          },
+          {
+            "raw_offset": 39626,
+            "opcode": 54809,
+            "kind": "MOV.L_PC",
+            "target_raw": 39728
+          },
+          {
+            "raw_offset": 39628,
+            "opcode": 54553,
+            "kind": "MOV.L_PC",
+            "target_raw": 39732
+          },
+          {
+            "raw_offset": 39652,
+            "opcode": 54290,
+            "kind": "MOV.L_PC",
+            "target_raw": 39728
+          },
+          {
+            "raw_offset": 39654,
+            "opcode": 54036,
+            "kind": "MOV.L_PC",
+            "target_raw": 39736
+          },
+          {
+            "raw_offset": 39660,
+            "opcode": 54291,
+            "kind": "MOV.L_PC",
+            "target_raw": 39740
+          },
+          {
+            "raw_offset": 39662,
+            "opcode": 54800,
+            "kind": "MOV.L_PC",
+            "target_raw": 39728
+          },
+          {
+            "raw_offset": 39664,
+            "opcode": 54547,
+            "kind": "MOV.L_PC",
+            "target_raw": 39744
+          },
+          {
+            "raw_offset": 39688,
+            "opcode": 54281,
+            "kind": "MOV.L_PC",
+            "target_raw": 39728
+          },
+          {
+            "raw_offset": 39690,
+            "opcode": 54030,
+            "kind": "MOV.L_PC",
+            "target_raw": 39748
+          }
+        ]
+      },
+      "classification": [
+        "All10 PC-relative references are inside original table copier entries/bodies9ac8..9b10, whose entries are redirected. No full-pointer references.",
+        "Earlier shared pool9b10..9b2c and following live palette-queue entry9b48 are excluded."
+      ]
+    }
+  ],
+  "guards": [
+    {
+      "name": "credit_strings_and_live_neighbors",
+      "raw_offset": 411932,
+      "address": "0x0606491c",
+      "bytes": 176,
+      "expected_hex": "505245535320535441525420425554544f4e00ff4352454449542000435245444954532000ffffff2000ffff2f00ffff2020202020202020202020202000ffff4652454520504c415900ffff20202020202020202020202020202020202020202020202000ffffff2020202020202020202020202020202020202020202020202020202000ffffff4f4e00ff524f4d0046696c65206e6f7420466f756e6400ff53475f4452562e44415400ff4e6f2046",
+      "sha256": "f81171673cfee617a5b80ee3fdd4357e63d0bf1252f797f676d9d73a7f8420a6"
+    },
+    {
+      "name": "table_copiers_and_shared_pool",
+      "raw_offset": 39560,
+      "address": "0x06009a88",
+      "bytes": 194,
+      "expected_hex": "2fd6e600d1266563903e2fb6dd23a011eb08624163d1323089096713656375022761635d7702330327618ff8770274027d027501635d33b38beb6bf6000b6df6d418d619d51975fe624025582620740262407601262076018ff57402d412d314432b0009d413d610d51375fe624025582620740262407601262076018ff57402d409d30e432b00094000ffff060649c8060041c60603ce8006009f20060651f8002f70002214000100200000000380000603fec0221800010000800006040044d63a",
+      "sha256": "67f529c910192acd1352f2a93f6c29389424ce19d772acfdbb0c5a0eec721ed3"
+    },
+    {
+      "name": "retired_credit_bodies",
+      "raw_offset": 36488,
+      "address": "0x06008e88",
+      "bytes": 1604,
+      "expected_hex": "2fe6e601d5982fd62fc66c4c2fb62fa62f962f864f227ffcdd94635023388d024c08a09e0009e0102560db9103dc633c23688901a08f0009d38e62c3654c4500353c32dc2f226120251060f28401805162f26120611ce20231238905d486e6324b0b6523a005ee0ed484e6324b0b6523ee1066c3d882e90ada8236dc6460634c2f328461600c40158f4f654c45158b0f35938905d17ce632410b65e3a0087e0264f24a0b0009640365e3480be6327e04d476e6324b0b65e363c333dc84312f0063f0633c33938d077e01e63264f0d36e430b65e3a0087e0264f04a0b644c640365e3480be6327e04d469e6324b0b65e33cdc84c26d0363dc33938d0e7e01e632d36165e364d37f044f2668f669f66af66bf66cf66df6432b6ef64a0b64dc640365e3480be632a032000935938905e632d155410b65e3a0087e0264f24a0b0009640365e3480be6327e04e632d4514b0b65e3a01c0009e632d44f4b0be502a0160009e01003dc633c23688b10d34167c3664c4600363c37dc6260617032108b0484616203847132008901e30025307f044f2668f669f66af66bf66cf66df6000b6ef6e601d53d2fe62fd62fc62fb66c4cd7302fa62f962f864f227ffcdd2b635023388d024c08a0ef0009e0102560da2803dc633c23688901a0e00009654c4500357c63c333dc2f326230252064f274016040805169f2e50963406990633c43158f196b9c4b158f07ee453b678f04ee423b578f01ee40ee3e62c332dc8421600c30578f0162c37efe32dc8422600c30578b08a0077efe3b678f04ee483b578f01ee46ee44d416e6324a0be53a63c333dc6230e302622c32338924e632d4064a0b65e3a0247e0cffff0607929e060764dc0603e110060792a106064930060649380603e4000605d3dc0603e36006064944060649480606494c0606495c0607929f06064968d48fe6324a0b65e37e0e629cd88d63c32f2233dc8431600c40158b514b158b17e30a3b338905e63265e3480b6493a00a7e0264f2d184410b00096403d38365e3430be6327e04e632d4814a0b65e37e016bc33bdc84b1e20a6b0363bc33238905e63265e3480b64b3a0097e02d376430b64bc6403d27565e3420be6327e04e632d4744a0b65e33cdc84c2e20a6d0363dc33238d047e01e63265e3a01764d3d36a430b64dcd269640365e3e6327f044f2668f669f66af66bf66cf66df6422b6ef6e10a3b138906e63265e36493480b0009a02e000964f2d35c430b0009d25b640365e3e6327f044f2668f669f66af66bf66cf66df6422b6ef6d457e6324a0be545a0160009e01003dc633c23688b10664c4600367c63603cdc2fc262c033208b05846163f27301623030208901e20025207f044f2668f669f66af66bf66cf66df6000b6ef62fe6e601d5442fd62fc66c4c2fb62fa62f962f864f227ffcdd40635023388d024c08a0ee0009e0102560da3d03dc633c23688901a0df0009d33a62c3654c4500353c32dc2f22e7236120251064f274016040805169f2e50962406990622c42158f196b9c4b158f076e733b678f04ee223b578f01ee21ee2063c333dc8431600c30578f0162c37eff32dc8422600c30578b08a0077eff3b678f04ee253b578f01ee246e73d420e6324a0be51e63c333dc6230e302622c32338905e632d41b4a0b65e3a0057e0ce632d40c4a0b65e37e0ed80d629c2f2263c333dc8431600c40158b6e4b158b32e30a3b338921d104e63265e3410b6493a0247e02ffff060649380603e3600605d3dc0603e40006064944060649480606495c060792a0060764dc0603e110060792a1060649840606493064f2d144410b0009640365e3480be6327e04e632d4404a0b65e37e016bc33bdc84b1e20a6b0363bc33238906d13be63265e3410b64b3a0087e02d136410b64bc640365e3480be6327e04e632d4344a0b65e33cdc84c2e20a6d0363dc33238d0e7e01e632d12d65e364d37f044f2668f669f66af66bf66cf66df6412b6ef6d125410b64dc640365e3480be632a0370009e10a3b13890de632d32065e364937f044f2668f669f66af66bf66cf66df6432b6ef664f2d317430b0009640365e3480be632a01c0009e632d4164a0be523a0160009e01002dc622c22688b10d31267c3664c4600363c37dc6260617032108b0484616203847132008901e30025307f044f2668f669f66af66bf66cf66df6000b6ef6ffff0605d3dc060649440603e360060649480606495c060792a1",
+      "sha256": "528f7f9d55baf544441e857ce952e6c85c0709b1c8185892b16d847102f1fc06"
+    },
+    {
+      "name": "retired_FS_bodies",
+      "raw_offset": 38420,
+      "address": "0x06009614",
+      "bytes": 624,
+      "expected_hex": "2fe6ee002fd62fc62fb6ec0edd472fa62f962f864f227ffcd83fd340d9402f32da40db41638462f272012f2272ff61203310890fd23e420b0009d33e430b00094d0b0009e614e50c490b64a34b0b0009aff600097e0163ed33c38be3d236e30095582230d43524516241622d32508bfb7f044f2668f669f66af66bf66cf66df6000b6ef6e600e70c6344625433208901000be0ff6240222889037601626d32738bf2e000000b00092fe6e301d2222fd62fc6ec002fb62fa64f227ff8d1202f421f5122306a11db1f6eb3a0086dc37d0162dd63ad32308f027e106eb36dc365f2bfd064e3600e20088bf164e3d50a5e4354473e5cd314345c55f1664336e8430b64e37f08d2114f266af66bf66cf66df6422b6ef61234ffff224000000606512006009f20060649ac060041c60603ce80060056f00603de320607931c04fffff82240000e224000100605d2a80605d3cc2fe6e301d23a2fd62fc6ec002fb62fa64f227ff8d1372f421f5122306a11dd366ed3a0086bc37b0162bd63ad32308f027e106ed36bc365f2bf7c64e3600e20088bf164e3d62d55435347356c363c6e532f625df162e62d2262e67d042d227d046be62db2d2267d0466b346084608460065d3420b64e364b3d2214408440844003e4c3d4c6be62db27d0466b3460865d3420b64e3d51b64b3d31b4408d71b3e4cd21b3d4cd11b25e9d01b353cd61b4501931c64f227c034e8225144094529e201215120312720e30033428d0665c37501636235422d328ffa7d0427c07f084f266af66bf66cf66df6000b6ef61212ffff0607931c2240000e22400010224000000605d2a807fffffffe00000004fffff104fffff804fffffa04fffffc24fffffc",
+      "sha256": "4c3cbb5cb96e55592c7dafaeda2adc16e943e4fb94d9b54bee810480f47674f8"
+    },
+    {
+      "name": "sound_pattern_typed_consumer",
+      "raw_offset": 39172,
+      "address": "0x06009904",
+      "bytes": 18,
+      "expected_hex": "d63b65d3e7124c0b64e39e63dd39a0360009",
+      "sha256": "f68eb45e165b4b71b5d38420ebcd1cd08c8867abbe23554d6fd1e479da851920"
+    },
+    {
+      "name": "sound_pattern_pointer",
+      "raw_offset": 39412,
+      "address": "0x060099f4",
+      "bytes": 8,
+      "expected_hex": "06065153000737bc",
+      "sha256": "a2c93c5c01a6e942946f53c5ef2995df910003aa929adb14ed2d54ef47f45322"
+    },
+    {
+      "name": "sound_pattern_data",
+      "raw_offset": 414035,
+      "address": "0x06065153",
+      "bytes": 18,
+      "expected_hex": "0000b000000737bc1007e7bc000000fcffff",
+      "sha256": "e97a4d4b0a514fa5d3ad0628f947ffdcc0b18d5ab6f3db7153eef366e72e3dc1"
+    }
+  ],
+  "required_retired_entries": [
+    {
+      "raw_offset": 38588,
+      "symbol": "_twc_fs_read"
+    },
+    {
+      "raw_offset": 38756,
+      "symbol": "_twc_fs_read_protected"
+    },
+    {
+      "raw_offset": 39624,
+      "symbol": "_twc_load_acct_table"
+    },
+    {
+      "raw_offset": 39660,
+      "symbol": "_twc_load_capa_table"
+    }
+  ],
+  "limitations": [
+    "These208 bytes are five separate spans; do not span a live gap or a retained12-byte entry trampoline.",
+    "All original active callers must already be retired by the existing console and table-adapter patches before installing these exports.",
+    "Typed linear instruction/pointer scans are supporting evidence, not a complete proof against arbitrary dynamically constructed execution. Exact source identity, function boundaries and known consumers are checked together.",
+    "No emulator or physical-console execution performed by this audit."
+  ],
+  "required_credit_callers": [
+    {
+      "raw_offset": 35832,
+      "kind": "BSR"
+    },
+    {
+      "raw_offset": 35868,
+      "kind": "BSR"
+    },
+    {
+      "raw_offset": 35872,
+      "kind": "BSR"
+    },
+    {
+      "raw_offset": 35938,
+      "kind": "BSR"
+    },
+    {
+      "raw_offset": 35954,
+      "kind": "BSR"
+    },
+    {
+      "raw_offset": 35992,
+      "kind": "BSR"
+    },
+    {
+      "raw_offset": 36000,
+      "kind": "BSR"
+    },
+    {
+      "raw_offset": 36004,
+      "kind": "BSR"
+    },
+    {
+      "raw_offset": 36076,
+      "kind": "BSR"
+    },
+    {
+      "raw_offset": 36116,
+      "kind": "BSR"
+    },
+    {
+      "raw_offset": 36142,
+      "kind": "BSR"
+    },
+    {
+      "raw_offset": 36188,
+      "kind": "BSR"
+    },
+    {
+      "raw_offset": 36192,
+      "kind": "BSR"
+    },
+    {
+      "raw_offset": 36252,
+      "kind": "BRA"
+    },
+    {
+      "raw_offset": 36256,
+      "kind": "BSR"
+    },
+    {
+      "raw_offset": 36262,
+      "kind": "BRA"
+    }
+  ],
+  "required_poll_pointer_offsets": [
+    27096,
+    27404,
+    27728,
+    339612
+  ]
+}

@@ -8,6 +8,7 @@
 #define TWC_KIT_CACHE_META 0x002effc0u
 
 /* The only persistent state outside the audited selector-only reservation.
+ * Zero means inactive;1..3 mean active and encode the next FIFO slot plus one.
  * Reset drops ownership; it must never touch low RAM outside that lifetime. */
 extern volatile unsigned twc_kit_cache_active;
 void twc_kit_cache_reset(void);

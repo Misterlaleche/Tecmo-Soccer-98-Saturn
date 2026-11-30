@@ -52,6 +52,16 @@ class BuildProfiles(unittest.TestCase):
         self.assertFalse(self.parse(profile).console_cd_compression)
         self.assertTrue(self.parse(profile + ["--console-cd-compression"]).console_cd_compression)
 
+    def test_kit_cache_requires_console_and_remains_independent_of_compression(self):
+        self.rejected(["--console-kit-cache"], "--console-kit-cache requires --console-mode")
+        profile = NATIVE + ["--game-adapters", "--transient-boot", "--timing-full",
+                           "--start-edge-latch", "--action-edge-latch", "--rtc-io-rebase",
+                           "--input-before-intback", "--console-mode"]
+        raw = self.parse(profile+["--console-kit-cache"])
+        self.assertTrue(raw.console_kit_cache)
+        self.assertFalse(raw.console_cd_compression)
+        self.assertFalse(self.parse(profile+["--console-cd-compression"]).console_kit_cache)
+
     def test_full_profile_is_explicit_and_preserves_start_report(self):
         args = self.parse(NATIVE + ["--transient-boot", "--timing-full",
                                    "--start-edge-latch", "--rtc-io-rebase"])

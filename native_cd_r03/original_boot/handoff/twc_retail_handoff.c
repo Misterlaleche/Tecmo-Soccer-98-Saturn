@@ -73,6 +73,10 @@ unsigned twc_retail_handoff_reset(void)
        These are the retail ROM tables used by its own cold-copy descriptors. */
     copy_words(0x26000000u, 0x20000600u, 128u);
     copy_words(0x26000400u, 0x20000a00u, 128u);
+    /* Retail slave boot enables IRQ before entering SGL. Its default stack
+      06001000 would push into the resident kernel. Select the original SGL
+      stack before that first IRQ, using the verified program literal. */
+    R32(0x260002acu) = R32(0x26064e80u);
     __asm__ volatile ("ldc %0,vbr" : : "r"(0x06000000u) : "memory");
     set_scu_handler = (void (*)(u32,u32))R32(0x26000300u);
     for (i = 0x40u; i != 0x60u; ++i) set_scu_handler(i, 0u);

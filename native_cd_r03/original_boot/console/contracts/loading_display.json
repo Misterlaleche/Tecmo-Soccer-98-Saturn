@@ -52,7 +52,7 @@
     "assumptions": [
       "Original native NBG0 source scroll0 and unit zoom outside overlay.",
       "Loading overrides scroll688px and zoom0.5; viewport96..607 maps exactly to columns92..123.",
-      "Only during native black/loading; original scrolling scenes remain outside activation."
+      "Original black/loading phases, plus the first built-in-font SGL initialization after all VRAM setup and before native scene setup. Original scrolling scenes remain outside activation."
     ],
     "limitation": "Bounds depend on the original NBG0 configuration and gated phases. Exact source guard plus fresh states/captures are required; lack of a pointer literal alone is not an allocation proof."
   },
@@ -75,7 +75,7 @@
     "CRAM_writes": 0,
     "restoration": "current SGL shadow on exit, followed by CRT reapply; no visible map save/restore"
   },
-  "early_activation": "Native610 after SGL publish and DMA, TVSTAT VBlank, ffc13==0, ffc1b&1==0. Full color-offset black first, phaseREAD or sequence1. First nonREAD activation snapshots CD bytes, covering direct CAPA without treating stale CONSOLE completion as100%.",
+  "early_activation": "Native610 remains after completed SGL shadow DMA when that DMA is enabled. TVSTAT VBlank and ffc1b&1==0 always remain required. Only sequence1 with built-in FONT_MODE0 may bypass ffc13 and the full-black fade: original SGL clears VRAM, installs the font and initializes VDP1 before unmasking interrupts. All normal/native-font phases retain the original busy guard. First nonREAD activation snapshots actual copied CD bytes, covering direct CAPA without turning stale CONSOLE completion into full progress.",
   "return_activation": "phaseREAD and last caller060051f8 allows title load whose blank uses BGON/TVMD instead of color-offset. Stop at completion or next scene.",
   "pause": {
     "map_columns": [
@@ -155,6 +155,117 @@
       "bytes": 744,
       "expected_hex": "2fe62fd62fc62fb62fa64f22de247ffcd3246031600d88038d69ed04d4226543615021188907e000d120804125006212d41d420b0009da1edb1e9c2fd3196031600d88018b38e01001ec611c21d88b1184e3e508b0d96403b217e40085a1600d20c940158b5060b2400be40088018b4ba03b000984e7e508b0c76403b205e401b132e40085a1600d20c940158b3c60b2400be40188018b37a02700090800ffff060764dc06097148060793040600066c06077f6c060006642fe2e50484e3b0a46403b111e40062f272106320633c23d88901b1dae40162a1622d22c942158b1360b2400be40088018b0ea00ee0017e1061e0611c21d88b03b2eae400a0040009b0f2e400b1c1e401e0007f044f266af66bf66cf66df6000b6ef62fe64f22d41e6543635023388b07d21ce001804125006322d419430b0009de19d31a6031600d88018b1b84e3e504b05f6403b0cce400d2156321911f633d231943158b05d3136032400be40088018939d0116000600cc8048938b189e401a0350009e01000ec600cc8048b16e50884e3b03e6403b17ce400a01700090800060793040600066c060764dc0609714806077f6c06000664060764ec84e7e508b0276403b165e401b092e400d33e62319178622d221942158b09d23c6022400be40188018b03e0014f26000b6ef6e0004f26000b6ef64f22d0356000600cc8048b02e400a2684f26b072e400e401a1404f262fe62fd62fc62fb66c53d22d65ccd12d6ecc2fa645094f224e007ff463537310655c2f306020c91f66036b6c35b08f1b3e1c84e16d03da24604c88008905880189078802890aa00f0009d42066d3a00965e084e266d3d41ea004650366d384e46503d41c4a0b000962f0622c32b08b1864ccd314e702d218e6224400343c1f41844480f884412f0065f084f8655c6403644c7f0c4f266af66bf66cf66df6422b6ef67f0c4f266af66bf66cf66df6000b6ef60800ffff06077f6e06000664060764ec06076518060651050603e110060648f8060649080606491c06009f58",
       "sha256": "a2dba42a4bcd0d3066b820c473d3497bb482d789c2138d56ac68975547128a68"
+    },
+    {
+      "name": "SGL_init_before_IRQ_enable",
+      "raw_offset": 344260,
+      "bytes": 316,
+      "expected_hex": "2fe66063936f2fd62fc64f227ff82f5280f400022039cbf0400ee200d134e31fde3224392e206d4d621260d340214021c90132008907e401d02e620260d340214021420b2409d32c430b0009dc2be5004c0be40bd22a420b0009d32a430b0009d229420b64d3d329d229223284f46503d328430b64d365f2d327430b64d3d227d3272321d0276102d427410b0009d227942a6322430be500d225e305223061e093212f1060e0c97f2e0000022039400ed120410b0009e5004c0be40ddd1e4d0b0009e5004c0be40e4d0b00094d0b000960f0c98063e0230b2e307f084f266cf66df6000b6ef6ff0ff17cffff060ffcb006000324060003200605d9c80605e0b806062b140605a670060612a806062b8806062b7c0605e92c06061e780000ffff21000000060002800607638806000344060ffc130605ed980605edb2",
+      "sha256": "3ef17f90da9e1509dbe6076b52554fe08560e5a462e4873968880e82e98a86bd"
+    },
+    {
+      "name": "SGL_VBlank_before_native610",
+      "raw_offset": 386674,
+      "bytes": 274,
+      "expected_hex": "2f062f762f662f562f462f362f264f222f164f134f024f124f03e000400ed093e2844208401e7202602462244018622c202bc15bc41320088b2dc41bc8018b2ad48cd58c9688e3905033c903880189fb5038e0001303e39c43088032e39013401351136290e11303e0091308c570c830890cc4ccc8018909c685d47f6503b056e630e080600c350cb0517468e1905013c903880189fbc41a20088917c4bdc8048b04e03040108bfdaff9c4bdd375d076e2001324600291b91301d07413131305e008c0bd1314e000c10cc01ac605400b0009b1560009c41320088b13e28442087202612462244118622cc55b212be24431083122890342108bfdafef0009d064400b0009c6d0400b0009d06a6002400b0009",
+      "sha256": "66b0589bdd82fc6c209e8622edd28eafd91ae3eef40f94f2fd2e7be59d5e2ee8"
+    },
+    {
+      "name": "SGL_VBlank_source_pools",
+      "raw_offset": 387296,
+      "bytes": 76,
+      "expected_hex": "060ffc00060ffcc025f80000060ffe1c060ffe8425fe00400000300006064ea0010000070605dd140605ddc825d0000225f80004260ffca825fe00200002030006064e84060ffcbb06000610",
+      "sha256": "2a393aeb19dfea74e8f1562f40e55e74cec7d57c2c06f1006bdfc3beab36dac7"
+    },
+    {
+      "name": "SGL_VDP2_clear_font_literals",
+      "raw_offset": 398520,
+      "bytes": 80,
+      "expected_hex": "060ffcc025e3ff0025f80000060ffe1c25e00000000400000606176025e6000006061b7806061b6025e63f4025e0000025e7600025e7800025e4000025e6000025e3fffe00000980560146015a010009",
+      "sha256": "0f5af6da7ade5760e9f064921e0038e9179ad0ff8d77f4bf5fcf9ad90b1178a8"
+    },
+    {
+      "name": "SGL_initial_VDP2_shadow",
+      "raw_offset": 398856,
+      "bytes": 288,
+      "expected_hex": "01000000000000000000000001001327feeeeeeefeeeeeeefeeeeeee044155fe00130000000000001010100000000000800cc00cc000c000c0000000000000003b3b3b3b3d3c3f3e000000000000000020202020202020202020202020202020282828282828283828282828282828280000000000000000000100000001000000000000000000000001000000010000000000000000000000000000000000000000000000000000000000000001ffff0000000000000000000000000001ff8000000000027e01be00000000027e01be0000000000000000000000000000000000230000000000000000000000000000050605050505050503070102000400000000000000000000000000000000000000000000000000000000000000000000",
+      "sha256": "420481b0cf5f23371a742ea4092356d0467001e0f2e5b6d900d3c08e889247ee"
     }
-  ]
+  ],
+  "first_sgl_vblank": {
+    "initial_sync_counter": {
+      "address": 101710867,
+      "value": 5
+    },
+    "always_preserved_gates": [
+      "TVSTAT VBlank bit3",
+      "SGL ffc1b bit0 clear",
+      "not paused",
+      "console screen before OPTIONS",
+      "kernel not TRAPPED"
+    ],
+    "one_time_gate": "runtime.sequence==1 && FONT_MODE==0; later native font/busy phases cannot use the exception",
+    "source_order": [
+      {
+        "raw_pc": 344284,
+        "operation": "mask interrupts before all SGL hardware initialization"
+      },
+      {
+        "raw_pc": 344358,
+        "operation": "call VDP2 initialization 060612a8; return only after full VRAM clear, builtin font decode and native shadow TVMD setup"
+      },
+      {
+        "raw_pc": 344382,
+        "operation": "call VDP1 initialization 06061e78"
+      },
+      {
+        "raw_pc": 344416,
+        "operation": "write initial synchronization counter ffc13=5"
+      },
+      {
+        "raw_pc": 344434,
+        "operation": "unmask interrupts; first native VBlank can now run"
+      },
+      {
+        "raw_pc": 344438,
+        "operation": "native peripheral/SGL synchronization continues; no skipped initialization"
+      }
+    ],
+    "VDP2": {
+      "VRAM_clear_destination": 635437056,
+      "transfer_count_16bit": 262144,
+      "VRAM_clear_dma_done_loop": [
+        398132,
+        398142
+      ],
+      "builtin_font_source": 101062496,
+      "builtin_font_destination": 635830272,
+      "builtin_font_call": 398156,
+      "builtin_font_target": 101061576,
+      "display_bit_set_in_shadow": [
+        398264,
+        398276
+      ],
+      "no_display_enable_before_font": true
+    },
+    "native610": {
+      "original_ISR": 101049970,
+      "busy_skip_branch": 101050026,
+      "busy_skip_target": 101050120,
+      "dma_done_loop": [
+        386814,
+        386824
+      ],
+      "reordered_load_pc": 101050184,
+      "reordered_call_pc": 101050188,
+      "literal_raw_offset": 387368,
+      "original_literal": 100664848,
+      "prepared_literal": 100678928,
+      "busy_path_still_calls_native610": true,
+      "source_reorder_guard": "prepare_payload.VBLANK_ORDER_ORIGINAL/REPLACEMENT (60 bytes)",
+      "init_not_modified": true
+    },
+    "progress": "No elapsed-time fill: zero until copied bytes advance; native CAPA direct I/O shares the initial byte baseline.",
+    "validation_scope": "Exact source order and host MMIO behavior; remaining pre-IRQ blackout and absence of visual artifacts require a fresh same-build cold capture."
+  }
 }

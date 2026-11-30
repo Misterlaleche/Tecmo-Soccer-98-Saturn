@@ -96,15 +96,19 @@ void twc_console_runtime_tick(void)
 {
     volatile TwcConsoleRuntimeState *s=&twc_console_runtime_state;
     unsigned phase=twc_kernel_report.phase;
+    /* SGL finishes VRAM/font and VDP1 setup before enabling the first IRQ.
+     * Its initial sync counter can still be five at native610. Only this
+     * first built-in-font phase may draw before the native black fade. */
+    unsigned boot=s->sequence==1u && !FONT_MODE;
     unsigned black,show,x,y,filled,total,done;
-    if (!(R16(HARDWARE+4u)&8u) || R8(0x260ffc13u)
+    if (!(R16(HARDWARE+4u)&8u) || (R8(0x260ffc13u) && !boot)
         || (R8(0x260ffc1bu)&1u)) return;
     black=R16(SHADOW+0x114u)==0x100u && R16(SHADOW+0x116u)==0x100u
         && R16(SHADOW+0x118u)==0x100u && (R16(SHADOW+0x110u)&1u)
         && !(R16(SHADOW+0x112u)&1u);
     show=!s->paused && TWC_CONSOLE_STATE->screen<TWC_CONSOLE_OPTIONS
         && phase!=TWC_KERNEL_TRAPPED
-        && ((black && (s->active || phase==TWC_KERNEL_READING || s->sequence==1u))
+        && (boot || (black && (s->active || phase==TWC_KERNEL_READING || s->sequence==1u))
             || (phase==TWC_KERNEL_READING && twc_kernel_report.last_caller==0x060051f8u));
     if(!show) {
         if(s->active) {

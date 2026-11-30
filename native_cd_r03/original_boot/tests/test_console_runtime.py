@@ -26,6 +26,7 @@ class RuntimeBehavior(unittest.TestCase):
     def test_hidden_map_never_restores_stale_scene(self): self.check('hidden')
     def test_restores_current_shadow_registers(self): self.check('shadow')
     def test_first_capa_and_stale_completion(self): self.check('capa')
+    def test_first_safe_sgl_vblank_before_black_offset(self): self.check('first_vblank')
     def test_title_return_read_without_color_fade(self): self.check('return')
     def test_sgl_busy_and_other_display_owners(self): self.check('unsafe')
     def test_pause_restores_map_and_borrows_only864_bytes(self): self.check('pause')

@@ -133,8 +133,9 @@ calcula de nuevo el FNV del destino; no se acepta como referencia un hash
 recién calculado a partir de la propia copia de caché. La prueba de corrupción
 altera un byte almacenado y comprueba que esa comparación falla.
 
-Cada línea de metadatos ocupa 8 B: FNV en `+0`, clave en `+4`, byte reservado
-en `+5` y word en `+6`. Sólo el word de la primera línea es el cursor FIFO.
+Cada línea de metadatos ocupa 8 B: FNV de 32 bits en `+0` y clave de 32 bits
+en `+4`. El indicador residente combina propiedad y cursor FIFO: cero significa
+inactivo; los valores 1–3 indican el próximo slot más uno.
 Los contadores de aciertos y fallos están en `002effd8` y `002effdc`; tienen
 sentido únicamente mientras `twc_kit_cache_active` sea distinto de cero.
 La primera entrada válida tras una invalidación pone a cero los 32 B de

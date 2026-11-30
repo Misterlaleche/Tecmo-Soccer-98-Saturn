@@ -45,8 +45,8 @@
     "bytes": 8,
     "fnv_offset": 0,
     "key_offset": 4,
-    "unused_byte_offset": 5,
-    "fifo_cursor_offset_in_first_line": 6
+    "fnv_bytes": 4,
+    "key_bytes": 4
   },
   "diagnostics": {
     "hits_address": 3080152,
@@ -879,5 +879,9 @@
       "capacity": 131072,
       "read_call": 100693706
     }
-  ]
+  ],
+  "resident_state_encoding": {
+    "0": "inactive",
+    "1..3": "active; next FIFO slot = value-1"
+  }
 }

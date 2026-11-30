@@ -34,6 +34,27 @@
       "bytes": 12,
       "expected_hex": "060ffcb00600032406000320",
       "sha256": "3ec166114fd8c78fb074af5989ba9252277acc4662db014769ae5cfdd033f2a2"
+    },
+    {
+      "name": "original_SGL_entry_stack",
+      "raw_offset": 413312,
+      "bytes": 4,
+      "expected_hex": "060ff700",
+      "sha256": "30a4a991df681c85544380416685a9ded7e4ee4971359c84efba47f17005a404"
+    },
+    {
+      "name": "original_slave_stack_setup",
+      "raw_offset": 404276,
+      "bytes": 24,
+      "expected_hex": "e0f0400ed20f91149814e0002101280178b0e00128006f22",
+      "sha256": "ed4f6b9b99fdfb5a3857fd4cd724ec41511731d5b483103415b3d5b672df00b8"
+    },
+    {
+      "name": "original_slave_stack_pointer",
+      "raw_offset": 404344,
+      "bytes": 4,
+      "expected_hex": "06064e80",
+      "sha256": "aa28fdf8486e485b0379ad00d9b2f359e94bcb876a46afde1f3710d3c199e169"
     }
   ],
   "SDK_sources": [
@@ -74,5 +95,44 @@
     "conf.h": "JO_SCREEN_WIDTH maps to JO_TV_WIDTH, default320.",
     "jo_engine_makefile": "JO_SCREEN_WIDTH is passed as -DJO_SCREEN_WIDTH to all compiled SDK sources.",
     "vdp2.h": "bitmap pixel index is x+y*JO_VDP2_WIDTH, independent of display width."
+  },
+  "bios_entry_stack": {
+    "bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+    "guard": {
+      "raw_offset": 3072,
+      "bytes": 100,
+      "expected_hex": "df13b08be400200ad410211ad312442ed512222a2352233a401e244a402a255a0028266ad70b288a6772299a27782aaa89006f73d70a2bba67722cca2dda2eea400e472b277aaffe000900090600040006001000060002ac060002443252445306000250",
+      "sha256": "fd079d50ca6199e4015007e5dd66363c0c47eefb8880e0b6e0e0102ee5f63901"
+    },
+    "default_stack_pointer": 100667392,
+    "override_slot": 100663980,
+    "original_SGL_stack_pointer": 101709568,
+    "original_stack_literal_raw": 413312,
+    "original_literal_consumers": [
+      {
+        "load_raw": 404280,
+        "literal_raw": 404344,
+        "pointer": 101076608,
+        "dereference_raw": 404298
+      }
+    ],
+    "interrupt_frame_bytes": 8,
+    "default_interrupt_frame_span": [
+      100667384,
+      100667392
+    ],
+    "configured_interrupt_frame_span": [
+      101709560,
+      101709568
+    ],
+    "required_order": "After verified retail-vector restoration inside twc_retail_handoff_reset, copy the verified original slave stack at26064e80 to260002ac; before SR can be unmasked at BIOS0c40. Keep existing retained-BIOS hash observations before this write.",
+    "proof": "BIOS0c00 loadsSP06001000;0c24..0c32 substitutes slot060002ac only if nonzero;0c40 unmasks SR before0c42 jumps to the original entry. An immediate IRQ with zero slot therefore pushes PC/SR over resident code at0ff8/0ffc. The native slave entry06062b34 masks SR at62b36 but only loads its own stack from64e80 at62b4a; the IRQ can arrive before that first instruction. The new BIOS slot makes both windows use the same original slave stack.",
+    "observed_H_failure": {
+      "bin_sha256": "2bbd843274688959377e1edd1e9b691b64d59e1408cb95ee9a2a3283a76175a6",
+      "state_sha256": "e2f1b0346b3edf54da5d5fb001e30992570fa09c05c26ae35eef4d1f59bf98e3",
+      "pc_written": 101067572,
+      "sr_written": 0,
+      "scope": "H is rejected for kernel corruption; showing title does not validate later controls."
+    }
   }
 }

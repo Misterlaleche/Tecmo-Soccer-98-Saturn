@@ -114,6 +114,20 @@ int main(void)
     before=io;
     check(twc_cd_find_root("TEXTM1.DAT",&file)==0 && file.lba==(TWC_CD_FILE_PACKED|201) && io==before,"encoding flag survives cached extent");
     check(twc_cd_find_root("TEXHM1.DAT",&file)==0 && file.lba==301,"raw file never acquires encoding bit");
+    fixture();
+    for (i=0;i<used;++i) if (i+12<=used && !memcmp(directory+i,"TEXTM1.DAT;1",12)) {
+        both(directory+i-31,8191); directory[i+11]='2'; break;
+    }
+    check(twc_cd_find_root("TEXTM1.DAT",&file)==0 && file.lba==(TWC_CD_FILE_PACKED|8191),"large packed extent falls back without aliasing");
+    before=io;
+    check(twc_cd_find_root("TEXTM1.DAT",&file)==0 && file.lba==(TWC_CD_FILE_PACKED|8191) && io>before,"large cached sentinel retains packed metadata on scan");
+    fixture();
+    for (i=0;i<used;++i) if (i+12<=used && !memcmp(directory+i,"TEXTM1.DAT;1",12)) {
+        both(directory+i-31,8190); break;
+    }
+    check(twc_cd_find_root("TEXTM1.DAT",&file)==0 && file.lba==8190,"last representable raw extent exact");
+    before=io;
+    check(twc_cd_find_root("TEXTM1.DAT",&file)==0 && file.lba==8190 && io==before,"last raw extent never acquires packed flag");
     printf("%u checks, %u failures (exact-name ISO cache)\n",checks,failures);
     return failures!=0;
 }

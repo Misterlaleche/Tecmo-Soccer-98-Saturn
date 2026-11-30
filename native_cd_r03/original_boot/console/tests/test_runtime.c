@@ -140,9 +140,50 @@ static int early_capa(void)
     CHECK(twc_console_runtime_state.active && twc_console_runtime_state.done==0);
     twc_cd_status.bytes_copied+=32768; twc_console_runtime_tick();
     CHECK(twc_console_runtime_state.done==32768);
+    TWC_CONSOLE_R8(0x260764fcu)=1;
     TWC_CONSOLE_R16(0x260ffdd4u)=0; twc_console_runtime_tick();
     TWC_CONSOLE_R16(0x260ffdd4u)=0x100; twc_console_runtime_tick();
     CHECK(!twc_console_runtime_state.active && twc_console_runtime_state.shows==1);
+    return 0;
+}
+static int first_sgl_vblank(void)
+{
+    unsigned i;
+    /* SGL has completed VRAM/font initialization and enabled interrupts,
+     * but still holds its initial synchronization counter at five. */
+    setup(); twc_console_runtime_state.sequence=1;
+    twc_kernel_report.phase=TWC_KERNEL_READ_DONE;
+    twc_cd_status.bytes_copied=90000;
+    TWC_CONSOLE_R8(0x260ffc13u)=5;
+    TWC_CONSOLE_R16(0x260ffdd0u)=0;
+    for(i=0;i<3;++i) TWC_CONSOLE_R16(0x260ffdd4u+i*2u)=0;
+    TWC_CONSOLE_R8(0x260ffc1bu)=1;
+    twc_console_runtime_tick(); CHECK(!twc_console_runtime_state.active);
+    TWC_CONSOLE_R8(0x260ffc1bu)=0; TWC_CONSOLE_R16(0x25f80004u)=0;
+    twc_console_runtime_tick(); CHECK(!twc_console_runtime_state.active);
+    TWC_CONSOLE_R16(0x25f80004u)=8;
+    TWC_CONSOLE_R8(0x260764fcu)=1;
+    twc_console_runtime_tick(); CHECK(!twc_console_runtime_state.active);
+    TWC_CONSOLE_R8(0x260764fcu)=0; TWC_CONSOLE_STATE->screen=TWC_CONSOLE_OPTIONS;
+    twc_console_runtime_tick(); CHECK(!twc_console_runtime_state.active);
+    TWC_CONSOLE_STATE->screen=TWC_CONSOLE_GAME; twc_console_runtime_state.paused=1;
+    twc_console_runtime_tick(); CHECK(!twc_console_runtime_state.active);
+    twc_console_runtime_state.paused=0; twc_kernel_report.phase=TWC_KERNEL_TRAPPED;
+    twc_console_runtime_tick(); CHECK(!twc_console_runtime_state.active);
+    twc_kernel_report.phase=TWC_KERNEL_READ_DONE;
+    twc_console_runtime_tick();
+    CHECK(twc_console_runtime_state.active && twc_console_runtime_state.shows==1);
+    CHECK(twc_console_runtime_state.done==0 && twc_console_runtime_state.start_bytes==90000);
+    CHECK(*model_cell(105,10)=='L'*2u && *model_cell(92,13)=='.'*2u);
+    CHECK(TWC_CONSOLE_R16(0x25f80028u)==0x10u);
+    CHECK(TWC_CONSOLE_R8(0x260ffc13u)==5 && TWC_CONSOLE_R8(0x260ffc1bu)==0);
+    /* Direct CAPA I/O uses the same byte baseline; no elapsed-frame fill. */
+    twc_console_runtime_tick(); CHECK(twc_console_runtime_state.done==0);
+    twc_cd_status.bytes_copied+=16384; twc_console_runtime_tick();
+    CHECK(twc_console_runtime_state.done==16384);
+    TWC_CONSOLE_R8(0x260ffc13u)=0; TWC_CONSOLE_R8(0x260764fcu)=1;
+    twc_console_runtime_tick(); CHECK(!twc_console_runtime_state.active);
+    CHECK(twc_console_runtime_state.sequence==0);
     return 0;
 }
 static int title_return(void)
@@ -235,6 +276,7 @@ int main(int argc,char **argv)
     if(!strcmp(argv[1],"hidden")) return hidden_ownership();
     if(!strcmp(argv[1],"shadow")) return shadow_restore();
     if(!strcmp(argv[1],"capa")) return early_capa();
+    if(!strcmp(argv[1],"first_vblank")) return first_sgl_vblank();
     if(!strcmp(argv[1],"return")) return title_return();
     if(!strcmp(argv[1],"unsafe")) return unsafe_sgl();
     if(!strcmp(argv[1],"pause")) return pause_restore();
