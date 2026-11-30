@@ -1,0 +1,284 @@
+{
+  "schema": 1,
+  "candidate": "M",
+  "run": "m_cold35",
+  "bin_sha256": "1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8",
+  "video_sha256": "5bea29708c713ab5bddbc58d63720b90b7794dc5d887441a6e4ee1aa1ed37ec5",
+  "receipt_sha256": "8c7a033260e2eeec84531ec1106fff8d8fa30db398e2c6d6cde9309b66b62fa9",
+  "autosave_sha256": "bd178a59cb46acf4b6b024baea2eca63d6778c83e4e1d6af0b9345096fe19b50",
+  "decoded_frames": 2050,
+  "identity_audit": "../../final_review/identity_m_match.json",
+  "identity_audit_sha256": "f9c70269419387cdba90e2f15cd4b36323bf84a4d5f35a64a6ecbb03b325ff1f",
+  "identity_status": "pass",
+  "freeze_files_checked": 172,
+  "freeze_source_files_checked": 98,
+  "native": {
+    "kernel_sha256": "9b73c2444fc52aec762b498d5d8afd2d6435cc06ddbab7e356191ad5faf71e43",
+    "runtime_sha256": "f0487b02706eda5a0253f58bce6bc3a7ee3734ab74296f0ba3e0ebc394a53658",
+    "kernel_bytes": 10848,
+    "runtime_bytes": 2436,
+    "runtime_end": "002f6fec",
+    "runtime_unused_bytes": 20,
+    "runtime_unused_sha256": "9a8dcd3f9ff7aa3114e141f03c12989d363ea81fd74c02eea63c5f41489cb17a",
+    "phase": 5,
+    "completed_reads": 7,
+    "read_sequence": 7,
+    "native_frames": 991,
+    "native_clock": 993,
+    "scene": 1,
+    "selected_players": 0,
+    "screen": 0,
+    "runtime_state_u32": [
+      0,
+      0,
+      2,
+      235,
+      586264,
+      0,
+      221448,
+      221448
+    ],
+    "controls_u32": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cd_status_u32": [
+      0,
+      6532,
+      3905,
+      0,
+      536,
+      416,
+      29,
+      851968,
+      807712,
+      0,
+      8,
+      1536,
+      221448,
+      1009224
+    ],
+    "errors": {
+      "kernel": 0,
+      "reset": 0,
+      "cd": 0,
+      "adapter": 0,
+      "backup": 0
+    },
+    "master_pc": "0605eddc"
+  },
+  "scope": "Independent read-only review of actual candidate M capture; no emulator launched by reviewer.",
+  "visual_status": "reviewed: arcade bootstrap, byte progress, native loading and title; seven-frame initial blank remains",
+  "bootstrap": {
+    "first_colored_frame": 704,
+    "first_full_panel_frame": 706,
+    "progress_key_frames": [
+      718,
+      778,
+      928,
+      1053
+    ],
+    "last_bootstrap_frame": 1053,
+    "jo_engine_technical_text_observed": false,
+    "notes": "Navy background, gold/orange LOADING, title, PLEASE WAIT and an empty/partial/full segmented bar are visible in the actual capture."
+  },
+  "handoff": {
+    "first_black_frame": 1054,
+    "last_black_frame": 1060,
+    "black_frames": 7,
+    "start_seconds": 17.6176,
+    "end_exclusive_seconds": 17.734383,
+    "duration_seconds": 0.116783,
+    "first_native_loading_frame": 1061,
+    "first_panel_color": "dim yellow, bright yellow next frame",
+    "source_interpretation": "Residual initialization before the first safe original SGL VBlank. Original VRAM/font initialization remains intact."
+  },
+  "comparison": {
+    "k_black_frames": 7,
+    "k_black_seconds": 0.116783,
+    "k_video_sha256": "bf84d95c2b4f94411448b24b0c741d2faef42254d541cfb618adb4929df966a2",
+    "j_black_frames": 16,
+    "j_black_seconds": 0.266933,
+    "j_video_sha256": "d57519d768db61d097449b0e7fa01b5a8de2ba071ab5fef9464233514cf549b8"
+  },
+  "scene_handoff": {
+    "native_mode0_key_frames": [
+      1061,
+      1070,
+      1168,
+      1228,
+      1258,
+      1318
+    ],
+    "mode1_key_frame": 1348,
+    "logo_key_frames": [
+      1378,
+      1408
+    ],
+    "final_title_frame": 2049,
+    "title_correct": true,
+    "single_frame_scene_blanks": [
+      1368,
+      1696
+    ]
+  },
+  "limitations": [
+    "Emulated video with sound disabled; no physical Saturn/MODE test.",
+    "BIOS logo/fade blanks before the bootstrap remain separately listed in video_metrics.json.",
+    "Controls and terminal BIOS exit require their separate reviews."
+  ],
+  "contact_sheets": [
+    {
+      "file": "contact.png",
+      "sha256": "6c1d279b99fe7de20cd779db319d1b311ece30852af6a89e64a7b8c78b0f64e3"
+    },
+    {
+      "file": "boundary_keys.png",
+      "sha256": "1400a91b4c6180234206a93ff3b001ca5c4dbb8afbce153749b9127d2d4bd4ed"
+    }
+  ],
+  "key_frames": [
+    {
+      "file": "frame_00704.png",
+      "sha256": "b2a03040a4ba680b8957ce9a802ad53514b0969ffcc47af6df36d2cd8aa521c9"
+    },
+    {
+      "file": "frame_00705.png",
+      "sha256": "d354557b58a4e47ce5fc2b830377edbaa940c4f4251049efa3ad74836da4a266"
+    },
+    {
+      "file": "frame_00706.png",
+      "sha256": "ca8cf218dcd140aa62f6b69ac0bc1d7627381bcaa52eb96321356acb44bffd48"
+    },
+    {
+      "file": "frame_00718.png",
+      "sha256": "fa8026ee61b7ad2a07bd4e0869a4e32690c05a681bcb929bb9688f1e288967d5"
+    },
+    {
+      "file": "frame_00748.png",
+      "sha256": "435cc38e4d0e0980dfad0c3794508f09c15f46cd09b2a3c2c8db1b62b14dffa4"
+    },
+    {
+      "file": "frame_00778.png",
+      "sha256": "053f58fedf63d4d4434a9b3587c35071571f3477253c36e2b480c031ccf13659"
+    },
+    {
+      "file": "frame_00808.png",
+      "sha256": "dbb26d4b5b4071fa0d8e2551f96af29a1c8e5c3bee9d51192b9cc7c31119dbf1"
+    },
+    {
+      "file": "frame_00838.png",
+      "sha256": "a5837ea0e77dd6631caf91d17a5db8e127ff4080af6eb5c0ba3a0a53f8842c76"
+    },
+    {
+      "file": "frame_00868.png",
+      "sha256": "fe06fd55d2a9d63eeaf6048b033cd2434caba341b14a1b3ad204fec07c1653b8"
+    },
+    {
+      "file": "frame_00898.png",
+      "sha256": "2035b8b3232091ca614641c8b676e3883926c60bb1c07ac01cdde317e786694f"
+    },
+    {
+      "file": "frame_00928.png",
+      "sha256": "78a9f53d092464d521e43c84bd5a05e595378fea6cff0d0cb6e0bb0b593c4061"
+    },
+    {
+      "file": "frame_00958.png",
+      "sha256": "58e30b2088bd287757bdeacc223bb998f0875e87b8268e92266c5faf6357b041"
+    },
+    {
+      "file": "frame_00988.png",
+      "sha256": "58e30b2088bd287757bdeacc223bb998f0875e87b8268e92266c5faf6357b041"
+    },
+    {
+      "file": "frame_01018.png",
+      "sha256": "d8a5f31433578689030c10bb120da361aaad5ce95c35fa298c880b15b993fe8a"
+    },
+    {
+      "file": "frame_01048.png",
+      "sha256": "d8a5f31433578689030c10bb120da361aaad5ce95c35fa298c880b15b993fe8a"
+    },
+    {
+      "file": "frame_01053.png",
+      "sha256": "b1815db410cdfebc6d8ed95e7ba5836d2b770c4121156236c79506c7ee009574"
+    },
+    {
+      "file": "frame_01054.png",
+      "sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+    },
+    {
+      "file": "frame_01060.png",
+      "sha256": "40cff3afc57595a31329a57a08c2d7ebdc1d4b1b2799c7918f646cff4932141f"
+    },
+    {
+      "file": "frame_01061.png",
+      "sha256": "a169038ce966f49ec06529e5baed89133356388f9bc211c4cadda8f9f178f6d1"
+    },
+    {
+      "file": "frame_01062.png",
+      "sha256": "72817533a006097573e5ba361a419310486de5311b92e79b29cca62e7f2cb45b"
+    },
+    {
+      "file": "frame_01070.png",
+      "sha256": "4efdbf008099d97707bf10e983974cc5d499062f825039ebf917827a911802a3"
+    },
+    {
+      "file": "frame_01078.png",
+      "sha256": "795ee6942220c1e9fbbaffc4a9b11efe734ee97bb0e3e4217ea810784d9e1865"
+    },
+    {
+      "file": "frame_01108.png",
+      "sha256": "5913a40060e20e5b8cde8527817b563c33a1a65346547a56064e7cf0eb8b91b4"
+    },
+    {
+      "file": "frame_01138.png",
+      "sha256": "667460ba6945ee791fc9e9bd573b201418ef6df2c26b42dd83346677ba63fb8e"
+    },
+    {
+      "file": "frame_01168.png",
+      "sha256": "7642bc5e7309f0a51ec8ec1c2972af5e17d3d30576261ab46a6c53a01e8b108e"
+    },
+    {
+      "file": "frame_01198.png",
+      "sha256": "7642bc5e7309f0a51ec8ec1c2972af5e17d3d30576261ab46a6c53a01e8b108e"
+    },
+    {
+      "file": "frame_01228.png",
+      "sha256": "b740bc172b01fd25fa28be7a3016d304fcd01a19046a8aed6f2978c8a9accc26"
+    },
+    {
+      "file": "frame_01258.png",
+      "sha256": "e828b08280091aecf25fe32de648a022d7982ae238d7cc9cc1fc6b2cee0796a9"
+    },
+    {
+      "file": "frame_01288.png",
+      "sha256": "943140c6b721023206ceb4eb94d47adc30e0708cfff3a6139621750cdc33a3e9"
+    },
+    {
+      "file": "frame_01318.png",
+      "sha256": "9b486359a296f3d354eb557b7e0c362ded6987820d41172cc9d557b2722a0352"
+    },
+    {
+      "file": "frame_01348.png",
+      "sha256": "41419614387332c800fc062e49cd775ad3c913f074b0cd35d101f95c6bc1f015"
+    },
+    {
+      "file": "frame_01378.png",
+      "sha256": "047222fa51356d880bd09f4ae4ebaca25c53fffc4ec484903cf1069d8d2378d0"
+    },
+    {
+      "file": "frame_01408.png",
+      "sha256": "1b0be5d6c8708cba85906a954edd60ca87e034773c828f42b5e3ba8f423ee977"
+    },
+    {
+      "file": "frame_02049.png",
+      "sha256": "ad3af72d236cb8850df854b43738801e70273d817cb6e198d6b6f667ad6f3f32"
+    }
+  ]
+}

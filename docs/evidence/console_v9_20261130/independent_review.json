@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "candidate": "M",
+  "status": "pass within documented emulator scope",
+  "passed": true,
+  "physical_saturn_tested": false,
+  "bin_sha256": "1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8",
+  "identity_audit": {
+    "path": "final_review/identity_m_final_independent20.json",
+    "sha256": "2af0f094a6d3d30db10ca4c6e3d2e38f4a6bd129b9aa4f59979cb577cd912560"
+  },
+  "required_runs": [
+    "m_cold35",
+    "m_menu",
+    "m_select",
+    "m_confirm",
+    "m_match",
+    "m_pause",
+    "m_pause_hold",
+    "m_resume",
+    "m_audio_resume",
+    "m_chord_title",
+    "m_bios",
+    "m_chord_trace",
+    "m_p2_join",
+    "m_p2_confirm",
+    "m_dual_pause",
+    "m_dual_resume",
+    "m_dual_cycle",
+    "m_hover",
+    "m_p2_selector_start",
+    "m_return"
+  ],
+  "identity": {
+    "audited_runs": 20,
+    "native_game_states_with_exact_initialized_code": 19,
+    "explicit_terminal_bios_states": 1,
+    "state_only_runs": [
+      "m_select",
+      "m_confirm",
+      "m_audio_resume",
+      "m_chord_trace",
+      "m_hover"
+    ],
+    "freeze_files_checked": 172,
+    "freeze_source_files_checked": 98,
+    "all_native_error_fields_zero": true,
+    "published_source_commit": "2ccfc39424adfddd542f966e0fa600dd65ee89ee",
+    "published_compiled_sources_compared": 98
+  },
+  "memory": {
+    "resident_kernel_start": "06000d00",
+    "resident_kernel_end": "06003cf4",
+    "resident_kernel_limit": "06003d00",
+    "resident_kernel_unused_bytes": 12,
+    "runtime_start": "002f6648",
+    "runtime_end": "002f6fec",
+    "runtime_limit": "002f7000",
+    "runtime_unused_bytes": 20,
+    "kernel_initialized_bytes": 10848,
+    "runtime_initialized_bytes": 2436,
+    "bounds_expanded": false
+  },
+  "visual": {
+    "cold_loading": {
+      "reviewed": true,
+      "jo_engine_technical_text_observed": false,
+      "bar_progress_observed": true,
+      "initial_sgl_blank_frames": 7,
+      "initial_sgl_blank_seconds": 0.116783,
+      "first_native_panel_frame": 1061,
+      "title_reached": true,
+      "j_blank_frames": 16,
+      "k_blank_frames": 7
+    },
+    "view_to_match": {
+      "reviewed": true,
+      "preparation_black_frames": 0,
+      "j_preparation_black_frames": 19,
+      "first_panel_frame": 118,
+      "field_entry_visually_dark_frames": [
+        652,
+        653
+      ],
+      "field_entry_dark_seconds": 0.033367,
+      "field_entry_note": "These two very dark fade frames contain 169/676 dim native prompt pixels; do not claim the field-entry fade disappeared.",
+      "p2_prompt_visible_frames": [
+        720,
+        750,
+        780
+      ]
+    },
+    "bios": {
+      "reviewed": true,
+      "initial_scene": "Tecmo World Cup 98 title",
+      "final_scene": "Saturn CD player",
+      "terminal": true,
+      "native_game_continuity_claimed": false
+    }
+  },
+  "controls": {
+    "one_player_review": "pass, six native case reports plus visual review",
+    "two_player_review": "pass, six native case reports plus visual review",
+    "pause_hold_native_frames": 594,
+    "pause_hold_game_clock_delta": 0,
+    "pause_hold_main_iterations_delta": 0,
+    "held_chord_does_not_cascade_to_bios": true,
+    "title_clean_after_return": true,
+    "p2_join_preserves_native_flow": true,
+    "selector_start_does_not_pause_despite_stale_match_flag": true,
+    "either_active_player_can_pause_and_other_can_resume": true,
+    "directional_motion_claimed": false
+  },
+  "audio_smoke": {
+    "run": "m_audio_resume",
+    "sound_enabled_launch_flag": "1",
+    "source_run": "m_resume",
+    "state_only": true,
+    "resume_and_exact_native_code_verified": true,
+    "audio_fidelity_or_audibility_established": false
+  },
+  "host_gate": {
+    "passed": true,
+    "groups": 40,
+    "scope": "Source integrity and host contracts; not native game execution"
+  },
+  "packaging": {
+    "candidate_identity_binding_fixed": true,
+    "host_tests": 14,
+    "historical_comparisons_remain_separate": true
+  },
+  "references": [
+    {
+      "path": "final_review/identity_m_final_independent20.json",
+      "sha256": "2af0f094a6d3d30db10ca4c6e3d2e38f4a6bd129b9aa4f59979cb577cd912560"
+    },
+    {
+      "path": "final_review/source_m_published_identity.json",
+      "sha256": "6c1b37896d4db44f08cd0c2092afb0f22677720c8821fad05ca1d3d3ac7c46bb"
+    },
+    {
+      "path": "m_cold35/review/cold_loading_review.json",
+      "sha256": "d71dc3da001a1419a0296f423f10950254dfbad3f6f7f83a3132da5812953be5"
+    },
+    {
+      "path": "m_match/review/match_loading_P2_review.json",
+      "sha256": "55adeded688c2717b4fab52abe506ecedfd77ade19530cd12fd9653b756f333e"
+    },
+    {
+      "path": "m_bios/visual_review.json",
+      "sha256": "bc0a42f33c51ea85e4a1c72812fb50f61f07535a36d4c58e727279c257c256b7"
+    },
+    {
+      "path": "control_acceptance/m_controls_visual_review.json",
+      "sha256": "a6ef5f16fbfda78e1d7ca0a3c8e84759b751bb33579d7804f490be84b320b8c2"
+    },
+    {
+      "path": "control_acceptance/M_CONTROLS_REVIEW.md",
+      "sha256": "c77f3cbcd9c72d10301eab78605c9f7f0e87913f273836eb5e8d8c3d1130d8e7"
+    },
+    {
+      "path": "control_acceptance/m_p2_controls_visual_review.json",
+      "sha256": "4904bba8b702e4a1527ebd9aaac16b9918f3be20d5cfabcbb938fd4176369c48"
+    },
+    {
+      "path": "control_acceptance/M_P2_CONTROLS_REVIEW.md",
+      "sha256": "1ba1f1eb1bb0f43247ad14adf1206eb57e6f6092a8af047a93da6fca5b474750"
+    },
+    {
+      "path": "m_source_host_gate.json",
+      "sha256": "cbd5f3eda86b93d2548aaf154dbcd2c421e54798ecc36ffa3c84ef9b224498fd"
+    },
+    {
+      "path": "package_review/fix_result.json",
+      "sha256": "2ec049aee5ba7485541331759319f4ea07d5c4cf483d8d568795a303423d25aa"
+    }
+  ],
+  "limits": [
+    "Emulator evidence; no physical Saturn/MODE test.",
+    "Initial seven-frame SGL blank and two very dark field-entry fade frames remain explicitly documented.",
+    "State-only runs have no visual acceptance; sound-enabled state smoke is not an audible fidelity test.",
+    "The BIOS endpoint verifies parent/disc/input/video provenance, not preservation of game memory after reset."
+  ],
+  "reviewer_scope": "This reviewer launched no emulator and changed no capture, MCA or frozen build. Controls behavior/visual review was supplied by the separate pause/reset reviewer and linked by exact hashes."
+}

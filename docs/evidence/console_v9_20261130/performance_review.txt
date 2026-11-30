@@ -1,0 +1,12 @@
+M: revisión de rendimiento (Mednafen, contadores nativos)
+
+Confirmación de New Game → selector listo: raw 577 fotogramas (9,63 s), K 533 (8,89 s), M 533 (8,89 s).
+Equipo confirmado → espera original de selección de vista: raw 677 (11,29 s), K 636 (10,61 s), M 635 (10,59 s).
+La entrada al selector solicita 11 recursos / 1.509.120 bytes originales en las tres capturas. La transición a vista solicita 15 recursos, pero los bytes originales difieren: 952.736 raw frente a 954.720 K/M (1.984 más por el fondo del rival).
+Son recorridos comparables, no ensayos de rival idéntico: raw pide TEXTM1/BG_TM01 y K/M piden TEXTM7/BG_TM07. No atribuir un porcentaje causal de la transición completa ni inferir nombres de países de esos índices.
+
+Equipación TEXHM1.DAT (55.668 bytes, FNV 2be8387b): primera lectura raw 21 fotogramas; primera lectura M 18 (22.204 bytes desde CD); repetición M 2 fotogramas (~0,033 s). La repetición mantiene FNV y tamaño exactos, LBA 0 y delta 0 en comandos, sectores, lotes, FIFO, bytes copiados y llamadas de CD. La vuelta a TEXTM0 en M tarda 17 fotogramas y copia 23.056 bytes comprimidos.
+
+M conserva las cifras de K dentro de la resolución de observación: diferencias 0/−1 fotogramas en las dos transiciones; no se presentan como otra mejora. Las instantáneas son asíncronas y tienen huecos de hasta 2 fotogramas; se guardan los intervalos locales de cada frontera. Los segundos se derivan a 60000/1001 y no son mediciones en Saturn físico.
+
+El script usa los contadores nativos y los TCB correctos. Su campo physical_read_bytes cuenta bytes de recurso copiados, no todos los bytes FIFO/sectores. Su lista reads sólo incluye fases de finalización observadas; los totales de solicitudes se verificaron aparte con nombres, secuencias y manifiestos. Las 12 trazas, sus metadatos y las identidades de los 4 builds quedaron verificadas; todos los FNV completados observados coinciden con sus recursos originales.

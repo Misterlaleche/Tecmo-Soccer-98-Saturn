@@ -1,0 +1,335 @@
+{
+  "schema": 1,
+  "candidate": "M",
+  "run": "m_match",
+  "bin_sha256": "1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8",
+  "video_sha256": "eeffc3cc843bde22f1dcbe9951ebfd6306f3e7893356b74ca566a8ef32d31e7b",
+  "receipt_sha256": "a236edf5bc0b9a4267f48288647fe86eb8c3f9c1f5d2b7899a9ee5e0159afdce",
+  "autosave_sha256": "ef085ef2c4c609592e9a8b36522244afdeb2025ce3612fc96919dde4f8486aa1",
+  "decoded_frames": 845,
+  "identity_audit": "../../final_review/identity_m_match.json",
+  "identity_audit_sha256": "f9c70269419387cdba90e2f15cd4b36323bf84a4d5f35a64a6ecbb03b325ff1f",
+  "identity_status": "pass",
+  "freeze_files_checked": 172,
+  "freeze_source_files_checked": 98,
+  "native": {
+    "kernel_sha256": "9b73c2444fc52aec762b498d5d8afd2d6435cc06ddbab7e356191ad5faf71e43",
+    "runtime_sha256": "f0487b02706eda5a0253f58bce6bc3a7ee3734ab74296f0ba3e0ebc394a53658",
+    "kernel_bytes": 10848,
+    "runtime_bytes": 2436,
+    "runtime_end": "002f6fec",
+    "runtime_unused_bytes": 20,
+    "runtime_unused_sha256": "9a8dcd3f9ff7aa3114e141f03c12989d363ea81fd74c02eea63c5f41489cb17a",
+    "phase": 5,
+    "completed_reads": 42,
+    "read_sequence": 42,
+    "native_frames": 3878,
+    "native_clock": 3888,
+    "scene": 5,
+    "selected_players": 1,
+    "screen": 0,
+    "runtime_state_u32": [
+      0,
+      0,
+      6,
+      948,
+      3381592,
+      0,
+      466312,
+      466312
+    ],
+    "controls_u32": [
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "cd_status_u32": [
+      0,
+      1746,
+      3921,
+      256,
+      2241,
+      1921,
+      79,
+      3934208,
+      3847904,
+      0,
+      44,
+      1536,
+      466312,
+      1009224
+    ],
+    "errors": {
+      "kernel": 0,
+      "reset": 0,
+      "cd": 0,
+      "adapter": 0,
+      "backup": 0
+    },
+    "master_pc": "0605ede2"
+  },
+  "scope": "Independent read-only review of actual candidate M capture; no emulator launched by reviewer.",
+  "visual_status": "reviewed: preparation gap covered, resource progress visible, field and P2 prompt reached",
+  "source_chain": [
+    "m_cold35",
+    "m_menu",
+    "m_select",
+    "m_confirm",
+    "m_match"
+  ],
+  "state_only_ancestors": [
+    "m_select",
+    "m_confirm"
+  ],
+  "view_to_loading": {
+    "last_fade_without_panel_frame": 117,
+    "first_panel_frame": 118,
+    "first_panel_seconds": 1.968633,
+    "first_panel_color": "one gray transition frame; yellow from frame119",
+    "bright_panel_frame": 119,
+    "black_frames_before_loading": 0,
+    "notes": "Panel appears while faint native fade pixels remain. No fully black frame separates VIEW and LOADING."
+  },
+  "comparison": {
+    "j_preparation_black_frames": 19,
+    "j_preparation_black_seconds": 0.316983,
+    "j_video_sha256": "809695e9fcd0ba5d2042bf49009fc3cecdd8f0e37dd2bf1f33de2c251680a2fb",
+    "k_preparation_black_frames": 0,
+    "k_video_sha256": "f8f0ca3501fd549d44ff0be5a47aaff1c32404328138ffe11d481e263bfdbea9",
+    "scope": "Independent validated runs; absolute frame numbers are not instruction-synchronized."
+  },
+  "progress": {
+    "key_frames": [
+      120,
+      240,
+      270,
+      300,
+      390,
+      480,
+      510,
+      600,
+      630
+    ],
+    "last_bright_panel_frame": 650,
+    "last_dim_panel_frame": 651,
+    "notes": "The bar advances during reads and resets for later resources; production tests verify byte-based progress."
+  },
+  "loading_to_field": {
+    "strict_black_frames": 0,
+    "near_black_frames_at_25_pixel_threshold": 0,
+    "visually_very_dark_frames": [
+      652,
+      653
+    ],
+    "nonblack_pixels": [
+      169,
+      676
+    ],
+    "start_seconds": 10.877533,
+    "end_exclusive_seconds": 10.9109,
+    "duration_seconds": 0.033367,
+    "first_dim_player_frame": 654,
+    "field_key_frame": 660,
+    "notes": "Two visually very dark fade frames remain. A few dim native PRESS START BUTTON pixels prevent classification as fully black. This is not claimed as removal of the field-entry fade. The generic native prompt appears during the entrance; the P2-specific gold prompt is visible by kickoff."
+  },
+  "p2_prompt": {
+    "text": "P2 Press Start",
+    "color": "yellow/orange",
+    "location": "bottom right",
+    "visible_key_frames": [
+      720,
+      750,
+      780
+    ],
+    "blink_off_key_frames": [
+      810,
+      840
+    ],
+    "native_selected_players": 1
+  },
+  "limitations": [
+    "Emulation only; sound disabled.",
+    "This confirms the visible P2 prompt and field entry. Joining, pause, resume, return and BIOS exit have separate acceptance runs."
+  ],
+  "contact_sheets": [
+    {
+      "file": "contact.png",
+      "sha256": "1352dbaee31ba3703d7d8bdc79b938a374413f55748db6810bce7066cc23a939"
+    },
+    {
+      "file": "boundary_keys.png",
+      "sha256": "39697b47540b05f8360c1d57262d966780542dce67660a700a55dc06af2a9664"
+    }
+  ],
+  "key_frames": [
+    {
+      "file": "frame_00000.png",
+      "sha256": "82ce4437e68694c0ec67a8a78c21ad6af466d81396df1e7f44c2188099898431"
+    },
+    {
+      "file": "frame_00030.png",
+      "sha256": "a186fb42e88dc86b3c5cb33d8410bfd1cfe4a3ffd8960e5af728eaf80f8aff46"
+    },
+    {
+      "file": "frame_00060.png",
+      "sha256": "3b9259b06a3e77095a118c5fa96260f047161b7cfccca0cf1e3633c5bcb28316"
+    },
+    {
+      "file": "frame_00090.png",
+      "sha256": "e9be216d6573b1f029f49503ee3ed1a4ee34050ba949dc15fc58d2c374288b7a"
+    },
+    {
+      "file": "frame_00113.png",
+      "sha256": "bfe616c9dfe2fe4f99e70e89d6d2cbd2c9a57271aa475f0aa69d354a0d7b18b3"
+    },
+    {
+      "file": "frame_00115.png",
+      "sha256": "e21210b2e7aa551e0fd70da7a401b02b7eff83ed70aa018b43a99b8d620d9bb0"
+    },
+    {
+      "file": "frame_00116.png",
+      "sha256": "77896ca66106bc6fc833e24b228a2a5ded2f6c9f35fd273f7012e33424b31988"
+    },
+    {
+      "file": "frame_00117.png",
+      "sha256": "b09de87cfbeb06c3b3de322400d84eae8f826a56669730fd508c3d428789f611"
+    },
+    {
+      "file": "frame_00118.png",
+      "sha256": "c0a5f8df27b66994eaec79d075095f3fa5d5b8de698e2d8ebeea81beaa588e4a"
+    },
+    {
+      "file": "frame_00119.png",
+      "sha256": "fa56994bb9d90ba04e1f9ca9f96452b11d4074032d2c7d211ec1b61194053f60"
+    },
+    {
+      "file": "frame_00120.png",
+      "sha256": "5d9ccfc34d8ee6f1391c0cd9d36616f3557ef46a4a50ca0fcafb0a9686e2dfb4"
+    },
+    {
+      "file": "frame_00150.png",
+      "sha256": "4160a9e9ab355d8d573f6375cab68930ad8287ee6a7722b0697011e9d0cdfcbe"
+    },
+    {
+      "file": "frame_00180.png",
+      "sha256": "d02f775230c934ed77ea244bfef2c2025e9fe8bd4fa9f7df06458cfeaf323f86"
+    },
+    {
+      "file": "frame_00210.png",
+      "sha256": "d02f775230c934ed77ea244bfef2c2025e9fe8bd4fa9f7df06458cfeaf323f86"
+    },
+    {
+      "file": "frame_00240.png",
+      "sha256": "dc0c03b643647c0da6f2973d1a315833c1e5ac30ae5f96aefff84777d23c6d04"
+    },
+    {
+      "file": "frame_00270.png",
+      "sha256": "cf46af528131220d9ab47a813222334ee3f7a29db9cac3b373735a44f8e886e2"
+    },
+    {
+      "file": "frame_00300.png",
+      "sha256": "23b095047b172a197f2022edfc2f7f7201c7041e97d93638b993eaf74fef2f9f"
+    },
+    {
+      "file": "frame_00330.png",
+      "sha256": "23b095047b172a197f2022edfc2f7f7201c7041e97d93638b993eaf74fef2f9f"
+    },
+    {
+      "file": "frame_00360.png",
+      "sha256": "f2396bb211d58c0defc08f5b47db93f0379e66649c15f66489fcdfed617d3194"
+    },
+    {
+      "file": "frame_00390.png",
+      "sha256": "9dd864ad41a5054e7166d3be4014d8a951061d51241c7b1e2cf90304c9c84635"
+    },
+    {
+      "file": "frame_00420.png",
+      "sha256": "eac0d1d40449bc22b7663e136ee5aac593e263384b7ba8f7edf2c44a09860310"
+    },
+    {
+      "file": "frame_00450.png",
+      "sha256": "4396bbc3e0925469813aabfedc557c04989c92aaf9a1b0f170d6c87d98624555"
+    },
+    {
+      "file": "frame_00480.png",
+      "sha256": "a4192ed35e513ab0ab108f255e3aeea4c59610a81cc0505f1d580abe77c6b53e"
+    },
+    {
+      "file": "frame_00510.png",
+      "sha256": "d700d8d4bc974d66db92749d62751f3aa60ff29c5d5bae9e5b074f2c832be142"
+    },
+    {
+      "file": "frame_00540.png",
+      "sha256": "f7980d80dca6ca8846da51e6c9ff55dc345c2a6ec09abcb612180eef53208ace"
+    },
+    {
+      "file": "frame_00570.png",
+      "sha256": "611ed0c4f993e7344ac504525dbb418a75397ed1a3c729f186df35a44c6ef6b0"
+    },
+    {
+      "file": "frame_00600.png",
+      "sha256": "ebbf28a3031877dd6c7a0ba8d9283c97c87eab499652c5278501bb29f715d3af"
+    },
+    {
+      "file": "frame_00630.png",
+      "sha256": "853c3aeef9c243bd7f229998bcbce39ffc84ee5a7de4b067032c4a9df3478e55"
+    },
+    {
+      "file": "frame_00650.png",
+      "sha256": "45fbad609fbbc17536568411b94135e10a1635ada73bc9bc4f742a16210a6d40"
+    },
+    {
+      "file": "frame_00651.png",
+      "sha256": "d901671eb8533bafb3023392f8061d0dcc47fb3386cf866399f7759c000810b9"
+    },
+    {
+      "file": "frame_00652.png",
+      "sha256": "021e7e10d813cb8b750f6b109d4ce04e47e1d7137e5dc3000d97dae428713c08"
+    },
+    {
+      "file": "frame_00653.png",
+      "sha256": "5a5e71bbbf579af5a309ae2151fa2ba1815ca910eeb04f0414f1caa7a3035229"
+    },
+    {
+      "file": "frame_00654.png",
+      "sha256": "210aaa19c3a97f3e8f5dfe35ec86a192f64f2cc09f8b81e46db927b6b78147fe"
+    },
+    {
+      "file": "frame_00655.png",
+      "sha256": "ac4da9d78b43252b7e5071d41908a81e2a7c078a5d489308bef0a3fd49da1ecb"
+    },
+    {
+      "file": "frame_00660.png",
+      "sha256": "dfa7c9d4ac77b904100f67c50418a3f1de42c3b8ba42616fce118611591c3021"
+    },
+    {
+      "file": "frame_00690.png",
+      "sha256": "8b4d1c6102dc43c178ab4d486f19c8c86156ec6c7b43c1662bbf6ed2330e238e"
+    },
+    {
+      "file": "frame_00720.png",
+      "sha256": "8aca944ca970a8d5a84f5d48e72719c8d4232b0c48237caaef7ad6b2ba1a481d"
+    },
+    {
+      "file": "frame_00750.png",
+      "sha256": "6d86a76bb04d2ee9f9bc16a4c16e0aa964a0aed97fa948fb5afbe40c627f6ed6"
+    },
+    {
+      "file": "frame_00780.png",
+      "sha256": "5a9b638bbd7663fc138b91fdc47f807809030fb15efc9426c2864fbfe0e0a162"
+    },
+    {
+      "file": "frame_00810.png",
+      "sha256": "b41a35a87ae9307e8012da9d9a9a7f8c176760bd3357a12abb175191f958f7af"
+    },
+    {
+      "file": "frame_00840.png",
+      "sha256": "00ccf613a7d2734f97b6d881cf144c6764c1023334dc472691ca4b49a84a3f8d"
+    }
+  ]
+}

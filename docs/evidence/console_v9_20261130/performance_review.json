@@ -1,0 +1,2971 @@
+{
+  "schema": 1,
+  "status": "PASS_WITH_COMPARABILITY_LIMITS",
+  "passed": true,
+  "created_utc": "2026-11-30T09:42:16.079680+00:00",
+  "scope": "Read-only review of completed live observations; no new emulator run and no game/source mutation",
+  "measurement_script": {
+    "path": "native_cd_r03/original_boot/diagnostics/measure_console_transitions.py",
+    "sha256": "2dc6cb1a0154d620340bb7f51303f26fb4bd4dbf23c897ab7676fcd075bcc352",
+    "summary_path": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/finalperformance_j_k_m.json",
+    "summary_sha256": "b2e59c40f5fd3b3a31ed475072d64bfba8e94a5bf80e55f61a194ec29517be13"
+  },
+  "builds": {
+    "j_raw": {
+      "bin_sha256": "2a9dfaa3ff51a814c8c3e518e648b2d07668543b1cf88fea1a787ee1527f8314",
+      "payload_manifest_sha256": "37ec7972e6cd88a97c9ef43d4c7294ac52f373f2aa020902a43eb9f62c1f1f07",
+      "kernel_sha256": "5e1dc37ff087fd8d25e3ddfd378f3a3f8f626318a624caefa03e658a5f4e3557",
+      "elf_sha256": "1a7042117039a0ae26b37cdd0569c00c5acecb408a5108728b82d007b7edca43"
+    },
+    "j": {
+      "bin_sha256": "cb35af362ce0e1db99217a1a579b9ae0915da0412b35677bf665ae5ec9b1f365",
+      "payload_manifest_sha256": "9cccc3e32f08c473fc62dac567cb5c42ee1d02affa4b1f6e9261357ecb350ad7",
+      "kernel_sha256": "625c418ba14484156ad3b3a5d6389578c610b886793e282655d2ff9ebad9f34f",
+      "elf_sha256": "f8b1ad2eb0f5dcfb92df4120b672756fe4b9c4b22e7e35af000a5aa4f114ca06"
+    },
+    "k": {
+      "bin_sha256": "a242ecc78fe6b947cc40bc53de1f70b187196022cbd608b3669f8c32cdc5d736",
+      "payload_manifest_sha256": "d260613eb9540b906387973ab5a61696990d505f11595ea50c234fda490249b0",
+      "kernel_sha256": "5201d87cb41adc5b253bf925ea646ce396bbde72475f6baa923b78b779f61047",
+      "elf_sha256": "f8ed18db9b4d8a5e94442a51f65e00db5c0c5e3ed02a769beec5713c556a6e47"
+    },
+    "m": {
+      "bin_sha256": "1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8",
+      "payload_manifest_sha256": "a86133a91838fb80ab6b8f5a1a2f22711edff90625d42ad3a822a3a0b44381ab",
+      "kernel_sha256": "9b73c2444fc52aec762b498d5d8afd2d6435cc06ddbab7e356191ad5faf71e43",
+      "elf_sha256": "0e6c709629bc39af339f2da617540240b3a947058a499fb7f3ab96c7a30f8b55"
+    }
+  },
+  "derived_seconds_rate": {
+    "numerator": 60000,
+    "denominator": 1001,
+    "hardware_timing_claim": false
+  },
+  "reviewed_runs": [
+    {
+      "run": "j_raw_select",
+      "build": "j_raw",
+      "verified_identity": true,
+      "log_sha256": "9f9d0ad6dddb41c96e1ee1b3183f834249e3aa7b1083e5845034f396ef0e1ffa",
+      "meta_sha256": "a8143de6f6aec614645298608a58463fa40fe59e51b3dcd478a62e366e078fd2",
+      "rows": 1136,
+      "max_observed_native_frame_gap": 2,
+      "sequence_range": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "all_request_sequences_observed": true,
+      "request_names": [
+        "MSG_OUT.DAT",
+        "SG_DRV.DAT",
+        "SE_06.BIN",
+        "SE_06.SEQ",
+        "CEL_OUT.DAT",
+        "TEXGM.DAT",
+        "TEXTM0.DAT",
+        "TEXTM1.DAT",
+        "MOTION.DAT",
+        "CUP_CEL.DAT",
+        "POL_CUP.DAT"
+      ],
+      "request_original_bytes_total": 1509120,
+      "request_stored_bytes_total": 1509120,
+      "completed_requests_summarized": 6,
+      "completed_summaries_are_only_a_subset": true,
+      "initial_team_fields": [
+        0,
+        0
+      ],
+      "final_team_fields": [
+        0,
+        1
+      ],
+      "input_to_ready": {
+        "observed_frames": 577,
+        "derived_seconds": 9.626283333333333,
+        "bracket_frames": [
+          576,
+          578
+        ],
+        "edge_frame": 1338,
+        "ready_frame": 1915,
+        "edge_bracket": [
+          1337,
+          1338
+        ],
+        "ready_bracket": [
+          1914,
+          1915
+        ],
+        "task2": {
+          "status_high16": 128,
+          "entry": "0x60085e6",
+          "stack": "0x60c77a8",
+          "saved_return_pc": "0x6051bb8"
+        },
+        "cd_counter_deltas": {
+          "commands": 808,
+          "sectors_read": 744,
+          "batches": 16,
+          "fifo_bytes": 1523712,
+          "bytes_copied": 1509120,
+          "read_calls": 11
+        }
+      },
+      "verified_completed_reads": [
+        {
+          "sequence": 9,
+          "name": "MSG_OUT.DAT",
+          "caller": "0x603c784",
+          "destination": "0x2b0000",
+          "logical_bytes": 12640,
+          "lba": 2067,
+          "fnv": "0x24cb274c",
+          "pending_observed": true,
+          "request_frame": 1354,
+          "complete_frame": 1365,
+          "observed_frames": 11,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 12640,
+          "original_asset_sha256": "9843d1f34fb7ab696dd43d44b8b01fe2065ed97c90fe5e514c230a916400df4c",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 11,
+            "sectors_read": 7,
+            "batches": 1,
+            "fifo_bytes": 14336,
+            "bytes_copied": 12640,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 10,
+          "name": "SG_DRV.DAT",
+          "caller": "0x60098a2",
+          "destination": "0x28c000",
+          "logical_bytes": 23920,
+          "lba": 5243,
+          "fnv": "0x596d57f9",
+          "pending_observed": true,
+          "request_frame": 1367,
+          "complete_frame": 1380,
+          "observed_frames": 13,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 23920,
+          "original_asset_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 16,
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23920,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 13,
+          "name": "CEL_OUT.DAT",
+          "caller": "0x60078ea",
+          "destination": "0x28c000",
+          "logical_bytes": 82140,
+          "lba": 772,
+          "fnv": "0xe7ccafda",
+          "pending_observed": true,
+          "request_frame": 1557,
+          "complete_frame": 1585,
+          "observed_frames": 28,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 82828,
+          "original_asset_sha256": "f49044ebd6a3abf2aaccf3e41b0d389f0c2cb5105026a67a6f524730ec02392d",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 45,
+            "sectors_read": 41,
+            "batches": 1,
+            "fifo_bytes": 83968,
+            "bytes_copied": 82828,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 14,
+          "name": "TEXGM.DAT",
+          "caller": "0x60072c6",
+          "destination": "0x200000",
+          "logical_bytes": 281216,
+          "lba": 5417,
+          "fnv": "0x479236ad",
+          "pending_observed": true,
+          "request_frame": 1588,
+          "complete_frame": 1672,
+          "observed_frames": 84,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 281216,
+          "original_asset_sha256": "bb14ed195067e5196e078c7a8395ddf9bcda0cdd8363e9df5524dcdc13cb5022",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 146,
+            "sectors_read": 138,
+            "batches": 2,
+            "fifo_bytes": 282624,
+            "bytes_copied": 281216,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 15,
+          "name": "TEXTM0.DAT",
+          "caller": "0x60072e4",
+          "destination": "0x28c000",
+          "logical_bytes": 55668,
+          "lba": 6113,
+          "fnv": "0x90532c46",
+          "pending_observed": true,
+          "request_frame": 1675,
+          "complete_frame": 1696,
+          "observed_frames": 21,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 55668,
+          "original_asset_sha256": "ce15cea47917c5574de0260255a07471b0a3b3965e90a959d2b4d6858cd120b4",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 32,
+            "sectors_read": 28,
+            "batches": 1,
+            "fifo_bytes": 57344,
+            "bytes_copied": 55668,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 19,
+          "name": "POL_CUP.DAT",
+          "caller": "0x6008940",
+          "destination": "0x2a8000",
+          "logical_bytes": 5912,
+          "lba": 2110,
+          "fnv": "0x590b8928",
+          "pending_observed": true,
+          "request_frame": 1889,
+          "complete_frame": 1898,
+          "observed_frames": 9,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 5912,
+          "original_asset_sha256": "6b3915888efd01e7318a7398db51904954b97972a6c9c01b89715db7453f504b",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 7,
+            "sectors_read": 3,
+            "batches": 1,
+            "fifo_bytes": 6144,
+            "bytes_copied": 5912,
+            "read_calls": 1
+          }
+        }
+      ]
+    },
+    {
+      "run": "j_raw_hover",
+      "build": "j_raw",
+      "verified_identity": true,
+      "log_sha256": "9a3818ac6e1294c267747f1d5a09e9bd9dc216aa552ec88e90b0cd96ee75b721",
+      "meta_sha256": "275e1c72ef2b8ce6d501ab702baee4a5490ea8ac277d3fffe0b91d119a07c7a2",
+      "rows": 657,
+      "max_observed_native_frame_gap": 1,
+      "sequence_range": [
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "all_request_sequences_observed": true,
+      "request_names": [
+        "TEXHM1.DAT",
+        "TEXTM7.DAT",
+        "TEXTM0.DAT",
+        "TEXHM1.DAT"
+      ],
+      "request_original_bytes_total": 222672,
+      "request_stored_bytes_total": 222672,
+      "completed_requests_summarized": 4,
+      "completed_summaries_are_only_a_subset": false,
+      "initial_team_fields": [
+        0,
+        1
+      ],
+      "final_team_fields": [
+        1,
+        7
+      ],
+      "verified_completed_reads": [
+        {
+          "sequence": 20,
+          "name": "TEXHM1.DAT",
+          "caller": "0x60072e4",
+          "destination": "0x28c000",
+          "logical_bytes": 55668,
+          "lba": 5583,
+          "fnv": "0x2be8387b",
+          "pending_observed": true,
+          "request_frame": 2231,
+          "complete_frame": 2252,
+          "observed_frames": 21,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 55668,
+          "original_asset_sha256": "8556bfb755ec552dcdcb27fc5c673b1e8dc35997769bbaca378a4db2149e6377",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 32,
+            "sectors_read": 28,
+            "batches": 1,
+            "fifo_bytes": 57344,
+            "bytes_copied": 55668,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 21,
+          "name": "TEXTM7.DAT",
+          "caller": "0x600731e",
+          "destination": "0x29a000",
+          "logical_bytes": 55668,
+          "lba": 6561,
+          "fnv": "0xd6ec5be1",
+          "pending_observed": true,
+          "request_frame": 2253,
+          "complete_frame": 2274,
+          "observed_frames": 21,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 55668,
+          "original_asset_sha256": "66ccf413f9fe3ca98b7ff9c00cf228f5e740656433ff2f2b305c8fe9bdf5c8ac",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 32,
+            "sectors_read": 28,
+            "batches": 1,
+            "fifo_bytes": 57344,
+            "bytes_copied": 55668,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 22,
+          "name": "TEXTM0.DAT",
+          "caller": "0x60072e4",
+          "destination": "0x28c000",
+          "logical_bytes": 55668,
+          "lba": 6113,
+          "fnv": "0x90532c46",
+          "pending_observed": true,
+          "request_frame": 2351,
+          "complete_frame": 2372,
+          "observed_frames": 21,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 55668,
+          "original_asset_sha256": "ce15cea47917c5574de0260255a07471b0a3b3965e90a959d2b4d6858cd120b4",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 32,
+            "sectors_read": 28,
+            "batches": 1,
+            "fifo_bytes": 57344,
+            "bytes_copied": 55668,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 23,
+          "name": "TEXHM1.DAT",
+          "caller": "0x60072e4",
+          "destination": "0x28c000",
+          "logical_bytes": 55668,
+          "lba": 5583,
+          "fnv": "0x2be8387b",
+          "pending_observed": true,
+          "request_frame": 2470,
+          "complete_frame": 2491,
+          "observed_frames": 21,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 55668,
+          "original_asset_sha256": "8556bfb755ec552dcdcb27fc5c673b1e8dc35997769bbaca378a4db2149e6377",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 32,
+            "sectors_read": 28,
+            "batches": 1,
+            "fifo_bytes": 57344,
+            "bytes_copied": 55668,
+            "read_calls": 1
+          }
+        }
+      ]
+    },
+    {
+      "run": "j_raw_confirm",
+      "build": "j_raw",
+      "verified_identity": true,
+      "log_sha256": "862c0fdbefb7bd9b3fd3b73d4f28a90803205c330b3f64b9d508acd8ee7eab52",
+      "meta_sha256": "80ec938af8a2978413fa8aba5a8bdeb92c32d001989061b53cc03b35f7a2679e",
+      "rows": 1283,
+      "max_observed_native_frame_gap": 2,
+      "sequence_range": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "all_request_sequences_observed": true,
+      "request_names": [
+        "MSG_VS.DAT",
+        "BG_TM00.BIN",
+        "BG_TM01.BIN",
+        "CEL_VS.DAT",
+        "MSG_IN.DAT",
+        "FIELD6.DAT",
+        "SORA0.DAT",
+        "TEXGK1.DAT",
+        "TEXSTDM1.DAT",
+        "STDM1.DAT",
+        "CEL_VIEW.DAT",
+        "MSG_VIEW.DAT",
+        "SG_DRV.DAT",
+        "SE_06.BIN",
+        "SE_06.SEQ"
+      ],
+      "request_original_bytes_total": 952736,
+      "request_stored_bytes_total": 952736,
+      "completed_requests_summarized": 8,
+      "completed_summaries_are_only_a_subset": true,
+      "initial_team_fields": [
+        0,
+        1
+      ],
+      "final_team_fields": [
+        0,
+        1
+      ],
+      "input_to_ready": {
+        "observed_frames": 677,
+        "derived_seconds": 11.294616666666666,
+        "bracket_frames": [
+          677,
+          677
+        ],
+        "edge_frame": 2228,
+        "ready_frame": 2905,
+        "edge_bracket": [
+          2228,
+          2228
+        ],
+        "ready_bracket": [
+          2905,
+          2905
+        ],
+        "task2": {
+          "status_high16": 128,
+          "entry": "0x60086f4",
+          "stack": "0x60c77bc",
+          "saved_return_pc": "0x6008892"
+        },
+        "cd_counter_deltas": {
+          "commands": 540,
+          "sectors_read": 472,
+          "batches": 17,
+          "fifo_bytes": 966656,
+          "bytes_copied": 952736,
+          "read_calls": 15
+        }
+      },
+      "verified_completed_reads": [
+        {
+          "sequence": 23,
+          "name": "CEL_VS.DAT",
+          "caller": "0x6052922",
+          "destination": "0x28c000",
+          "logical_bytes": 71324,
+          "lba": 918,
+          "fnv": "0x4168cce0",
+          "pending_observed": true,
+          "request_frame": 2398,
+          "complete_frame": 2423,
+          "observed_frames": 25,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 71324,
+          "original_asset_sha256": "1d0e4c364683afe5d8cb757d4eb6c28ed524d196fdf406639f7357225b6a5787",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 39,
+            "sectors_read": 35,
+            "batches": 1,
+            "fifo_bytes": 71680,
+            "bytes_copied": 71324,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 24,
+          "name": "MSG_IN.DAT",
+          "caller": "0x603c784",
+          "destination": "0x2b0000",
+          "logical_bytes": 29312,
+          "lba": 1993,
+          "fnv": "0x5ebae264",
+          "pending_observed": true,
+          "request_frame": 2536,
+          "complete_frame": 2550,
+          "observed_frames": 14,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 29312,
+          "original_asset_sha256": "3c72fc516b23fd00669d85a3c564e7da65edf64a8f05963bb0f9064f071aa768",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 19,
+            "sectors_read": 15,
+            "batches": 1,
+            "fifo_bytes": 30720,
+            "bytes_copied": 29312,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 25,
+          "name": "FIELD6.DAT",
+          "caller": "0x6006f2e",
+          "destination": "0x200000",
+          "logical_bytes": 189892,
+          "lba": 1006,
+          "fnv": "0xcc51c9ef",
+          "pending_observed": true,
+          "request_frame": 2551,
+          "complete_frame": 2605,
+          "observed_frames": 54,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 189892,
+          "original_asset_sha256": "e13fc3f70d0b73e4a32753cf965034a035dee5dae3be478431c2953f29395527",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 97,
+            "sectors_read": 93,
+            "batches": 1,
+            "fifo_bytes": 190464,
+            "bytes_copied": 189892,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 26,
+          "name": "SORA0.DAT",
+          "caller": "0x600712c",
+          "destination": "0x220000",
+          "logical_bytes": 27108,
+          "lba": 5255,
+          "fnv": "0xe8788903",
+          "pending_observed": true,
+          "request_frame": 2610,
+          "complete_frame": 2624,
+          "observed_frames": 14,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 27108,
+          "original_asset_sha256": "8c62dc21b75b8ed2958d50b96576ea1279f717db9fee3a36222d4c678d933c24",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 18,
+            "sectors_read": 14,
+            "batches": 1,
+            "fifo_bytes": 28672,
+            "bytes_copied": 27108,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 28,
+          "name": "TEXSTDM1.DAT",
+          "caller": "0x600725c",
+          "destination": "0x267800",
+          "logical_bytes": 52000,
+          "lba": 6087,
+          "fnv": "0xc50b494f",
+          "pending_observed": true,
+          "request_frame": 2639,
+          "complete_frame": 2660,
+          "observed_frames": 21,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 52000,
+          "original_asset_sha256": "b1281c7e6d3fb17a89b7f8b6205051895a719ca1b49061c6b27d751775bf543c",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 30,
+            "sectors_read": 26,
+            "batches": 1,
+            "fifo_bytes": 53248,
+            "bytes_copied": 52000,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 31,
+          "name": "MSG_VIEW.DAT",
+          "caller": "0x603c784",
+          "destination": "0x2b0000",
+          "logical_bytes": 8576,
+          "lba": 2093,
+          "fnv": "0x7ef689b1",
+          "pending_observed": true,
+          "request_frame": 2690,
+          "complete_frame": 2700,
+          "observed_frames": 10,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 8576,
+          "original_asset_sha256": "190168714688bc2229c5d563698a2d47dccf871e29c639a95950ffafa030fbc9",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 9,
+            "sectors_read": 5,
+            "batches": 1,
+            "fifo_bytes": 10240,
+            "bytes_copied": 8576,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 32,
+          "name": "SG_DRV.DAT",
+          "caller": "0x60098a2",
+          "destination": "0x28c000",
+          "logical_bytes": 23920,
+          "lba": 5243,
+          "fnv": "0x596d57f9",
+          "pending_observed": true,
+          "request_frame": 2701,
+          "complete_frame": 2714,
+          "observed_frames": 13,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 23920,
+          "original_asset_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 16,
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23920,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 34,
+          "name": "SE_06.SEQ",
+          "caller": "0x600870c",
+          "destination": "0x25a7123a",
+          "logical_bytes": 688,
+          "lba": 5021,
+          "fnv": "0x8ba61b5b",
+          "pending_observed": true,
+          "request_frame": 2883,
+          "complete_frame": 2890,
+          "observed_frames": 7,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 688,
+          "original_asset_sha256": "3611c2a0ced3ecec20a81b2c0987c06fb56e876647708345b2f7b8c8844e9efc",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 5,
+            "sectors_read": 1,
+            "batches": 1,
+            "fifo_bytes": 2048,
+            "bytes_copied": 688,
+            "read_calls": 1
+          }
+        }
+      ]
+    },
+    {
+      "run": "j_select",
+      "build": "j",
+      "verified_identity": true,
+      "log_sha256": "d43a1b476e7a3f6fbeb5be6ddcaae2474be018489892cc422a0de58873eee471",
+      "meta_sha256": "06910244eca2ea576135d76a0fdabcc8f7c5416d54f046e7df31f3fd82369f04",
+      "rows": 1123,
+      "max_observed_native_frame_gap": 2,
+      "sequence_range": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "all_request_sequences_observed": true,
+      "request_names": [
+        "MSG_OUT.DAT",
+        "SG_DRV.DAT",
+        "SE_06.BIN",
+        "SE_06.SEQ",
+        "CEL_OUT.DAT",
+        "TEXGM.DAT",
+        "TEXTM0.DAT",
+        "TEXTM7.DAT",
+        "MOTION.DAT",
+        "CUP_CEL.DAT",
+        "POL_CUP.DAT"
+      ],
+      "request_original_bytes_total": 1509120,
+      "request_stored_bytes_total": 1129968,
+      "completed_requests_summarized": 8,
+      "completed_summaries_are_only_a_subset": true,
+      "initial_team_fields": [
+        0,
+        0
+      ],
+      "final_team_fields": [
+        0,
+        7
+      ],
+      "input_to_ready": {
+        "observed_frames": 535,
+        "derived_seconds": 8.925583333333334,
+        "bracket_frames": [
+          534,
+          536
+        ],
+        "edge_frame": 1314,
+        "ready_frame": 1849,
+        "edge_bracket": [
+          1313,
+          1314
+        ],
+        "ready_bracket": [
+          1848,
+          1849
+        ],
+        "task2": {
+          "status_high16": 128,
+          "entry": "0x60085e6",
+          "stack": "0x60c77a8",
+          "saved_return_pc": "0x6051bb8"
+        },
+        "cd_counter_deltas": {
+          "commands": 617,
+          "sectors_read": 557,
+          "batches": 15,
+          "fifo_bytes": 1140736,
+          "bytes_copied": 1129968,
+          "read_calls": 11
+        }
+      },
+      "verified_completed_reads": [
+        {
+          "sequence": 9,
+          "name": "MSG_OUT.DAT",
+          "caller": "0x603c784",
+          "destination": "0x2b0000",
+          "logical_bytes": 12640,
+          "lba": 1851,
+          "fnv": "0x24cb274c",
+          "pending_observed": true,
+          "request_frame": 1330,
+          "complete_frame": 1340,
+          "observed_frames": 10,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 7960,
+          "original_asset_sha256": "9843d1f34fb7ab696dd43d44b8b01fe2065ed97c90fe5e514c230a916400df4c",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 8,
+            "sectors_read": 4,
+            "batches": 1,
+            "fifo_bytes": 8192,
+            "bytes_copied": 7960,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 10,
+          "name": "SG_DRV.DAT",
+          "caller": "0x60098a2",
+          "destination": "0x28c000",
+          "logical_bytes": 23920,
+          "lba": 5013,
+          "fnv": "0x596d57f9",
+          "pending_observed": true,
+          "request_frame": 1341,
+          "complete_frame": 1354,
+          "observed_frames": 13,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 23920,
+          "original_asset_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 16,
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23920,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 13,
+          "name": "CEL_OUT.DAT",
+          "caller": "0x60078ea",
+          "destination": "0x28c000",
+          "logical_bytes": 82140,
+          "lba": 724,
+          "fnv": "0xe7ccafda",
+          "pending_observed": true,
+          "request_frame": 1531,
+          "complete_frame": 1554,
+          "observed_frames": 23,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 41876,
+          "original_asset_sha256": "f49044ebd6a3abf2aaccf3e41b0d389f0c2cb5105026a67a6f524730ec02392d",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 28,
+            "sectors_read": 22,
+            "batches": 2,
+            "fifo_bytes": 45056,
+            "bytes_copied": 41876,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 14,
+          "name": "TEXGM.DAT",
+          "caller": "0x60072c6",
+          "destination": "0x200000",
+          "logical_bytes": 281216,
+          "lba": 5114,
+          "fnv": "0x479236ad",
+          "pending_observed": true,
+          "request_frame": 1557,
+          "complete_frame": 1611,
+          "observed_frames": 54,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 109416,
+          "original_asset_sha256": "bb14ed195067e5196e078c7a8395ddf9bcda0cdd8363e9df5524dcdc13cb5022",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 58,
+            "sectors_read": 54,
+            "batches": 1,
+            "fifo_bytes": 110592,
+            "bytes_copied": 109416,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 15,
+          "name": "TEXTM0.DAT",
+          "caller": "0x60072e4",
+          "destination": "0x28c000",
+          "logical_bytes": 55668,
+          "lba": 5410,
+          "fnv": "0x90532c46",
+          "pending_observed": true,
+          "request_frame": 1614,
+          "complete_frame": 1631,
+          "observed_frames": 17,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 23056,
+          "original_asset_sha256": "ce15cea47917c5574de0260255a07471b0a3b3965e90a959d2b4d6858cd120b4",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 16,
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23056,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 16,
+          "name": "TEXTM7.DAT",
+          "caller": "0x600731e",
+          "destination": "0x29a000",
+          "logical_bytes": 55668,
+          "lba": 5603,
+          "fnv": "0xd6ec5be1",
+          "pending_observed": true,
+          "request_frame": 1632,
+          "complete_frame": 1648,
+          "observed_frames": 16,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 22100,
+          "original_asset_sha256": "66ccf413f9fe3ca98b7ff9c00cf228f5e740656433ff2f2b305c8fe9bdf5c8ac",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 15,
+            "sectors_read": 11,
+            "batches": 1,
+            "fifo_bytes": 22528,
+            "bytes_copied": 22100,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 18,
+          "name": "CUP_CEL.DAT",
+          "caller": "0x600892a",
+          "destination": "0x2a8000",
+          "logical_bytes": 25392,
+          "lba": 861,
+          "fnv": "0x9e6b08b2",
+          "pending_observed": true,
+          "request_frame": 1811,
+          "complete_frame": 1823,
+          "observed_frames": 12,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 13376,
+          "original_asset_sha256": "266b28ccdd83267beaea5e647841b98a36489f56624cc0c45ac25fa766d6c88d",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 11,
+            "sectors_read": 7,
+            "batches": 1,
+            "fifo_bytes": 14336,
+            "bytes_copied": 13376,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 19,
+          "name": "POL_CUP.DAT",
+          "caller": "0x6008940",
+          "destination": "0x2a8000",
+          "logical_bytes": 5912,
+          "lba": 1881,
+          "fnv": "0x590b8928",
+          "pending_observed": true,
+          "request_frame": 1824,
+          "complete_frame": 1833,
+          "observed_frames": 9,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 3588,
+          "original_asset_sha256": "6b3915888efd01e7318a7398db51904954b97972a6c9c01b89715db7453f504b",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 6,
+            "sectors_read": 2,
+            "batches": 1,
+            "fifo_bytes": 4096,
+            "bytes_copied": 3588,
+            "read_calls": 1
+          }
+        }
+      ]
+    },
+    {
+      "run": "j_hover",
+      "build": "j",
+      "verified_identity": true,
+      "log_sha256": "0ded4e421cde4fdfcbd2fcc0267a4e72bfd2cdc4fd9a06d53927b3aa875f9825",
+      "meta_sha256": "2820f9fca423f43eb2bb5131aaf76dc0e95fc4194b8a1224ad4fac9efb843668",
+      "rows": 644,
+      "max_observed_native_frame_gap": 2,
+      "sequence_range": [
+        19,
+        20,
+        21,
+        22
+      ],
+      "all_request_sequences_observed": true,
+      "request_names": [
+        "TEXHM1.DAT",
+        "TEXTM0.DAT",
+        "TEXHM1.DAT"
+      ],
+      "request_original_bytes_total": 167004,
+      "request_stored_bytes_total": 67464,
+      "completed_requests_summarized": 3,
+      "completed_summaries_are_only_a_subset": false,
+      "initial_team_fields": [
+        0,
+        7
+      ],
+      "final_team_fields": [
+        1,
+        7
+      ],
+      "verified_completed_reads": [
+        {
+          "sequence": 20,
+          "name": "TEXHM1.DAT",
+          "caller": "0x60072e4",
+          "destination": "0x28c000",
+          "logical_bytes": 55668,
+          "lba": 5180,
+          "fnv": "0x2be8387b",
+          "pending_observed": true,
+          "request_frame": 2211,
+          "complete_frame": 2227,
+          "observed_frames": 16,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 22204,
+          "original_asset_sha256": "8556bfb755ec552dcdcb27fc5c673b1e8dc35997769bbaca378a4db2149e6377",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 15,
+            "sectors_read": 11,
+            "batches": 1,
+            "fifo_bytes": 22528,
+            "bytes_copied": 22204,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 21,
+          "name": "TEXTM0.DAT",
+          "caller": "0x60072e4",
+          "destination": "0x28c000",
+          "logical_bytes": 55668,
+          "lba": 5410,
+          "fnv": "0x90532c46",
+          "pending_observed": true,
+          "request_frame": 2331,
+          "complete_frame": 2348,
+          "observed_frames": 17,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 23056,
+          "original_asset_sha256": "ce15cea47917c5574de0260255a07471b0a3b3965e90a959d2b4d6858cd120b4",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 16,
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23056,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 22,
+          "name": "TEXHM1.DAT",
+          "caller": "0x60072e4",
+          "destination": "0x28c000",
+          "logical_bytes": 55668,
+          "lba": 5180,
+          "fnv": "0x2be8387b",
+          "pending_observed": true,
+          "request_frame": 2450,
+          "complete_frame": 2466,
+          "observed_frames": 16,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 22204,
+          "original_asset_sha256": "8556bfb755ec552dcdcb27fc5c673b1e8dc35997769bbaca378a4db2149e6377",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 15,
+            "sectors_read": 11,
+            "batches": 1,
+            "fifo_bytes": 22528,
+            "bytes_copied": 22204,
+            "read_calls": 1
+          }
+        }
+      ]
+    },
+    {
+      "run": "j_confirm",
+      "build": "j",
+      "verified_identity": true,
+      "log_sha256": "6112e709c659857314a4ed6f3b85ea83beeafa708676a9777bbfb13365470ae3",
+      "meta_sha256": "37d48956dae11b2dadcb26f970ffb49b0bfc2eeb11faca39621fac9417ac2a3f",
+      "rows": 1277,
+      "max_observed_native_frame_gap": 2,
+      "sequence_range": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "all_request_sequences_observed": true,
+      "request_names": [
+        "MSG_VS.DAT",
+        "BG_TM00.BIN",
+        "BG_TM07.BIN",
+        "CEL_VS.DAT",
+        "MSG_IN.DAT",
+        "FIELD6.DAT",
+        "SORA0.DAT",
+        "TEXGK1.DAT",
+        "TEXSTDM1.DAT",
+        "STDM1.DAT",
+        "CEL_VIEW.DAT",
+        "MSG_VIEW.DAT",
+        "SG_DRV.DAT",
+        "SE_06.BIN",
+        "SE_06.SEQ"
+      ],
+      "request_original_bytes_total": 954720,
+      "request_stored_bytes_total": 659036,
+      "completed_requests_summarized": 9,
+      "completed_summaries_are_only_a_subset": true,
+      "initial_team_fields": [
+        0,
+        7
+      ],
+      "final_team_fields": [
+        0,
+        7
+      ],
+      "input_to_ready": {
+        "observed_frames": 635,
+        "derived_seconds": 10.593916666666667,
+        "bracket_frames": [
+          634,
+          635
+        ],
+        "edge_frame": 2208,
+        "ready_frame": 2843,
+        "edge_bracket": [
+          2208,
+          2208
+        ],
+        "ready_bracket": [
+          2842,
+          2843
+        ],
+        "task2": {
+          "status_high16": 128,
+          "entry": "0x60086f4",
+          "stack": "0x60c77bc",
+          "saved_return_pc": "0x6008892"
+        },
+        "cd_counter_deltas": {
+          "commands": 398,
+          "sectors_read": 330,
+          "batches": 17,
+          "fifo_bytes": 675840,
+          "bytes_copied": 659036,
+          "read_calls": 15
+        }
+      },
+      "verified_completed_reads": [
+        {
+          "sequence": 20,
+          "name": "MSG_VS.DAT",
+          "caller": "0x603c784",
+          "destination": "0x2b0000",
+          "logical_bytes": 24576,
+          "lba": 1877,
+          "fnv": "0x90e7968f",
+          "pending_observed": true,
+          "request_frame": 2346,
+          "complete_frame": 2356,
+          "observed_frames": 10,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 7000,
+          "original_asset_sha256": "9bb423ef9dfe093e129bee0685716f4d3ccb68a4e6407b93c0b7a9174d536229",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 8,
+            "sectors_read": 4,
+            "batches": 1,
+            "fifo_bytes": 8192,
+            "bytes_copied": 7000,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 23,
+          "name": "CEL_VS.DAT",
+          "caller": "0x6052922",
+          "destination": "0x28c000",
+          "logical_bytes": 71324,
+          "lba": 836,
+          "fnv": "0x4168cce0",
+          "pending_observed": true,
+          "request_frame": 2375,
+          "complete_frame": 2397,
+          "observed_frames": 22,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 41152,
+          "original_asset_sha256": "1d0e4c364683afe5d8cb757d4eb6c28ed524d196fdf406639f7357225b6a5787",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 25,
+            "sectors_read": 21,
+            "batches": 1,
+            "fifo_bytes": 43008,
+            "bytes_copied": 41152,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 24,
+          "name": "MSG_IN.DAT",
+          "caller": "0x603c784",
+          "destination": "0x2b0000",
+          "logical_bytes": 29312,
+          "lba": 1786,
+          "fnv": "0x5ebae264",
+          "pending_observed": true,
+          "request_frame": 2510,
+          "complete_frame": 2522,
+          "observed_frames": 12,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 10336,
+          "original_asset_sha256": "3c72fc516b23fd00669d85a3c564e7da65edf64a8f05963bb0f9064f071aa768",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 10,
+            "sectors_read": 6,
+            "batches": 1,
+            "fifo_bytes": 12288,
+            "bytes_copied": 10336,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 25,
+          "name": "FIELD6.DAT",
+          "caller": "0x6006f2e",
+          "destination": "0x200000",
+          "logical_bytes": 189892,
+          "lba": 904,
+          "fnv": "0xcc51c9ef",
+          "pending_observed": true,
+          "request_frame": 2522,
+          "complete_frame": 2554,
+          "observed_frames": 32,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 56208,
+          "original_asset_sha256": "e13fc3f70d0b73e4a32753cf965034a035dee5dae3be478431c2953f29395527",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 32,
+            "sectors_read": 28,
+            "batches": 1,
+            "fifo_bytes": 57344,
+            "bytes_copied": 56208,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 28,
+          "name": "TEXSTDM1.DAT",
+          "caller": "0x600725c",
+          "destination": "0x267800",
+          "logical_bytes": 52000,
+          "lba": 5395,
+          "fnv": "0xc50b494f",
+          "pending_observed": true,
+          "request_frame": 2584,
+          "complete_frame": 2602,
+          "observed_frames": 18,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 29404,
+          "original_asset_sha256": "b1281c7e6d3fb17a89b7f8b6205051895a719ca1b49061c6b27d751775bf543c",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 19,
+            "sectors_read": 15,
+            "batches": 1,
+            "fifo_bytes": 30720,
+            "bytes_copied": 29404,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 30,
+          "name": "CEL_VIEW.DAT",
+          "caller": "0x6007908",
+          "destination": "0x28c000",
+          "logical_bytes": 56924,
+          "lba": 822,
+          "fnv": "0xaa4261dc",
+          "pending_observed": true,
+          "request_frame": 2610,
+          "complete_frame": 2629,
+          "observed_frames": 19,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 28392,
+          "original_asset_sha256": "67584a9c5bf769d51760139d9e971e2b6bc5632cd5464ec9f65e0a3c80edbb3e",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 21,
+            "sectors_read": 15,
+            "batches": 2,
+            "fifo_bytes": 30720,
+            "bytes_copied": 28392,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 31,
+          "name": "MSG_VIEW.DAT",
+          "caller": "0x603c784",
+          "destination": "0x2b0000",
+          "logical_bytes": 8576,
+          "lba": 1874,
+          "fnv": "0x7ef689b1",
+          "pending_observed": true,
+          "request_frame": 2629,
+          "complete_frame": 2638,
+          "observed_frames": 9,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 4380,
+          "original_asset_sha256": "190168714688bc2229c5d563698a2d47dccf871e29c639a95950ffafa030fbc9",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 7,
+            "sectors_read": 3,
+            "batches": 1,
+            "fifo_bytes": 6144,
+            "bytes_copied": 4380,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 32,
+          "name": "SG_DRV.DAT",
+          "caller": "0x60098a2",
+          "destination": "0x28c000",
+          "logical_bytes": 23920,
+          "lba": 5013,
+          "fnv": "0x596d57f9",
+          "pending_observed": true,
+          "request_frame": 2639,
+          "complete_frame": 2652,
+          "observed_frames": 13,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 23920,
+          "original_asset_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 16,
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23920,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 34,
+          "name": "SE_06.SEQ",
+          "caller": "0x600870c",
+          "destination": "0x25a7123a",
+          "logical_bytes": 688,
+          "lba": 4791,
+          "fnv": "0x8ba61b5b",
+          "pending_observed": true,
+          "request_frame": 2821,
+          "complete_frame": 2828,
+          "observed_frames": 7,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 688,
+          "original_asset_sha256": "3611c2a0ced3ecec20a81b2c0987c06fb56e876647708345b2f7b8c8844e9efc",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 5,
+            "sectors_read": 1,
+            "batches": 1,
+            "fifo_bytes": 2048,
+            "bytes_copied": 688,
+            "read_calls": 1
+          }
+        }
+      ]
+    },
+    {
+      "run": "k_select",
+      "build": "k",
+      "verified_identity": true,
+      "log_sha256": "8949fd0cef15c7ebbff7e70f81a98913a8496f4ca4aba64bd156677f470f197c",
+      "meta_sha256": "a808f8e27080e21b62fd225dc6f474bd609132e2e9c645b328fbd1bbe7b149ea",
+      "rows": 1209,
+      "max_observed_native_frame_gap": 2,
+      "sequence_range": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "all_request_sequences_observed": true,
+      "request_names": [
+        "MSG_OUT.DAT",
+        "SG_DRV.DAT",
+        "SE_06.BIN",
+        "SE_06.SEQ",
+        "CEL_OUT.DAT",
+        "TEXGM.DAT",
+        "TEXTM0.DAT",
+        "TEXTM7.DAT",
+        "MOTION.DAT",
+        "CUP_CEL.DAT",
+        "POL_CUP.DAT"
+      ],
+      "request_original_bytes_total": 1509120,
+      "request_stored_bytes_total": 1129968,
+      "completed_requests_summarized": 8,
+      "completed_summaries_are_only_a_subset": true,
+      "initial_team_fields": [
+        0,
+        0
+      ],
+      "final_team_fields": [
+        0,
+        7
+      ],
+      "input_to_ready": {
+        "observed_frames": 533,
+        "derived_seconds": 8.892216666666666,
+        "bracket_frames": [
+          532,
+          534
+        ],
+        "edge_frame": 1284,
+        "ready_frame": 1817,
+        "edge_bracket": [
+          1283,
+          1284
+        ],
+        "ready_bracket": [
+          1816,
+          1817
+        ],
+        "task2": {
+          "status_high16": 128,
+          "entry": "0x60085e6",
+          "stack": "0x60c77a8",
+          "saved_return_pc": "0x6051bb8"
+        },
+        "cd_counter_deltas": {
+          "commands": 617,
+          "sectors_read": 557,
+          "batches": 15,
+          "fifo_bytes": 1140736,
+          "bytes_copied": 1129968,
+          "read_calls": 11
+        }
+      },
+      "verified_completed_reads": [
+        {
+          "sequence": 9,
+          "name": "MSG_OUT.DAT",
+          "caller": "0x603c784",
+          "destination": "0x2b0000",
+          "logical_bytes": 12640,
+          "lba": 1851,
+          "fnv": "0x24cb274c",
+          "pending_observed": true,
+          "request_frame": 1300,
+          "complete_frame": 1309,
+          "observed_frames": 9,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 7960,
+          "original_asset_sha256": "9843d1f34fb7ab696dd43d44b8b01fe2065ed97c90fe5e514c230a916400df4c",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 8,
+            "sectors_read": 4,
+            "batches": 1,
+            "fifo_bytes": 8192,
+            "bytes_copied": 7960,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 10,
+          "name": "SG_DRV.DAT",
+          "caller": "0x60098a2",
+          "destination": "0x28c000",
+          "logical_bytes": 23920,
+          "lba": 5013,
+          "fnv": "0x596d57f9",
+          "pending_observed": true,
+          "request_frame": 1311,
+          "complete_frame": 1324,
+          "observed_frames": 13,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 23920,
+          "original_asset_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 16,
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23920,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 13,
+          "name": "CEL_OUT.DAT",
+          "caller": "0x60078ea",
+          "destination": "0x28c000",
+          "logical_bytes": 82140,
+          "lba": 724,
+          "fnv": "0xe7ccafda",
+          "pending_observed": true,
+          "request_frame": 1500,
+          "complete_frame": 1524,
+          "observed_frames": 24,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 41876,
+          "original_asset_sha256": "f49044ebd6a3abf2aaccf3e41b0d389f0c2cb5105026a67a6f524730ec02392d",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 28,
+            "sectors_read": 22,
+            "batches": 2,
+            "fifo_bytes": 45056,
+            "bytes_copied": 41876,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 14,
+          "name": "TEXGM.DAT",
+          "caller": "0x60072c6",
+          "destination": "0x200000",
+          "logical_bytes": 281216,
+          "lba": 5114,
+          "fnv": "0x479236ad",
+          "pending_observed": true,
+          "request_frame": 1527,
+          "complete_frame": 1580,
+          "observed_frames": 53,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 109416,
+          "original_asset_sha256": "bb14ed195067e5196e078c7a8395ddf9bcda0cdd8363e9df5524dcdc13cb5022",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 58,
+            "sectors_read": 54,
+            "batches": 1,
+            "fifo_bytes": 110592,
+            "bytes_copied": 109416,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 15,
+          "name": "TEXTM0.DAT",
+          "caller": "0x60072e4",
+          "destination": "0x28c000",
+          "logical_bytes": 55668,
+          "lba": 5410,
+          "fnv": "0x90532c46",
+          "pending_observed": true,
+          "request_frame": 1583,
+          "complete_frame": 1600,
+          "observed_frames": 17,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 23056,
+          "original_asset_sha256": "ce15cea47917c5574de0260255a07471b0a3b3965e90a959d2b4d6858cd120b4",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 16,
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23056,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 16,
+          "name": "TEXTM7.DAT",
+          "caller": "0x600731e",
+          "destination": "0x29a000",
+          "logical_bytes": 55668,
+          "lba": 5603,
+          "fnv": "0xd6ec5be1",
+          "pending_observed": true,
+          "request_frame": 1601,
+          "complete_frame": 1617,
+          "observed_frames": 16,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 22100,
+          "original_asset_sha256": "66ccf413f9fe3ca98b7ff9c00cf228f5e740656433ff2f2b305c8fe9bdf5c8ac",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 15,
+            "sectors_read": 11,
+            "batches": 1,
+            "fifo_bytes": 22528,
+            "bytes_copied": 22100,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 18,
+          "name": "CUP_CEL.DAT",
+          "caller": "0x600892a",
+          "destination": "0x2a8000",
+          "logical_bytes": 25392,
+          "lba": 861,
+          "fnv": "0x9e6b08b2",
+          "pending_observed": true,
+          "request_frame": 1780,
+          "complete_frame": 1792,
+          "observed_frames": 12,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 13376,
+          "original_asset_sha256": "266b28ccdd83267beaea5e647841b98a36489f56624cc0c45ac25fa766d6c88d",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 11,
+            "sectors_read": 7,
+            "batches": 1,
+            "fifo_bytes": 14336,
+            "bytes_copied": 13376,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 19,
+          "name": "POL_CUP.DAT",
+          "caller": "0x6008940",
+          "destination": "0x2a8000",
+          "logical_bytes": 5912,
+          "lba": 1881,
+          "fnv": "0x590b8928",
+          "pending_observed": true,
+          "request_frame": 1793,
+          "complete_frame": 1801,
+          "observed_frames": 8,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 3588,
+          "original_asset_sha256": "6b3915888efd01e7318a7398db51904954b97972a6c9c01b89715db7453f504b",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 6,
+            "sectors_read": 2,
+            "batches": 1,
+            "fifo_bytes": 4096,
+            "bytes_copied": 3588,
+            "read_calls": 1
+          }
+        }
+      ]
+    },
+    {
+      "run": "k_hover",
+      "build": "k",
+      "verified_identity": true,
+      "log_sha256": "62084ac48a173c6e6990043e8b872e46f268474e108652ed7e506b96a719a89f",
+      "meta_sha256": "b09e7919af3c93fd88c9a5a91e008ec0fcf3333b2281b251a14f0e3492cfdf65",
+      "rows": 656,
+      "max_observed_native_frame_gap": 1,
+      "sequence_range": [
+        19,
+        20,
+        21,
+        22
+      ],
+      "all_request_sequences_observed": true,
+      "request_names": [
+        "TEXHM1.DAT",
+        "TEXTM0.DAT",
+        "TEXHM1.DAT"
+      ],
+      "request_original_bytes_total": 167004,
+      "request_stored_bytes_total": 67464,
+      "completed_requests_summarized": 3,
+      "completed_summaries_are_only_a_subset": false,
+      "initial_team_fields": [
+        0,
+        7
+      ],
+      "final_team_fields": [
+        1,
+        7
+      ],
+      "verified_completed_reads": [
+        {
+          "sequence": 20,
+          "name": "TEXHM1.DAT",
+          "caller": "0x60072e4",
+          "destination": "0x28c000",
+          "logical_bytes": 55668,
+          "lba": 5180,
+          "fnv": "0x2be8387b",
+          "pending_observed": true,
+          "request_frame": 2173,
+          "complete_frame": 2190,
+          "observed_frames": 17,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 22204,
+          "original_asset_sha256": "8556bfb755ec552dcdcb27fc5c673b1e8dc35997769bbaca378a4db2149e6377",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 15,
+            "sectors_read": 11,
+            "batches": 1,
+            "fifo_bytes": 22528,
+            "bytes_copied": 22204,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 21,
+          "name": "TEXTM0.DAT",
+          "caller": "0x60072e4",
+          "destination": "0x28c000",
+          "logical_bytes": 55668,
+          "lba": 5410,
+          "fnv": "0x90532c46",
+          "pending_observed": true,
+          "request_frame": 2293,
+          "complete_frame": 2310,
+          "observed_frames": 17,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 23056,
+          "original_asset_sha256": "ce15cea47917c5574de0260255a07471b0a3b3965e90a959d2b4d6858cd120b4",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 16,
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23056,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 22,
+          "name": "TEXHM1.DAT",
+          "caller": "0x60072e4",
+          "destination": "0x28c000",
+          "logical_bytes": 55668,
+          "lba": 0,
+          "fnv": "0x2be8387b",
+          "pending_observed": true,
+          "request_frame": 2412,
+          "complete_frame": 2414,
+          "observed_frames": 2,
+          "physical_read_calls": 0,
+          "physical_read_bytes": 0,
+          "original_asset_sha256": "8556bfb755ec552dcdcb27fc5c673b1e8dc35997769bbaca378a4db2149e6377",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 0,
+            "sectors_read": 0,
+            "batches": 0,
+            "fifo_bytes": 0,
+            "bytes_copied": 0,
+            "read_calls": 0
+          },
+          "cache_hit_verified": true
+        }
+      ]
+    },
+    {
+      "run": "k_confirm",
+      "build": "k",
+      "verified_identity": true,
+      "log_sha256": "dcf6dbda4f67eec68ccd3bc28ee3794041bf1342be52965e690e9267a7559c17",
+      "meta_sha256": "e35227269de50190cabed96b47d84ff59a1e1c8060a86f2febe909ea7526b8ca",
+      "rows": 1300,
+      "max_observed_native_frame_gap": 2,
+      "sequence_range": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "all_request_sequences_observed": true,
+      "request_names": [
+        "MSG_VS.DAT",
+        "BG_TM00.BIN",
+        "BG_TM07.BIN",
+        "CEL_VS.DAT",
+        "MSG_IN.DAT",
+        "FIELD6.DAT",
+        "SORA0.DAT",
+        "TEXGK1.DAT",
+        "TEXSTDM1.DAT",
+        "STDM1.DAT",
+        "CEL_VIEW.DAT",
+        "MSG_VIEW.DAT",
+        "SG_DRV.DAT",
+        "SE_06.BIN",
+        "SE_06.SEQ"
+      ],
+      "request_original_bytes_total": 954720,
+      "request_stored_bytes_total": 659036,
+      "completed_requests_summarized": 10,
+      "completed_summaries_are_only_a_subset": true,
+      "initial_team_fields": [
+        0,
+        7
+      ],
+      "final_team_fields": [
+        0,
+        7
+      ],
+      "input_to_ready": {
+        "observed_frames": 636,
+        "derived_seconds": 10.6106,
+        "bracket_frames": [
+          635,
+          637
+        ],
+        "edge_frame": 2170,
+        "ready_frame": 2806,
+        "edge_bracket": [
+          2169,
+          2170
+        ],
+        "ready_bracket": [
+          2805,
+          2806
+        ],
+        "task2": {
+          "status_high16": 128,
+          "entry": "0x60086f4",
+          "stack": "0x60c77bc",
+          "saved_return_pc": "0x6008892"
+        },
+        "cd_counter_deltas": {
+          "commands": 398,
+          "sectors_read": 330,
+          "batches": 17,
+          "fifo_bytes": 675840,
+          "bytes_copied": 659036,
+          "read_calls": 15
+        }
+      },
+      "verified_completed_reads": [
+        {
+          "sequence": 20,
+          "name": "MSG_VS.DAT",
+          "caller": "0x603c784",
+          "destination": "0x2b0000",
+          "logical_bytes": 24576,
+          "lba": 1877,
+          "fnv": "0x90e7968f",
+          "pending_observed": true,
+          "request_frame": 2308,
+          "complete_frame": 2318,
+          "observed_frames": 10,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 7000,
+          "original_asset_sha256": "9bb423ef9dfe093e129bee0685716f4d3ccb68a4e6407b93c0b7a9174d536229",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 8,
+            "sectors_read": 4,
+            "batches": 1,
+            "fifo_bytes": 8192,
+            "bytes_copied": 7000,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 22,
+          "name": "BG_TM07.BIN",
+          "caller": "0x6052912",
+          "destination": "0x28c000",
+          "logical_bytes": 9300,
+          "lba": 130,
+          "fnv": "0x2873c823",
+          "pending_observed": true,
+          "request_frame": 2328,
+          "complete_frame": 2336,
+          "observed_frames": 8,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 5648,
+          "original_asset_sha256": "4d7c96bcb72f059cfd26937d1004ff9f2749b0eeb80189aee69ccfc5bd88e094",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 7,
+            "sectors_read": 3,
+            "batches": 1,
+            "fifo_bytes": 6144,
+            "bytes_copied": 5648,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 23,
+          "name": "CEL_VS.DAT",
+          "caller": "0x6052922",
+          "destination": "0x28c000",
+          "logical_bytes": 71324,
+          "lba": 836,
+          "fnv": "0x4168cce0",
+          "pending_observed": true,
+          "request_frame": 2337,
+          "complete_frame": 2359,
+          "observed_frames": 22,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 41152,
+          "original_asset_sha256": "1d0e4c364683afe5d8cb757d4eb6c28ed524d196fdf406639f7357225b6a5787",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 25,
+            "sectors_read": 21,
+            "batches": 1,
+            "fifo_bytes": 43008,
+            "bytes_copied": 41152,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 24,
+          "name": "MSG_IN.DAT",
+          "caller": "0x603c784",
+          "destination": "0x2b0000",
+          "logical_bytes": 29312,
+          "lba": 1786,
+          "fnv": "0x5ebae264",
+          "pending_observed": true,
+          "request_frame": 2472,
+          "complete_frame": 2484,
+          "observed_frames": 12,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 10336,
+          "original_asset_sha256": "3c72fc516b23fd00669d85a3c564e7da65edf64a8f05963bb0f9064f071aa768",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 10,
+            "sectors_read": 6,
+            "batches": 1,
+            "fifo_bytes": 12288,
+            "bytes_copied": 10336,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 25,
+          "name": "FIELD6.DAT",
+          "caller": "0x6006f2e",
+          "destination": "0x200000",
+          "logical_bytes": 189892,
+          "lba": 904,
+          "fnv": "0xcc51c9ef",
+          "pending_observed": true,
+          "request_frame": 2484,
+          "complete_frame": 2516,
+          "observed_frames": 32,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 56208,
+          "original_asset_sha256": "e13fc3f70d0b73e4a32753cf965034a035dee5dae3be478431c2953f29395527",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 32,
+            "sectors_read": 28,
+            "batches": 1,
+            "fifo_bytes": 57344,
+            "bytes_copied": 56208,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 26,
+          "name": "SORA0.DAT",
+          "caller": "0x600712c",
+          "destination": "0x220000",
+          "logical_bytes": 27108,
+          "lba": 5025,
+          "fnv": "0xe8788903",
+          "pending_observed": true,
+          "request_frame": 2521,
+          "complete_frame": 2533,
+          "observed_frames": 12,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 11696,
+          "original_asset_sha256": "8c62dc21b75b8ed2958d50b96576ea1279f717db9fee3a36222d4c678d933c24",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 10,
+            "sectors_read": 6,
+            "batches": 1,
+            "fifo_bytes": 12288,
+            "bytes_copied": 11696,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 28,
+          "name": "TEXSTDM1.DAT",
+          "caller": "0x600725c",
+          "destination": "0x267800",
+          "logical_bytes": 52000,
+          "lba": 5395,
+          "fnv": "0xc50b494f",
+          "pending_observed": true,
+          "request_frame": 2546,
+          "complete_frame": 2564,
+          "observed_frames": 18,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 29404,
+          "original_asset_sha256": "b1281c7e6d3fb17a89b7f8b6205051895a719ca1b49061c6b27d751775bf543c",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 19,
+            "sectors_read": 15,
+            "batches": 1,
+            "fifo_bytes": 30720,
+            "bytes_copied": 29404,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 30,
+          "name": "CEL_VIEW.DAT",
+          "caller": "0x6007908",
+          "destination": "0x28c000",
+          "logical_bytes": 56924,
+          "lba": 822,
+          "fnv": "0xaa4261dc",
+          "pending_observed": true,
+          "request_frame": 2572,
+          "complete_frame": 2590,
+          "observed_frames": 18,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 28392,
+          "original_asset_sha256": "67584a9c5bf769d51760139d9e971e2b6bc5632cd5464ec9f65e0a3c80edbb3e",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 21,
+            "sectors_read": 15,
+            "batches": 2,
+            "fifo_bytes": 30720,
+            "bytes_copied": 28392,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 32,
+          "name": "SG_DRV.DAT",
+          "caller": "0x60098a2",
+          "destination": "0x28c000",
+          "logical_bytes": 23920,
+          "lba": 5013,
+          "fnv": "0x596d57f9",
+          "pending_observed": true,
+          "request_frame": 2600,
+          "complete_frame": 2614,
+          "observed_frames": 14,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 23920,
+          "original_asset_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 16,
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23920,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 34,
+          "name": "SE_06.SEQ",
+          "caller": "0x600870c",
+          "destination": "0x25a7123a",
+          "logical_bytes": 688,
+          "lba": 4791,
+          "fnv": "0x8ba61b5b",
+          "pending_observed": true,
+          "request_frame": 2782,
+          "complete_frame": 2790,
+          "observed_frames": 8,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 688,
+          "original_asset_sha256": "3611c2a0ced3ecec20a81b2c0987c06fb56e876647708345b2f7b8c8844e9efc",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 5,
+            "sectors_read": 1,
+            "batches": 1,
+            "fifo_bytes": 2048,
+            "bytes_copied": 688,
+            "read_calls": 1
+          }
+        }
+      ]
+    },
+    {
+      "run": "m_select",
+      "build": "m",
+      "verified_identity": true,
+      "log_sha256": "cc9c136649d3116a8494390ecbe206d51ccd1a1b635d2172970aafbf597dcbe4",
+      "meta_sha256": "ada44bae9d78be5375d0c1c49f1e97b6cfe0150062a63d3a7febb2831fe3e510",
+      "rows": 1206,
+      "max_observed_native_frame_gap": 2,
+      "sequence_range": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ],
+      "all_request_sequences_observed": true,
+      "request_names": [
+        "MSG_OUT.DAT",
+        "SG_DRV.DAT",
+        "SE_06.BIN",
+        "SE_06.SEQ",
+        "CEL_OUT.DAT",
+        "TEXGM.DAT",
+        "TEXTM0.DAT",
+        "TEXTM7.DAT",
+        "MOTION.DAT",
+        "CUP_CEL.DAT",
+        "POL_CUP.DAT"
+      ],
+      "request_original_bytes_total": 1509120,
+      "request_stored_bytes_total": 1129968,
+      "completed_requests_summarized": 7,
+      "completed_summaries_are_only_a_subset": true,
+      "initial_team_fields": [
+        0,
+        0
+      ],
+      "final_team_fields": [
+        0,
+        7
+      ],
+      "input_to_ready": {
+        "observed_frames": 533,
+        "derived_seconds": 8.892216666666666,
+        "bracket_frames": [
+          532,
+          534
+        ],
+        "edge_frame": 1285,
+        "ready_frame": 1818,
+        "edge_bracket": [
+          1284,
+          1285
+        ],
+        "ready_bracket": [
+          1817,
+          1818
+        ],
+        "task2": {
+          "status_high16": 128,
+          "entry": "0x60085e6",
+          "stack": "0x60c77a8",
+          "saved_return_pc": "0x6051bb8"
+        },
+        "cd_counter_deltas": {
+          "commands": 617,
+          "sectors_read": 557,
+          "batches": 15,
+          "fifo_bytes": 1140736,
+          "bytes_copied": 1129968,
+          "read_calls": 11
+        }
+      },
+      "verified_completed_reads": [
+        {
+          "sequence": 9,
+          "name": "MSG_OUT.DAT",
+          "caller": "0x603c784",
+          "destination": "0x2b0000",
+          "logical_bytes": 12640,
+          "lba": 1851,
+          "fnv": "0x24cb274c",
+          "pending_observed": true,
+          "request_frame": 1301,
+          "complete_frame": 1311,
+          "observed_frames": 10,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 7960,
+          "original_asset_sha256": "9843d1f34fb7ab696dd43d44b8b01fe2065ed97c90fe5e514c230a916400df4c",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 8,
+            "sectors_read": 4,
+            "batches": 1,
+            "fifo_bytes": 8192,
+            "bytes_copied": 7960,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 10,
+          "name": "SG_DRV.DAT",
+          "caller": "0x60098a2",
+          "destination": "0x28c000",
+          "logical_bytes": 23920,
+          "lba": 5013,
+          "fnv": "0x596d57f9",
+          "pending_observed": true,
+          "request_frame": 1312,
+          "complete_frame": 1325,
+          "observed_frames": 13,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 23920,
+          "original_asset_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 16,
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23920,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 13,
+          "name": "CEL_OUT.DAT",
+          "caller": "0x60078ea",
+          "destination": "0x28c000",
+          "logical_bytes": 82140,
+          "lba": 724,
+          "fnv": "0xe7ccafda",
+          "pending_observed": true,
+          "request_frame": 1501,
+          "complete_frame": 1525,
+          "observed_frames": 24,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 41876,
+          "original_asset_sha256": "f49044ebd6a3abf2aaccf3e41b0d389f0c2cb5105026a67a6f524730ec02392d",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 28,
+            "sectors_read": 22,
+            "batches": 2,
+            "fifo_bytes": 45056,
+            "bytes_copied": 41876,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 14,
+          "name": "TEXGM.DAT",
+          "caller": "0x60072c6",
+          "destination": "0x200000",
+          "logical_bytes": 281216,
+          "lba": 5114,
+          "fnv": "0x479236ad",
+          "pending_observed": true,
+          "request_frame": 1528,
+          "complete_frame": 1581,
+          "observed_frames": 53,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 109416,
+          "original_asset_sha256": "bb14ed195067e5196e078c7a8395ddf9bcda0cdd8363e9df5524dcdc13cb5022",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 58,
+            "sectors_read": 54,
+            "batches": 1,
+            "fifo_bytes": 110592,
+            "bytes_copied": 109416,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 15,
+          "name": "TEXTM0.DAT",
+          "caller": "0x60072e4",
+          "destination": "0x28c000",
+          "logical_bytes": 55668,
+          "lba": 5410,
+          "fnv": "0x90532c46",
+          "pending_observed": true,
+          "request_frame": 1584,
+          "complete_frame": 1601,
+          "observed_frames": 17,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 23056,
+          "original_asset_sha256": "ce15cea47917c5574de0260255a07471b0a3b3965e90a959d2b4d6858cd120b4",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 16,
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23056,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 16,
+          "name": "TEXTM7.DAT",
+          "caller": "0x600731e",
+          "destination": "0x29a000",
+          "logical_bytes": 55668,
+          "lba": 5603,
+          "fnv": "0xd6ec5be1",
+          "pending_observed": true,
+          "request_frame": 1602,
+          "complete_frame": 1618,
+          "observed_frames": 16,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 22100,
+          "original_asset_sha256": "66ccf413f9fe3ca98b7ff9c00cf228f5e740656433ff2f2b305c8fe9bdf5c8ac",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 15,
+            "sectors_read": 11,
+            "batches": 1,
+            "fifo_bytes": 22528,
+            "bytes_copied": 22100,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 19,
+          "name": "POL_CUP.DAT",
+          "caller": "0x6008940",
+          "destination": "0x2a8000",
+          "logical_bytes": 5912,
+          "lba": 1881,
+          "fnv": "0x590b8928",
+          "pending_observed": true,
+          "request_frame": 1793,
+          "complete_frame": 1802,
+          "observed_frames": 9,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 3588,
+          "original_asset_sha256": "6b3915888efd01e7318a7398db51904954b97972a6c9c01b89715db7453f504b",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 6,
+            "sectors_read": 2,
+            "batches": 1,
+            "fifo_bytes": 4096,
+            "bytes_copied": 3588,
+            "read_calls": 1
+          }
+        }
+      ]
+    },
+    {
+      "run": "m_hover",
+      "build": "m",
+      "verified_identity": true,
+      "log_sha256": "1fddad1174aa2b7a9331fba90373364c1f11e662536e11671f0d65c5521f6d5d",
+      "meta_sha256": "21a64ae82e8a36986b466f772e7f389d0968881e2d75b6cb499c9cc17b4a4bd3",
+      "rows": 648,
+      "max_observed_native_frame_gap": 2,
+      "sequence_range": [
+        19,
+        20,
+        21,
+        22
+      ],
+      "all_request_sequences_observed": true,
+      "request_names": [
+        "TEXHM1.DAT",
+        "TEXTM0.DAT",
+        "TEXHM1.DAT"
+      ],
+      "request_original_bytes_total": 167004,
+      "request_stored_bytes_total": 67464,
+      "completed_requests_summarized": 3,
+      "completed_summaries_are_only_a_subset": false,
+      "initial_team_fields": [
+        0,
+        7
+      ],
+      "final_team_fields": [
+        1,
+        7
+      ],
+      "verified_completed_reads": [
+        {
+          "sequence": 20,
+          "name": "TEXHM1.DAT",
+          "caller": "0x60072e4",
+          "destination": "0x28c000",
+          "logical_bytes": 55668,
+          "lba": 5180,
+          "fnv": "0x2be8387b",
+          "pending_observed": true,
+          "request_frame": 2183,
+          "complete_frame": 2201,
+          "observed_frames": 18,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 22204,
+          "original_asset_sha256": "8556bfb755ec552dcdcb27fc5c673b1e8dc35997769bbaca378a4db2149e6377",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 15,
+            "sectors_read": 11,
+            "batches": 1,
+            "fifo_bytes": 22528,
+            "bytes_copied": 22204,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 21,
+          "name": "TEXTM0.DAT",
+          "caller": "0x60072e4",
+          "destination": "0x28c000",
+          "logical_bytes": 55668,
+          "lba": 5410,
+          "fnv": "0x90532c46",
+          "pending_observed": true,
+          "request_frame": 2303,
+          "complete_frame": 2320,
+          "observed_frames": 17,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 23056,
+          "original_asset_sha256": "ce15cea47917c5574de0260255a07471b0a3b3965e90a959d2b4d6858cd120b4",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 16,
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23056,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 22,
+          "name": "TEXHM1.DAT",
+          "caller": "0x60072e4",
+          "destination": "0x28c000",
+          "logical_bytes": 55668,
+          "lba": 0,
+          "fnv": "0x2be8387b",
+          "pending_observed": true,
+          "request_frame": 2422,
+          "complete_frame": 2424,
+          "observed_frames": 2,
+          "physical_read_calls": 0,
+          "physical_read_bytes": 0,
+          "original_asset_sha256": "8556bfb755ec552dcdcb27fc5c673b1e8dc35997769bbaca378a4db2149e6377",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 0,
+            "sectors_read": 0,
+            "batches": 0,
+            "fifo_bytes": 0,
+            "bytes_copied": 0,
+            "read_calls": 0
+          },
+          "cache_hit_verified": true
+        }
+      ]
+    },
+    {
+      "run": "m_confirm",
+      "build": "m",
+      "verified_identity": true,
+      "log_sha256": "02bf5de372e30ab5cb0b9acaca6fcf00c7a235e7362c8388ccf51fe24e875ca5",
+      "meta_sha256": "c623c36fd601954f68efa18272bcc06e74310c6526af52a08f52402c3055b3ca",
+      "rows": 1290,
+      "max_observed_native_frame_gap": 2,
+      "sequence_range": [
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34
+      ],
+      "all_request_sequences_observed": true,
+      "request_names": [
+        "MSG_VS.DAT",
+        "BG_TM00.BIN",
+        "BG_TM07.BIN",
+        "CEL_VS.DAT",
+        "MSG_IN.DAT",
+        "FIELD6.DAT",
+        "SORA0.DAT",
+        "TEXGK1.DAT",
+        "TEXSTDM1.DAT",
+        "STDM1.DAT",
+        "CEL_VIEW.DAT",
+        "MSG_VIEW.DAT",
+        "SG_DRV.DAT",
+        "SE_06.BIN",
+        "SE_06.SEQ"
+      ],
+      "request_original_bytes_total": 954720,
+      "request_stored_bytes_total": 659036,
+      "completed_requests_summarized": 9,
+      "completed_summaries_are_only_a_subset": true,
+      "initial_team_fields": [
+        0,
+        7
+      ],
+      "final_team_fields": [
+        0,
+        7
+      ],
+      "input_to_ready": {
+        "observed_frames": 635,
+        "derived_seconds": 10.593916666666667,
+        "bracket_frames": [
+          635,
+          636
+        ],
+        "edge_frame": 2180,
+        "ready_frame": 2815,
+        "edge_bracket": [
+          2179,
+          2180
+        ],
+        "ready_bracket": [
+          2815,
+          2815
+        ],
+        "task2": {
+          "status_high16": 128,
+          "entry": "0x60086f4",
+          "stack": "0x60c77bc",
+          "saved_return_pc": "0x6008892"
+        },
+        "cd_counter_deltas": {
+          "commands": 398,
+          "sectors_read": 330,
+          "batches": 17,
+          "fifo_bytes": 675840,
+          "bytes_copied": 659036,
+          "read_calls": 15
+        }
+      },
+      "verified_completed_reads": [
+        {
+          "sequence": 20,
+          "name": "MSG_VS.DAT",
+          "caller": "0x603c784",
+          "destination": "0x2b0000",
+          "logical_bytes": 24576,
+          "lba": 1877,
+          "fnv": "0x90e7968f",
+          "pending_observed": true,
+          "request_frame": 2318,
+          "complete_frame": 2328,
+          "observed_frames": 10,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 7000,
+          "original_asset_sha256": "9bb423ef9dfe093e129bee0685716f4d3ccb68a4e6407b93c0b7a9174d536229",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 8,
+            "sectors_read": 4,
+            "batches": 1,
+            "fifo_bytes": 8192,
+            "bytes_copied": 7000,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 22,
+          "name": "BG_TM07.BIN",
+          "caller": "0x6052912",
+          "destination": "0x28c000",
+          "logical_bytes": 9300,
+          "lba": 130,
+          "fnv": "0x2873c823",
+          "pending_observed": true,
+          "request_frame": 2338,
+          "complete_frame": 2346,
+          "observed_frames": 8,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 5648,
+          "original_asset_sha256": "4d7c96bcb72f059cfd26937d1004ff9f2749b0eeb80189aee69ccfc5bd88e094",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 7,
+            "sectors_read": 3,
+            "batches": 1,
+            "fifo_bytes": 6144,
+            "bytes_copied": 5648,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 23,
+          "name": "CEL_VS.DAT",
+          "caller": "0x6052922",
+          "destination": "0x28c000",
+          "logical_bytes": 71324,
+          "lba": 836,
+          "fnv": "0x4168cce0",
+          "pending_observed": true,
+          "request_frame": 2347,
+          "complete_frame": 2370,
+          "observed_frames": 23,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 41152,
+          "original_asset_sha256": "1d0e4c364683afe5d8cb757d4eb6c28ed524d196fdf406639f7357225b6a5787",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 25,
+            "sectors_read": 21,
+            "batches": 1,
+            "fifo_bytes": 43008,
+            "bytes_copied": 41152,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 24,
+          "name": "MSG_IN.DAT",
+          "caller": "0x603c784",
+          "destination": "0x2b0000",
+          "logical_bytes": 29312,
+          "lba": 1786,
+          "fnv": "0x5ebae264",
+          "pending_observed": true,
+          "request_frame": 2482,
+          "complete_frame": 2493,
+          "observed_frames": 11,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 10336,
+          "original_asset_sha256": "3c72fc516b23fd00669d85a3c564e7da65edf64a8f05963bb0f9064f071aa768",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 10,
+            "sectors_read": 6,
+            "batches": 1,
+            "fifo_bytes": 12288,
+            "bytes_copied": 10336,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 25,
+          "name": "FIELD6.DAT",
+          "caller": "0x6006f2e",
+          "destination": "0x200000",
+          "logical_bytes": 189892,
+          "lba": 904,
+          "fnv": "0xcc51c9ef",
+          "pending_observed": true,
+          "request_frame": 2494,
+          "complete_frame": 2526,
+          "observed_frames": 32,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 56208,
+          "original_asset_sha256": "e13fc3f70d0b73e4a32753cf965034a035dee5dae3be478431c2953f29395527",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 32,
+            "sectors_read": 28,
+            "batches": 1,
+            "fifo_bytes": 57344,
+            "bytes_copied": 56208,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 30,
+          "name": "CEL_VIEW.DAT",
+          "caller": "0x6007908",
+          "destination": "0x28c000",
+          "logical_bytes": 56924,
+          "lba": 822,
+          "fnv": "0xaa4261dc",
+          "pending_observed": true,
+          "request_frame": 2582,
+          "complete_frame": 2600,
+          "observed_frames": 18,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 28392,
+          "original_asset_sha256": "67584a9c5bf769d51760139d9e971e2b6bc5632cd5464ec9f65e0a3c80edbb3e",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 21,
+            "sectors_read": 15,
+            "batches": 2,
+            "fifo_bytes": 30720,
+            "bytes_copied": 28392,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 31,
+          "name": "MSG_VIEW.DAT",
+          "caller": "0x603c784",
+          "destination": "0x2b0000",
+          "logical_bytes": 8576,
+          "lba": 1874,
+          "fnv": "0x7ef689b1",
+          "pending_observed": true,
+          "request_frame": 2601,
+          "complete_frame": 2610,
+          "observed_frames": 9,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 4380,
+          "original_asset_sha256": "190168714688bc2229c5d563698a2d47dccf871e29c639a95950ffafa030fbc9",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 7,
+            "sectors_read": 3,
+            "batches": 1,
+            "fifo_bytes": 6144,
+            "bytes_copied": 4380,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 32,
+          "name": "SG_DRV.DAT",
+          "caller": "0x60098a2",
+          "destination": "0x28c000",
+          "logical_bytes": 23920,
+          "lba": 5013,
+          "fnv": "0x596d57f9",
+          "pending_observed": true,
+          "request_frame": 2610,
+          "complete_frame": 2625,
+          "observed_frames": 15,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 23920,
+          "original_asset_sha256": "5e7f7b6b2275afaffe351267fbd382a949b12250a6feabfb36f53b030b2d3000",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 16,
+            "sectors_read": 12,
+            "batches": 1,
+            "fifo_bytes": 24576,
+            "bytes_copied": 23920,
+            "read_calls": 1
+          }
+        },
+        {
+          "sequence": 34,
+          "name": "SE_06.SEQ",
+          "caller": "0x600870c",
+          "destination": "0x25a7123a",
+          "logical_bytes": 688,
+          "lba": 4791,
+          "fnv": "0x8ba61b5b",
+          "pending_observed": true,
+          "request_frame": 2792,
+          "complete_frame": 2799,
+          "observed_frames": 7,
+          "physical_read_calls": 1,
+          "physical_read_bytes": 688,
+          "original_asset_sha256": "3611c2a0ced3ecec20a81b2c0987c06fb56e876647708345b2f7b8c8844e9efc",
+          "original_fnv_matches": true,
+          "all_cd_counter_deltas": {
+            "commands": 5,
+            "sectors_read": 1,
+            "batches": 1,
+            "fifo_bytes": 2048,
+            "bytes_copied": 688,
+            "read_calls": 1
+          }
+        }
+      ]
+    }
+  ],
+  "comparisons": {
+    "select": {
+      "j_raw_frames": 577,
+      "k_frames": 533,
+      "m_frames": 533,
+      "m_minus_k_frames": 0,
+      "raw_minus_m_frames": 44,
+      "request_original_byte_totals": [
+        1509120,
+        1509120,
+        1509120
+      ],
+      "request_count": [
+        11,
+        11,
+        11
+      ],
+      "raw_vs_m_different_names": [
+        {
+          "ordinal": 8,
+          "raw": "TEXTM1.DAT",
+          "m": "TEXTM7.DAT"
+        }
+      ],
+      "k_m_request_names_equal": true,
+      "controlled_identical_opponent_benchmark": false,
+      "qualification": "Comparable live workflows, not controlled identical-rival trials. Resource names are the exact observation; no country labels inferred from indexes."
+    },
+    "confirm": {
+      "j_raw_frames": 677,
+      "k_frames": 636,
+      "m_frames": 635,
+      "m_minus_k_frames": -1,
+      "raw_minus_m_frames": 42,
+      "request_original_byte_totals": [
+        952736,
+        954720,
+        954720
+      ],
+      "request_count": [
+        15,
+        15,
+        15
+      ],
+      "raw_vs_m_different_names": [
+        {
+          "ordinal": 3,
+          "raw": "BG_TM01.BIN",
+          "m": "BG_TM07.BIN"
+        }
+      ],
+      "k_m_request_names_equal": true,
+      "controlled_identical_opponent_benchmark": false,
+      "qualification": "Comparable live workflows, not controlled identical-rival trials. Resource names are the exact observation; no country labels inferred from indexes."
+    }
+  },
+  "verified_cache_hits": [
+    {
+      "run": "k_hover",
+      "sequence": 22,
+      "name": "TEXHM1.DAT",
+      "caller": "0x60072e4",
+      "destination": "0x28c000",
+      "logical_bytes": 55668,
+      "lba": 0,
+      "fnv": "0x2be8387b",
+      "pending_observed": true,
+      "request_frame": 2412,
+      "complete_frame": 2414,
+      "observed_frames": 2,
+      "physical_read_calls": 0,
+      "physical_read_bytes": 0,
+      "original_asset_sha256": "8556bfb755ec552dcdcb27fc5c673b1e8dc35997769bbaca378a4db2149e6377",
+      "original_fnv_matches": true,
+      "all_cd_counter_deltas": {
+        "commands": 0,
+        "sectors_read": 0,
+        "batches": 0,
+        "fifo_bytes": 0,
+        "bytes_copied": 0,
+        "read_calls": 0
+      },
+      "cache_hit_verified": true
+    },
+    {
+      "run": "m_hover",
+      "sequence": 22,
+      "name": "TEXHM1.DAT",
+      "caller": "0x60072e4",
+      "destination": "0x28c000",
+      "logical_bytes": 55668,
+      "lba": 0,
+      "fnv": "0x2be8387b",
+      "pending_observed": true,
+      "request_frame": 2422,
+      "complete_frame": 2424,
+      "observed_frames": 2,
+      "physical_read_calls": 0,
+      "physical_read_bytes": 0,
+      "original_asset_sha256": "8556bfb755ec552dcdcb27fc5c673b1e8dc35997769bbaca378a4db2149e6377",
+      "original_fnv_matches": true,
+      "all_cd_counter_deltas": {
+        "commands": 0,
+        "sectors_read": 0,
+        "batches": 0,
+        "fifo_bytes": 0,
+        "bytes_copied": 0,
+        "read_calls": 0
+      },
+      "cache_hit_verified": true
+    }
+  ],
+  "script_review": {
+    "native_counter_used_for_time": true,
+    "meta_and_log_hashes_checked": true,
+    "exact_original_task_waits_used": true,
+    "observed_done_phases_do_not_cover_every_request": true,
+    "read_list_sums_must_not_be_used_as_total_request_bytes": true,
+    "physical_read_bytes_field_is_payload_bytes_copied_not_fifo_or_sector_bytes": true,
+    "all_cache_counter_deltas_independently_checked": true,
+    "observations_can_have_two_frame_gaps": true,
+    "local_boundary_brackets_retained": true,
+    "source_change_needed_for_reported_measurements": false
+  },
+  "limitations": [
+    "Seconds are derived at the report rate60000/1001; primary results are native frame counts, not physical Saturn timings.",
+    "The raw resource selection uses TEXTM1.DAT/BG_TM01.BIN, while K and M observations use TEXTM7.DAT/BG_TM07.BIN. No identical-rival percentage is claimed.",
+    "The raw hover also loads TEXTM7.DAT after changing the player selection; K and M do not need that extra CPU kit request in this trace.",
+    "Resource-name agreement between K and M does not establish identical visible opponent or all game state; country labels are not inferred.",
+    "Some short phase5 completions are not sampled. All request sequence transitions were seen and original/stored totals were independently reconstructed from exact request names and frozen manifests.",
+    "Snapshot gaps reach two native frames. Each transition retains its own edge/ready bracket; a one-frame difference between K and M is not presented as a speed change.",
+    "This raw comparison already has the60-frame VS wait and native-clock bootstrap; it does not isolate those changes from v8.",
+    "Immutable savestate/input-chain acceptance is reviewed separately; this report verifies observation identities against frozen build files.",
+    "The logical request total for team-to-view is952736 bytes in raw and954720 in K/M; the1984-byte difference belongs to BG_TM01 versus BG_TM07. These are not byte-identical full workloads."
+  ]
+}

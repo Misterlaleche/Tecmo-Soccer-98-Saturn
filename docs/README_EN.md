@@ -1,5 +1,12 @@
 # Tecmo World Cup '98: ST-V to Sega Saturn
 
+> Current release: **v9, build M**. Loading screens, lossless compression,
+> a temporary kit cache, pause/resume, return to title and BIOS reset are
+> verified in Mednafen. See [the v9 guide](CONSOLE_V9.md) and
+> [the final evidence](evidence/console_v9_20261130/README.md).
+> The v8 results below retain their historical scope.
+
+
 This is an in-progress port of **Tecmo World Cup '98 from Sega ST-V to Sega
 Saturn**, targeting CD loading and CD drive replacements such as MODE. It runs
 the original SH-2 game program with verified adaptations for Saturn hardware.

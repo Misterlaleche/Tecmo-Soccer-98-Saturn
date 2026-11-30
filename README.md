@@ -2,7 +2,37 @@
 
 Port en desarrollo de **Tecmo World Cup '98 de Sega ST-V a Sega Saturn**, con carga desde CD y dispositivos que presentan una unidad de CD, como MODE. El trabajo ejecuta el programa SH-2 original y adapta sus dependencias del cartucho y del hardware arcade.
 
-## Estado actual — v8, menú de consola sin monedas
+## Estado actual — v9, carga y controles de consola
+
+V9 incorpora pantallas arcade de carga con progreso, compresión sin pérdida,
+caché de tres equipaciones recientes, espera VS reducida y el aviso dorado
+**P2 Press Start**. Start pausa el partido; RESUME continúa y RETURN TO TITLE
+regresa al título. A+B+C+Start vuelve al título y una segunda pulsación, tras
+soltar, abre la BIOS Saturn.
+
+La imagen final **M** está comprobada mediante **20 capturas/estados de
+Mednafen**, con controles de uno y dos jugadores y código exacto en memoria.
+No necesita expansión de RAM. La prueba física de este BIN exacto sigue
+pendiente; las confirmaciones de imágenes anteriores no se trasladan a M.
+
+| Identidad v9 | Valor |
+| --- | --- |
+| BIN | 16.595.712 bytes |
+| SHA-256 | `1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8` |
+| New Game → selector listo | 533 frames, aproximadamente 8,89 s en esta prueba |
+| Confirmar equipo → vista lista | 635 frames, aproximadamente 10,59 s |
+| Repetir equipación en caché | 2 frames, aproximadamente 0,03 s, sin lectura de CD |
+| Negro residual de inicialización | 7 frames, aproximadamente 0,12 s |
+
+La primera visita a una equipación todavía puede requerir CD. La caché se
+usa en selección individual; la simultánea conserva el lector normal.
+La reutilización experimental del banco de sonido queda fuera de la imagen.
+
+[Guía de v9](docs/CONSOLE_V9.md) ·
+[Aceptación y evidencia](docs/evidence/console_v9_20261130/README.md) ·
+[Estado y límites](docs/ESTADO.md)
+
+## Historial v8 — menú de consola sin monedas
 
 V8 adapta el arranque y las opciones al uso de una consola: **Start abre
 New Game / Options**, las partidas comienzan sin monedas y el botón L deja de
@@ -93,7 +123,7 @@ mantienen su identidad propia.
 
 El registro siguiente corresponde al diagnóstico anterior a la confirmación
 del usuario de que su Saturn ya arrancaba. Sus limitaciones y cifras describen
-ese checkpoint, no el estado actual v8.
+ese checkpoint, no el estado actual v9.
 
 **En ese momento el arranque físico y la usabilidad seguían sin validar.** El usuario
 había comunicado que Saturn permanecía en la pantalla de Jo Engine y que v5 tardaba
@@ -228,7 +258,7 @@ Para reconstruir los discos, sigue [RECUPERAR.md](docs/RECUPERAR.md). El reposit
 | Directorio | Contenido |
 |---|---|
 | `native_cd_r03/original_boot/` | Lanzador del programa original, kernel residente, parches comprobados y servicios nativos |
-| `native_cd_r03/original_boot/console/` | Menú v8, opciones, BIOS de respaldo, centrado CRT y contratos de parches |
+| `native_cd_r03/original_boot/console/` | Menú, opciones, carga v9, pausa, centrado CRT y contratos de parches |
 | `native_cd_r03/runtime/` | Prueba gráfica con los importadores SH-2 originales |
 | `native_cd_r03/asset_tools/` | Extracción, descifrado, lector de CD y contratos de servicios |
 | `native_cd_r03/boot_analysis/` | Ingeniería inversa, reset, entrada, tablas, sonido y respaldo |

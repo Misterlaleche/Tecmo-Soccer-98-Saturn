@@ -1,0 +1,26 @@
+{
+  "m_bios": {
+    "reviewed": true,
+    "reviewer": "Independent /root/boot_loading review of actual captured video",
+    "video_sha256": "116ca8e5810d856402df2a1e861007624b5f142dd5e108d1cf06acd70cda9cfa",
+    "visual_endpoint": "Saturn CD player",
+    "game_title_visible_at_start": true,
+    "bios_cdplayer_visible_at_end": true,
+    "frames": {
+      "initial_title": {
+        "path": "review/frame_00000.png",
+        "sha256": "5a321381a61ee815d46d01103a84e234c80d90568cf865969d94f6e2fcb67db8",
+        "frame_index": 0
+      },
+      "final_bios": {
+        "path": "frame.png",
+        "sha256": "f6d40e69b1d0ffcd126c9114597227decc0ae2bfc0b5e5d46f17a28a20c7094e",
+        "role": "Final frame published in the run receipt"
+      }
+    },
+    "source_run": "m_chord_title",
+    "source_autosave_sha256": "c0599d09694970b8a56bd29d1f8d3915684ce41e55376f23a263cb9ec77936a2",
+    "bin_sha256": "1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8",
+    "notes": "The actual movie starts at Tecmo World Cup 98 title, blanks during reset, then shows the Saturn CD player through the end. Native game memory/counter continuity ends at BIOS reset. resume_verified=false is retained; no claim is based on the final master PC address."
+  }
+}

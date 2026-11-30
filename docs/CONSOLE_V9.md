@@ -10,6 +10,30 @@ La identidad exacta del disco y la aceptación final se registran en
 BIOS aportada y cartucho RAM desactivado. La confirmación del usuario sobre
 una entrega anterior en Saturn no se atribuye a esta imagen nueva.
 
+## Identidad y aceptación final
+
+BIN M: **16.595.712 bytes**, SHA-256
+`1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8`.
+La [revisión independiente](evidence/console_v9_20261130/README.md) pasa
+20 ejecuciones, 12 casos de controles y la comparación de las 98 fuentes
+consumidas. Kernel y runtime quedan dentro de sus reservas, con 12 y
+20 bytes libres respectivamente.
+
+| Medida observada en Mednafen | Base raw | V9 M |
+| --- | ---: | ---: |
+| Confirmar New Game → selector listo | 577 frames / 9,63 s | 533 frames / 8,89 s |
+| Confirmar equipo → vista lista | 677 frames / 11,29 s | 635 frames / 10,59 s |
+| Primera lectura de la equipación medida | 21 frames / 0,35 s | 18 frames / 0,30 s |
+| Repetir esa equipación reciente | 21 frames / 0,35 s | 2 frames / 0,03 s |
+
+El [informe de rendimiento](evidence/console_v9_20261130/performance_review.json)
+conserva las secuencias y el límite de comparación: raw usa los recursos de
+rival 1 y M los de rival 7. En la transición a vista hay 1.984 bytes originales
+de diferencia. Los tiempos globales son observaciones comparables, no un
+porcentaje causal con todos los equipos idénticos. La prueba del acierto de
+caché sí compara el mismo recurso, 55.668 bytes y el mismo FNV, sin incremento
+de ninguna de las métricas de CD comprobadas.
+
 ## Qué cambia
 
 ### Lectura de recursos y selección

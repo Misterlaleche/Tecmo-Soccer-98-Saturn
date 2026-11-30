@@ -1,6 +1,29 @@
-# Estado de continuidad — 29 de noviembre de 2026
+# Estado de continuidad — 30 de noviembre de 2026
 
-## Punto actual — v8, menú de consola y opciones persistentes
+## Punto actual — v9, build M verificado
+
+La entrega actual es M, con BIN SHA-256
+`1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8`.
+La [guía v9](CONSOLE_V9.md) describe compresión, caché, carga, pausa y controles;
+la [revisión independiente](evidence/console_v9_20261130/README.md) enlaza
+20 capturas/estados del mismo disco, incluidas BIOS terminal y audio posterior
+a Resume. Pasan los 12 casos de aceptación de controles y 40 grupos de host.
+Las 98 fuentes consumidas coinciden con el commit de código publicado.
+
+El kernel termina en `06003cf4` (12 bytes libres) y el runtime en `002f6fec`
+(20 bytes libres). M incorpora la guarda de tarea activa para evitar pausar
+el selector al incorporar P2, métricas de texto equivalentes y reubicación
+de un helper de 28 bytes dentro del runtime ya reservado. No incluye la
+reutilización experimental de audio ni necesita expansión de RAM.
+
+Pendiente: prueba de esta imagen exacta en Saturn/MODE, tiempos de carga
+físicos y una partida simultánea completa de dos jugadores. Las visitas
+nuevas al selector aún leen CD; la selección simultánea no usa la caché
+individual. Se documentan 7 frames negros de inicialización y breves
+fundidos de escena. La comparación de tiempos con raw usa un recurso de
+rival distinto y no se presenta como ensayo con rival idéntico.
+
+## Historial v8 — menú de consola y opciones persistentes
 
 El build C de v8 incorpora **New Game / Options**, inicio sin monedas, ajustes
 del juego y centrado CRT guardados en la memoria interna de Saturn. Conserva

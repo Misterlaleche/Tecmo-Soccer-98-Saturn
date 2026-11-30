@@ -8,7 +8,13 @@ Los binarios que contienen ROM, BIOS o recursos del juego se reconstruyen con lo
 
 ### Elegir la identidad antes de reconstruir
 
-El candidato actual es el **build C v8**, con menú de consola sin monedas,
+El candidato actual es **v9, build M**, con carga arcade, compresión, caché
+de equipaciones y controles de pausa/retorno. Su paquete incluye BIN/CUE,
+fuentes y 20 capturas/estados de aceptación. La identidad exacta está en
+[CONSOLE_V9.md](CONSOLE_V9.md) y en
+[evidence/console_v9_20261130](evidence/console_v9_20261130/README.md).
+
+El **build C v8** es el checkpoint anterior del menú de consola sin monedas,
 opciones y centrado CRT persistentes. Su identidad y resultados están en
 [ESTADO.md](ESTADO.md) y en el
 [índice de ejecución v8](evidence/console_v8_20261129/runtime/README.md).
@@ -21,6 +27,7 @@ No sustituye retrospectivamente las imágenes de los estados históricos.
 
 | Imagen | SHA-256 de `game.bin` | Uso |
 | --- | --- | --- |
+| v9 consola, build M congelado | `1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8` | Carga, caché, compresión, pausa, P2 y BIOS verificados en Mednafen |
 | v8 consola, build C congelado | `b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15` | Menú, opciones, guardado/carga fría, CRT y entrada al campo sin monedas |
 | v5 histórico | `c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f` | Sesiones/P2 y estados anteriores a los cambios de CD |
 | v7 de carga de selección | `66d46cf3baf13e7c1397d2a7976631232a3c0b34f6f32b1a412cb2300e98fba6` | Nueva transición título → selector, controles y continuación propia |

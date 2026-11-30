@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "release": "Tecmo World Cup 98 Saturn v9",
+  "candidate": "M",
+  "passed": true,
+  "physical_saturn_tested": false,
+  "bin_sha256": "1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8",
+  "identity_audit": {
+    "path": "final_review/identity_m_final_independent20.json",
+    "sha256": "2af0f094a6d3d30db10ca4c6e3d2e38f4a6bd129b9aa4f59979cb577cd912560"
+  },
+  "required_runs": [
+    "m_cold35",
+    "m_menu",
+    "m_select",
+    "m_confirm",
+    "m_match",
+    "m_pause",
+    "m_pause_hold",
+    "m_resume",
+    "m_audio_resume",
+    "m_chord_title",
+    "m_bios",
+    "m_chord_trace",
+    "m_p2_join",
+    "m_p2_confirm",
+    "m_dual_pause",
+    "m_dual_resume",
+    "m_dual_cycle",
+    "m_hover",
+    "m_p2_selector_start",
+    "m_return"
+  ],
+  "checks": {
+    "frozen_code_and_disc_identity": true,
+    "source_host_contract_groups_40": true,
+    "lossless_resources_verified": true,
+    "cold_arcade_loading_visible": true,
+    "native_loading_and_progress_visible": true,
+    "view_preparation_black_gap_covered": true,
+    "kit_cache_hit_without_cd_read": true,
+    "p2_prompt_yellow_orange": true,
+    "pause_holds_clock_simulation_and_timer": true,
+    "resume_and_return_menu": true,
+    "held_chord_stops_at_title": true,
+    "second_chord_reaches_saturn_bios": true,
+    "p2_join_and_dual_pause_resume": true,
+    "start_in_p2_join_selector_does_not_pause": true,
+    "post_resume_pcm_activity": true
+  },
+  "controls_audits": [
+    {
+      "path": "control_acceptance/m_pause_enter.json",
+      "sha256": "e35d7a2fdcce083af4b2ac533d3aec2708fce75f689aeb8578a5b767151d8405",
+      "status": "pass"
+    },
+    {
+      "path": "control_acceptance/m_pause_hold.json",
+      "sha256": "1cd754e7551f4ff4c3ea3214c1d58cff290e9500d430592d9bc009e8da1fa46f",
+      "status": "pass"
+    },
+    {
+      "path": "control_acceptance/m_resume.json",
+      "sha256": "5b30f149b89bce7caad0b43e3710be5d9843b40bd40ba38a80c58a67c4e594c4",
+      "status": "pass"
+    },
+    {
+      "path": "control_acceptance/m_return.json",
+      "sha256": "e185071081fbcb7a213897dd699e0b17667170e13e0a5fd85aa8f27db69e85fb",
+      "status": "pass"
+    },
+    {
+      "path": "control_acceptance/m_chord_title.json",
+      "sha256": "3042514558a81a481554cceac36bd4034879ac1a95db24c8716839f1930a7217",
+      "status": "pass"
+    },
+    {
+      "path": "control_acceptance/m_chord_trace.json",
+      "sha256": "dd0222301ed7eaf7e7de817003164f32991899d93f07c58ce2b6f6f1238945dc",
+      "status": "pass"
+    },
+    {
+      "path": "control_acceptance/m_p2_join.json",
+      "sha256": "6cbd0350ab62a40881d82d811e314ca85c3bd51736da7d4210cc6e6aa5ee9087",
+      "status": "pass"
+    },
+    {
+      "path": "control_acceptance/m_dual_ready.json",
+      "sha256": "01f5e3fd9791190dba6b3ee9271aeedda59b5a2b1c0a957c8b97a52f00cd8536",
+      "status": "pass"
+    },
+    {
+      "path": "control_acceptance/m_dual_pause.json",
+      "sha256": "a2c47a3db3dd38a0f9720b3adced01f53a2bc06cb13491284cfc2f4c74ed7ba8",
+      "status": "pass"
+    },
+    {
+      "path": "control_acceptance/m_dual_resume.json",
+      "sha256": "8bd4d26b3008e708342a060dc30664fc067724e6abba42f6ab141204d9489baa",
+      "status": "pass"
+    },
+    {
+      "path": "control_acceptance/m_dual_cycle.json",
+      "sha256": "338bf2592f19380f4a31e5cd2d0861084921c2909de1a300763ad9d0fbbf2619",
+      "status": "pass"
+    },
+    {
+      "path": "control_acceptance/m_selector_start_guard.json",
+      "sha256": "9e88b1d0e79fc25b4d4b74d13c6c6f33ab1493bb860926a945bef780b1e6b131",
+      "status": "pass"
+    }
+  ],
+  "visual_audits": [
+    {
+      "path": "m_cold35/review/cold_loading_review.json",
+      "sha256": "d71dc3da001a1419a0296f423f10950254dfbad3f6f7f83a3132da5812953be5"
+    },
+    {
+      "path": "m_match/review/match_loading_P2_review.json",
+      "sha256": "55adeded688c2717b4fab52abe506ecedfd77ade19530cd12fd9653b756f333e"
+    },
+    {
+      "path": "m_bios/visual_review.json",
+      "sha256": "bc0a42f33c51ea85e4a1c72812fb50f61f07535a36d4c58e727279c257c256b7"
+    },
+    {
+      "path": "control_acceptance/m_controls_visual_review.json",
+      "sha256": "a6ef5f16fbfda78e1d7ca0a3c8e84759b751bb33579d7804f490be84b320b8c2"
+    },
+    {
+      "path": "control_acceptance/m_p2_controls_visual_review.json",
+      "sha256": "4904bba8b702e4a1527ebd9aaac16b9918f3be20d5cfabcbb938fd4176369c48"
+    }
+  ],
+  "performance_review": {
+    "path": "final_review/performance_m_review.json",
+    "sha256": "1dbe6ac3908ecdaf1394f89fd6ae656d0dd001110359e6c2748f2b97534b29f7"
+  },
+  "limits": [
+    "All runtime acceptance is Mednafen, with standard Saturn RAM and no expansion cartridge.",
+    "Whole-transition raw/M comparisons use different opponent resources; no causal identical-opponent percentage is claimed.",
+    "The first visit to a kit still needs CD; the three-entry cache covers audited individual-selector loops, not simultaneous two-player selection.",
+    "Seven frames remain during native video initialization; short scene fades remain.",
+    "The experimental sound-bank reuse is excluded from the release.",
+    "PCM activity does not certify musical, voice, effects or audiovisual correctness.",
+    "A complete simultaneous two-player match and physical Saturn/MODE acceptance are not claimed."
+  ]
+}
