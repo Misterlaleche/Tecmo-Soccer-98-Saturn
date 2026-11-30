@@ -60,13 +60,69 @@
     "slot8_is_live": {"address": "0x060505c2", "bytes": 2, "expected_hex": "e408"},
     "ownership": "All37 original task slots can be allocated. No task stack is reused for resident code. Abort retires all tasks except audio12 and RTC13, creates task1, and enters cleanup on its fresh stack."
   },
+  "match_controller_gate": {
+    "tcb_status_address": "0x06078058",
+    "tcb_entry_address": "0x06078060",
+    "required_entry": "0x0600d114",
+    "status_policy": "Status16 must be nonzero: retired0 is rejected even with stale entry/countdown; suspended40, yielded80 and newa0 remain eligible. No savedSP, PR or countdown is pinned.",
+    "normal_allocation": {
+      "address": "0x06006810",
+      "bytes": 28,
+      "expected_hex": "2fe6e301d5252fd62fc62fb62fa62f964f22dc21d2222c30420be402"
+    },
+    "normal_allocation_literals": {
+      "address": "0x060068a8",
+      "bytes": 12,
+      "expected_hex": "060792af0600d114060054f0"
+    },
+    "join_retirement": {
+      "address": "0x06006846",
+      "bytes": 10,
+      "expected_hex": "4d0be4024d0be4034b0b"
+    },
+    "controller_exit": {
+      "address": "0x0600d4fc",
+      "bytes": 28,
+      "expected_hex": "d331430b00097f04d2304f2668f669f66af66bf66cf66df6422b6ef6"
+    },
+    "controller_exit_literals": {
+      "address": "0x0600d5c4",
+      "bytes": 8,
+      "expected_hex": "0600688a060056ac"
+    },
+    "task_status_and_entry_write": {
+      "address": "0x060054fc",
+      "bytes": 4,
+      "expected_hex": "26211652"
+    },
+    "task_suspend_preserves_entry": {
+      "address": "0x0600554a",
+      "bytes": 18,
+      "expected_hex": "644dd01644084408034d633d4301000b0435"
+    },
+    "task_resume_preserves_entry": {
+      "address": "0x06005526",
+      "bytes": 36,
+      "expected_hex": "2fe6d31f6e4d913a4e084e083e3c62e1622d3213890460e140002e01e00181e1000b6ef6"
+    },
+    "controller_body": {
+      "begin": "0x0600d114",
+      "end_exclusive": "0x0600d518",
+      "sha256": "b4b48520fad93711edc5225a242051075aceb8944b0660e2e936a92f235cf1e5"
+    },
+    "all_entry_pointer_offsets": [
+      "0x000068ac",
+      "0x000069c8"
+    ],
+    "lifetime": "6810 allocates task2D114 for a match; the other D114 pointer is the scene4 attract allocator6948. D114 owns normal time, extra time and penalties; it allocates only tasks0/3/4, retires0/3/4/10/11, clears match_active through688a and exits through56ac. Goals/corners run in task3 without replacing task2. Join6846 retires task2 before its replacement selector85e6. Therefore scene5 plus active1 alone is insufficient: both live status and D114 ownership are required."
+  },
   "input_contract": {
     "source": "twc_native_frame_state.pad.raw[0..1], active-low16-bit digital Saturn pads",
     "chord_mask": "0x0f00", "chord_scope": "ABC+Start on one pad; split-pad chords are rejected",
     "chord_release": "Latch clears only when all four chord buttons are up on both pads. Holding or partially releasing the gameplay chord cannot cascade to BIOS.",
     "game_pressed": ["0x06077f6c", "0x06077f6e"],
     "start_mask": "0x0800", "players": "0x06097148", "match_active": "0x060792af", "scene": "0x060792a5",
-    "pause_scope": "scene5, match_active1, players1..3, screenGAME; only active players' Start opens pause. Inactive Start remains available to the original join path.",
+    "pause_scope": "scene5, match_active1, players1..3, screenGAME, nonzero task2 status and task2 entryD114; only active players' Start opens pause. Inactive Start remains available to the original join path.",
     "resume_release": "Wait until active players release all action buttons before resuming; clear retained action edges and original action snapshots under saved/restored SR."
   },
   "clock_contract": {

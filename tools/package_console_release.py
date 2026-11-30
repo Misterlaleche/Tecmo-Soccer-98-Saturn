@@ -26,6 +26,51 @@ def inside(root, name):
     return path
 
 
+def verify_identity(accepted, freeze, evidence, evidence_root):
+    reference = accepted.get('identity_audit')
+    if not isinstance(reference, dict) or not isinstance(reference.get('path'), str):
+        raise ValueError('Acceptance requires an identity_audit path and SHA256')
+    name = reference['path']
+    if not name or Path(name).is_absolute() or '..' in Path(name).parts:
+        raise ValueError('Identity audit path must be relative to the evidence root')
+    indexed = [row for row in evidence['files'] if row['path'] == name]
+    if len(indexed) != 1 or indexed[0]['sha256'] != reference.get('sha256'):
+        raise ValueError('Identity audit must occur once in the evidence index with the accepted hash')
+    audit_path = inside(evidence_root, name)
+    if digest(audit_path) != reference['sha256']:
+        raise ValueError('Accepted identity audit changed')
+    audit = json.loads(audit_path.read_text())
+    audit_freeze = audit.get('freeze', {})
+    if audit.get('status') != 'pass' or audit_freeze.get('status') != 'pass':
+        raise ValueError('Candidate identity audit and its freeze must pass')
+    expected = dict(bin_sha256=accepted['bin_sha256'],
+                    manifest_sha256=digest(freeze / 'payload_manifest.json'),
+                    inventory_sha256=digest(freeze / 'freeze_manifest.json'))
+    for key, value in expected.items():
+        if audit_freeze.get(key) != value:
+            raise ValueError('Identity audit belongs to another candidate: ' + key)
+    required = accepted.get('required_runs')
+    if (not isinstance(required, list) or not required
+            or any(not isinstance(run, str) or not run for run in required)
+            or len(set(required)) != len(required)):
+        raise ValueError('Acceptance requires a nonempty unique required_runs list')
+    runs = audit.get('runs')
+    if not isinstance(runs, list):
+        raise ValueError('Identity audit lacks its run entries')
+    passed = set()
+    for run in runs:
+        name = run.get('run') if isinstance(run, dict) else None
+        if not isinstance(name, str) or not name or name in passed or run.get('status') != 'pass':
+            raise ValueError('Identity run entries must be unique and passed')
+        if run.get('endpoint') not in ('native game', 'BIOS terminal'):
+            raise ValueError('Identity run lacks an explicit native or terminal BIOS endpoint')
+        if run['endpoint'] == 'BIOS terminal' and run.get('game_continuity_claimed') is not False:
+            raise ValueError('Terminal BIOS must not claim native game continuity')
+        passed.add(name)
+    if passed != set(required):
+        raise ValueError('Acceptance required_runs differs from the passed identity runs')
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--freeze', type=Path, required=True)
@@ -47,11 +92,16 @@ def main():
     if frozen.get('static_passed') is not True or frozen.get('runtime_eligible') is False:
         raise ValueError('Rejected or unverified frozen build')
     entries = []
+    frozen_sources = {}
     for row in frozen['files']:
         path = inside(freeze, row['path'])
         if path.stat().st_size != row['bytes'] or digest(path) != row['sha256']:
             raise ValueError('Frozen input changed: ' + row['path'])
         entries.append(('build/' + row['path'], path))
+        if row['path'].startswith('source_snapshot/'):
+            frozen_sources[row['path'][len('source_snapshot/'):]] = row['sha256']
+    if not frozen_sources:
+        raise ValueError('Frozen consumed-source inventory is required')
     entries += [('build/freeze_manifest.json', freeze/'freeze_manifest.json'),
                 ('MODE/game.bin', freeze/'game.bin'), ('MODE/game.cue', freeze/'game.cue'),
                 ('LEEME.md', a.readme), ('verification/release_acceptance.json', a.acceptance)]
@@ -62,6 +112,7 @@ def main():
         if digest(path) != row['sha256']:
             raise ValueError('Evidence input changed: ' + row['path'])
         entries.append(('verification/evidence/' + row['path'], path))
+    verify_identity(accepted, freeze, evidence, evidence_root)
     entries.append(('verification/evidence_index.json', a.evidence_index))
     if a.output.exists():
         raise ValueError('Use a new output file')
@@ -78,15 +129,24 @@ def main():
         for name, path in entries:
             put(name, path.read_bytes())
         snapshot = subprocess.check_output(['git', 'archive', '--format=tar', source_ref], cwd=root)
+        checked_sources = set()
         with tarfile.open(fileobj=io.BytesIO(snapshot)) as source:
             for member in source:
                 if member.isdir():
                     continue
                 if not member.isfile() or Path(member.name).is_absolute() or '..' in Path(member.name).parts:
                     raise ValueError('Unexpected source archive member')
-                put('source/' + member.name, source.extractfile(member).read())
+                data = source.extractfile(member).read()
+                if member.name in frozen_sources:
+                    if hashlib.sha256(data).hexdigest() != frozen_sources[member.name]:
+                        raise ValueError('Published source differs from compiled source: ' + member.name)
+                    checked_sources.add(member.name)
+                put('source/' + member.name, data)
+        if checked_sources != set(frozen_sources):
+            raise ValueError('Compiled source missing from publication: ' + ', '.join(sorted(set(frozen_sources) - checked_sources)))
         archive.writestr('MANIFEST.json', json.dumps(dict(schema=1, source_commit=source_ref,
             bin_sha256=accepted['bin_sha256'], physical_saturn_tested=False,
+            compiled_source_files_matched=len(checked_sources),
             files=records), indent=2)+'\n')
     with zipfile.ZipFile(a.output) as archive:
         if archive.testzip() is not None:
@@ -96,6 +156,7 @@ def main():
                 raise ValueError('Archive SHA verification failed: ' + row['path'])
     result = dict(path=str(a.output.resolve()), bytes=a.output.stat().st_size,
                   sha256=digest(a.output), source_commit=source_ref, files=len(records)+1,
+                  compiled_source_files_matched=len(checked_sources),
                   bin_sha256=accepted['bin_sha256'], verified=True)
     a.output.with_suffix('.json').write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result))

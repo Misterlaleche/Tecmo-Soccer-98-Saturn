@@ -6,22 +6,22 @@
     1032192
   ],
   "copied_bytes": 1015808,
-  "program_sha256": "5d2c01183efded02553092be072e17072cad8221825479ec5c234fc673ed6c15",
-  "program_fnv1a32": "e62b8c39",
-  "kernel_sha256": "5201d87cb41adc5b253bf925ea646ce396bbde72475f6baa923b78b779f61047",
-  "kernel_fnv1a32": "dfe4caca",
-  "kernel_image_bytes": 10844,
+  "program_sha256": "3c8ac928546eb0b9b11e6ac59fd76633c540e5c35de7977d92a4b3d08cefa4a7",
+  "program_fnv1a32": "35a7a7bb",
+  "kernel_sha256": "9b73c2444fc52aec762b498d5d8afd2d6435cc06ddbab7e356191ad5faf71e43",
+  "kernel_fnv1a32": "f9874565",
+  "kernel_image_bytes": 10848,
   "kernel_symbols": {
     "kernel.c": {
       "address": 0,
       "bytes": 0
     },
     "_stop": {
-      "address": 100668016,
+      "address": 100668048,
       "bytes": 60
     },
     "_backup_result": {
-      "address": 3108720,
+      "address": 3108684,
       "bytes": 48
     },
     "_native_clock_service": {
@@ -29,7 +29,7 @@
       "bytes": 12
     },
     "_read_file": {
-      "address": 100668076,
+      "address": 100668108,
       "bytes": 864
     },
     "_native_backup_reset_service": {
@@ -41,7 +41,7 @@
       "bytes": 52
     },
     "_native_backup_base_service": {
-      "address": 3108768,
+      "address": 3108732,
       "bytes": 52
     },
     "_native_start_service": {
@@ -49,19 +49,19 @@
       "bytes": 76
     },
     "_native_tick_service": {
-      "address": 100668940,
+      "address": 100668972,
       "bytes": 104
     },
     "_full_timing_service": {
-      "address": 100669044,
+      "address": 100669076,
       "bytes": 60
     },
     "_reset_result": {
-      "address": 100669104,
+      "address": 100669136,
       "bytes": 100
     },
     "_reset_service": {
-      "address": 100669204,
+      "address": 100669236,
       "bytes": 44
     },
     "_console_filename": {
@@ -77,11 +77,11 @@
       "bytes": 0
     },
     "_clip_pair": {
-      "address": 100677108,
+      "address": 100677112,
       "bytes": 54
     },
     "_rotation_value": {
-      "address": 100677162,
+      "address": 100677166,
       "bytes": 78
     },
     "console_controls.c": {
@@ -97,7 +97,7 @@
       "bytes": 64
     },
     "_request_title": {
-      "address": 100677240,
+      "address": 100677244,
       "bytes": 104
     },
     "twc_pad_hw.c": {
@@ -117,7 +117,7 @@
       "bytes": 20
     },
     "_load_table": {
-      "address": 100673304,
+      "address": 100673308,
       "bytes": 244
     },
     "twc_cd_reader.c": {
@@ -129,15 +129,15 @@
       "bytes": 36
     },
     "_be32": {
-      "address": 100669360,
+      "address": 100669392,
       "bytes": 30
     },
     "_sector": {
-      "address": 100669392,
+      "address": 100669424,
       "bytes": 44
     },
     "_fast_slot": {
-      "address": 100669436,
+      "address": 100669468,
       "bytes": 332
     },
     "_fast_names": {
@@ -145,31 +145,31 @@
       "bytes": 276
     },
     "_fast_families": {
-      "address": 100677428,
+      "address": 100677432,
       "bytes": 40
     },
     "_name_size": {
-      "address": 100669768,
+      "address": 3108784,
       "bytes": 28
     },
     "_root_hints": {
-      "address": 100678364,
+      "address": 100678368,
       "bytes": 8
     },
     "_cached_bytes": {
-      "address": 100678372,
-      "bytes": 4
-    },
-    "_cached_root": {
       "address": 100678376,
       "bytes": 4
     },
-    "_fast_ready": {
+    "_cached_root": {
       "address": 100678380,
       "bytes": 4
     },
-    "_fast_extents": {
+    "_fast_ready": {
       "address": 100678384,
+      "bytes": 4
+    },
+    "_fast_extents": {
+      "address": 100678388,
       "bytes": 352
     },
     "kit_cache.c": {
@@ -181,7 +181,7 @@
       "bytes": 92
     },
     "_access_cache": {
-      "address": 3108388,
+      "address": 3108352,
       "bytes": 332
     },
     "twc_native_input.c": {
@@ -189,11 +189,11 @@
       "bytes": 0
     },
     "_validate": {
-      "address": 100673712,
+      "address": 100673716,
       "bytes": 216
     },
     "_record": {
-      "address": 100673928,
+      "address": 100673932,
       "bytes": 94
     },
     "_system_config.1000": {
@@ -210,22 +210,22 @@
     },
     "_glyph": {
       "address": 3106376,
-      "bytes": 144
-    },
-    "_text": {
-      "address": 3106520,
       "bytes": 128
     },
+    "_text": {
+      "address": 3106504,
+      "bytes": 100
+    },
     "_pause_map": {
-      "address": 3106648,
+      "address": 3106604,
       "bytes": 80
     },
     "_loading_offsets": {
-      "address": 3107788,
+      "address": 3107752,
       "bytes": 34
     },
     "_loading_values": {
-      "address": 3107720,
+      "address": 3107684,
       "bytes": 68
     },
     "lz_codec.c": {
@@ -241,19 +241,19 @@
       "bytes": 0
     },
     "_hw_error": {
-      "address": 100671432,
+      "address": 100671436,
       "bytes": 40
     },
     "_wait_flag": {
-      "address": 100671472,
+      "address": 100671476,
       "bytes": 40
     },
     "_command": {
-      "address": 100671512,
+      "address": 100671516,
       "bytes": 332
     },
     "_last_r4": {
-      "address": 100678792,
+      "address": 100678796,
       "bytes": 2
     },
     "twc_retail_handoff.c": {
@@ -285,15 +285,15 @@
       "bytes": 0
     },
     "_read_be": {
-      "address": 100676072,
+      "address": 100676076,
       "bytes": 22
     },
     "_write_be": {
-      "address": 100676094,
+      "address": 100676098,
       "bytes": 18
     },
     "_add_stat": {
-      "address": 100676112,
+      "address": 100676116,
       "bytes": 64
     },
     "twc_rtc_guard.c": {
@@ -301,7 +301,7 @@
       "bytes": 0
     },
     "_frame_matches": {
-      "address": 100676772,
+      "address": 100676776,
       "bytes": 120
     },
     "_console_capa_tail_start": {
@@ -309,15 +309,15 @@
       "bytes": 0
     },
     "_twc_backup_reset_stats": {
-      "address": 100676212,
+      "address": 100676216,
       "bytes": 84
     },
     "_kernel_bss_start": {
-      "address": 100677468,
+      "address": 100677472,
       "bytes": 0
     },
     "_twc_lz_unpack": {
-      "address": 3108028,
+      "address": 3107992,
       "bytes": 360
     },
     "_twc_cd_read_bytes": {
@@ -325,23 +325,23 @@
       "bytes": 28
     },
     "_twc_backup_access": {
-      "address": 100676324,
+      "address": 100676328,
       "bytes": 160
     },
     "_twc_stv_copy20": {
-      "address": 100667736,
+      "address": 100667768,
       "bytes": 30
     },
     "_twc_stv_copy4": {
-      "address": 100667816,
+      "address": 100667848,
       "bytes": 30
     },
     "_twc_console_controls_state": {
-      "address": 100678860,
+      "address": 100678864,
       "bytes": 32
     },
     "_twc_console_pause_end": {
-      "address": 3107560,
+      "address": 3107524,
       "bytes": 28
     },
     "_console_acct_tail_used_end": {
@@ -349,19 +349,19 @@
       "bytes": 0
     },
     "_twc_cd_hw_read_sectors": {
-      "address": 100672404,
+      "address": 100672408,
       "bytes": 16
     },
     "_twc_backup_init": {
-      "address": 100676296,
+      "address": 100676300,
       "bytes": 28
     },
     "_twc_sound_port_command": {
-      "address": 100673548,
+      "address": 100673552,
       "bytes": 164
     },
     "_twc_native_input_state": {
-      "address": 100678276,
+      "address": 100678280,
       "bytes": 88
     },
     "_twc_console_dispatch": {
@@ -421,7 +421,7 @@
       "bytes": 0
     },
     "_twc_game_adapter_report": {
-      "address": 100678796,
+      "address": 100678800,
       "bytes": 52
     },
     "_console_capa_tail_end": {
@@ -429,19 +429,19 @@
       "bytes": 0
     },
     "_twc_rtc_guard_begin": {
-      "address": 100676892,
+      "address": 100676896,
       "bytes": 128
     },
     "_twc_pad_poll": {
-      "address": 100675432,
+      "address": 100675436,
       "bytes": 344
     },
     "_twc_rtc_guard_end": {
-      "address": 100677020,
+      "address": 100677024,
       "bytes": 88
     },
     "_twc_cd_reader_reset": {
-      "address": 100669796,
+      "address": 100669800,
       "bytes": 40
     },
     "_boot_body_start": {
@@ -449,7 +449,7 @@
       "bytes": 0
     },
     "_twc_start_consume": {
-      "address": 100674740,
+      "address": 100674744,
       "bytes": 168
     },
     "_twc_crt_window1_clip": {
@@ -457,7 +457,7 @@
       "bytes": 32
     },
     "_twc_backup_base": {
-      "address": 100676176,
+      "address": 100676180,
       "bytes": 36
     },
     "_console_capa_tail_used_end": {
@@ -465,7 +465,7 @@
       "bytes": 0
     },
     "_twc_trap_630": {
-      "address": 100667908,
+      "address": 100667940,
       "bytes": 8
     },
     "_console_crt_mutable_end": {
@@ -477,7 +477,7 @@
       "bytes": 16
     },
     "_twc_console_pause_begin": {
-      "address": 3107424,
+      "address": 3107384,
       "bytes": 24
     },
     "_twc_kernel_entry": {
@@ -489,23 +489,23 @@
       "bytes": 0
     },
     "_twc_wait_smpc": {
-      "address": 100673224,
+      "address": 100673228,
       "bytes": 36
     },
     "_twc_input_poll": {
-      "address": 100674024,
+      "address": 100674028,
       "bytes": 368
     },
     "_twc_pad_settle": {
-      "address": 100676018,
+      "address": 100676022,
       "bytes": 10
     },
     "_twc_credit_tick": {
-      "address": 100674392,
+      "address": 100674396,
       "bytes": 28
     },
     "_twc_native_backup_state": {
-      "address": 100677676,
+      "address": 100677680,
       "bytes": 552
     },
     "_console_aux_start": {
@@ -517,7 +517,7 @@
       "bytes": 0
     },
     "_twc_cd_find_root": {
-      "address": 100670304,
+      "address": 100670308,
       "bytes": 1128
     },
     "_console_credit_data_end": {
@@ -529,7 +529,7 @@
       "bytes": 0
     },
     "_kernel_end": {
-      "address": 100678896,
+      "address": 100678900,
       "bytes": 0
     },
     "_console_fs_error_used_end": {
@@ -537,27 +537,27 @@
       "bytes": 0
     },
     "_twc_input_init": {
-      "address": 100674508,
+      "address": 100674512,
       "bytes": 232
     },
     "_twc_backup_timing": {
-      "address": 100676484,
+      "address": 100676488,
       "bytes": 288
     },
     "_twc_console_pause_draw": {
-      "address": 3107480,
-      "bytes": 80
+      "address": 3107440,
+      "bytes": 84
     },
     "_twc_read_be32": {
-      "address": 100673260,
+      "address": 100673264,
       "bytes": 42
     },
     "_twc_native_frame_state": {
-      "address": 100678228,
+      "address": 100678232,
       "bytes": 48
     },
     "_twc_console_join_poll": {
-      "address": 3107588,
+      "address": 3107552,
       "bytes": 132
     },
     "_console_crt_mutable_start": {
@@ -569,27 +569,27 @@
       "bytes": 0
     },
     "_twc_console_title_tail": {
-      "address": 3108012,
+      "address": 3107976,
       "bytes": 0
     },
     "_twc_action_edges_profile": {
-      "address": 100677344,
+      "address": 100677348,
       "bytes": 84
     },
     "_twc_cd_kit_key": {
-      "address": 100669836,
+      "address": 100669840,
       "bytes": 52
     },
     "_twc_bridge_tick": {
-      "address": 100675032,
+      "address": 100675036,
       "bytes": 308
     },
     "_twc_trap_688": {
-      "address": 100667916,
+      "address": 100667948,
       "bytes": 8
     },
     "_console_runtime_binary_end": {
-      "address": 3108820,
+      "address": 3108812,
       "bytes": 0
     },
     "_twc_crt_window1_local": {
@@ -597,7 +597,7 @@
       "bytes": 32
     },
     "_twc_cd_status": {
-      "address": 100678736,
+      "address": 100678740,
       "bytes": 56
     },
     "_twc_console_controls_timing": {
@@ -613,11 +613,11 @@
       "bytes": 0
     },
     "_twc_console_abort_task": {
-      "address": 3107824,
+      "address": 3107788,
       "bytes": 188
     },
     "_twc_start_edges_latch": {
-      "address": 100677344,
+      "address": 100677348,
       "bytes": 84
     },
     "_transfer_start": {
@@ -637,11 +637,11 @@
       "bytes": 0
     },
     "_console_runtime_bss_start": {
-      "address": 3108820,
+      "address": 3108812,
       "bytes": 0
     },
     "_twc_state_publish": {
-      "address": 100674420,
+      "address": 100674424,
       "bytes": 88
     },
     "_twc_console_fault": {
@@ -649,19 +649,19 @@
       "bytes": 24
     },
     "_twc_pad_hw_sample": {
-      "address": 100675776,
+      "address": 100675780,
       "bytes": 220
     },
     "_console_runtime_end": {
-      "address": 3108852,
+      "address": 3108844,
       "bytes": 0
     },
     "_twc_retail_handoff_reset": {
-      "address": 100672560,
+      "address": 100672564,
       "bytes": 664
     },
     "_twc_console_call_ui": {
-      "address": 100669248,
+      "address": 100669280,
       "bytes": 112
     },
     "_console_fs_read_end": {
@@ -701,7 +701,7 @@
       "bytes": 408
     },
     "_console_runtime_bss_end": {
-      "address": 3108852,
+      "address": 3108844,
       "bytes": 0
     },
     "_console_fs_init_used_end": {
@@ -710,7 +710,7 @@
     },
     "_twc_console_scheduler": {
       "address": 100667096,
-      "bytes": 640
+      "bytes": 672
     },
     "_console_resident_end": {
       "address": 100701388,
@@ -729,7 +729,7 @@
       "bytes": 0
     },
     "_twc_service_trap": {
-      "address": 100667924,
+      "address": 100667956,
       "bytes": 92
     },
     "_console_fs_protected_end": {
@@ -737,7 +737,7 @@
       "bytes": 0
     },
     "_kernel_binary_end": {
-      "address": 100677468,
+      "address": 100677472,
       "bytes": 0
     },
     "_twc_cd_fail": {
@@ -749,15 +749,15 @@
       "bytes": 0
     },
     "_twc_pad_irq_restore": {
-      "address": 100676012,
+      "address": 100676016,
       "bytes": 6
     },
     "_twc_kit_cache_active": {
-      "address": 100678892,
+      "address": 100678896,
       "bytes": 4
     },
     "_twc_cd_read_at": {
-      "address": 100669888,
+      "address": 100669892,
       "bytes": 416
     },
     "_twc_console_credit_noop": {
@@ -765,27 +765,27 @@
       "bytes": 0
     },
     "_twc_stv_queue_pop": {
-      "address": 100667772,
+      "address": 100667804,
       "bytes": 40
     },
     "_twc_service_terminal": {
-      "address": 100668002,
+      "address": 100668034,
       "bytes": 0
     },
     "_twc_stv_clock_advance": {
-      "address": 100676028,
+      "address": 100676032,
       "bytes": 44
     },
     "_twc_bridge_start": {
-      "address": 100675340,
+      "address": 100675344,
       "bytes": 64
     },
     "_twc_pending_start_edges": {
-      "address": 100677536,
+      "address": 100677540,
       "bytes": 0
     },
     "_twc_cd_hw_read_sectors_exact": {
-      "address": 100671844,
+      "address": 100671848,
       "bytes": 560
     },
     "_console_fs_init_end": {
@@ -801,7 +801,7 @@
       "bytes": 0
     },
     "_twc_console_runtime_state": {
-      "address": 3108820,
+      "address": 3108812,
       "bytes": 32
     },
     "_twc_fs_read_protected": {
@@ -809,8 +809,8 @@
       "bytes": 28
     },
     "_twc_console_runtime_tick": {
-      "address": 3106784,
-      "bytes": 640
+      "address": 3106740,
+      "bytes": 644
     },
     "_console_fs_read_start": {
       "address": 100701896,
@@ -821,7 +821,7 @@
       "bytes": 0
     },
     "_twc_stv_copy8": {
-      "address": 100667852,
+      "address": 100667884,
       "bytes": 48
     },
     "_console_statistics_used_end": {
@@ -829,11 +829,11 @@
       "bytes": 0
     },
     "_twc_console_loading_begin": {
-      "address": 3106728,
+      "address": 3106684,
       "bytes": 36
     },
     "_twc_pad_irq_lock": {
-      "address": 100675996,
+      "address": 100676000,
       "bytes": 16
     },
     "_console_table_pool_end": {
@@ -849,7 +849,7 @@
       "bytes": 0
     },
     "_twc_cd_init": {
-      "address": 100672420,
+      "address": 100672424,
       "bytes": 140
     },
     "_twc_start_edges_consume": {
@@ -861,7 +861,7 @@
       "bytes": 84
     },
     "_twc_kernel_report": {
-      "address": 100677468,
+      "address": 100677472,
       "bytes": 208
     },
     "_console_state": {
@@ -869,7 +869,7 @@
       "bytes": 0
     },
     "_twc_pad_init": {
-      "address": 100675404,
+      "address": 100675408,
       "bytes": 28
     },
     "_twc_fs_read": {
@@ -877,15 +877,15 @@
       "bytes": 28
     },
     "_twc_jamma_mmio_shadow": {
-      "address": 100678848,
+      "address": 100678852,
       "bytes": 12
     },
     "_kernel_bss_end": {
-      "address": 100678896,
+      "address": 100678900,
       "bytes": 0
     },
     "_twc_bridge_init": {
-      "address": 100674908,
+      "address": 100674912,
       "bytes": 124
     },
     "_twc_kit_cache_get": {
@@ -893,8 +893,8 @@
       "bytes": 24
     }
   },
-  "transition_sha256": "e9949844684fd890027c70be4512cd8491588d4c97add3ba299789e812757f51",
-  "transition_fnv1a32": "fb9e0e9d",
+  "transition_sha256": "83c12061b107df14c4b011774e6246d0dcef2159ed623823f7e07c99a1fc6269",
+  "transition_fnv1a32": "823b6b8d",
   "transition_bytes": 604,
   "boot_layout": {
     "layout": "transient_body",
@@ -971,12 +971,12 @@
       {
         "section": ".console_runtime",
         "address": 3106376,
-        "bytes": 2444
+        "bytes": 2436
       },
       {
         "section": ".text",
         "address": 100666624,
-        "bytes": 10844
+        "bytes": 10848
       }
     ],
     "noload_sections": [
@@ -987,16 +987,16 @@
       },
       {
         "section": ".console_runtime_bss",
-        "address": 3108820,
+        "address": 3108812,
         "bytes": 32
       },
       {
         "section": ".bss",
-        "address": 100677468,
+        "address": 100677472,
         "bytes": 1428
       }
     ],
-    "console_runtime_export_bytes": 2444,
+    "console_runtime_export_bytes": 2436,
     "cd_scratch_reuses_transfer_after_handoff": true,
     "runtime_must_not_call_transient_body": true
   },
@@ -2160,7 +2160,7 @@
       "payload_offset": 387500,
       "runtime_address": 101067180,
       "original_be32": 541065217,
-      "replacement_be32": 100678848,
+      "replacement_be32": 100678852,
       "target_symbol": "_twc_jamma_mmio_shadow",
       "target_bytes": 12,
       "xrefs": [
@@ -2266,9 +2266,9 @@
       "runtime_address": 100699784,
       "bytes": 1604,
       "original_hex": "2fe6e601d5982fd62fc66c4c2fb62fa62f962f864f227ffcdd94635023388d024c08a09e0009e0102560db9103dc633c23688901a08f0009d38e62c3654c4500353c32dc2f226120251060f28401805162f26120611ce20231238905d486e6324b0b6523a005ee0ed484e6324b0b6523ee1066c3d882e90ada8236dc6460634c2f328461600c40158f4f654c45158b0f35938905d17ce632410b65e3a0087e0264f24a0b0009640365e3480be6327e04d476e6324b0b65e363c333dc84312f0063f0633c33938d077e01e63264f0d36e430b65e3a0087e0264f04a0b644c640365e3480be6327e04d469e6324b0b65e33cdc84c26d0363dc33938d0e7e01e632d36165e364d37f044f2668f669f66af66bf66cf66df6432b6ef64a0b64dc640365e3480be632a032000935938905e632d155410b65e3a0087e0264f24a0b0009640365e3480be6327e04e632d4514b0b65e3a01c0009e632d44f4b0be502a0160009e01003dc633c23688b10d34167c3664c4600363c37dc6260617032108b0484616203847132008901e30025307f044f2668f669f66af66bf66cf66df6000b6ef6e601d53d2fe62fd62fc62fb66c4cd7302fa62f962f864f227ffcdd2b635023388d024c08a0ef0009e0102560da2803dc633c23688901a0e00009654c4500357c63c333dc2f326230252064f274016040805169f2e50963406990633c43158f196b9c4b158f07ee453b678f04ee423b578f01ee40ee3e62c332dc8421600c30578f0162c37efe32dc8422600c30578b08a0077efe3b678f04ee483b578f01ee46ee44d416e6324a0be53a63c333dc6230e302622c32338924e632d4064a0b65e3a0247e0cffff0607929e060764dc0603e110060792a106064930060649380603e4000605d3dc0603e36006064944060649480606494c0606495c0607929f06064968d48fe6324a0b65e37e0e629cd88d63c32f2233dc8431600c40158b514b158b17e30a3b338905e63265e3480b6493a00a7e0264f2d184410b00096403d38365e3430be6327e04e632d4814a0b65e37e016bc33bdc84b1e20a6b0363bc33238905e63265e3480b64b3a0097e02d376430b64bc6403d27565e3420be6327e04e632d4744a0b65e33cdc84c2e20a6d0363dc33238d047e01e63265e3a01764d3d36a430b64dcd269640365e3e6327f044f2668f669f66af66bf66cf66df6422b6ef6e10a3b138906e63265e36493480b0009a02e000964f2d35c430b0009d25b640365e3e6327f044f2668f669f66af66bf66cf66df6422b6ef6d457e6324a0be545a0160009e01003dc633c23688b10664c4600367c63603cdc2fc262c033208b05846163f27301623030208901e20025207f044f2668f669f66af66bf66cf66df6000b6ef62fe6e601d5442fd62fc66c4c2fb62fa62f962f864f227ffcdd40635023388d024c08a0ee0009e0102560da3d03dc633c23688901a0df0009d33a62c3654c4500353c32dc2f22e7236120251064f274016040805169f2e50962406990622c42158f196b9c4b158f076e733b678f04ee223b578f01ee21ee2063c333dc8431600c30578f0162c37eff32dc8422600c30578b08a0077eff3b678f04ee253b578f01ee246e73d420e6324a0be51e63c333dc6230e302622c32338905e632d41b4a0b65e3a0057e0ce632d40c4a0b65e37e0ed80d629c2f2263c333dc8431600c40158b6e4b158b32e30a3b338921d104e63265e3410b6493a0247e02ffff060649380603e3600605d3dc0603e40006064944060649480606495c060792a0060764dc0603e110060792a1060649840606493064f2d144410b0009640365e3480be6327e04e632d4404a0b65e37e016bc33bdc84b1e20a6b0363bc33238906d13be63265e3410b64b3a0087e02d136410b64bc640365e3480be6327e04e632d4344a0b65e33cdc84c2e20a6d0363dc33238d0e7e01e632d12d65e364d37f044f2668f669f66af66bf66cf66df6412b6ef6d125410b64dc640365e3480be632a0370009e10a3b13890de632d32065e364937f044f2668f669f66af66bf66cf66df6432b6ef664f2d317430b0009640365e3480be632a01c0009e632d4164a0be523a0160009e01002dc622c22688b10d31267c3664c4600363c37dc6260617032108b0484616203847132008901e30025307f044f2668f669f66af66bf66cf66df6000b6ef6ffff0605d3dc060649440603e360060649480606495c060792a1",
-      "replacement_hex": "000b00092f862f962fa62fb6d1524f22d252631233208f036213501c88018904552cd44fd14f410b0009d44f614021188d07e100d24d24102210d14d6112410b0009d14ce500e8ff6910699c6093d14a88010429410b344cd1486211917a631321282329d246688a622121288d146093e10288018f16281bd337513421188d226533843f20088904843fe203610c31268b16845fafc5650c88018ded23388d09e000e801d12c6083e201801f1124e202112be0014f266bf66af669f6000b68f6843f600c280b28888df4e000d922ea00608319a4eb03809fe001809e519671011916d12819bb410b0009d0276583400be40130b68f036803d424af93650360a3809e28888f03e104191bafd3e0006083c8018d086183d11ee4006012400b000988018f0a6183410121188d09e401d1186012400b000988018902d416af726503d11560832181d104801f521772011127afaee205080000090600948054434338c801000106009ad4060793040607930506003d6c060792a506008daa06077f6c06077f6e0605d3cc06001740c801000206003d64c8010003060971482f862f962fa62fb62fc6d82f4f22d12f628232108b55848c6903848d399c6803388cd32be708d22b6c33d12b6b2366124710710423627304561a22628ff77204da266683d126659364124a0b0009d12566831c03659364124a0b0009d12266831c05659362126129611f319c328c622d4128212b1b13db1dd11d62b22122d11d64124a0b0009d11c668365932102d11b64124a0b0009d11a210252bb1123d1196012d1196509655f359c380c688d4528258b21524f266cf66bf66af669f6000b68f6e800afade90026009480544343380600946006009440260fff00060035f4260fff0c260fff14260fff38260ffefc25c00020260fff0825c0002c260fff1025c00034260fff3425c0004c2f862f962fa62fb62fc62fd62fe6d88a4f22d18a7ff0628232108b0bd1886011c8088907d187611021188b03d1866010c8018901a0eb0009848cd6846903d1846293848d322c6112670f6462680355616a1350626373d67f333cdb7f25690527051a3a5865a3da7d25b96c4321a9251bd17b24a947082152610321690137011a3c1861c3d57721b9214b2512d176d0776112d4776513357821492509251bd175dc752152d175d5766d1661126ed365522da96cc225690527051a3e5865e325b925dbdd7026c906372d52061a65133568665326b921a9261bd16b6b2395a62162d16a661261633178d76924692109214b949de0482712e604dc666a033aac3cac67c1461061c1677d611ddc6331b8214927593acc217b2a118d027001a081c8019486e0609a85e508d15a6703377c317c6111eb01c8012b09611d8f01663366232bb8316c8f01664366a3db5331678f0137bc616341118900e100271145108fe37001d14e6011c8308d3271ec60116008c801892dd14ada4b6b12de4bdd4b64a3dc4be703e605e5001f831f921fe14c0b2fd22b0264a3e704e606e5011f831f921fe14c0b2fd21b01e1c01f1164a3d141e7161f83e6172f12e5154c0b1f9261b3714011057a68d13c9c343a108fd73bccd319e201843e610c31268b14843ee103600c3016890fd12dd2346011d1342019d134cb012101e1002211720222117202221172022211d20c512e7101121e7f104f266ef66df66cf66bf66af669f6000b68f68f016b336b23af660009f80007ff01c002c000800009260094805443433825f80004260ffc13260ffc1b260ffd34260ffd300007ff0007ffff00f80000ff25f8007025f80074260ffd600007fffefff8000125f800a0260ffd4c260ffd40260ffd4825f8008025f80084260ffd6425f800a4260ffcc025f80000260ffce0260ffe14260ffe1c1fffffc0000400000600362a02000000260ffeec25f800f00000ff0025f800204f222f362f462f564f024f12d007400b00094f164f0665f664f663f64f2674fcd603d704d004402b0009000906009024060ffefc25c000200606435c434f4e534f4c452e42494e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "replacement_hex": "000b00092f862f962fa62fb6d1524f22d252631233208f036213501c88018904552cd44fd14f410b0009d44f614021188d07e100d24d24102210d14d6112410b0009d14ce500e8ff6910699c6093d14a88010429410b344cd1486211917a631321282329d246688a622121288d146093e10288018f16281bd337513421188d226533843f20088904843fe203610c31268b16845fafc5650c88018ded23388d09e000e801d12c6083e201801f1124e202112be0014f266bf66af669f6000b68f6843f600c280b28888df4e000d922ea00608319a4eb03809fe001809e519671011916d12819bb410b0009d0276583400be40130b68f036803d424af93650360a3809e28888f03e104191bafd3e0006083c8018d086183d11ee4006012400b000988018f0a6183410121188d09e401d1186012400b000988018902d416af726503d11560832181d104801f521772011127afaee205080000090600948054434338c801000106009ad4060793040607930506003d6c060792a506008daa06077f6c06077f6e0605d3cc06001760c801000206003d64c8010003060971482f862f962fa62fb62fc6d82f4f22d12f628232108b55848c6903848d399c6803388cd32be708d22b6c33d12b6b2366124710710423627304561a22628ff77204da266683d126659364124a0b0009d12566831c03659364124a0b0009d12266831c05659362126129611f319c328c622d4128212b1b13db1dd11d62b22122d11d64124a0b0009d11c668365932102d11b64124a0b0009d11a210252bb1123d1196012d1196509655f359c380c688d4528258b21524f266cf66bf66af669f6000b68f6e800afade90026009480544343380600946006009440260fff00060035f8260fff0c260fff14260fff38260ffefc25c00020260fff0825c0002c260fff1025c00034260fff3425c0004c2f862f962fa62fb62fc62fd62fe6d88a4f22d18a7ff0628232108b0bd1886011c8088907d187611021188b03d1866010c8018901a0eb0009848cd6846903d1846293848d322c6112670f6462680355616a1350626373d67f333cdb7f25690527051a3a5865a3da7d25b96c4321a9251bd17b24a947082152610321690137011a3c1861c3d57721b9214b2512d176d0776112d4776513357821492509251bd175dc752152d175d5766d1661126ed365522da96cc225690527051a3e5865e325b925dbdd7026c906372d52061a65133568665326b921a9261bd16b6b2395a62162d16a661261633178d76924692109214b949de0482712e604dc666a033aac3cac67c1461061c1677d611ddc6331b8214927593acc217b2a118d027001a081c8019486e0609a85e508d15a6703377c317c6111eb01c8012b09611d8f01663366232bb8316c8f01664366a3db5331678f0137bc616341118900e100271145108fe37001d14e6011c8308d3271ec60116008c801892dd14ada4b6b12de4bdd4b64a3dc4be703e605e5001f831f921fe14c0b2fd22b0264a3e704e606e5011f831f921fe14c0b2fd21b01e1c01f1164a3d141e7161f83e6172f12e5154c0b1f9261b3714011057a68d13c9c343a108fd73bccd319e201843e610c31268b14843ee103600c3016890fd12dd2346011d1342019d134cb012101e1002211720222117202221172022211d20c512e7101121e7f104f266ef66df66cf66bf66af669f6000b68f68f016b336b23af660009f80007ff01c002c000800009260094805443433825f80004260ffc13260ffc1b260ffd34260ffd300007ff0007ffff00f80000ff25f8007025f80074260ffd600007fffefff8000125f800a0260ffd4c260ffd40260ffd4825f8008025f80084260ffd6425f800a4260ffcc025f80000260ffce0260ffe14260ffe1c1fffffc0000400000600362e02000000260ffeec25f800f00000ff0025f800204f222f362f462f564f024f12d007400b00094f164f0665f664f663f64f2674fcd603d704d004402b0009000906009024060ffefc25c000200606435c434f4e534f4c452e42494e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
       "original_sha256": "528f7f9d55baf544441e857ce952e6c85c0709b1c8185892b16d847102f1fc06",
-      "replacement_sha256": "62686fbe3f8014c44f71e5f3130109d6fff694f448511788e3ae06c82dc6e262",
+      "replacement_sha256": "e127b342591b007ec5e102ad4a7b3b3685268d0608aed65cfeaf679364a08497",
       "state_address": 100701312,
       "state_bytes": 64,
       "next_original_function": 100701388
@@ -2280,9 +2280,9 @@
       "runtime_address": 100698782,
       "bytes": 258,
       "original_hex": "2fe62fd62fc62fb64f22d42c7ffc6543635023388907d22ae000804125006322d427430b0009db27e010dc27dd289e3ed428004c600cc8048b1f84436403b165e500b3c6e40063b1633d23e943158b0860d2400be40088018b03e2012c21a049602385b1600d20e940158b4260d2400be40188018b3da03800092f4284436403b144e504b1b1e40064f274076440b13de508b27be40163b1633d23e943158b1a60d2400be40088018b15a01fe2010800ffff0600063c0600064406004a6c060793040600066c06077f6c0609714806000664060764dc85b1600d20e940158b0860d2400be40188018b03e2022c21a001e001e0007f044f266bf66cf66df6000b6ef6",
-      "replacement_hex": "00092f86e3002f96e240d10d4f226813213042108ffc7101d10be901d00be5002812e400189c400b000920088d046503d107d407410b0009189b4f2669f6000b68f606009480544343380600174006009ad4c80100042f86d81c4f22d11c628232108f046183528c602388018904551cd118d418410b0009d11860108801890cd0171824400b000988018d06e0001804808ed0134f26000b68f6d1126511e102655d625372ff321689e2d00f400b0009d106600e8801521d7201112de206112b8be7d00aafe600090009060094805443433806009ad4c8010001060792a506006bcc060057a60609714806005a880600587806003d3c06003d4406004a6c00000000",
+      "replacement_hex": "00092f86e3002f96e240d10d4f226813213042108ffc7101d10be901d00be5002812e400189c400b000920088d046503d107d407410b0009189b4f2669f6000b68f606009480544343380600176006009ad4c80100042f86d81c4f22d11c628232108f046183528c602388018904551cd118d418410b0009d11860108801890cd0171824400b000988018d06e0001804808ed0134f26000b68f6d1126511e102655d625372ff321689e2d00f400b0009d106600e8801521d7201112de206112b8be7d00aafe600090009060094805443433806009ad4c8010001060792a506006bcc060057a60609714806005a880600587806003d3c06003d4406004a6c00000000",
       "original_sha256": "ac657f18c5d7147415df11b1805114f555f11f1ea534724d9be2f4c07eba2d8d",
-      "replacement_sha256": "bf858730c0a94f2ddc0fa3fb75ef4644da7483aa5b6d3afa9e7af62b432fc075",
+      "replacement_sha256": "c31755fa87e65ed32934971e83892d3732fdd688a6d4cd8355fae17825ffdcf1",
       "shared_literal_relocations": [
         {
           "old": "06008b50",
@@ -2736,9 +2736,9 @@
       "runtime_address": 100690120,
       "bytes": 4,
       "original_hex": "06008ba0",
-      "replacement_hex": "002f6b04",
+      "replacement_hex": "002f6ae0",
       "original_sha256": "3906d0d650f552f8d951dbe5d5892bc481741c3a74a239e4dd4b363177588437",
-      "replacement_sha256": "5973f7063f36c37ba90c9433a96daffc4f5a0fcea56bc59994c14701d6b351d9",
+      "replacement_sha256": "eb8ce2e5461cb6434d13ca3aab0d6634dca33412259ac533b95ccb6402dbae59",
       "replacement_symbol": "_twc_console_join_poll"
     },
     {
@@ -2748,9 +2748,9 @@
       "runtime_address": 100701728,
       "bytes": 156,
       "original_hex": "dd472fa62f962f864f227ffcd83fd340d9402f32da40db41638462f272012f2272ff61203310890fd23e420b0009d33e430b00094d0b0009e614e50c490b64a34b0b0009aff600097e0163ed33c38be3d236e30095582230d43524516241622d32508bfb7f044f2668f669f66af66bf66cf66df6000b6ef6e600e70c6344625433208901000be0ff6240222889037601626d32738bf2e000000b0009",
-      "replacement_hex": "d10d624324182219d10c8f02e0001121e000521122288f0c6343d209232933208d05e2019207242934208f02e2011121e001000b00090f000f000f0006003ccc0f000000d00a4f22400b0009d109e200d309640321229109623122192321d207632121392211d106412b4f26f0ff00090600319c060037a006077f6c06077f6e060031ac602040009105410ed10211410009affd000900f006003c8c",
+      "replacement_hex": "d10d624324182219d10c8f02e0001121e000521122288f0c6343d209232933208d05e2019207242934208f02e2011121e001000b00090f000f000f0006003cd00f000000d00a4f22400b0009d109e200d309640321229109623122192321d207632121392211d106412b4f26f0ff0009060031a0060037a406077f6c06077f6e060031b0602040009105410ed10211410009affd000900f006003c90",
       "original_sha256": "c5d14d125d5ec6b697e6b8571f4961b6c43078079e75e2e429c16c7336d29361",
-      "replacement_sha256": "737dc80a21efd4143fcc5abd4776fc57099bb90220b286b3aaa59a333ed8973f",
+      "replacement_sha256": "f033f82d9391636ea760acad4a53d702b9cc4e0dcc8340cf98cd3afea218f1d2",
       "linked_section": ".console_fs_init",
       "original_entries_verified_disabled": true,
       "audit_source_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
@@ -2762,9 +2762,9 @@
       "runtime_address": 100701896,
       "bytes": 156,
       "original_hex": "2fb62fa64f227ff8d1202f421f5122306a11db1f6eb3a0086dc37d0162dd63ad32308f027e106eb36dc365f2bfd064e3600e20088bf164e3d50a5e4354473e5cd314345c55f1664336e8430b64e37f08d2114f266af66bf66cf66df6422b6ef61234ffff224000000606512006009f20060649ac060041c60603ce80060056f00603de320607931c04fffff82240000e224000100605d2a80605d3cc",
-      "replacement_hex": "e1013416d2098f09604321497101c9f08810890650226117a005210924488ff6e1045022210b1212000b000906003ccc84416240610c4228844241284218221b610c84436118212b600c201b60086009000b60084f22e101d0057ff81f7167f32f12400b77047f084f26000b00090009002f6e241a0101010101010100000000000000000100010100000000000808fdd101000b5019000906003a54",
+      "replacement_hex": "e1013416d2098f09604321497101c9f08810890650226117a005210924488ff6e1045022210b1212000b000906003cd084416240610c4228844241284218221b610c84436118212b600c201b60086009000b60084f22e101d0057ff81f7167f32f12400b77047f084f26000b00090009002f6e001a0101010101010100000000000000000100010100000000000808fdd101000b5019000906003a58",
       "original_sha256": "8b397e789a315afd0a187c2a6a7bc917b02bcab4654d5e2ace2758a3a1484718",
-      "replacement_sha256": "9de9b365000abcd09419a31fc1d28b4c6c33980121dcab3e4c780a12d5f0ac4a",
+      "replacement_sha256": "164a3fed44a256420469eeef4ddfdf5550e7f1a1a3a6614a1d66505d176d76f2",
       "linked_section": ".console_fs_read",
       "original_entries_verified_disabled": true,
       "audit_source_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c"
@@ -2788,11 +2788,11 @@
       "raw_offset": 1024000,
       "payload_offset": 1007616,
       "runtime_address": 101687296,
-      "bytes": 2444,
-      "original_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
-      "replacement_hex": "d21dd11e325c42082f86322c312c63114311613dd31a08297801633023388f0924488b03e8016083000b68f6355c2451aff9e8018df86083931c666d2139216b24116343d10f737e312c6111216b60138131608388028be5d10b312c6111216b6013d10a8141321c6121261b60638132afda60837fff00091fffffe026070ad4260764fc26070ad826070ad626070ada2f8668532f9669632fa66a432fb66b732fc6ec002fd66d432fe6de174f2265d425588f1ee600d1154c016083391c490830c84908e83f49082809c940389c4018d90d388c4001380c65a425588f0e64834f266ef66df66cf66bf66af669f6000b68f6655c4e0be400afd93c0c66b3490b655c300cafe8380c002f6648004bcf802f86e000d30fe20cd70f2f966173d80f71b8e624383c658324488d0e351c69112591210146108ff67102910a421073c88fec371c69f6000b68f665512151aff246100080da1835cc25e7ca7c002ff000d1055218d1051124d205522e1125e20011271126000b000906003c50002f6fd40600379c4c4f4144494e4700504c454153452057414954002f86e3002f962fa62fb6d13cd83c4f225613508588018b03d13a611021180329d1396011c8088d5a4315d13861108d02611c21188b53d1366010c8018f4fe700d13462119158622d32108b11d1326111611d31208b0cd2316221622d32108b07d12f6011c8018903d12e6011c8010729518121188f1de201d12b841e610c31268917913a36108d1423388f5d27788d2c6063618221188f5788048955508588018d52606388058b04d1205214d1203210894a618221188d12e222d31e61344210d71d611c311cd61d371c6771316c21718bf4d11b410b0009e100281218154f266bf66af669f6000b68f688048be1d10f5214d114afdc3210010000ff0600375c002f6fd4260764fc25f80004260ffc13260ffc1b260ffdd4260ffdd6260ffdd8260ffdd0260ffdd206009480060037d80600870c002f6bcc260ffcc025f8000006009130060051f86382d24023388f0a5128606388048d02e3011814e30128325382730118325383592c730118335284312839168f01629362131826299818978d1a39268f5de1206593609345094501c91f45096703771f6353e9006673460946014609363c649336268d0574014110370c335c8ff26943d325e600e708623372c0e120226141108ffc7202913b47108ff5331cda1fe700db1fe60ae56cd41f4a0be800d51e6483344c3986345c8d01e57ce52ee6004b0b7801608388208ff1e700e610d4174a0be56cd717e222d31742106174d516611c6635311c315c21618ff74210d113d214611021180129410841082211d11192076111212b2511af4e0009afb9e92000808000000906003c5025e7e578002f66d8002f6648002f67cc25e7e6b8002f67d4002f6bcc002f6b8825f80000260764fc25f80028260ffcc0d103e201e4011121d102412b00090009002f6fd4002f67585041555345440000524553554d45000052455455524e20544f205449544c45002f86e615d80e2f96694397184f22d40d480be52c29988f01e7009710e619d40a480be52c29988d02679399086793d407e61de52c61834f2669f6412b68f67000002f66d8002f6a78002f6a80002f6a88d1044f22410be400d103e20011214f26000b0009002f6758002f6fd42f862f962fa62fb62fc62fd62fe6d1154f226c117ffcd11460118801891ed113da13d91462a22a12d8136e922912db0d6d8228129115d0112b11400b2f2262f22a2229e228d22bc17f044f266ef66df66cf66bf66af669f6000b68f6d108afdf000970000609624026097148060648f806008e7806008e7c06008e8006008ba00606490800010000c00c000000003f3e3f3e02b000000000000000008000000080000000006000a0025f011f000300000000000000000000000000070001000100ff0080010000001014181d1e202138393a3b3c3d3e3f4d60616263686c7678797a7b7c88898d8e8f0000002f86d1214f2258126083c8018d07c802d11ee4206112410b00096083c8028d066083d11ae4216112410b00096083c8048904d116e4016112410b0009d114410b0009d114410b0009d113e706e658e532410be400d111e4ff61102118d110644a410b7401d10fe200e0002120d10e2121d10e2100d10e1124801f801ed10d410b0009d10d410b000906003ccc06003d880600454a06006df206009f580607652b060532d0060792be06097148060792af0600948006009664002f6cacdf01d002402b0009060c7c000600583c2f8624482f962fa62fb62fc62fd62fe68f0a6352eeff60e36ef66df66cf66bf66af669f6000b68f66043203bc8038ff1e11333168fee33668dec673377ec6073024ed14832108fe56243323c612371f06912612371f4611231768ddb39668ddaeeff3018e603306689d5662376f8686238168dd038968dce72fc6e22e2fd66e376ff36268dc662733218317666138d047201603388148f024210e20142108f0960636293ea0132868d09318631808bb1afb12592034c23388bacafef76018fa96743661376ff376c6b706d634b1163bc8d2d3d88e77f23796c333da68f9a7c036743371c77fe71fd66706013074c666c6b7c676827bb2778898c6693362836728b886623368836c28b84662336c836128b1766436b33362c7b044b108f0376ff72fdafc0323860730c6caff626c06b337b013bd689056c233c883cb28f0136268b01af68eeff6b4366333b2c760246108b0371fe3138afa6323a77ff6c70aff62bc4000954575a312f8668532f962fa62fb66b732fc66c63d0434f22400b5af66903d042d442400b000929988d102008890ed140d240218931208902d23f31208b06d13f3c108d0e60a3c8018d0c2bb8d13ce2002122e0004f266cf66bf66af669f6000b68f62bb88df6e000d1363c168bf2d234612221188b0ad33423121311131213131314131513161317e1012212d12e531139308937531339308936531539308d352aa88b04521772011127afd3e0006022e10270ff30168d2188028f2061a322122aa8d11ed2210017011a4008312cd21e8d1e300c320ce3001231658392214210635621328ffb71042aa88904d21661b2302c20121091d011afac0009e0006103afdd7102afdce000afdae001afd8e002032e2b3253267301123662136183afdc6823365d0600198c06064930060780581fffffff0028c0000029a0000000d97406003cec0000d973002effc0002c0000d1074f22511a21188906d406d206241bd1061255410b656360434f26000b000906003a28b00000000600375c060012702f86082ad5064f22d0066550d406400b655c6403d5056683d0054f26402b68f606003d50060032500600382c0600063c002f6f70",
-      "original_sha256": "0a2b2e4bb8c5597744fb1404a87b95346beabbaf01dadda712608b2ba888f017",
-      "replacement_sha256": "57aa1f603977cd896c342eba0503480e0682d6c452ce17b41d52bf860a04873d",
+      "bytes": 2436,
+      "original_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "replacement_hex": "d219d11a325c42082f86322c312c63114311613dd31608297801633023388f03355c2451a01ce801931d666d2139216b24116343d10f737e312c6111216b60138131608388028bedd10b312c6111216b6013d10a8141321c6121261b606381326083000b68f67fff1fffffe026070ad4260764fc26070ad826070ad626070ada2f8660532f9640192fa669732fb6d1124f22611021188b00605cd110e83f2809361c460846084608c940386c4018db0c388c4001380c6a4365a425588f0664834f266bf66af669f6000b68f666934b0b655c300caff0380c260764fc004bcf80002f66482f86e000d30fe20cd70f2f966173d80f71b8e624383c658324488d0e351c69112591210146108ff67102910a421073c88fec371c69f6000b68f665512151aff246100080da1835cc25e7ca7c002ff000d1055218d1051124d205522e1125e20011271126000b000906003c54002f6fcc060037a04c4f4144494e4700504c454153452057414954002f86e3002f962fa62fb6d13cd83c4f225613508588018b03d13a611021180329d1396011c8088d5a4315d13861108d02611c21188b53d1366010c8018f4fe700d13462119158622d32108b11d1326111611d31208b0cd2316221622d32108b07d12f6011c8018903d12e6011c8010729518121188f1de201d12b841e610c31268917913a36108d1423388f5d27788d2c6063618221188f5788048955508588018d52606388058b04d1205214d1203210894a618221188d12e222d31e61344210d71d611c311cd61d371c6771316c21718bf4d11b410b0009e100281218154f266bf66af669f6000b68f688048be1d10f5214d114afdc3210010000ff06003760002f6fcc260764fc25f80004260ffc13260ffc1b260ffdd4260ffdd6260ffdd8260ffdd0260ffdd206009480060037dc0600870c002f6ba8260ffcc025f8000006009130060051f86382d24123388f0a5128606388048d02e3011814e30128325382730118325383592c730118335284312839168f01629362131826299818978d1a39268f5de1206593609345094501c91f45096703771f6353e9006673460946014609363c649336268d0574014110370c335c8ff26943d326e600e708623372c0e120226141108ffc7202913b47108ff5331cda20e700db20e60a9534d4204a0be800d51f6483344c3986345c8d01e57ce52ee6004b0b7801608388208ff1e7009522d4184a0be610d718e222d31842106174d517611c6635311c315c21618ff74210d114d215611021180129410841082211d11292096111212b2511af4e0009afb9e9200080666962678000000906003c5425e7e578002f66c8002f6648002f67a025e7e6b8002f67a8002f6ba8002f6b6425f80000260764fc25f80028260ffcc0d103e201e4011121d102412b00090009002f6fcc002f672c5041555345440000524553554d45000052455455524e20544f205449544c45002f86d8102f96694397194f229518d40e480be61529988f01e70097109510d40b480be61929988d026793990867939508e61dd40761834f2669f6412b68f6700026291f25002f66c8002f6a50002f6a58002f6a60d1044f22410be400d103e20011214f26000b0009002f672c002f6fcc2f862f962fa62fb62fc62fd62fe6d1154f226c117ffcd11460118801891ed113da13d91462a22a12d8136e922912db0d6d8228129115d0112b11400b2f2262f22a2229e228d22bc17f044f266ef66df66cf66bf66af669f6000b68f6d108afdf000970000609624026097148060648f806008e7806008e7c06008e8006008ba00606490800010000c00c000000003f3e3f3e02b000000000000000008000000080000000006000a0025f011f000300000000000000000000000000070001000100ff0080010000001014181d1e202138393a3b3c3d3e3f4d60616263686c7678797a7b7c88898d8e8f0000002f86d1214f2258126083c8018d07c802d11ee4206112410b00096083c8028d066083d11ae4216112410b00096083c8048904d116e4016112410b0009d114410b0009d114410b0009d113e706e658e532410be400d111e4ff61102118d110644a410b7401d10fe200e0002120d10e2121d10e2100d10e1124801f801ed10d410b0009d10d410b000906003cd006003d880600454a06006df206009f580607652b060532d0060792be06097148060792af0600948006009664002f6c88df01d002402b0009060c7c000600583c2f8624482f962fa62fb62fc62fd62fe68f0a6352eeff60e36ef66df66cf66bf66af669f6000b68f66043203bc8038ff1e11333168fee33668dec673377ec6073024ed14832108fe56243323c612371f06912612371f4611231768ddb39668ddaeeff3018e603306689d5662376f8686238168dd038968dce72fc6e22e2fd66e376ff36268dc662733218317666138d047201603388148f024210e20142108f0960636293ea0132868d09318631808bb1afb12592034c23388bacafef76018fa96743661376ff376c6b706d634b1163bc8d2d3d88e77f23796c333da68f9a7c036743371c77fe71fd66706013074c666c6b7c676827bb2778898c6693362836728b886623368836c28b84662336c836128b1766436b33362c7b044b108f0376ff72fdafc0323860730c6caff626c06b337b013bd689056c233c883cb28f0136268b01af68eeff6b4366333b2c760246108b0371fe3138afa6323a77ff6c70aff62bc4000954575a312f8668532f962fa62fb66b732fc66c63d0434f22400b5af66903d042d442400b000929988d102008890ed140d240218931208902d23f31208b06d13f3c108d0e60a3c8018d0c2bb8d13ce2002122e0004f266cf66bf66af669f6000b68f62bb88df6e000d1363c168bf2d234612221188b0ad33423121311131213131314131513161317e1012212d12e531139308937531339308936531539308d352aa88b04521772011127afd3e0006022e10270ff30168d2188028f2061a322122aa8d11ed2210017011a4008312cd21e8d1e300c320ce3001231658392214210635621328ffb71042aa88904d21661b2302c20121091d011afac0009e0006103afdd7102afdce000afdae001afd8e002032e2b3253267301123662136183afdc6823365d0600199006064930060780581fffffff0028c0000029a0000000d97406003cf00000d973002effc0002c0000d1074f22511a21188906d406d206241bd1061255410b656360434f26000b000906003a2cb000000006003760060012902f86082ad5064f22d0066550d406400b655c6403d5056683d0054f26402b68f606003d5006003254060038300600063c002f6f4c2448e0008f05e10c000b000941108d037001024c22288bf9000b0009",
+      "original_sha256": "e7f76a1e1d85735ae5e6932a6e5d78d66c2eab4b47a8877f1deaae3990db17a8",
+      "replacement_sha256": "f0487b02706eda5a0253f58bce6bc3a7ee3734ab74296f0ba3e0ebc394a53658",
       "runtime_destination": 3106376,
       "runtime_reservation": [
         3106376,
@@ -2819,9 +2819,9 @@
       "runtime_address": 100691044,
       "bytes": 182,
       "original_hex": "2fe62fd62fc62fb62fa62f962f864f22d33e6030600c88048b44e102d23c2210d13c410be408d33c430b0009d53bee046c50645374106240622c22e88d036ccc8454600c3c0cd336430b0009d235420be40fed00d43168439b57694379106a437a0464806390633c23e88d03644c62a0622c342c63cd644d33408b06d22a420be4017d0163dd33b38bebd328430be40f4f2668f6d22669f66af66bf66cf66df6422b6ef64f2668f669f66af66bf66cf66df6000b6ef6",
-      "replacement_hex": "d0072f86082ad4074f22d507400b00096403d5066683d0064f26402b68f60009060032740600382c06003d0006000674002f6f70d00867632f8666536543d407082a4f22400b00096403d5056683d0054f26402b68f60009060032e40600382c06000644002f6f70d00b66432f86082a4f22d50ad40a400b000940118d086583d108600bd208d4091125d109410b240b4f26000b68f6000906002f0c06003a8406003d000600375c0600066466400000060012700000",
+      "replacement_hex": "d0072f86082ad4074f22d507400b00096403d5066683d0064f26402b68f60009060032780600383006003d0006000674002f6f4cd00867632f8666536543d407082a4f22400b00096403d5056683d0054f26402b68f60009060032e80600383006000644002f6f4cd00b66432f86082a4f22d50ad40a400b000940118d086583d108600bd208d4091125d109410b240b4f26000b68f6000906002f1006003a8806003d00060037600600066466400000060012900000",
       "original_sha256": "71c547945eeab76ba504ff197545ac92e955a832bc76db454c80c8ddb662e844",
-      "replacement_sha256": "6c08a8fb8797db3a1a6533f2035df140b8a07c8ab2ccf7bb6e6081568c1a20c4",
+      "replacement_sha256": "f0539518929ae457abb23bc8cf5729b9271dbd71ec8f5a9f790e4d18c60bc2fd",
       "linked_section": ".console_statistics",
       "retirement_proof": "statistics_cave"
     },
@@ -2832,9 +2832,9 @@
       "runtime_address": 101075248,
       "bytes": 116,
       "original_hex": "4352454449542000435245444954532000ffffff2000ffff2f00ffff2020202020202020202020202000ffff4652454520504c415900ffff20202020202020202020202020202020202020202020202000ffffff2020202020202020202020202020202020202020202020202020202000ffffff",
-      "replacement_hex": "d110601088058f19e00061419218611d31208b135242d10c32108b0f5141d20b31208b0b5343d20a33208b076112d2093120d209002931200129201b000b000900800009060792a5060085e6060c77a8060c740006051bb806051d304f22e100d0037ffc400b2f127f044f26000b0009002f6e24",
+      "replacement_hex": "d110601088058f19e00061419218611d31208b135242d10c32108b0f5141d20b31208b0b5343d20a33208b076112d2093120d209002931200129201b000b000900800009060792a5060085e6060c77a8060c740006051bb806051d304f22e100d0037ffc400b2f127f044f26000b0009002f6e00",
       "original_sha256": "5d26dd38ab47e2ff8f8b70b79e8aa45a45d6ef7d7714eb2503c51362b9cb1ec2",
-      "replacement_sha256": "404c9638aa847a860f195ed3e5f3a639d08d84a8b69a718f46c0732d72b6a99d",
+      "replacement_sha256": "576af6156937d9bd9098292f849d328f4683dda6ccd2a71d34933d6a4f6d60ec",
       "linked_section": ".console_credit_data",
       "retirement_proof": "retired_aux_data"
     },
@@ -2845,9 +2845,9 @@
       "runtime_address": 101075372,
       "bytes": 16,
       "original_hex": "46696c65206e6f7420466f756e6400ff",
-      "replacement_hex": "d102e2002122000b0009000906003cec",
+      "replacement_hex": "d102e2002122000b0009000906003cf0",
       "original_sha256": "c01a72689a2bd1150e4619eca35f6812d2b5cb630c4391a18f0d09360c98f0cc",
-      "replacement_sha256": "7586f2776619e0d907fab44ea765fd5b69643990c3bd81f97868fb7976a2a86a",
+      "replacement_sha256": "a6cf188332576a029a16acc814c1fc805971a041feee40620352c1460a4f14f5",
       "linked_section": ".console_fs_error",
       "retirement_proof": "retired_aux_data"
     },
@@ -2858,9 +2858,9 @@
       "runtime_address": 100702932,
       "bytes": 24,
       "original_hex": "2620740262407601262076018ff57402d412d314432b0009",
-      "replacement_hex": "d1034f22114b115f052ad102410b00090600948006001270",
+      "replacement_hex": "d1034f22114b115f052ad102410b00090600948006001290",
       "original_sha256": "1a0932dd266b7919ce8eb32117fb9508a22c67167bab927723f334f94eec781f",
-      "replacement_sha256": "5ab3446dc824c66af2f8106e68ce119f65272dd3232294c9b3607614555339a1",
+      "replacement_sha256": "7c294365041650fa6cf92f335b780f4215f44cd60461e871b4882bc84577c55b",
       "linked_section": ".console_acct_tail",
       "retirement_proof": "retired_aux_data"
     },
@@ -2871,9 +2871,9 @@
       "runtime_address": 100702968,
       "bytes": 24,
       "original_hex": "2620740262407601262076018ff57402d409d30e432b0009",
-      "replacement_hex": "d101e0ff000b214206003c5050524f4752414d2e42494e00",
+      "replacement_hex": "d101e0ff000b214206003c5450524f4752414d2e42494e00",
       "original_sha256": "b0374b35c8f2fd950b345e7b15f0991bcb035baa37e3aee229fc5d24cb016522",
-      "replacement_sha256": "b93fbd0cc79c4d64b792e30198096441e8bc7dd696182386de3ab4d59bb562c0",
+      "replacement_sha256": "61739070752938da4db6a0ee4035c011ab0fc60196e86028b60a2ac8443499c1",
       "linked_section": ".console_capa_tail",
       "retirement_proof": "retired_aux_data"
     },
@@ -2884,9 +2884,9 @@
       "runtime_address": 100703020,
       "bytes": 28,
       "original_hex": "2214000100200000000380000603fec0221800010000800006040044",
-      "replacement_hex": "4f22d0057ff81f7167632f52400be6007f084f26000b0009060019c0",
+      "replacement_hex": "4f22d0057ff81f7167632f52400be6007f084f26000b0009060019c4",
       "original_sha256": "844587421d7efb6dd89710602304e528f2688da64bb640210ce88cad63a8f8d5",
-      "replacement_sha256": "7de345f0c1e2d10fe568147d4c0c4fd36394d21aa1619ee7f350094b3cab662e",
+      "replacement_sha256": "c4f839730eb783e94b6bc9c15be4c36f41061197edc5797b42188c5d04cffab1",
       "linked_section": ".console_table_pool",
       "retirement_proof": "retired_aux_data"
     },
@@ -4663,7 +4663,7 @@
     "game_mask": 251662080,
     "pending_report_offset": 68,
     "producer": {
-      "address": 100677344,
+      "address": 100677348,
       "bytes": 84
     },
     "consumer": {
@@ -4671,7 +4671,7 @@
       "bytes": 48
     },
     "marker": {
-      "address": 100677344,
+      "address": 100677348,
       "bytes": 84
     },
     "private_press_addresses": [
@@ -4691,18 +4691,18 @@
     "state_address": 100701312,
     "state_bytes": 64,
     "resident_bytes": 1604,
-    "resident_sha256": "62686fbe3f8014c44f71e5f3130109d6fff694f448511788e3ae06c82dc6e262",
+    "resident_sha256": "e127b342591b007ec5e102ad4a7b3b3685268d0608aed65cfeaf679364a08497",
     "auxiliary_bytes": 258,
-    "auxiliary_sha256": "bf858730c0a94f2ddc0fa3fb75ef4644da7483aa5b6d3afa9e7af62b432fc075",
-    "runtime_bytes": 2444,
-    "runtime_sha256": "57aa1f603977cd896c342eba0503480e0682d6c452ce17b41d52bf860a04873d",
+    "auxiliary_sha256": "c31755fa87e65ed32934971e83892d3732fdd688a6d4cd8355fae17825ffdcf1",
+    "runtime_bytes": 2436,
+    "runtime_sha256": "f0487b02706eda5a0253f58bce6bc3a7ee3734ab74296f0ba3e0ebc394a53658",
     "runtime_span": [
       3106376,
-      3108852
+      3108844
     ],
     "runtime_carrier_raw_span": [
       1024000,
-      1026444
+      1026436
     ],
     "runtime_memory_audit": {
       "schema": 1,
@@ -6111,13 +6111,13 @@
       {
         "section": ".console_fs_init",
         "bytes": 156,
-        "sha256": "737dc80a21efd4143fcc5abd4776fc57099bb90220b286b3aaa59a333ed8973f",
+        "sha256": "f033f82d9391636ea760acad4a53d702b9cc4e0dcc8340cf98cd3afea218f1d2",
         "address": 100701728
       },
       {
         "section": ".console_fs_read",
         "bytes": 156,
-        "sha256": "9de9b365000abcd09419a31fc1d28b4c6c33980121dcab3e4c780a12d5f0ac4a",
+        "sha256": "164a3fed44a256420469eeef4ddfdf5550e7f1a1a3a6614a1d66505d176d76f2",
         "address": 100701896
       },
       {
@@ -6131,37 +6131,37 @@
       {
         "section": ".console_statistics",
         "bytes": 182,
-        "sha256": "6c08a8fb8797db3a1a6533f2035df140b8a07c8ab2ccf7bb6e6081568c1a20c4",
+        "sha256": "f0539518929ae457abb23bc8cf5729b9271dbd71ec8f5a9f790e4d18c60bc2fd",
         "address": 100691044
       },
       {
         "section": ".console_credit_data",
         "bytes": 116,
-        "sha256": "404c9638aa847a860f195ed3e5f3a639d08d84a8b69a718f46c0732d72b6a99d",
+        "sha256": "576af6156937d9bd9098292f849d328f4683dda6ccd2a71d34933d6a4f6d60ec",
         "address": 101075248
       },
       {
         "section": ".console_fs_error",
         "bytes": 16,
-        "sha256": "7586f2776619e0d907fab44ea765fd5b69643990c3bd81f97868fb7976a2a86a",
+        "sha256": "a6cf188332576a029a16acc814c1fc805971a041feee40620352c1460a4f14f5",
         "address": 101075372
       },
       {
         "section": ".console_acct_tail",
         "bytes": 24,
-        "sha256": "5ab3446dc824c66af2f8106e68ce119f65272dd3232294c9b3607614555339a1",
+        "sha256": "7c294365041650fa6cf92f335b780f4215f44cd60461e871b4882bc84577c55b",
         "address": 100702932
       },
       {
         "section": ".console_capa_tail",
         "bytes": 24,
-        "sha256": "b93fbd0cc79c4d64b792e30198096441e8bc7dd696182386de3ab4d59bb562c0",
+        "sha256": "61739070752938da4db6a0ee4035c011ab0fc60196e86028b60a2ac8443499c1",
         "address": 100702968
       },
       {
         "section": ".console_table_pool",
         "bytes": 28,
-        "sha256": "7de345f0c1e2d10fe568147d4c0c4fd36394d21aa1619ee7f350094b3cab662e",
+        "sha256": "c4f839730eb783e94b6bc9c15be4c36f41061197edc5797b42188c5d04cffab1",
         "address": 100703020
       }
     ],
@@ -6218,9 +6218,9 @@
   ],
   "timing_full_slot_address": 100679048,
   "timing_full_target_symbol": "_full_timing_service",
-  "timing_full_target_address": 100669044,
-  "timing_full_clock_address": 100678264,
-  "timing_full_backup_error_address": 100678224,
+  "timing_full_target_address": 100669076,
+  "timing_full_clock_address": 100678268,
+  "timing_full_backup_error_address": 100678228,
   "timing_record_start_enabled": false,
   "start_edge_extra_patches": 1,
   "pending_start_report_offset": null,
@@ -6257,9 +6257,9 @@
       "original_slot": 100664880,
       "symbol": "_twc_trap_630",
       "symbol_offset": 0,
-      "address": 100667908,
+      "address": 100667940,
       "bytes": 8,
-      "branch_target": 100667924,
+      "branch_target": 100667956,
       "encoded_hex": "2f06e00ca0040009"
     },
     {
@@ -6267,9 +6267,9 @@
       "original_slot": 100664968,
       "symbol": "_twc_trap_688",
       "symbol_offset": 0,
-      "address": 100667916,
+      "address": 100667948,
       "bytes": 8,
-      "branch_target": 100667924,
+      "branch_target": 100667956,
       "encoded_hex": "2f06e022a0000009"
     }
   ],
@@ -9101,7 +9101,7 @@
     ],
     "resident_kernel": [
       100666624,
-      100678896
+      100678900
     ],
     "private_stv_window": [
       100678912,
@@ -9113,7 +9113,7 @@
     ],
     "kernel_stage_transient": [
       2621440,
-      2632284
+      2632288
     ],
     "full_program_stage_after_kernel_installed": [
       2097152,

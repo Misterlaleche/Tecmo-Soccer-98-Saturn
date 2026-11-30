@@ -28,7 +28,7 @@
     {
       "iso_path": "/0.BIN;1",
       "bytes": 37466,
-      "sha256": "bf4019752a24a06fac4c671d939b09e4d36fdacb553dfb99923c68ade107f348",
+      "sha256": "04fb252affc7a028495c200f3e0216b10390c5dcd4a80a099dc29331d7d929c8",
       "extent_lba": 29,
       "matches_source": true
     },
@@ -405,8 +405,8 @@
     },
     {
       "iso_path": "/KERNEL.BIN;1",
-      "bytes": 10844,
-      "sha256": "5201d87cb41adc5b253bf925ea646ce396bbde72475f6baa923b78b779f61047",
+      "bytes": 10848,
+      "sha256": "9b73c2444fc52aec762b498d5d8afd2d6435cc06ddbab7e356191ad5faf71e43",
       "extent_lba": 932,
       "matches_source": true
     },
@@ -742,7 +742,7 @@
     {
       "iso_path": "/PROGRAM.BIN;1",
       "bytes": 1015808,
-      "sha256": "5d2c01183efded02553092be072e17072cad8221825479ec5c234fc673ed6c15",
+      "sha256": "3c8ac928546eb0b9b11e6ac59fd76633c540e5c35de7977d92a4b3d08cefa4a7",
       "extent_lba": 1883,
       "matches_source": true
     },
@@ -1589,7 +1589,7 @@
     {
       "iso_path": "/TRANSFER.BIN;1",
       "bytes": 604,
-      "sha256": "e9949844684fd890027c70be4512cd8491588d4c97add3ba299789e812757f51",
+      "sha256": "83c12061b107df14c4b011774e6246d0dcef2159ed623823f7e07c99a1fc6269",
       "extent_lba": 6545,
       "matches_source": true
     },
@@ -1722,7 +1722,7 @@
   ],
   "elf": {
     "path": "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/game.elf",
-    "sha256": "972e44b0e5378697ef7c9019018ecfe4ec14ea3653cfedc2cdda340bfe5ab989",
+    "sha256": "6df8785fe2dcd019a07caff15f3b6f50d5a27108bdfb87f256591538d4238fa2",
     "entry": "0x6004000",
     "checks": {
       "executable_sh2_big_endian": true,
@@ -2951,11 +2951,11 @@
   "images": {
     "game.iso": {
       "bytes": 14450688,
-      "sha256": "4e19383931ce531915eea30276d6c6ce8a5089181fdf000d154e97b6d322ae9e"
+      "sha256": "bb72dc8a2adb3505ce0a65ab8a4aa60e4953c471b7cc05f749dde8c88380e1e5"
     },
     "game.bin": {
       "bytes": 16595712,
-      "sha256": "a242ecc78fe6b947cc40bc53de1f70b187196022cbd608b3669f8c32cdc5d736"
+      "sha256": "1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8"
     },
     "game.cue": {
       "bytes": 88,

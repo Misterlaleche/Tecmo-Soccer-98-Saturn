@@ -140,6 +140,9 @@ SECTIONS {
     *console_lz_codec.o(.text.twc_lz_unpack)
     *console_kit_cache.o(.text.access_cache)
     *kernel.o(.text.backup_result .text.native_backup_base_service)
+    /* Native filename lookups begin after boot copied this runtime blob.
+     * The Jo bootstrap uses its own CD implementation before takeover. */
+    *backend_twc_cd_reader.o(.text.name_size)
     . = ALIGN(4);
     _console_runtime_binary_end = .;
   }

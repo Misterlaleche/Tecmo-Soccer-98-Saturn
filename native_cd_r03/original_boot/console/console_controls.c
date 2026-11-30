@@ -196,7 +196,11 @@ void twc_console_scheduler(void)
         if (scene == 5u) request_title();
     } else if (scene == 5u && players && players <= 3u &&
                TWC_CONSOLE_STATE->screen == TWC_CONSOLE_GAME &&
-               TWC_CONSOLE_R8(0x060792afu) == 1u) {
+               TWC_CONSOLE_R8(0x060792afu) == 1u &&
+               /* Join can retain match_active while task2 becomes selector.
+                * Retirement clears status but deliberately retains entry. */
+               TWC_CONSOLE_R16(0x06078058u) != 0u &&
+               TWC_CONSOLE_R32(0x06078060u) == 0x0600d114u) {
         if (players & 1u) start = TWC_CONSOLE_R16(0x06077f6cu);
         if (players & 2u) start |= TWC_CONSOLE_R16(0x06077f6eu);
         if ((start & KEY_START) && pause_menu(players)) request_title();

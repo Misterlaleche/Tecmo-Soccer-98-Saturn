@@ -76,8 +76,13 @@ static void setup(void)
     /* Repeated synthetic descriptors distinguish top/bottom and width. */
     for(i=32;i<128;++i) {
         unsigned a=0x06070ad4u+(i-32u)*8u;
-        TWC_CONSOLE_R16(a)=(unsigned short)(0x8000u|i);
+        /* All letters used by our labels are two cells except I; spaces
+         * and progress glyphs are one. The source contract checks EPR. */
+        unsigned narrow=i=='I' || i==' ' || i=='.' || i=='|';
+        TWC_CONSOLE_R16(a)=(unsigned short)((narrow?0x8000u:0u)|i);
+        TWC_CONSOLE_R16(a+2)=(unsigned short)(0x200u+i);
         TWC_CONSOLE_R16(a+4)=(unsigned short)(0x100u+i);
+        TWC_CONSOLE_R16(a+6)=(unsigned short)(0x300u+i);
     }
     twc_kernel_report.phase=TWC_KERNEL_READING;
     twc_kernel_report.log_sequence=2;
@@ -294,11 +299,53 @@ static int native_font(void)
     TWC_CONSOLE_R16(0x06070ad4u+('L'-32u)*8u+4u)=0x008eu;
     TWC_CONSOLE_R16(0x06070ad4u+('L'-32u)*8u+6u)=0x009au;
     twc_console_runtime_tick();
-    CHECK(*model_cell(104,10)==0x83u && *model_cell(105,10)==0u);
-    CHECK(*model_cell(104,11)==0x8eu && *model_cell(105,11)==0x9au);
-    CHECK(*model_cell(106,10)=='O' && *model_cell(106,11)==0x100u+'O');
+    CHECK(*model_cell(102,10)==0x83u && *model_cell(103,10)==0u);
+    CHECK(*model_cell(102,11)==0x8eu && *model_cell(103,11)==0x9au);
+    CHECK(*model_cell(104,10)=='O' && *model_cell(104,11)==0x100u+'O');
+    CHECK(*model_cell(105,10)==0x200u+'O' && *model_cell(105,11)==0x300u+'O');
     CHECK(TWC_CONSOLE_R16(0x25f80028u)==0u);
     CHECK(TWC_CONSOLE_R16(0x25f80030u)==0xc00cu);
+    return 0;
+}
+static int label_matches_native_width(const char *label,unsigned center,unsigned y,unsigned style)
+{
+    const char *p=label;
+    unsigned width=0,x,mode=TWC_CONSOLE_R8(0x060764fcu);
+    while(*p) {
+        unsigned c=(unsigned char)*p++;
+        width+=!mode || (TWC_CONSOLE_R16(0x06070ad4u+(c-32u)*8u)&0x8000u)?1u:2u;
+    }
+    x=center-width/2u;
+    while(*label) {
+        unsigned c=(unsigned char)*label++,a=0x06070ad4u+(c-32u)*8u;
+        if(!mode) { CHECK(*model_cell(x++,y)==c*2u); continue; }
+        CHECK(*model_cell(x,y)==((TWC_CONSOLE_R16(a)&0x7fffu)|style));
+        CHECK(*model_cell(x,y+1)==(TWC_CONSOLE_R16(a+4u)|style));
+        if(!(TWC_CONSOLE_R16(a)&0x8000u)) {
+            CHECK(*model_cell(x+1,y)==(TWC_CONSOLE_R16(a+2u)|style));
+            CHECK(*model_cell(x+1,y+1)==(TWC_CONSOLE_R16(a+6u)|style));
+            ++x;
+        }
+        ++x;
+    }
+    return 0;
+}
+static int fixed_label_positions(void)
+{
+    unsigned mode;
+    for(mode=0;mode<2;++mode) {
+        setup(); TWC_CONSOLE_R8(0x060764fcu)=(unsigned char)mode;
+        twc_console_runtime_tick();
+        CHECK(!label_matches_native_width("LOADING",108,10,0));
+        CHECK(!label_matches_native_width("PLEASE WAIT",108,16,0));
+        twc_console_pause_begin(); twc_console_pause_draw(0);
+        CHECK(!label_matches_native_width("PAUSED",44,21,0x7000u));
+        CHECK(!label_matches_native_width("RESUME",44,25,0x7000u));
+        CHECK(!label_matches_native_width("RETURN TO TITLE",44,29,0));
+        twc_console_pause_draw(1);
+        CHECK(!label_matches_native_width("RESUME",44,25,0));
+        CHECK(!label_matches_native_width("RETURN TO TITLE",44,29,0x7000u));
+    }
     return 0;
 }
 static int every_segment(void)
@@ -327,6 +374,7 @@ int main(int argc,char **argv)
     if(!strcmp(argv[1],"pause")) return pause_restore();
     if(!strcmp(argv[1],"join")) return join_preserves();
     if(!strcmp(argv[1],"font")) return native_font();
+    if(!strcmp(argv[1],"labels")) return fixed_label_positions();
     if(!strcmp(argv[1],"segments")) return every_segment();
     return 2;
 }

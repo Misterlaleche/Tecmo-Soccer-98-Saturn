@@ -129,6 +129,11 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
                 or runtime_bss_start != runtime_binary_end or runtime_bss_end != symbols["_console_runtime_end"]["address"]
                 or runtime_binary_end-runtime_start != len(console_runtime) or len(console_runtime) & 3):
             raise ValueError("Console runtime initialized/BSS reservation differs")
+        name_helper = symbols.get("_name_size", {})
+        if (name_helper.get("bytes") != 28
+                or not runtime_start <= name_helper.get("address", 0)
+                < name_helper.get("address", 0)+28 <= runtime_binary_end):
+            raise ValueError("Native filename helper is outside the installed persistent runtime")
         if (symbols["_cd_scratch_start"]["address"] != 0x002ff000
                 or symbols["_cd_scratch_end"]["address"] != 0x002ff800
                 or symbols["_twc_cd_scratch"] != {"address": 0x002ff000, "bytes": 2048}):

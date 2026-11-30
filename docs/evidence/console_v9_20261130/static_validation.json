@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "scope": "Frozen build M static checks; runtime acceptance recorded separately",
+  "bin_sha256": "1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8",
+  "payload_tests": 17,
+  "linked_elf_tests": 5,
+  "read_file_tests": 12,
+  "capacity_addresses_and_aliases": 25165828,
+  "disc_checks": 10,
+  "compiler_diagnostics": 0,
+  "logs": [
+    {
+      "path": "m_payload_guards.txt",
+      "sha256": "730addda9df8be19d49522614194cd278008f48398d55396932fff24e9f6b161"
+    },
+    {
+      "path": "m_linked_layout.txt",
+      "sha256": "3872f5a85da677f909ec5c55a5821758c34e2394460567a29f8043b480cc1105"
+    },
+    {
+      "path": "m_read_file.txt",
+      "sha256": "a35a9111069d50a40afedf50d2385ab9584201ceeda7c459b7e1ca21961c9a44"
+    },
+    {
+      "path": "m_capacity.txt",
+      "sha256": "02a4d5d34616d7682c47bc9379531d460cf381fcad4dc2252e68854fa97f207c"
+    },
+    {
+      "path": "m_runtime_helper_lifetime.json",
+      "sha256": "4b88a35bebef28149827f0ed7050b5a337a2c62fba0f884c0b57c699b49a117e"
+    }
+  ]
+}

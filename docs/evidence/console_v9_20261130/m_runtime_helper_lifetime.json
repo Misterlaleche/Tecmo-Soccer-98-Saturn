@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "scope": "Static lifetime review, no emulator execution",
+  "helper": "backend/twc_cd_reader.c:name_size",
+  "callers": [
+    "twc_cd_find_root",
+    "twc_cd_find",
+    "twc_cd_kit_key"
+  ],
+  "bootstrap_elf_native_cd_symbols": 0,
+  "install_order": [
+    "TRANSFER copies PROGRAM and purges/disables cache",
+    "twc_kernel_boot copies carrier into runtime",
+    "runtime/kernel BSS initialization",
+    "native callback bindings and original entry06004000",
+    "native CD lookups"
+  ],
+  "kernel_source_sha256": "d770378ce1e5a6ecc57f6eec4733606cda4698d8bab2cecf9cdd6bd14c969677",
+  "reader_source_sha256": "c171c0189d9d6ffac98d46d7024f69791dfa05bd5ede099a36a99e2467a7bb7e",
+  "native_CD_callbacks_before_install": false,
+  "font_metrics_sources_match_reviewed_proposal": true
+}

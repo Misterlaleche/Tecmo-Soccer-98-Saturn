@@ -13,6 +13,7 @@ CASES = (
     "inactive_start_joins", "pause_resume", "long_pause_and_resume_release",
     "p2_pause_cancel", "inactive_buttons_do_not_control_pause",
     "both_active_players_can_pause", "no_pause_during_selection", "return_from_menu",
+    "join_selector_keeps_start_for_original", "retired_match_controller_cannot_pause",
     "pause_chord_from_other_pad", "same_pad_chord", "chord_does_not_cascade",
     "closes_only_open_intervals", "abort_restores_attract_and_clears_retired_prompt",
     "invalid_rtc_frame_is_untouched", "unexpected_bios_return_traps",
@@ -74,7 +75,16 @@ class ConsoleControlsTests(unittest.TestCase):
                     walk(child)
 
         walk(contract)
-        self.assertEqual(len(checked), 30)
+        self.assertEqual(len(checked), 38)
+        lifetime = contract["match_controller_gate"]
+        body = lifetime["controller_body"]
+        begin = int(body["begin"], 16) - 0x06000000
+        end = int(body["end_exclusive"], 16) - 0x06000000
+        self.assertEqual(hashlib.sha256(raw[begin:end]).hexdigest(), body["sha256"])
+        entry = int(lifetime["required_entry"], 16).to_bytes(4, "big")
+        pointers = [offset for offset in range(0, len(raw) - 3, 2)
+                    if raw[offset:offset + 4] == entry]
+        self.assertEqual(pointers, [int(x, 16) for x in lifetime["all_entry_pointer_offsets"]])
 
 
 if __name__ == "__main__":

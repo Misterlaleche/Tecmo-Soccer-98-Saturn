@@ -98,10 +98,12 @@ def main():
             ("cd_exact_tail_and_index", "native_cd_r03/original_boot/tests", "test_cd_fast_path.py"),
             ("lossless_codec", "native_cd_r03/original_boot/tests", "test_lz_codec.py"),
             ("packed_resource_reads", "native_cd_r03/original_boot/tests", "test_kernel_packed_reads.py"),
+            ("destination_capacity_contract", "native_cd_r03/original_boot/tests", "test_destination_capacity.py"),
             ("packed_resource_manifest", "native_cd_r03/original_boot/tests", "test_packed_manifest.py"),
             ("selector_kit_cache", "native_cd_r03/original_boot/tests", "test_kit_cache.py"),
             ("capture_paths", "native_cd_r03/tests", "test_capture_paths.py"),
             ("repeated_sessions", "native_cd_r03/boot_analysis/native_backup/timing_full_inspection", "test_session_delta.py"),
+            ("release_package_identity", "tools", "test_package_console_release.py"),
         ]:
             command = [sys.executable, "-m", "unittest", "discover", "-s", folder, "-p", pattern]
             result = subprocess.run(command, cwd=ROOT, check=True, text=True, capture_output=True)

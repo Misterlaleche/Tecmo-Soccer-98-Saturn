@@ -43,6 +43,14 @@ class ConsoleLinkedLayout(unittest.TestCase):
             self.assertEqual(sections["."+name]["bytes"],hi-lo)
         self.assertTrue(report["cd_scratch_reuses_transfer_after_handoff"])
 
+    def test_native_filename_helper_is_in_the_copied_persistent_runtime(self):
+        helper=self.symbols["_name_size"]
+        self.assertEqual(helper["bytes"],28)
+        self.assertGreaterEqual(helper["address"],self.symbols["_console_runtime_start"]["address"])
+        self.assertLessEqual(helper["address"]+helper["bytes"],
+                             self.symbols["_console_runtime_binary_end"]["address"])
+        self.verify()
+
     def test_changed_export_cannot_be_mixed_with_current_elf(self):
         for name in ("console_runtime","console_fs_init","console_fs_read","console_fs_protected")+EXTRA_NAMES:
             e=dict(self.exports);e[name]=bytes([e[name][0]^1])+e[name][1:]

@@ -97,5 +97,26 @@ class LoadingDisplaySource(unittest.TestCase):
         self.assertEqual(record['source_completed_call']['return_pc'],0x0600870c)
         self.assertEqual(record['baseline_trace']['native_frame_span_inclusive'],[3190,3208])
 
+    def test_fixed_label_positions_follow_the_original_font_metrics(self):
+        rows=self.contract['font']['fixed_label_metrics']['labels']
+        self.assertEqual({r['label'] for r in rows},
+                         {'LOADING','PLEASE WAIT','PAUSED','RESUME','RETURN TO TITLE'})
+        for row in rows:
+            width=sum(1 if self.word(0x70ad4+(ord(c)-32)*8)&0x8000 else 2 for c in row['label'])
+            self.assertEqual(row['mode0_width'],len(row['label']))
+            self.assertEqual(row['mode1_width'],width)
+            self.assertEqual(row['left0'],row['center']-len(row['label'])//2)
+            self.assertEqual(row['left1'],row['center']-width//2)
+            self.assertEqual(int(row['packed_left'],16),row['left0']|(row['left1']<<8))
+        for c in set(''.join(r['label'] for r in rows)+'.|'):
+            native_narrow=bool(self.word(0x70ad4+(ord(c)-32)*8)&0x8000)
+            self.assertEqual(native_narrow,c in 'I .|',c)
+
+    def test_prepared_payload_keeps_the_guarded_font_descriptors(self):
+        path=BOOT/'cd/PROGRAM.BIN'
+        if not path.is_file():self.skipTest('No prepared PROGRAM payload is present')
+        program=path.read_bytes()
+        self.assertEqual(program[0x70ad4-0x4000:0x70dd4-0x4000],self.epr[0x70ad4:0x70dd4])
+
 
 if __name__=='__main__':unittest.main()

@@ -36,8 +36,8 @@ static unsigned glyph(volatile unsigned short *out,unsigned c,unsigned style)
 {
     unsigned a=0x26070ad4u+(c-32u)*8u;
     unsigned first=R16(a), width=(first&0x8000u)?1u:2u;
-    if (!FONT_MODE) { if(out) *out=(unsigned short)(c*2u); return 1; }
-    if(out) {
+    if (!FONT_MODE) { *out=(unsigned short)(c*2u); return 1; }
+    {
         out[0]=(unsigned short)((first&0x7fffu)|style);
         out[64]=(unsigned short)(R16(a+4u)|style);
         if(width==2u) {
@@ -48,13 +48,14 @@ static unsigned glyph(volatile unsigned short *out,unsigned c,unsigned style)
     return width;
 }
 
-static void text(const char *s,unsigned center,unsigned y,unsigned style)
+/* The five fixed labels have guarded EPR metrics. Packed low/high bytes
+ * hold their exact left columns for built-in/native font, respectively. */
+static void text(const char *s,unsigned position,unsigned y,unsigned style)
 {
-    const char *p=s;
-    unsigned width=0;
+    unsigned x=position&255u;
     volatile unsigned short *out;
-    while(*p) width+=glyph(0,(unsigned char)*p++,0);
-    out=cell(center-width/2u,y);
+    if(FONT_MODE) x=position>>8;
+    out=cell(x,y);
     while(*s) out+=glyph(out,(unsigned char)*s++,style);
 }
 
@@ -136,9 +137,9 @@ void twc_console_runtime_tick(void)
      * divide helper is available in the freestanding resident kernel. */
     filled=twc_arcade_progress_cells(done,total);
     for(y=10;y<18;++y) for(x=92;x<124;++x) *cell(x,y)=0;
-    text("LOADING",108,10,0);
+    text("LOADING",0x6669u,10,0);
     for(x=0;x<32;++x) glyph(cell(92+x,13),x<filled?'|':'.',0);
-    text("PLEASE WAIT",108,16,0);
+    text("PLEASE WAIT",0x6267u,16,0);
     registers(1);
 }
 
@@ -162,9 +163,9 @@ void twc_console_pause_begin(void)
 
 void twc_console_pause_draw(unsigned selected)
 {
-    text("PAUSED",44,21,0x7000u);
-    text("RESUME",44,25,selected?0u:0x7000u);
-    text("RETURN TO TITLE",44,29,selected?0x7000u:0u);
+    text("PAUSED",0x2629u,21,0x7000u);
+    text("RESUME",0x2629u,25,selected?0u:0x7000u);
+    text("RETURN TO TITLE",0x1f25u,29,selected?0x7000u:0u);
 }
 
 void twc_console_pause_end(void)

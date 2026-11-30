@@ -31,20 +31,23 @@ volatile TwcKernelReport twc_kernel_report;
 TwcCdReport twc_cd_status;
 static unsigned begin_calls,find_calls,read_calls,trap,encoded=1,bad_hash;
 static unsigned cache_gets,cache_puts,cache_hit,cache_corrupt;
+static unsigned find_failure,read_failure,trap_caller;
 static jmp_buf jumped;
 static volatile unsigned char io_flag;
 #define R8(A) io_flag
-static void stop(u32 code,u32 caller) {(void)caller;trap=code;longjmp(jumped,1);}
+static void stop(u32 code,u32 caller) {trap_caller=caller;trap=code;longjmp(jumped,1);}
 void twc_console_loading_begin(void) {
     assert(twc_kernel_report.phase==TWC_KERNEL_READING && !find_calls && !read_calls);++begin_calls;
 }
 int twc_cd_find_root(const char *name,TwcCdFile *file) {
     assert(begin_calls==1 && cache_gets==1 && !strcmp(name,"TEXTM1.DAT"));++find_calls;
+    if(find_failure){twc_cd_status.code=5;return -1;}
     file->lba=123u|(encoded?TWC_CD_FILE_PACKED:0u);
     file->size=encoded?sizeof(packed_data):sizeof(raw_data);return 0;
 }
 int twc_cd_read_bytes(twc_cd_u32 lba,twc_cd_u32 length,void *dst,twc_cd_u32 capacity) {
     assert(lba==123u && length<=capacity && begin_calls==1 && find_calls==1);++read_calls;
+    if(read_failure){twc_cd_status.code=6;return -1;}
     assert((uintptr_t)dst<0x00300000u || ((uintptr_t)dst>=0x06004000u && (uintptr_t)dst<0x06100000u));
     memcpy(dst,encoded?packed_data:raw_data,length);
     if(bad_hash)((unsigned char *)dst)[length-1]^=1;
@@ -122,6 +125,12 @@ int main(int argc,char **argv) {
     } else if(!strcmp(argv[1],"reserved")) {
         if(!setjmp(jumped)){read_file(name,(void *)0x002f6648u,0,1);assert(!"Expected reservation trap");}
         assert(trap==(0x13000000u|TWC_CD_NO_CAPACITY) && read_calls==0);
+    } else if(!strcmp(argv[1],"find_failure") || !strcmp(argv[1],"read_failure")) {
+        find_failure=!strcmp(argv[1],"find_failure");read_failure=!find_failure;
+        if(!setjmp(jumped)){read_file(name,dst,0x060086c8u,1);assert(!"Expected original CD failure");}
+        assert(trap==(find_failure?0x12000005u:0x14000006u));
+        assert(trap_caller==0x060086c8u && twc_kernel_report.files[0].result==(find_failure?5u:6u));
+        assert(!twc_kernel_report.completed_reads && !cache_puts);
     } else return 2;
     return 0;
 }
@@ -158,6 +167,8 @@ class KernelPackedReads(unittest.TestCase):
     def test_reserved_destination_never_reaches_cd_io(self):self.run_case("reserved")
     def test_cache_hit_keeps_logical_accounting_without_cd_lookup_or_read(self):self.run_case("cache_hit")
     def test_cache_hit_is_rehashed_before_completing_request(self):self.run_case("cache_corrupt")
+    def test_lookup_failure_preserves_result_and_game_caller(self):self.run_case("find_failure")
+    def test_read_failure_preserves_result_and_game_caller(self):self.run_case("read_failure")
 
 
 if __name__=="__main__":unittest.main()

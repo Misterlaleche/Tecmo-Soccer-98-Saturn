@@ -222,6 +222,7 @@ static void reset(unsigned scene, unsigned players)
     TWC_CONSOLE_R32(0x0600026cu) = 0x26c;
     for (task = 0; task < 37u; ++task)
         TWC_CONSOLE_R16(0x06078038u + task * 16u) = 0x80;
+    TWC_CONSOLE_R32(0x06078060u) = 0x0600d114u;
     twc_rtc_test_tcb[0] = 0x00800001u;
     twc_rtc_test_tcb[1] = 0x060c4be0u;
     twc_rtc_test_tcb[2] = 0x06036b78u;
@@ -344,13 +345,60 @@ static int inactive_buttons_do_not_control_pause(void)
 
 static int both_active_players_can_pause(void)
 {
-    reset(5, 3);
-    held(0, 0x0800);
-    TWC_CONSOLE_R16(0x06077f6eu) = 0x0800;
+    static const unsigned states[] = {0x40u, 0x80u, 0xa0u};
+    unsigned i;
+    for (i = 0; i < sizeof(states) / sizeof(states[0]); ++i) {
+        reset(5, 3);
+        /* Existing suspended, yielded and newly allocated match controllers
+         * all remain owned; pause must not depend on their wait countdown. */
+        TWC_CONSOLE_R16(0x06078058u) = (TwcConsoleU16)states[i];
+        held(0, 0x0800);
+        TWC_CONSOLE_R16(0x06077f6eu) = 0x0800;
+        frame(0, 0); frame(0x0100, 0); frame(0, 0);
+        twc_console_scheduler();
+        CHECK(begins == 1 && ends == 1 && twc_console_controls_state.resumes == 1);
+        CHECK(!boundary_error && !create_count);
+    }
+    return 0;
+}
+
+static int join_selector_keeps_start_for_original(void)
+{
+    unsigned player;
+    for (player = 0; player < 2u; ++player) {
+        reset(5, 3);
+        /* Exact K join-selector identity: match_active still1, both players
+         * selected, but task2 has been replaced by the selector/VS owner. */
+        TWC_CONSOLE_R16(0x06078058u) = 0x80u;
+        TWC_CONSOLE_R16(0x0607805au) = 1u;
+        TWC_CONSOLE_R32(0x0607805cu) = 0x060c7794u;
+        TWC_CONSOLE_R32(0x06078060u) = 0x060085e6u;
+        TWC_CONSOLE_R32(0x06078064u) = 0x060c7400u;
+        held(player ? 0u : 0x0800u, player ? 0x0800u : 0u);
+        TWC_CONSOLE_R16(0x06077f6cu + player * 2u) = 0x0800u;
+        /* Let an erroneous pause return, so the assertion names the defect. */
+        frame(0, 0); frame(0x0100, 0); frame(0, 0);
+        twc_console_scheduler();
+        CHECK(!begins && !twc_console_controls_state.pauses && scheduled == 1);
+        CHECK(TWC_CONSOLE_R16(0x06077f6cu + player * 2u) == 0x0800u);
+        CHECK(TWC_CONSOLE_STATE->screen == TWC_CONSOLE_GAME && !script_pos);
+    }
+    return 0;
+}
+
+static int retired_match_controller_cannot_pause(void)
+{
+    reset(5, 1);
+    /* Original5578 clears only the status: entry and countdown can survive
+     * during the join fade, before a replacement task is allocated. */
+    TWC_CONSOLE_R16(0x06078058u) = 0;
+    TWC_CONSOLE_R16(0x0607805au) = 1;
+    held(0x0800, 0);
+    TWC_CONSOLE_R16(0x06077f6cu) = 0x0800;
     frame(0, 0); frame(0x0100, 0); frame(0, 0);
     twc_console_scheduler();
-    CHECK(begins == 1 && ends == 1 && twc_console_controls_state.resumes == 1);
-    CHECK(!boundary_error && !create_count);
+    CHECK(!begins && scheduled == 1 && !script_pos);
+    CHECK(TWC_CONSOLE_R16(0x06077f6cu) == 0x0800);
     return 0;
 }
 
@@ -510,6 +558,8 @@ int main(int argc, char **argv)
         {"p2_pause_cancel", p2_pause_cancel},
         {"inactive_buttons_do_not_control_pause", inactive_buttons_do_not_control_pause},
         {"both_active_players_can_pause", both_active_players_can_pause},
+        {"join_selector_keeps_start_for_original", join_selector_keeps_start_for_original},
+        {"retired_match_controller_cannot_pause", retired_match_controller_cannot_pause},
         {"no_pause_during_selection", no_pause_during_selection},
         {"return_from_menu", return_from_menu},
         {"pause_chord_from_other_pad", pause_chord_from_other_pad},

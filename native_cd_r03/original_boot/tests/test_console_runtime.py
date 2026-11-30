@@ -33,6 +33,7 @@ class RuntimeBehavior(unittest.TestCase):
     def test_pause_restores_map_and_borrows_only864_bytes(self): self.check('pause')
     def test_join_preserves_original_return_and_pointer_table(self): self.check('join')
     def test_native_font_descriptor_width_and_two_rows(self): self.check('font')
+    def test_fixed_labels_match_native_widths_in_both_font_modes(self): self.check('labels')
     def test_every_progress_segment_boundary(self): self.check('segments')
 
 
