@@ -2,38 +2,48 @@
 
 Port en desarrollo de **Tecmo World Cup '98 de Sega ST-V a Sega Saturn**, con carga desde CD y dispositivos que presentan una unidad de CD, como MODE. El trabajo ejecuta el programa SH-2 original y adapta sus dependencias del cartucho y del hardware arcade.
 
-## Estado actual — v9.3, cargas reducidas y demo con música
+## Estado actual — v9.4, recuperación del arranque y cargas
 
-**AE CD/MODE y AF SAROO están cerrados en software con sus discos exactos.**
-El LOADING inicial medido baja de 4,57 a 3,17 s. El tramo casi negro previo
-al partido se observa en 6,34 s, frente a 8,88 s en la referencia histórica
-CD/MODE y 8,91 s en SAROO. Son grabaciones de Mednafen con los límites de
-comparación explicados en la guía; no tiempos de hardware físico.
+La v9.4 usa **PROGRAM.BIN sin comprimir para el arranque** y mantiene la
+compresión sin pérdida de los recursos del juego. Responde al error físico
+`CODE 00000022 / STAGE 00000032` comunicado con v9.3 CD/MODE. Las dos imágenes
+nuevas han pasado sus pruebas propias en Mednafen; su prueba en la Saturn/MODE
+afectada sigue pendiente. La causa física exacta de la lectura incorrecta y
+del parpadeo sostenido todavía no está demostrada.
 
-La música de la demo repite cada 59,42 s hasta terminar el montaje y se
-para al salir. Los enlaces conservan aproximadamente 129 ms de silencio.
-Sólo hay LOADING durante el bootstrap inicial; selección, VIEW y partido
-conservan sus pantallas originales.
+La franja previa al LOADING quedó aislada al encendido prematuro de Jo. El
+nuevo encendido se retrasa hasta preparar la imagen y la franja desaparece
+en las grabaciones. Sólo se muestra LOADING durante el bootstrap inicial.
 
-| Perfil | BIN SHA-256 | Capturas con identidad verificada |
+| Perfil | BIN SHA-256 | Capturas propias verificadas |
 | --- | --- | ---: |
-| CD/MODE AE | `cad7f87c6b5b7abaa1ac6e604b328d482ed09e2851d5768b66a44a6a0e65f247` | 27 |
-| SAROO AF | `a0f4113cb75a5980f7d590414344a3d4b89c9f17aafa15ac5d3d566bace590ce` | 20 |
+| CD/MODE | `d878419782d9e7825c4d7cfcb44c3ff43be9a65bc13e7e98d2452d3a20f97d92` | 20 |
+| SAROO | `8d55d7501aeff13e4cad70b66389bf4ef2cda864f4c82fd7fdb9b9aba6e5e5d4` | 20 |
 
-Ambos BIN miden 17.374.224 bytes y se entregan como `TecmoWorldCup98.bin`
-y `TecmoWorldCup98.cue` en carpetas separadas. Pasan 52 grupos de host,
-siete casos de controles y una auditoría completa de demo por perfil.
-La búsqueda general adicional conserva siete errores por un fixture
-histórico ausente; no se presenta toda esa búsqueda como correcta.
+Ambos BIN miden 16.607.472 bytes y se entregan como `TecmoWorldCup98.bin`
+y `TecmoWorldCup98.cue`, en paquetes separados. Pasaron 55 grupos del gate de
+host, siete casos de control por perfil y la revisión de 7.968 fotogramas.
+Se conservan menú sin monedas, opciones/CRT, pausa, Resume, P2, título y BIOS.
 
-Se mantienen menú sin monedas, opciones/CRT, pausa/Resume, P2 y regresos a
-título/BIOS. Persisten negros y una franja blanca de un cuadro antes del
-loader. La señal, el audio y los tiempos de estas dos imágenes en
-Saturn/MODE y SAROO reales siguen pendientes de prueba.
+| Intervalo casi negro | v9.3 | v9.4, ambos perfiles |
+| --- | ---: | ---: |
+| LOADING → Tecmo | 5,422083 s | 4,954950 s |
+| Menú → selector | 7,457450 s | 7,123783 s |
+| Antes del partido | 6,339667 s | 5,972634 s |
 
-[Guía v9.3](docs/CONSOLE_V9_3.md) ·
-[Aceptación y evidencia](docs/evidence/console_v9_3_20261130/README.md) ·
+Los negros siguen siendo visibles. El LOADING inicial pasa de 3,169834 a
+4,571234 s al recuperar la lectura cruda, por lo que el primer logo de Tecmo
+aparece 0,934267 s más tarde en la captura completa. Son medidas de ejecuciones
+independientes del emulador, con rivales distintos; no tiempos de hardware ni
+un experimento global de entradas idénticas.
+
+[Guía v9.4](docs/CONSOLE_V9_4.md) ·
+[Aceptación y evidencia](docs/evidence/console_v9_4_20261130/README.md) ·
 [Estado](docs/ESTADO.md) · [Recuperación](docs/RECUPERAR.md)
+
+El checkpoint v9.3 permanece publicado en `feat/console-v9-recovered`, commit
+`310cdf023f8d716f3de919aa61691ceacb5b52b1`. Sus pruebas históricas de demo larga
+siguen atribuidas a AE/AF; no se trasladan a las imágenes nuevas.
 
 ## Historial v9 — carga y controles de consola
 

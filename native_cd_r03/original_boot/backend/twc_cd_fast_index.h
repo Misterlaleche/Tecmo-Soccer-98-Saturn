@@ -3,7 +3,7 @@
 /* Exact names only. Extents are published after one complete validated scan.
  * Low13 bits: LBA+1. Bit13: packed resource. High18: bytes/4.
  * Zero means absent; all-ones falls back. Larger LBAs also use the full scan.
- * The additional VS/audio entries remove the former post-selection misses. */
+ * Title, VS and audio loads can reuse the validated extents. */
 static const char fast_names[][12] = {
 #if TWC_CONSOLE_CD_COMPRESSION
     "STREAMS.BIN",
@@ -15,13 +15,29 @@ static const char fast_names[][12] = {
     "MOTION.DAT", "CUP_CEL.DAT", "POL_CUP.DAT", "CEL_VIEW.DAT",
     "MSG_VIEW.DAT", "FIELD6.DAT", "MSG_IN.DAT", "TEXSTDM1.DAT",
     "STDM1.DAT", "CEL_VS.DAT", "MSG_VS.DAT", "SE_00.BIN",
-    "SE_00.SEQ", "SE_03.BIN", "SE_03.SEQ"
+    "SE_00.SEQ", "SE_03.BIN", "SE_03.SEQ",
+#if TWC_CONSOLE_CD_COMPRESSION
+    "TECMO.DAT", "CEL_IN.DAT", "TITLE_W.BIN",
+#endif
+};
+enum {
+    FAST_TEAM_COUNT = 19,
+    FAST_SORA_COUNT = 5,
+    FAST_GOALKEEPER_COUNT = 3,
+    FAST_HOME_BASE = sizeof(fast_names)/sizeof(fast_names[0]),
+    FAST_AWAY_BASE = FAST_HOME_BASE + FAST_TEAM_COUNT,
+    FAST_BANNER_BASE = FAST_AWAY_BASE + FAST_TEAM_COUNT,
+    FAST_SORA_BASE = FAST_BANNER_BASE + FAST_TEAM_COUNT,
+    FAST_GOALKEEPER_BASE = FAST_SORA_BASE + FAST_SORA_COUNT,
+    TWC_CD_FAST_COUNT = FAST_GOALKEEPER_BASE + FAST_GOALKEEPER_COUNT
 };
 static const struct { char stem[6]; twc_cd_u8 count, base; } fast_families[] = {
-    {"TEXTM", 19, 23}, {"TEXHM", 19, 42}, {"BG_TM", 19, 61},
-    {"SORA", 5, 80}, {"TEXGK", 3, 85}
+    {"TEXTM", FAST_TEAM_COUNT, FAST_HOME_BASE},
+    {"TEXHM", FAST_TEAM_COUNT, FAST_AWAY_BASE},
+    {"BG_TM", FAST_TEAM_COUNT, FAST_BANNER_BASE},
+    {"SORA", FAST_SORA_COUNT, FAST_SORA_BASE},
+    {"TEXGK", FAST_GOALKEEPER_COUNT, FAST_GOALKEEPER_BASE}
 };
-#define TWC_CD_FAST_COUNT 88u
 static twc_cd_u32 fast_extents[TWC_CD_FAST_COUNT];
 static twc_cd_u32 fast_ready;
 

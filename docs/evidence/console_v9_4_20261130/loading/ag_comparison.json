@@ -1,0 +1,1173 @@
+{
+  "schema": 1,
+  "original_motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+  "logical_fnv": "b3b80281",
+  "rate": "60000/1001",
+  "method": "Native frame counts, asynchronous read-only polling. Cold starts at first kernel observation with counter 0. Menu and match start at the first shadow color_enable 83 and red offset 256. All end at the first changed red offset after the target sequence completes. The spans exclude LOADING and do not establish optical performance or exact visible-black frame counts.",
+  "profiles": {
+    "ae": {
+      "freeze": "build_ae_reuse",
+      "freeze_sha": "d52fe21acec3ab8680ee5d28477d3ebd55faa7ca55c9c341ea3524abf11e01d1",
+      "freeze_files_verified": 194,
+      "bin_sha256": "cad7f87c6b5b7abaa1ac6e604b328d482ed09e2851d5768b66a44a6a0e65f247",
+      "target": "CD_MODE",
+      "boot_jolz": true,
+      "phases": {
+        "title": {
+          "window": [
+            0,
+            255
+          ],
+          "edge_brackets": [
+            [
+              0,
+              0
+            ],
+            [
+              254,
+              255
+            ]
+          ],
+          "proxy_frames": 255,
+          "counters": {
+            "batches": 20,
+            "sectors_read": 287,
+            "bytes_copied": 556896,
+            "fifo_bytes": 587776,
+            "commands": 371
+          },
+          "teams": [
+            0,
+            0
+          ],
+          "resources": [
+            "CONSOLE.BIN",
+            "SG_DRV.DAT",
+            "SE_00.BIN",
+            "SE_00.SEQ",
+            "CEL_OUT.DAT",
+            "TECMO.DAT"
+          ],
+          "run_sha": "e6a9a59fcdf98b1968866d7091be4c93225c111e54add19f3a58510a0ff85e4c",
+          "log_sha": "f43355beb58f1d91735e8c47ee8407d52fea606061d416f596c55d071601f079",
+          "log_meta_sha": "2f785ff98b046436158391384536bec4fd2749006bc095e091e1d61e70d79405",
+          "TECMO.DAT": {
+            "seq": 6,
+            "caller": "0x6005130",
+            "dst": "0x200000",
+            "start": [
+              211,
+              212
+            ],
+            "end": [
+              254,
+              255
+            ],
+            "frames": 43,
+            "duration_bracket": [
+              42,
+              44
+            ],
+            "counters": {
+              "sectors_read": 12,
+              "batches": 5,
+              "bytes_copied": 15812,
+              "fifo_bytes": 24576
+            },
+            "batches": [
+              {
+                "lba": 23,
+                "sectors": 1,
+                "observed_setup": [
+                  211,
+                  212
+                ],
+                "observed_drained": [
+                  219,
+                  219
+                ]
+              },
+              {
+                "lba": 24,
+                "sectors": 1,
+                "observed_setup": [
+                  219,
+                  219
+                ],
+                "observed_drained": [
+                  226,
+                  226
+                ]
+              },
+              {
+                "lba": 25,
+                "sectors": 1,
+                "observed_setup": [
+                  226,
+                  226
+                ],
+                "observed_drained": [
+                  232,
+                  233
+                ]
+              },
+              {
+                "lba": 26,
+                "sectors": 1,
+                "observed_setup": [
+                  232,
+                  233
+                ],
+                "observed_drained": [
+                  239,
+                  240
+                ]
+              },
+              {
+                "lba": 5411,
+                "sectors": 8,
+                "observed_setup": [
+                  239,
+                  240
+                ],
+                "observed_drained": [
+                  251,
+                  252
+                ]
+              }
+            ],
+            "frames_after_final_cd_batch": 3
+          }
+        },
+        "select": {
+          "window": [
+            1323,
+            1768
+          ],
+          "edge_brackets": [
+            [
+              1323,
+              1323
+            ],
+            [
+              1768,
+              1768
+            ]
+          ],
+          "proxy_frames": 445,
+          "counters": {
+            "batches": 13,
+            "sectors_read": 557,
+            "bytes_copied": 1129968,
+            "fifo_bytes": 1140736,
+            "commands": 609
+          },
+          "teams": [
+            0,
+            7
+          ],
+          "resources": [
+            "MSG_OUT.DAT",
+            "SG_DRV.DAT",
+            "SE_06.BIN",
+            "SE_06.SEQ",
+            "CEL_OUT.DAT",
+            "TEXGM.DAT",
+            "TEXTM0.DAT",
+            "TEXTM7.DAT",
+            "MOTION.DAT",
+            "CUP_CEL.DAT",
+            "POL_CUP.DAT"
+          ],
+          "run_sha": "25f3f90cd191d52f5c9e7eed2feeb6b4525e994bbb673c91b34c18ea26bdfc2a",
+          "log_sha": "bcd3c30d8ea02ce7094386e5217d2d481d32276a207ca66ca7f0a917d9fea911",
+          "log_meta_sha": "aa70321e20af5104f2e0cbf4040f3ded0fd66a1f03dacd307dead44962d27b32",
+          "MOTION.DAT": {
+            "seq": 17,
+            "caller": "0x60078b2",
+            "dst": "0x200000",
+            "start": [
+              1595,
+              1596
+            ],
+            "end": [
+              1747,
+              1747
+            ],
+            "frames": 151,
+            "duration_bracket": [
+              151,
+              152
+            ],
+            "counters": {
+              "read_calls": 1,
+              "commands": 236,
+              "sectors_read": 228,
+              "batches": 2,
+              "bytes_copied": 466312,
+              "fifo_bytes": 466944
+            },
+            "batches": [
+              {
+                "lba": 1753,
+                "sectors": 128,
+                "observed_setup": [
+                  1595,
+                  1596
+                ],
+                "observed_drained": [
+                  1658,
+                  1659
+                ]
+              },
+              {
+                "lba": 1881,
+                "sectors": 100,
+                "observed_setup": [
+                  1658,
+                  1659
+                ],
+                "observed_drained": [
+                  1708,
+                  1709
+                ]
+              }
+            ],
+            "frames_after_final_cd_batch": 38
+          },
+          "final_state": {
+            "path": "/tmp/tecmo-v93-runs/ae_select/emulator_state/mcs/game.146d6e1b1b2740097909183fdaa68f12.mca",
+            "mca_sha256": "4d20b86d8b3faab90f48388b0cbd4d3da91ca70e55067519818faead66b55803",
+            "motion_address": "00200000",
+            "motion_bytes": 547512,
+            "bytes_differ": 0,
+            "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+            "pointer_at_060764f8": "002857f0",
+            "kernel_bytes_compared": 10808,
+            "kernel_sha256": "771dad0d62eed411a56df4d6126bad0a6ddfffba47f360bdb9341c5a57de67d1"
+          }
+        },
+        "match_ready": {
+          "window": [
+            2970,
+            3349
+          ],
+          "edge_brackets": [
+            [
+              2969,
+              2970
+            ],
+            [
+              3349,
+              3349
+            ]
+          ],
+          "proxy_frames": 379,
+          "counters": {
+            "batches": 14,
+            "sectors_read": 405,
+            "bytes_copied": 812256,
+            "fifo_bytes": 829440,
+            "commands": 461
+          },
+          "teams": [
+            0,
+            7
+          ],
+          "resources": [
+            "MSG_IN.DAT",
+            "SG_DRV.DAT",
+            "SE_00.BIN",
+            "SE_00.SEQ",
+            "BG_TM00.BIN",
+            "BG_TM07.BIN",
+            "CEL_IN.DAT",
+            "MOTION.DAT"
+          ],
+          "run_sha": "1102dfa44cd6153479f2a0f1267c994b6de6806f5a7e0b4f118628d1533a27f1",
+          "log_sha": "746827d798a637dfe6955c441dccb6e0293fe659fce0e9d317c3cf89fa8cf019",
+          "log_meta_sha": "b55ac4f16ac0c2557171b1a146a51a3e1376fbfd6fd419cc2a27b2ee09e51a73",
+          "CEL_IN.DAT": {
+            "seq": 41,
+            "caller": "0x60078cc",
+            "dst": "0x28c000",
+            "start": [
+              3185,
+              3186
+            ],
+            "end": [
+              3220,
+              3221
+            ],
+            "frames": 35,
+            "duration_bracket": [
+              34,
+              36
+            ],
+            "counters": {
+              "sectors_read": 21,
+              "batches": 3,
+              "bytes_copied": 37392,
+              "fifo_bytes": 43008
+            },
+            "batches": [
+              {
+                "lba": 23,
+                "sectors": 1,
+                "observed_setup": [
+                  3185,
+                  3186
+                ],
+                "observed_drained": [
+                  3193,
+                  3193
+                ]
+              },
+              {
+                "lba": 24,
+                "sectors": 1,
+                "observed_setup": [
+                  3193,
+                  3193
+                ],
+                "observed_drained": [
+                  3200,
+                  3201
+                ]
+              },
+              {
+                "lba": 904,
+                "sectors": 19,
+                "observed_setup": [
+                  3200,
+                  3201
+                ],
+                "observed_drained": [
+                  3215,
+                  3216
+                ]
+              }
+            ],
+            "frames_after_final_cd_batch": 5
+          },
+          "MOTION.DAT": {
+            "seq": 42,
+            "caller": "0x60078b2",
+            "dst": "0x200000",
+            "start": [
+              3248,
+              3249
+            ],
+            "end": [
+              3349,
+              3349
+            ],
+            "frames": 100,
+            "duration_bracket": [
+              100,
+              101
+            ],
+            "counters": {
+              "read_calls": 2,
+              "commands": 131,
+              "sectors_read": 123,
+              "batches": 2,
+              "bytes_copied": 248728,
+              "fifo_bytes": 251904
+            },
+            "batches": [
+              {
+                "lba": 5288,
+                "sectors": 99,
+                "observed_setup": [
+                  3255,
+                  3256
+                ],
+                "observed_drained": [
+                  3306,
+                  3306
+                ]
+              },
+              {
+                "lba": 5387,
+                "sectors": 24,
+                "observed_setup": [
+                  3314,
+                  3315
+                ],
+                "observed_drained": [
+                  3331,
+                  3332
+                ]
+              }
+            ],
+            "frames_after_final_cd_batch": 17
+          },
+          "final_state": {
+            "path": "/tmp/tecmo-v93-runs/ae_match_ready/emulator_state/mcs/game.146d6e1b1b2740097909183fdaa68f12.mca",
+            "mca_sha256": "a52798cad4cf211f6a0ae4f1ef8020b417369a350048c822af29cc7e757915be",
+            "motion_address": "00200000",
+            "motion_bytes": 547512,
+            "bytes_differ": 0,
+            "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+            "pointer_at_060764f8": "002857f0",
+            "kernel_bytes_compared": 10808,
+            "kernel_sha256": "771dad0d62eed411a56df4d6126bad0a6ddfffba47f360bdb9341c5a57de67d1"
+          }
+        }
+      }
+    },
+    "af": {
+      "freeze": "build_af_reuse",
+      "freeze_sha": "36b88810caf591110c09f6dd779c2838aafb552fc1d3292a6520ba6622bf042c",
+      "freeze_files_verified": 194,
+      "bin_sha256": "a0f4113cb75a5980f7d590414344a3d4b89c9f17aafa15ac5d3d566bace590ce",
+      "target": "SAROO",
+      "boot_jolz": true,
+      "phases": {
+        "title": {
+          "window": [
+            0,
+            255
+          ],
+          "edge_brackets": [
+            [
+              0,
+              0
+            ],
+            [
+              254,
+              255
+            ]
+          ],
+          "proxy_frames": 255,
+          "counters": {
+            "batches": 20,
+            "sectors_read": 287,
+            "bytes_copied": 556896,
+            "fifo_bytes": 587776,
+            "commands": 371
+          },
+          "teams": [
+            0,
+            0
+          ],
+          "resources": [
+            "CONSOLE.BIN",
+            "SG_DRV.DAT",
+            "SE_00.BIN",
+            "SE_00.SEQ",
+            "CEL_OUT.DAT",
+            "TECMO.DAT"
+          ],
+          "run_sha": "0cf6d65e2a0ce2be92e4ad977ede446680a59aca7c62ab86ac00736a1ec937cf",
+          "log_sha": "5bc992d41d56c64e630143a7ecf1407d7a69b1a1d361eef8e738ff2b550ad7ee",
+          "log_meta_sha": "69a2766d5c8ccce44bd7480d60394494f593336c8f1b242e2d5c8b8f09abf7ae",
+          "TECMO.DAT": {
+            "seq": 6,
+            "caller": "0x6005130",
+            "dst": "0x200000",
+            "start": [
+              211,
+              212
+            ],
+            "end": [
+              254,
+              255
+            ],
+            "frames": 43,
+            "duration_bracket": [
+              42,
+              44
+            ],
+            "counters": {
+              "sectors_read": 12,
+              "batches": 5,
+              "bytes_copied": 15812,
+              "fifo_bytes": 24576
+            },
+            "batches": [
+              {
+                "lba": 23,
+                "sectors": 1,
+                "observed_setup": [
+                  211,
+                  212
+                ],
+                "observed_drained": [
+                  218,
+                  219
+                ]
+              },
+              {
+                "lba": 24,
+                "sectors": 1,
+                "observed_setup": [
+                  218,
+                  219
+                ],
+                "observed_drained": [
+                  226,
+                  226
+                ]
+              },
+              {
+                "lba": 25,
+                "sectors": 1,
+                "observed_setup": [
+                  226,
+                  226
+                ],
+                "observed_drained": [
+                  233,
+                  234
+                ]
+              },
+              {
+                "lba": 26,
+                "sectors": 1,
+                "observed_setup": [
+                  233,
+                  234
+                ],
+                "observed_drained": [
+                  239,
+                  240
+                ]
+              },
+              {
+                "lba": 5411,
+                "sectors": 8,
+                "observed_setup": [
+                  239,
+                  240
+                ],
+                "observed_drained": [
+                  251,
+                  252
+                ]
+              }
+            ],
+            "frames_after_final_cd_batch": 3
+          }
+        },
+        "select": {
+          "window": [
+            1322,
+            1767
+          ],
+          "edge_brackets": [
+            [
+              1321,
+              1322
+            ],
+            [
+              1766,
+              1767
+            ]
+          ],
+          "proxy_frames": 445,
+          "counters": {
+            "batches": 13,
+            "sectors_read": 557,
+            "bytes_copied": 1129520,
+            "fifo_bytes": 1140736,
+            "commands": 609
+          },
+          "teams": [
+            0,
+            15
+          ],
+          "resources": [
+            "MSG_OUT.DAT",
+            "SG_DRV.DAT",
+            "SE_06.BIN",
+            "SE_06.SEQ",
+            "CEL_OUT.DAT",
+            "TEXGM.DAT",
+            "TEXTM0.DAT",
+            "TEXTM15.DAT",
+            "MOTION.DAT",
+            "CUP_CEL.DAT",
+            "POL_CUP.DAT"
+          ],
+          "run_sha": "52bab0f2aea1c21674d3216747670361a5d6f14429a4f2a36061b090761c3914",
+          "log_sha": "5a4dc45f82ecc1efda40ac84660251d49d7c4702ddb7048ea7d77aba09cfdcd1",
+          "log_meta_sha": "fb0aadb75b90f39e443d9b16df56a9ee54498e32faa1e466e4804259e896d4d9",
+          "MOTION.DAT": {
+            "seq": 17,
+            "caller": "0x60078b2",
+            "dst": "0x200000",
+            "start": [
+              1594,
+              1594
+            ],
+            "end": [
+              1745,
+              1746
+            ],
+            "frames": 152,
+            "duration_bracket": [
+              151,
+              152
+            ],
+            "counters": {
+              "read_calls": 1,
+              "commands": 236,
+              "sectors_read": 228,
+              "batches": 2,
+              "bytes_copied": 466312,
+              "fifo_bytes": 466944
+            },
+            "batches": [
+              {
+                "lba": 1753,
+                "sectors": 128,
+                "observed_setup": [
+                  1594,
+                  1594
+                ],
+                "observed_drained": [
+                  1657,
+                  1658
+                ]
+              },
+              {
+                "lba": 1881,
+                "sectors": 100,
+                "observed_setup": [
+                  1657,
+                  1658
+                ],
+                "observed_drained": [
+                  1707,
+                  1708
+                ]
+              }
+            ],
+            "frames_after_final_cd_batch": 38
+          },
+          "final_state": {
+            "path": "/tmp/tecmo-v93-runs/af_select/emulator_state/mcs/game.37b0ff7e7491e4a94580d955f1cbffd0.mca",
+            "mca_sha256": "edb58a610ef504483792f7cd9e059abacb72a2d390bb61b0870f3ea6318969fd",
+            "motion_address": "00200000",
+            "motion_bytes": 547512,
+            "bytes_differ": 0,
+            "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+            "pointer_at_060764f8": "002857f0",
+            "kernel_bytes_compared": 10804,
+            "kernel_sha256": "f540ca78c9030f781e1ce846ef11c875e966317162c2015d9d2e99d91a373a23"
+          }
+        },
+        "match_ready": {
+          "window": [
+            2957,
+            3336
+          ],
+          "edge_brackets": [
+            [
+              2956,
+              2957
+            ],
+            [
+              3335,
+              3336
+            ]
+          ],
+          "proxy_frames": 379,
+          "counters": {
+            "batches": 14,
+            "sectors_read": 404,
+            "bytes_copied": 810256,
+            "fifo_bytes": 827392,
+            "commands": 460
+          },
+          "teams": [
+            0,
+            15
+          ],
+          "resources": [
+            "MSG_IN.DAT",
+            "SG_DRV.DAT",
+            "SE_00.BIN",
+            "SE_00.SEQ",
+            "BG_TM00.BIN",
+            "BG_TM15.BIN",
+            "CEL_IN.DAT",
+            "MOTION.DAT"
+          ],
+          "run_sha": "64e89674db3524e6ea708be44d962a4eaecf9de81fadf43ff19d67fe42c632f9",
+          "log_sha": "5b28dd73051615d541b5fd8d6108e1646af4f21f56535b7f62d447a7f2efdcbc",
+          "log_meta_sha": "f4237d9f0b8ca493d3dbe7f067206f1f00a589996b53e852346f033f338a83b5",
+          "CEL_IN.DAT": {
+            "seq": 41,
+            "caller": "0x60078cc",
+            "dst": "0x28c000",
+            "start": [
+              3171,
+              3172
+            ],
+            "end": [
+              3207,
+              3208
+            ],
+            "frames": 36,
+            "duration_bracket": [
+              35,
+              37
+            ],
+            "counters": {
+              "sectors_read": 21,
+              "batches": 3,
+              "bytes_copied": 37392,
+              "fifo_bytes": 43008
+            },
+            "batches": [
+              {
+                "lba": 23,
+                "sectors": 1,
+                "observed_setup": [
+                  3171,
+                  3172
+                ],
+                "observed_drained": [
+                  3179,
+                  3180
+                ]
+              },
+              {
+                "lba": 24,
+                "sectors": 1,
+                "observed_setup": [
+                  3179,
+                  3180
+                ],
+                "observed_drained": [
+                  3186,
+                  3187
+                ]
+              },
+              {
+                "lba": 904,
+                "sectors": 19,
+                "observed_setup": [
+                  3186,
+                  3187
+                ],
+                "observed_drained": [
+                  3202,
+                  3202
+                ]
+              }
+            ],
+            "frames_after_final_cd_batch": 6
+          },
+          "MOTION.DAT": {
+            "seq": 42,
+            "caller": "0x60078b2",
+            "dst": "0x200000",
+            "start": [
+              3235,
+              3235
+            ],
+            "end": [
+              3335,
+              3336
+            ],
+            "frames": 101,
+            "duration_bracket": [
+              100,
+              101
+            ],
+            "counters": {
+              "read_calls": 2,
+              "commands": 131,
+              "sectors_read": 123,
+              "batches": 2,
+              "bytes_copied": 248728,
+              "fifo_bytes": 251904
+            },
+            "batches": [
+              {
+                "lba": 5288,
+                "sectors": 99,
+                "observed_setup": [
+                  3241,
+                  3244
+                ],
+                "observed_drained": [
+                  3291,
+                  3292
+                ]
+              },
+              {
+                "lba": 5387,
+                "sectors": 24,
+                "observed_setup": [
+                  3301,
+                  3302
+                ],
+                "observed_drained": [
+                  3317,
+                  3318
+                ]
+              }
+            ],
+            "frames_after_final_cd_batch": 18
+          },
+          "final_state": {
+            "path": "/tmp/tecmo-v93-runs/af_match_ready/emulator_state/mcs/game.37b0ff7e7491e4a94580d955f1cbffd0.mca",
+            "mca_sha256": "7311df42398c5b60c956995786740289aa35d06e7731da7869dfae23ea210957",
+            "motion_address": "00200000",
+            "motion_bytes": 547512,
+            "bytes_differ": 0,
+            "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+            "pointer_at_060764f8": "002857f0",
+            "kernel_bytes_compared": 10804,
+            "kernel_sha256": "f540ca78c9030f781e1ce846ef11c875e966317162c2015d9d2e99d91a373a23"
+          }
+        }
+      }
+    },
+    "ag": {
+      "freeze": "build_ag_raw",
+      "freeze_sha": "31aa8868ea105b6d81d36f54b764f68771b8927113981a7a4df782c5d2c3d42a",
+      "freeze_files_verified": 196,
+      "bin_sha256": "7f8ae2050d08dbf90fd152df293510ff8aedd10e78b8bffca4d03c4c27d89922",
+      "target": "CD_MODE",
+      "boot_jolz": false,
+      "phases": {
+        "title": {
+          "window": [
+            0,
+            226
+          ],
+          "edge_brackets": [
+            [
+              0,
+              0
+            ],
+            [
+              225,
+              226
+            ]
+          ],
+          "proxy_frames": 226,
+          "counters": {
+            "batches": 16,
+            "sectors_read": 283,
+            "bytes_copied": 556896,
+            "fifo_bytes": 579584,
+            "commands": 351
+          },
+          "teams": [
+            0,
+            0
+          ],
+          "resources": [
+            "CONSOLE.BIN",
+            "SG_DRV.DAT",
+            "SE_00.BIN",
+            "SE_00.SEQ",
+            "CEL_OUT.DAT",
+            "TECMO.DAT"
+          ],
+          "run_sha": "6b7a7096c60dffb2d8d459dbce7c35fd5e7bdc9ba5594bbdd732a6dcb516e9e5",
+          "log_sha": "fd41a1821cd43266d48ba4d17ac80627d3ecd79fb79df7bc905a00e1c4608cab",
+          "log_meta_sha": "d75fb5250bca604bd9c9eee9e38e7253f8811d0fa00dcf4159bdd50a2895f357",
+          "TECMO.DAT": {
+            "seq": 6,
+            "caller": "0x6005130",
+            "dst": "0x200000",
+            "start": [
+              211,
+              212
+            ],
+            "end": [
+              225,
+              226
+            ],
+            "frames": 14,
+            "duration_bracket": [
+              13,
+              15
+            ],
+            "counters": {
+              "sectors_read": 8,
+              "batches": 1,
+              "bytes_copied": 15812,
+              "fifo_bytes": 16384
+            },
+            "batches": [
+              {
+                "lba": 5085,
+                "sectors": 8,
+                "observed_setup": [
+                  211,
+                  212
+                ],
+                "observed_drained": [
+                  222,
+                  223
+                ]
+              }
+            ],
+            "frames_after_final_cd_batch": 3
+          }
+        },
+        "select": {
+          "window": [
+            1241,
+            1667
+          ],
+          "edge_brackets": [
+            [
+              1241,
+              1241
+            ],
+            [
+              1666,
+              1667
+            ]
+          ],
+          "proxy_frames": 426,
+          "counters": {
+            "batches": 13,
+            "sectors_read": 474,
+            "bytes_copied": 960200,
+            "fifo_bytes": 970752,
+            "commands": 526
+          },
+          "teams": [
+            0,
+            1
+          ],
+          "resources": [
+            "MSG_OUT.DAT",
+            "SG_DRV.DAT",
+            "SE_06.BIN",
+            "SE_06.SEQ",
+            "CEL_OUT.DAT",
+            "TEXGM.DAT",
+            "TEXTM0.DAT",
+            "TEXTM1.DAT",
+            "MOTION.DAT",
+            "CUP_CEL.DAT",
+            "POL_CUP.DAT"
+          ],
+          "run_sha": "e320fe40daa932bb6a3d17c6510b51894b4ac4bdfedc7eb79b1c5aa45ed1e425",
+          "log_sha": "b44a825aa64313b39a21d583e0c432a86f586e4f3115b41bdeb43ba095606b5a",
+          "log_meta_sha": "ff9387d3a505011af25a5f37d82517b0f3b2d14ca72089b14f94ff25d18006e5",
+          "MOTION.DAT": {
+            "seq": 17,
+            "caller": "0x60078b2",
+            "dst": "0x200000",
+            "start": [
+              1512,
+              1513
+            ],
+            "end": [
+              1644,
+              1645
+            ],
+            "frames": 132,
+            "duration_bracket": [
+              131,
+              133
+            ],
+            "counters": {
+              "read_calls": 1,
+              "commands": 152,
+              "sectors_read": 144,
+              "batches": 2,
+              "bytes_copied": 294620,
+              "fifo_bytes": 294912
+            },
+            "batches": [
+              {
+                "lba": 1554,
+                "sectors": 128,
+                "observed_setup": [
+                  1512,
+                  1513
+                ],
+                "observed_drained": [
+                  1575,
+                  1576
+                ]
+              },
+              {
+                "lba": 1682,
+                "sectors": 16,
+                "observed_setup": [
+                  1575,
+                  1576
+                ],
+                "observed_drained": [
+                  1590,
+                  1590
+                ]
+              }
+            ],
+            "frames_after_final_cd_batch": 55
+          },
+          "final_state": {
+            "path": "/tmp/tecmo-v94-runs/ag_select/emulator_state/mcs/game.0e56b660aa270034195b361bfadef09e.mca",
+            "mca_sha256": "3de8903fe26d33f2f8eed87464b96211fed41492ff73dd1e41c640166c5c6fa9",
+            "motion_address": "00200000",
+            "motion_bytes": 547512,
+            "bytes_differ": 0,
+            "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+            "pointer_at_060764f8": "002857f0",
+            "kernel_bytes_compared": 10840,
+            "kernel_sha256": "fcec54c2b42d00564872dfff71cbb5113239fdd8147d8c03f7a02e26a9bc643e"
+          }
+        },
+        "match_ready": {
+          "window": [
+            2885,
+            3240
+          ],
+          "edge_brackets": [
+            [
+              2884,
+              2885
+            ],
+            [
+              3240,
+              3240
+            ]
+          ],
+          "proxy_frames": 355,
+          "counters": {
+            "batches": 12,
+            "sectors_read": 360,
+            "bytes_copied": 722952,
+            "fifo_bytes": 737280,
+            "commands": 408
+          },
+          "teams": [
+            0,
+            1
+          ],
+          "resources": [
+            "MSG_IN.DAT",
+            "SG_DRV.DAT",
+            "SE_00.BIN",
+            "SE_00.SEQ",
+            "BG_TM00.BIN",
+            "BG_TM01.BIN",
+            "CEL_IN.DAT",
+            "MOTION.DAT"
+          ],
+          "run_sha": "53e9e86163df1d0a3c274cf23339cd8ce1458d6c0e00f4443ec2bca2ffb09042",
+          "log_sha": "ec0c3db33aff1b5fcc215c69549246ff6c0d6d030afd3685766d5d1c7032c62e",
+          "log_meta_sha": "afcec86d567fdb699fd43c6fc11f4974d875f14a61e9b1a3702363412c1a9817",
+          "CEL_IN.DAT": {
+            "seq": 41,
+            "caller": "0x60078cc",
+            "dst": "0x28c000",
+            "start": [
+              3100,
+              3101
+            ],
+            "end": [
+              3120,
+              3121
+            ],
+            "frames": 20,
+            "duration_bracket": [
+              19,
+              21
+            ],
+            "counters": {
+              "sectors_read": 19,
+              "batches": 1,
+              "bytes_copied": 37392,
+              "fifo_bytes": 38912
+            },
+            "batches": [
+              {
+                "lba": 705,
+                "sectors": 19,
+                "observed_setup": [
+                  3100,
+                  3101
+                ],
+                "observed_drained": [
+                  3115,
+                  3116
+                ]
+              }
+            ],
+            "frames_after_final_cd_batch": 5
+          },
+          "MOTION.DAT": {
+            "seq": 42,
+            "caller": "0x60078b2",
+            "dst": "0x200000",
+            "start": [
+              3148,
+              3149
+            ],
+            "end": [
+              3240,
+              3240
+            ],
+            "frames": 91,
+            "duration_bracket": [
+              91,
+              92
+            ],
+            "counters": {
+              "read_calls": 2,
+              "commands": 88,
+              "sectors_read": 80,
+              "batches": 2,
+              "bytes_copied": 160596,
+              "fifo_bytes": 163840
+            },
+            "batches": [
+              {
+                "lba": 5005,
+                "sectors": 67,
+                "observed_setup": [
+                  3155,
+                  3156
+                ],
+                "observed_drained": [
+                  3191,
+                  3192
+                ]
+              },
+              {
+                "lba": 5072,
+                "sectors": 13,
+                "observed_setup": [
+                  3208,
+                  3209
+                ],
+                "observed_drained": [
+                  3221,
+                  3221
+                ]
+              }
+            ],
+            "frames_after_final_cd_batch": 19
+          },
+          "final_state": {
+            "path": "/tmp/tecmo-v94-runs/ag_match_ready/emulator_state/mcs/game.0e56b660aa270034195b361bfadef09e.mca",
+            "mca_sha256": "2bfd6e1da19c600b53260933391ea1e928ecc31c051d3be97b1ef971c4e89a02",
+            "motion_address": "00200000",
+            "motion_bytes": 547512,
+            "bytes_differ": 0,
+            "motion_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+            "pointer_at_060764f8": "002857f0",
+            "kernel_bytes_compared": 10840,
+            "kernel_sha256": "fcec54c2b42d00564872dfff71cbb5113239fdd8147d8c03f7a02e26a9bc643e"
+          }
+        }
+      }
+    }
+  }
+}

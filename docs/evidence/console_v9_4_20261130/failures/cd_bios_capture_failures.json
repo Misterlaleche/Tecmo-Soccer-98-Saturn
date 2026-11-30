@@ -1,0 +1,18 @@
+{
+  "reason": "retain both failed captures losslessly while freeing tmpfs space; no successful run reassigned",
+  "archive": "/tmp/tecmo-v94-runs/failed_capture_raw_movies.tar.gz",
+  "archive_bytes": 61775030,
+  "archive_sha256": "68257b5ccabceb63c48ab593cd8e9658b7320c75540a7cae356cd74560ee9489",
+  "members": [
+    {
+      "path": "/tmp/tecmo-v94-runs/movies/twc_capture_ucg3gj04/capture.mov",
+      "bytes": 116288384,
+      "sha256": "507743aa3031e24bac9a8022dd37306bd638cca22202cd6b93de2ced7cf25024"
+    },
+    {
+      "path": "/tmp/tecmo-v94-runs/movies/twc_capture_j_tsjpkm/capture.mov",
+      "bytes": 26713175,
+      "sha256": "12fadebda4251d6731eb003dba67427aeae12659867ac44adbbc0fe419cfc4b6"
+    }
+  ]
+}

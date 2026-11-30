@@ -146,6 +146,27 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
         name_helper = symbols.get("_name_size", {})
         if name_helper != {"address": 0x06006d7c, "bytes": 28}:
             raise ValueError("Native filename helper is outside the audited statistics pool B")
+        # With compressed resources these services run from retired-body
+        # exports installed by PROGRAM. Raw resources keep them in the kernel.
+        compressed = "_twc_lz_unpack" in symbols
+        relocated = {
+            "_load_table": (0x06009770, 0x06009884),
+            "_twc_bridge_init": (0x06009770, 0x06009884),
+            "_twc_pad_init": (0x06006cfc, 0x06006d1a),
+            "_twc_cd_hw_read_sectors": (0x060096a8, 0x060096bc),
+        }
+        service_kind = "Relocated service" if compressed else "Resident service"
+        occupied = []
+        for name, (lo, hi) in relocated.items():
+            if not compressed:
+                lo, hi = base, binary_end
+            symbol = symbols.get(name, {})
+            start, size = symbol.get("address", 0), symbol.get("bytes", 0)
+            if not (size > 0 and lo <= start < start+size <= hi):
+                raise ValueError(service_kind + " outside its installed export: " + name)
+            if any(start < end and previous < start+size for previous, end in occupied):
+                raise ValueError(service_kind + " bodies overlap: " + name)
+            occupied.append((start, start+size))
         backup_base = symbols.get("_native_backup_base_service", {})
         if (backup_base.get("bytes") != 52 or not base <= backup_base.get("address", 0)
                 < backup_base.get("address", 0)+52 <= binary_end):

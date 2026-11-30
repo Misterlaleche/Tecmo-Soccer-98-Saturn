@@ -10,7 +10,7 @@
 #include "twc_console.h"
 #include "lz_codec.h"
 unsigned twc_motion_reuse(volatile TwcFsRecord *, unsigned);
-enum { SIZE = 0x85ab8, STORED = 466312, CALLER = 0x060078b2 };
+enum { SIZE = 0x85ab8, STORED = 294620, CALLER = 0x060078b2 };
 static unsigned char original[SIZE];
 #if TWC_CONSOLE_CD_COMPRESSION
 static unsigned char before[SIZE + 16];
@@ -52,6 +52,7 @@ int twc_cd_read_bytes(unsigned lba, unsigned size, void *dst, unsigned capacity)
     else {
         rewind(packed);
         assert(fread(dst, 1, size, packed) == size);
+        if (corrupt == 2) stage[size-1] ^= 1; /* wrong logical FNV on fallback */
     }
     twc_cd_status.bytes_copied += size;
     return 0;
@@ -129,7 +130,7 @@ int main(int argc, char **argv)
     assert(mmap(stage, 0x100000, 3, MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED, -1, 0) == stage);
     assert(mmap(name, 4096, 3, MAP_PRIVATE|MAP_ANONYMOUS|MAP_FIXED, -1, 0) == name);
     strcpy(name, "MOTION.DAT");
-    for (unsigned mode=0; mode<8; ++mode) {
+    for (unsigned mode=0; mode<9; ++mode) {
         if (!TWC_CONSOLE_CD_COMPRESSION && mode != 4) continue;
         reset();
         if (mode == 1) memcpy(stage + 0x38000, "\x04\x30\x04\x30", 4);
@@ -138,10 +139,12 @@ int main(int argc, char **argv)
         if (mode == 4) raw_entry = 1;
         if (mode == 5 || mode == 6) fail_at = mode - 4;
         if (mode == 7) corrupt = 1;
+        if (mode == 8) { stage[0x38000] ^= 1; corrupt = 2; }
         if (!setjmp(jumped)) read_file(name, stage, CALLER, 1);
         if (mode >= 5) {
             assert(fault == (corrupt ? 0x15000003u : 0x54424004u));
-            assert(!twc_kernel_report.completed_reads && !full_reads && side_reads == (corrupt ? 2 : fail_at));
+            assert(!twc_kernel_report.completed_reads && full_reads == (mode == 8));
+            assert(side_reads == (mode == 8 ? 0u : (corrupt ? 2u : fail_at)));
         } else {
             assert(!fault && twc_kernel_report.completed_reads == 1);
             assert(twc_kernel_report.last_size == SIZE && twc_kernel_report.last_fnv1a32 == 0xb3b80281u);

@@ -1,5 +1,48 @@
 # Estado de continuidad — 30 de noviembre de 2026
 
+## Entrega v9.4 — dos imágenes aceptadas en emulador
+
+El usuario comunica que v9.3 CD/MODE parpadea al aparecer LOADING con
+`CODE 00000022 / STAGE 00000032 / FLAGS 00000000`. Se aisló la etapa de tamaño
+lógico después de abrir BOOTPG, con kernel instalado y sin entrar al juego.
+La causa física exacta y el parpadeo sostenido siguen sin estar demostrados.
+
+La v9.4 arranca desde PROGRAM crudo con tamaño y FNV completos, conserva la
+compresión TWZ1/TWZ2 del juego y amplía el panel de error con tamaño/cabecera.
+JOLZ requiere la opción diagnóstica explícita `--console-boot-jolz`.
+La exposición de la franja inicial se aisló mediante un cambio de un byte
+en AE: el encendido prematuro de Jo. El nuevo core derivado espera hasta que
+el loader está listo y conserva la visibilidad de errores tempranos.
+
+- CD/MODE: `d878419782d9e7825c4d7cfcb44c3ff43be9a65bc13e7e98d2452d3a20f97d92`.
+- SAROO: `8d55d7501aeff13e4cad70b66389bf4ef2cda864f4c82fd7fdb9b9aba6e5e5d4`.
+
+Cada BIN tiene 16.607.472 bytes. Los freezes son inmutables: 200 entradas,
+113 fuentes y cabecera propia. El suplemento vincula la dependencia host
+`audit_disc.py` omitida en esos inventarios; los siguientes freezes la incluyen.
+Kernel CD `0x06003cf8` (8 libres), SAROO `0x06003cf4` (12 libres), runtime
+`0x002f6ffc` (4 libres). No ampliar las reservas.
+
+Pasaron 55 grupos de host y 20 capturas por imagen, siete controles, BIOS con
+píxeles propios y comparación completa de MOTION en seis estados. La revisión
+abarca 7.968 fotogramas de ocho vídeos: ningún fotograma de franja inicial y
+ningún LOADING posterior al bootstrap. Se conservan todos los recibos de
+intentos rechazados; se aceptaron reintentos nuevos, sin retocar sus flags.
+
+Ambos perfiles miden 4,954950 s casi negros tras LOADING, 7,123783 s entre menú
+y selector y 5,972634 s antes del partido. El LOADING crudo dura 4,571234 s;
+el primer Tecmo aparece 0,934267 s después de AE/AF. Los negros se acortan,
+pero no desaparecen. Los vídeos finales de partido muestran Brasil–Estados
+Unidos (CD) y Brasil–Escocia (SAROO): las comparaciones globales conservan
+esa diferencia de ruta. Las demos breves nuevas no acreditan toda la demo
+larga ni audición exhaustiva.
+
+[Guía v9.4](CONSOLE_V9_4.md) y
+[evidencia](evidence/console_v9_4_20261130/README.md) contienen identidades,
+medidas, pruebas y límites. Siguiente paso: probar el CD/MODE exacto en la
+Saturn/MODE afectada y, si vuelve a fallar, capturar el panel ampliado completo.
+La rama de fuente de esta entrega es `perf/v9-4-loading`.
+
 ## Cierre v9.3 — AE CD/MODE y AF SAROO
 
 Las dos imágenes finales están aceptadas en software y preparadas para
@@ -40,12 +83,13 @@ con cambio de equipo y timeout. No es una prueba de un partido completo
 de dos jugadores ni de todos los estadios. Persisten la franja blanca previa de un cuadro y los
 negros indicados. Falta prueba de vídeo/audio/tiempos en hardware real.
 
-El código de producción quedó en el commit local `988662b`. La publicación
-de este checkpoint en GitHub fue rechazada por la revisión automática de
-autorización; no reintentar por otra herramienta. El respaldo conserva un
-bundle incremental desde `ee69ea8` y un parche, además de evidencia raw y
-freezes exactos en archivo separado. Se puede continuar desde esos archivos
-sin atribuir al remoto commits no publicados.
+La primera publicación fue rechazada por la revisión automática. Después,
+el usuario autorizó expresamente subir el checkpoint. La conexión autenticada
+publicó `310cdf023f8d716f3de919aa61691ceacb5b52b1`, cuyo árbol
+`6c5f4f16c2408f57dc833317e80d0a6d621c6d47` coincide exactamente con el local
+`c62f8aa92ba1280f101035ec45c86b5ee19fb617`. La identidad del commit cambia
+por los metadatos de publicación; las fuentes no cambian. El bundle incremental
+histórico desde `ee69ea8`, el parche y los freezes siguen conservados.
 
 Siguiente comprobación útil: ensayo de estas dos imágenes exactas en el
 hardware del usuario y contraste auditivo de eventos concretos con el arcade.

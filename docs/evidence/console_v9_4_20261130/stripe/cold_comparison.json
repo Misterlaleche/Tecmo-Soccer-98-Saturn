@@ -1,0 +1,93 @@
+{
+  "AE": {
+    "bin_sha256": "cad7f87c6b5b7abaa1ac6e604b328d482ed09e2851d5768b66a44a6a0e65f247",
+    "video_sha256": "87d54c3d359ea70e19564bfede052886ead72f5dfb51e9328ad3d4b4c05f045e",
+    "receipt_sha256": "7d14afda745ee4fc9f2cf1eb822fab71e324063d61eb4f38dddb9054a897d6b1",
+    "inspected_frames": [
+      0,
+      909
+    ],
+    "preloading_stripe_frames": [
+      686
+    ],
+    "stripe_frame_digests": [
+      "6cd31624e48f7ee6732472bfbed605b552c96919cb40d31fcd8687cfa58669c2"
+    ],
+    "last_nonblack_before_loader": 686,
+    "strict_black_intervals_after_680": [
+      [
+        681,
+        685
+      ],
+      [
+        687,
+        706
+      ],
+      [
+        897,
+        909
+      ]
+    ],
+    "first_loader": [
+      707,
+      11.828483
+    ],
+    "first_loader_rgb_sha256": "95d1b56c8fcede695415d21c91bf1517b1d80b312c225bd3cc6f04247361fc00",
+    "last_loader": [
+      896,
+      14.981633
+    ],
+    "first_removed": [
+      897,
+      14.998317
+    ],
+    "sha256_per_frame_concatenated": "651f80880f34dd85f38d1532cd8a8372f5a084eca32e658b265af3e3395de6e4"
+  },
+  "Diagnostic": {
+    "bin_sha256": "5e521fabd3a594943a059fd6fdca3ef09381d6b888883d902654172e88756356",
+    "video_sha256": "0f2270c037477577c36e0fd8701a356387f2956c9c290818c06cee0d7d884e3f",
+    "receipt_sha256": "4490a57fc800a829a57c2ac4af75cb986a1ff96e53ea0825b25cc6786c5c1dab",
+    "inspected_frames": [
+      0,
+      909
+    ],
+    "preloading_stripe_frames": [],
+    "stripe_frame_digests": [],
+    "last_nonblack_before_loader": 680,
+    "strict_black_intervals_after_680": [
+      [
+        681,
+        706
+      ],
+      [
+        897,
+        909
+      ]
+    ],
+    "first_loader": [
+      707,
+      11.828483
+    ],
+    "first_loader_rgb_sha256": "95d1b56c8fcede695415d21c91bf1517b1d80b312c225bd3cc6f04247361fc00",
+    "last_loader": [
+      896,
+      14.981633
+    ],
+    "first_removed": [
+      897,
+      14.998317
+    ],
+    "sha256_per_frame_concatenated": "55466d946e943156bc7da5c434056c8dcd0301584087230ca9f6c913ee72ff79"
+  },
+  "comparison": {
+    "timing_matches_through_909": true,
+    "nonidentical_pre_loading_frames": [
+      686
+    ],
+    "distinct_rgb_at_686": {
+      "AE": "6cd31624e48f7ee6732472bfbed605b552c96919cb40d31fcd8687cfa58669c2",
+      "Diagnostic": "0b150fd32588b1daca5569992ebe559c0102c837306b1af4c44d35128ec58366"
+    },
+    "predicate": "At least 94% of x582..639 y16..463 has every RGB channel >200 and x0..569 has no channel >=16. Loader center ROI x160..479 y170..244 has mean absolute RGB error <=2 against known complete AE frame 718."
+  }
+}

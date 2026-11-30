@@ -1,6 +1,7 @@
 #ifndef TWC_LZ_CODEC_H
 #define TWC_LZ_CODEC_H
 #define TWC_LZ_MAGIC 0x54575a31u /* TWZ1, backwards stream, footer v1. */
+#define TWC_MOTION_MAGIC 0x54575a32u /* TWZ2, MOTION residuals with original logical FNV. */
 #define TWC_LZ_ERROR (~0u)
 /* Read a complete wrapped asset into destination, then expand in place.
  * capacity is the ownership boundary, not just the size of the CD file.

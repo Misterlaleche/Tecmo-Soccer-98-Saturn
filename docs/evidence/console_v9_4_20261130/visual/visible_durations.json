@@ -1,0 +1,996 @@
+{
+  "schema": 1,
+  "frames_checked": 7968,
+  "profiles": {
+    "cd": {
+      "v93_baseline": "ae",
+      "baseline_metrics_sha256": "3be559962aa8433462600d92ae5707f27ba1bb5b008932b7edfeb57030707f9a",
+      "videos": {
+        "cold": {
+          "profile": "cd",
+          "stage": "cold",
+          "input_bin_sha256": "d878419782d9e7825c4d7cfcb44c3ff43be9a65bc13e7e98d2452d3a20f97d92",
+          "mp4_sha256": "6f09f561f42615a47b6ad2ad3d364d3ae4aeab31b4b26b1a15b14a46311d1804",
+          "input_bin_verified": true,
+          "receipt_sha256": "cecfb275098775fc1f0609c1bd44d5f52d83a319192d9ca2eb34319f5e939fe0",
+          "final_mca_sha256": "5664efa680112544a55bc0e6cf23698c254f59b4084c472213b5c3b428c851ca",
+          "source_mca_sha256": null,
+          "teams_from_final_mca": [
+            0,
+            0
+          ],
+          "mp4_stream": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 480,
+            "time_base": "1/60000",
+            "duration_ts": 1668667,
+            "nb_frames": "1665"
+          },
+          "decoded_frames": 1665,
+          "strict_black": [
+            {
+              "first_frame": 0,
+              "last_frame": 109,
+              "frames": 110,
+              "first_pts": 0,
+              "last_pts": 109109,
+              "end_exclusive_pts": 110110,
+              "start_seconds": "0.000000",
+              "last_frame_seconds": "1.818483",
+              "end_exclusive_seconds": "1.835167",
+              "seconds": "1.835167",
+              "exact_duration_seconds": "11011/6000"
+            },
+            {
+              "first_frame": 559,
+              "last_frame": 561,
+              "frames": 3,
+              "first_pts": 560560,
+              "last_pts": 562562,
+              "end_exclusive_pts": 563563,
+              "start_seconds": "9.342667",
+              "last_frame_seconds": "9.376033",
+              "end_exclusive_seconds": "9.392717",
+              "seconds": "0.050050",
+              "exact_duration_seconds": "1001/20000"
+            },
+            {
+              "first_frame": 681,
+              "last_frame": 706,
+              "frames": 26,
+              "first_pts": 683683,
+              "last_pts": 708708,
+              "end_exclusive_pts": 709709,
+              "start_seconds": "11.394717",
+              "last_frame_seconds": "11.811800",
+              "end_exclusive_seconds": "11.828483",
+              "seconds": "0.433766",
+              "exact_duration_seconds": "13013/30000"
+            },
+            {
+              "first_frame": 981,
+              "last_frame": 1050,
+              "frames": 70,
+              "first_pts": 983983,
+              "last_pts": 1053052,
+              "end_exclusive_pts": 1054053,
+              "start_seconds": "16.399717",
+              "last_frame_seconds": "17.550867",
+              "end_exclusive_seconds": "17.567550",
+              "seconds": "1.167833",
+              "exact_duration_seconds": "7007/6000"
+            },
+            {
+              "first_frame": 1053,
+              "last_frame": 1277,
+              "frames": 225,
+              "first_pts": 1056055,
+              "last_pts": 1280279,
+              "end_exclusive_pts": 1281280,
+              "start_seconds": "17.600917",
+              "last_frame_seconds": "21.337983",
+              "end_exclusive_seconds": "21.354667",
+              "seconds": "3.753750",
+              "exact_duration_seconds": "3003/800"
+            },
+            {
+              "first_frame": 1605,
+              "last_frame": 1664,
+              "frames": 60,
+              "first_pts": 1608607,
+              "last_pts": 1667666,
+              "end_exclusive_pts": 1668667,
+              "start_seconds": "26.810117",
+              "last_frame_seconds": "27.794433",
+              "end_exclusive_seconds": "27.811117",
+              "seconds": "1.001000",
+              "exact_duration_seconds": "1001/1000"
+            }
+          ],
+          "near_black": [
+            {
+              "first_frame": 0,
+              "last_frame": 109,
+              "frames": 110,
+              "first_pts": 0,
+              "last_pts": 109109,
+              "end_exclusive_pts": 110110,
+              "start_seconds": "0.000000",
+              "last_frame_seconds": "1.818483",
+              "end_exclusive_seconds": "1.835167",
+              "seconds": "1.835167",
+              "exact_duration_seconds": "11011/6000"
+            },
+            {
+              "first_frame": 559,
+              "last_frame": 561,
+              "frames": 3,
+              "first_pts": 560560,
+              "last_pts": 562562,
+              "end_exclusive_pts": 563563,
+              "start_seconds": "9.342667",
+              "last_frame_seconds": "9.376033",
+              "end_exclusive_seconds": "9.392717",
+              "seconds": "0.050050",
+              "exact_duration_seconds": "1001/20000"
+            },
+            {
+              "first_frame": 681,
+              "last_frame": 706,
+              "frames": 26,
+              "first_pts": 683683,
+              "last_pts": 708708,
+              "end_exclusive_pts": 709709,
+              "start_seconds": "11.394717",
+              "last_frame_seconds": "11.811800",
+              "end_exclusive_seconds": "11.828483",
+              "seconds": "0.433766",
+              "exact_duration_seconds": "13013/30000"
+            },
+            {
+              "first_frame": 981,
+              "last_frame": 1277,
+              "frames": 297,
+              "first_pts": 983983,
+              "last_pts": 1280279,
+              "end_exclusive_pts": 1281280,
+              "start_seconds": "16.399717",
+              "last_frame_seconds": "21.337983",
+              "end_exclusive_seconds": "21.354667",
+              "seconds": "4.954950",
+              "exact_duration_seconds": "99099/20000"
+            },
+            {
+              "first_frame": 1605,
+              "last_frame": 1664,
+              "frames": 60,
+              "first_pts": 1608607,
+              "last_pts": 1667666,
+              "end_exclusive_pts": 1668667,
+              "start_seconds": "26.810117",
+              "last_frame_seconds": "27.794433",
+              "end_exclusive_seconds": "27.811117",
+              "seconds": "1.001000",
+              "exact_duration_seconds": "1001/1000"
+            }
+          ],
+          "loader": [
+            {
+              "first_frame": 707,
+              "last_frame": 980,
+              "frames": 274,
+              "first_pts": 709709,
+              "last_pts": 982982,
+              "end_exclusive_pts": 983983,
+              "start_seconds": "11.828483",
+              "last_frame_seconds": "16.383033",
+              "end_exclusive_seconds": "16.399717",
+              "seconds": "4.571234",
+              "exact_duration_seconds": "137137/30000"
+            }
+          ],
+          "min_loader_mae": 0.0,
+          "stripe_frames": [],
+          "target_interval": {
+            "first_frame": 981,
+            "last_frame": 1277,
+            "frames": 297,
+            "first_pts": 983983,
+            "last_pts": 1280279,
+            "end_exclusive_pts": 1281280,
+            "start_seconds": "16.399717",
+            "last_frame_seconds": "21.337983",
+            "end_exclusive_seconds": "21.354667",
+            "seconds": "4.954950",
+            "exact_duration_seconds": "99099/20000"
+          },
+          "per_frame_csv_sha256": "dceeecb5a300954a74879aa3e267148ccbb037162f548ceab95661011e35c2c4",
+          "generic_csv_sha256": "411c07fbd40c80d87dff6a10ed50ff1fa34fc3157ff3dd03a27454711af64a30",
+          "generic_metrics_sha256": "51af5376994b928900005b90720504a09f30e0bf058873c07a0423a538e33cf5",
+          "stripe_test_scope": "all decoded cold frames",
+          "template_sha256": "e56219ddb5418f3b40e34f7e4a9a20453b3be6c276ff4726d4b039e847197386",
+          "method": "Full decoded RGB24, inclusive zero-based frame numbers. Near-black <=25 pixels with any channel >12. Strict black has zero such pixels. Loader title ROI x160..479 y170..244 has mean absolute RGB error <=2 against complete AE loader. Stripe requires >94% RGB-white (>200 every channel) at x582..639 y16..463 and max channel <16 on x0..569. Sorted integer H264/MP4 sample PTS paired with original presentation frames via passthrough. Durations use exclusive next PTS. Each SHA and final MCA refer to the current capture."
+        },
+        "select": {
+          "profile": "cd",
+          "stage": "select",
+          "input_bin_sha256": "d878419782d9e7825c4d7cfcb44c3ff43be9a65bc13e7e98d2452d3a20f97d92",
+          "mp4_sha256": "42a4aa39f667f575ff144988d1170888fbf612ba330bc0f2bad278bea0b31e4a",
+          "input_bin_verified": true,
+          "receipt_sha256": "a8d65bffa84f1621af8045d7ba7a35a3cac54df437eb03d6ea9cfd6f849323f4",
+          "final_mca_sha256": "9d770416de16321e489629f4e02aed36ea04487386a264fbd13237402b7431c5",
+          "source_mca_sha256": "43a275cf52d64770a592265ce0026cc7a83312b4a494ec0d9412752dc4e66201",
+          "teams_from_final_mca": [
+            0,
+            1
+          ],
+          "mp4_stream": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 480,
+            "time_base": "1/60000",
+            "duration_ts": 694694,
+            "nb_frames": "694"
+          },
+          "decoded_frames": 694,
+          "strict_black": [
+            {
+              "first_frame": 102,
+              "last_frame": 527,
+              "frames": 426,
+              "first_pts": 102102,
+              "last_pts": 527527,
+              "end_exclusive_pts": 528528,
+              "start_seconds": "1.701700",
+              "last_frame_seconds": "8.792117",
+              "end_exclusive_seconds": "8.808800",
+              "seconds": "7.107100",
+              "exact_duration_seconds": "71071/10000"
+            }
+          ],
+          "near_black": [
+            {
+              "first_frame": 101,
+              "last_frame": 527,
+              "frames": 427,
+              "first_pts": 101101,
+              "last_pts": 527527,
+              "end_exclusive_pts": 528528,
+              "start_seconds": "1.685017",
+              "last_frame_seconds": "8.792117",
+              "end_exclusive_seconds": "8.808800",
+              "seconds": "7.123783",
+              "exact_duration_seconds": "427427/60000"
+            }
+          ],
+          "loader": [],
+          "min_loader_mae": 49.805708333333335,
+          "stripe_frames": [],
+          "target_interval": {
+            "first_frame": 101,
+            "last_frame": 527,
+            "frames": 427,
+            "first_pts": 101101,
+            "last_pts": 527527,
+            "end_exclusive_pts": 528528,
+            "start_seconds": "1.685017",
+            "last_frame_seconds": "8.792117",
+            "end_exclusive_seconds": "8.808800",
+            "seconds": "7.123783",
+            "exact_duration_seconds": "427427/60000"
+          },
+          "per_frame_csv_sha256": "67457131c11beff1d744063eb0ff42f8950034337ebe247c5ab595870be71a04",
+          "generic_csv_sha256": "e3eaec69b431aa0dfd52ad243a046c3c65950ed5ebcae9d1932165576bd218b2",
+          "generic_metrics_sha256": "6d184272f2535b74a3adebafcfaa761e342bd9ca1289659ef1a4e4f85508aa4c",
+          "stripe_test_scope": "pre-loader stripe test applies to cold video",
+          "template_sha256": "e56219ddb5418f3b40e34f7e4a9a20453b3be6c276ff4726d4b039e847197386",
+          "method": "Full decoded RGB24, inclusive zero-based frame numbers. Near-black <=25 pixels with any channel >12. Strict black has zero such pixels. Loader title ROI x160..479 y170..244 has mean absolute RGB error <=2 against complete AE loader. Stripe requires >94% RGB-white (>200 every channel) at x582..639 y16..463 and max channel <16 on x0..569. Sorted integer H264/MP4 sample PTS paired with original presentation frames via passthrough. Durations use exclusive next PTS. Each SHA and final MCA refer to the current capture."
+        },
+        "view": {
+          "profile": "cd",
+          "stage": "view",
+          "input_bin_sha256": "d878419782d9e7825c4d7cfcb44c3ff43be9a65bc13e7e98d2452d3a20f97d92",
+          "mp4_sha256": "1c575da24e932d41aaf46a031e20d13735b02740b20281f4ad9c72b000fd1d97",
+          "input_bin_verified": true,
+          "receipt_sha256": "a5297ceb8a143916c503ff3f2752d8cb0a4d6b6d8cd4baedf2915146b7247721",
+          "final_mca_sha256": "af9eb12df7df2648ae2ab7d022396d08c56bcdcec03288ee44e40ba0ff0b06f0",
+          "source_mca_sha256": "f3811cd93e755b9e205218fe57c91eb60aa079bbe6722677315a38f425df3465",
+          "teams_from_final_mca": [
+            0,
+            15
+          ],
+          "mp4_stream": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 480,
+            "time_base": "1/60000",
+            "duration_ts": 938938,
+            "nb_frames": "938"
+          },
+          "decoded_frames": 938,
+          "strict_black": [
+            {
+              "first_frame": 229,
+              "last_frame": 280,
+              "frames": 52,
+              "first_pts": 229229,
+              "last_pts": 280280,
+              "end_exclusive_pts": 281281,
+              "start_seconds": "3.820483",
+              "last_frame_seconds": "4.671333",
+              "end_exclusive_seconds": "4.688017",
+              "seconds": "0.867534",
+              "exact_duration_seconds": "13013/15000"
+            },
+            {
+              "first_frame": 391,
+              "last_frame": 582,
+              "frames": 192,
+              "first_pts": 391391,
+              "last_pts": 582582,
+              "end_exclusive_pts": 583583,
+              "start_seconds": "6.523183",
+              "last_frame_seconds": "9.709700",
+              "end_exclusive_seconds": "9.726383",
+              "seconds": "3.203200",
+              "exact_duration_seconds": "2002/625"
+            }
+          ],
+          "near_black": [
+            {
+              "first_frame": 228,
+              "last_frame": 280,
+              "frames": 53,
+              "first_pts": 228228,
+              "last_pts": 280280,
+              "end_exclusive_pts": 281281,
+              "start_seconds": "3.803800",
+              "last_frame_seconds": "4.671333",
+              "end_exclusive_seconds": "4.688017",
+              "seconds": "0.884217",
+              "exact_duration_seconds": "53053/60000"
+            },
+            {
+              "first_frame": 391,
+              "last_frame": 582,
+              "frames": 192,
+              "first_pts": 391391,
+              "last_pts": 582582,
+              "end_exclusive_pts": 583583,
+              "start_seconds": "6.523183",
+              "last_frame_seconds": "9.709700",
+              "end_exclusive_seconds": "9.726383",
+              "seconds": "3.203200",
+              "exact_duration_seconds": "2002/625"
+            }
+          ],
+          "loader": [],
+          "min_loader_mae": 49.413111111111114,
+          "stripe_frames": [],
+          "target_interval": null,
+          "per_frame_csv_sha256": "219eddb91546dc85192b6a6b3d7e36ea9b05ebc284e6bb1ed4ddb4202140049a",
+          "generic_csv_sha256": "478eea7b5efafc792732392a171c97d36c7a96053bae96abcf128ebd64f7820a",
+          "generic_metrics_sha256": "0c8ddc1eac8ab53ec10fabdb4b3cd88b2ae9a43dc888a6f01f96bdd82d5bfc38",
+          "stripe_test_scope": "pre-loader stripe test applies to cold video",
+          "template_sha256": "e56219ddb5418f3b40e34f7e4a9a20453b3be6c276ff4726d4b039e847197386",
+          "method": "Full decoded RGB24, inclusive zero-based frame numbers. Near-black <=25 pixels with any channel >12. Strict black has zero such pixels. Loader title ROI x160..479 y170..244 has mean absolute RGB error <=2 against complete AE loader. Stripe requires >94% RGB-white (>200 every channel) at x582..639 y16..463 and max channel <16 on x0..569. Sorted integer H264/MP4 sample PTS paired with original presentation frames via passthrough. Durations use exclusive next PTS. Each SHA and final MCA refer to the current capture."
+        },
+        "match": {
+          "profile": "cd",
+          "stage": "match",
+          "input_bin_sha256": "d878419782d9e7825c4d7cfcb44c3ff43be9a65bc13e7e98d2452d3a20f97d92",
+          "mp4_sha256": "03310c5b49c514dd325976fc27ecf2ac3a12870b901ebb8fd187b5e5f5a6eca6",
+          "input_bin_verified": true,
+          "receipt_sha256": "85affde8a95fea562de9aa44811307e8a8c2987db566d2e9ce2ac2aad01f34ff",
+          "final_mca_sha256": "539bd26068d156b7b4b0b961a77a14a78e5106e1fe9f6abef8a57ae8870c49db",
+          "source_mca_sha256": "fc630cad9da236a481b38824b5316c291efb0abf344110d71c96362783540832",
+          "teams_from_final_mca": [
+            0,
+            15
+          ],
+          "mp4_stream": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 480,
+            "time_base": "1/60000",
+            "duration_ts": 699699,
+            "nb_frames": "699"
+          },
+          "decoded_frames": 699,
+          "strict_black": [
+            {
+              "first_frame": 118,
+              "last_frame": 475,
+              "frames": 358,
+              "first_pts": 118118,
+              "last_pts": 475475,
+              "end_exclusive_pts": 476476,
+              "start_seconds": "1.968633",
+              "last_frame_seconds": "7.924583",
+              "end_exclusive_seconds": "7.941267",
+              "seconds": "5.972634",
+              "exact_duration_seconds": "179179/30000"
+            }
+          ],
+          "near_black": [
+            {
+              "first_frame": 118,
+              "last_frame": 475,
+              "frames": 358,
+              "first_pts": 118118,
+              "last_pts": 475475,
+              "end_exclusive_pts": 476476,
+              "start_seconds": "1.968633",
+              "last_frame_seconds": "7.924583",
+              "end_exclusive_seconds": "7.941267",
+              "seconds": "5.972634",
+              "exact_duration_seconds": "179179/30000"
+            }
+          ],
+          "loader": [],
+          "min_loader_mae": 48.34883333333333,
+          "stripe_frames": [],
+          "target_interval": {
+            "first_frame": 118,
+            "last_frame": 475,
+            "frames": 358,
+            "first_pts": 118118,
+            "last_pts": 475475,
+            "end_exclusive_pts": 476476,
+            "start_seconds": "1.968633",
+            "last_frame_seconds": "7.924583",
+            "end_exclusive_seconds": "7.941267",
+            "seconds": "5.972634",
+            "exact_duration_seconds": "179179/30000"
+          },
+          "per_frame_csv_sha256": "873874633ccd56b68b6fb63aa3c9b4fe2eb5ff8658cede899675c61b401e872a",
+          "generic_csv_sha256": "831c3e609d4712405fdd45235bf03754c08891c727fd4863c19190c28864613f",
+          "generic_metrics_sha256": "e0a71b82850a4cbe00dbea306d5bf78b0838e734b2154f2ad1f99734b95b6b3c",
+          "stripe_test_scope": "pre-loader stripe test applies to cold video",
+          "template_sha256": "e56219ddb5418f3b40e34f7e4a9a20453b3be6c276ff4726d4b039e847197386",
+          "method": "Full decoded RGB24, inclusive zero-based frame numbers. Near-black <=25 pixels with any channel >12. Strict black has zero such pixels. Loader title ROI x160..479 y170..244 has mean absolute RGB error <=2 against complete AE loader. Stripe requires >94% RGB-white (>200 every channel) at x582..639 y16..463 and max channel <16 on x0..569. Sorted integer H264/MP4 sample PTS paired with original presentation frames via passthrough. Durations use exclusive next PTS. Each SHA and final MCA refer to the current capture."
+        }
+      },
+      "deltas": {
+        "LOADING": {
+          "baseline_frames": 190,
+          "baseline_seconds": 3.169834,
+          "candidate_frames": 274,
+          "candidate_seconds": "4.571234",
+          "candidate_minus_baseline_frames": 84,
+          "candidate_minus_baseline_seconds": "1.401400",
+          "baseline_video_sha256": "87d54c3d359ea70e19564bfede052886ead72f5dfb51e9328ad3d4b4c05f045e"
+        },
+        "Posterior a LOADING": {
+          "baseline_frames": 325,
+          "baseline_seconds": 5.422083,
+          "candidate_frames": 297,
+          "candidate_seconds": "4.954950",
+          "candidate_minus_baseline_frames": -28,
+          "candidate_minus_baseline_seconds": "-0.467133",
+          "baseline_video_sha256": "87d54c3d359ea70e19564bfede052886ead72f5dfb51e9328ad3d4b4c05f045e"
+        },
+        "Men\u00fa \u2192 selecci\u00f3n": {
+          "baseline_frames": 447,
+          "baseline_seconds": 7.45745,
+          "candidate_frames": 427,
+          "candidate_seconds": "7.123783",
+          "candidate_minus_baseline_frames": -20,
+          "candidate_minus_baseline_seconds": "-0.333667",
+          "baseline_video_sha256": "abde0a4a23fc3349f78576f6f99a1c0e1f43c842000d00c979a4da8cb4d77e65"
+        },
+        "VIEW \u2192 partido": {
+          "baseline_frames": 380,
+          "baseline_seconds": 6.339667,
+          "candidate_frames": 358,
+          "candidate_seconds": "5.972634",
+          "candidate_minus_baseline_frames": -22,
+          "candidate_minus_baseline_seconds": "-0.367033",
+          "baseline_video_sha256": "274769ec453f0dd8e9c648f157e5d6c988ae77b9ff776d139b4333ba347923fa"
+        }
+      },
+      "logo_onset": {
+        "first_above_near_black_frame": 1278,
+        "seconds": "21.354667",
+        "baseline_seconds": 20.4204,
+        "candidate_minus_baseline_seconds": "0.934267"
+      }
+    },
+    "saroo": {
+      "v93_baseline": "af",
+      "baseline_metrics_sha256": "11f46ae5fbb0f084f7f505c714022ea12c80f8328411bd03ea365baa9c427141",
+      "videos": {
+        "cold": {
+          "profile": "saroo",
+          "stage": "cold",
+          "input_bin_sha256": "8d55d7501aeff13e4cad70b66389bf4ef2cda864f4c82fd7fdb9b9aba6e5e5d4",
+          "mp4_sha256": "143165c7ed9b0117af9c671aa620a17c24a540c69adeb970e339c9bbe49e8d3e",
+          "input_bin_verified": true,
+          "receipt_sha256": "be37ea4626cfddf7c9b3c43a99a7da617f022965cc4567b4588e7e176a75180b",
+          "final_mca_sha256": "8d1dd0b6fb9a4e0aed688ee6e483d6682e83a7db35f80345d657f1380e7af443",
+          "source_mca_sha256": null,
+          "teams_from_final_mca": [
+            0,
+            0
+          ],
+          "mp4_stream": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 480,
+            "time_base": "1/60000",
+            "duration_ts": 1666665,
+            "nb_frames": "1663"
+          },
+          "decoded_frames": 1663,
+          "strict_black": [
+            {
+              "first_frame": 0,
+              "last_frame": 109,
+              "frames": 110,
+              "first_pts": 0,
+              "last_pts": 109109,
+              "end_exclusive_pts": 110110,
+              "start_seconds": "0.000000",
+              "last_frame_seconds": "1.818483",
+              "end_exclusive_seconds": "1.835167",
+              "seconds": "1.835167",
+              "exact_duration_seconds": "11011/6000"
+            },
+            {
+              "first_frame": 559,
+              "last_frame": 561,
+              "frames": 3,
+              "first_pts": 560560,
+              "last_pts": 562562,
+              "end_exclusive_pts": 563563,
+              "start_seconds": "9.342667",
+              "last_frame_seconds": "9.376033",
+              "end_exclusive_seconds": "9.392717",
+              "seconds": "0.050050",
+              "exact_duration_seconds": "1001/20000"
+            },
+            {
+              "first_frame": 681,
+              "last_frame": 706,
+              "frames": 26,
+              "first_pts": 683683,
+              "last_pts": 708708,
+              "end_exclusive_pts": 709709,
+              "start_seconds": "11.394717",
+              "last_frame_seconds": "11.811800",
+              "end_exclusive_seconds": "11.828483",
+              "seconds": "0.433766",
+              "exact_duration_seconds": "13013/30000"
+            },
+            {
+              "first_frame": 981,
+              "last_frame": 1050,
+              "frames": 70,
+              "first_pts": 983983,
+              "last_pts": 1053052,
+              "end_exclusive_pts": 1054053,
+              "start_seconds": "16.399717",
+              "last_frame_seconds": "17.550867",
+              "end_exclusive_seconds": "17.567550",
+              "seconds": "1.167833",
+              "exact_duration_seconds": "7007/6000"
+            },
+            {
+              "first_frame": 1053,
+              "last_frame": 1277,
+              "frames": 225,
+              "first_pts": 1056055,
+              "last_pts": 1280279,
+              "end_exclusive_pts": 1281280,
+              "start_seconds": "17.600917",
+              "last_frame_seconds": "21.337983",
+              "end_exclusive_seconds": "21.354667",
+              "seconds": "3.753750",
+              "exact_duration_seconds": "3003/800"
+            },
+            {
+              "first_frame": 1605,
+              "last_frame": 1662,
+              "frames": 58,
+              "first_pts": 1608607,
+              "last_pts": 1665664,
+              "end_exclusive_pts": 1666665,
+              "start_seconds": "26.810117",
+              "last_frame_seconds": "27.761067",
+              "end_exclusive_seconds": "27.777750",
+              "seconds": "0.967633",
+              "exact_duration_seconds": "29029/30000"
+            }
+          ],
+          "near_black": [
+            {
+              "first_frame": 0,
+              "last_frame": 109,
+              "frames": 110,
+              "first_pts": 0,
+              "last_pts": 109109,
+              "end_exclusive_pts": 110110,
+              "start_seconds": "0.000000",
+              "last_frame_seconds": "1.818483",
+              "end_exclusive_seconds": "1.835167",
+              "seconds": "1.835167",
+              "exact_duration_seconds": "11011/6000"
+            },
+            {
+              "first_frame": 559,
+              "last_frame": 561,
+              "frames": 3,
+              "first_pts": 560560,
+              "last_pts": 562562,
+              "end_exclusive_pts": 563563,
+              "start_seconds": "9.342667",
+              "last_frame_seconds": "9.376033",
+              "end_exclusive_seconds": "9.392717",
+              "seconds": "0.050050",
+              "exact_duration_seconds": "1001/20000"
+            },
+            {
+              "first_frame": 681,
+              "last_frame": 706,
+              "frames": 26,
+              "first_pts": 683683,
+              "last_pts": 708708,
+              "end_exclusive_pts": 709709,
+              "start_seconds": "11.394717",
+              "last_frame_seconds": "11.811800",
+              "end_exclusive_seconds": "11.828483",
+              "seconds": "0.433766",
+              "exact_duration_seconds": "13013/30000"
+            },
+            {
+              "first_frame": 981,
+              "last_frame": 1277,
+              "frames": 297,
+              "first_pts": 983983,
+              "last_pts": 1280279,
+              "end_exclusive_pts": 1281280,
+              "start_seconds": "16.399717",
+              "last_frame_seconds": "21.337983",
+              "end_exclusive_seconds": "21.354667",
+              "seconds": "4.954950",
+              "exact_duration_seconds": "99099/20000"
+            },
+            {
+              "first_frame": 1605,
+              "last_frame": 1662,
+              "frames": 58,
+              "first_pts": 1608607,
+              "last_pts": 1665664,
+              "end_exclusive_pts": 1666665,
+              "start_seconds": "26.810117",
+              "last_frame_seconds": "27.761067",
+              "end_exclusive_seconds": "27.777750",
+              "seconds": "0.967633",
+              "exact_duration_seconds": "29029/30000"
+            }
+          ],
+          "loader": [
+            {
+              "first_frame": 707,
+              "last_frame": 980,
+              "frames": 274,
+              "first_pts": 709709,
+              "last_pts": 982982,
+              "end_exclusive_pts": 983983,
+              "start_seconds": "11.828483",
+              "last_frame_seconds": "16.383033",
+              "end_exclusive_seconds": "16.399717",
+              "seconds": "4.571234",
+              "exact_duration_seconds": "137137/30000"
+            }
+          ],
+          "min_loader_mae": 0.0,
+          "stripe_frames": [],
+          "target_interval": {
+            "first_frame": 981,
+            "last_frame": 1277,
+            "frames": 297,
+            "first_pts": 983983,
+            "last_pts": 1280279,
+            "end_exclusive_pts": 1281280,
+            "start_seconds": "16.399717",
+            "last_frame_seconds": "21.337983",
+            "end_exclusive_seconds": "21.354667",
+            "seconds": "4.954950",
+            "exact_duration_seconds": "99099/20000"
+          },
+          "per_frame_csv_sha256": "c2feaf1c10a2e310d1c8d97c1a6977bcbafd3e80ee7c47ea7f4df61cd742444b",
+          "generic_csv_sha256": "4109e14c81eae186c7c398a1b2fd458de0cc6a325b43f03d553f836f16d47bb8",
+          "generic_metrics_sha256": "9d1f742af53107e8c7b2767078f28eabbe85e90e8ace4b61ee76d7d02ac264db",
+          "stripe_test_scope": "all decoded cold frames",
+          "template_sha256": "e56219ddb5418f3b40e34f7e4a9a20453b3be6c276ff4726d4b039e847197386",
+          "method": "Full decoded RGB24, inclusive zero-based frame numbers. Near-black <=25 pixels with any channel >12. Strict black has zero such pixels. Loader title ROI x160..479 y170..244 has mean absolute RGB error <=2 against complete AE loader. Stripe requires >94% RGB-white (>200 every channel) at x582..639 y16..463 and max channel <16 on x0..569. Sorted integer H264/MP4 sample PTS paired with original presentation frames via passthrough. Durations use exclusive next PTS. Each SHA and final MCA refer to the current capture."
+        },
+        "select": {
+          "profile": "saroo",
+          "stage": "select",
+          "input_bin_sha256": "8d55d7501aeff13e4cad70b66389bf4ef2cda864f4c82fd7fdb9b9aba6e5e5d4",
+          "mp4_sha256": "7add136397cbaf32fbfbf76c16fcae58b059a809633886b6cd8ae7a116a7c918",
+          "input_bin_verified": true,
+          "receipt_sha256": "bb6c513979cb2eafe4beba987e5a0eaa81d765d97e3e3621c10957f337f41382",
+          "final_mca_sha256": "9a4c6cd766eee6bb37fe891e28d6c8a4547a5d5ca31f27403fc79157f75e55bf",
+          "source_mca_sha256": "caafa475ba9d66e2ee130d5f289c6a599e33b39629f134fada7fbca83271c491",
+          "teams_from_final_mca": [
+            0,
+            1
+          ],
+          "mp4_stream": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 480,
+            "time_base": "1/60000",
+            "duration_ts": 697697,
+            "nb_frames": "697"
+          },
+          "decoded_frames": 697,
+          "strict_black": [
+            {
+              "first_frame": 99,
+              "last_frame": 524,
+              "frames": 426,
+              "first_pts": 99099,
+              "last_pts": 524524,
+              "end_exclusive_pts": 525525,
+              "start_seconds": "1.651650",
+              "last_frame_seconds": "8.742067",
+              "end_exclusive_seconds": "8.758750",
+              "seconds": "7.107100",
+              "exact_duration_seconds": "71071/10000"
+            }
+          ],
+          "near_black": [
+            {
+              "first_frame": 99,
+              "last_frame": 525,
+              "frames": 427,
+              "first_pts": 99099,
+              "last_pts": 525525,
+              "end_exclusive_pts": 526526,
+              "start_seconds": "1.651650",
+              "last_frame_seconds": "8.758750",
+              "end_exclusive_seconds": "8.775433",
+              "seconds": "7.123783",
+              "exact_duration_seconds": "427427/60000"
+            }
+          ],
+          "loader": [],
+          "min_loader_mae": 49.79536111111111,
+          "stripe_frames": [],
+          "target_interval": {
+            "first_frame": 99,
+            "last_frame": 525,
+            "frames": 427,
+            "first_pts": 99099,
+            "last_pts": 525525,
+            "end_exclusive_pts": 526526,
+            "start_seconds": "1.651650",
+            "last_frame_seconds": "8.758750",
+            "end_exclusive_seconds": "8.775433",
+            "seconds": "7.123783",
+            "exact_duration_seconds": "427427/60000"
+          },
+          "per_frame_csv_sha256": "3e6922bfc4c584b08d2de409725fd97098816a3232ab7337538d5a2d7cd2283e",
+          "generic_csv_sha256": "9c29eeef100df9e7eadbd4028010131ce88e5d03095b9d5a82d4a6271dfa5977",
+          "generic_metrics_sha256": "3be22b74e4dc33366e7d0e3d7bec5cd59272cd15247cb0641d6fe133edeb7d62",
+          "stripe_test_scope": "pre-loader stripe test applies to cold video",
+          "template_sha256": "e56219ddb5418f3b40e34f7e4a9a20453b3be6c276ff4726d4b039e847197386",
+          "method": "Full decoded RGB24, inclusive zero-based frame numbers. Near-black <=25 pixels with any channel >12. Strict black has zero such pixels. Loader title ROI x160..479 y170..244 has mean absolute RGB error <=2 against complete AE loader. Stripe requires >94% RGB-white (>200 every channel) at x582..639 y16..463 and max channel <16 on x0..569. Sorted integer H264/MP4 sample PTS paired with original presentation frames via passthrough. Durations use exclusive next PTS. Each SHA and final MCA refer to the current capture."
+        },
+        "view": {
+          "profile": "saroo",
+          "stage": "view",
+          "input_bin_sha256": "8d55d7501aeff13e4cad70b66389bf4ef2cda864f4c82fd7fdb9b9aba6e5e5d4",
+          "mp4_sha256": "a63dc3b65696df639af45b0a60ada62c7015632621c2affa2674dc5788f81490",
+          "input_bin_verified": true,
+          "receipt_sha256": "d4e7befa90102866c457df769efbebd5422a98061d651782c545440e866e9952",
+          "final_mca_sha256": "7e982a7b54ce889a502fd889728a7351008ddf4e62e6b4ba241af37bf3a8ed00",
+          "source_mca_sha256": "a1832b8a31aa5c98ad90a12ecbcf7bd371565d13d5a84f8101ae15d89c38ba57",
+          "teams_from_final_mca": [
+            0,
+            13
+          ],
+          "mp4_stream": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 480,
+            "time_base": "1/60000",
+            "duration_ts": 915915,
+            "nb_frames": "915"
+          },
+          "decoded_frames": 915,
+          "strict_black": [
+            {
+              "first_frame": 230,
+              "last_frame": 283,
+              "frames": 54,
+              "first_pts": 230230,
+              "last_pts": 283283,
+              "end_exclusive_pts": 284284,
+              "start_seconds": "3.837167",
+              "last_frame_seconds": "4.721383",
+              "end_exclusive_seconds": "4.738067",
+              "seconds": "0.900900",
+              "exact_duration_seconds": "9009/10000"
+            },
+            {
+              "first_frame": 394,
+              "last_frame": 585,
+              "frames": 192,
+              "first_pts": 394394,
+              "last_pts": 585585,
+              "end_exclusive_pts": 586586,
+              "start_seconds": "6.573233",
+              "last_frame_seconds": "9.759750",
+              "end_exclusive_seconds": "9.776433",
+              "seconds": "3.203200",
+              "exact_duration_seconds": "2002/625"
+            }
+          ],
+          "near_black": [
+            {
+              "first_frame": 229,
+              "last_frame": 283,
+              "frames": 55,
+              "first_pts": 229229,
+              "last_pts": 283283,
+              "end_exclusive_pts": 284284,
+              "start_seconds": "3.820483",
+              "last_frame_seconds": "4.721383",
+              "end_exclusive_seconds": "4.738067",
+              "seconds": "0.917584",
+              "exact_duration_seconds": "11011/12000"
+            },
+            {
+              "first_frame": 394,
+              "last_frame": 585,
+              "frames": 192,
+              "first_pts": 394394,
+              "last_pts": 585585,
+              "end_exclusive_pts": 586586,
+              "start_seconds": "6.573233",
+              "last_frame_seconds": "9.759750",
+              "end_exclusive_seconds": "9.776433",
+              "seconds": "3.203200",
+              "exact_duration_seconds": "2002/625"
+            }
+          ],
+          "loader": [],
+          "min_loader_mae": 49.41875,
+          "stripe_frames": [],
+          "target_interval": null,
+          "per_frame_csv_sha256": "ecc885e414479ca728a5dea9c062fac4a9cde9aef3dc45d0c5faa87d07a91773",
+          "generic_csv_sha256": "f74469e222c042b2a7be4ea5d21777e58479469905812c2e1defce8d01d13a85",
+          "generic_metrics_sha256": "466f1ade21cd3ebbd49260c0d6247366a233e2ca5cf27f385d23615a87b0e09e",
+          "stripe_test_scope": "pre-loader stripe test applies to cold video",
+          "template_sha256": "e56219ddb5418f3b40e34f7e4a9a20453b3be6c276ff4726d4b039e847197386",
+          "method": "Full decoded RGB24, inclusive zero-based frame numbers. Near-black <=25 pixels with any channel >12. Strict black has zero such pixels. Loader title ROI x160..479 y170..244 has mean absolute RGB error <=2 against complete AE loader. Stripe requires >94% RGB-white (>200 every channel) at x582..639 y16..463 and max channel <16 on x0..569. Sorted integer H264/MP4 sample PTS paired with original presentation frames via passthrough. Durations use exclusive next PTS. Each SHA and final MCA refer to the current capture."
+        },
+        "match": {
+          "profile": "saroo",
+          "stage": "match",
+          "input_bin_sha256": "8d55d7501aeff13e4cad70b66389bf4ef2cda864f4c82fd7fdb9b9aba6e5e5d4",
+          "mp4_sha256": "7832c3854a1eb8e76579573996af77be1addcdaba918c918c28ea5d1a2704892",
+          "input_bin_verified": true,
+          "receipt_sha256": "1b1d587540556304a5fc95733200f5c32958cdffb58b6f18c21cee0e791f06a5",
+          "final_mca_sha256": "95a768e9172ac0bff3a02496a60c3c40661487ee49c9af3f89de2e828eb7e8ef",
+          "source_mca_sha256": "9f5b76186a58883e4c46e240c1a74207ed9ab0cc7b6f0bb078a6cee8b79f5581",
+          "teams_from_final_mca": [
+            0,
+            13
+          ],
+          "mp4_stream": {
+            "codec_name": "h264",
+            "width": 640,
+            "height": 480,
+            "time_base": "1/60000",
+            "duration_ts": 697697,
+            "nb_frames": "697"
+          },
+          "decoded_frames": 697,
+          "strict_black": [
+            {
+              "first_frame": 124,
+              "last_frame": 481,
+              "frames": 358,
+              "first_pts": 124124,
+              "last_pts": 481481,
+              "end_exclusive_pts": 482482,
+              "start_seconds": "2.068733",
+              "last_frame_seconds": "8.024683",
+              "end_exclusive_seconds": "8.041367",
+              "seconds": "5.972634",
+              "exact_duration_seconds": "179179/30000"
+            }
+          ],
+          "near_black": [
+            {
+              "first_frame": 124,
+              "last_frame": 481,
+              "frames": 358,
+              "first_pts": 124124,
+              "last_pts": 481481,
+              "end_exclusive_pts": 482482,
+              "start_seconds": "2.068733",
+              "last_frame_seconds": "8.024683",
+              "end_exclusive_seconds": "8.041367",
+              "seconds": "5.972634",
+              "exact_duration_seconds": "179179/30000"
+            }
+          ],
+          "loader": [],
+          "min_loader_mae": 48.34883333333333,
+          "stripe_frames": [],
+          "target_interval": {
+            "first_frame": 124,
+            "last_frame": 481,
+            "frames": 358,
+            "first_pts": 124124,
+            "last_pts": 481481,
+            "end_exclusive_pts": 482482,
+            "start_seconds": "2.068733",
+            "last_frame_seconds": "8.024683",
+            "end_exclusive_seconds": "8.041367",
+            "seconds": "5.972634",
+            "exact_duration_seconds": "179179/30000"
+          },
+          "per_frame_csv_sha256": "6bb6db546cb9297ea241ede16f0ecbaf745b104bfba41117d895d48df5719545",
+          "generic_csv_sha256": "664476983a6356f22c85f9e1145a321f2728eafb21384f20795574350daf546b",
+          "generic_metrics_sha256": "dd9bb4fac97d84a879ae39bdce9e397a1945bf06c4a542038f457a2d6934201c",
+          "stripe_test_scope": "pre-loader stripe test applies to cold video",
+          "template_sha256": "e56219ddb5418f3b40e34f7e4a9a20453b3be6c276ff4726d4b039e847197386",
+          "method": "Full decoded RGB24, inclusive zero-based frame numbers. Near-black <=25 pixels with any channel >12. Strict black has zero such pixels. Loader title ROI x160..479 y170..244 has mean absolute RGB error <=2 against complete AE loader. Stripe requires >94% RGB-white (>200 every channel) at x582..639 y16..463 and max channel <16 on x0..569. Sorted integer H264/MP4 sample PTS paired with original presentation frames via passthrough. Durations use exclusive next PTS. Each SHA and final MCA refer to the current capture."
+        }
+      },
+      "deltas": {
+        "LOADING": {
+          "baseline_frames": 190,
+          "baseline_seconds": 3.169834,
+          "candidate_frames": 274,
+          "candidate_seconds": "4.571234",
+          "candidate_minus_baseline_frames": 84,
+          "candidate_minus_baseline_seconds": "1.401400",
+          "baseline_video_sha256": "ffe3be0c1c5360657a27f8253c76a631d32f296aacb50558502f319766d4c445"
+        },
+        "Posterior a LOADING": {
+          "baseline_frames": 325,
+          "baseline_seconds": 5.422083,
+          "candidate_frames": 297,
+          "candidate_seconds": "4.954950",
+          "candidate_minus_baseline_frames": -28,
+          "candidate_minus_baseline_seconds": "-0.467133",
+          "baseline_video_sha256": "ffe3be0c1c5360657a27f8253c76a631d32f296aacb50558502f319766d4c445"
+        },
+        "Men\u00fa \u2192 selecci\u00f3n": {
+          "baseline_frames": 447,
+          "baseline_seconds": 7.45745,
+          "candidate_frames": 427,
+          "candidate_seconds": "7.123783",
+          "candidate_minus_baseline_frames": -20,
+          "candidate_minus_baseline_seconds": "-0.333667",
+          "baseline_video_sha256": "9a890ea10ac396246f54f37df49ddbdde7bff3ae10ab52e25238a7b77b52c9f0"
+        },
+        "VIEW \u2192 partido": {
+          "baseline_frames": 380,
+          "baseline_seconds": 6.339667,
+          "candidate_frames": 358,
+          "candidate_seconds": "5.972634",
+          "candidate_minus_baseline_frames": -22,
+          "candidate_minus_baseline_seconds": "-0.367033",
+          "baseline_video_sha256": "6bb07eff94be0e8f5531f261df7b95e9fc996854c4477d85d16887f6dfb8a4f3"
+        }
+      },
+      "logo_onset": {
+        "first_above_near_black_frame": 1278,
+        "seconds": "21.354667",
+        "baseline_seconds": 20.4204,
+        "candidate_minus_baseline_seconds": "0.934267"
+      }
+    }
+  }
+}

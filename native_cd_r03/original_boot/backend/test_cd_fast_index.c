@@ -61,6 +61,79 @@ static void fixture(void)
     add("TEXTM01.DAT",700,12); add("BG_TM1.BIN",701,16);
     add("TEXTM19.DAT",702,20); add("TEXTM1.BIN",703,24);
 }
+
+static void check_title_extents(void)
+{
+    TwcCdFile file;
+    unsigned before, first, malformed;
+
+    fixture();
+    add("TECMO.DAT",800,8192);
+    add("CEL_IN.DAT",801,16384);
+    add("TITLE_W.BIN",8190,1048572);
+    add("TECMO.DAT",803,4096);
+    check(twc_cd_find_root("OTHER.DAT",&file)==0 && io==5,
+          "unrelated lookup validates the entire root before title lookups");
+    before=io;
+    check(twc_cd_find_root("TECMO.DAT",&file)==0 && file.lba==800 && file.size==8192,
+          "TECMO keeps the first matching extent");
+    check(twc_cd_find_root("CEL_IN.DAT",&file)==0 && file.lba==801 && file.size==16384,
+          "CEL_IN has its own extent");
+    check(twc_cd_find_root("TITLE_W.BIN",&file)==0 && file.lba==8190 && file.size==1048572,
+          "TITLE_W keeps the largest representable raw extent exact");
+#if TWC_CONSOLE_CD_COMPRESSION
+    check(io==before,"title extents are cached after the first validated root scan");
+#else
+    check(io>before,"raw mode resolves title extents through the root scan");
+#endif
+
+    fixture();
+    first=add("TECMO.DAT",800,8192);
+    malformed=add("TITLE_W.BIN",801,16384);
+    directory[malformed+6]^=1;
+#if TWC_CONSOLE_CD_COMPRESSION
+    check(twc_cd_find_root("OTHER.DAT",&file)<0 && twc_cd_status.code==TWC_CD_BAD_DIRECTORY,
+          "mismatched byte orders in a title extent block unrelated cold lookups");
+#else
+    check(twc_cd_find_root("OTHER.DAT",&file)==0,"raw mode skips unrelated extents");
+    check(twc_cd_find_root("TITLE_W.BIN",&file)<0 && twc_cd_status.code==TWC_CD_BAD_DIRECTORY,
+          "raw title lookup rejects mismatched extent byte orders");
+#endif
+    directory[malformed+6]^=1;
+    both(directory+first+2,802);
+    before=io;
+#if TWC_CONSOLE_CD_COMPRESSION
+    check(twc_cd_find_root("TECMO.DAT",&file)==0 && file.lba==802 && io-before==4,
+          "retry discards title extents from a partial root scan");
+#else
+    check(twc_cd_find_root("TECMO.DAT",&file)==0 && file.lba==802 && io>before,
+          "raw mode reads the title extent from the directory");
+#endif
+    check(twc_cd_find_root("CEL_IN.DAT",&file)<0 && twc_cd_status.code==TWC_CD_NOT_FOUND,
+          "absent title extent reports file not found");
+}
+
+static void check_unrepresentable_title_extents(void)
+{
+    TwcCdFile file;
+    unsigned before;
+
+    fixture();
+    add("TECMO.DAT",800,8193);
+    add("CEL_IN.DAT",801,1048576);
+    add("TITLE_W.BIN",8191,16384);
+    check(twc_cd_find_root("OTHER.DAT",&file)==0,"prewarm root with unrepresentable title extents");
+    before=io;
+    check(twc_cd_find_root("TECMO.DAT",&file)==0 && file.lba==800 && file.size==8193 && io>before,
+          "unaligned title extent falls back to the exact root entry");
+    before=io;
+    check(twc_cd_find_root("CEL_IN.DAT",&file)==0 && file.lba==801 && file.size==1048576 && io>before,
+          "oversize title extent falls back to the exact root entry");
+    before=io;
+    check(twc_cd_find_root("TITLE_W.BIN",&file)==0 && file.lba==8191 && file.size==16384 && io>before,
+          "large title LBA falls back to the exact root entry");
+}
+
 int main(void)
 {
     TwcCdFile file; unsigned i, before, malformed; char name[32];
@@ -75,6 +148,8 @@ int main(void)
     check(twc_cd_kit_key("TEXTM01.DAT")==0 && twc_cd_kit_key("TEXTM19.DAT")==0
           && twc_cd_kit_key("TEXTM1.BIN")==0 && twc_cd_kit_key("textm1.dat")==0
           && twc_cd_kit_key("BG_TM00.BIN")==0,"invalid names cannot alias a kit");
+    check(twc_cd_kit_key("TECMO.DAT")==0 && twc_cd_kit_key("CEL_IN.DAT")==0
+          && twc_cd_kit_key("TITLE_W.BIN")==0,"title singletons cannot alias a kit");
     check(twc_cd_find_root("OTHER.DAT",&file)==0 && file.lba==77, "cold unknown keeps first duplicate");
     check(io==5,"cold lookup reads PVD and entire four-sector directory once");
     before=io;
@@ -88,6 +163,8 @@ int main(void)
     }
     check(twc_cd_find_root("MSG_VS.DAT",&file)==0 && file.lba==118,"VS message cached");
     check(twc_cd_find_root("CEL_VS.DAT",&file)==0 && file.lba==117,"VS cells cached");
+    check(twc_cd_find_root("SORA4.DAT",&file)==0 && file.lba==504,"last SORA extent cached");
+    check(twc_cd_find_root("TEXGK2.DAT",&file)==0 && file.lba==602,"last goalkeeper extent cached");
 #if TWC_CONSOLE_CD_COMPRESSION
     check(twc_cd_find_root("STREAMS.BIN",&file)==0 && file.lba==90, "stream container extent cached");
 #else
@@ -136,6 +213,8 @@ int main(void)
     before=io;
     check(twc_cd_find_root("TEXTM1.DAT",&file)==0 && file.lba==8190 && io==before,"last raw extent never acquires packed flag");
 #endif
+    check_title_extents();
+    check_unrepresentable_title_extents();
     printf("%u checks, %u failures (exact-name ISO cache)\n",checks,failures);
     return failures!=0;
 }

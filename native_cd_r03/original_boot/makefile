@@ -23,6 +23,9 @@ JO_GLOBAL_MEMORY_SIZE_FOR_MALLOC = 32768
 TWC_CONSOLE_MODE ?= 0
 TWC_BOOT_NATIVE_CLOCK ?= 1
 ifeq ($(TWC_CONSOLE_MODE),1)
+# Keep the bootstrap hidden through Jo filesystem init. Only this project uses
+# the derived core object; the SDK object stays available for stock builds.
+override OBJS = $(subst $(JO_ENGINE_SRC_DIR)/core.o,build/jo_core_boot.o,$(SRCS:.c=.o))
 JO_SCREEN_HEIGHT = 224
 ifeq ($(TWC_BOOT_NATIVE_CLOCK),1)
 JO_SCREEN_WIDTH = 352
@@ -36,3 +39,11 @@ include $(COMPILER_DIR)/COMMON/jo_engine_makefile
 
 main.o: payload_generated.h boot_status.h boot_load.h arcade_draw.h
 game.iso: cd/PROGRAM.BIN cd/KERNEL.BIN cd/TRANSFER.BIN $(wildcard cd/*.DAT cd/*.BIN cd/*.SEQ)
+
+ifeq ($(TWC_CONSOLE_MODE),1)
+.PHONY: check_boot_core
+# Recompile from the checked source even if a stale object has a newer timestamp.
+build/jo_core_boot.o: check_boot_core
+build/jo_core_boot.c: $(JO_ENGINE_SRC_DIR)/core.c console/prepare_boot_core.py check_boot_core
+	python3 console/prepare_boot_core.py "$<" "$@"
+endif

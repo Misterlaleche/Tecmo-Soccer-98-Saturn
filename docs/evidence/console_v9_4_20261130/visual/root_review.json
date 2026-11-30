@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "reviewed_utc": "2026-11-30T21:46:24.358800+00:00",
+  "visual_durations_sha256": "55786236685a69ed99e6569b7809807ffe6e05814ab0578bcb3122e233abd28a",
+  "samples": [
+    {
+      "profile": "cd",
+      "kind": "boundaries",
+      "path": "/workspace/scratch/925ea4057de6/v94/visual/cd_boundaries.png",
+      "sha256": "43b75ddf536ad9254e23ed0426502e9f5320cc62fd3fa052b377922a0fb6609b",
+      "reviewer": "root",
+      "reviewed": true,
+      "observation": "Fotograma 686 negro; primer y último LOADING completos; logo Tecmo, TEAM SELECT, presentación del rival USA, VIEW MODE y entrada del jugador al campo visibles."
+    },
+    {
+      "profile": "cd",
+      "kind": "match",
+      "path": "/workspace/scratch/925ea4057de6/v94/analysis_video/cd_match_video/frame_00600.png",
+      "sha256": "43314a1d1839e3aa4c58787694dd7396f9b37a50280948b78e15fba5817e6610",
+      "reviewer": "root",
+      "reviewed": true,
+      "observation": "Fotograma 600: césped, círculo y línea centrales, jugador, balón, marcador 0–0 y tiempo 90 visibles; rival USA."
+    },
+    {
+      "profile": "saroo",
+      "kind": "boundaries",
+      "path": "/workspace/scratch/925ea4057de6/v94/visual/saroo_boundaries.png",
+      "sha256": "d689fc36c6d39bce67204d600ddf1c7c053fc5f26e407375d749f1df2142031c",
+      "reviewer": "root",
+      "reviewed": true,
+      "observation": "Fotograma 686 negro; primer y último LOADING completos; logo Tecmo, TEAM SELECT, presentación del rival Scotland, VIEW MODE y entrada del jugador al campo visibles."
+    },
+    {
+      "profile": "saroo",
+      "kind": "match",
+      "path": "/workspace/scratch/925ea4057de6/v94/analysis_video/saroo_match_video/frame_00600.png",
+      "sha256": "81cead95991add44c6e35f24516ab019916e242965a76837e7261e5ac5da437a",
+      "reviewer": "root",
+      "reviewed": true,
+      "observation": "Fotograma 600: césped, círculo y línea centrales, jugador, balón, marcador 0–0 y tiempo 90 visibles; rival Scotland."
+    }
+  ],
+  "scope": "Inspección visual de muestras vinculadas a la auditoría completa de fotogramas; no prueba de hardware ni de todos los estadios."
+}

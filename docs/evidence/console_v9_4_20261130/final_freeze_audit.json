@@ -1,0 +1,331 @@
+{
+  "schema": 1,
+  "scope": "Read-only exact frozen disc, source, ELF/export and build receipt audit",
+  "builds": {
+    "build_cd_raw": {
+      "target": "CD_MODE",
+      "bin": {
+        "bytes": 16607472,
+        "sha256": "d878419782d9e7825c4d7cfcb44c3ff43be9a65bc13e7e98d2452d3a20f97d92"
+      },
+      "inventory_files_checked": 200,
+      "freeze_manifest": {
+        "bytes": 37169,
+        "sha256": "de003ee119059ab8b7408b6780145fdb37369e4ae7c05a04452058459cfce89d"
+      },
+      "worktree_and_source_manifest_matches": 113,
+      "payload_generated_header": {
+        "bytes": 317,
+        "sha256": "1887bc9cd1f77cdd5e587350b9fbc5af029208f888eaf46ad0fefdc0d4d48981"
+      },
+      "disc_verification_checks_passed": 10,
+      "iso_files_verified_in_frozen_disc_receipt": 243,
+      "boot_transport": "raw PROGRAM.BIN",
+      "program": {
+        "bytes": 1015808,
+        "sha256": "9271de96ccbf36169e4540648c5a22250008a1fbdcc7cc6b79d3722fbca647ac"
+      },
+      "program_fnv1a32": "f23d05e5",
+      "kernel_end": "0x6003cf8",
+      "kernel_margin_bytes": 8,
+      "runtime_end": "0x2f6ffc",
+      "runtime_margin_bytes": 4,
+      "kernel_and_overlay_target_marker": 0,
+      "asr0": "0x1ff01ff0",
+      "backup_initializer_slot": "0x6000358",
+      "backup_device": 0,
+      "verified_program_installed_exports": [
+        {
+          "section": "console_fs_init",
+          "address": "0x6009620",
+          "bytes": 156,
+          "sha256": "39285ea268d208e82e78ef8484bfde9a64f7d9de583d9f201be1c13bbe77b742"
+        },
+        {
+          "section": "console_fs_read",
+          "address": "0x60096c8",
+          "bytes": 156,
+          "sha256": "ea27868815776a0a176e673d5e0b3552e21cdc48a8f132f4c14745941354567f"
+        },
+        {
+          "section": "console_fs_protected",
+          "address": "0x6009770",
+          "bytes": 276,
+          "sha256": "2c97d26cc636980b73ba40c0571734cd5024935502bc4ccf7372d1fd99690f75"
+        },
+        {
+          "section": "console_statistics",
+          "address": "0x6006c64",
+          "bytes": 182,
+          "sha256": "0703dd0872e0b67e9a4fbe615f29d92c14b7b83a00bc7a071ca7a96bd3389957"
+        },
+        {
+          "section": "console_credit_data",
+          "address": "0x6064930",
+          "bytes": 116,
+          "sha256": "1c50be9c9c2b4f022d1056b0c505f661e1c03c94a70dad3bf42a33de67391eae"
+        },
+        {
+          "section": "console_fs_error",
+          "address": "0x60649ac",
+          "bytes": 16,
+          "sha256": "29e2318e6e52118c38e88ce74e3f78db02b67f250f642600f8c62c458f54da70"
+        },
+        {
+          "section": "console_acct_tail",
+          "address": "0x6009ad4",
+          "bytes": 24,
+          "sha256": "d394329f4f06e3f27dc2fcbdace9ab7f6daafbb5f375041a14818af5dff00132"
+        },
+        {
+          "section": "console_capa_tail",
+          "address": "0x6009af8",
+          "bytes": 24,
+          "sha256": "5e31eef678c7f609b88fd731ee6f5fad33a03290645eed8c85030241355b884d"
+        },
+        {
+          "section": "console_table_pool",
+          "address": "0x6009b2c",
+          "bytes": 28,
+          "sha256": "178ed66efd4b4a6c3b454b5ffdb2d567067c4a7f464dc0a11d0c7b7a59dfa88b"
+        },
+        {
+          "section": "console_statistics_pool_b",
+          "address": "0x6006d7c",
+          "bytes": 28,
+          "sha256": "4128d8ba1351e12886483db4060336aeb4bec83982bdf2bd1f8d8a4ca4f1dd19"
+        }
+      ],
+      "relocated_symbols": {
+        "_load_table": {
+          "address": "0x6009770",
+          "bytes": 152
+        },
+        "_twc_bridge_init": {
+          "address": "0x6009808",
+          "bytes": 124
+        },
+        "_twc_pad_init": {
+          "address": "0x6006cfc",
+          "bytes": 28
+        },
+        "_twc_cd_hw_read_sectors": {
+          "address": "0x60096a8",
+          "bytes": 16
+        },
+        "_twc_transport_unpack": {
+          "address": "0x2f6ad4",
+          "bytes": 212
+        },
+        "_twc_kernel_boot": {
+          "address": "0x2ff054",
+          "bytes": 488
+        },
+        "_twc_motion_reuse": {
+          "address": "0x2f6de8",
+          "bytes": 216
+        },
+        "_console_runtime_end": {
+          "address": "0x2f6ffc",
+          "bytes": 0
+        }
+      },
+      "relocation_lifetime_evidence": {
+        "unchanged_transfer_prefix_bytes": 84,
+        "kernel_boot_runtime_carrier": "0x260fa000",
+        "runtime_pointer": "0x2f6648",
+        "bridge_pointer": "0x6009808",
+        "pad_pointer": "0x6006cfc",
+        "streams_literal": "0x6009b04"
+      },
+      "derived_jo_core": {
+        "sdk_core_sha256": "a2d9a59e681e9348843c1303759a80e7da3f8312f74aab7f71bff9e4eb8d6982",
+        "generated_core_sha256": "99ba8e02eb00f8596e4f1cefe8dbeaa9909685603c2b4f044e21b07155dcb47c",
+        "generator_sha256": "564c8b3e88d1d3bc4f610b2b49d18eb215ce0161f3098a3727f525d790a85126",
+        "object": {
+          "bytes": 79752,
+          "sha256": "ec8867d29eb45d97ae089c091f5166c84c39995bcbdd6a0bcfcffb1538842ee7"
+        },
+        "build_log_compile_line": 71,
+        "build_log_link_line": 72
+      },
+      "motion": {
+        "stored_bytes": 294620,
+        "stored_sha256": "2452169ff5f4fb4300899d7b70ed67a5b8be40f241ef4e063a9b38aa0a23b473",
+        "iso_lba": 1554,
+        "encoding": "TWZ2",
+        "logical_bytes": 547512,
+        "logical_fnv1a32": "b3b80281",
+        "logical_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+        "decode_checked_by_frozen_disc_audit": true
+      }
+    },
+    "build_saroo_raw": {
+      "target": "SAROO",
+      "bin": {
+        "bytes": 16607472,
+        "sha256": "8d55d7501aeff13e4cad70b66389bf4ef2cda864f4c82fd7fdb9b9aba6e5e5d4"
+      },
+      "inventory_files_checked": 200,
+      "freeze_manifest": {
+        "bytes": 37169,
+        "sha256": "32b8e512482450244b32660ee89953def6ed79afaebbeb4cb457447e48265b1a"
+      },
+      "worktree_and_source_manifest_matches": 113,
+      "payload_generated_header": {
+        "bytes": 317,
+        "sha256": "1a006f94b1f49eebe355634eedf7125ea2621920029648b7eb0d96880c696065"
+      },
+      "disc_verification_checks_passed": 10,
+      "iso_files_verified_in_frozen_disc_receipt": 243,
+      "boot_transport": "raw PROGRAM.BIN",
+      "program": {
+        "bytes": 1015808,
+        "sha256": "18ca5ff018716b9316466afe962bd022d8a99c04986102fc430df74ff0f83c6e"
+      },
+      "program_fnv1a32": "8cedcc8c",
+      "kernel_end": "0x6003cf4",
+      "kernel_margin_bytes": 12,
+      "runtime_end": "0x2f6ffc",
+      "runtime_margin_bytes": 4,
+      "kernel_and_overlay_target_marker": 1,
+      "asr0": "0x38803880",
+      "backup_initializer_slot": "0x20000958",
+      "backup_device": 0,
+      "verified_program_installed_exports": [
+        {
+          "section": "console_fs_init",
+          "address": "0x6009620",
+          "bytes": 156,
+          "sha256": "477d0fe2367acf21277e47c74186210c8e1c8b1552cf0fef33e2e10666a754d1"
+        },
+        {
+          "section": "console_fs_read",
+          "address": "0x60096c8",
+          "bytes": 156,
+          "sha256": "f942f59ef0a86471abb0fdad14f43839e8a167ae985ebba425a6ef3f3161d8cb"
+        },
+        {
+          "section": "console_fs_protected",
+          "address": "0x6009770",
+          "bytes": 276,
+          "sha256": "9b1fac0fd3e8ef3331b54ac48336fc1fe7f021253bf693f55b3ff26a7849cdb9"
+        },
+        {
+          "section": "console_statistics",
+          "address": "0x6006c64",
+          "bytes": 182,
+          "sha256": "4b9fbef6701b3a857295c511b505de9b2482b8ffb24e608c1c987441df77edf9"
+        },
+        {
+          "section": "console_credit_data",
+          "address": "0x6064930",
+          "bytes": 116,
+          "sha256": "1c50be9c9c2b4f022d1056b0c505f661e1c03c94a70dad3bf42a33de67391eae"
+        },
+        {
+          "section": "console_fs_error",
+          "address": "0x60649ac",
+          "bytes": 16,
+          "sha256": "a6cf188332576a029a16acc814c1fc805971a041feee40620352c1460a4f14f5"
+        },
+        {
+          "section": "console_acct_tail",
+          "address": "0x6009ad4",
+          "bytes": 24,
+          "sha256": "d394329f4f06e3f27dc2fcbdace9ab7f6daafbb5f375041a14818af5dff00132"
+        },
+        {
+          "section": "console_capa_tail",
+          "address": "0x6009af8",
+          "bytes": 24,
+          "sha256": "950321f2da707ae7deccd8425414f2d5648f5640d13b3236d052087875c3f288"
+        },
+        {
+          "section": "console_table_pool",
+          "address": "0x6009b2c",
+          "bytes": 28,
+          "sha256": "178ed66efd4b4a6c3b454b5ffdb2d567067c4a7f464dc0a11d0c7b7a59dfa88b"
+        },
+        {
+          "section": "console_statistics_pool_b",
+          "address": "0x6006d7c",
+          "bytes": 28,
+          "sha256": "4128d8ba1351e12886483db4060336aeb4bec83982bdf2bd1f8d8a4ca4f1dd19"
+        }
+      ],
+      "relocated_symbols": {
+        "_load_table": {
+          "address": "0x6009770",
+          "bytes": 152
+        },
+        "_twc_bridge_init": {
+          "address": "0x6009808",
+          "bytes": 124
+        },
+        "_twc_pad_init": {
+          "address": "0x6006cfc",
+          "bytes": 28
+        },
+        "_twc_cd_hw_read_sectors": {
+          "address": "0x60096a8",
+          "bytes": 16
+        },
+        "_twc_transport_unpack": {
+          "address": "0x2f6ad4",
+          "bytes": 212
+        },
+        "_twc_kernel_boot": {
+          "address": "0x2ff054",
+          "bytes": 488
+        },
+        "_twc_motion_reuse": {
+          "address": "0x2f6de8",
+          "bytes": 216
+        },
+        "_console_runtime_end": {
+          "address": "0x2f6ffc",
+          "bytes": 0
+        }
+      },
+      "relocation_lifetime_evidence": {
+        "unchanged_transfer_prefix_bytes": 84,
+        "kernel_boot_runtime_carrier": "0x260fa000",
+        "runtime_pointer": "0x2f6648",
+        "bridge_pointer": "0x6009808",
+        "pad_pointer": "0x6006cfc",
+        "streams_literal": "0x6009b04"
+      },
+      "derived_jo_core": {
+        "sdk_core_sha256": "a2d9a59e681e9348843c1303759a80e7da3f8312f74aab7f71bff9e4eb8d6982",
+        "generated_core_sha256": "99ba8e02eb00f8596e4f1cefe8dbeaa9909685603c2b4f044e21b07155dcb47c",
+        "generator_sha256": "564c8b3e88d1d3bc4f610b2b49d18eb215ce0161f3098a3727f525d790a85126",
+        "object": {
+          "bytes": 79752,
+          "sha256": "f344c61f9478a8e5122e681e0354f08ea1a097420a8e739eeb8fb3eb5e93cd2c"
+        },
+        "build_log_compile_line": 71,
+        "build_log_link_line": 72
+      },
+      "motion": {
+        "stored_bytes": 294620,
+        "stored_sha256": "2452169ff5f4fb4300899d7b70ed67a5b8be40f241ef4e063a9b38aa0a23b473",
+        "iso_lba": 1554,
+        "encoding": "TWZ2",
+        "logical_bytes": 547512,
+        "logical_fnv1a32": "b3b80281",
+        "logical_sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+        "decode_checked_by_frozen_disc_audit": true
+      }
+    }
+  },
+  "known_verifier_provenance_gap": {
+    "repo_path": "cd_environment/audit_disc.py",
+    "via": "native_cd_r03/tools/verify_disc.py",
+    "covered_by_project_source_manifest": true,
+    "snapshotted_by_frozen_builds": false,
+    "bytes": 9787,
+    "sha256": "67a9d036030968325bfeb3e17f684cc4035abf324f90d534d0d3ae8d41e96448"
+  },
+  "passed": true
+}

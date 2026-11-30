@@ -58,8 +58,8 @@ static twc_cd_u32 name_size(const char *name)
 unsigned twc_cd_kit_key(const char *name)
 {
     twc_cd_u32 n = name_size(name);
-    unsigned key = (unsigned)fast_slot(name, n)-22u;
-    return key-1u < 38u ? key : 0;
+    unsigned index = (unsigned)fast_slot(name, n) - FAST_HOME_BASE;
+    return index < 2u * FAST_TEAM_COUNT ? index + 1u : 0;
 }
 #endif
 

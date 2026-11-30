@@ -23,6 +23,8 @@
 static int launched;
 static unsigned load_error;
 static unsigned loaded_bytes, current_stage;
+static unsigned observed_file_bytes, observed_expected_bytes;
+static unsigned observed_header_magic, observed_header_bytes;
 static int report_ready, diagnostic_visible;
 
 #ifdef TWC_BOOT_PROGRAM_JOLZ
@@ -75,14 +77,22 @@ static void show_load_error(unsigned error)
         REPORT_WORD(0x08)=0x80000000u | error;
     }
     boot_rectangle(0,0,0,320,224,TWC_ARCADE_NAVY);
-    twc_arcade_text(boot_rectangle,0,"BOOT ERROR",16,30,3,TWC_ARCADE_GOLD,TWC_ARCADE_ORANGE,0);
-    twc_arcade_text(boot_rectangle,0,"CODE",16,80,1,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
-    diagnostic_hex(100,76,error);
-    twc_arcade_text(boot_rectangle,0,"STAGE",16,112,1,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
-    diagnostic_hex(100,108,current_stage);
-    twc_arcade_text(boot_rectangle,0,"FLAGS",16,144,1,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
-    diagnostic_hex(100,140,report_ready ? REPORT_WORD(0x1c) : 0);
-    twc_arcade_text(boot_rectangle,0,"RESET TO RETRY",16,190,1,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
+    twc_arcade_text(boot_rectangle,0,"BOOT ERROR",16,18,3,TWC_ARCADE_GOLD,TWC_ARCADE_ORANGE,0);
+    twc_arcade_text(boot_rectangle,0,"CODE",16,64,1,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
+    diagnostic_hex(100,60,error);
+    twc_arcade_text(boot_rectangle,0,"STAGE",16,84,1,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
+    diagnostic_hex(100,80,current_stage);
+    twc_arcade_text(boot_rectangle,0,"FLAGS",16,104,1,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
+    diagnostic_hex(100,100,report_ready ? REPORT_WORD(0x1c) : 0);
+    twc_arcade_text(boot_rectangle,0,"SIZE",16,124,1,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
+    diagnostic_hex(100,120,observed_file_bytes);
+    twc_arcade_text(boot_rectangle,0,"WANT",16,144,1,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
+    diagnostic_hex(100,140,observed_expected_bytes);
+    twc_arcade_text(boot_rectangle,0,"HEADER",16,164,1,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
+    diagnostic_hex(100,160,observed_header_magic);
+    twc_arcade_text(boot_rectangle,0,"WORD1",16,184,1,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
+    diagnostic_hex(100,180,observed_header_bytes);
+    twc_arcade_text(boot_rectangle,0,"RESET TO RETRY",16,210,1,TWC_ARCADE_GOLD,TWC_ARCADE_GOLD,0);
 }
 
 static void boot_stage(unsigned stage, const char *label)
@@ -111,6 +121,30 @@ static uint32_t fnv1a32(const volatile unsigned char *p, unsigned n)
 static int read_chunk(void *context, void *destination, unsigned bytes)
 { return jo_fs_read_next_bytes((jo_file *)context, (char *)destination, bytes); }
 
+/* Preserve the actual open result before close frees Jo's buffer. A file
+ * shorter than eight bytes has not had a header read by jo_fs_open. */
+static void observe_opened_file(const jo_file *file, unsigned expected)
+{
+    unsigned i;
+    observed_file_bytes = file ? (unsigned)file->size : 0u;
+    observed_expected_bytes = expected;
+    observed_header_magic = observed_header_bytes = 0u;
+    if (file && file->read_buffer && file->read_buffer_size >= 8
+        && (file->size >= 8 || file->lz)) {
+        const unsigned char *p = (const unsigned char *)file->read_buffer;
+        for (i=0; i<4; ++i) {
+            observed_header_magic = (observed_header_magic << 8) | p[i];
+            observed_header_bytes = (observed_header_bytes << 8) | p[i+4];
+        }
+    }
+    if (report_ready) {
+        REPORT_WORD(0xa0) = observed_file_bytes;
+        REPORT_WORD(0xa4) = observed_expected_bytes;
+        REPORT_WORD(0xa8) = observed_header_magic;
+        REPORT_WORD(0xac) = observed_header_bytes;
+    }
+}
+
 static int load_exact(const char *name, unsigned char *destination,
                       unsigned expected_bytes, uint32_t expected_hash,
                       unsigned stage)
@@ -121,6 +155,7 @@ static int load_exact(const char *name, unsigned char *destination,
     static int previous_sectors;
 #endif
     boot_stage(stage, name);
+    observe_opened_file(0, expected_bytes);
 #ifdef TWC_BOOT_PROGRAM_JOLZ
     /* The preceding kernel open exposes the current batch. Jo keeps its own
        allocation size per handle, so restore the global even on open failure. */
@@ -132,6 +167,7 @@ static int load_exact(const char *name, unsigned char *destination,
     else if (n) previous_sectors = (unsigned)file.read_buffer_size / 2048u;
 #endif
     if (!n) return 1;
+    observe_opened_file(&file, expected_bytes);
     if (file.size != (int)expected_bytes) {
         boot_stage(stage + 2u, name);
         jo_fs_close(&file);

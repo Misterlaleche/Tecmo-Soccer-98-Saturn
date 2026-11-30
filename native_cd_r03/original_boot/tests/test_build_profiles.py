@@ -60,7 +60,16 @@ class BuildProfiles(unittest.TestCase):
                            "--start-edge-latch", "--action-edge-latch", "--rtc-io-rebase",
                            "--input-before-intback", "--console-mode"]
         self.assertFalse(self.parse(profile).console_cd_compression)
-        self.assertTrue(self.parse(profile + ["--console-cd-compression"]).console_cd_compression)
+        assets = self.parse(profile + ["--console-cd-compression"])
+        self.assertTrue(assets.console_cd_compression)
+        self.assertFalse(assets.console_boot_jolz)
+        self.assertTrue(self.parse(profile + ["--console-cd-compression", "--console-boot-jolz"]).console_boot_jolz)
+
+    def test_jolz_diagnostic_requires_console_and_asset_compression(self):
+        for other_flags in ([], ["--console-mode"], ["--console-cd-compression"]):
+            with self.subTest(other_flags=other_flags):
+                self.rejected(other_flags + ["--console-boot-jolz"],
+                              "--console-boot-jolz requires --console-mode and --console-cd-compression")
 
     def test_kit_cache_requires_console_and_remains_independent_of_compression(self):
         self.rejected(["--console-kit-cache"], "--console-kit-cache requires --console-mode")

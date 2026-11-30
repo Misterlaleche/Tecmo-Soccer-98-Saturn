@@ -1,0 +1,630 @@
+{
+  "schema": 1,
+  "tag": "saroo",
+  "status": "pass",
+  "script_sha256": "1f565c493c6aa68e0a40269eba0fbc8823d242be41da8f5eb7ff0b4a67d995e8",
+  "scope": "Emulated runtime identity, controls, MOTION, PCM, reviewed terminal BIOS transition.",
+  "physical_saturn_tested": false,
+  "visual_loading_acceptance": "Separate frame-by-frame review",
+  "audio_scope": "PCM capture and native sequence state; no listening or long attract-loop certification",
+  "freeze": {
+    "status": "pass",
+    "inventory_sha256": "32b8e512482450244b32660ee89953def6ed79afaebbeb4cb457447e48265b1a",
+    "files_checked": 200,
+    "source_files_checked": 114,
+    "bin_sha256": "8d55d7501aeff13e4cad70b66389bf4ef2cda864f4c82fd7fdb9b9aba6e5e5d4",
+    "cue_sha256": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8",
+    "manifest_sha256": "a94d310c8c4a58c7c3fa12a494910a21afd7fd0eff0b6b11dbf757fae8d776c4"
+  },
+  "raw_program": {
+    "iso_path": "/PROGRAM.BIN;1",
+    "bytes": 1015808,
+    "sha256": "18ca5ff018716b9316466afe962bd022d8a99c04986102fc430df74ff0f83c6e",
+    "extent_lba": 1799,
+    "matches_source": true
+  },
+  "identity_audit": {
+    "path": "/workspace/scratch/925ea4057de6/v94/runtime/saroo/identity.json",
+    "sha256": "bfc4e82ead5203201a4ecaf2b727863957b064ec954d200912a4a23776fbf2c3"
+  },
+  "required_runs": [
+    "saroo_title",
+    "saroo_menu",
+    "saroo_select",
+    "saroo_view_ready",
+    "saroo_match_ready",
+    "saroo_pause",
+    "saroo_pause_hold",
+    "saroo_resume",
+    "saroo_return",
+    "saroo_chord_title",
+    "saroo_bios",
+    "saroo_cold_video",
+    "saroo_select_video",
+    "saroo_view_video",
+    "saroo_match_video",
+    "saroo_title_idle",
+    "saroo_demo_mid",
+    "saroo_demo_start_exit",
+    "saroo_extra_p2_join",
+    "saroo_extra_p2_confirm"
+  ],
+  "pending": {},
+  "failures": {},
+  "code": {
+    "_twc_motion_unpredict": {
+      "address": "0x6003578",
+      "bytes": 40,
+      "sha256": "3e2b4f2944dcc12a436dab9ff696ec2707bdec068d1f527c6797e353de58dfc5"
+    },
+    "_twc_cd_find_root": {
+      "address": "0x6001b4c",
+      "bytes": 1128,
+      "sha256": "261098a9847016f0e8a38680ab151e6aca9bf80c44ef4b80195ad7e5156c720d"
+    },
+    "_twc_pad_init": {
+      "address": "0x6006cfc",
+      "bytes": 28,
+      "sha256": "e83f9da7baf34a63304363b92311c534383d8e467d030a47fe891d38aa501639"
+    },
+    "_twc_audio_reuse": {
+      "address": "0x2f6d34",
+      "bytes": 168,
+      "sha256": "bdcc3aa8c5e8831f7c709b1684945dc4e3dfccbc2b5859e7868b8fe089d07774"
+    }
+  },
+  "snapshots": {
+    "title": {
+      "mca_sha256": "6b5ed7b13065e99ed01030f61e1fe2e5ba937a57c22f689e822e501c32d3f44e",
+      "frames": 853,
+      "screen": 0,
+      "scene": 1,
+      "players": 0,
+      "match_active": 0,
+      "task2": "0x0",
+      "match_timer": 0,
+      "clock": 855,
+      "native_clock_gate": 0,
+      "sequence_status": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "audio": {
+        "wav_sha256": "86fe85ddf1018a6bef1812b1df0953e22a494753818432b681da9c8f5b70daea",
+        "pcm_sha256": "4862f05b2dcf928790606b62806fc6391cde7b1a72f8d2281ea8922e88ab891e",
+        "frames": 1400182,
+        "signal": true,
+        "zero_tail_frames": 992540
+      }
+    },
+    "menu": {
+      "mca_sha256": "caafa475ba9d66e2ee130d5f289c6a599e33b39629f134fada7fbca83271c491",
+      "frames": 1117,
+      "screen": 1,
+      "scene": 1,
+      "players": 0,
+      "match_active": 0,
+      "task2": "0x0",
+      "match_timer": 0,
+      "clock": 1119,
+      "native_clock_gate": 0,
+      "sequence_status": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "audio": {
+        "wav_sha256": "542db1159674fbebcfd06cac0c830ec2967b62b4fd44300b996a29e027e3e13a",
+        "pcm_sha256": "85a6f7daae60d361b5aab9046f550ff6cc0ebd952a482f91868612e0341f0cae",
+        "frames": 194234,
+        "signal": false,
+        "zero_tail_frames": 194234
+      }
+    },
+    "select": {
+      "mca_sha256": "a1832b8a31aa5c98ad90a12ecbcf7bd371565d13d5a84f8101ae15d89c38ba57",
+      "frames": 1928,
+      "screen": 0,
+      "scene": 5,
+      "players": 1,
+      "match_active": 0,
+      "task2": "0x60085e6",
+      "match_timer": 90,
+      "clock": 1932,
+      "native_clock_gate": 0,
+      "sequence_status": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "audio": {
+        "wav_sha256": "53b57265133ba417f49463d60059f901109b466f497950a5214435f1cf04e658",
+        "pcm_sha256": "3fa4ab8aa66811ba426e39e7859c50076f6de35b68e14494f9e0de1df9e0c2cf",
+        "frames": 596682,
+        "signal": true,
+        "zero_tail_frames": 0
+      },
+      "motion": {
+        "bytes": 547512,
+        "sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+        "pointer": "002857f0"
+      }
+    },
+    "view_ready": {
+      "mca_sha256": "9f5b76186a58883e4c46e240c1a74207ed9ab0cc7b6f0bb078a6cee8b79f5581",
+      "frames": 2746,
+      "screen": 0,
+      "scene": 5,
+      "players": 1,
+      "match_active": 0,
+      "task2": "0x60086f4",
+      "match_timer": 90,
+      "clock": 2754,
+      "native_clock_gate": 0,
+      "sequence_status": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "audio": {
+        "wav_sha256": "0c138e30f741d986461b51a573deae00f7ad6616bddf43450573d611efd5e6e8",
+        "pcm_sha256": "451009f1bb65e2dbc20517cc76ee093ba16fd719900f0b96e268f3ba2eb921db",
+        "frames": 601831,
+        "signal": true,
+        "zero_tail_frames": 0
+      }
+    },
+    "match_ready": {
+      "mca_sha256": "990677fa71690466c387ef3ed4eca92087e4a056ac53c43dc23eb87be49e1fdc",
+      "frames": 3559,
+      "screen": 0,
+      "scene": 5,
+      "players": 1,
+      "match_active": 1,
+      "task2": "0x600d114",
+      "match_timer": 90,
+      "clock": 3570,
+      "native_clock_gate": 0,
+      "sequence_status": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "audio": {
+        "wav_sha256": "4fb58826e883b31299f8e5adcd95f15094f1c25c8fc2e5d43a37b98b8a0a08a5",
+        "pcm_sha256": "7839a1185e1814d6e1ce859d1b1cbe1af0a04b7c6bcf5c1a5fd1659e57d4217d",
+        "frames": 598152,
+        "signal": true,
+        "zero_tail_frames": 0
+      },
+      "motion": {
+        "bytes": 547512,
+        "sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+        "pointer": "002857f0"
+      }
+    },
+    "pause": {
+      "mca_sha256": "b76663de74ad5400281702d2e7d45e63b9a5365790bb2a6d2e70f17589053938",
+      "frames": 3759,
+      "screen": 4,
+      "scene": 5,
+      "players": 1,
+      "match_active": 1,
+      "task2": "0x600d114",
+      "match_timer": 90,
+      "clock": 3603,
+      "native_clock_gate": 1,
+      "sequence_status": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "audio": {
+        "wav_sha256": "7335742beed78bef1ea51cfdb2a2c41d08add02dea9798d434156d9851628fa8",
+        "pcm_sha256": "a4c509cd3791fea7264b863595fbcce219b7d845323792c153df0a013f1cf5b4",
+        "frames": 147147,
+        "signal": true,
+        "zero_tail_frames": 0
+      }
+    },
+    "pause_hold": {
+      "mca_sha256": "d596b3c65bbbf6728f0c706f3c82dc535f908a5405ea610138deaf8fd43cf71c",
+      "frames": 3961,
+      "screen": 4,
+      "scene": 5,
+      "players": 1,
+      "match_active": 1,
+      "task2": "0x600d114",
+      "match_timer": 90,
+      "clock": 3603,
+      "native_clock_gate": 1,
+      "sequence_status": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "audio": {
+        "wav_sha256": "7bd5d0de08883053709ac010e4f33310526c3d0e85c93b9ba3e77da2683af2a6",
+        "pcm_sha256": "2c3bb80b18de736955bf83fb0ffe21ad88fe2663f0d5b17c1298bde90a489430",
+        "frames": 148618,
+        "signal": true,
+        "zero_tail_frames": 0
+      }
+    },
+    "resume": {
+      "mca_sha256": "876740de93251bacf5e0ffb3fbc67c75c86c46a3b134cdf8c68a864feb625465",
+      "frames": 4161,
+      "screen": 0,
+      "scene": 5,
+      "players": 1,
+      "match_active": 1,
+      "task2": "0x600d114",
+      "match_timer": 90,
+      "clock": 3744,
+      "native_clock_gate": 0,
+      "sequence_status": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "audio": {
+        "wav_sha256": "366d08b918c335b01a23376a16a616ee265ad19d07e54e78662ef6072540b8c7",
+        "pcm_sha256": "d77b66693a209fdd6b418bf0dfb2e15be41b19a11dac5323a5c2e7fe779a8e0d",
+        "frames": 147147,
+        "signal": true,
+        "zero_tail_frames": 0
+      }
+    },
+    "return": {
+      "mca_sha256": "05ce0ad7b3ddea5f70620d460991b8e80bdaca41a8574258099432e06a02d968",
+      "frames": 4296,
+      "screen": 0,
+      "scene": 1,
+      "players": 0,
+      "match_active": 0,
+      "task2": "0x600d114",
+      "match_timer": 90,
+      "clock": 3867,
+      "native_clock_gate": 0,
+      "sequence_status": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "audio": {
+        "wav_sha256": "22648c241ea6406e3ed4e3da95727f4055af95eaa48664e236b37053c24486c4",
+        "pcm_sha256": "0de279deb9fe9e5a18c4ed63b27cdcc9a8cbe24fe9b6cca8d83476b1e6154673",
+        "frames": 246473,
+        "signal": true,
+        "zero_tail_frames": 193671
+      }
+    },
+    "chord_title": {
+      "mca_sha256": "602cbb2b8caef49085b15b58e574345c262def31b2929c0b6b850890137724d2",
+      "frames": 4566,
+      "screen": 0,
+      "scene": 1,
+      "players": 0,
+      "match_active": 0,
+      "task2": "0x600d114",
+      "match_timer": 89,
+      "clock": 4149,
+      "native_clock_gate": 0,
+      "sequence_status": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "audio": {
+        "wav_sha256": "4dcdab2e7830aa3feaafc9c392536b6c59020a1db281e05c8190ae03afd20b88",
+        "pcm_sha256": "223494418759fe69a867a68789249de58921f6158d54e27400f344ad6a435026",
+        "frames": 297974,
+        "signal": true,
+        "zero_tail_frames": 273047
+      }
+    },
+    "title_idle": {
+      "mca_sha256": "d8fd0f03902ed7721d79dd9492d489bf5d440e48347476ffcf2d8aed01ac40b8",
+      "frames": 1392,
+      "screen": 0,
+      "scene": 3,
+      "players": 0,
+      "match_active": 0,
+      "task2": "0x0",
+      "match_timer": 90,
+      "clock": 1395,
+      "native_clock_gate": 0,
+      "sequence_status": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "audio": {
+        "wav_sha256": "76f15af7629bc059be1905df76a0b9e89a2d21658901e8f8cd8535f9c4cca3c2",
+        "pcm_sha256": "282a4260fcd38f71252cb7c36211a0614b1a3bde25155ce00428ed217c9c8002",
+        "frames": 396562,
+        "signal": false,
+        "zero_tail_frames": 396562
+      }
+    },
+    "demo_mid": {
+      "mca_sha256": "8e6221a99c560da7550a7cacc122cca5dd5650af909243f4f317fcde349431f2",
+      "frames": 2208,
+      "screen": 0,
+      "scene": 3,
+      "players": 0,
+      "match_active": 0,
+      "task2": "0x0",
+      "match_timer": 90,
+      "clock": 2214,
+      "native_clock_gate": 0,
+      "sequence_status": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "audio": {
+        "wav_sha256": "fce93058d5d2e7b05a75ba62ce8678e21dccbfcd96bda1e628d7ea70664b21e6",
+        "pcm_sha256": "47f8943d61a44258a640cd26c397f974e5957d845f0a6b9dd0b5bbfd4f7f8018",
+        "frames": 600360,
+        "signal": true,
+        "zero_tail_frames": 0
+      }
+    },
+    "demo_start_exit": {
+      "mca_sha256": "c2f42ca82001cc71a8b5f6f2949df613151a6708e009700a0475d461e373c389",
+      "frames": 2545,
+      "screen": 1,
+      "scene": 1,
+      "players": 0,
+      "match_active": 0,
+      "task2": "0x0",
+      "match_timer": 90,
+      "clock": 2553,
+      "native_clock_gate": 0,
+      "sequence_status": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "audio": {
+        "wav_sha256": "fc79bbcc0d5563608bfdf47f1391143272a4159c26457b751063a52ec85cb19e",
+        "pcm_sha256": "2c847baff3ee8d3447299e4e8123f3f323c0cc250d0ceb4c0ab16ae034a1a7c9",
+        "frames": 247941,
+        "signal": true,
+        "zero_tail_frames": 219914
+      }
+    },
+    "extra_p2_join": {
+      "mca_sha256": "796e1f8987c4fd731f154f6f25e415696596bf3e835ed0361a70486164857692",
+      "frames": 4359,
+      "screen": 0,
+      "scene": 5,
+      "players": 3,
+      "match_active": 1,
+      "task2": "0x60085e6",
+      "match_timer": 120,
+      "clock": 4371,
+      "native_clock_gate": 0,
+      "sequence_status": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1
+      ],
+      "audio": {
+        "wav_sha256": "4b3f97f48b6c360bbd4da350bfe24beecec365a42b947121405df1c1fe90c923",
+        "pcm_sha256": "38c8c9e87a2697b1b9103be7a039c6227125b6ad6bf7ff012d1a2814fbcc9a6d",
+        "frames": 588587,
+        "signal": true,
+        "zero_tail_frames": 0
+      }
+    },
+    "extra_p2_confirm": {
+      "mca_sha256": "6aa97aa018f134b39893c1a34776e4907d437ae0d29c4e6819818121c0804aa3",
+      "frames": 5569,
+      "screen": 0,
+      "scene": 5,
+      "players": 3,
+      "match_active": 1,
+      "task2": "0x600d114",
+      "match_timer": 120,
+      "clock": 5586,
+      "native_clock_gate": 0,
+      "sequence_status": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "audio": {
+        "wav_sha256": "03ecaf3ce87073424807707ebf51ed624d4aee0df2f1fe4458a398461d0f503a",
+        "pcm_sha256": "e5d5dc3e1f4ab16c317e49e44f94364d0eaf1cc118bd8a4f2c3d41d65dc2fec9",
+        "frames": 890240,
+        "signal": true,
+        "zero_tail_frames": 0
+      },
+      "motion": {
+        "bytes": 547512,
+        "sha256": "fa90cc203f727ecca1c07508625c7da18f264bff9b349896569dfbd7d508a24e",
+        "pointer": "002857f0"
+      }
+    }
+  },
+  "bios_frames": {
+    "initial_title": {
+      "frame": 0,
+      "png_sha256": "56ff95641525575e93cf91c64dec45111f05be96e07f204169c43aa7d8cfaa91",
+      "rgb_sha256": "a99e2f346c028579db6a9a1e8322f2389a4d22fd143b9118d4a6441f57bc4180"
+    },
+    "final_bios": {
+      "frame": 353,
+      "png_sha256": "2cc1d4b996a711e8c47fb48af15be91f568eb1fb286b2dc3dbe931627ae61957",
+      "rgb_sha256": "2b65c83bba3a9a31c16d0a13a3f379b4efe57573edf4dcdaef862f8f5d9df5c8"
+    }
+  },
+  "control_checks": {
+    "pause-enter": {
+      "direct_verified_resume": true,
+      "native_frames_advance": true,
+      "native_input_sampling_continues": true,
+      "no_native_or_sound_error": true,
+      "only_selected_pad_start_was_submitted": true,
+      "same_active_players": true,
+      "no_return_or_bios": true,
+      "live_match_before_pause": true,
+      "selected_pad_was_active": true,
+      "native_pause_state": true,
+      "one_new_pause_no_resume": true
+    },
+    "pause-hold": {
+      "direct_verified_resume": true,
+      "native_frames_advance": true,
+      "native_input_sampling_continues": true,
+      "no_native_or_sound_error": true,
+      "paused_through_interval": true,
+      "no_host_input": true,
+      "clock_frozen": true,
+      "main_iterations_frozen": true,
+      "match_timer_frozen": true,
+      "actors_sha256_frozen": true,
+      "task_table_sha256_frozen": true,
+      "controls_counters_unchanged": true,
+      "no_cd_transfer": true,
+      "no_new_sound_control_commands": true
+    },
+    "resume": {
+      "direct_verified_resume": true,
+      "native_frames_advance": true,
+      "native_input_sampling_continues": true,
+      "no_native_or_sound_error": true,
+      "only_selected_pad_start_was_submitted": true,
+      "same_active_players": true,
+      "no_return_or_bios": true,
+      "paused_before": true,
+      "native_match_resumed": true,
+      "one_resume_no_extra_pause": true,
+      "clock_and_main_loop_advance": true
+    },
+    "title-menu": {
+      "direct_verified_resume": true,
+      "native_frames_advance": true,
+      "native_input_sampling_continues": true,
+      "no_native_or_sound_error": true,
+      "gameplay_origin": true,
+      "original_title_endpoint": true,
+      "one_return_no_bios_cascade": true,
+      "menu_or_game_not_reopened": true,
+      "native_start_counts_unchanged": true,
+      "pause_and_timing_closed": true,
+      "latch_cleared_after_complete_release": true,
+      "return_selected_with_down_then_A": true
+    },
+    "title-chord": {
+      "direct_verified_resume": true,
+      "native_frames_advance": true,
+      "native_input_sampling_continues": true,
+      "no_native_or_sound_error": true,
+      "gameplay_origin": true,
+      "original_title_endpoint": true,
+      "one_return_no_bios_cascade": true,
+      "menu_or_game_not_reopened": true,
+      "native_start_counts_unchanged": true,
+      "pause_and_timing_closed": true,
+      "latch_cleared_after_complete_release": true,
+      "single_same_pad_chord": true,
+      "all_four_held_at_least_three_seconds": true
+    },
+    "p2-join": {
+      "direct_verified_resume": true,
+      "native_frames_advance": true,
+      "native_input_sampling_continues": true,
+      "no_native_or_sound_error": true,
+      "p1_live_match_before_join": true,
+      "only_p2_start_was_submitted": true,
+      "one_additional_native_start_transaction": true,
+      "both_players_selected_after_P2_input": true,
+      "inactive_start_did_not_pause": true,
+      "join_created_no_credit": true
+    },
+    "dual-ready": {
+      "both_players_in_live_match": true,
+      "two_native_start_transactions": true,
+      "console_still_has_no_coins_or_credits": true
+    }
+  }
+}

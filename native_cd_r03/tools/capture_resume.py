@@ -273,12 +273,12 @@ def main():
                                 "-of", "json", str(movie)], capture_output=True,
                                text=True, check=True)
             report["video_metadata"] = json.loads(probe.stdout)
-            subprocess.run(["ffmpeg", "-v", "error", "-sseof", "-0.1", "-i", str(movie),
+            subprocess.run(["ffmpeg", "-v", "error", "-threads", "1", "-filter_threads", "1", "-sseof", "-0.1", "-i", str(movie),
                         "-frames:v", "1", "-vf", "scale=640:480:flags=neighbor",
                         "-y", str(frame)], check=True)
-            subprocess.run(["ffmpeg", "-v", "error", "-i", str(movie),
+            subprocess.run(["ffmpeg", "-v", "error", "-threads", "1", "-filter_threads", "1", "-i", str(movie),
                         "-vf", "scale=640:480:flags=neighbor", "-c:v", "libx264",
-                        "-preset", "ultrafast", "-crf", "18", "-pix_fmt", "yuv420p",
+                        "-preset", "ultrafast", "-crf", "18", "-pix_fmt", "yuv420p", "-threads", "1",
                         "-an", "-movflags", "+faststart", "-y", str(clip)], check=True)
             report["frame"] = dict(path=str(frame), sha256=digest(frame))
             report["mp4"] = dict(path=str(clip), bytes=clip.stat().st_size, sha256=digest(clip))

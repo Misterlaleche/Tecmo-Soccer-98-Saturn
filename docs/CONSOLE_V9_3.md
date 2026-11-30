@@ -7,6 +7,11 @@ Ambas están aceptadas en software mediante sus propias capturas de Mednafen.
 La prueba de estas imágenes exactas en Saturn, MODE y SAROO físicos queda
 pendiente.
 
+**Incidencia física posterior:** el usuario comunica `CODE 00000022 / STAGE
+00000032` al aparecer LOADING en CD/MODE. La [v9.4](CONSOLE_V9_4.md) usa un
+arranque crudo y registra el alcance de su validación. La aceptación en emulador
+de AE/AF no invalida ese fallo observado en el equipo del usuario.
+
 La regla de presentación se mantiene: **un único LOADING durante el arranque
 inicial que sustituye Jo Engine**. El attract, la selección, VIEW y el partido
 conservan sus pantallas y fundidos originales, sin superposición de carga.
@@ -218,10 +223,10 @@ una nueva repetición exhaustiva de todas sus combinaciones.
 - Falta un partido simultáneo completo con revisión visual de toda su
   duración, todos los estadios y una comparación auditiva de todo el repertorio
   con el arcade. No hay vídeo sincronizado en las demos largas de audio.
-- La publicación de este checkpoint de fuentes en GitHub quedó bloqueada
-  por la revisión automática de autorización. Se conserva un bundle Git
-  incremental y un parche en el respaldo de recuperación; no se afirma que
-  el remoto contenga estos commits.
+- La primera publicación fue bloqueada por la revisión automática. Con la
+  autorización posterior se publicó `310cdf023f8d716f3de919aa61691ceacb5b52b1`,
+  cuyo árbol coincide exactamente con el checkpoint local. El bundle y el
+  parche históricos siguen conservados; véase [RECUPERAR](RECUPERAR.md).
 
 ## Reconstrucción
 

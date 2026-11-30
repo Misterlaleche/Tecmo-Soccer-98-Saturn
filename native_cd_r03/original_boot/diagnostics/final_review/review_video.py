@@ -62,7 +62,7 @@ def review(video,out,start,end,step,extra):
         if t>=next_time and t<=end:
             selected.add(i); next_time=t+step
     selected=sorted(i for i in selected if 0<=i<len(times))
-    process=subprocess.Popen(['ffmpeg','-v','error','-i',str(video),'-map','0:v:0',
+    process=subprocess.Popen(['ffmpeg','-v','error','-threads','1','-filter_threads','1','-i',str(video),'-map','0:v:0',
         '-vsync','0','-f','rawvideo','-pix_fmt','rgb24','pipe:1'],stdout=subprocess.PIPE,
         stderr=subprocess.PIPE)
     rows=[]; thumbs=[]; previous=None

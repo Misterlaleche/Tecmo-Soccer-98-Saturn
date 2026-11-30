@@ -7,7 +7,7 @@ unsigned twc_motion_reuse(volatile TwcFsRecord *record, unsigned capacity)
     const volatile u8 *first = (const volatile u8 *)0x00238000u;
     unsigned i;
     if (record->kind != 1u || record->caller != 0x060078b2u
-        || record->destination != 0x00200000u || record->file_bytes != 466312u
+        || record->destination != 0x00200000u || record->file_bytes != 294620u
         || capacity < 547512u)
         return 0;
     for (i = 0; i < sizeof(name); ++i)

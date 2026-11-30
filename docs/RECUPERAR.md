@@ -1,20 +1,46 @@
 # Recuperar el proyecto y reconstruir los discos
 
-## Checkpoint final v9.3
+## Checkpoint vigente v9.4
 
-La entrega vigente es **AE CD/MODE y AF SAROO**, aceptada en software y
+La entrega vigente usa los discos CD/MODE `d8784197…f97d92` y SAROO
+`8d55d750…a6e5e5d4`, con 20 capturas propias aceptadas por perfil en Mednafen.
+[CONSOLE_V9_4](CONSOLE_V9_4.md) contiene los SHA-256 completos y la receta;
+la [evidencia final](evidence/console_v9_4_20261130/README.md) conserva los
+recibos de las imágenes exactas y los intentos fallidos por separado.
+La prueba en el equipo físico que falló con v9.3 CD/MODE sigue pendiente.
+
+Usar la rama `perf/v9-4-loading`. El bootstrap lee PROGRAM crudo por defecto;
+la compresión de recursos sigue habilitada. No añadir `--console-boot-jolz`
+a la receta de entrega. Conservar los freezes originales antes de compilar
+otro perfil. Un nuevo SHA de imagen necesita nuevas capturas, aunque las
+fuentes o los payloads coincidan.
+
+El archivo técnico separado conserva los freezes completos, estados,
+vídeos, PCM, trazas, verificadores e informes. Su manifiesto usa rutas
+relativas; los recibos interiores mantienen sus rutas absolutas históricas.
+Para reejecutar los auditores hay que restituir esas rutas con enlaces
+verificados o usar un adaptador de rutas explícitamente validado. No se
+reescriben recibos de una ejecución para asignarlos a otro disco o estado.
+Las fuentes del repositorio se obtienen de Git; no se necesita un bundle
+nuevo de recuperación para esta entrega publicada.
+
+## Checkpoint histórico v9.3
+
+
+La entrega histórica es **AE CD/MODE y AF SAROO**, aceptada en software y
 pendiente de hardware físico. [CONSOLE_V9_3](CONSOLE_V9_3.md) contiene el
 comando completo y las identidades; su
 [evidencia](evidence/console_v9_3_20261130/README.md) distingue todas las
 capturas finales de las comparaciones históricas.
 
-La subida del checkpoint fue bloqueada por la revisión automática de
-autorización. Si el remoto sigue en `ee69ea8d067e82644ea250226f0c9de2ac742662`,
-usar el ZIP de recuperación de código: incluye bundle incremental, parche,
-hashes y comandos exactos con el commit final. El bundle necesita esa base;
-no es un clon autónomo ni contiene ROM, BIOS o SDK. Se comprueba su recuperación
-en un repositorio aislado antes de entregar. No asumir que una referencia
-remota contiene los cambios sólo porque exista un commit local.
+El checkpoint v9.3 ya está publicado en `feat/console-v9-recovered`, commit
+`310cdf023f8d716f3de919aa61691ceacb5b52b1`. Su árbol
+`6c5f4f16c2408f57dc833317e80d0a6d621c6d47` coincide exactamente con el local
+`c62f8aa92ba1280f101035ec45c86b5ee19fb617`. La primera autorización había sido
+rechazada; la autorización posterior permitió completar y verificar la subida.
+El ZIP histórico de recuperación conserva el bundle incremental desde
+`ee69ea8d067e82644ea250226f0c9de2ac742662`; ya no es necesario para obtener
+esas fuentes del remoto. No incluye ROM, BIOS ni SDK.
 
 El respaldo de evidencias separado conserva freezes AE/AF, estados, vídeos,
 PCM, trazas, scripts y eventos con manifiesto relativo. Los recibos retienen
@@ -95,6 +121,8 @@ No sustituye retrospectivamente las imágenes de los estados históricos.
 
 | Imagen | SHA-256 de `game.bin` | Uso |
 | --- | --- | --- |
+| v9.4 CD/MODE | `d878419782d9e7825c4d7cfcb44c3ff43be9a65bc13e7e98d2452d3a20f97d92` | Bootstrap crudo, encendido inicial corregido, TWZ2; 20 capturas propias |
+| v9.4 SAROO | `8d55d7501aeff13e4cad70b66389bf4ef2cda864f4c82fd7fdb9b9aba6e5e5d4` | Perfil SAROO independiente; 20 capturas propias |
 | v9.3 AE CD/MODE | `cad7f87c6b5b7abaa1ac6e604b328d482ed09e2851d5768b66a44a6a0e65f247` | Cargas reducidas, demo completa y 27 capturas propias verificadas |
 | v9.3 AF SAROO | `a0f4113cb75a5980f7d590414344a3d4b89c9f17aafa15ac5d3d566bace590ce` | Perfil SAROO independiente, demo completa y 20 capturas verificadas |
 | v9.2 V CD/MODE | `e1d9cde6fbc3a550cdccb54feb522ed22f6ca02f524e22c97fc35fe54a71909d` | Loader inicial único y completo; 17 capturas propias verificadas en software |

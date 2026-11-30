@@ -15,6 +15,8 @@ import json
 import struct
 
 MAGIC=0x54575a31
+MOTION_MAGIC=0x54575a32
+FRAME_WORDS=57
 
 # Only resources whose original importers stage in CPU work RAM. Audio,
 # direct VRAM fonts/flags and all unaudited resources retain their exact bytes.
@@ -33,8 +35,25 @@ def fnv(data):
     for byte in data: value=((value^byte)*16777619)&0xffffffff
     return value
 
-def pack(data):
+def motion_filter(data, *, inverse):
+    """The first two 114-byte frames seed each independently coded span."""
+    if len(data) % 2:
+        raise ValueError('MOTION prediction requires whole big-endian words')
+    fmt = f'>{len(data)//2}H'
+    words = list(struct.unpack(fmt, data))
+    start = 2*FRAME_WORDS
+    indices = range(start, len(words)) if inverse else range(len(words)-1, start-1, -1)
+    for i in indices:
+        prediction = 2*words[i-FRAME_WORDS] - words[i-start]
+        words[i] = (words[i]+prediction if inverse else words[i]-prediction) & 0xffff
+    return struct.pack(fmt, *words)
+
+
+def pack(data, *, motion=False):
     """Greedy 64-KiB-window LZ on reversed bytes, max match130/literal128."""
+    logical = data
+    if motion:
+        data = motion_filter(data, inverse=False)
     rev=data[::-1]; chains=collections.defaultdict(collections.deque)
     tokens=[]; lengths=[]; literal=bytearray(); pos=0
     def flush():
@@ -73,16 +92,18 @@ def pack(data):
         if gap<minimum: minimum=gap; cut=count; prefix_at_cut=prefix
     body=data[:prefix_at_cut]+b''.join(tokens[:len(tokens)-cut])[::-1]
     if len(body)>=len(data): body=data; prefix_at_cut=len(data)
-    expected=fnv(data)
+    expected=fnv(logical)
     if expected in (0,0xffffffff): raise ValueError('Reserved FNV: asset requires a format revision')
-    packed=body+b'\0'*((-len(body))%4)+struct.pack('>5I',MAGIC,len(data),len(body),prefix_at_cut,expected)
-    if unpack(packed)!=data: raise ValueError('Encoder round-trip failed')
+    packed=body+b'\0'*((-len(body))%4)+struct.pack('>5I',MOTION_MAGIC if motion else MAGIC,len(data),len(body),prefix_at_cut,expected)
+    if unpack(packed)!=logical: raise ValueError('Encoder round-trip failed')
     return packed
 
 def unpack(packed):
     if len(packed)<20 or len(packed)%4: raise ValueError('Bad container size')
     magic,raw,inside,prefix,expected=struct.unpack('>5I',packed[-20:])
-    if magic!=MAGIC or inside>len(packed)-20 or not 0<=len(packed)-20-inside<=3 or prefix>inside or prefix>raw:
+    if magic == MOTION_MAGIC and raw % 2:
+        raise ValueError('Odd MOTION logical length')
+    if magic not in (MAGIC,MOTION_MAGIC) or inside>len(packed)-20 or not 0<=len(packed)-20-inside<=3 or prefix>inside or prefix>raw:
         raise ValueError('Bad footer')
     if any(packed[inside:-20]) or expected in (0,0xffffffff): raise ValueError('Bad padding/checksum')
     data=bytearray(max(raw,len(packed))); data[:len(packed)]=packed; out=raw
@@ -100,8 +121,12 @@ def unpack(packed):
             count=control+1
             if count>inside-prefix or count>out-prefix or out<inside: raise ValueError('Invalid literal/input overlap')
             for _ in range(count): out-=1; inside-=1; data[out]=data[inside]
-    if inside!=prefix or fnv(data[:raw])!=expected: raise ValueError('Decoded content mismatch')
-    return bytes(data[:raw])
+    if inside!=prefix: raise ValueError('Decoded token boundary mismatch')
+    logical = bytes(data[:raw])
+    if magic == MOTION_MAGIC:
+        logical = motion_filter(logical, inverse=True)
+    if fnv(logical)!=expected: raise ValueError('Decoded content mismatch')
+    return logical
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
@@ -120,19 +145,19 @@ def main():
             from seq_loop import transform_demo_seq
             original, transformation=transform_demo_seq(original)
         if not target.is_file() or target.read_bytes()!=original: raise ValueError('CD input differs from raw source: '+source.name)
-        candidate=pack(original) if source.name in RAM_ASSETS else original
+        candidate=pack(original, motion=source.name == 'MOTION.DAT') if source.name in RAM_ASSETS else original
         encoded=source.name in RAM_ASSETS and len(candidate)<len(original)
         packed=candidate if encoded else original
         target.write_bytes(packed)
         rows.append({'name':source.name,'original_bytes':len(original),'stored_bytes':len(packed),
-            'encoded':encoded,'iso_version':2 if encoded else 1,
+            'encoded':encoded,'encoding':packed[-20:-16].decode('ascii') if encoded else 'raw','iso_version':2 if encoded else 1,
             'original_sha256':hashlib.sha256(original).hexdigest(),'stored_sha256':hashlib.sha256(packed).hexdigest(),
             'original_fnv1a32':f'{fnv(original):08x}',
             'catalog_source_sha256':source_sha,
             'transformation':transformation['schema'] if transformation else None})
     if len(rows)!=234: raise ValueError(f'Expected234 assets, saw{len(rows)}')
     args.report.parent.mkdir(parents=True,exist_ok=True)
-    result={'format':'TWZ1','assets':rows,'original_bytes':sum(x['original_bytes'] for x in rows),
+    result={'format':'TWZ1/TWZ2','assets':rows,'original_bytes':sum(x['original_bytes'] for x in rows),
             'stored_bytes':sum(x['stored_bytes'] for x in rows),'round_trip_verified':True,
             'encoded_count':sum(x['encoded'] for x in rows),
             'raw_assets_unchanged':not args.console_demo_loop,

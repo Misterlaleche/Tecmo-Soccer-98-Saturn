@@ -67,6 +67,8 @@ class TableTransport(unittest.TestCase):
         self.assertEqual([(p["name"], p["raw_bytes"], p["fnv1a32"]) for p in transport["parts"]],
                          [("ACCT_TBL", 229376, "38d4533c"), ("CAPA_TBL", 32768, "98a6882f"),
                           ("MOTION_PREFIX", 229376, "2d4ac117"), ("MOTION_PATCH", 53248, "ed52836d")])
+        self.assertEqual([(p.get("encoding"), p["stored_bytes"]) for p in transport["parts"]],
+                         [("TWZ1", 13024), ("TWZ1", 3400), ("TWZ2", 135932), ("TWZ2", 24664)])
         self.assertEqual([p["offset"] % 2048 for p in transport["parts"]], [0, 0, 0, 0])
         self.assertEqual(self.program.read_bytes(), program)
         for parent in (self.build, self.project, self.target.parent):
@@ -119,30 +121,35 @@ class TableTransport(unittest.TestCase):
         with self.assertRaises(ValueError):
             check(self.project, {"files": []})
 
-    def complete_host_build(self, damage=None, kernel_only=False):
+    def complete_host_build(self, damage=None, kernel_only=False, boot_jolz=False):
         # The files are real outputs of prepare/install. Substitute the external
         # compiler/disc processes and inject the fault immediately after ISO extraction.
         builder = runpy.run_path(str(BOOT / "build_original.py"))
         args = builder["parse_args"](["--console-mode", "--console-cd-compression", "--retail-handoff",
             "--game-adapters", "--native-input", "--native-backup", "--rtc-io-rebase", "--start-edge-latch",
-            "--action-edge-latch", "--timing-full", "--transient-boot", "--input-before-intback"])
+            "--action-edge-latch", "--timing-full", "--transient-boot", "--input-before-intback",
+            *(["--console-boot-jolz"] if boot_jolz else [])])
         args.kernel_only = kernel_only
         tail = self.project / "start_edges/twc_start_edges_tail.s"
         tail.parent.mkdir(exist_ok=True)
         tail.write_text("")
         (self.build / "start_edges_generated.s").write_text("")
-        program_sha = hashlib.sha256(self.program.read_bytes()).hexdigest()
-        boot_data = b"test boot extent"
-        boot_sha = hashlib.sha256(boot_data).hexdigest()
-        (self.program.parent / "BOOTPG.BIN").write_bytes(boot_data)
+        program = self.program.read_bytes()
         payload = json.loads(self.manifest.read_bytes())
-        payload.update(copied_bytes=self.program.stat().st_size, program_sha256=program_sha,
-            boot_program_transport={"logical_name": "PROGRAM.BIN", "logical_bytes": self.program.stat().st_size,
-                "logical_sha256": program_sha, "stored_name": "BOOTPG.BIN", "stored_bytes": len(boot_data),
-                "stored_sha256": boot_sha})
+        fnv = runpy.run_path(str(BOOT / "console/pack_assets.py"))["fnv"]
+        payload.update(copied_bytes=len(program), program_sha256=hashlib.sha256(program).hexdigest(),
+                       program_fnv1a32=f"{fnv(program):08x}")
         self.manifest.write_text(json.dumps(payload))
+        header = self.project / "payload_generated.h"
+        header.touch()
+        run_real = subprocess.run
 
         def run_process(cmd, **kwargs):
+            if len(cmd) > 1 and cmd[1].endswith("/console/boot_program.py"):
+                run_real([sys.executable, str(BOOT / "console/boot_program.py"), *cmd[2:]], **kwargs)
+            if len(cmd) > 1 and cmd[1].endswith("/build_project.py"):
+                (self.build / "jo_core_boot.c").write_bytes(b"fixture launcher source")
+                (self.build / "jo_core_boot.o").write_bytes(b"fixture launcher object")
             if kernel_only and damage and cmd[-2:] == ["-o", str(self.build / "kernel.elf")]:
                 damage()
             if len(cmd) > 1 and cmd[1].endswith("/verify_disc.py"):
@@ -206,12 +213,35 @@ class TableTransport(unittest.TestCase):
         self.complete_host_build()
         report = json.loads((self.project / "build_report.json").read_bytes())
         self.assertIs(report["completed"], True)
-        for name in ("build/STREAMS.BIN", "build/streams.json", "build/streams_generated.h", "cd/STREAMS.BIN"):
+        for name in ("build/STREAMS.BIN", "build/streams.json", "build/streams_generated.h", "cd/STREAMS.BIN",
+                     "build/jo_core_boot.c", "build/jo_core_boot.o"):
             with self.subTest(name=name):
                 data = (self.project / name).read_bytes()
                 entries = [r for r in report["artifacts"] if r["name"] == name]
                 self.assertEqual(entries, [{"name": name, "bytes": len(data),
                                             "sha256": hashlib.sha256(data).hexdigest()}])
+
+    def test_packed_assets_use_raw_boot_unless_jolz_is_requested(self):
+        self.prepare()
+        self.run_helper("install")
+        for boot_jolz in (True, False):
+            with self.subTest(boot_jolz=boot_jolz):
+                self.complete_host_build(boot_jolz=boot_jolz)
+                report = json.loads((self.project / "build_report.json").read_bytes())
+                payload = json.loads(self.manifest.read_bytes())
+                self.assertTrue(report["completed"] and report["console_cd_compression_enabled"])
+                self.assertIs(report["console_boot_jolz_enabled"], boot_jolz)
+                commands = {Path(cmd[1]).name: cmd for cmd in report["commands"] if len(cmd) > 1}
+                self.assertEqual("--jolz" in commands["boot_program.py"], boot_jolz)
+                self.assertEqual(commands["prepare_streams.py"][2], "install")
+                self.assertIn("pack_assets.py", commands)
+                artifacts = {row["name"] for row in report["artifacts"]}
+                self.assertTrue({"cd/PROGRAM.BIN", "cd/STREAMS.BIN"} <= artifacts)
+                self.assertEqual("cd/BOOTPG.BIN" in artifacts, boot_jolz)
+                self.assertEqual((self.program.parent / "BOOTPG.BIN").exists(), boot_jolz)
+                self.assertEqual("boot_program_transport" in payload, boot_jolz)
+                header = (self.project / "payload_generated.h").read_text()
+                self.assertEqual("#define TWC_BOOT_PROGRAM_JOLZ 1" in header, boot_jolz)
 
     def test_corrupt_prepared_artifacts_cannot_publish(self):
         self.prepare()

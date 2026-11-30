@@ -8,11 +8,36 @@ from pathlib import Path
 import hashlib
 import json
 import os
+import struct
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "python_deps"))
 import pycdlib
+
+
+def validate_asset_format(item, data, manifest_format):
+    encoded = item["encoded"]
+    if type(encoded) is not bool:
+        raise ValueError("Invalid packed flag: " + item["name"])
+    legacy = manifest_format == "TWZ1"
+    if legacy:
+        encoding = item.get("encoding", "TWZ1" if encoded else "raw")
+    else:
+        encoding = item.get("encoding")
+    if not encoded:
+        if (encoding != "raw" or len(data) != item["original_bytes"]
+                or item["stored_sha256"] != item["original_sha256"]):
+            raise ValueError("Raw asset bytes or encoding changed: " + item["name"])
+        return
+    if encoding not in (("TWZ1",) if legacy else ("TWZ1", "TWZ2")):
+        raise ValueError("Unsupported packed asset encoding: " + item["name"])
+    if len(data) < 20 or len(data) & 3 or len(data) >= item["original_bytes"]:
+        raise ValueError("Invalid packed asset size: " + item["name"])
+    magic, logical_bytes, _, _, fnv = struct.unpack_from(">4s4I", data, len(data)-20)
+    if (magic != encoding.encode("ascii") or logical_bytes != item["original_bytes"]
+            or fnv in (0, 0xffffffff) or f"{fnv:08x}" != item["original_fnv1a32"]):
+        raise ValueError("Packed footer differs from logical asset identity: " + item["name"])
 
 
 def main():
@@ -49,7 +74,8 @@ def main():
         manifest_path = Path(manifest_name).resolve()
         manifest_bytes = manifest_path.read_bytes()
         manifest = json.loads(manifest_bytes)
-        if manifest.get("format") != "TWZ1" or len(manifest.get("assets", [])) != 234:
+        manifest_format = manifest.get("format")
+        if manifest_format not in ("TWZ1", "TWZ1/TWZ2") or len(manifest.get("assets", [])) != 234:
             raise ValueError("Invalid packed-asset manifest")
         for item in manifest["assets"]:
             name = item["name"]
@@ -60,13 +86,9 @@ def main():
             if (item["iso_version"] != version or len(data) != item["stored_bytes"]
                     or hashlib.sha256(data).hexdigest() != item["stored_sha256"]):
                 raise ValueError("Packed-asset content/version mismatch: " + name)
-            if item["encoded"]:
-                if len(data) >= item["original_bytes"] or data[-20:-16] != b"TWZ1":
-                    raise ValueError("Encoded asset must be smaller and have its explicit format")
-            elif item["stored_sha256"] != item["original_sha256"]:
-                raise ValueError("Raw asset bytes changed")
+            validate_asset_format(item, data, manifest_format)
             versions[name] = version
-        encoding = {"format": "TWZ1", "manifest": str(manifest_path),
+        encoding = {"format": manifest_format, "manifest": str(manifest_path),
                     "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
                     "encoded_count": sum(v == 2 for v in versions.values())}
 

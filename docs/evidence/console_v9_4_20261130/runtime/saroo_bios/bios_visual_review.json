@@ -1,0 +1,29 @@
+{
+  "saroo_bios": {
+    "video_sha256": "8449efde649dc4bd8b54dc7b8a964651ba3f8d761e7193fb220409e6ca49d74a",
+    "reviewer": "root",
+    "reviewed": true,
+    "visual_endpoint": "Saturn CD player",
+    "game_title_visible_at_start": true,
+    "bios_cdplayer_visible_at_end": true,
+    "frames": {
+      "initial_title": {
+        "path": "/tmp/tecmo-v94-runs/saroo_bios/review_frames/initial_title.png",
+        "sha256": "56ff95641525575e93cf91c64dec45111f05be96e07f204169c43aa7d8cfaa91",
+        "frame": 0,
+        "source": "RGB pixels decoded from the verified final MP4 with no resize or crop"
+      },
+      "final_bios": {
+        "path": "/tmp/tecmo-v94-runs/saroo_bios/review_frames/final_bios.png",
+        "sha256": "2cc1d4b996a711e8c47fb48af15be91f568eb1fb286b2dc3dbe931627ae61957",
+        "frame": 353,
+        "source": "RGB pixels decoded from the verified final MP4 with no resize or crop"
+      }
+    },
+    "run_receipt_sha256": "20da3162a4039e101ab81e924d3c48cb9e4d391ff39c2cd3549201f2f14890ec",
+    "observations": {
+      "initial_title": "Fotograma 0: t\u00edtulo dorado TECMO WORLD CUP 98, panel del bal\u00f3n y copyright 1998 sobre el campo.",
+      "final_bios": "Fotograma 353: reproductor de CD de Saturn, TRACKS 1, TIME 01:36, controles circulares, Start Application y logotipo SEGA."
+    }
+  }
+}

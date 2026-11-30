@@ -31,7 +31,8 @@ def record_packed_assets(project):
     resources = report["resources"]
     rows = packed["assets"]
     by_name = {row["name"]:row for row in rows}
-    if (packed["format"] != "TWZ1" or not packed["round_trip_verified"]
+    pack_format = packed["format"]
+    if (pack_format not in ("TWZ1", "TWZ1/TWZ2") or not packed["round_trip_verified"]
             or len(resources) != 234 or len(rows) != 234 or len(by_name) != 234
             or {row["name"] for row in resources} != set(by_name)):
         raise ValueError("Packed resource inventory differs from the prepared catalog")
@@ -46,6 +47,18 @@ def record_packed_assets(project):
         if len(data) != row["stored_bytes"] or hashlib.sha256(data).hexdigest() != row["stored_sha256"]:
             raise ValueError("Packed stored identity differs from CD bytes: " + name)
         encoded = row["encoded"]
+        if pack_format == "TWZ1":
+            encoding = row.get("encoding", "TWZ1" if encoded else "raw")
+            allowed = ("TWZ1",) if encoded else ("raw",)
+        else:
+            encoding = row.get("encoding")
+            allowed = ("TWZ1", "TWZ2") if encoded else ("raw",)
+        if encoding not in allowed:
+            raise ValueError("Invalid resource encoding: " + name)
+        if encoded and (len(data) < 20 or data[-20:-16] != encoding.encode("ascii")
+                        or int.from_bytes(data[-16:-12], "big") != item["bytes"]
+                        or data[-4:].hex() != row["original_fnv1a32"]):
+            raise ValueError("Packed resource footer differs from logical identity: " + name)
         if (row["iso_version"] != (2 if encoded else 1)
                 or (not 0 < len(data) < item["bytes"] if encoded else
                     (len(data) != item["bytes"] or row["stored_sha256"] != item["sha256"]))):
@@ -53,9 +66,9 @@ def record_packed_assets(project):
         item.update(logical_bytes=item["bytes"], logical_sha256=item["sha256"],
                     logical_fnv1a32=row["original_fnv1a32"],
                     bytes=row["stored_bytes"], sha256=row["stored_sha256"],
-                    encoding="TWZ1" if encoded else "raw", iso_version=row["iso_version"])
+                    encoding=encoding, iso_version=row["iso_version"])
     report["console_cd_compression_enabled"] = True
-    report["packed_assets"] = {"format":"TWZ1", "manifest":"build/packed_assets.json",
+    report["packed_assets"] = {"format":pack_format, "manifest":"build/packed_assets.json",
                                "manifest_sha256":hashlib.sha256(manifest_bytes).hexdigest(),
                                "encoded_count":sum(row["encoded"] for row in rows),
                                "physical_bytes":sum(row["stored_bytes"] for row in rows),
@@ -128,7 +141,9 @@ def parse_args(argv=None):
     ap.add_argument("--console-mode", action="store_true",
                     help="coinless console menu, saved game options, CRT centering and readable attract cards")
     ap.add_argument("--console-cd-compression", action="store_true",
-                    help="lossless in-place TWZ1 assets marked by ISO version2; requires console mode")
+                    help="lossless in-place TWZ1/TWZ2 assets marked by ISO version 2 (requires console mode)")
+    ap.add_argument("--console-boot-jolz", action="store_true",
+                    help="diagnostic JOLZ bootstrap using BOOTPG.BIN (requires --console-mode and --console-cd-compression)")
     ap.add_argument("--console-kit-cache", action="store_true",
                     help="reuse three verified kits only during the audited selector wait; requires console mode")
     ap.add_argument("--console-audio-reuse", action="store_true",
@@ -145,6 +160,8 @@ def parse_args(argv=None):
     args = ap.parse_args(argv)
     if args.saroo and not args.console_mode:
         ap.error("--saroo requires --console-mode")
+    if args.console_boot_jolz and not (args.console_mode and args.console_cd_compression):
+        ap.error("--console-boot-jolz requires --console-mode and --console-cd-compression")
     if args.console_cd_compression and not args.console_mode:
         ap.error("--console-cd-compression requires --console-mode")
     if args.console_kit_cache and not args.console_mode:
@@ -202,6 +219,7 @@ def main():
     verification_path.unlink(missing_ok=True)
     completed = False
     stream_artifacts = []
+    boot_core_artifacts = []
     build = HERE / "build"
     build.mkdir(exist_ok=True)
     commands = []
@@ -288,8 +306,11 @@ def main():
                 obj = build / (source.rsplit(".", 1)[0] + ".o")
                 run([cc, "-m2", "-mb", "-c", HERE / source, "-o", obj])
                 objects.append(obj)
-        linker = HERE / ("console/kernel_console.ld" if args.console_mode else
-                         ("kernel_transient.ld" if args.transient_boot else "kernel.ld"))
+        linker = HERE / ("kernel_transient.ld" if args.transient_boot else "kernel.ld")
+        if args.console_mode:
+            linker = build / "kernel_console.ld"
+            run([cc, "-E", "-P", "-x", "c", f"-DTWC_CONSOLE_CD_COMPRESSION={int(args.console_cd_compression)}",
+                 HERE / "console/kernel_console.ld", "-o", linker])
         run([cc, "-m2", "-mb", "-nostdlib", "-Wl,--gc-sections", "-Wl,-T," + str(linker),
              f"-Wl,--defsym,_twc_target_saroo={int(args.saroo)}",
              "-Wl,-Map," + str(build / "kernel.map"), *objects, "-o", build / "kernel.elf"])
@@ -346,7 +367,7 @@ def main():
              *(["--console-mode"] if args.console_mode else [])])
         run([sys.executable, HERE / "console/boot_program.py", "--project", HERE,
              "--codec", sdk / "Compiler/COMMON/jo_lz.py",
-             *(["--jolz"] if args.console_cd_compression else [])])
+             *(["--jolz"] if args.console_boot_jolz else [])])
         run([sys.executable, HERE / "console/prepare_streams.py",
              "install" if args.console_cd_compression else "raw", "--project", HERE])
         mastering_env = os.environ.copy()
@@ -361,12 +382,18 @@ def main():
             mastering_env["TWC_PACKED_ASSETS"] = str(packed_report)
         run([sys.executable, ROOT / "cd_environment/build_project.py", HERE,
              f"TWC_CONSOLE_MODE={int(args.console_mode)}"], env=mastering_env)
+        if args.console_mode:
+            run([sys.executable, HERE / "console/prepare_boot_core.py", sdk / "jo_engine/core.c",
+                 build / "jo_core_boot.c", "--verify-only"])
+            for name in ("build/jo_core_boot.c", "build/jo_core_boot.o"):
+                boot_core_artifacts.append(artifact_identity(name, (HERE / name).read_bytes()))
         run([sys.executable, ROOT / "native_cd_r03/tools/verify_disc.py", HERE, "--output", verification_path])
         verification = json.loads(verification_path.read_text())
         if not verification["passed"] or not verification["checks"] or not all(verification["checks"].values()):
             raise ValueError("Current disc verification is incomplete")
-        if args.console_cd_compression:
+        if args.console_boot_jolz:
             check_verified_boot_transport(HERE, verification)
+        if args.console_cd_compression:
             stream_artifacts = check_verified_stream_transport(HERE, verification)
             if stream_artifacts[:-1] != compiled_streams:
                 raise ValueError("Installed streams differ from compile-time inputs")
@@ -390,6 +417,7 @@ def main():
                   "input_before_intback_enabled": args.input_before_intback,
                   "console_mode_enabled": args.console_mode,
                   "console_cd_compression_enabled": args.console_cd_compression,
+                  "console_boot_jolz_enabled": args.console_boot_jolz,
                   "console_kit_cache_enabled": args.console_kit_cache,
                   "console_audio_reuse_enabled": args.console_audio_reuse,
                   "console_demo_loop_enabled": args.console_demo_loop,
@@ -408,8 +436,11 @@ def main():
             artifacts += ["game.elf", "game.raw", "game.ip.bin", "game.iso", "game.bin", "game.cue",
                           "payload_manifest.json", "disc_verification.json", "cd/PROGRAM.BIN"]
             if args.console_cd_compression:
-                artifacts += ["build/packed_assets.json", "cd/BOOTPG.BIN"]
+                artifacts.append("build/packed_assets.json")
+            if args.console_boot_jolz:
+                artifacts.append("cd/BOOTPG.BIN")
         if completed:
+            report["artifacts"].extend(boot_core_artifacts)
             report["artifacts"].extend(stream_artifacts)
             for name in artifacts:
                 p = HERE / name
@@ -433,6 +464,7 @@ def main():
                       "input_before_intback": args.input_before_intback,
                       "console_mode": args.console_mode,
                       "console_cd_compression": args.console_cd_compression,
+                      "console_boot_jolz": args.console_boot_jolz,
                       "console_kit_cache": args.console_kit_cache,
                       "console_audio_reuse": args.console_audio_reuse,
                       "console_demo_loop": args.console_demo_loop,

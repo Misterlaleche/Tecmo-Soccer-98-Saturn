@@ -64,6 +64,9 @@ SECTIONS {
     *console_console_controls.o(.text.chord .text.consume_actions)
     *input_twc_pad_hw.o(.rodata.select.*)
     *adapters_twc_game_adapters.o(.text.fail)
+#if TWC_CONSOLE_CD_COMPRESSION
+    *backend_twc_cd_hw.o(.text.twc_cd_hw_read_sectors)
+#endif
     _console_fs_init_used_end = .;
     . = 0x9c;
     _console_fs_init_end = .;
@@ -81,7 +84,14 @@ SECTIONS {
   }
   .console_fs_protected 0x06009770 : {
     _console_fs_protected_start = .;
+#if TWC_CONSOLE_CD_COMPRESSION
+    /* PROGRAM is installed before bridge_init. These existing bodies fit
+     * the retired FS body; the expanded index stays in resident rodata. */
+    *adapters_twc_game_adapters.o(.text.load_table)
+    *input_twc_stv_bridge.o(.text.twc_bridge_init)
+#else
     *backend_twc_cd_reader.o(.rodata.fast_names)
+#endif
     _console_fs_protected_used_end = .;
     . = 0x114;
     _console_fs_protected_end = .;
@@ -90,6 +100,11 @@ SECTIONS {
     _console_statistics_start = .;
     KEEP(*console_demo_stop.o(.text.twc_demo_stop))
     *kernel.o(.text.native_start_service .text.native_backup_access_service)
+#if TWC_CONSOLE_CD_COMPRESSION
+    /* Keep the same installed pad tail even with demo stop disabled. */
+    . = 0x98;
+    *input_twc_pad.o(.text.twc_pad_init)
+#endif
     _console_statistics_used_end = .;
     . = 0xb6;
     _console_statistics_end = .;
@@ -128,6 +143,9 @@ SECTIONS {
     _console_capa_tail_start = .;
     *backend_twc_cd_reader.o(.text.twc_cd_fail)
     *adapters_twc_game_adapters.o(.rodata.load_table.str1.4)
+#if TWC_CONSOLE_CD_COMPRESSION
+    *console_transport.o(.rodata.twc_transport_unpack.str1.4)
+#endif
     _console_capa_tail_used_end = .;
     . = 0x18;
     _console_capa_tail_end = .;

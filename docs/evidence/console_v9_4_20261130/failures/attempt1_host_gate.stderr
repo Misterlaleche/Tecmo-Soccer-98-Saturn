@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/tools/check_sources.py", line 131, in <module>
+    main()
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/tools/check_sources.py", line 124, in main
+    result = subprocess.run(command, cwd=ROOT, check=True, text=True, capture_output=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3', '-m', 'unittest', 'discover', '-s', 'native_cd_r03/original_boot/tests', '-p', 'test_lz_codec.py']' died with <Signals.SIGKILL: 9>.

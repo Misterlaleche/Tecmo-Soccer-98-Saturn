@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "scope": "Supplemental host verification dependency provenance for two immutable v9.4 freezes.",
+  "dependency": {
+    "path": "cd_environment/audit_disc.py",
+    "bytes": 9787,
+    "sha256": "67a9d036030968325bfeb3e17f684cc4035abf324f90d534d0d3ae8d41e96448",
+    "role": "host disc-verification EDC/ECC and ISO helper imported by verify_disc.py",
+    "compiled_game_input": false,
+    "matches_each_freeze_base_git_blob": true,
+    "present_in_project_source_manifest": true,
+    "present_in_original_freeze_inventories": false
+  },
+  "original_freezes": [
+    {
+      "label": "build_cd_raw",
+      "target": "CD_MODE",
+      "original_inventory_entries": 200,
+      "inventory_sha256": "de003ee119059ab8b7408b6780145fdb37369e4ae7c05a04452058459cfce89d",
+      "bin_sha256": "d878419782d9e7825c4d7cfcb44c3ff43be9a65bc13e7e98d2452d3a20f97d92",
+      "disc_verification_sha256": "80012cb2a2fd93ad62a02bb0379a854ce60989151efb1d5bdc7f08eebca21aff",
+      "direct_verifier_snapshot_sha256": "de9271d4fbc0be245ca2463d74e3263c27b07e4b4c14a5a316c326eb271465f2",
+      "git_base": "310cdf023f8d716f3de919aa61691ceacb5b52b1",
+      "dependency_git_blob": "6703c4ef8796035a43e24405a849b18632280996"
+    },
+    {
+      "label": "build_saroo_raw",
+      "target": "SAROO",
+      "original_inventory_entries": 200,
+      "inventory_sha256": "32b8e512482450244b32660ee89953def6ed79afaebbeb4cb457447e48265b1a",
+      "bin_sha256": "8d55d7501aeff13e4cad70b66389bf4ef2cda864f4c82fd7fdb9b9aba6e5e5d4",
+      "disc_verification_sha256": "e9e133aa0dbf0843a19faf211ba93c8bb7ea46d01506c18090e953946d2670af",
+      "direct_verifier_snapshot_sha256": "de9271d4fbc0be245ca2463d74e3263c27b07e4b4c14a5a316c326eb271465f2",
+      "git_base": "310cdf023f8d716f3de919aa61691ceacb5b52b1",
+      "dependency_git_blob": "6703c4ef8796035a43e24405a849b18632280996"
+    }
+  ],
+  "note": "This verification links the audited repository file to the original disc-verification chain. It is supplemental metadata and leaves the original freeze inventories and game images unchanged."
+}

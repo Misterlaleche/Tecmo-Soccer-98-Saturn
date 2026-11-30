@@ -9,18 +9,44 @@ static __attribute__((always_inline)) inline unsigned word(const unsigned char *
     return value;
 }
 
+/* Word alignment is checked by twc_lz_unpack. Read the stored big-endian
+ * logical representation on both SH-2 and the little-endian host tests. */
+typedef short __attribute__((may_alias)) MotionWord;
+
+static inline short motion_word(short value)
+{
+#if __BYTE_ORDER__ == __ORDER_LITTLE_ENDIAN__
+    return __builtin_bswap16(value);
+#else
+    return value;
+#endif
+}
+
+static __attribute__((noinline,noclone)) void twc_motion_unpredict(void *destination, unsigned bytes)
+{
+    unsigned long address = (unsigned long)destination;
+    unsigned long end = address + bytes;
+    for (; address + 228u < end; address += 2) {
+        MotionWord *p = (MotionWord *)address;
+        int value = motion_word(p[114]) + 2*motion_word(p[57]) - motion_word(p[0]);
+        p[114] = motion_word((short)value);
+    }
+}
+
 unsigned twc_lz_unpack(void *destination, unsigned *bytes, unsigned capacity)
 {
     unsigned char *p=(unsigned char *)destination;
-    unsigned stored=*bytes, raw, in, prefix, expected, out, n, distance, control;
+    unsigned stored=*bytes, raw, in, prefix, expected, out, n, distance, control, magic;
     /* Containers and CPU work-RAM destinations are word-aligned. Check both
      * before reading the big-endian footer with native SH2 long loads. */
     if (!p || ((unsigned long)p & 3u) || (stored & 3u)
-        || stored<20 || stored>capacity || word(p+stored-20)!=TWC_LZ_MAGIC)
+        || stored<20 || stored>capacity)
         return TWC_LZ_ERROR;
+    magic=word(p+stored-20);
+    if (magic-TWC_LZ_MAGIC > 1u) return TWC_LZ_ERROR;
     raw=word(p+stored-16); in=word(p+stored-12);
     prefix=word(p+stored-8); expected=word(p+stored-4);
-    if (raw>capacity || in>stored-20 || stored-20-in>3 || prefix>in || prefix>raw
+    if ((magic==TWC_MOTION_MAGIC && (raw&1)) || raw>capacity || in>stored-20 || stored-20-in>3 || prefix>in || prefix>raw
         || !expected || expected==TWC_LZ_ERROR) return TWC_LZ_ERROR;
     for (n=in; n<stored-20; ++n) if (p[n]) return TWC_LZ_ERROR;
     out=raw;
@@ -41,6 +67,7 @@ unsigned twc_lz_unpack(void *destination, unsigned *bytes, unsigned capacity)
         }
     }
     if (in!=prefix) return TWC_LZ_ERROR;
+    if (magic==TWC_MOTION_MAGIC) twc_motion_unpredict(p,raw);
     *bytes=raw;
     return expected;
 }

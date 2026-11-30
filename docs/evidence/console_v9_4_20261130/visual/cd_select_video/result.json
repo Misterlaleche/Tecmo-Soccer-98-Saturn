@@ -1,0 +1,75 @@
+{
+  "profile": "cd",
+  "stage": "select",
+  "input_bin_sha256": "d878419782d9e7825c4d7cfcb44c3ff43be9a65bc13e7e98d2452d3a20f97d92",
+  "mp4_sha256": "42a4aa39f667f575ff144988d1170888fbf612ba330bc0f2bad278bea0b31e4a",
+  "input_bin_verified": true,
+  "receipt_sha256": "a8d65bffa84f1621af8045d7ba7a35a3cac54df437eb03d6ea9cfd6f849323f4",
+  "final_mca_sha256": "9d770416de16321e489629f4e02aed36ea04487386a264fbd13237402b7431c5",
+  "source_mca_sha256": "43a275cf52d64770a592265ce0026cc7a83312b4a494ec0d9412752dc4e66201",
+  "teams_from_final_mca": [
+    0,
+    1
+  ],
+  "mp4_stream": {
+    "codec_name": "h264",
+    "width": 640,
+    "height": 480,
+    "time_base": "1/60000",
+    "duration_ts": 694694,
+    "nb_frames": "694"
+  },
+  "decoded_frames": 694,
+  "strict_black": [
+    {
+      "first_frame": 102,
+      "last_frame": 527,
+      "frames": 426,
+      "first_pts": 102102,
+      "last_pts": 527527,
+      "end_exclusive_pts": 528528,
+      "start_seconds": "1.701700",
+      "last_frame_seconds": "8.792117",
+      "end_exclusive_seconds": "8.808800",
+      "seconds": "7.107100",
+      "exact_duration_seconds": "71071/10000"
+    }
+  ],
+  "near_black": [
+    {
+      "first_frame": 101,
+      "last_frame": 527,
+      "frames": 427,
+      "first_pts": 101101,
+      "last_pts": 527527,
+      "end_exclusive_pts": 528528,
+      "start_seconds": "1.685017",
+      "last_frame_seconds": "8.792117",
+      "end_exclusive_seconds": "8.808800",
+      "seconds": "7.123783",
+      "exact_duration_seconds": "427427/60000"
+    }
+  ],
+  "loader": [],
+  "min_loader_mae": 49.805708333333335,
+  "stripe_frames": [],
+  "target_interval": {
+    "first_frame": 101,
+    "last_frame": 527,
+    "frames": 427,
+    "first_pts": 101101,
+    "last_pts": 527527,
+    "end_exclusive_pts": 528528,
+    "start_seconds": "1.685017",
+    "last_frame_seconds": "8.792117",
+    "end_exclusive_seconds": "8.808800",
+    "seconds": "7.123783",
+    "exact_duration_seconds": "427427/60000"
+  },
+  "per_frame_csv_sha256": "67457131c11beff1d744063eb0ff42f8950034337ebe247c5ab595870be71a04",
+  "generic_csv_sha256": "e3eaec69b431aa0dfd52ad243a046c3c65950ed5ebcae9d1932165576bd218b2",
+  "generic_metrics_sha256": "6d184272f2535b74a3adebafcfaa761e342bd9ca1289659ef1a4e4f85508aa4c",
+  "stripe_test_scope": "pre-loader stripe test applies to cold video",
+  "template_sha256": "e56219ddb5418f3b40e34f7e4a9a20453b3be6c276ff4726d4b039e847197386",
+  "method": "Full decoded RGB24, inclusive zero-based frame numbers. Near-black <=25 pixels with any channel >12. Strict black has zero such pixels. Loader title ROI x160..479 y170..244 has mean absolute RGB error <=2 against complete AE loader. Stripe requires >94% RGB-white (>200 every channel) at x582..639 y16..463 and max channel <16 on x0..569. Sorted integer H264/MP4 sample PTS paired with original presentation frames via passthrough. Durations use exclusive next PTS. Each SHA and final MCA refer to the current capture."
+}

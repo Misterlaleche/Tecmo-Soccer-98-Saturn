@@ -1,0 +1,122 @@
+{
+  "scope": "Fault presentation on one exact-AE derived Mednafen image. No hardware diagnosis or performance extrapolation. Read-only decode of existing capture and state.",
+  "receipt_sha256": "c46fc4c0eca38710daf69a2b6ac87a1a31f6a9b4958a0ec086ad407c0afef6df",
+  "mp4_sha256": "8e9bdd1f81adfab0cf664380d81d1409b092f373c226a9a0e428df8b222e9626",
+  "mca_sha256": "fd460c19785930dcfe67d23faf0c5a73ee26603a60b10ac5f35340abc6b1b8b8",
+  "frame_png_sha256": "3c2522479396f0a3e237c71a54784d60d65216bf6bf7e9746f495cf968e99344",
+  "baseline_bin_sha256": "cad7f87c6b5b7abaa1ac6e604b328d482ed09e2851d5768b66a44a6a0e65f247",
+  "baseline_iso_sha256": "2577769ec1ad86ffdfdc4de6b5dda21f2fc1b09adcdf3adec7010dbbd9455fb7",
+  "fault_files": {
+    "game.iso": "b6ba64dc2fe8a0d931639f25798ecd9f302b3d2b907827f989ab76060d72e500",
+    "game.bin": "80e91c62b6ec59e60e76e2a54f025d71b6b903bd9c02c291b5bf8857af9f5658",
+    "game.cue": "a963ecf449a707428122f1b2d06917b37334f1f523c2512b2da5b508b61424c8"
+  },
+  "isolated_fault": {
+    "offset": 339968,
+    "lba": 166,
+    "iso_bytes_compared": 15128576,
+    "changed_byte_count": 1,
+    "old_first8": "4a4f4c5a000f8000",
+    "new_first8": "4b4f4c5a000f8000",
+    "stored_extent_bytes": 405764,
+    "expected_decoded_size": 1015808,
+    "observed_file_size_available_in_AE_report": false
+  },
+  "frames_decoded": 1412,
+  "normalized_dimensions": [
+    640,
+    480
+  ],
+  "bounds_basis": "Zero-based decoded MP4 frames with ffprobe per-frame PTS; raw RGB decoding used passthrough cadence.",
+  "intervals": {
+    "loading": {
+      "first": 707,
+      "last": 730,
+      "count": 24,
+      "seconds": 0.4004
+    },
+    "partial_error": {
+      "first": 731,
+      "last": 731,
+      "count": 1,
+      "seconds": 0.016684
+    },
+    "complete_error": {
+      "first": 732,
+      "last": 1411,
+      "count": 680,
+      "seconds": 11.361349
+    }
+  },
+  "error_sample_pts": {
+    "706": "11.811800",
+    "707": "11.828483",
+    "730": "12.212200",
+    "731": "12.228883",
+    "732": "12.245567",
+    "1411": "23.590233"
+  },
+  "final_text": [
+    "BOOT ERROR",
+    "CODE 00000022",
+    "STAGE 00000032",
+    "FLAGS 00000000",
+    "RESET TO RETRY"
+  ],
+  "pixels": {
+    "mask": "R>150 AND G>65 AND B<95 on normalized RGB; all bright gold/orange glyphs",
+    "final_bounding_xyxy_exclusive": [
+      58,
+      76,
+      382,
+      410
+    ],
+    "complete_glyph_pixels": 11586,
+    "unique_glyph_masks_complete": 1,
+    "complete_mask_sha256": "5ebd69affb2893e5dbc8f6e53cf873e3e6f5a8e8e8280bc84fef49b59378baf3",
+    "partial_total_glyph_pixels": 8192,
+    "partial_title_recall": 0.2625,
+    "partial_all_error_glyph_recall": 0.7070602451234248,
+    "partial_code_stage_flags_retry_recall": [
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "raw_rgb_unique_complete": 19,
+    "max_pixels_per_complete_frame_with_any_channel_diff_gt16": 131,
+    "frames_with_any_channel_diff_gt16": [
+      732,
+      733,
+      734
+    ],
+    "max_channel_diff_complete": 30,
+    "interpretation": "Single incomplete title while the page is painted. From 732 through 1411 all 11586 glyph pixels occupy the same locations, with no blanking or recurring redraw. Small decoded RGB changes are below the glyph-classification threshold and do not imply a flicker."
+  },
+  "boot_report": {
+    "base": "002fe000",
+    "format": "TWB4 v2",
+    "raw_256_hex": "54574234000000028000002200000022000f8000b1453e310000023c0000000000000000000000000000000000000000000000000000000000200000002ff0000600400006003d280600402e00000000000000000000000000000000000000000000000000000000000000000000000000000000000f800006000d000000000000000000a0c94647a0c9464703259f6500002a3806003ccc0000003200002a38000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000006003d28",
+    "sha256": "f919b7ce47c8406c3c986f00ddb76f8144d74b1e02503a7fed3ac4d13b08ad00",
+    "terminal_phase": "80000022",
+    "error": "00000022",
+    "current_stage": "00000032",
+    "flags": "00000000",
+    "expected_program_bytes": 1015808,
+    "expected_program_fnv": "b1453e31",
+    "loaded_progress_bytes": 10808,
+    "completed_program_transfer_marker": 0,
+    "retail_hash_before": "a0c94647",
+    "retail_hash_after": "a0c94647",
+    "kernel_bytes": 10808,
+    "kernel_checked_memory_sha256": "771dad0d62eed411a56df4d6126bad0a6ddfffba47f360bdb9341c5a57de67d1",
+    "kernel_fnv": "03259f65",
+    "kernel_end": "06003ccc",
+    "source_frozen_main_sha256": "40a411d65809b262001fdae91d285b490cd67d112bd7c4253b97ee3b40ef8663"
+  },
+  "conclusions": "In frozen AE load_exact, BOOTPG opens; filesize mismatch sets 0x30+2 and returns 2, run_probe adds 0x20. KERNEL was copied, PROGRAM has not been read and TRANSFER has not been invoked. show_load_error is invoked once by the callback. The injected JOLZ->KOLZ deliberately triggers this condition; this test cannot determine the cause of the user’s physical 0x22 or their display behavior.",
+  "contact_sheet": {
+    "file": "fault_contact_sheet.png",
+    "sha256": "a606d3ba488ee1d2297bb71c61f898ac681375f74897ece3c52be3b949278136"
+  }
+}

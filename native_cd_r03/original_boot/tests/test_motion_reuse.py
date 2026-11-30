@@ -23,7 +23,7 @@ class MotionReuse(unittest.TestCase):
             try:
                 from pack_assets import pack
                 packed = project / "motion.twz"
-                packed.write_bytes(pack(MOTION.read_bytes()))
+                packed.write_bytes(pack(MOTION.read_bytes(), motion=True))
             finally:
                 sys.path.pop(0)
             source = (BOOT / "kernel.c").read_text()

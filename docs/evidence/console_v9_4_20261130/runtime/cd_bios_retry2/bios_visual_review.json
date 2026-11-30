@@ -1,0 +1,29 @@
+{
+  "cd_bios_retry2": {
+    "video_sha256": "f4365b5530fb867db70395afc5c7176f2c304aa1d20c9d87ee76769c195cae5b",
+    "reviewer": "root",
+    "reviewed": true,
+    "visual_endpoint": "Saturn CD player",
+    "game_title_visible_at_start": true,
+    "bios_cdplayer_visible_at_end": true,
+    "frames": {
+      "initial_title": {
+        "path": "/tmp/tecmo-v94-runs/cd_bios_retry2/review_frames/initial_title.png",
+        "sha256": "467825f686797e9673a5c626991b8a78e51519de9dd4bfdc064658798b457716",
+        "frame": 0,
+        "source": "RGB pixels decoded from the verified final MP4 with no resize or crop"
+      },
+      "final_bios": {
+        "path": "/tmp/tecmo-v94-runs/cd_bios_retry2/review_frames/final_bios.png",
+        "sha256": "84fdaea8abded12edbf7d029f28da4d3cb173f3d67b5b696e00d51f608212667",
+        "frame": 339,
+        "source": "RGB pixels decoded from the verified final MP4 with no resize or crop"
+      }
+    },
+    "run_receipt_sha256": "259aef9b77903dc17dcf4e96d82d651ffdc0e78de925bf87f89d7a28f6d614ea",
+    "observations": {
+      "initial_title": "Fotograma 0: t\u00edtulo TECMO WORLD CUP 98, PRESS START BUTTON y copyright 1998 sobre el campo.",
+      "final_bios": "Fotograma 339: reproductor de CD de Saturn, TRACKS 1, TIME 01:36, controles circulares y Start Application con logotipo SEGA."
+    }
+  }
+}

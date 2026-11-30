@@ -1,4 +1,4 @@
-"""Prepare private TWZ1 streams before linking and bind them to the final PROGRAM and MOTION resources."""
+"""Prepare private TWZ1/TWZ2 streams before linking and bind them to the final PROGRAM and MOTION resources."""
 import argparse
 import json
 from pathlib import Path
@@ -74,14 +74,15 @@ def prepare(project, epr_path, motion_path):
         raw = data[start:start + size]
         if len(raw) != size or sha(raw) != digest or fnv(raw) != checksum:
             raise ValueError("Stream source differs from its contract: " + name)
-        encoded = pack(raw)  # includes a full round-trip check
+        encoding = "TWZ2" if key == "motion_offset" else "TWZ1"
+        encoded = pack(raw, motion=encoding == "TWZ2")  # verifies the complete logical source
         if len(encoded) >= size:
             raise ValueError("Stream transport exceeds its in-place destination")
         blob.extend(bytes(-len(blob) % 2048))
-        parts.append({"name": name, "offset": len(blob), "stored_bytes": len(encoded),
+        parts.append({"name": name, "encoding": encoding, "offset": len(blob), "stored_bytes": len(encoded),
                       "raw_bytes": size, "fnv1a32": f"{checksum:08x}", "raw_sha256": digest, key: start})
         blob.extend(encoded)
-    report = {"encoding": "TWZ1", "stored_name": FILE, "iso_version": 1, "stored_bytes": len(blob),
+    report = {"encoding": "TWZ1/TWZ2", "stored_name": FILE, "iso_version": 1, "stored_bytes": len(blob),
               "stored_sha256": sha(blob), "source_epr_sha256": EPR_SHA256, "source_motion_sha256": MOTION_SHA,
               "parts": parts}
     build = project / "build"
@@ -91,7 +92,7 @@ def prepare(project, epr_path, motion_path):
 
 def verify_parts(blob, report, program, motion):
     if (report["encoding"], report["stored_name"], report["iso_version"], report["stored_bytes"],
-        report["stored_sha256"], report["source_epr_sha256"]) != ("TWZ1", FILE, 1, len(blob), sha(blob), EPR_SHA256):
+        report["stored_sha256"], report["source_epr_sha256"]) != ("TWZ1/TWZ2", FILE, 1, len(blob), sha(blob), EPR_SHA256):
         raise ValueError("Prepared stream container identity differs")
     if report["source_motion_sha256"] != MOTION_SHA or len(report["parts"]) != len(NAMES) + len(MOTION_PARTS):
         raise ValueError("Incomplete stream transport")
@@ -107,6 +108,9 @@ def verify_parts(blob, report, program, motion):
             raise ValueError("Invalid stream extent")
         end = offset + stored
         encoded = blob[offset:end]
+        encoding = "TWZ2" if key == "motion_offset" else "TWZ1"
+        if row.get("encoding") != encoding or encoded[-20:-16] != encoding.encode("ascii"):
+            raise ValueError("Unexpected stream transport format")
         if int.from_bytes(encoded[-16:-12], "big") != size:
             raise ValueError("Invalid stream logical length")
         raw = unpack(encoded)

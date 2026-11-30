@@ -46,6 +46,41 @@ class CodecTests(unittest.TestCase):
             expected,size,output=self.decode(wrapped,max(len(data),len(wrapped)))
             self.assertEqual(output[:size],data,name); self.assertEqual(expected,pack.fnv(data),name)
             self.assertLess(len(wrapped),len(data),name)
+    def test_twz2_raw_literal_golden_and_original_checksum(self):
+        # Three 57-word frames. Each third-frame residual is +3 with 16-bit wrap.
+        logical = bytes.fromhex("fffe")*57 + bytes.fromhex("0001")*57 + bytes.fromhex("0007")*57
+        residual = logical[:228] + bytes.fromhex("0003")*57
+        checksum = pack.fnv(logical)
+        footer = struct.pack(">5I", 0x54575a32, len(logical), len(residual), len(residual), checksum)
+        wrapped = residual + b"\0\0" + footer
+        result, size, output = self.decode(wrapped, len(wrapped))
+        self.assertEqual(result, checksum)
+        self.assertEqual(output[:size], logical)
+        self.assertEqual(pack.unpack(wrapped), logical)
+        for broken in (wrapped[:-4], wrapped[:-4]+struct.pack(">I", pack.fnv(residual))):
+            with self.assertRaises(ValueError):
+                pack.unpack(broken)
+        self.assertEqual(self.decode(wrapped[:-4], len(wrapped))[0], 0xffffffff)
+        odd = wrapped[:-16]+struct.pack(">I", len(logical)+1)+wrapped[-12:]
+        with self.assertRaises(ValueError):
+            pack.unpack(odd)
+        self.assertEqual(self.decode(odd, len(wrapped))[0], 0xffffffff)
+        self.assertEqual(self.decode(wrapped, len(wrapped)-1)[0], 0xffffffff)
+        out_of_bounds = wrapped[:-16]+struct.pack(">I", len(wrapped)+2)+wrapped[-12:]
+        self.assertEqual(self.decode(out_of_bounds, len(wrapped))[0], 0xffffffff)
+
+    def test_twz2_random_independent_spans(self):
+        rng = random.Random(1998)
+        for size in (0, 2, 114, 226, 228, 230, 1024, 4096):
+            logical = rng.randbytes(size)
+            wrapped = pack.pack(logical, motion=True)
+            self.assertEqual(wrapped[-20:-16], b"TWZ2")
+            self.assertEqual(pack.unpack(wrapped), logical)
+            result, length, output = self.decode(wrapped, max(len(wrapped), size))
+            self.assertEqual((result, length, output[:length]), (pack.fnv(logical), size, logical))
+        with self.assertRaises(ValueError):
+            pack.pack(b"odd", motion=True)
+
     def test_capacity_and_corruption(self):
         data=b'0123456789abcdef'*500; wrapped=pack.pack(data)
         result,_,_=self.decode(wrapped,len(data)-1); self.assertEqual(result,0xffffffff)

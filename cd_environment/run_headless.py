@@ -18,7 +18,11 @@ ROOT = Path(__file__).resolve().parent
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    value = hashlib.sha256()
+    with path.open("rb") as source:
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            value.update(block)
+    return value.hexdigest()
 
 
 def disc_inputs(cue):
@@ -44,6 +48,8 @@ def main():
     parser.add_argument("--seconds", type=float, default=15.0)
     parser.add_argument("--mednafen", type=Path, default=ROOT / "mednafen/squashfs-root/AppRun")
     parser.add_argument("--keep-movie", action="store_true")
+    parser.add_argument("--cache-mode", choices=("data", "full"), default="data",
+                        help="Mednafen SH-2 cache model; recorded explicitly in the receipt")
     args = parser.parse_args()
     cue, bios, out = args.cue.resolve(), args.bios.resolve(), args.out_dir.resolve()
     input_images_before = disc_inputs(cue)
@@ -60,7 +66,7 @@ def main():
     env.update(overrides)
     command = [str(args.mednafen.resolve()), "-video.driver", "softfb", "-sound", "0", "-autosave", "1",
                "-ss.region_autodetect", "0", "-ss.region_default", "na", "-ss.bios_na_eu", str(bios),
-               "-ss.cart", "none", "-qtrecord", str(movie), str(cue)]
+               "-ss.cart", "none", "-ss.dbg_cem", args.cache_mode, "-qtrecord", str(movie), str(cue)]
     began, reason = time.monotonic(), "exited"
     with log.open("w") as f:
         process = subprocess.Popen(command, cwd=out, env=env, stdout=f, stderr=subprocess.STDOUT)
@@ -88,7 +94,9 @@ def main():
               "exit_code": process.returncode, "end_reason": reason,
               "wall_seconds": round(time.monotonic() - began, 3), "log": str(log),
               "capture_mode": "Actual Mednafen software-framebuffer video; display normalized to 640x480 for inspection",
-              "emulator_limitations": "Emulation evidence, not a real Saturn/MODE hardware test; sound disabled; default data-only CPU cache emulation"}
+              "cpu_cache_mode": args.cache_mode,
+              "emulator_limitations": "Emulation evidence, not a real Saturn/MODE hardware test; sound disabled; "
+                                       + args.cache_mode + " CPU cache emulation"}
     result = out / "run.json"
     if movie.exists():
         report["source_movie"] = {"bytes": movie.stat().st_size, "sha256": digest(movie), "retained": args.keep_movie}
@@ -97,10 +105,10 @@ def main():
                                     "format=duration:stream=codec_name,width,height,avg_frame_rate,nb_frames", "-of", "json", str(movie)],
                                    capture_output=True, text=True, check=True)
             report["video_metadata"] = json.loads(probe.stdout)
-            subprocess.run(["ffmpeg", "-v", "error", "-sseof", "-1", "-i", str(movie), "-frames:v", "1",
+            subprocess.run(["ffmpeg", "-v", "error", "-threads", "1", "-filter_threads", "1", "-sseof", "-1", "-i", str(movie), "-frames:v", "1",
                             "-vf", "scale=640:480:flags=neighbor", "-y", str(frame)], check=True)
-            subprocess.run(["ffmpeg", "-v", "error", "-i", str(movie), "-vf", "scale=640:480:flags=neighbor",
-                            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", "-pix_fmt", "yuv420p", "-an",
+            subprocess.run(["ffmpeg", "-v", "error", "-threads", "1", "-filter_threads", "1", "-i", str(movie), "-vf", "scale=640:480:flags=neighbor",
+                            "-c:v", "libx264", "-preset", "ultrafast", "-crf", "18", "-pix_fmt", "yuv420p", "-threads", "1", "-an",
                             "-movflags", "+faststart", "-y", str(mp4)], check=True)
             report["frame"] = {"path": str(frame), "width": 640, "height": 480, "sha256": digest(frame)}
             report["mp4"] = {"path": str(mp4), "bytes": mp4.stat().st_size, "sha256": digest(mp4)}
