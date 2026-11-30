@@ -1,0 +1,36 @@
+{
+  "status": "host_pass_pending_final_link",
+  "baseline": "M frozen source; fresh negative behavior test copied without new scope API",
+  "baseline_source_sha256": "a78517b0390eb502a87a6ff9bc7263532e90a39fb84f037de301d707c04216d9",
+  "red": {
+    "case": "black/read/stale callers without positive phase permission",
+    "command": [
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/loading_scope_n/red_baseline/runtime",
+      "scope_exclusions"
+    ],
+    "returncode": 1,
+    "stderr": "line383: !twc_console_runtime_state.active\n"
+  },
+  "green": {
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "tests.test_console_runtime",
+      "tests.test_loading_display",
+      "-v"
+    ],
+    "returncode": 0,
+    "tests": 31,
+    "log": "scope_green.log"
+  },
+  "source_files": {
+    "console/console_runtime.c": "d9f43d0a95e02b33e4c38003e1d1ea2639c780192a392201d28704378e825955",
+    "console/console_runtime.h": "18495d02b46d38239ee628121a8664a0185cbcfcdb7c0ebd6c360245bca0fe6e",
+    "console/tests/test_runtime.c": "c1f575661f0bd4b42d943a45c98c7c49beb7b43aad509bebc67b710cea44f89b",
+    "tests/test_console_runtime.py": "315ba0c5d27d6b9b1004bfbd46ef672977f2c6ed0cf2b305d77d6100cf2bf749",
+    "tests/test_loading_display.py": "c5307d7141d171391afea08500e242d73fe5be0978991b27a5a87a5d6dbacc69",
+    "console/contracts/loading_display.json": "7e0eb438ec015a6895cba3537509ded477810631880e619accaf9c3a31cb7d06"
+  },
+  "no_emulator_or_disc_build": true
+}

@@ -83,6 +83,7 @@ def main():
             ("report_profiles", "native_cd_r03/tests", "test_report_profile.py"),
             ("capture_output", "native_cd_r03/tests", "test_capture_output.py"),
             ("build_profiles", "native_cd_r03/original_boot/tests", "test_build_profiles.py"),
+            ("saroo_target_profile", "native_cd_r03/original_boot/tests", "test_saroo_profile.py"),
             ("boot_status", "native_cd_r03/original_boot/tests", "test_boot_status.py"),
             ("extended_audio", "native_cd_r03/original_boot/tests", "test_extended_audio.py"),
             ("cold_backup", "native_cd_r03/original_boot/tests", "test_cold_backup.py"),

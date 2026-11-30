@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "builds": {
+    "build_n": {
+      "target": {
+        "name": "CD_MODE",
+        "asr0": 535830512,
+        "backup_initializer_slot": 100664152,
+        "backup_device": 0,
+        "additional_resident_bss_bytes": 0
+      },
+      "bin_bytes": 16595712,
+      "bin_sha256": "77025c5922c4696af13871fc15bb760ed4da27ff78d6cda3825cd2541aa11851",
+      "freeze_manifest_sha256": "2c9eab1e116783656e838a8ab39a8b10dc2495feefc7cb33da28be0bca7189a3",
+      "frozen_files_verified": 174,
+      "disc_checks": {
+        "iso_bin_size_ratio": true,
+        "all_sectors_match_payload_edc_ecc": true,
+        "cue_single_binary_mode1_2352": true,
+        "saturn_ip_header": true,
+        "ip_matches_system_area": true,
+        "remaining_system_area_zero": true,
+        "all_iso_files_match_sources": true,
+        "packed_assets_round_trip_and_raw_unchanged": true,
+        "boot_executable_matches_raw": true,
+        "elf_layout_valid": true
+      },
+      "diagnostics": [],
+      "kernel_end": 100678912,
+      "kernel_remaining_bytes": 0,
+      "runtime_end": 3108864,
+      "runtime_remaining_bytes": 0,
+      "runtime_state": {
+        "address": 3108832,
+        "bytes": 32
+      },
+      "filename_helper": {
+        "address": 100691324,
+        "bytes": 28
+      },
+      "backup_base_service": {
+        "address": 100668108,
+        "bytes": 52
+      },
+      "loading_hooks": [
+        {
+          "raw_offset": 28024,
+          "replacement_symbol": "_twc_console_loading_mode",
+          "replacement_hex": "002f67a4"
+        },
+        {
+          "raw_offset": 32872,
+          "replacement_symbol": "_twc_console_loading_mode",
+          "replacement_hex": "002f67a4"
+        },
+        {
+          "raw_offset": 33480,
+          "replacement_symbol": "_twc_console_loading_mode",
+          "replacement_hex": "002f67a4"
+        },
+        {
+          "raw_offset": 34032,
+          "replacement_symbol": "_twc_console_loading_mode",
+          "replacement_hex": "002f67a4"
+        },
+        {
+          "raw_offset": 35084,
+          "replacement_symbol": "_twc_console_loading_view",
+          "replacement_hex": "002f67e8"
+        }
+      ],
+      "source_snapshot_files": 99,
+      "physical_saturn_tested": false,
+      "saroo_hardware_tested": false,
+      "emulator_run_by_this_agent": false
+    },
+    "build_s": {
+      "target": {
+        "name": "SAROO",
+        "asr0": 947927168,
+        "backup_initializer_slot": 536873304,
+        "backup_device": 0,
+        "additional_resident_bss_bytes": 0
+      },
+      "bin_bytes": 16595712,
+      "bin_sha256": "37b8af9afdd7952e33d9afb0b7a90bee1fb0bf754a547d5aea91d3024bd4e20f",
+      "freeze_manifest_sha256": "c4185d1c08b5bc4f8455d96ceeee36c7e4f92784310ab87b97ba9b4f33f1db59",
+      "frozen_files_verified": 174,
+      "disc_checks": {
+        "iso_bin_size_ratio": true,
+        "all_sectors_match_payload_edc_ecc": true,
+        "cue_single_binary_mode1_2352": true,
+        "saturn_ip_header": true,
+        "ip_matches_system_area": true,
+        "remaining_system_area_zero": true,
+        "all_iso_files_match_sources": true,
+        "packed_assets_round_trip_and_raw_unchanged": true,
+        "boot_executable_matches_raw": true,
+        "elf_layout_valid": true
+      },
+      "diagnostics": [],
+      "kernel_end": 100678908,
+      "kernel_remaining_bytes": 4,
+      "runtime_end": 3108864,
+      "runtime_remaining_bytes": 0,
+      "runtime_state": {
+        "address": 3108832,
+        "bytes": 32
+      },
+      "filename_helper": {
+        "address": 100691324,
+        "bytes": 28
+      },
+      "backup_base_service": {
+        "address": 100668108,
+        "bytes": 52
+      },
+      "loading_hooks": [
+        {
+          "raw_offset": 28024,
+          "replacement_symbol": "_twc_console_loading_mode",
+          "replacement_hex": "002f67a4"
+        },
+        {
+          "raw_offset": 32872,
+          "replacement_symbol": "_twc_console_loading_mode",
+          "replacement_hex": "002f67a4"
+        },
+        {
+          "raw_offset": 33480,
+          "replacement_symbol": "_twc_console_loading_mode",
+          "replacement_hex": "002f67a4"
+        },
+        {
+          "raw_offset": 34032,
+          "replacement_symbol": "_twc_console_loading_mode",
+          "replacement_hex": "002f67a4"
+        },
+        {
+          "raw_offset": 35084,
+          "replacement_symbol": "_twc_console_loading_view",
+          "replacement_hex": "002f67e8"
+        }
+      ],
+      "source_snapshot_files": 99,
+      "physical_saturn_tested": false,
+      "saroo_hardware_tested": false,
+      "emulator_run_by_this_agent": false
+    }
+  },
+  "authored_sources_identical": true,
+  "identical_authored_source_files": 98,
+  "profile_derived_source_differences": [
+    "native_cd_r03/original_boot/payload_generated.h"
+  ],
+  "current_tree_matches_s_snapshot": true,
+  "tests": [
+    {
+      "path": "loading_scope_n/integration_green.txt",
+      "cases": 33,
+      "passed": true,
+      "sha256": "7da1b236833538927bbef0e158d7bfa899800643e2074815336f8bbe33de2806"
+    },
+    {
+      "path": "loading_scope_n/linked_target_green.txt",
+      "cases": 12,
+      "passed": true,
+      "sha256": "b4d8d6a3cfb9f7171cb5b610d5d0ed987fa6e3b18eb3d9e59427770cc96c46eb"
+    },
+    {
+      "path": "saroo_candidate/linked_green.txt",
+      "cases": 6,
+      "passed": true,
+      "sha256": "6af0e6c6e142de031548a49370fc459b42338e0aaa08f9ee61ac48282b1b5942"
+    }
+  ],
+  "red_receipts": [
+    "loading_scope_n/payload_red.txt",
+    "saroo_candidate/profile_behavior_red.txt",
+    "saroo_candidate/rom_revision_red.txt"
+  ],
+  "same_reserved_memory": true,
+  "new_ram_reservations": false,
+  "source_edits_after_freezes": false
+}

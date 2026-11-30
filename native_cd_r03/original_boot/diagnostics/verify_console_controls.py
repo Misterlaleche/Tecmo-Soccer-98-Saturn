@@ -19,6 +19,7 @@ INPUT_NAMES = ('magic poll_sequence credited_sequence error raw_port0 raw_port1 
                'continues0 continues1 dropped_notifications credit_limit credits remainder').split()
 SOUND_NAMES = 'magic error calls off_calls on_calls last_shadow last_command last_response'.split()
 RUNTIME_NAMES = 'active paused shows ticks start_bytes sequence done total'.split()
+SCOPED_RUNTIME_NAMES = 'active paused shows ticks start_bytes loading_scope done total'.split()
 
 
 def sha(path):
@@ -52,6 +53,8 @@ def snapshot(run, build, manifest, chain, audit):
     facts = audit.verify_native_state(saves[0], build, manifest)
     mem, fields = audit.mca_memories(saves[0])
     symbols = manifest['kernel_symbols']
+    runtime_names = (SCOPED_RUNTIME_NAMES if '_twc_console_loading_mode' in symbols
+                     else RUNTIME_NAMES)
     def raw(at, size): return audit.memory(mem, at, size)
     def number(at, size=4): return int.from_bytes(raw(at, size), 'big')
     def native(name, names):
@@ -84,7 +87,7 @@ def snapshot(run, build, manifest, chain, audit):
     return dict(run=run.name, path=str(run), receipt_sha256=row['receipt_sha256'],
                 mca_sha256=row['autosave_sha256'], source=receipt.get('source_run'), native=facts,
                 controls=native('_twc_console_controls_state', CONTROL_NAMES),
-                runtime=native('_twc_console_runtime_state', RUNTIME_NAMES),
+                runtime=native('_twc_console_runtime_state', runtime_names),
                 frame=native('_twc_native_frame_state', FRAME_NAMES),
                 input=native('_twc_native_input_state', INPUT_NAMES),
                 sound=native('_twc_game_adapter_report', SOUND_NAMES),

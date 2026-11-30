@@ -13,7 +13,8 @@ EXTRA_EXPORTS = (("console_statistics",0x6c64,0x6d1a),
                  ("console_fs_error",0x649ac,0x649bc),
                  ("console_acct_tail",0x9ad4,0x9aec),
                  ("console_capa_tail",0x9af8,0x9b10),
-                 ("console_table_pool",0x9b2c,0x9b48))
+                 ("console_table_pool",0x9b2c,0x9b48),
+                 ("console_statistics_pool_b",0x6d7c,0x6d98))
 
 
 def sha(data):
@@ -89,6 +90,38 @@ def patch_console(program, epr, symbols, resident, auxiliary, runtime=None, fs_e
         if (row.get("bytes", len(before)) != len(before) or not 0 <= at < at+len(before) <= len(epr)
                 or epr[at:at+len(before)] != before):
             raise ValueError("Console control preimage differs at " + row["address"])
+    loading = json.loads((HERE / "contracts/loading_display.json").read_text())
+    if loading["schema"] != 2 or loading["source_epr_sha256"] != SOURCE_SHA:
+        raise ValueError("Loading scope contract uses a different original program")
+    for row in loading["guards"]:
+        at, before = row["raw_offset"], bytes.fromhex(row["expected_hex"])
+        if (row["bytes"] != len(before) or not 0 <= at < at+len(before) <= len(epr)
+                or sha(before) != row["sha256"] or epr[at:at+len(before)] != before):
+            raise ValueError("Loading scope preimage differs: " + row["name"])
+    scope_expected = {
+        0x6d78: ("_twc_console_loading_mode", 0x0603c7e0, [0x6c84,0x6d50]),
+        0x8068: ("_twc_console_loading_mode", 0x0603c7e0, [0x7f96,0x802a]),
+        0x82c8: ("_twc_console_loading_mode", 0x0603c7e0, [0x81fc]),
+        0x84f0: ("_twc_console_loading_mode", 0x0603c7e0, [0x8400]),
+        0x890c: ("_twc_console_loading_view", 0x0600a19c, [0x88c0]),
+    }
+    hooks = loading["scope_hooks"]
+    if len(hooks) != 5 or {row["raw_offset"] for row in hooks} != set(scope_expected):
+        raise ValueError("Loading scope pointer inventory is incomplete")
+    consumers = {at: [] for at in scope_expected}
+    for pc in range(0,len(epr)-1,2):
+        op = struct.unpack_from(">H",epr,pc)[0]
+        at = ((pc+4)&~3)+4*(op&255)
+        if op >> 12 == 13 and at in consumers:
+            consumers[at].append(pc)
+    for row in hooks:
+        name, target, uses = scope_expected[row["raw_offset"]]
+        address = symbols[name]["address"]
+        if (row["symbol"] != name or row["bytes"] != 4 or row["original_target"] != target
+                or row["expected_hex"] != struct.pack(">I",target).hex()
+                or row["mov_l_consumers"] != uses or consumers[row["raw_offset"]] != uses
+                or address & 1 or not runtime_start <= address < runtime_start+len(runtime)):
+            raise ValueError("Loading scope hook is not the audited persistent pointer")
     # These two now-retired coin strings have no other original consumers,
     # including pointers to their interiors. The title's third string stays.
     for begin, end, expected in ((0x060648f8,0x06064907,[0x8e78]),
@@ -196,6 +229,21 @@ def patch_console(program, epr, symbols, resident, auxiliary, runtime=None, fs_e
         edit(lo,epr[lo:hi],extra_exports[name],"console_retired_extra_span",
              linked_section="."+name,
              retirement_proof="statistics_cave" if name=="console_statistics" else "retired_aux_data")
+    # Pool B starts immediately after the shared mode pointer6d78. Validate
+    # and install the retired data first, then change only that live pointer.
+    ownership = loading["loading_ownership"]
+    if ([(row["raw_offset"],row["expected_hex"]) for row in ownership["prepared_requirements"]]
+            != [(0x582a,"000900090009")] or ownership["retired_consumers"] != [0x6c84]
+            or output[0x582a-START:0x5830-START] != bytes.fromhex("000900090009")):
+        raise ValueError("Loading scope shared pointer still has an active statistics consumer")
+    for row in hooks:
+        for pc in row["mov_l_consumers"]:
+            if pc not in ownership["retired_consumers"] and output[pc-START:pc-START+6] != epr[pc:pc+6]:
+                raise ValueError("Loading scope live caller differs from its guarded original")
+        edit(row["raw_offset"],bytes.fromhex(row["expected_hex"]),
+             struct.pack(">I",symbols[row["symbol"]]["address"]),"console_loading_scope_pointer",
+             replacement_symbol=row["symbol"],original_target=row["original_target"],
+             mov_l_consumers=row["mov_l_consumers"])
     for at, original, text in ((0x648f8,b"INSERT COIN(S)\0",b"P1 Press Start"),
                                (0x64908,b"INSERT MORE COIN(S)\0",b"P2 Press Start")):
         replacement = text + bytes(len(original)-len(text))

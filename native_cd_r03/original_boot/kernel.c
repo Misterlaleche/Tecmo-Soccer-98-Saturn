@@ -237,9 +237,13 @@ static u32 destination_capacity(const void *destination)
         return 0x00300000u - p;
     }
     if (p >= 0x06004000u && p < 0x06100000u) return 0x06100000u - p;
-    if (p >= 0x05c00000u && p < 0x05c80000u) return 0x05c80000u - p;
-    if (p >= 0x05e00000u && p < 0x05e80000u) return 0x05e80000u - p;
-    if (p >= 0x05a00000u && p < 0x05a80000u) return 0x05a80000u - p;
+    /* Three 512 KiB windows, at SCSP/VDP1/VDP2 bases two MiB apart.
+     * The intervening registers, holes and mirrors retain zero capacity. */
+    {
+        const u32 v = p - 0x05a00000u;
+        if (v < 0x00480000u && !(v & 0x00180000u))
+            return 0x00080000u - (v & 0x0007ffffu);
+    }
     return 0u;
 }
 
@@ -280,6 +284,13 @@ unsigned __attribute__((noinline, used, externally_visible)) twc_fs_init(void)
     reset_result(twc_retail_handoff_display_off(), (u32)return_pc);
 #endif
     return 0u;
+}
+
+static void __attribute__((noinline,noreturn)) read_fail(
+        volatile TwcFsRecord *record, unsigned result, unsigned trap)
+{
+    record->result = result;
+    stop(trap, record->caller);
 }
 
 static unsigned read_file(const char *name, void *destination, u32 caller, u32 kind)
@@ -333,8 +344,7 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
     {
         result = twc_cd_find_root(name, &file);
         if (result != 0) {
-            record->result = twc_cd_status.code;
-            stop(0x12000000u | twc_cd_status.code, caller);
+            read_fail(record, twc_cd_status.code, 0x12000000u | twc_cd_status.code);
         }
 #if TWC_CONSOLE_CD_COMPRESSION
         flags = file.lba & TWC_CD_FILE_PACKED;
@@ -346,8 +356,7 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
     twc_kernel_report.last_size = file.size;
     twc_kernel_report.last_lba = file.lba;
     if (capacity == 0u || file.size > capacity) {
-        record->result = TWC_CD_NO_CAPACITY;
-        stop(0x13000000u | TWC_CD_NO_CAPACITY, caller);
+        read_fail(record, TWC_CD_NO_CAPACITY, 0x13000000u | TWC_CD_NO_CAPACITY);
     }
 #if TWC_CONSOLE_CD_COMPRESSION
     if (flags & TWC_CD_FILE_PACKED) {
@@ -356,8 +365,7 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
          * assets in work RAM, never executable overlays, SCSP or VDP memory. */
         if (kind > 2u || !((address >= 0x00200000u && address < 0x00300000u)
                            || (address >= 0x06004000u && address < 0x06100000u))) {
-            record->result = 0x15000001u;
-            stop(0x15000001u, caller);
+            read_fail(record, 0x15000001u, 0x15000001u);
         }
     }
 #endif
@@ -366,15 +374,13 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
 #endif
     result = twc_cd_read_bytes(file.lba, file.size, destination, capacity);
     if (result != 0) {
-        record->result = twc_cd_status.code;
-        stop(0x14000000u | twc_cd_status.code, caller);
+        read_fail(record, twc_cd_status.code, 0x14000000u | twc_cd_status.code);
     }
 #if TWC_CONSOLE_CD_COMPRESSION
     if (flags & TWC_CD_FILE_PACKED) {
         expected = twc_lz_unpack(destination, &file.size, capacity);
         if (expected == 0u || expected == TWC_LZ_ERROR) {
-            record->result = 0x15000002u;
-            stop(0x15000002u, caller);
+            read_fail(record, 0x15000002u, 0x15000002u);
         }
         record->file_bytes = twc_kernel_report.last_size = file.size;
     }
@@ -387,8 +393,7 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
     twc_kernel_report.last_fnv1a32 = actual;
 #if TWC_CONSOLE_CD_COMPRESSION || TWC_CONSOLE_KIT_CACHE
     if (expected && actual != expected) {
-        record->result = 0x15000003u;
-        stop(0x15000003u, caller);
+        read_fail(record, 0x15000003u, 0x15000003u);
     }
 #endif
 #if TWC_CONSOLE_KIT_CACHE

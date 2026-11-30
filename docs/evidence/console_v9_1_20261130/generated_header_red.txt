@@ -1,0 +1,38 @@
+........FFE..........
+======================================================================
+ERROR: test_generated_header_is_verified_as_a_derived_input (test_package_console_release.ReleaseIdentity.test_generated_header_is_verified_as_a_derived_input)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/tools/test_package_console_release.py", line 151, in test_generated_header_is_verified_as_a_derived_input
+    result = self.package()
+             ^^^^^^^^^^^^^^
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/tools/test_package_console_release.py", line 109, in package
+    SUBJECT.main()
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/tools/package_console_release.py", line 167, in main
+    raise ValueError('Published source differs from compiled source: ' + member.name)
+ValueError: Published source differs from compiled source: native_cd_r03/original_boot/payload_generated.h
+
+======================================================================
+FAIL: test_generated_header_constants_must_match_payload_manifest (test_package_console_release.ReleaseIdentity.test_generated_header_constants_must_match_payload_manifest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/tools/test_package_console_release.py", line 166, in test_generated_header_constants_must_match_payload_manifest
+    self.rejected_before_zip()
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/tools/test_package_console_release.py", line 171, in rejected_before_zip
+    self.assertFalse(self.output.exists(), 'Invalid provenance must fail before ZIP creation')
+AssertionError: True is not false : Invalid provenance must fail before ZIP creation
+
+======================================================================
+FAIL: test_generated_header_copy_must_match_frozen_artifact (test_package_console_release.ReleaseIdentity.test_generated_header_copy_must_match_frozen_artifact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/tools/test_package_console_release.py", line 162, in test_generated_header_copy_must_match_frozen_artifact
+    self.rejected_before_zip()
+  File "/workspace/scratch/2f91e6fc1137/tecmo-v9/tools/test_package_console_release.py", line 171, in rejected_before_zip
+    self.assertFalse(self.output.exists(), 'Invalid provenance must fail before ZIP creation')
+AssertionError: True is not false : Invalid provenance must fail before ZIP creation
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.283s
+
+FAILED (failures=2, errors=1)

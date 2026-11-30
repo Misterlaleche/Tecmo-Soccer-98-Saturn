@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "profile": "SAROO",
+  "selection": "build_original.py --saroo, requiring the complete --console-mode profile",
+  "upstream": {
+    "repository": "https://github.com/tpunix/SAROO",
+    "commit": "594a15e59de12fd75b8fa9dd4431d743005b6cf3",
+    "files": [
+      {
+        "path": "Firm_Saturn/main.h",
+        "sha256": "ca767dd858c2006fac557242fdb03ffce649e872c46867f20b9a46fda93989c8"
+      },
+      {
+        "path": "Firm_Saturn/main.c",
+        "sha256": "8d67812a05e4e231792a070c8b69d74f83453d1359ca43d82d6a9887b2acb79c"
+      },
+      {
+        "path": "Firm_Saturn/cdblock.c",
+        "sha256": "1033936dca56ccbf3864956075bf8bf8f8746cc63b3bfff8b0976b4caa36b7c1"
+      },
+      {
+        "path": "Firm_Saturn/game_load.c",
+        "sha256": "482333978201f18762653bcea1c4b775c41f892d1a617c50e95265616f84a4df"
+      },
+      {
+        "path": "Firm_Saturn/game_save.c",
+        "sha256": "846d3ed8daecd758e9087b6ad09502817b59faeb636b7a60d63a617434d441b5"
+      },
+      {
+        "path": "Firm_MCU/Saturn/cdc.h",
+        "sha256": "a0018c1c3675ab4805c4fc4dea99c6bd6abe7bc05b977a8705b167a67661ed06"
+      },
+      {
+        "path": "Firm_MCU/Saturn/saturn_cdc.c",
+        "sha256": "b334ba033504c45aa65d2780ac7aeae9e3b8b908c5af3293f570fcd64dde174e"
+      },
+      {
+        "path": "Firm_MCU/Saturn/saturn_main.c",
+        "sha256": "7de5ac5b37046b1e3164c80d71a6d0ffc8eb6cdb3795bbfedf558e5cf0dff2c2"
+      },
+      {
+        "path": "FPGA/SSMaster.v",
+        "sha256": "6449913ad3f1d5372d14bcc78ef084233a604292ae311e21148ea1a9221ee002"
+      }
+    ]
+  },
+  "scope": {
+    "runtime_compatibility": "Source-level CD-register and handoff audit; no physical SAROO run claimed.",
+    "unchanged_backend": "Direct Saturn CD block MMIO; no HLE, cart ROM reconstruction, delay override or new memory reservation.",
+    "variant_changes": [
+      "ASR0 uses the cart timing retained by the upstream clock hook.",
+      "Console backup initialization reads the retail ROM descriptor instead of the live cart hook."
+    ],
+    "memory": "No additional BSS; existing kernel/runtime/overlay and sector scratch limits apply."
+  },
+  "bus": {
+    "asr0_register": 637403312,
+    "cd_mode_value": 535830512,
+    "saroo_value": 947927168,
+    "asr1_register": 637403316,
+    "asr1_value": 535830512,
+    "aref_register": 637403320,
+    "aref_value": 31,
+    "source": "Firm_Saturn/game_load.c code_06b8 and my_06b0",
+    "saroo_enable_register": 629764100,
+    "saroo_enable_bit": 32768,
+    "enable_policy": "Preserve firmware selection; no write to SS_CTRL. Clock hook060006b8/cc and BIOS hook0600026c are not replaced by the target."
+  },
+  "backup": {
+    "live_initializer_slot": 100664152,
+    "saroo_initializer_descriptor": 536873304,
+    "source": "Firm_Saturn/main.c sys_bup_init initialization; game_load.c read_1st; game_save.c bup_init",
+    "observed_bios_sha256": "96e106f740ab448cf89f0dd49dfbac7fe5391cb6bd6e14ad5e3061c13330266f",
+    "observed_rom_0958_hex": "0007d600",
+    "observed_value_is_runtime_pin": false,
+    "device": 0,
+    "medium": "Saturn internal backup RAM; no promise of SAROO virtual SD save support.",
+    "unchanged_guards": [
+      "Initializer must be even ordinary/cache-through ROM address in00000400..00080000.",
+      "WORK pointer must equal00214000 and all five used entries must remain insideLIB00210000..00214000.",
+      "No Format/Delete; exactTWC98OPTION name/size/packet and readback verification.",
+      "Restore original table06000354 and reset-button state; leave initializer hook06000358 untouched."
+    ]
+  },
+  "cd_registers": {
+    "hirq": 629735432,
+    "cr1": 629735448,
+    "cr2": 629735452,
+    "cr3": 629735456,
+    "cr4": 629735460,
+    "fifo": 629243904
+  },
+  "cd_commands": [
+    {
+      "command": "3000",
+      "handler": "set_cdev_connect",
+      "effect": "Route CD device to filter0; returnsESEL."
+    },
+    {
+      "command": "4400",
+      "handler": "set_filter_mode",
+      "effect": "Filter0 mode0; returnsESEL."
+    },
+    {
+      "command": "4603",
+      "handler": "set_filter_connection",
+      "effect": "Filter0 true0/falseff; returnsESEL."
+    },
+    {
+      "command": "6000",
+      "handler": "set_sector_length",
+      "effect": "2048-byte get/put sectors; returnsESEL."
+    },
+    {
+      "command": "4804",
+      "handler": "reset_filter",
+      "effect": "Free all partition data, keep filter definitions; returnsESEL."
+    },
+    {
+      "command": "1080",
+      "handler": "play_cd",
+      "effect": "FAD=lba+150, duration=n, no repeat; finite sector play."
+    },
+    {
+      "command": "5100",
+      "handler": "get_sector_num",
+      "effect": "Read partition0 numblocks fromCR4."
+    },
+    {
+      "command": "6300",
+      "handler": "get_del_sector_data",
+      "effect": "Read exactlyn existing blocks from0; DRDY/EHST; deletion deferred toDataEnd."
+    },
+    {
+      "command": "0600",
+      "handler": "end_trans",
+      "effect": "Finish FIFO transfer, delete selected blocks and returnEHST."
+    }
+  ],
+  "buffering": {
+    "upstream_blocks": 200,
+    "native_max_batch_sectors": 96,
+    "tail_policy": "Drain every requested physical sector beforeDataEnd; store only exactcopy_bytes.",
+    "fad_scope": "Upstream play positions are masked to20bits; authored images and theirFADs must remain below00100000. M has7056 ISO sectors."
+  },
+  "linked_identity": {
+    "absolute_symbol": "_twc_target_saroo",
+    "cd_mode_value": 0,
+    "saroo_value": 1,
+    "allocated_bytes": 0,
+    "requirement": "Kernel and overlay markers must match the requested mastering target; stale/mixed artifacts are rejected."
+  }
+}

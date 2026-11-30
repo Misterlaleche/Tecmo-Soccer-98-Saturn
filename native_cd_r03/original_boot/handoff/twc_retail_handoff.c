@@ -62,9 +62,7 @@ unsigned twc_retail_handoff_reset(void)
     }
     R32(0x25fe0060u) = 0u;
     R32(0x25fe0080u) = 0u;
-    R32(0x25fe00b0u) = 0x1ff01ff0u;
-    R32(0x25fe00b4u) = 0x1ff01ff0u;
-    R32(0x25fe00b8u) = 0x1fu;
+    twc_retail_handoff_bus_defaults();
     R32(0x25fe0090u) = 0x3ffu;
     R32(0x25fe0094u) = 0x1ffu;
     R32(0x25fe0098u) = 0u;

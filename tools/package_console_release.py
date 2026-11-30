@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import io
 import json
+import re
 import subprocess
 import tarfile
 import zipfile
@@ -24,6 +25,27 @@ def inside(root, name):
     if not path.is_relative_to(root.resolve()) or not path.is_file() or path.is_symlink():
         raise ValueError('Unsafe or missing package input: ' + str(path))
     return path
+
+
+def verify_generated_header(freeze, payload, frozen_sources):
+    """Validate the one derived compile input against its frozen payload."""
+    name = 'native_cd_r03/original_boot/payload_generated.h'
+    if name not in frozen_sources:
+        return []
+    artifact = inside(freeze, 'payload_generated.h')
+    if digest(artifact) != frozen_sources[name]:
+        raise ValueError('Generated header snapshot differs from its frozen artifact')
+    header = ['/* Generated: exact payload identities and disjoint runtime layout. */']
+    for label, size, checksum in [('PROGRAM', 'copied_bytes', 'program_fnv1a32'),
+                                 ('KERNEL', 'kernel_image_bytes', 'kernel_fnv1a32'),
+                                 ('TRANSITION', 'transition_bytes', 'transition_fnv1a32')]:
+        header += [f"#define TWC_{label}_BYTES {payload[size]}u",
+                   f"#define TWC_{label}_FNV 0x{int(payload[checksum], 16):08x}u"]
+    header += [f"#define TWC_KERNEL_END 0x{payload['kernel_symbols']['_kernel_end']['address']:08x}u", '']
+    if artifact.read_bytes() != '\n'.join(header).encode('ascii'):
+        raise ValueError('Generated header constants differ from the frozen payload manifest')
+    return [dict(path=name, artifact='payload_generated.h', sha256=frozen_sources.pop(name),
+                 verified_against_payload_manifest=True)]
 
 
 def verify_identity(accepted, freeze, evidence, evidence_root):
@@ -79,7 +101,11 @@ def main():
     p.add_argument('--readme', type=Path, required=True)
     p.add_argument('--evidence-index', type=Path, required=True)
     p.add_argument('--output', type=Path, required=True)
+    p.add_argument('--target', choices=('MODE', 'CD_MODE', 'SAROO'), default='MODE')
+    p.add_argument('--disc-name', default='game')
     a = p.parse_args()
+    if not re.fullmatch(r'[A-Za-z0-9_-]+', a.disc_name):
+        raise ValueError('Disc name must be a plain filename without an extension or directory')
     root = Path(__file__).resolve().parents[1]
     freeze = a.freeze.resolve()
     accepted = json.loads(a.acceptance.read_text())
@@ -102,8 +128,30 @@ def main():
             frozen_sources[row['path'][len('source_snapshot/'):]] = row['sha256']
     if not frozen_sources:
         raise ValueError('Frozen consumed-source inventory is required')
+    payload = json.loads((freeze / 'payload_manifest.json').read_text())
+    generated_inputs = verify_generated_header(freeze, payload, frozen_sources)
+    if not frozen_sources:
+        raise ValueError('Published non-generated compiled sources are required')
+    target = 'CD_MODE' if a.target == 'MODE' else a.target
+    if payload.get('target') is not None:
+        if (payload['target'] != target or
+                payload.get('saroo_enabled') is not (target == 'SAROO')):
+            raise ValueError('Distribution target differs from the compiled payload profile')
+    elif a.target != 'MODE':
+        raise ValueError('Named target requires an explicit compiled payload profile')
+    cue = (freeze / 'game.cue').read_bytes()
+    reference = rb'(?m)^FILE "game\.bin" BINARY(?=\r?$)'
+    # This exporter owns exactly one verified BIN. A CUE referencing another
+    # image must not silently acquire the acceptance identity of game.bin.
+    if (len(re.findall(rb'(?mi)^\s*FILE\b', cue)) != 1 or
+            len(re.findall(reference, cue)) != 1):
+        raise ValueError('Frozen CUE must reference only the verified game.bin')
+    cue = re.sub(reference, ('FILE "' + a.disc_name + '.bin" BINARY').encode('ascii'),
+                 cue, count=1)
+    distribution = dict(target=a.target, disc_name=a.disc_name,
+                        cue_sha256=hashlib.sha256(cue).hexdigest())
     entries += [('build/freeze_manifest.json', freeze/'freeze_manifest.json'),
-                ('MODE/game.bin', freeze/'game.bin'), ('MODE/game.cue', freeze/'game.cue'),
+                (a.target + '/' + a.disc_name + '.bin', freeze/'game.bin'),
                 ('LEEME.md', a.readme), ('verification/release_acceptance.json', a.acceptance)]
     evidence = json.loads(a.evidence_index.read_text())
     evidence_root = Path(evidence['root']).resolve()
@@ -128,6 +176,7 @@ def main():
             records.append(dict(path=name, bytes=len(data), sha256=hashlib.sha256(data).hexdigest()))
         for name, path in entries:
             put(name, path.read_bytes())
+        put(a.target + '/' + a.disc_name + '.cue', cue)
         snapshot = subprocess.check_output(['git', 'archive', '--format=tar', source_ref], cwd=root)
         checked_sources = set()
         with tarfile.open(fileobj=io.BytesIO(snapshot)) as source:
@@ -146,7 +195,9 @@ def main():
             raise ValueError('Compiled source missing from publication: ' + ', '.join(sorted(set(frozen_sources) - checked_sources)))
         archive.writestr('MANIFEST.json', json.dumps(dict(schema=1, source_commit=source_ref,
             bin_sha256=accepted['bin_sha256'], physical_saturn_tested=False,
+            distribution=distribution,
             compiled_source_files_matched=len(checked_sources),
+            compiled_generated_inputs=generated_inputs,
             files=records), indent=2)+'\n')
     with zipfile.ZipFile(a.output) as archive:
         if archive.testzip() is not None:
@@ -157,7 +208,9 @@ def main():
     result = dict(path=str(a.output.resolve()), bytes=a.output.stat().st_size,
                   sha256=digest(a.output), source_commit=source_ref, files=len(records)+1,
                   compiled_source_files_matched=len(checked_sources),
+                  compiled_generated_inputs_verified=len(generated_inputs),
                   bin_sha256=accepted['bin_sha256'], verified=True)
+    result['distribution'] = distribution
     a.output.with_suffix('.json').write_text(json.dumps(result, indent=2)+'\n')
     print(json.dumps(result))
 

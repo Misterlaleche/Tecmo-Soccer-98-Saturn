@@ -18,6 +18,22 @@
  */
 unsigned twc_retail_handoff_reset(void);
 
+#ifndef TWC_HANDOFF_R32
+#define TWC_HANDOFF_R32(A) (*(volatile unsigned *)(A))
+#endif
+static inline void twc_retail_handoff_bus_defaults(void)
+{
+#if TWC_TARGET_SAROO
+    /* SAROO's native clock hook restores this cart-bus timing. Do not replace
+     * it with the ST-V setting during the independent game handoff. */
+    TWC_HANDOFF_R32(0x25fe00b0u) = 0x38803880u;
+#else
+    TWC_HANDOFF_R32(0x25fe00b0u) = 0x1ff01ff0u;
+#endif
+    TWC_HANDOFF_R32(0x25fe00b4u) = 0x1ff01ff0u;
+    TWC_HANDOFF_R32(0x25fe00b8u) = 0x1fu;
+}
+
 #ifndef TWC_HANDOFF_R16
 #define TWC_HANDOFF_R16(A) (*(volatile unsigned short *)(A))
 #endif

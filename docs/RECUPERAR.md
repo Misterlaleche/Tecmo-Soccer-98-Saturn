@@ -8,7 +8,12 @@ Los binarios que contienen ROM, BIOS o recursos del juego se reconstruyen con lo
 
 ### Elegir la identidad antes de reconstruir
 
-El candidato actual es **v9, build M**, con carga arcade, compresión, caché
+La entrega vigente es **v9.1, N CD/MODE y S SAROO**, con BIN/CUE denominados
+`TecmoWorldCup98`. La [guía v9.1](CONSOLE_V9_1.md) contiene los perfiles,
+identidades y reconstrucción. Su [evidencia propia](evidence/console_v9_1_20261130/README.md)
+reúne 17 capturas por imagen.
+
+El histórico **v9, build M**, conserva carga arcade, compresión, caché
 de equipaciones y controles de pausa/retorno. Su paquete incluye BIN/CUE,
 fuentes y 20 capturas/estados de aceptación. La identidad exacta está en
 [CONSOLE_V9.md](CONSOLE_V9.md) y en
@@ -27,6 +32,8 @@ No sustituye retrospectivamente las imágenes de los estados históricos.
 
 | Imagen | SHA-256 de `game.bin` | Uso |
 | --- | --- | --- |
+| v9.1 N CD/MODE | `77025c5922c4696af13871fc15bb760ed4da27ff78d6cda3825cd2541aa11851` | Carga acotada y controles; 17 capturas propias |
+| v9.1 S SAROO | `37b8af9afdd7952e33d9afb0b7a90bee1fb0bf754a547d5aea91d3024bd4e20f` | Perfil SAROO y carga acotada; 17 capturas propias en Mednafen |
 | v9 consola, build M congelado | `1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8` | Carga, caché, compresión, pausa, P2 y BIOS verificados en Mednafen |
 | v8 consola, build C congelado | `b19bef1cef7dd8ac846a5760d548ab706069908e05d0efd9fb2f58aa17e57e15` | Menú, opciones, guardado/carga fría, CRT y entrada al campo sin monedas |
 | v5 histórico | `c4127690f727b2f5c946ec4e04c3c1eb669c5a04d96d1237f306542ebf31560f` | Sesiones/P2 y estados anteriores a los cambios de CD |

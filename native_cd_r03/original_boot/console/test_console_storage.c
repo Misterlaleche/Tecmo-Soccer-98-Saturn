@@ -4,6 +4,10 @@
 #include <string.h>
 #include "console_storage.h"
 
+#ifndef TWC_TARGET_SAROO
+#define TWC_TARGET_SAROO 0
+#endif
+
 #ifndef TWC_CONSOLE_STORAGE_HOST_TEST
 #error "Build with TWC_CONSOLE_STORAGE_HOST_TEST and TWC_CONSOLE_STORAGE_WAIT_LIMIT=32"
 #endif
@@ -12,6 +16,11 @@ enum { SF=0x20100063u, SR=0x20100061u, COM=0x2010001fu,
        OREG0=0x20100021u, OREG31=0x2010005fu,
        IREG0=0x20100001u, IREG1=0x20100003u, IREG2=0x20100005u };
 static const unsigned char filename[12] = TWC_CONSOLE_STORAGE_NAME;
+#if TWC_TARGET_SAROO
+#define VALID_INITIALIZER 0x0007d600u
+#else
+#define VALID_INITIALIZER 0x00012340u
+#endif
 static unsigned checks, failed;
 static const char *test_name;
 #define CHECK(x) do { ++checks; if (!(x)) { \
@@ -25,6 +34,7 @@ static struct Model {
     unsigned exists, initial_disabled, disabled, locked, locks, restores;
     unsigned init_calls, stat_calls, dir_calls, read_calls, write_calls, verify_calls;
     unsigned driver_restores, writes8, commands[16], command_count;
+    unsigned live_initializer_reads, rom_initializer_reads;
     unsigned active_command, command_ticks, timeout_command, wrong_response;
     unsigned busy_reads, pending_reads, stuck_busy, stuck_pending, race_on_lock;
     unsigned free_files, bad_config, corrupt_write, verify_lies, post_write_size;
@@ -82,7 +92,14 @@ static void write8(unsigned address, unsigned char value)
 static unsigned read32(unsigned address)
 {
     if (address == 0x06000354u) return m.driver;
-    if (address == 0x06000358u) return m.init_entry;
+    if (address == 0x06000358u) {
+        ++m.live_initializer_reads;
+        return TWC_TARGET_SAROO ? 0x02001234u : m.init_entry;
+    }
+    if (address == 0x20000958u) {
+        ++m.rom_initializer_reads;
+        return TWC_TARGET_SAROO ? m.init_entry : 0x02001234u;
+    }
     assert(address >= 0x00214000u && address < 0x0021402cu);
     address -= 0x00214000u;
     /* Reading a Format/Delete slot is a test failure, even without calling it. */
@@ -111,7 +128,7 @@ static void irq_restore(unsigned sr)
 static void init(unsigned entry, unsigned library, unsigned workspace,
                   TwcConsoleBupConfig config[3])
 {
-    assert(entry == 0x12340u && library == 0x00210000u && workspace == 0x00214000u);
+    assert(entry == m.init_entry && library == 0x00210000u && workspace == 0x00214000u);
     assert(m.disabled); ++m.init_calls;
     memset(config, 0, sizeof(*config) * 3);
     config[0].unit_id = m.bad_config ? 0 : 1; config[0].partition = 1;
@@ -184,7 +201,7 @@ static void reset_model(unsigned exists)
 {
     TwcConsolePreferences p;
     memset(&m, 0, sizeof(m)); m.exists = exists;
-    m.driver = m.original_driver = 0x06001234u; m.init_entry = 0x12340u;
+    m.driver = m.original_driver = 0x06001234u; m.init_entry = VALID_INITIALIZER;
     m.bad_entry_offset = 0xffffffffu; m.forced_dir_count = 999; m.free_files = 1;
     memcpy(m.file.filename, filename, 12); m.file.datasize = 20; m.file.date = 12345;
     twc_console_defaults(&p); p.x = -3; p.y = 7; p.config[0] = 3;
@@ -422,6 +439,22 @@ static void validation_and_reentry_are_side_effect_free(void)
     CHECK(m.init_calls == 1);
 }
 
+static void initializer_is_selected_without_calling_the_other_target(void)
+{
+    TwcConsolePreferences p;
+    reset_model(1);
+    CHECK(twc_console_storage_load(&p) == 0 && restored());
+    CHECK(m.live_initializer_reads == (TWC_TARGET_SAROO ? 0u : 1u));
+    CHECK(m.rom_initializer_reads == (TWC_TARGET_SAROO ? 1u : 0u));
+    CHECK(m.init_calls == 1 && m.driver_restores == 1);
+#if TWC_TARGET_SAROO
+    /* A valid ROM descriptor must not be pinned to one BIOS revision. */
+    reset_model(1); m.init_entry = 0x00012340u;
+    CHECK(twc_console_storage_load(&p) == 0 && restored());
+    CHECK(m.init_calls == 1 && m.live_initializer_reads == 0 && m.rom_initializer_reads == 1);
+#endif
+}
+
 int main(void)
 {
 #define RUN(test) do { test_name = #test; test(); } while (0)
@@ -431,6 +464,7 @@ int main(void)
     RUN(verify_requires_actual_saved_bytes); RUN(pointers_and_device_are_validated);
     RUN(smpc_waits_preserve_the_original_controller_flow);
     RUN(reset_mode_is_restored_and_cleanup_errors_fail); RUN(validation_and_reentry_are_side_effect_free);
-    printf("console storage: %u checks, %u/11 cases passed\n", checks, 11 - failed);
+    RUN(initializer_is_selected_without_calling_the_other_target);
+    printf("console storage: %u checks, %u/12 cases passed\n", checks, 12 - failed);
     return failed ? 1 : 0;
 }

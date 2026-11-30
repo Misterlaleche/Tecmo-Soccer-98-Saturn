@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "version": "v9.1",
+  "target": "SAROO",
+  "passed": true,
+  "physical_saturn_tested": false,
+  "physical_saroo_tested": false,
+  "bin_sha256": "37b8af9afdd7952e33d9afb0b7a90bee1fb0bf754a547d5aea91d3024bd4e20f",
+  "required_runs": [
+    "s_attract12",
+    "s_attract20",
+    "s_bios",
+    "s_chord_title",
+    "s_cold35",
+    "s_confirm",
+    "s_hover",
+    "s_match",
+    "s_menu",
+    "s_p2_confirm",
+    "s_p2_join",
+    "s_p2_selector_start",
+    "s_pause",
+    "s_resume",
+    "s_return",
+    "s_select",
+    "s_view_hover"
+  ],
+  "identity_audit": {
+    "path": "loading_scope_fix/identity_s.json",
+    "sha256": "9e15e6ae39ca04828a47583e5ad5d431d5747f8bbdf0ac4af59f208247f2ef7f"
+  },
+  "loading_scope_checks": 19,
+  "control_cases": 6,
+  "host_groups": 41,
+  "visual_review": {
+    "path": "loading_scope_fix/visual_review_summary.json",
+    "sha256": "7d83b15a8e853d0630d9771910a0e1c92a8da66f07a49a0992d021b82cee7b74"
+  },
+  "scope": "Acceptance of this frozen image in Mednafen: initial loading, attract, selector, VIEW, 1P/2P match entry, pause/resume/title and terminal BIOS. No physical Saturn/MODE/SAROO claim; no new physical latency claim."
+}

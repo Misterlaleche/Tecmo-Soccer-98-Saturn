@@ -1,0 +1,454 @@
+[
+  {
+    "source": "handoff/twc_retail_handoff.c",
+    "target_saroo": false,
+    "command": [
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+      "-m2",
+      "-mb",
+      "-Os",
+      "-std=gnu99",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-common",
+      "-fno-pic",
+      "-fno-tree-loop-distribute-patterns",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Werror=incompatible-pointer-types",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/backend",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/adapters",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/input",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/common",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build",
+      "-DTWC_CONSOLE_MODE=1",
+      "-DTWC_CONSOLE_CD_COMPRESSION=1",
+      "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_ENABLE_RETAIL_HANDOFF=1",
+      "-DTWC_ENABLE_CONFIG634=1",
+      "-DTWC_ENABLE_NATIVE_INPUT=1",
+      "-DTWC_NATIVE_REGION_WORD=16384u",
+      "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
+      "-DTWC_START_EDGE_LATCH=1",
+      "-DTWC_ACTION_EDGE_LATCH=1",
+      "-DTWC_TIMING_BEGIN=0",
+      "-DTWC_TIMING_FULL=1",
+      "-DTWC_TRANSIENT_BOOT=1",
+      "-c",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/handoff/twc_retail_handoff.c",
+      "-o",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/saroo_candidate/handoff_twc_retail_handoff_target0.o",
+      "-DTWC_TARGET_SAROO=0"
+    ],
+    "diagnostics": "",
+    "allocated_initialized_bytes": 664,
+    "bss_bytes": 0,
+    "equal_baseline_alloc_sections": true,
+    "sections": {
+      ".text": {
+        "bytes": 0,
+        "type": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      ".data": {
+        "bytes": 0,
+        "type": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      ".bss": {
+        "bytes": 0,
+        "type": 8,
+        "sha256": null
+      },
+      ".text.twc_retail_handoff_reset": {
+        "bytes": 664,
+        "type": 1,
+        "sha256": "4187e2110156d0f2ee85be8a6dc29ae40b1c86e688267553e611d2042ac84280"
+      }
+    }
+  },
+  {
+    "source": "handoff/twc_retail_handoff.c",
+    "target_saroo": true,
+    "command": [
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+      "-m2",
+      "-mb",
+      "-Os",
+      "-std=gnu99",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-common",
+      "-fno-pic",
+      "-fno-tree-loop-distribute-patterns",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Werror=incompatible-pointer-types",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/backend",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/adapters",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/input",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/common",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build",
+      "-DTWC_CONSOLE_MODE=1",
+      "-DTWC_CONSOLE_CD_COMPRESSION=1",
+      "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_ENABLE_RETAIL_HANDOFF=1",
+      "-DTWC_ENABLE_CONFIG634=1",
+      "-DTWC_ENABLE_NATIVE_INPUT=1",
+      "-DTWC_NATIVE_REGION_WORD=16384u",
+      "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
+      "-DTWC_START_EDGE_LATCH=1",
+      "-DTWC_ACTION_EDGE_LATCH=1",
+      "-DTWC_TIMING_BEGIN=0",
+      "-DTWC_TIMING_FULL=1",
+      "-DTWC_TRANSIENT_BOOT=1",
+      "-c",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/handoff/twc_retail_handoff.c",
+      "-o",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/saroo_candidate/handoff_twc_retail_handoff_target1.o",
+      "-DTWC_TARGET_SAROO=1"
+    ],
+    "diagnostics": "",
+    "allocated_initialized_bytes": 660,
+    "bss_bytes": 0,
+    "equal_baseline_alloc_sections": false,
+    "sections": {
+      ".text": {
+        "bytes": 0,
+        "type": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      ".data": {
+        "bytes": 0,
+        "type": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      ".bss": {
+        "bytes": 0,
+        "type": 8,
+        "sha256": null
+      },
+      ".text.twc_retail_handoff_reset": {
+        "bytes": 660,
+        "type": 1,
+        "sha256": "136c3ed847fa5f0bb76dcb572d09ded0d39e7b4c8572080639cbf7ee6e4eecfa"
+      }
+    }
+  },
+  {
+    "source": "console/console_storage.c",
+    "target_saroo": false,
+    "command": [
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+      "-m2",
+      "-mb",
+      "-Os",
+      "-std=gnu99",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-common",
+      "-fno-pic",
+      "-fno-tree-loop-distribute-patterns",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Werror=incompatible-pointer-types",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/backend",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/adapters",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/input",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/common",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build",
+      "-DTWC_CONSOLE_MODE=1",
+      "-DTWC_CONSOLE_CD_COMPRESSION=1",
+      "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_ENABLE_RETAIL_HANDOFF=1",
+      "-DTWC_ENABLE_CONFIG634=1",
+      "-DTWC_ENABLE_NATIVE_INPUT=1",
+      "-DTWC_NATIVE_REGION_WORD=16384u",
+      "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
+      "-DTWC_START_EDGE_LATCH=1",
+      "-DTWC_ACTION_EDGE_LATCH=1",
+      "-DTWC_TIMING_BEGIN=0",
+      "-DTWC_TIMING_FULL=1",
+      "-DTWC_TRANSIENT_BOOT=1",
+      "-fstack-usage",
+      "-c",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/console/console_storage.c",
+      "-o",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/saroo_candidate/overlay_console_storage_target0.o",
+      "-DTWC_TARGET_SAROO=0"
+    ],
+    "diagnostics": "",
+    "allocated_initialized_bytes": 1265,
+    "bss_bytes": 146,
+    "equal_baseline_alloc_sections": true,
+    "sections": {
+      ".text": {
+        "bytes": 0,
+        "type": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      ".data": {
+        "bytes": 0,
+        "type": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      ".bss": {
+        "bytes": 0,
+        "type": 8,
+        "sha256": null
+      },
+      ".text.find_file": {
+        "bytes": 116,
+        "type": 1,
+        "sha256": "b9ece22910ab71464228044a7dbfce32a2e4018867403b40bc430aba9f831af4"
+      },
+      ".text.smpc_command": {
+        "bytes": 188,
+        "type": 1,
+        "sha256": "1cd70a5110c9519f60fedd276190f8e7cf752050b5f1c416a61a6d4278ec5f3d"
+      },
+      ".text.read_file": {
+        "bytes": 72,
+        "type": 1,
+        "sha256": "1f8189e91d3e593e26510c4542782f151a413edcde8a05e33063d8b14f965f4b"
+      },
+      ".text.transaction": {
+        "bytes": 804,
+        "type": 1,
+        "sha256": "054a57516b472311dd2aa9be28543fbce63ea0b02873113eb987645fa70b85f6"
+      },
+      ".text.twc_console_storage_load": {
+        "bytes": 24,
+        "type": 1,
+        "sha256": "f6a1fd644c1bfbcb26d1b6361cbf125a40b9c19f057a73c4f22a723f25d4c459"
+      },
+      ".text.twc_console_storage_save": {
+        "bytes": 44,
+        "type": 1,
+        "sha256": "8c40d6c20e4dc759e5264103f8d064b7d5dfa875df27f3944b1f1b0ab59f85ad"
+      },
+      ".rodata.offsets.1189": {
+        "bytes": 5,
+        "type": 1,
+        "sha256": "17dbe75107358b568c907c2287eccfd5023b68cbf850eaa70afddf23df242588"
+      },
+      ".rodata.file_name": {
+        "bytes": 12,
+        "type": 1,
+        "sha256": "d5ae485e07407d9c10ddd76f21470afb8f449692e616cb4607dcf75c76f8b249"
+      },
+      ".bss.busy": {
+        "bytes": 4,
+        "type": 8,
+        "sha256": null
+      },
+      ".bss.entries": {
+        "bytes": 20,
+        "type": 8,
+        "sha256": null
+      },
+      ".bss.candidate": {
+        "bytes": 10,
+        "type": 8,
+        "sha256": null
+      },
+      ".bss.readback": {
+        "bytes": 20,
+        "type": 8,
+        "sha256": null
+      },
+      ".bss.packet": {
+        "bytes": 20,
+        "type": 8,
+        "sha256": null
+      },
+      ".bss.directory": {
+        "bytes": 36,
+        "type": 8,
+        "sha256": null
+      },
+      ".bss.device_stat": {
+        "bytes": 24,
+        "type": 8,
+        "sha256": null
+      },
+      ".bss.configuration": {
+        "bytes": 12,
+        "type": 8,
+        "sha256": null
+      }
+    }
+  },
+  {
+    "source": "console/console_storage.c",
+    "target_saroo": true,
+    "command": [
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/cd_environment/sdk/joengine-2026.7/Compiler/LINUX/bin/sh-none-elf-gcc-8.2.0",
+      "-m2",
+      "-mb",
+      "-Os",
+      "-std=gnu99",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-common",
+      "-fno-pic",
+      "-fno-tree-loop-distribute-patterns",
+      "-ffunction-sections",
+      "-fdata-sections",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-Wall",
+      "-Wextra",
+      "-Wshadow",
+      "-Werror=incompatible-pointer-types",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/backend",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/adapters",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/input",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/common",
+      "-I/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/build",
+      "-DTWC_CONSOLE_MODE=1",
+      "-DTWC_CONSOLE_CD_COMPRESSION=1",
+      "-DTWC_CONSOLE_KIT_CACHE=1",
+      "-DTWC_ENABLE_RETAIL_HANDOFF=1",
+      "-DTWC_ENABLE_CONFIG634=1",
+      "-DTWC_ENABLE_NATIVE_INPUT=1",
+      "-DTWC_NATIVE_REGION_WORD=16384u",
+      "-DTWC_ENABLE_NATIVE_BACKUP=1",
+      "-DTWC_COMPACT_DIAGNOSTICS=1",
+      "-DTWC_RTC_IO_REBASE=1",
+      "-DTWC_START_EDGE_LATCH=1",
+      "-DTWC_ACTION_EDGE_LATCH=1",
+      "-DTWC_TIMING_BEGIN=0",
+      "-DTWC_TIMING_FULL=1",
+      "-DTWC_TRANSIENT_BOOT=1",
+      "-fstack-usage",
+      "-c",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9/native_cd_r03/original_boot/console/console_storage.c",
+      "-o",
+      "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/saroo_candidate/overlay_console_storage_target1.o",
+      "-DTWC_TARGET_SAROO=1"
+    ],
+    "diagnostics": "",
+    "allocated_initialized_bytes": 1265,
+    "bss_bytes": 146,
+    "equal_baseline_alloc_sections": false,
+    "sections": {
+      ".text": {
+        "bytes": 0,
+        "type": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      ".data": {
+        "bytes": 0,
+        "type": 1,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      ".bss": {
+        "bytes": 0,
+        "type": 8,
+        "sha256": null
+      },
+      ".text.find_file": {
+        "bytes": 116,
+        "type": 1,
+        "sha256": "b9ece22910ab71464228044a7dbfce32a2e4018867403b40bc430aba9f831af4"
+      },
+      ".text.smpc_command": {
+        "bytes": 188,
+        "type": 1,
+        "sha256": "1cd70a5110c9519f60fedd276190f8e7cf752050b5f1c416a61a6d4278ec5f3d"
+      },
+      ".text.read_file": {
+        "bytes": 72,
+        "type": 1,
+        "sha256": "1f8189e91d3e593e26510c4542782f151a413edcde8a05e33063d8b14f965f4b"
+      },
+      ".text.transaction": {
+        "bytes": 804,
+        "type": 1,
+        "sha256": "4f18d3af178df4310f250eb6223007ab3c33d5b9eb2cdc2142855dc8a5e02bba"
+      },
+      ".text.twc_console_storage_load": {
+        "bytes": 24,
+        "type": 1,
+        "sha256": "f6a1fd644c1bfbcb26d1b6361cbf125a40b9c19f057a73c4f22a723f25d4c459"
+      },
+      ".text.twc_console_storage_save": {
+        "bytes": 44,
+        "type": 1,
+        "sha256": "8c40d6c20e4dc759e5264103f8d064b7d5dfa875df27f3944b1f1b0ab59f85ad"
+      },
+      ".rodata.offsets.1189": {
+        "bytes": 5,
+        "type": 1,
+        "sha256": "17dbe75107358b568c907c2287eccfd5023b68cbf850eaa70afddf23df242588"
+      },
+      ".rodata.file_name": {
+        "bytes": 12,
+        "type": 1,
+        "sha256": "d5ae485e07407d9c10ddd76f21470afb8f449692e616cb4607dcf75c76f8b249"
+      },
+      ".bss.busy": {
+        "bytes": 4,
+        "type": 8,
+        "sha256": null
+      },
+      ".bss.entries": {
+        "bytes": 20,
+        "type": 8,
+        "sha256": null
+      },
+      ".bss.candidate": {
+        "bytes": 10,
+        "type": 8,
+        "sha256": null
+      },
+      ".bss.readback": {
+        "bytes": 20,
+        "type": 8,
+        "sha256": null
+      },
+      ".bss.packet": {
+        "bytes": 20,
+        "type": 8,
+        "sha256": null
+      },
+      ".bss.directory": {
+        "bytes": 36,
+        "type": 8,
+        "sha256": null
+      },
+      ".bss.device_stat": {
+        "bytes": 24,
+        "type": 8,
+        "sha256": null
+      },
+      ".bss.configuration": {
+        "bytes": 12,
+        "type": 8,
+        "sha256": null
+      }
+    }
+  }
+]

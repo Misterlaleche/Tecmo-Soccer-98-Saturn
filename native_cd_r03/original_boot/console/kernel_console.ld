@@ -94,6 +94,15 @@ SECTIONS {
     . = 0xb6;
     _console_statistics_end = .;
   }
+  /* Native filename lookups start after PROGRAM takeover. The Jo bootstrap
+   * uses its own reader; the retired statistics pool is then persistent. */
+  .console_statistics_pool_b 0x06006d7c : {
+    _console_statistics_pool_b_start = .;
+    *backend_twc_cd_reader.o(.text.name_size)
+    _console_statistics_pool_b_used_end = .;
+    . = 0x1c;
+    _console_statistics_pool_b_end = .;
+  }
   .console_credit_data 0x06064930 : {
     _console_credit_data_start = .;
     *console_kit_cache.o(.text.eligible .text.twc_kit_cache_get)
@@ -139,10 +148,7 @@ SECTIONS {
     KEEP(*console_console_controls_tail.o(.text*))
     *console_lz_codec.o(.text.twc_lz_unpack)
     *console_kit_cache.o(.text.access_cache)
-    *kernel.o(.text.backup_result .text.native_backup_base_service)
-    /* Native filename lookups begin after boot copied this runtime blob.
-     * The Jo bootstrap uses its own CD implementation before takeover. */
-    *backend_twc_cd_reader.o(.text.name_size)
+    *kernel.o(.text.backup_result)
     . = ALIGN(4);
     _console_runtime_binary_end = .;
   }
@@ -215,6 +221,8 @@ ASSERT(_console_acct_tail_start == 0x06009ad4 && _console_acct_tail_end == 0x060
 ASSERT(_console_capa_tail_start == 0x06009af8 && _console_capa_tail_end == 0x06009b10, "CAPA tail cave moved")
 ASSERT(_console_table_pool_start == 0x06009b2c && _console_table_pool_end == 0x06009b48, "Table pool cave moved")
 ASSERT(_console_statistics_used_end <= _console_statistics_end, "Statistics cave overflow")
+ASSERT(_console_statistics_pool_b_start == 0x06006d7c && _console_statistics_pool_b_end == 0x06006d98, "Statistics pool B moved")
+ASSERT(_console_statistics_pool_b_used_end <= _console_statistics_pool_b_end, "Statistics pool B overflow")
 ASSERT(_console_credit_data_used_end <= _console_credit_data_end, "Credit data cave overflow")
 ASSERT(_console_fs_error_used_end <= _console_fs_error_end, "FS error cave overflow")
 ASSERT(_console_acct_tail_used_end <= _console_acct_tail_end, "ACCT tail cave overflow")

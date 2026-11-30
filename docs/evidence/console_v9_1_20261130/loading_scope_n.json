@@ -1,0 +1,164 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "bin_sha256": "77025c5922c4696af13871fc15bb760ed4da27ff78d6cda3825cd2541aa11851",
+  "identity_audit_sha256": "88b0bb9969e0bdb4ddc24f2d274ca1ef6b5579e70a0a494f43c769ac2ef3b5fa",
+  "checks": {
+    "one_native_boot_activation": true,
+    "one_new_panel_before_1p_match": true,
+    "one_new_panel_before_2p_match": true,
+    "attract12_no_loading_activation_or_ticks": true,
+    "attract20_no_loading_activation_or_ticks": true,
+    "menu_no_loading_activation_or_ticks": true,
+    "select_no_loading_activation_or_ticks": true,
+    "hover_no_loading_activation_or_ticks": true,
+    "confirm_no_loading_activation_or_ticks": true,
+    "view_hover_no_loading_activation_or_ticks": true,
+    "p2_join_no_loading_activation_or_ticks": true,
+    "p2_selector_start_no_loading_activation_or_ticks": true,
+    "pause_no_loading_activation_or_ticks": true,
+    "resume_no_loading_activation_or_ticks": true,
+    "return_no_loading_activation_or_ticks": true,
+    "chord_title_no_loading_activation_or_ticks": true,
+    "seven_video_receipts_match_identity": true,
+    "no_detected_label_in_six_excluded_clips": true,
+    "label_visible_before_field": true
+  },
+  "counter_evidence": {
+    "cold35": {
+      "shows": 1,
+      "ticks": 167,
+      "active": 0,
+      "loading_scope": 0,
+      "native_frames": 1007,
+      "completed_reads": 7
+    },
+    "attract12": {
+      "shows": 1,
+      "ticks": 167,
+      "active": 0,
+      "loading_scope": 0,
+      "native_frames": 1680,
+      "completed_reads": 22
+    },
+    "attract20": {
+      "shows": 1,
+      "ticks": 167,
+      "active": 0,
+      "loading_scope": 0,
+      "native_frames": 2780,
+      "completed_reads": 31
+    },
+    "menu": {
+      "shows": 1,
+      "ticks": 167,
+      "active": 0,
+      "loading_scope": 0,
+      "native_frames": 1205,
+      "completed_reads": 8
+    },
+    "select": {
+      "shows": 1,
+      "ticks": 167,
+      "active": 0,
+      "loading_scope": 0,
+      "native_frames": 2035,
+      "completed_reads": 19
+    },
+    "confirm": {
+      "shows": 1,
+      "ticks": 167,
+      "active": 0,
+      "loading_scope": 0,
+      "native_frames": 2860,
+      "completed_reads": 34
+    },
+    "match": {
+      "shows": 2,
+      "ticks": 444,
+      "active": 0,
+      "loading_scope": 0,
+      "native_frames": 3677,
+      "completed_reads": 42
+    },
+    "pause": {
+      "shows": 2,
+      "ticks": 444,
+      "active": 0,
+      "loading_scope": 0,
+      "native_frames": 3842,
+      "completed_reads": 42
+    },
+    "resume": {
+      "shows": 2,
+      "ticks": 444,
+      "active": 0,
+      "loading_scope": 0,
+      "native_frames": 4003,
+      "completed_reads": 42
+    },
+    "chord_title": {
+      "shows": 2,
+      "ticks": 444,
+      "active": 0,
+      "loading_scope": 0,
+      "native_frames": 4333,
+      "completed_reads": 43
+    },
+    "hover": {
+      "shows": 1,
+      "ticks": 167,
+      "active": 0,
+      "loading_scope": 0,
+      "native_frames": 2422,
+      "completed_reads": 25
+    },
+    "p2_join": {
+      "shows": 2,
+      "ticks": 444,
+      "active": 0,
+      "loading_scope": 0,
+      "native_frames": 4335,
+      "completed_reads": 53
+    },
+    "p2_confirm": {
+      "shows": 3,
+      "ticks": 743,
+      "active": 0,
+      "loading_scope": 0,
+      "native_frames": 5236,
+      "completed_reads": 70
+    },
+    "p2_selector_start": {
+      "shows": 2,
+      "ticks": 444,
+      "active": 0,
+      "loading_scope": 0,
+      "native_frames": 4501,
+      "completed_reads": 53
+    },
+    "return": {
+      "shows": 2,
+      "ticks": 444,
+      "active": 0,
+      "loading_scope": 0,
+      "native_frames": 4114,
+      "completed_reads": 43
+    },
+    "view_hover": {
+      "shows": 1,
+      "ticks": 167,
+      "active": 0,
+      "loading_scope": 0,
+      "native_frames": 3071,
+      "completed_reads": 34
+    }
+  },
+  "visual_review": "visual_review_summary.json",
+  "limits": [
+    "Runtime counters prove no activations even between sampled frames in these exact runs.",
+    "Video template scan is restricted to the observed yellow label at its fixed location.",
+    "No physical Saturn, MODE or SAROO execution. No new physical loading-time measurement.",
+    "Later rounds and P2 joining during the VIEW fade are covered by host/source guards, not a separately captured gameplay run."
+  ]
+}

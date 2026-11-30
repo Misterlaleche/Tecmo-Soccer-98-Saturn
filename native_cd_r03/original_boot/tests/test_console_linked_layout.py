@@ -43,13 +43,24 @@ class ConsoleLinkedLayout(unittest.TestCase):
             self.assertEqual(sections["."+name]["bytes"],hi-lo)
         self.assertTrue(report["cd_scratch_reuses_transfer_after_handoff"])
 
-    def test_native_filename_helper_is_in_the_copied_persistent_runtime(self):
+    def test_native_filename_helper_is_in_the_installed_statistics_pool(self):
         helper=self.symbols["_name_size"]
-        self.assertEqual(helper["bytes"],28)
-        self.assertGreaterEqual(helper["address"],self.symbols["_console_runtime_start"]["address"])
-        self.assertLessEqual(helper["address"]+helper["bytes"],
-                             self.symbols["_console_runtime_binary_end"]["address"])
+        self.assertEqual(helper,{"address":0x06006d7c,"bytes":28})
+        self.assertEqual(self.symbols["_console_statistics_pool_b_used_end"]["address"],0x06006d98)
+        backup=self.symbols["_native_backup_base_service"]
+        self.assertEqual(backup["bytes"],52)
+        self.assertGreaterEqual(backup["address"],0x06000d00)
+        self.assertLessEqual(backup["address"]+52,self.symbols["_kernel_binary_end"]["address"])
         self.verify()
+
+    def test_loading_wrappers_and_filename_helper_cannot_escape_their_exports(self):
+        for name,address in (("_name_size",0x06006d78),
+                             ("_name_size",0x06006d80),
+                             ("_twc_console_loading_mode",0x002ff054),
+                             ("_twc_console_loading_view",0x002f7000)):
+            symbols=copy.deepcopy(self.symbols);symbols[name]["address"]=address
+            with self.subTest(name=name,address=hex(address)),self.assertRaises(ValueError):
+                self.verify(symbols=symbols)
 
     def test_changed_export_cannot_be_mixed_with_current_elf(self):
         for name in ("console_runtime","console_fs_init","console_fs_read","console_fs_protected")+EXTRA_NAMES:

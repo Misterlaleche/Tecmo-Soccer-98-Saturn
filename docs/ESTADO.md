@@ -1,6 +1,28 @@
 # Estado de continuidad — 30 de noviembre de 2026
 
-## Punto actual — v9, build M verificado
+## Punto actual — v9.1, CD/MODE N y SAROO S
+
+La [guía v9.1](CONSOLE_V9_1.md) describe las dos variantes. Los BIN/CUE se
+exportan como `TecmoWorldCup98.bin` y `TecmoWorldCup98.cue` dentro de carpetas
+`CD_MODE` y `SAROO`. LOADING aparece sólo en el arranque anterior al primer
+Tecmo y antes del partido; no se activa en attract, selector o VIEW.
+
+La [evidencia nueva](evidence/console_v9_1_20261130/README.md) comprende 34
+capturas con identidad verificada, 19 reglas de carga y seis casos de controles
+por perfil. Pasan 41 grupos de host. Se mantienen compresión, caché, pausa,
+`P2 Press Start` amarillo-naranja y los regresos a título/BIOS.
+
+- N CD/MODE: `77025c5922c4696af13871fc15bb760ed4da27ff78d6cda3825cd2541aa11851`.
+- S SAROO: `37b8af9afdd7952e33d9afb0b7a90bee1fb0bf754a547d5aea91d3024bd4e20f`.
+
+Los dos builds comparten 98 fuentes no generadas y conservan un header derivado
+propio. Kernel N termina en `06003d00`, S en `06003cfc`; ambos runtimes terminan
+en `002f7000`. No se amplían reservas. La prueba física de estas imágenes en
+Saturn/MODE y SAROO, los tiempos reales y una partida simultánea completa siguen
+pendientes. La aceptación actual es de Mednafen; las capturas nuevas no prueban
+audio porque lo tienen desactivado.
+
+## Historial v9 — build M verificado
 
 La entrega actual es M, con BIN SHA-256
 `1b2beab775605147d1bc5f59034cb6f059aaddcf714a0339cfc5f9ffa6d725e8`.

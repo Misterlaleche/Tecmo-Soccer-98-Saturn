@@ -79,12 +79,16 @@ def parse_args(argv=None):
                     help="lossless in-place TWZ1 assets marked by ISO version2; requires console mode")
     ap.add_argument("--console-kit-cache", action="store_true",
                     help="reuse three verified kits only during the audited selector wait; requires console mode")
+    ap.add_argument("--saroo", action="store_true",
+                    help="explicit SAROO cart timing and retail internal-BUP profile; requires console mode")
     ap.add_argument("--kernel-only", action="store_true",
                     help="compile/link/export the bridge only; do not prepare or build a disc")
     ap.add_argument("--region-word", type=lambda v: int(v, 0), default=0x4000,
                     help="source-derived native credit policy: default USA ST-V0x4000; recorded in build report")
     ap.add_argument("--epr", type=Path, default=ROOT / "intake_r02/recovered/epr20819.24")
     args = ap.parse_args(argv)
+    if args.saroo and not args.console_mode:
+        ap.error("--saroo requires --console-mode")
     if args.console_cd_compression and not args.console_mode:
         ap.error("--console-cd-compression requires --console-mode")
     if args.console_kit_cache and not args.console_mode:
@@ -153,6 +157,7 @@ def main():
              f"-DTWC_CONSOLE_MODE={int(args.console_mode)}",
              f"-DTWC_CONSOLE_CD_COMPRESSION={int(args.console_cd_compression)}",
              f"-DTWC_CONSOLE_KIT_CACHE={int(args.console_kit_cache)}",
+             f"-DTWC_TARGET_SAROO={int(args.saroo)}",
              f"-DTWC_ENABLE_RETAIL_HANDOFF={int(args.retail_handoff)}", f"-DTWC_ENABLE_CONFIG634={int(args.config634)}",
              f"-DTWC_ENABLE_NATIVE_INPUT={int(args.native_input)}", f"-DTWC_NATIVE_REGION_WORD={args.region_word}u",
              f"-DTWC_ENABLE_NATIVE_BACKUP={int(args.native_backup)}",
@@ -188,7 +193,7 @@ def main():
     try:
         if args.console_mode:
             from console.build_overlay import build_overlay
-            build_overlay(HERE, build, cc, objcopy, flags, run)
+            build_overlay(HERE, build, cc, objcopy, flags, run, saroo=args.saroo)
         for source in sources:
             obj = build / (source.replace("/", "_").rsplit(".", 1)[0] + ".o")
             run([cc, *flags, "-c", HERE / source, "-o", obj])
@@ -210,6 +215,7 @@ def main():
         linker = HERE / ("console/kernel_console.ld" if args.console_mode else
                          ("kernel_transient.ld" if args.transient_boot else "kernel.ld"))
         run([cc, "-m2", "-mb", "-nostdlib", "-Wl,--gc-sections", "-Wl,-T," + str(linker),
+             f"-Wl,--defsym,_twc_target_saroo={int(args.saroo)}",
              "-Wl,-Map," + str(build / "kernel.map"), *objects, "-o", build / "kernel.elf"])
         if args.transient_boot:
             # The single ELF spans low and high RAM. Export each initialized
@@ -253,6 +259,7 @@ def main():
              *(["--transient-boot"] if args.transient_boot else []),
              *(["--input-before-intback"] if args.input_before_intback else []),
              *(["--console-kit-cache"] if args.console_kit_cache else []),
+             *(["--saroo"] if args.saroo else []),
              *(["--console-mode"] if args.console_mode else [])])
         mastering_env = os.environ.copy()
         # A previous packed build must not contaminate a raw comparison build.
@@ -286,6 +293,8 @@ def main():
                   "console_mode_enabled": args.console_mode,
                   "console_cd_compression_enabled": args.console_cd_compression,
                   "console_kit_cache_enabled": args.console_kit_cache,
+                  "saroo_enabled": args.saroo,
+                  "target": "SAROO" if args.saroo else "CD_MODE",
                   "commands": commands, "diagnostics": [line for line in text.splitlines() if "warning:" in line.lower() or "error:" in line.lower()],
                   "artifacts": []}
         artifacts = ["build/kernel.elf", "build/kernel.bin", "build/transition.bin",
@@ -321,6 +330,8 @@ def main():
                       "console_mode": args.console_mode,
                       "console_cd_compression": args.console_cd_compression,
                       "console_kit_cache": args.console_kit_cache,
+                      "saroo": args.saroo,
+                      "target": "SAROO" if args.saroo else "CD_MODE",
                       "diagnostics": report["diagnostics"]}))
 
 

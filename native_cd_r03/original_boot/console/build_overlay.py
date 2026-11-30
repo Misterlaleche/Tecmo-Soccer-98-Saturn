@@ -4,7 +4,7 @@ import json
 import struct
 
 
-def build_overlay(here, build, cc, objcopy, flags, run):
+def build_overlay(here, build, cc, objcopy, flags, run, *, saroo=False):
     objects = []
     for name in ("overlay_entry", "console_ui", "console_settings", "console_storage"):
         target = build / ("overlay_" + name + ".o")
@@ -12,6 +12,7 @@ def build_overlay(here, build, cc, objcopy, flags, run):
         objects.append(target)
     elf, binary = build / "console_overlay.elf", build / "console_overlay.bin"
     run([cc, "-m2", "-mb", "-nostdlib", "-Wl,--gc-sections",
+         f"-Wl,--defsym,_twc_target_saroo={int(saroo)}",
          "-Wl,-T," + str(here / "console/overlay.ld"),
          "-Wl,-Map," + str(build / "console_overlay.map"), *objects, "-o", elf])
     run([objcopy, "-O", "binary", "--only-section=.image", elf, binary])
@@ -30,7 +31,8 @@ def build_overlay(here, build, cc, objcopy, flags, run):
         f"#define TWC_CONSOLE_OVERLAY_FNV 0x{fnv:08x}u\n"
         "#define TWC_CONSOLE_OVERLAY_ENTRY 0x00200010u\n")
     (build / "console_overlay.json").write_text(json.dumps({
-        "schema": 1, "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+        "schema": 1, "target": "SAROO" if saroo else "CD_MODE",
+        "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
         "fnv1a32": f"{fnv:08x}", "header": list(header),
         "staging_span": [0x00200000, 0x00210000],
         "bios_driver_span": [0x00210000, 0x00214000],

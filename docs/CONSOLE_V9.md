@@ -1,5 +1,7 @@
 # V9 — carga, selección y controles de consola
 
+> Historial del build M. La revisión vigente de cargas y distribución CD/MODE–SAROO está en [CONSOLE_V9_1.md](CONSOLE_V9_1.md).
+
 La entrega v9 continúa el menú de consola de v8 e incorpora compresión sin
 pérdida, una caché temporal de equipaciones, pantallas de carga con progreso,
 pausa y regreso al título/BIOS. El juego sigue usando la memoria normal de

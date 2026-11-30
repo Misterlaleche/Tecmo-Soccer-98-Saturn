@@ -97,6 +97,76 @@ class LoadingDisplaySource(unittest.TestCase):
         self.assertEqual(record['source_completed_call']['return_pc'],0x0600870c)
         self.assertEqual(record['baseline_trace']['native_frame_span_inclusive'],[3190,3208])
 
+    def test_scope_pointer_inventory_and_original_call_modes(self):
+        expected={
+            0x6d78:(0x0603c7e0,[0x6c84,0x6d50]),
+            0x8068:(0x0603c7e0,[0x7f96,0x802a]),
+            0x82c8:(0x0603c7e0,[0x81fc]),
+            0x84f0:(0x0603c7e0,[0x8400]),
+            0x890c:(0x0600a19c,[0x88c0]),
+        }
+        hooks=self.contract['scope_hooks']
+        self.assertEqual({row['raw_offset'] for row in hooks},set(expected))
+        for row in hooks:
+            at=row['raw_offset'];target,consumers=expected[at]
+            self.assertEqual(row['bytes'],4)
+            self.assertEqual(row['expected_hex'],self.epr[at:at+4].hex())
+            self.assertEqual(row['original_target'],target)
+            self.assertEqual(int.from_bytes(self.epr[at:at+4],'big'),target)
+            actual=[pc for pc in range(0,len(self.epr)-1,2)
+                    if self.word(pc)>>12==13 and ((pc+4)&~3)+4*(self.word(pc)&255)==at]
+            self.assertEqual(actual,consumers)
+            self.assertEqual(row['mov_l_consumers'],consumers)
+        for pc,mode in ((0x6d50,0),(0x7f96,2),(0x802a,0),(0x81fc,1),(0x8400,1)):
+            self.assertEqual(self.literal(pc),0x0603c7e0)
+            register=(self.word(pc)>>8)&15
+            self.assertEqual(self.word(pc+2),0x400b|(register<<8))
+            self.assertEqual(self.word(pc+4),0xe400|mode)
+
+    def test_boot_closes_at_unique_tecmo_task_before_its_first_fade(self):
+        record=self.contract['loading_ownership']['boot']
+        self.assertEqual(record['task_entry_address'],0x06078040)
+        self.assertEqual(record['tecmo_entry'],0x06005270)
+        self.assertEqual(self.literal(0x515c),0x06005270)
+        self.assertEqual(self.epr[0x515c:0x5166].hex(),'d51b4f266df6432b6ef6')
+        occurrences=[at for at in range(0,len(self.epr)-3,2)
+                     if self.epr[at:at+4]==bytes.fromhex('06005270')]
+        self.assertEqual(occurrences,[0x51cc])
+        self.assertEqual(self.literal(0x6b76),0x0600511e)
+        self.assertEqual(self.word(0x6b78),0x430b)
+        self.assertEqual(self.literal(0x6b7c),0x0600a0e0)
+        self.assertEqual(self.epr[0x6b7e:0x6b82].hex(),'420be40f')
+
+    def test_view_permission_boundary_is_after_acceptance_and_preserves_fifth_argument(self):
+        record=self.contract['loading_ownership']['view']
+        self.assertEqual(record['arguments'],[0,704,0,448,16])
+        self.assertEqual(self.literal(0x88a4),0x06079308)
+        self.assertEqual(self.word(0x88ac),0x2230)
+        self.assertEqual(self.literal(0x88c0),0x0600a19c)
+        self.assertEqual(self.epr[0x88b6:0x88c6].hex(),
+                         'e210971ce600951b2f26d312430b6463')
+        self.assertEqual(self.word(0x88b8),0x971c)
+        self.assertEqual(self.word(0x88bc),0x951b)
+        self.assertEqual(self.word(0x88f4),448)
+        self.assertEqual(self.word(0x88f6),704)
+        self.assertEqual(self.epr[0xa19c:0xa1b0].hex(),
+                         '2fe660432fd62fc62fb62fa62f962f864f227fbc')
+        self.assertEqual(self.word(0xa1be),0x7166)
+        self.assertEqual(self.word(0xa1d4),0x6d11)
+
+    def test_join_restart_and_retired_statistics_are_explicit_scope_requirements(self):
+        ownership=self.contract['loading_ownership']
+        self.assertEqual(self.branch(0x85ba),0x8400)
+        self.assertEqual(self.literal(0x8400),0x0603c7e0)
+        self.assertEqual(self.word(0x8404),0xe401)
+        self.assertEqual(ownership['retired_consumers'],[0x6c84])
+        retired=ownership['prepared_requirements']
+        self.assertEqual([(row['raw_offset'],row['expected_hex']) for row in retired],
+                         [(0x582a,'000900090009')])
+        self.assertEqual(self.epr[0x582a:0x5830].hex(),'d387430b0009')
+        self.assertEqual(self.literal(0x582a),0x06006c64)
+        self.assertTrue(0x6c64<=0x6c84<0x6d1a)
+
     def test_fixed_label_positions_follow_the_original_font_metrics(self):
         rows=self.contract['font']['fixed_label_metrics']['labels']
         self.assertEqual({r['label'] for r in rows},

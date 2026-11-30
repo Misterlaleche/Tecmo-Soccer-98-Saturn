@@ -35,7 +35,7 @@ static unsigned find_failure,read_failure,trap_caller;
 static jmp_buf jumped;
 static volatile unsigned char io_flag;
 #define R8(A) io_flag
-static void stop(u32 code,u32 caller) {trap_caller=caller;trap=code;longjmp(jumped,1);}
+static void __attribute__((noreturn)) stop(u32 code,u32 caller) {trap_caller=caller;trap=code;longjmp(jumped,1);}
 void twc_console_loading_begin(void) {
     assert(twc_kernel_report.phase==TWC_KERNEL_READING && !find_calls && !read_calls);++begin_calls;
 }
@@ -142,7 +142,7 @@ class KernelPackedReads(unittest.TestCase):
     def setUpClass(cls):
         cls.temp=tempfile.TemporaryDirectory(prefix="twc-kernel-packed-");cls.addClassCleanup(cls.temp.cleanup)
         path=Path(cls.temp.name);source=(BOOT/"kernel.c").read_text()
-        functions="\n".join(function(source,n) for n in ("fnv","destination_capacity","valid_name_pointer","read_file"))
+        functions="\n".join(function(source,n) for n in ("fnv","destination_capacity","valid_name_pointer","read_fail","read_file"))
         spec=importlib.util.spec_from_file_location("packed_reader_fixture",BOOT/"console/pack_assets.py")
         codec=importlib.util.module_from_spec(spec);spec.loader.exec_module(codec)
         logical=(b"TWC98-KIT-"*5567)[:55668];packed=codec.pack(logical);raw=b"UNCHANGED RAW FILE"*2

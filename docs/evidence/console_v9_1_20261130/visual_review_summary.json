@@ -1,0 +1,1084 @@
+{
+  "schema": 1,
+  "scope": "Existing N CD_MODE and S SAROO-profile recordings only; no emulator started and no production source edited.",
+  "scoped_result": "consistent_with_requested_loading_scope_in_reviewed_recordings",
+  "identity_verified": true,
+  "captures_reviewed": 14,
+  "contact_samples_inspected": 186,
+  "all_frame_label_regions_scanned": 9877,
+  "artifact_bytes": 12261124,
+  "rows": [
+    {
+      "tag": "n_attract12",
+      "run_sha256": "f173476f036f00a5fda2e63523b48b82312ddac9997420d152346b5a34edc7c1",
+      "video_sha256": "9a2f1a0ee21fc5a93f5bccc0e3143e3caaae9d34fc83b436dee3b075617ac493",
+      "bin_sha256": "77025c5922c4696af13871fc15bb760ed4da27ff78d6cda3825cd2541aa11851",
+      "native_frames": [
+        1007,
+        1680
+      ],
+      "completed_reads": [
+        7,
+        22
+      ],
+      "recorded_frames": 673,
+      "sampling_gap_seconds": 1.001,
+      "observations": {
+        "contact_sheet_inspected": true,
+        "scene_sequence": "Title, then native black transition before attract cards.",
+        "finding": "No LOADING observed in the contact samples; no bright loading-title pattern detected in any frame of its fixed region.",
+        "loading_visible_in_samples": false,
+        "scoped_visual_result": "consistent_with_requested_scope",
+        "no_hardware_claim": true
+      },
+      "sampled_frames": 13,
+      "label_scan": {
+        "all_frames_scanned": 673,
+        "region_original_xywh": [
+          200,
+          164,
+          240,
+          52
+        ],
+        "analyzed_size": [
+          120,
+          26
+        ],
+        "reference_video": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_match/capture.mp4",
+        "reference_video_sha256": "31f878ff83c0018c8f0ee7041694d60d463c3cff61e346a662689600998593af",
+        "reference_frame": 120,
+        "template_yellow_pixels": 818,
+        "thresholds": {
+          "red_gt": 180,
+          "green_gt": 150,
+          "blue_lt": 80,
+          "coverage_ge": 0.9,
+          "iou_ge": 0.85
+        },
+        "matched_frames": 0,
+        "intervals": [],
+        "maximum_iou": 0.09948792977322604,
+        "maximum_iou_frame": 12,
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-threads",
+          "1",
+          "-i",
+          "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_attract12/capture.mp4",
+          "-vf",
+          "crop=240:52:200:164,scale=120:26:flags=neighbor",
+          "-vsync",
+          "0",
+          "-f",
+          "rawvideo",
+          "-pix_fmt",
+          "rgb24",
+          "pipe:1"
+        ],
+        "limitation": "Detects this observed bright yellow loading-title pattern at its fixed location. It is not OCR or a guarantee for arbitrary displaced, recolored or heavily faded text."
+      },
+      "contact": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/loading_scope_fix/visual_review_n_attract12/contact.png",
+      "review_sha256": "7d5f274242ae3dd093ce6c648f105fcaa8952709a6e0fb82bbc067d47e713e0d"
+    },
+    {
+      "tag": "n_attract20",
+      "run_sha256": "90bc01160a49ad843b90a96c831d709cbbc915266041ca28a3b4e3ae35254744",
+      "video_sha256": "6851259fdddef62eeb93e76c2cfa625760242d1c97ec4b69970b384cc5f029d5",
+      "bin_sha256": "77025c5922c4696af13871fc15bb760ed4da27ff78d6cda3825cd2541aa11851",
+      "native_frames": [
+        1680,
+        2780
+      ],
+      "completed_reads": [
+        22,
+        31
+      ],
+      "recorded_frames": 1100,
+      "sampling_gap_seconds": 1.001,
+      "observations": {
+        "contact_sheet_inspected": true,
+        "scene_sequence": "Native black transition, then S.AMERICA, EUROPE, AFRICA and ASIA/N.AMERICA text cards.",
+        "finding": "No LOADING observed in sampled cards or intervening black samples; zero region matches. This clip does not cover every later attract/demo scene.",
+        "loading_visible_in_samples": false,
+        "scoped_visual_result": "consistent_with_requested_scope",
+        "no_hardware_claim": true
+      },
+      "sampled_frames": 20,
+      "label_scan": {
+        "all_frames_scanned": 1100,
+        "region_original_xywh": [
+          200,
+          164,
+          240,
+          52
+        ],
+        "analyzed_size": [
+          120,
+          26
+        ],
+        "reference_video": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_match/capture.mp4",
+        "reference_video_sha256": "31f878ff83c0018c8f0ee7041694d60d463c3cff61e346a662689600998593af",
+        "reference_frame": 120,
+        "template_yellow_pixels": 818,
+        "thresholds": {
+          "red_gt": 180,
+          "green_gt": 150,
+          "blue_lt": 80,
+          "coverage_ge": 0.9,
+          "iou_ge": 0.85
+        },
+        "matched_frames": 0,
+        "intervals": [],
+        "maximum_iou": 0.20416666666666666,
+        "maximum_iou_frame": 735,
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-threads",
+          "1",
+          "-i",
+          "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_attract20/capture.mp4",
+          "-vf",
+          "crop=240:52:200:164,scale=120:26:flags=neighbor",
+          "-vsync",
+          "0",
+          "-f",
+          "rawvideo",
+          "-pix_fmt",
+          "rgb24",
+          "pipe:1"
+        ],
+        "limitation": "Detects this observed bright yellow loading-title pattern at its fixed location. It is not OCR or a guarantee for arbitrary displaced, recolored or heavily faded text."
+      },
+      "contact": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/loading_scope_fix/visual_review_n_attract20/contact.png",
+      "review_sha256": "7ac2ef96a7ba3983a469bf523d76aa1cc6766082219ae97855d26afc27612dc4"
+    },
+    {
+      "tag": "n_select",
+      "run_sha256": "ce86985d71db0e0fc473b6dca9274440d55dcb06b945a9832ebf17b6aaca4c3f",
+      "video_sha256": "911baf7efb9a842a2d278ca80eff9c42ac4360a6d3e5aa1758e871142b06d178",
+      "bin_sha256": "77025c5922c4696af13871fc15bb760ed4da27ff78d6cda3825cd2541aa11851",
+      "native_frames": [
+        1205,
+        2035
+      ],
+      "completed_reads": [
+        8,
+        19
+      ],
+      "recorded_frames": 830,
+      "sampling_gap_seconds": 1.001,
+      "observations": {
+        "contact_sheet_inspected": true,
+        "scene_sequence": "Console title menu, native black resource wait, then animated TEAM SELECT.",
+        "finding": "No LOADING in sampled menu, black wait or selector; zero region matches.",
+        "loading_visible_in_samples": false,
+        "scoped_visual_result": "consistent_with_requested_scope",
+        "no_hardware_claim": true
+      },
+      "sampled_frames": 15,
+      "label_scan": {
+        "all_frames_scanned": 830,
+        "region_original_xywh": [
+          200,
+          164,
+          240,
+          52
+        ],
+        "analyzed_size": [
+          120,
+          26
+        ],
+        "reference_video": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_match/capture.mp4",
+        "reference_video_sha256": "31f878ff83c0018c8f0ee7041694d60d463c3cff61e346a662689600998593af",
+        "reference_frame": 120,
+        "template_yellow_pixels": 818,
+        "thresholds": {
+          "red_gt": 180,
+          "green_gt": 150,
+          "blue_lt": 80,
+          "coverage_ge": 0.9,
+          "iou_ge": 0.85
+        },
+        "matched_frames": 0,
+        "intervals": [],
+        "maximum_iou": 0.10603715170278638,
+        "maximum_iou_frame": 74,
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-threads",
+          "1",
+          "-i",
+          "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_select/capture.mp4",
+          "-vf",
+          "crop=240:52:200:164,scale=120:26:flags=neighbor",
+          "-vsync",
+          "0",
+          "-f",
+          "rawvideo",
+          "-pix_fmt",
+          "rgb24",
+          "pipe:1"
+        ],
+        "limitation": "Detects this observed bright yellow loading-title pattern at its fixed location. It is not OCR or a guarantee for arbitrary displaced, recolored or heavily faded text."
+      },
+      "contact": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/loading_scope_fix/visual_review_n_select/contact.png",
+      "review_sha256": "e22b023a6481bce7f019fbe0aeb4c160042683e9b21a7ea561bddd194fecca0a"
+    },
+    {
+      "tag": "n_hover",
+      "run_sha256": "a4a14d69f5ab00035e659ae2cf07b5ec4004e14e8b0860dfa746763105b0b27b",
+      "video_sha256": "d514008af21661646a906e162b60f9bd4470d28b2ffcd1d49fc9b7ed37b70213",
+      "bin_sha256": "77025c5922c4696af13871fc15bb760ed4da27ff78d6cda3825cd2541aa11851",
+      "native_frames": [
+        2035,
+        2422
+      ],
+      "completed_reads": [
+        19,
+        25
+      ],
+      "recorded_frames": 387,
+      "sampling_gap_seconds": 1.001,
+      "observations": {
+        "contact_sheet_inspected": true,
+        "scene_sequence": "TEAM SELECT: cursor changes between Brazil and Japan with corresponding animated kit models.",
+        "finding": "No LOADING in samples; zero region matches. Completed-read count increases by six logical requests, which may include cache hits.",
+        "loading_visible_in_samples": false,
+        "scoped_visual_result": "consistent_with_requested_scope",
+        "no_hardware_claim": true
+      },
+      "sampled_frames": 8,
+      "label_scan": {
+        "all_frames_scanned": 387,
+        "region_original_xywh": [
+          200,
+          164,
+          240,
+          52
+        ],
+        "analyzed_size": [
+          120,
+          26
+        ],
+        "reference_video": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_match/capture.mp4",
+        "reference_video_sha256": "31f878ff83c0018c8f0ee7041694d60d463c3cff61e346a662689600998593af",
+        "reference_frame": 120,
+        "template_yellow_pixels": 818,
+        "thresholds": {
+          "red_gt": 180,
+          "green_gt": 150,
+          "blue_lt": 80,
+          "coverage_ge": 0.9,
+          "iou_ge": 0.85
+        },
+        "matched_frames": 0,
+        "intervals": [],
+        "maximum_iou": 0.0368474923234391,
+        "maximum_iou_frame": 59,
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-threads",
+          "1",
+          "-i",
+          "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_hover/capture.mp4",
+          "-vf",
+          "crop=240:52:200:164,scale=120:26:flags=neighbor",
+          "-vsync",
+          "0",
+          "-f",
+          "rawvideo",
+          "-pix_fmt",
+          "rgb24",
+          "pipe:1"
+        ],
+        "limitation": "Detects this observed bright yellow loading-title pattern at its fixed location. It is not OCR or a guarantee for arbitrary displaced, recolored or heavily faded text."
+      },
+      "contact": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/loading_scope_fix/visual_review_n_hover/contact.png",
+      "review_sha256": "0d3942c3e82b3ab1c1bc5ce8ced1dbc0624314cc30d8fe94f3e3bf900897bd6a"
+    },
+    {
+      "tag": "n_confirm",
+      "run_sha256": "a61e38908d4c097bee57e4f0f045e31660076d5067082ee59221e00f5bbbe196",
+      "video_sha256": "80521e4d7a6a8dec9bf5d285d788d76471e22faae521b8067b7c3956dab2e494",
+      "bin_sha256": "77025c5922c4696af13871fc15bb760ed4da27ff78d6cda3825cd2541aa11851",
+      "native_frames": [
+        2035,
+        2860
+      ],
+      "completed_reads": [
+        19,
+        34
+      ],
+      "recorded_frames": 825,
+      "sampling_gap_seconds": 1.001,
+      "observations": {
+        "contact_sheet_inspected": true,
+        "scene_sequence": "Team confirmation, VS screen, native black wait, then interactive VIEW MODE.",
+        "finding": "No LOADING before or on VIEW in samples; zero region matches. Opponent differs between N (Japan) and S (Scotland), so no identical-opponent performance comparison is claimed.",
+        "loading_visible_in_samples": false,
+        "scoped_visual_result": "consistent_with_requested_scope",
+        "no_hardware_claim": true
+      },
+      "sampled_frames": 15,
+      "label_scan": {
+        "all_frames_scanned": 825,
+        "region_original_xywh": [
+          200,
+          164,
+          240,
+          52
+        ],
+        "analyzed_size": [
+          120,
+          26
+        ],
+        "reference_video": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_match/capture.mp4",
+        "reference_video_sha256": "31f878ff83c0018c8f0ee7041694d60d463c3cff61e346a662689600998593af",
+        "reference_frame": 120,
+        "template_yellow_pixels": 818,
+        "thresholds": {
+          "red_gt": 180,
+          "green_gt": 150,
+          "blue_lt": 80,
+          "coverage_ge": 0.9,
+          "iou_ge": 0.85
+        },
+        "matched_frames": 0,
+        "intervals": [],
+        "maximum_iou": 0.03992015968063872,
+        "maximum_iou_frame": 130,
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-threads",
+          "1",
+          "-i",
+          "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_confirm/capture.mp4",
+          "-vf",
+          "crop=240:52:200:164,scale=120:26:flags=neighbor",
+          "-vsync",
+          "0",
+          "-f",
+          "rawvideo",
+          "-pix_fmt",
+          "rgb24",
+          "pipe:1"
+        ],
+        "limitation": "Detects this observed bright yellow loading-title pattern at its fixed location. It is not OCR or a guarantee for arbitrary displaced, recolored or heavily faded text."
+      },
+      "contact": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/loading_scope_fix/visual_review_n_confirm/contact.png",
+      "review_sha256": "83805b8fa60c8bb768acfd1906fc35fd5ff8b88c8e0db1dedfca2833e6c21019"
+    },
+    {
+      "tag": "n_view_hover",
+      "run_sha256": "9d74b3bdc8e28a249d3a29cceac865191cd76de0bd0959ba56ed6018b10b861b",
+      "video_sha256": "d53566d35b5544661ae42ab1da7ce5bbe0279f33af06b511f10d922e90a341c2",
+      "bin_sha256": "77025c5922c4696af13871fc15bb760ed4da27ff78d6cda3825cd2541aa11851",
+      "native_frames": [
+        2860,
+        3071
+      ],
+      "completed_reads": [
+        34,
+        34
+      ],
+      "recorded_frames": 211,
+      "sampling_gap_seconds": 1.001,
+      "observations": {
+        "contact_sheet_inspected": true,
+        "scene_sequence": "Interactive VIEW MODE: camera choice changes and the countdown advances.",
+        "finding": "No LOADING in samples; zero region matches. Completed-read count is unchanged at34.",
+        "loading_visible_in_samples": false,
+        "scoped_visual_result": "consistent_with_requested_scope",
+        "no_hardware_claim": true
+      },
+      "sampled_frames": 5,
+      "label_scan": {
+        "all_frames_scanned": 211,
+        "region_original_xywh": [
+          200,
+          164,
+          240,
+          52
+        ],
+        "analyzed_size": [
+          120,
+          26
+        ],
+        "reference_video": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_match/capture.mp4",
+        "reference_video_sha256": "31f878ff83c0018c8f0ee7041694d60d463c3cff61e346a662689600998593af",
+        "reference_frame": 120,
+        "template_yellow_pixels": 818,
+        "thresholds": {
+          "red_gt": 180,
+          "green_gt": 150,
+          "blue_lt": 80,
+          "coverage_ge": 0.9,
+          "iou_ge": 0.85
+        },
+        "matched_frames": 0,
+        "intervals": [],
+        "maximum_iou": 0.002442002442002442,
+        "maximum_iou_frame": 0,
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-threads",
+          "1",
+          "-i",
+          "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_view_hover/capture.mp4",
+          "-vf",
+          "crop=240:52:200:164,scale=120:26:flags=neighbor",
+          "-vsync",
+          "0",
+          "-f",
+          "rawvideo",
+          "-pix_fmt",
+          "rgb24",
+          "pipe:1"
+        ],
+        "limitation": "Detects this observed bright yellow loading-title pattern at its fixed location. It is not OCR or a guarantee for arbitrary displaced, recolored or heavily faded text."
+      },
+      "contact": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/loading_scope_fix/visual_review_n_view_hover/contact.png",
+      "review_sha256": "c873b9799e79099b13fec27b46c7edd9175af3a54e83e9975db76ea821ba0ff1"
+    },
+    {
+      "tag": "n_match",
+      "run_sha256": "3c47b49820cb38c8cf2be685469ce57dfbf2bf6ae171d3c20eb7e6b68264fe0e",
+      "video_sha256": "31f878ff83c0018c8f0ee7041694d60d463c3cff61e346a662689600998593af",
+      "bin_sha256": "77025c5922c4696af13871fc15bb760ed4da27ff78d6cda3825cd2541aa11851",
+      "native_frames": [
+        2860,
+        3677
+      ],
+      "completed_reads": [
+        34,
+        42
+      ],
+      "recorded_frames": 817,
+      "sampling_gap_seconds": 1.001,
+      "observations": {
+        "contact_sheet_inspected": true,
+        "scene_sequence": "Interactive VIEW, accepted selection, LOADING/PLEASE WAIT, player introduction, KICK OFF and pitch.",
+        "finding": "LOADING appears only after accepting VIEW in this clip and is gone before the pitch samples. The bar changes and resets between samples; these are per-file visual observations, not a global progress or speed measurement.",
+        "loading_visible_in_samples": true,
+        "scoped_visual_result": "consistent_with_requested_scope",
+        "no_hardware_claim": true
+      },
+      "sampled_frames": 15,
+      "label_scan": {
+        "all_frames_scanned": 817,
+        "region_original_xywh": [
+          200,
+          164,
+          240,
+          52
+        ],
+        "analyzed_size": [
+          120,
+          26
+        ],
+        "reference_video": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_match/capture.mp4",
+        "reference_video_sha256": "31f878ff83c0018c8f0ee7041694d60d463c3cff61e346a662689600998593af",
+        "reference_frame": 120,
+        "template_yellow_pixels": 818,
+        "thresholds": {
+          "red_gt": 180,
+          "green_gt": 150,
+          "blue_lt": 80,
+          "coverage_ge": 0.9,
+          "iou_ge": 0.85
+        },
+        "matched_frames": 536,
+        "intervals": [
+          {
+            "first_frame": 116,
+            "last_frame": 651,
+            "start_seconds": 1.9352666666666667,
+            "end_exclusive_seconds": 10.877533333333334
+          }
+        ],
+        "maximum_iou": 1.0,
+        "maximum_iou_frame": 116,
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-threads",
+          "1",
+          "-i",
+          "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_match/capture.mp4",
+          "-vf",
+          "crop=240:52:200:164,scale=120:26:flags=neighbor",
+          "-vsync",
+          "0",
+          "-f",
+          "rawvideo",
+          "-pix_fmt",
+          "rgb24",
+          "pipe:1"
+        ],
+        "limitation": "Detects this observed bright yellow loading-title pattern at its fixed location. It is not OCR or a guarantee for arbitrary displaced, recolored or heavily faded text."
+      },
+      "contact": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/loading_scope_fix/visual_review_n_match/contact.png",
+      "review_sha256": "84fde47b2d5afe365c2ddc96b5094ebf5d2620dbb8f0bf4ddf43bb7fcc44d5db"
+    },
+    {
+      "tag": "s_attract12",
+      "run_sha256": "76eac5131c5aa0bb2945a60914454eeaec0aea68a351fbf2c3e09a6bf3ad1c86",
+      "video_sha256": "f5db9b996f61aefee7a365c277345da4b6e782e0a8d08d4f4c6ee4a0c4837579",
+      "bin_sha256": "37b8af9afdd7952e33d9afb0b7a90bee1fb0bf754a547d5aea91d3024bd4e20f",
+      "native_frames": [
+        954,
+        1620
+      ],
+      "completed_reads": [
+        7,
+        21
+      ],
+      "recorded_frames": 666,
+      "sampling_gap_seconds": 1.001,
+      "observations": {
+        "contact_sheet_inspected": true,
+        "scene_sequence": "Title, then native black transition before attract cards.",
+        "finding": "No LOADING observed in the contact samples; no bright loading-title pattern detected in any frame of its fixed region.",
+        "loading_visible_in_samples": false,
+        "scoped_visual_result": "consistent_with_requested_scope",
+        "no_hardware_claim": true
+      },
+      "sampled_frames": 13,
+      "label_scan": {
+        "all_frames_scanned": 666,
+        "region_original_xywh": [
+          200,
+          164,
+          240,
+          52
+        ],
+        "analyzed_size": [
+          120,
+          26
+        ],
+        "reference_video": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_match/capture.mp4",
+        "reference_video_sha256": "31f878ff83c0018c8f0ee7041694d60d463c3cff61e346a662689600998593af",
+        "reference_frame": 120,
+        "template_yellow_pixels": 818,
+        "thresholds": {
+          "red_gt": 180,
+          "green_gt": 150,
+          "blue_lt": 80,
+          "coverage_ge": 0.9,
+          "iou_ge": 0.85
+        },
+        "matched_frames": 0,
+        "intervals": [],
+        "maximum_iou": 0.10022107590272661,
+        "maximum_iou_frame": 139,
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-threads",
+          "1",
+          "-i",
+          "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/s_attract12/capture.mp4",
+          "-vf",
+          "crop=240:52:200:164,scale=120:26:flags=neighbor",
+          "-vsync",
+          "0",
+          "-f",
+          "rawvideo",
+          "-pix_fmt",
+          "rgb24",
+          "pipe:1"
+        ],
+        "limitation": "Detects this observed bright yellow loading-title pattern at its fixed location. It is not OCR or a guarantee for arbitrary displaced, recolored or heavily faded text."
+      },
+      "contact": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/loading_scope_fix/visual_review_s_attract12/contact.png",
+      "review_sha256": "b406fc04943aa5a58cfa8494eedcd4ad67ce2ab7c962c7d2f870229df195ecae"
+    },
+    {
+      "tag": "s_attract20",
+      "run_sha256": "3461bac78d9987788dbe15e92bbc7203301b26a38b793ea1859216e4e6712a02",
+      "video_sha256": "8afde480a3af440b45567a1be5ef1a07edb53840a5abe488409f78dc3316f5d0",
+      "bin_sha256": "37b8af9afdd7952e33d9afb0b7a90bee1fb0bf754a547d5aea91d3024bd4e20f",
+      "native_frames": [
+        1620,
+        2756
+      ],
+      "completed_reads": [
+        21,
+        31
+      ],
+      "recorded_frames": 1136,
+      "sampling_gap_seconds": 1.001,
+      "observations": {
+        "contact_sheet_inspected": true,
+        "scene_sequence": "Native black transition, then S.AMERICA, EUROPE, AFRICA and ASIA/N.AMERICA text cards.",
+        "finding": "No LOADING observed in sampled cards or intervening black samples; zero region matches. This clip does not cover every later attract/demo scene.",
+        "loading_visible_in_samples": false,
+        "scoped_visual_result": "consistent_with_requested_scope",
+        "no_hardware_claim": true
+      },
+      "sampled_frames": 20,
+      "label_scan": {
+        "all_frames_scanned": 1136,
+        "region_original_xywh": [
+          200,
+          164,
+          240,
+          52
+        ],
+        "analyzed_size": [
+          120,
+          26
+        ],
+        "reference_video": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_match/capture.mp4",
+        "reference_video_sha256": "31f878ff83c0018c8f0ee7041694d60d463c3cff61e346a662689600998593af",
+        "reference_frame": 120,
+        "template_yellow_pixels": 818,
+        "thresholds": {
+          "red_gt": 180,
+          "green_gt": 150,
+          "blue_lt": 80,
+          "coverage_ge": 0.9,
+          "iou_ge": 0.85
+        },
+        "matched_frames": 0,
+        "intervals": [],
+        "maximum_iou": 0.20416666666666666,
+        "maximum_iou_frame": 795,
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-threads",
+          "1",
+          "-i",
+          "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/s_attract20/capture.mp4",
+          "-vf",
+          "crop=240:52:200:164,scale=120:26:flags=neighbor",
+          "-vsync",
+          "0",
+          "-f",
+          "rawvideo",
+          "-pix_fmt",
+          "rgb24",
+          "pipe:1"
+        ],
+        "limitation": "Detects this observed bright yellow loading-title pattern at its fixed location. It is not OCR or a guarantee for arbitrary displaced, recolored or heavily faded text."
+      },
+      "contact": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/loading_scope_fix/visual_review_s_attract20/contact.png",
+      "review_sha256": "da217fbaa28538fa756a05dff505e36f77796dc221c428c12fb68a0e60693072"
+    },
+    {
+      "tag": "s_select",
+      "run_sha256": "8a4f8a30fd114ad1ad7abf4e7c6374ba6e4f19d7b11e20897db7b39c1731144a",
+      "video_sha256": "1dbca6337090bffe50b63255a7e9432bddf12ed90e3af6f6e70b635451a77bee",
+      "bin_sha256": "37b8af9afdd7952e33d9afb0b7a90bee1fb0bf754a547d5aea91d3024bd4e20f",
+      "native_frames": [
+        1184,
+        2007
+      ],
+      "completed_reads": [
+        8,
+        19
+      ],
+      "recorded_frames": 823,
+      "sampling_gap_seconds": 1.001,
+      "observations": {
+        "contact_sheet_inspected": true,
+        "scene_sequence": "Console title menu, native black resource wait, then animated TEAM SELECT.",
+        "finding": "No LOADING in sampled menu, black wait or selector; zero region matches.",
+        "loading_visible_in_samples": false,
+        "scoped_visual_result": "consistent_with_requested_scope",
+        "no_hardware_claim": true
+      },
+      "sampled_frames": 15,
+      "label_scan": {
+        "all_frames_scanned": 823,
+        "region_original_xywh": [
+          200,
+          164,
+          240,
+          52
+        ],
+        "analyzed_size": [
+          120,
+          26
+        ],
+        "reference_video": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_match/capture.mp4",
+        "reference_video_sha256": "31f878ff83c0018c8f0ee7041694d60d463c3cff61e346a662689600998593af",
+        "reference_frame": 120,
+        "template_yellow_pixels": 818,
+        "thresholds": {
+          "red_gt": 180,
+          "green_gt": 150,
+          "blue_lt": 80,
+          "coverage_ge": 0.9,
+          "iou_ge": 0.85
+        },
+        "matched_frames": 0,
+        "intervals": [],
+        "maximum_iou": 0.10878010878010878,
+        "maximum_iou_frame": 85,
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-threads",
+          "1",
+          "-i",
+          "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/s_select/capture.mp4",
+          "-vf",
+          "crop=240:52:200:164,scale=120:26:flags=neighbor",
+          "-vsync",
+          "0",
+          "-f",
+          "rawvideo",
+          "-pix_fmt",
+          "rgb24",
+          "pipe:1"
+        ],
+        "limitation": "Detects this observed bright yellow loading-title pattern at its fixed location. It is not OCR or a guarantee for arbitrary displaced, recolored or heavily faded text."
+      },
+      "contact": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/loading_scope_fix/visual_review_s_select/contact.png",
+      "review_sha256": "2e318e76fcd995096b7fa0e6f19c077877373ac77c9fefd38c73cc8f852cdab3"
+    },
+    {
+      "tag": "s_hover",
+      "run_sha256": "ad7d5a703dc9181b2232de683b479b555bcf837806a5625064d029bc531dfb63",
+      "video_sha256": "3df5be4f5f8d8a423d17a1e7ffde2a31853670cd3f142ac904d0c4909729f8cd",
+      "bin_sha256": "37b8af9afdd7952e33d9afb0b7a90bee1fb0bf754a547d5aea91d3024bd4e20f",
+      "native_frames": [
+        2007,
+        2434
+      ],
+      "completed_reads": [
+        19,
+        25
+      ],
+      "recorded_frames": 427,
+      "sampling_gap_seconds": 1.001,
+      "observations": {
+        "contact_sheet_inspected": true,
+        "scene_sequence": "TEAM SELECT: cursor changes between Brazil and Japan with corresponding animated kit models.",
+        "finding": "No LOADING in samples; zero region matches. Completed-read count increases by six logical requests, which may include cache hits.",
+        "loading_visible_in_samples": false,
+        "scoped_visual_result": "consistent_with_requested_scope",
+        "no_hardware_claim": true
+      },
+      "sampled_frames": 9,
+      "label_scan": {
+        "all_frames_scanned": 427,
+        "region_original_xywh": [
+          200,
+          164,
+          240,
+          52
+        ],
+        "analyzed_size": [
+          120,
+          26
+        ],
+        "reference_video": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_match/capture.mp4",
+        "reference_video_sha256": "31f878ff83c0018c8f0ee7041694d60d463c3cff61e346a662689600998593af",
+        "reference_frame": 120,
+        "template_yellow_pixels": 818,
+        "thresholds": {
+          "red_gt": 180,
+          "green_gt": 150,
+          "blue_lt": 80,
+          "coverage_ge": 0.9,
+          "iou_ge": 0.85
+        },
+        "matched_frames": 0,
+        "intervals": [],
+        "maximum_iou": 0.037298387096774195,
+        "maximum_iou_frame": 388,
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-threads",
+          "1",
+          "-i",
+          "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/s_hover/capture.mp4",
+          "-vf",
+          "crop=240:52:200:164,scale=120:26:flags=neighbor",
+          "-vsync",
+          "0",
+          "-f",
+          "rawvideo",
+          "-pix_fmt",
+          "rgb24",
+          "pipe:1"
+        ],
+        "limitation": "Detects this observed bright yellow loading-title pattern at its fixed location. It is not OCR or a guarantee for arbitrary displaced, recolored or heavily faded text."
+      },
+      "contact": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/loading_scope_fix/visual_review_s_hover/contact.png",
+      "review_sha256": "f75aeb95b6b5c2561db292060d0af2042fd22ec2cc4253da3a8b8796927bcfe6"
+    },
+    {
+      "tag": "s_confirm",
+      "run_sha256": "99d9d63631dbaa5944df3ce1e088b8dfd6af0ad5f6e79958710dcda18d43b16d",
+      "video_sha256": "b48e981fca08e7ed1a6d8884d67e619236caa8ae5343b352a12777077010246d",
+      "bin_sha256": "37b8af9afdd7952e33d9afb0b7a90bee1fb0bf754a547d5aea91d3024bd4e20f",
+      "native_frames": [
+        2007,
+        2923
+      ],
+      "completed_reads": [
+        19,
+        34
+      ],
+      "recorded_frames": 916,
+      "sampling_gap_seconds": 1.001,
+      "observations": {
+        "contact_sheet_inspected": true,
+        "scene_sequence": "Team confirmation, VS screen, native black wait, then interactive VIEW MODE.",
+        "finding": "No LOADING before or on VIEW in samples; zero region matches. Opponent differs between N (Japan) and S (Scotland), so no identical-opponent performance comparison is claimed.",
+        "loading_visible_in_samples": false,
+        "scoped_visual_result": "consistent_with_requested_scope",
+        "no_hardware_claim": true
+      },
+      "sampled_frames": 17,
+      "label_scan": {
+        "all_frames_scanned": 916,
+        "region_original_xywh": [
+          200,
+          164,
+          240,
+          52
+        ],
+        "analyzed_size": [
+          120,
+          26
+        ],
+        "reference_video": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_match/capture.mp4",
+        "reference_video_sha256": "31f878ff83c0018c8f0ee7041694d60d463c3cff61e346a662689600998593af",
+        "reference_frame": 120,
+        "template_yellow_pixels": 818,
+        "thresholds": {
+          "red_gt": 180,
+          "green_gt": 150,
+          "blue_lt": 80,
+          "coverage_ge": 0.9,
+          "iou_ge": 0.85
+        },
+        "matched_frames": 0,
+        "intervals": [],
+        "maximum_iou": 0.03796203796203796,
+        "maximum_iou_frame": 185,
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-threads",
+          "1",
+          "-i",
+          "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/s_confirm/capture.mp4",
+          "-vf",
+          "crop=240:52:200:164,scale=120:26:flags=neighbor",
+          "-vsync",
+          "0",
+          "-f",
+          "rawvideo",
+          "-pix_fmt",
+          "rgb24",
+          "pipe:1"
+        ],
+        "limitation": "Detects this observed bright yellow loading-title pattern at its fixed location. It is not OCR or a guarantee for arbitrary displaced, recolored or heavily faded text."
+      },
+      "contact": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/loading_scope_fix/visual_review_s_confirm/contact.png",
+      "review_sha256": "d7e7b4ea3c45943292e7987f84108950c1936059b274772ececbeaaa38a697cd"
+    },
+    {
+      "tag": "s_view_hover",
+      "run_sha256": "eaf1cee5acf0599cb22a98ddd6f7ce07421ee0e23d67df6ffca270c576475385",
+      "video_sha256": "e73b4751d3db7a0cef449ca68f715a708fa99b6769a9fcf883e91e4deb99720c",
+      "bin_sha256": "37b8af9afdd7952e33d9afb0b7a90bee1fb0bf754a547d5aea91d3024bd4e20f",
+      "native_frames": [
+        2923,
+        3137
+      ],
+      "completed_reads": [
+        34,
+        34
+      ],
+      "recorded_frames": 214,
+      "sampling_gap_seconds": 1.001,
+      "observations": {
+        "contact_sheet_inspected": true,
+        "scene_sequence": "Interactive VIEW MODE: camera choice changes and the countdown advances.",
+        "finding": "No LOADING in samples; zero region matches. Completed-read count is unchanged at34.",
+        "loading_visible_in_samples": false,
+        "scoped_visual_result": "consistent_with_requested_scope",
+        "no_hardware_claim": true
+      },
+      "sampled_frames": 5,
+      "label_scan": {
+        "all_frames_scanned": 214,
+        "region_original_xywh": [
+          200,
+          164,
+          240,
+          52
+        ],
+        "analyzed_size": [
+          120,
+          26
+        ],
+        "reference_video": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_match/capture.mp4",
+        "reference_video_sha256": "31f878ff83c0018c8f0ee7041694d60d463c3cff61e346a662689600998593af",
+        "reference_frame": 120,
+        "template_yellow_pixels": 818,
+        "thresholds": {
+          "red_gt": 180,
+          "green_gt": 150,
+          "blue_lt": 80,
+          "coverage_ge": 0.9,
+          "iou_ge": 0.85
+        },
+        "matched_frames": 0,
+        "intervals": [],
+        "maximum_iou": 0.0012224938875305623,
+        "maximum_iou_frame": 0,
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-threads",
+          "1",
+          "-i",
+          "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/s_view_hover/capture.mp4",
+          "-vf",
+          "crop=240:52:200:164,scale=120:26:flags=neighbor",
+          "-vsync",
+          "0",
+          "-f",
+          "rawvideo",
+          "-pix_fmt",
+          "rgb24",
+          "pipe:1"
+        ],
+        "limitation": "Detects this observed bright yellow loading-title pattern at its fixed location. It is not OCR or a guarantee for arbitrary displaced, recolored or heavily faded text."
+      },
+      "contact": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/loading_scope_fix/visual_review_s_view_hover/contact.png",
+      "review_sha256": "7e48ce7ed4a1a2f53d8b8a40faa58d76b3ac9526a8a7122603a7daaa3370ff48"
+    },
+    {
+      "tag": "s_match",
+      "run_sha256": "df47784dd540bf7c3d2ec83333f2f0ff7fbd64bc3f4cbbfcc5dfa53c52a51ac5",
+      "video_sha256": "d4655c7c658fb27d821396ef3dbe2a300ef3967d2e011dd6f2ab0a992ad07e5f",
+      "bin_sha256": "37b8af9afdd7952e33d9afb0b7a90bee1fb0bf754a547d5aea91d3024bd4e20f",
+      "native_frames": [
+        2923,
+        3775
+      ],
+      "completed_reads": [
+        34,
+        42
+      ],
+      "recorded_frames": 852,
+      "sampling_gap_seconds": 1.001,
+      "observations": {
+        "contact_sheet_inspected": true,
+        "scene_sequence": "Interactive VIEW, accepted selection, LOADING/PLEASE WAIT, player introduction, KICK OFF and pitch.",
+        "finding": "LOADING appears only after accepting VIEW in this clip and is gone before the pitch samples. The bar changes and resets between samples; these are per-file visual observations, not a global progress or speed measurement.",
+        "loading_visible_in_samples": true,
+        "scoped_visual_result": "consistent_with_requested_scope",
+        "no_hardware_claim": true
+      },
+      "sampled_frames": 16,
+      "label_scan": {
+        "all_frames_scanned": 852,
+        "region_original_xywh": [
+          200,
+          164,
+          240,
+          52
+        ],
+        "analyzed_size": [
+          120,
+          26
+        ],
+        "reference_video": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/n_match/capture.mp4",
+        "reference_video_sha256": "31f878ff83c0018c8f0ee7041694d60d463c3cff61e346a662689600998593af",
+        "reference_frame": 120,
+        "template_yellow_pixels": 818,
+        "thresholds": {
+          "red_gt": 180,
+          "green_gt": 150,
+          "blue_lt": 80,
+          "coverage_ge": 0.9,
+          "iou_ge": 0.85
+        },
+        "matched_frames": 534,
+        "intervals": [
+          {
+            "first_frame": 115,
+            "last_frame": 648,
+            "start_seconds": 1.9185833333333333,
+            "end_exclusive_seconds": 10.827483333333333
+          }
+        ],
+        "maximum_iou": 1.0,
+        "maximum_iou_frame": 115,
+        "command": [
+          "ffmpeg",
+          "-nostdin",
+          "-v",
+          "error",
+          "-threads",
+          "1",
+          "-i",
+          "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/s_match/capture.mp4",
+          "-vf",
+          "crop=240:52:200:164,scale=120:26:flags=neighbor",
+          "-vsync",
+          "0",
+          "-f",
+          "rawvideo",
+          "-pix_fmt",
+          "rgb24",
+          "pipe:1"
+        ],
+        "limitation": "Detects this observed bright yellow loading-title pattern at its fixed location. It is not OCR or a guarantee for arbitrary displaced, recolored or heavily faded text."
+      },
+      "contact": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/loading_scope_fix/visual_review_s_match/contact.png",
+      "review_sha256": "0590c6f745fe0cb2f9b7039dd6b380e6532cb3ec326212bbcac0f472ddca0c07"
+    }
+  ],
+  "limits": [
+    "Contact sheets visually sample every60 recorded frames (1.001 seconds), plus the last frame; they do not visually certify intervening frames.",
+    "Every recorded frame was separately scanned in the loading-title region at120x26 using the visually verified bright yellow N match template. This is fixed-location pattern matching, not OCR; displaced, recolored or heavily faded text is outside its guarantee.",
+    "Only these captured attract text cards, selector and VIEW paths are covered, not all possible future scenes or inputs.",
+    "Native black waits remain visible during transitions outside the permitted loading scope. This review does not claim those waits were eliminated or measure their full duration.",
+    "S was captured in Mednafen with the S binary and retail BIOS; no physical SAROO firmware or Saturn hardware was exercised. Sound is disabled in these captures.",
+    "N and S choose different CPU opponents; the timing intervals describe display observations and are not a controlled performance comparison."
+  ]
+}

@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "reviewer": "v9_review",
+  "base_commit": "739b2091639f166dbb0a0d6f65d7b702f6f81a2e",
+  "verdict": "No outstanding Critical, Important or Minor findings in reviewed source/artifact scope",
+  "source_edits": false,
+  "emulator_run_by_reviewer": false,
+  "physical_hardware_run_by_reviewer": false,
+  "report": {
+    "path": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/loading_scope_fix/review.md",
+    "sha256": "101a414119a45370305b27cfba738c50bfb8777dc69ab8261e893b81234e27fe"
+  },
+  "freezes": [
+    {
+      "label": "N",
+      "path": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/build_n",
+      "target": "CD_MODE",
+      "bin_sha256": "77025c5922c4696af13871fc15bb760ed4da27ff78d6cda3825cd2541aa11851",
+      "freeze_manifest_sha256": "2c9eab1e116783656e838a8ab39a8b10dc2495feefc7cb33da28be0bca7189a3",
+      "payload_manifest_sha256": "fe3568479fbfbd70ac5ca01b6b2f5cc9ba2259dad40b7f011970f3f817cd3dc8",
+      "verified_inventory_files": 174,
+      "program_reconstructed_byte_identical": true,
+      "patch_count": 221,
+      "ordinary_compiled_sources_identical_between_profiles": 98,
+      "generated_input": {
+        "path": "native_cd_r03/original_boot/payload_generated.h",
+        "sha256": "9b176d2ab9b38a8d566f72ba30c4c2aac3864045cada0e1327a2ac91925733ad",
+        "snapshot_matches_artifact": true,
+        "seven_manifest_constants_reconstructed_exactly": true
+      },
+      "limits": {
+        "kernel_end": "0x6003d00",
+        "kernel_limit": "0x06003d00",
+        "runtime_initialized": [
+          "0x002f6648",
+          "0x002f6fe0"
+        ],
+        "runtime_bss": [
+          "0x002f6fe0",
+          "0x002f7000"
+        ],
+        "runtime_state_bytes": 32,
+        "scratch_noload": [
+          "0x002ff000",
+          "0x002ff800"
+        ],
+        "name_size": [
+          "0x06006d7c",
+          "0x06006d98"
+        ],
+        "native_backup_base_service": [
+          "0x060012cc",
+          "0x06001300"
+        ]
+      },
+      "loading_mode": {
+        "address": "0x002f67a4",
+        "bytes": 68,
+        "tail_jump_original": "0x0603c7e0"
+      },
+      "loading_view": {
+        "address": "0x002f67e8",
+        "bytes": 20,
+        "tail_jump_original": "0x0600a19c",
+        "native_stack_and_five_arguments_preserved": true
+      }
+    },
+    {
+      "label": "S",
+      "path": "/workspace/scratch/2f91e6fc1137/tecmo-v9-work/build_s",
+      "target": "SAROO",
+      "bin_sha256": "37b8af9afdd7952e33d9afb0b7a90bee1fb0bf754a547d5aea91d3024bd4e20f",
+      "freeze_manifest_sha256": "c4185d1c08b5bc4f8455d96ceeee36c7e4f92784310ab87b97ba9b4f33f1db59",
+      "payload_manifest_sha256": "890034aaa6ce9d06540f7f913c37261aa962edf5115c9f639ddac328dc98f73f",
+      "verified_inventory_files": 174,
+      "program_reconstructed_byte_identical": true,
+      "patch_count": 221,
+      "ordinary_compiled_sources_identical_between_profiles": 98,
+      "generated_input": {
+        "path": "native_cd_r03/original_boot/payload_generated.h",
+        "sha256": "87f3592c752c6ccc72e4adcc208c1a975152204f9867cd3c4110c0d6eb7f51cc",
+        "snapshot_matches_artifact": true,
+        "seven_manifest_constants_reconstructed_exactly": true
+      },
+      "limits": {
+        "kernel_end": "0x6003cfc",
+        "kernel_limit": "0x06003d00",
+        "runtime_initialized": [
+          "0x002f6648",
+          "0x002f6fe0"
+        ],
+        "runtime_bss": [
+          "0x002f6fe0",
+          "0x002f7000"
+        ],
+        "runtime_state_bytes": 32,
+        "scratch_noload": [
+          "0x002ff000",
+          "0x002ff800"
+        ],
+        "name_size": [
+          "0x06006d7c",
+          "0x06006d98"
+        ],
+        "native_backup_base_service": [
+          "0x060012cc",
+          "0x06001300"
+        ]
+      },
+      "loading_mode": {
+        "address": "0x002f67a4",
+        "bytes": 68,
+        "tail_jump_original": "0x0603c7e0"
+      },
+      "loading_view": {
+        "address": "0x002f67e8",
+        "bytes": 20,
+        "tail_jump_original": "0x0600a19c",
+        "native_stack_and_five_arguments_preserved": true
+      }
+    }
+  ],
+  "test_commands": [
+    {
+      "cwd": "/workspace/scratch/2f91e6fc1137/tecmo-v9",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools -p test_package_console_release.py -v",
+      "passed": 21,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "cwd": "/workspace/scratch/2f91e6fc1137/tecmo-v9",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s native_cd_r03/original_boot/tests -p test_saroo_profile.py -v",
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "cwd": "/workspace/scratch/2f91e6fc1137/tecmo-v9",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s native_cd_r03/original_boot/tests -p test_console_runtime.py -v",
+      "passed": 19,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "cwd": "/workspace/scratch/2f91e6fc1137/tecmo-v9",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s native_cd_r03/original_boot/tests -p test_loading_display.py -v",
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "cwd": "/workspace/scratch/2f91e6fc1137/tecmo-v9",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s native_cd_r03/original_boot/tests -p test_kernel_packed_reads.py -v",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "cwd": "/workspace/scratch/2f91e6fc1137/tecmo-v9",
+      "command": "PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s native_cd_r03/original_boot/tests -p test_console_payload.py -v",
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "command_kind": "Python unittest invocation with immutable build input override",
+      "test_source": "native_cd_r03/original_boot/tests/test_console_linked_layout.py",
+      "method": "Import test module, set BOOT to each immutable freeze root, run ConsoleLinkedLayout via unittest.TextTestRunner",
+      "profiles": {
+        "N": {
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        },
+        "S": {
+          "passed": 6,
+          "failed": 0,
+          "skipped": 0
+        }
+      }
+    }
+  ],
+  "ad_hoc_host_checks": {
+    "destination_capacity": {
+      "physical_addresses_per_profile": 536870912,
+      "console_profiles": [
+        0,
+        1
+      ],
+      "alias_boundary_checks_per_profile": 248,
+      "result": "exact equivalence",
+      "method": "Extract baseline/candidate functions; only adapt pointer cast through uintptr_t for host compilation; cc -O2 -std=c99 -Wall -Wextra -Werror"
+    },
+    "read_file": {
+      "comparisons": 612,
+      "result": "same modeled reports, caller, error codes and success publication",
+      "method": "Extract baseline/candidate read_file and read_fail; mock only hardware/decoder/stop boundaries; compare 17 scenarios x 6 callers x 6 log sequences",
+      "native_register_equivalence_claimed": false
+    },
+    "SH2_objects": {
+      "CD_MODE_alloc_sections_identical_to_base": [
+        "handoff/twc_retail_handoff.c",
+        "console/console_storage.c"
+      ],
+      "SAROO_handoff_initialized_bytes": 660,
+      "CD_MODE_handoff_initialized_bytes": 664,
+      "storage_initialized_bytes_both": 1265,
+      "storage_bss_bytes_both": 146
+    }
+  },
+  "not_judged": [
+    "frame-by-frame visible loading scope",
+    "emulator timing",
+    "electrical SAROO or physical Saturn behavior",
+    "final publication ZIP bytes"
+  ],
+  "external_contracts_from_pinned_base": [
+    {
+      "path": "native_cd_r03/asset_tools/stv_services/patch_manifest.json",
+      "sha256": "9ea9fb16fff10c8c6de1a2253a5dc6da5cb0a77b79b397acf4b4c07094ed32fe",
+      "verified_equal_to_base_commit": true
+    },
+    {
+      "path": "native_cd_r03/original_boot/adapters/adapter_contract.json",
+      "sha256": "6ab6ca7df55285a15800a6a0565a05978b28111b1db6251f9dacb8539f415f8d",
+      "verified_equal_to_base_commit": true
+    }
+  ]
+}

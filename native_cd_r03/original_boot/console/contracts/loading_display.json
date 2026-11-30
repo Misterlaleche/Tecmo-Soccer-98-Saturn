@@ -1,7 +1,7 @@
 {
-  "schema": 1,
+  "schema": 2,
   "source_epr_sha256": "01fffeb510af9b3d37ff0c702f91f12562096a091a81e8afe1cef30f5dec7f2c",
-  "scope": "Static source reconstruction after executor loss; fresh emulator acceptance required. Historical F/G captures are not present and are not asserted by this contract.",
+  "scope": "Positive loading ownership: one initial boot before the first Tecmo logo, and a confirmed match transition. Static guarded source plus host behavior; new N/S visual acceptance must use their own frozen images. Historical M loading visibility is not acceptance for the corrected scope.",
   "font": {
     "mode_address": 101147900,
     "mode0": {
@@ -121,7 +121,7 @@
     "assumptions": [
       "Original native NBG0 source scroll0 and unit zoom outside overlay.",
       "Loading overrides scroll688px and zoom0.5; viewport96..607 maps exactly to columns92..123.",
-      "Original black/loading phases, plus the first built-in-font SGL initialization after all VRAM setup and before native scene setup. Original scrolling scenes remain outside activation."
+      "Only initial boot before Tecmo and explicitly armed scene5 prematch preparation may use the hidden map. Generic black reads, title, attract, team selector and interactive VIEW have no permission."
     ],
     "limitation": "Bounds depend on the original NBG0 configuration and gated phases. Exact source guard plus fresh states/captures are required; lack of a pointer literal alone is not an allocation proof."
   },
@@ -145,8 +145,8 @@
     "restoration": "current SGL shadow on exit, followed by CRT reapply; no visible map save/restore",
     "register_representation": "34 unsigned-byte halfword offsets plus34 unsigned-short values; same write order and values as the prior pair table. Exact host MMIO-order and register/VRAM/scratch comparison passed11cases."
   },
-  "early_activation": "Native610 remains after completed SGL shadow DMA when that DMA is enabled. TVSTAT VBlank and ffc1b&1==0 always remain required. Only sequence1 with built-in FONT_MODE0 may bypass ffc13 and the full-black fade: original SGL clears VRAM, installs the font and initializes VDP1 before unmasking interrupts. All normal/native-font phases retain the original busy guard. First nonREAD activation snapshots actual copied CD bytes, covering direct CAPA without turning stale CONSOLE completion into full progress.",
-  "return_activation": "phaseREAD and last caller060051f8 allows title load whose blank uses BGON/TVMD instead of color-offset. Stop at completion or next scene.",
+  "early_activation": "Native610 remains after completed SGL shadow DMA when that DMA is enabled. TVSTAT VBlank and ffc1b&1==0 always remain required. Only report.log_sequence1 with built-in FONT_MODE0 may bypass ffc13 and the full-black fade: original SGL clears VRAM, installs the font and initializes VDP1 before unmasking interrupts. All normal/native-font phases retain the original busy guard. First nonREAD activation snapshots actual copied CD bytes, covering direct CAPA without turning stale CONSOLE completion into full progress.",
+  "return_activation": "Excluded. TITLE_W/S reads and caller060051f8 cannot grant loading permission.",
   "pause": {
     "map_columns": [
       26,
@@ -295,6 +295,146 @@
       "bytes": 768,
       "expected_hex": "800000000000000080010000001a0000000200020000000000030004001b001c00050006001d001e00070008001f00200009000a002100228002000000000000800b000000230000800c000000240000800d000000250000000e000f0026002780000000002a0000000000000028002980000000002d000080100000002e0000003a003b005d005e003c003d005f0060003e003f0061006200400041006300640042004300650066004400450067006800460047005d0068004800490069006a004a004b006b006c004c004d006d006e801300000031000080130000002a000080140000003200000000000000330034801500000035000000110012002f0030005500560073007400570058007500760059005a00770078005b005c0079007a007b0058008e008f0059007c007700900059007c00910092005b005c00790093007d007e00910094807f0000009500000000008000960097008100820098009900830000008e009a00840085009b009c00860087009d009e00880089009f0097007b008a00a000a10088008900a200a3007b008a00a000a4008b008c00a500a6008d001600a700a800830080009f009700a900aa00c800c900ab00ac00ca00cb00ad00ae00cc00cd00ad00ae00ce00cf00af00b000d000d1801600000036000000170018003700388019000000390000004e004f0000000000000000002b002c800000000072000000b100b200d200d300b300b400d400d500b500b600d600d700b700b800d800d900b900ba00da00db00bb00bc00dc009200bd00be00dd00de00b300b400df00e080bf000000d3000080c0000000e1000000c100c200e200e380c3000000e4000000c400c500e500e600c600c700d300e700e800e900fe00ff00ea00eb0100010100bd00be0102010300ec00ed00d3000000ee00ef0104010500f000f10106010700f200f3010800e700f400f50109010a00f600f7010b010c00f800f9010d010e00fa00fb010f011000fc00fd0111011280500000006f000080510000007000008052000000710000005300540000000029012a0000000000",
       "sha256": "b09c6c8543d1c0bbf137faf29e1a8a42720782088fa5e44af7f2462ad1840ea0"
+    },
+    {
+      "name": "scope_new_session_clears_view",
+      "raw_offset": 23222,
+      "bytes": 8,
+      "expected_hex": "d17dd37d21d023d0",
+      "sha256": "20da6a5e7b9bf3b891af8e3aa8544e18a7e14d240ceaf0bf1750742fa996a048"
+    },
+    {
+      "name": "scope_shared_mode0_call",
+      "raw_offset": 27984,
+      "bytes": 8,
+      "expected_hex": "d309430be400b140",
+      "sha256": "7d8886444a0fe459b519fcbf54457103cc88ced2770fae5d9a1ddb4996f678a1"
+    },
+    {
+      "name": "scope_view_bypass_players_or_retained_choice",
+      "raw_offset": 32626,
+      "bytes": 32,
+      "expected_hex": "d53ad33a6031600d88038b02e134a08d2510d0376400624c22288901a0850009",
+      "sha256": "21e204345fd9c00bf2c81c06a9700c3d4d0f370d2ffb9e703ffede486991fc41"
+    },
+    {
+      "name": "scope_view_preload_mode2",
+      "raw_offset": 32662,
+      "bytes": 6,
+      "expected_hex": "d334430be402",
+      "sha256": "881b1036b6ebcc08577119ef703f1289a0dbddfeaf5bf83902bebe7e1adb44ae"
+    },
+    {
+      "name": "scope_view_complete_mode0",
+      "raw_offset": 32810,
+      "bytes": 12,
+      "expected_hex": "d30f430be400d219420be400",
+      "sha256": "6598cd64a318936c432c52d77321447752032cbb2957c52025addc3da08ad16f"
+    },
+    {
+      "name": "scope_next_round_mode1",
+      "raw_offset": 33276,
+      "bytes": 6,
+      "expected_hex": "d332430be401",
+      "sha256": "b1a14b40b6ce1274dc812053b85b30067e933de25c8366f362144ac11ef5cfdd"
+    },
+    {
+      "name": "scope_selector_restart_mode1",
+      "raw_offset": 33792,
+      "bytes": 6,
+      "expected_hex": "d23b420be401",
+      "sha256": "42891c52e4769ccd011edc609c9ccb80b781937de6420db2506458709c7897eb"
+    },
+    {
+      "name": "scope_view_choice_published",
+      "raw_offset": 34980,
+      "bytes": 10,
+      "expected_hex": "d2187e342de063d02230",
+      "sha256": "3e329c8a43c260fe42ffd3be504c63294cecd699e123e92a84e2bba93bd158a7"
+    },
+    {
+      "name": "scope_view_accepted_transition",
+      "raw_offset": 34998,
+      "bytes": 22,
+      "expected_hex": "e210971ce600951b2f26d312430b6463d212420be40f",
+      "sha256": "4b688466da8e900c3c7d7fd7197455b9630472df38623ddcfb476075b8f9df8a"
+    },
+    {
+      "name": "scope_next_round_vs_complete",
+      "raw_offset": 33674,
+      "bytes": 18,
+      "expected_hex": "4c0be4034d0be40fd312430b0009bde30009",
+      "sha256": "fe12a0a8868ecd10076e186784cc68e77a08aaab9caa7541c7b33bcbb8fe8d80"
+    },
+    {
+      "name": "scope_selector_vs_complete",
+      "raw_offset": 34202,
+      "bytes": 18,
+      "expected_hex": "4d0be403bc360009d224420b0009bcdb0009",
+      "sha256": "e8e6e6a8199611dfde8a86151ffdeb46c67213617b532fb84de8d45620d10acc"
+    },
+    {
+      "name": "scope_view_join_restart",
+      "raw_offset": 34232,
+      "bytes": 6,
+      "expected_hex": "e203af212c21",
+      "sha256": "1f99eef0b4f459f433b2b6ec93cb3c25c3cae1f7b9a035ac968ea5ec74c4b79e"
+    },
+    {
+      "name": "scope_tecmo_load_entry",
+      "raw_offset": 20766,
+      "bytes": 18,
+      "expected_hex": "2fe62fd64f22d61fd520d420d321430b0009",
+      "sha256": "cb2b3ad8d7f4cd8bf3afd084b6726661399eb09746b1da074580f582293e9da6"
+    },
+    {
+      "name": "scope_tecmo_task_creation",
+      "raw_offset": 20828,
+      "bytes": 10,
+      "expected_hex": "d51b4f266df6432b6ef6",
+      "sha256": "bb9bf4bd553c04547b4e2dc725ec7bcc617200cb375dd1acf6a425de8699f047"
+    },
+    {
+      "name": "scope_tecmo_task_literal",
+      "raw_offset": 20940,
+      "bytes": 4,
+      "expected_hex": "06005270",
+      "sha256": "236ae13c4cf124897bc2c215ab2c103144315ef2c616b092b02d1fff1046f877"
+    },
+    {
+      "name": "scope_tecmo_first_fade",
+      "raw_offset": 27504,
+      "bytes": 18,
+      "expected_hex": "23d0420be408d333430b0009d232420be40f",
+      "sha256": "cda29738f28ebf75008191d11ab43d7da5448ded49d4558669b374952b96ce09"
+    },
+    {
+      "name": "scope_native_mode_argument_abi",
+      "raw_offset": 247776,
+      "bytes": 28,
+      "expected_hex": "2fe62fd62fc62fb62fa62f962f864f22d30b7ffc430b6c43d80a60cc",
+      "sha256": "00026ca72d5a4e6e2a61348428ad1788b91e6cdd0784d0b592222ae5dfb4680b"
+    },
+    {
+      "name": "scope_native_fade_argument_abi",
+      "raw_offset": 41372,
+      "bytes": 22,
+      "expected_hex": "2fe660432fd62fc62fb62fa62f962f864f227fbcde51",
+      "sha256": "f80c80b866ea486422240d5aa56e214c1222efc1c601c864e43ded5f8e924f46"
+    },
+    {
+      "name": "scope_native_fifth_stack_argument",
+      "raw_offset": 41398,
+      "bytes": 32,
+      "expected_hex": "61f36053742481f271666063634381f466e32f711f3385fe600d6261622d6d11",
+      "sha256": "9aad65c14288f6c0fd99e77f92474fdfd7e9e161cab668ae774e0481b29c1816"
+    },
+    {
+      "name": "scope_retired_statistics_call",
+      "raw_offset": 22570,
+      "bytes": 6,
+      "expected_hex": "d387430b0009",
+      "sha256": "5e952a7895edba1b4f6d8266087b32343d676fd3e3bf5c7066aef85e23e39057"
     }
   ],
   "first_sgl_vblank": {
@@ -309,7 +449,7 @@
       "console screen before OPTIONS",
       "kernel not TRAPPED"
     ],
-    "one_time_gate": "runtime.sequence==1 && FONT_MODE==0; later native font/busy phases cannot use the exception",
+    "one_time_gate": "report.log_sequence==1 && FONT_MODE==0, and an explicit BOOT loading scope; the SGL busy exception is not widened to later reads.",
     "source_order": [
       {
         "raw_pc": 344284,
@@ -374,7 +514,7 @@
     "validation_scope": "Exact source order and host MMIO behavior; remaining pre-IRQ blackout and absence of visual artifacts require a fresh same-build cold capture."
   },
   "view_preparation_activation": {
-    "gate": "fullblack && phase==READ_DONE && last_caller==0600870c, under the unchanged VBlank/SGL/paused/options/trap guards",
+    "gate": "Explicit MATCH scope armed at the accepted VIEW transition through pool0600890c; native black is additionally required. READ/READ_DONE and caller addresses never grant permission.",
     "progress": "Snapshot copied-byte baseline at activation; remain zero during native preparation; next real read resets its baseline normally.",
     "retained_native_operations": [
       {
@@ -440,7 +580,145 @@
       "last_caller": "0x600870c",
       "file_record_caller": "0x600870c"
     },
-    "audio_integration": "The proposed audio optimization skips only a repeated BIN; SE_06.SEQ remains a real read and preserves the0870c caller. No synthetic report metadata is allowed.",
-    "fresh_candidate_visual_acceptance": "pending K capture"
+    "fresh_candidate_visual_acceptance": "Pending corrected-scope N/S captures; M/K did not have the requested restriction.",
+    "historical_gate_rejected": "fullblack && phase==READ_DONE && last_caller==0600870c; the caller remains stale throughout interactive VIEW and cannot identify confirmation."
+  },
+  "scope_hooks": [
+    {
+      "raw_offset": 28024,
+      "bytes": 4,
+      "expected_hex": "0603c7e0",
+      "original_target": 100911072,
+      "symbol": "_twc_console_loading_mode",
+      "kind": "mode",
+      "mov_l_consumers": [
+        27780,
+        27984
+      ]
+    },
+    {
+      "raw_offset": 32872,
+      "bytes": 4,
+      "expected_hex": "0603c7e0",
+      "original_target": 100911072,
+      "symbol": "_twc_console_loading_mode",
+      "kind": "mode",
+      "mov_l_consumers": [
+        32662,
+        32810
+      ]
+    },
+    {
+      "raw_offset": 33480,
+      "bytes": 4,
+      "expected_hex": "0603c7e0",
+      "original_target": 100911072,
+      "symbol": "_twc_console_loading_mode",
+      "kind": "mode",
+      "mov_l_consumers": [
+        33276
+      ]
+    },
+    {
+      "raw_offset": 34032,
+      "bytes": 4,
+      "expected_hex": "0603c7e0",
+      "original_target": 100911072,
+      "symbol": "_twc_console_loading_mode",
+      "kind": "mode",
+      "mov_l_consumers": [
+        33792
+      ]
+    },
+    {
+      "raw_offset": 35084,
+      "bytes": 4,
+      "expected_hex": "0600a19c",
+      "original_target": 100704668,
+      "symbol": "_twc_console_loading_view",
+      "kind": "accepted_view",
+      "mov_l_consumers": [
+        35008
+      ]
+    }
+  ],
+  "loading_ownership": {
+    "state": {
+      "symbol": "_twc_console_runtime_state",
+      "bytes": 32,
+      "field_offset": 20,
+      "field": "loading_scope",
+      "replaces": "sequence (the current read sequence remains in twc_kernel_report.log_sequence)",
+      "values": {
+        "NONE": 0,
+        "BOOT": 1,
+        "MATCH": 2
+      }
+    },
+    "boot": {
+      "arm": "loading_begin when report.log_sequence==1 only",
+      "close": "first task0 entry06005270; no later read can rearm",
+      "task_entry_address": 101154880,
+      "tecmo_entry": 100684400,
+      "entry_pointer_raw_offset": 20940,
+      "entry_pointer_consumers": [
+        20828
+      ]
+    },
+    "mode": {
+      "target": 100911072,
+      "argument": "unsigned original R4, forwarded unchanged; original interprets low8 bits",
+      "return": "R0 ignored by all scoped live consumers",
+      "allow": "mode0 && scene==5 && (players==3 || retained_view_choice!=0)",
+      "reset": "every other mode/condition clears before the original call and its I/O",
+      "scene_address": 101159589,
+      "players_address": 101282120,
+      "view_choice_address": 101159688
+    },
+    "view": {
+      "target": 100704668,
+      "only_pointer_raw_offset": 35084,
+      "choice_store_raw_pc": 34988,
+      "call_raw_pc": 35010,
+      "arguments": [
+        0,
+        704,
+        0,
+        448,
+        16
+      ],
+      "fifth_argument": "32-bit stack word16; original reads its low16 bits at incomingSP+2",
+      "wrapper": "tail jump preserving R4-R7, SP and PR; only caller-saved scratch registers may change"
+    },
+    "close_match": "first nonblack after active display, or departure from scene5; a pending fade-out remains armed until it becomes black",
+    "excluded": [
+      "generic black/read",
+      "title and return to title",
+      "attract and demo",
+      "team selection and hover reads",
+      "VIEW resource preload and interactive VIEW",
+      "results or later unrelated fades"
+    ],
+    "prepared_requirements": [
+      {
+        "raw_offset": 22570,
+        "expected_hex": "000900090009",
+        "reason": "original statistics consumer6c84 of shared pool6d78 must be retired before replacing the pointer"
+      }
+    ],
+    "retired_consumers": [
+      27780
+    ],
+    "source_evidence": "Exact spans in this contract and work/loading_scope_fix/native_scope_audit.md; M MCA and J read-only traces confirm the original boundary, not N/S runtime acceptance.",
+    "host_tests": [
+      "scope_exclusions",
+      "mode_scope",
+      "selector_view",
+      "view_restart",
+      "boot_scope",
+      "match_scope",
+      "view_preload",
+      "first_vblank"
+    ]
   }
 }

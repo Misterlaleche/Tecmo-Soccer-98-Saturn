@@ -93,8 +93,29 @@ void twc_console_loading_begin(void)
 {
     volatile TwcConsoleRuntimeState *s=&twc_console_runtime_state;
     s->start_bytes=twc_cd_status.bytes_copied;
-    s->sequence=twc_kernel_report.log_sequence;
     s->done=s->total=0;
+    if(twc_kernel_report.log_sequence==1u) s->loading_scope=TWC_LOADING_BOOT;
+}
+
+/* Only the audited mode-call pools use this wrapper. Modes1/2 precede
+ * selector/VIEW and cancel a pending match, including a late P2 restart.
+ * Mode0 follows confirmed selection: fresh one-player VIEW still has no
+ * retained choice, while two players and later rounds enter the match. */
+void twc_console_loading_mode(unsigned mode)
+{
+    twc_console_runtime_state.loading_scope=
+        !mode && R8(0x260792a5u)==5u
+        && (R16(0x26097148u)==3u || R8(0x26079308u)) ? TWC_LOADING_MATCH : TWC_LOADING_NONE;
+    TWC_CONSOLE_EPR(void (*)(unsigned),0x0603c7e0u)(mode);
+}
+
+/* Pool890c is reached only after VIEW has accepted and stored the choice.
+ * Forward all five original arguments, including the native stack word. */
+void twc_console_loading_view(unsigned x,unsigned width,unsigned y,unsigned height,unsigned frames)
+{
+    twc_console_runtime_state.loading_scope=TWC_LOADING_MATCH;
+    TWC_CONSOLE_EPR(void (*)(unsigned,unsigned,unsigned,unsigned,unsigned),0x0600a19cu)
+        (x,width,y,height,frames);
 }
 
 void twc_console_runtime_tick(void)
@@ -104,23 +125,26 @@ void twc_console_runtime_tick(void)
     /* SGL finishes VRAM/font and VDP1 setup before enabling the first IRQ.
      * Its initial sync counter can still be five at native610. Only this
      * first built-in-font phase may draw before the native black fade. */
-    unsigned boot=s->sequence==1u && !FONT_MODE;
+    unsigned boot=twc_kernel_report.log_sequence==1u && !FONT_MODE;
     unsigned black,show,x,y,filled,total,done;
     if (!(R16(HARDWARE+4u)&8u) || (R8(0x260ffc13u) && !boot)
         || (R8(0x260ffc1bu)&1u)) return;
     black=R16(SHADOW+0x114u)==0x100u && R16(SHADOW+0x116u)==0x100u
         && R16(SHADOW+0x118u)==0x100u && (R16(SHADOW+0x110u)&1u)
         && !(R16(SHADOW+0x112u)&1u);
+    /* The first Tecmo task closes boot permanently. Match permission ends
+     * on the first fade-in after display, or when its scene is left; an
+     * armed fade-out must remain pending until it actually becomes black. */
+    if(s->loading_scope==TWC_LOADING_BOOT) {
+        if(R32(0x26078040u)==0x06005270u) s->loading_scope=TWC_LOADING_NONE;
+    } else if(R8(0x260792a5u)!=5u || (s->active && !black))
+        s->loading_scope=TWC_LOADING_NONE;
     show=!s->paused && TWC_CONSOLE_STATE->screen<TWC_CONSOLE_OPTIONS
         && phase!=TWC_KERNEL_TRAPPED
-        && (boot || (black && (s->active || phase==TWC_KERNEL_READING || s->sequence==1u
-                /* VIEW ends with a guarded16+15 native preparation wait
-                 * after this SE_06 call, before the first MSG_IN read. */
-                || (phase==TWC_KERNEL_READ_DONE && twc_kernel_report.last_caller==0x0600870cu)))
-            || (phase==TWC_KERNEL_READING && twc_kernel_report.last_caller==0x060051f8u));
+        && s->loading_scope && (boot || black);
     if(!show) {
         if(s->active) {
-            registers(0); twc_console_crt_apply(); s->active=0; s->sequence=0;
+            registers(0); twc_console_crt_apply(); s->active=0;
         }
         return;
     }

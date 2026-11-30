@@ -251,7 +251,15 @@ static int transaction(TwcConsolePreferences *output, const TwcConsolePreference
     busy = 1;
     if (input) twc_console_encode(packet, input);
     original_driver = BUS.read32(BIOS_BUP_TABLE);
+#if TWC_TARGET_SAROO
+    /* SAROO redirects the live slot to its cart-save implementation. This
+     * profile deliberately keeps device0 on Saturn's internal backup RAM.
+     * Use the audited retail ROM descriptor; never call or overwrite the
+     * cart hook, and retain every LIB/WORK/entry validation below. */
+    initializer = BUS.read32(0x20000958u);
+#else
     initializer = BUS.read32(BIOS_BUP_INIT);
+#endif
     physical = initializer & 0x1fffffffu;
     /* Only the ordinary and cache-through address regions name ROM/RAM.
      * Purge/address-array/control aliases must never become function calls. */

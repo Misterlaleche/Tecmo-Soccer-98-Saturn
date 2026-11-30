@@ -61,6 +61,20 @@ def elf_symbols(path):
     return result
 
 
+def verify_target_profile(symbols, overlay_symbols, saroo):
+    """A zero-byte ABS marker rejects stale or mixed target ELF artifacts."""
+    expected = {"address": int(saroo), "bytes": 0}
+    if symbols.get("_twc_target_saroo") != expected:
+        raise ValueError("Requested target does not match the linked kernel")
+    if overlay_symbols is not None and overlay_symbols.get("_twc_target_saroo") != expected:
+        raise ValueError("Requested target does not match the linked console overlay")
+    return {"name": "SAROO" if saroo else "CD_MODE",
+            "asr0": 0x38803880 if saroo else 0x1ff01ff0,
+            "backup_initializer_slot": 0x20000958 if saroo else 0x06000358,
+            "backup_device": 0,
+            "additional_resident_bss_bytes": 0}
+
+
 def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
                        console_resident=None, console_aux=None, console_runtime=None,
                        console_fs_exports=None, console_extra_exports=None):
@@ -130,10 +144,18 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
                 or runtime_binary_end-runtime_start != len(console_runtime) or len(console_runtime) & 3):
             raise ValueError("Console runtime initialized/BSS reservation differs")
         name_helper = symbols.get("_name_size", {})
-        if (name_helper.get("bytes") != 28
-                or not runtime_start <= name_helper.get("address", 0)
-                < name_helper.get("address", 0)+28 <= runtime_binary_end):
-            raise ValueError("Native filename helper is outside the installed persistent runtime")
+        if name_helper != {"address": 0x06006d7c, "bytes": 28}:
+            raise ValueError("Native filename helper is outside the audited statistics pool B")
+        backup_base = symbols.get("_native_backup_base_service", {})
+        if (backup_base.get("bytes") != 52 or not base <= backup_base.get("address", 0)
+                < backup_base.get("address", 0)+52 <= binary_end):
+            raise ValueError("Native backup base service is outside the resident kernel")
+        for name in ("_twc_console_loading_mode", "_twc_console_loading_view"):
+            hook = symbols.get(name, {})
+            address, size = hook.get("address", 0), hook.get("bytes", 0)
+            if (address & 1 or size < 2 or size & 1
+                    or not runtime_start <= address < address+size <= runtime_binary_end):
+                raise ValueError("Loading scope wrapper is outside installed runtime: " + name)
         if (symbols["_cd_scratch_start"]["address"] != 0x002ff000
                 or symbols["_cd_scratch_end"]["address"] != 0x002ff800
                 or symbols["_twc_cd_scratch"] != {"address": 0x002ff000, "bytes": 2048}):
@@ -636,6 +658,7 @@ def main():
     ap.add_argument("--input-before-intback", action="store_true")
     ap.add_argument("--console-mode", action="store_true")
     ap.add_argument("--console-kit-cache", action="store_true")
+    ap.add_argument("--saroo", action="store_true")
     args = ap.parse_args()
     if args.timing_full and args.timing_begin:
         ap.error("--timing-full and --timing-begin are mutually exclusive")
@@ -643,8 +666,15 @@ def main():
         ap.error("--action-edge-latch requires --start-edge-latch")
     if args.console_kit_cache and not args.console_mode:
         ap.error("--console-kit-cache requires --console-mode")
+    if args.saroo and not args.console_mode:
+        ap.error("--saroo requires --console-mode")
     epr = args.epr.read_bytes()
     symbols = elf_symbols(HERE / "build/kernel.elf")
+    target_profile = verify_target_profile(symbols,
+        elf_symbols(HERE / "build/console_overlay.elf") if args.console_mode else None,
+        args.saroo)
+    if args.saroo:
+        target_profile["contract_sha256"] = sha((HERE / "console/contracts/saroo.json").read_bytes())
     expected_report_bytes = 208 if args.compact_diagnostics else 328
     if symbols["_twc_kernel_report"]["bytes"] != expected_report_bytes:
         raise ValueError("Requested diagnostic profile does not match the linked kernel report")
@@ -837,6 +867,8 @@ def main():
         "input_before_intback_enabled": args.input_before_intback,
         "console_mode_enabled": args.console_mode,
         "console_kit_cache_enabled": args.console_kit_cache,
+        "saroo_enabled": args.saroo, "target": target_profile["name"],
+        "target_profile": target_profile,
         "console": ({"abi": 1, "state_address": 0x06009480, "state_bytes": 64,
                      "resident_bytes": len(console_resident), "resident_sha256": sha(console_resident),
                      "auxiliary_bytes": len(console_aux), "auxiliary_sha256": sha(console_aux),

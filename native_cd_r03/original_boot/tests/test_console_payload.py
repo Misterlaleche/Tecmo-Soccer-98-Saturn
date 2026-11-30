@@ -1,5 +1,6 @@
 """Console patches must be bounded, attributable and guarded by the exact source."""
 import importlib.util
+import copy
 import json
 from pathlib import Path
 import struct
@@ -25,6 +26,8 @@ class ConsolePayload(unittest.TestCase):
                        "_twc_crt_window1_local": {"address": 0x06009440},
                        "_twc_console_scheduler": {"address": 0x06002000},
                        "_twc_console_join_poll": {"address": 0x002f6648},
+                       "_twc_console_loading_mode": {"address": 0x002f664c},
+                       "_twc_console_loading_view": {"address": 0x002f6650},
                        "_console_runtime_start": {"address": 0x002f6648},
                        "_console_runtime_binary_end": {"address": 0x002f6658}}
         cls.fs_exports = {}
@@ -40,7 +43,8 @@ class ConsolePayload(unittest.TestCase):
                              ("console_fs_error",0x649ac,0x649bc),
                              ("console_acct_tail",0x9ad4,0x9aec),
                              ("console_capa_tail",0x9af8,0x9b10),
-                             ("console_table_pool",0x9b2c,0x9b48)):
+                             ("console_table_pool",0x9b2c,0x9b48),
+                             ("console_statistics_pool_b",0x6d7c,0x6d98)):
             cls.extra_exports[name] = bytes.fromhex("0009")*((hi-lo)//2)
             for suffix,value in (("start",lo),("used_end",hi),("end",hi)):
                 cls.symbols["_"+name+"_"+suffix] = {"address":0x06000000+value}
@@ -124,6 +128,34 @@ class ConsolePayload(unittest.TestCase):
             self.assertEqual(struct.unpack_from(">I", output, at-0x4000)[0], target)
             self.assertEqual(output[at+4-0x4000:at+12-0x4000], self.epr[at+4:at+12])
 
+    def test_loading_scope_replaces_only_the_five_audited_pointer_cells(self):
+        output, changes = self.patch()
+        expected = [(at, "_twc_console_loading_mode")
+                    for at in (0x6d78,0x8068,0x82c8,0x84f0)]
+        expected.append((0x890c,"_twc_console_loading_view"))
+        rows = [row for row in changes if row["kind"] == "console_loading_scope_pointer"]
+        self.assertEqual([(row["raw_offset"],row["replacement_symbol"]) for row in rows], expected)
+        for at, name in expected:
+            self.assertEqual(struct.unpack_from(">I",output,at-0x4000)[0],self.symbols[name]["address"])
+            self.assertEqual(output[at-0x4000-4:at-0x4000],self.epr[at-4:at])
+        self.assertEqual(output[0x582a-0x4000:0x5830-0x4000],bytes.fromhex("000900090009"))
+
+    def test_loading_pointer_preimages_are_required_in_prepared_program(self):
+        for at in (0x6d78,0x8068,0x82c8,0x84f0,0x890c):
+            prepared = self.prepared_program()
+            prepared[at-0x4000] ^= 1
+            with self.subTest(at=hex(at)),self.assertRaises(ValueError):
+                self.patch(program=prepared)
+
+    def test_loading_wrappers_must_target_installed_runtime_code(self):
+        for name in ("_twc_console_loading_mode","_twc_console_loading_view"):
+            for target in (0x002f6647,0x002f6649,0x002f6658,0x002ff054):
+                symbols = copy.deepcopy(self.symbols)
+                symbols[name]["address"] = target
+                with self.subTest(name=name,target=hex(target)),self.assertRaises(ValueError):
+                    MODULE.patch_console(self.prepared_program(),self.epr,symbols,
+                        self.resident,self.auxiliary,self.runtime,self.fs_exports,self.extra_exports)
+
     def test_runtime_uses_exact_ff_carrier_without_altering_table_data(self):
         output, changes = self.patch()
         self.assertEqual(output[0xfa000-0x4000:0xfa010-0x4000], self.runtime)
@@ -163,13 +195,15 @@ class ConsolePayload(unittest.TestCase):
     def test_retired_extra_caves_keep_their_original_neighbors(self):
         output, changes = self.patch()
         spans = [(0x6c64,0x6d1a),(0x64930,0x649a4),(0x649ac,0x649bc),
-                 (0x9ad4,0x9aec),(0x9af8,0x9b10),(0x9b2c,0x9b48)]
+                 (0x9ad4,0x9aec),(0x9af8,0x9b10),(0x9b2c,0x9b48),(0x6d7c,0x6d98)]
         rows = [r for r in changes if r["kind"] == "console_retired_extra_span"]
         self.assertEqual([(r["raw_offset"],r["bytes"]) for r in rows],[(lo,hi-lo) for lo,hi in spans])
         prepared = self.prepared_program()
         for lo,hi in spans:
             with self.subTest(span=(lo,hi)):
-                self.assertEqual(output[lo-0x4000-4:lo-0x4000],prepared[lo-0x4000-4:lo-0x4000])
+                before = (struct.pack(">I",self.symbols["_twc_console_loading_mode"]["address"])
+                          if lo == 0x6d7c else prepared[lo-0x4000-4:lo-0x4000])
+                self.assertEqual(output[lo-0x4000-4:lo-0x4000],before)
                 self.assertEqual(output[hi-0x4000:hi-0x4000+4],prepared[hi-0x4000:hi-0x4000+4])
 
     def test_active_original_table_loader_blocks_auxiliary_installation(self):
