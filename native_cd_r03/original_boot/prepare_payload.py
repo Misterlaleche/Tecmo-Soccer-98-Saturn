@@ -61,7 +61,8 @@ def elf_symbols(path):
     return result
 
 
-def verify_boot_layout(elf_path, symbols, kernel, transfer, transient, console_resident=None, console_aux=None):
+def verify_boot_layout(elf_path, symbols, kernel, transfer, transient,
+                       console_resident=None, console_aux=None, console_runtime=None):
     """Reject mixed, truncated or sparse exports before creating CD payloads."""
     base, limit, transfer_base = 0x06000d00, 0x06003d00, 0x002ff000
     end = symbols["_kernel_end"]["address"]
@@ -72,7 +73,8 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient, console_r
         raise ValueError("Resident kernel exceeds its fixed reservation")
     if len(kernel) != binary_end - base:
         raise ValueError("KERNEL byte count does not cover its initialized region")
-    if not 0 < len(transfer) <= 4096:
+    transfer_limit = 2048 if console_resident is not None else 4096
+    if not 0 < len(transfer) <= transfer_limit:
         raise ValueError("TRANSFER exceeds the reserved low-RAM page")
     # This exact transition is shared by both layouts; only the following
     # one-shot body and the high-RAM entry change in the transient profile.
@@ -83,6 +85,8 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient, console_r
     if ("_console_state" in symbols) != (console_resident is not None):
         raise ValueError("Console feature flag does not match the linked persistent state")
     if console_resident is not None:
+        if not transient or console_runtime is None:
+            raise ValueError("Console runtime requires the complete transient export")
         if (console_aux is None or len(console_aux) != 0x102 or
                 symbols["_console_aux_start"]["address"] != 0x06008a9e or
                 symbols["_console_aux_end"]["address"] != 0x06008ba0 or
@@ -100,8 +104,22 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient, console_r
         mutable_end = symbols["_console_crt_mutable_end"]["address"]
         if not (0x06008e8c <= mutable_start < mutable_end <= 0x06009480 and mutable_end-mutable_start == 64):
             raise ValueError("CRT command buffers exceed their explicit64-byte reservation")
-    elif console_aux is not None:
-        raise ValueError("Console auxiliary region without console feature")
+        runtime_start = symbols["_console_runtime_start"]["address"]
+        runtime_binary_end = symbols["_console_runtime_binary_end"]["address"]
+        runtime_bss_start = symbols["_console_runtime_bss_start"]["address"]
+        runtime_bss_end = symbols["_console_runtime_bss_end"]["address"]
+        if (runtime_start != 0x002f6648 or not runtime_start < runtime_binary_end <= runtime_bss_end <= 0x002f7000
+                or runtime_bss_start != runtime_binary_end or runtime_bss_end != symbols["_console_runtime_end"]["address"]
+                or runtime_binary_end-runtime_start != len(console_runtime) or len(console_runtime) & 3):
+            raise ValueError("Console runtime initialized/BSS reservation differs")
+        if (symbols["_cd_scratch_start"]["address"] != 0x002ff000
+                or symbols["_cd_scratch_end"]["address"] != 0x002ff800
+                or symbols["_twc_cd_scratch"] != {"address": 0x002ff000, "bytes": 2048}):
+            raise ValueError("Console CD scratch reservation differs")
+        if not (base <= symbols["_kernel_bss_start"]["address"] <= symbols["_kernel_bss_end"]["address"] <= limit):
+            raise ValueError("Kernel BSS clear can reach consumed TRANSFER scratch")
+    elif console_aux is not None or console_runtime is not None:
+        raise ValueError("Console auxiliary/runtime region without console feature")
 
     data = elf_path.read_bytes()
     header = struct.unpack_from(">HHIIIIIHHHHHH", data, 16)
@@ -111,21 +129,36 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient, console_r
     names = data[strings[4]:strings[4] + strings[5]]
     allowed = {".text", ".data"} | ({".transfer"} if transient else set())
     if console_resident is not None:
-        allowed.update((".console",".console_aux"))
+        allowed.update((".console",".console_aux",".console_runtime"))
     expected_kernel = bytearray(len(kernel))
     expected_transfer = None
     expected_console = None
     expected_aux = None
+    expected_runtime = None
+    noload = []
     allocated = []
     for row in rows:
-        if not (row[2] & 2) or row[5] == 0 or row[1] == 8:
+        if not (row[2] & 2) or row[5] == 0:
             continue
         name = names[row[0]:].split(b"\0", 1)[0].decode("ascii")
+        if row[1] == 8:
+            if console_resident is not None:
+                bounds = {".bss": (symbols["_kernel_bss_start"]["address"], symbols["_kernel_bss_end"]["address"]),
+                          ".cd_scratch": (0x002ff000,0x002ff800),
+                          ".console_runtime_bss": (runtime_bss_start,runtime_bss_end)}
+                if name not in bounds or (row[3],row[3]+row[5]) != bounds[name]:
+                    raise ValueError("Unaccounted or misplaced NOLOAD section: " + name)
+            noload.append({"section":name,"address":row[3],"bytes":row[5]})
+            continue
         if name not in allowed:
             raise ValueError("Unexported initialized ELF section: " + name)
         chunk = data[row[4]:row[4] + row[5]]
         allocated.append({"section": name, "address": row[3], "bytes": row[5]})
-        if name == ".console_aux":
+        if name == ".console_runtime":
+            if row[3] != runtime_start or row[5] != len(console_runtime):
+                raise ValueError("Runtime export does not exactly cover its linked section")
+            expected_runtime = chunk
+        elif name == ".console_aux":
             if row[3] != 0x06008a9e or row[5] != len(console_aux):
                 raise ValueError("Console auxiliary export does not exactly cover its linked section")
             expected_aux = chunk
@@ -148,6 +181,10 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient, console_r
         raise ValueError("Console bytes differ from their linked initialized section")
     if console_aux != expected_aux:
         raise ValueError("Console auxiliary bytes differ from their linked initialized section")
+    if console_runtime != expected_runtime:
+        raise ValueError("Console runtime bytes differ from their linked initialized section")
+    if console_resident is not None and not any(r["section"] == ".cd_scratch" for r in noload):
+        raise ValueError("Console CD scratch must be NOLOAD, not initialized transfer bytes")
     body = symbols["_twc_kernel_boot"]
     if transient:
         entry = symbols["_twc_kernel_entry"]
@@ -168,7 +205,20 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient, console_r
         low_references = [(base + offset, struct.unpack_from(">I", kernel, offset)[0])
                           for offset in range(0, len(kernel) - 3, 2)
                           if transfer_base <= struct.unpack_from(">I", kernel, offset)[0] < 0x00300000]
-        if low_references != [(base + 8, body["address"])]:
+        if console_resident is not None:
+            # Data pointers into the consumed scratch are valid after takeover.
+            # The boot entry itself may only occur in the canonical trampoline.
+            boot_refs = [r for r in low_references if r[1] == body["address"]]
+            bad = [r for r in low_references if not transfer_base <= r[1] < 0x002ff800]
+            if boot_refs != [(base+8,body["address"])] or bad:
+                raise ValueError("Unexpected resident reference into temporary boot/palette memory")
+            for label, address, blob in (("runtime",runtime_start,console_runtime),
+                                         ("console",0x06008e88,console_resident),
+                                         ("auxiliary",0x06008a9e,console_aux)):
+                if any(struct.unpack_from(">I",blob,at)[0] == body["address"]
+                       for at in range(0,len(blob)-3,2)):
+                    raise ValueError("Persistent " + label + " references the consumed boot entry")
+        elif low_references != [(base + 8, body["address"])]:
             raise ValueError("Unexpected resident literal into the temporary code page")
     else:
         if body["address"] != base or header[3] != base or len(transfer) != 84:
@@ -180,6 +230,9 @@ def verify_boot_layout(elf_path, symbols, kernel, transfer, transient, console_r
             "transfer_entry": transfer_base, "transfer_bytes": len(transfer),
             "transfer_end": transfer_base + len(transfer),
             "unchanged_transition_prefix_bytes": 84, "allocated_exports": allocated,
+            "noload_sections": noload,
+            "console_runtime_export_bytes": len(console_runtime) if console_runtime is not None else 0,
+            "cd_scratch_reuses_transfer_after_handoff": console_runtime is not None,
             "runtime_must_not_call_transient_body": transient}
 
 
@@ -274,7 +327,7 @@ def verify_edge_profile(symbols, kernel, start_enabled, actions_enabled):
 
 def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_trace=False,
             start_edge_latch=False, input_before_intback=False, action_edge_latch=False,
-            console_resident=None, console_aux=None):
+            console_resident=None, console_aux=None, console_runtime=None):
     if action_edge_latch and not start_edge_latch:
         raise ValueError("Action edge retention requires the START edge profile")
     if len(epr) != 1048576 or sha(epr) != EPR_SHA256:
@@ -504,7 +557,7 @@ def prepare(epr, symbols, game_adapters=False, native_input=False, rtc_guard_tra
                         "review_scope": "Exact-source call-order adaptation; arbitrary dynamic mid-block targets and physical Saturn timing are not proven"})
     if console_resident is not None:
         from console.prepare_console import patch_console
-        result, console_patches = patch_console(result, epr, symbols, console_resident, console_aux)
+        result, console_patches = patch_console(result, epr, symbols, console_resident, console_aux, console_runtime)
         superseded = [p for p in patches if 0x8a9e <= p["raw_offset"] < 0x8ba0]
         if ([p["raw_offset"] for p in superseded] != [0x8b50,0x8b54,0x8b60,0x8b6c] or
                 any(p["kind"] != "instruction_referenced_pointer_literal" for p in superseded)):
@@ -588,14 +641,15 @@ def main():
         raise ValueError("Console mode requires the complete native production profile")
     console_resident = (HERE / "build/console_resident.bin").read_bytes() if args.console_mode else None
     console_aux = (HERE / "build/console_aux.bin").read_bytes() if args.console_mode else None
+    console_runtime = (HERE / "build/console_runtime.bin").read_bytes() if args.console_mode else None
     program, patches = prepare(epr, symbols, args.game_adapters, args.native_input,
                                args.rtc_guard_trace, args.start_edge_latch, args.input_before_intback,
-                               args.action_edge_latch, console_resident, console_aux)
+                               args.action_edge_latch, console_resident, console_aux, console_runtime)
     kernel = (HERE / "build/kernel.bin").read_bytes()
     edge_profile = verify_edge_profile(symbols, kernel, args.start_edge_latch, args.action_edge_latch)
     transfer = (HERE / "build/transition.bin").read_bytes()
     boot_layout = verify_boot_layout(HERE / "build/kernel.elf", symbols, kernel, transfer,
-                                     args.transient_boot, console_resident, console_aux)
+                                     args.transient_boot, console_resident, console_aux, console_runtime)
     trap_layout, trap_stubs = trap_inventory(symbols, kernel)
     if args.start_edge_latch:
         if symbols["_twc_pending_start_edges"]["address"] != symbols["_twc_kernel_report"]["address"] + 68:
@@ -612,12 +666,15 @@ def main():
             raise ValueError("START tail does not replay the original pops and reach its consumer")
     if symbols["_kernel_end"]["address"] > 0x06003D00 or len(kernel) > 0x3000:
         raise ValueError("Resident kernel exceeds reservation")
-    if len(transfer) > 4096:
+    if len(transfer) > (2048 if args.console_mode else 4096):
         raise ValueError("Transition exceeds last low-RAM page")
     cd = HERE / "cd"
     cd.mkdir(exist_ok=True)
     console_overlay = None
+    runtime_memory = None
     if args.console_mode:
+        from console.audit_runtime_memory import audit_runtime_memory
+        runtime_memory = audit_runtime_memory(epr)
         console_overlay = (HERE / "build/console_overlay.bin").read_bytes()
         if (not 16 < len(console_overlay) <= 0x10000 or struct.unpack_from(">4I",console_overlay) !=
                 (0x54434f38,1,len(console_overlay),0x00200010)):
@@ -690,6 +747,12 @@ def main():
         "console": ({"abi": 1, "state_address": 0x06009480, "state_bytes": 64,
                      "resident_bytes": len(console_resident), "resident_sha256": sha(console_resident),
                      "auxiliary_bytes": len(console_aux), "auxiliary_sha256": sha(console_aux),
+                     "runtime_bytes": len(console_runtime), "runtime_sha256": sha(console_runtime),
+                     "runtime_span": [symbols["_console_runtime_start"]["address"], symbols["_console_runtime_end"]["address"]],
+                     "runtime_carrier_raw_span": [0xfa000,0xfa000+len(console_runtime)],
+                     "runtime_memory_audit": runtime_memory,
+                     "cd_scratch_span": [0x002ff000,0x002ff800],
+                     "control_pointer_hooks": [0x06004228,0x060068c8],
                      "crt_command_buffers_span": [symbols["_console_crt_mutable_start"]["address"],
                                                    symbols["_console_crt_mutable_end"]["address"]],
                      "overlay_bytes": len(console_overlay), "overlay_sha256": sha(console_overlay),

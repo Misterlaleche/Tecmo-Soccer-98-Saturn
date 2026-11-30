@@ -3,10 +3,12 @@ import importlib.util
 import json
 from pathlib import Path
 import struct
+import sys
 import unittest
 
 BOOT = Path(__file__).resolve().parents[1]
 ROOT = BOOT.parents[1]
+sys.path.insert(0, str(BOOT))
 SPEC = importlib.util.spec_from_file_location("prepare_console", BOOT / "console/prepare_console.py")
 MODULE = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(MODULE)
@@ -20,20 +22,26 @@ class ConsolePayload(unittest.TestCase):
                        "_twc_console_dispatch": {"address": 0x06008af4},
                        "_twc_crt_vdp1_hook": {"address": 0x060093c0},
                        "_twc_crt_window1_clip": {"address": 0x06009420},
-                       "_twc_crt_window1_local": {"address": 0x06009440}}
+                       "_twc_crt_window1_local": {"address": 0x06009440},
+                       "_twc_console_scheduler": {"address": 0x06002000},
+                       "_twc_console_join_poll": {"address": 0x002f6648},
+                       "_console_runtime_start": {"address": 0x002f6648},
+                       "_console_runtime_binary_end": {"address": 0x002f6658}}
+        cls.runtime = bytes.fromhex("0009") * 8
         cls.resident = bytes.fromhex("000b0009") + bytes(1600)
         cls.auxiliary = bytes.fromhex("0009") + bytes(240) + bytes.fromhex("06003d3c06003d4406004a6c") + bytes(4)
         cls.flow = json.loads((BOOT / "console/contracts/flow.json").read_text())
         cls.attract = json.loads((BOOT / "console/contracts/attract.json").read_text())
 
-    def patch(self, epr=None, program=None, resident=None):
+    def patch(self, epr=None, program=None, resident=None, runtime=None):
         epr = self.epr if epr is None else epr
         if program is None:
             program = bytearray(epr[0x4000:0xfc000])
             for offset in (0x8b50,0x8b54,0x8b60,0x8b6c):
                 struct.pack_into(">I",program,offset-0x4000,struct.unpack_from(">I",epr,offset)[0]+0x3700)
         return MODULE.patch_console(program, epr, self.symbols,
-            self.resident if resident is None else resident,self.auxiliary)
+            self.resident if resident is None else resident,self.auxiliary,
+            self.runtime if runtime is None else runtime)
 
     def test_complete_patch_does_not_cross_audited_extents(self):
         original = self.epr[0x4000:0xfc000]
@@ -72,8 +80,36 @@ class ConsolePayload(unittest.TestCase):
         for literal in self.flow["idle_poll"]["pointer_literals"]:
             self.assertEqual(struct.unpack_from(">I", output, int(literal,16)-0x06004000)[0],
                              self.symbols["_twc_console_poll"]["address"])
-        self.assertEqual(output[0x648f8-0x4000:0x64906-0x4000], b"PRESS START\0\0\0")
+        self.assertEqual(output[0x648f8-0x4000:0x64907-0x4000], b"P1 Press Start\0")
+        self.assertEqual(output[0x64907-0x4000], 255)
+        self.assertEqual(output[0x64908-0x4000:0x6491c-0x4000], b"P2 Press Start" + bytes(6))
         self.assertEqual(output[0x6491c-0x4000:0x6492f-0x4000], b"PRESS START BUTTON\0")
+
+    def test_scheduler_and_join_hooks_replace_only_pointer_cells(self):
+        output, _ = self.patch()
+        for at, target in ((0x4228, 0x06002000), (0x68c8, 0x002f6648)):
+            self.assertEqual(struct.unpack_from(">I", output, at-0x4000)[0], target)
+            self.assertEqual(output[at+4-0x4000:at+12-0x4000], self.epr[at+4:at+12])
+
+    def test_runtime_uses_exact_ff_carrier_without_altering_table_data(self):
+        output, changes = self.patch()
+        self.assertEqual(output[0xfa000-0x4000:0xfa010-0x4000], self.runtime)
+        self.assertEqual(output[0xfa010-0x4000:0xfa9b8-0x4000], bytes([255])*(0x9b8-16))
+        self.assertEqual(output[0xa0000-0x4000:0xd8000-0x4000], self.epr[0xa0000:0xd8000])
+        carrier = [r for r in changes if r["kind"] == "console_runtime_carrier"]
+        self.assertEqual(len(carrier), 1)
+        self.assertEqual(carrier[0]["runtime_destination"], 0x002f6648)
+
+    def test_oversized_unaligned_or_already_used_carrier_is_rejected(self):
+        for runtime in (b"", self.runtime[:-1], bytes(0x9bc)):
+            with self.subTest(size=len(runtime)), self.assertRaises(ValueError):
+                self.patch(runtime=runtime)
+        program = bytearray(self.epr[0x4000:0xfc000])
+        for at in (0x8b50,0x8b54,0x8b60,0x8b6c):
+            struct.pack_into(">I",program,at-0x4000,struct.unpack_from(">I",self.epr,at)[0]+0x3700)
+        program[0xfa000-0x4000] = 0
+        with self.assertRaises(ValueError):
+            self.patch(program=program)
 
     def test_only_classified_card_waits_are_extended(self):
         output, changes = self.patch()

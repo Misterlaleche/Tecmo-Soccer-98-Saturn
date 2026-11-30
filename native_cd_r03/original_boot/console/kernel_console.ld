@@ -2,6 +2,13 @@ OUTPUT_FORMAT("elf32-sh")
 OUTPUT_ARCH(sh)
 ENTRY(_twc_kernel_entry)
 SECTIONS {
+  /* This page prefix becomes CD/pause scratch only after the one-shot boot
+   * has jumped to the original program. It must not enter kernel BSS clear. */
+  .cd_scratch 0x002ff000 (NOLOAD) : {
+    _cd_scratch_start = .;
+    KEEP(*(.bss.twc_cd_scratch .cd_scratch))
+    _cd_scratch_end = .;
+  }
   . = 0x002ff000;
   _transfer_start = .;
   .transfer : {
@@ -50,6 +57,25 @@ SECTIONS {
     . = 0x644;
     _console_resident_end = .;
   }
+  /* ACCT decoder ends exactly at6648; CAPA begins at7000. The blob is
+   * carried in original FF bytes at rawfa000 and installed after takeover. */
+  .console_runtime 0x002f6648 : {
+    _console_runtime_start = .;
+    KEEP(*console_console_runtime.o(.text* .rodata* .data*))
+    *console_console_controls.o(.text.read_keys .text.player_keys .text.chord
+      .text.consume_actions .text.twc_console_controls_timing .text.twc_console_abort_task)
+    KEEP(*console_console_controls_tail.o(.text*))
+    *backend_twc_cd_reader.o(.text.le32 .text.twc_cd_read_bytes)
+    . = ALIGN(4);
+    _console_runtime_binary_end = .;
+  }
+  .console_runtime_bss (NOLOAD) : {
+    _console_runtime_bss_start = .;
+    *(.bss.console_runtime .console_runtime_bss)
+    . = ALIGN(4);
+    _console_runtime_bss_end = .;
+  }
+  _console_runtime_end = .;
   . = 0x06000d00;
   _kernel_start = .;
   .text : {
@@ -61,6 +87,7 @@ SECTIONS {
     KEEP(*(.text.twc_load_capa_table))
     KEEP(*(.text.twc_sound_port_bridge))
     KEEP(*(.text.twc_start_edges_consume))
+    KEEP(*(.text.twc_console_scheduler))
     *(.text.stv_wrappers)
     *(.text.twc_stv_leaves)
     *(.text.twc_stv_config)
@@ -92,7 +119,12 @@ ASSERT(twc_transition_entry == 0x002ff000, "Transition entry moved")
 ASSERT(_boot_body_start == 0x002ff054, "Original transition size changed")
 ASSERT(_twc_kernel_boot == _boot_body_start, "Temporary boot body moved")
 ASSERT(_boot_body_end > _boot_body_start, "Temporary boot body is missing")
-ASSERT(_transfer_end <= 0x00300000, "Temporary boot exceeds last low-RAM page")
+ASSERT(_transfer_end <= 0x002ff800, "Temporary boot exceeds consumed scratch prefix")
+ASSERT(_cd_scratch_start == 0x002ff000, "CD scratch start moved")
+ASSERT(_cd_scratch_end == 0x002ff800, "CD scratch must be exactly2048 bytes")
+ASSERT(_console_runtime_start == 0x002f6648, "Runtime start exceeds ACCT allocation proof")
+ASSERT(_console_runtime_binary_end > _console_runtime_start, "Runtime export is missing")
+ASSERT(_console_runtime_end <= 0x002f7000, "Runtime overlaps original CAPA data")
 ASSERT(_kernel_start >= 0x06000d00, "Kernel overwrites retained retail BIOS")
 ASSERT(_kernel_end <= 0x06003d00, "Resident code/data/scratch overlaps private STV window")
 ASSERT(_twc_stv_window + 0x300 == 0x06004000, "Incorrect private window end")

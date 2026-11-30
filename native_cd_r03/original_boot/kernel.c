@@ -10,6 +10,8 @@
 #endif
 #if TWC_CONSOLE_MODE
 #include "console/twc_console.h"
+#include "console/console_controls.h"
+#include "console/console_runtime.h"
 #include "console_generated.h"
 #endif
 
@@ -132,6 +134,7 @@ static void native_tick_service(void)
 #endif
 #if TWC_CONSOLE_MODE
     twc_console_crt_apply();
+    twc_console_runtime_tick();
 #endif
 }
 
@@ -193,6 +196,9 @@ static void full_timing_service(unsigned command)
     int result = twc_backup_timing(&twc_native_backup_state, twc_stv_window,
                                   command, twc_native_frame_state.clock_counter);
     if (result < 0) twc_trap_688(command);
+#if TWC_CONSOLE_MODE
+    else twc_console_controls_timing(command);
+#endif
 }
 #endif
 #endif
@@ -203,7 +209,15 @@ static void full_timing_service(unsigned command)
 static u32 destination_capacity(const void *destination)
 {
     const u32 p = (u32)destination & 0x1fffffffu;
-    if (p >= 0x00200000u && p < 0x00300000u) return 0x00300000u - p;
+    if (p >= 0x00200000u && p < 0x00300000u) {
+#if TWC_CONSOLE_MODE
+        if (p < TWC_CONSOLE_RUNTIME_ADDRESS) return TWC_CONSOLE_RUNTIME_ADDRESS - p;
+        if (p < TWC_CONSOLE_RUNTIME_LIMIT) return 0u;
+        if (p < TWC_CONSOLE_CD_SCRATCH_ADDRESS) return TWC_CONSOLE_CD_SCRATCH_ADDRESS - p;
+        if (p < TWC_CONSOLE_CD_SCRATCH_LIMIT) return 0u;
+#endif
+        return 0x00300000u - p;
+    }
     if (p >= 0x06004000u && p < 0x06100000u) return 0x06100000u - p;
     if (p >= 0x05c00000u && p < 0x05c80000u) return 0x05c80000u - p;
     if (p >= 0x05e00000u && p < 0x05e80000u) return 0x05e80000u - p;
@@ -255,6 +269,9 @@ static unsigned read_file(const char *name, void *destination, u32 caller, u32 k
     twc_kernel_report.last_caller = caller;
     twc_kernel_report.last_destination = (u32)destination;
     twc_kernel_report.phase = TWC_KERNEL_READING;
+#if TWC_CONSOLE_MODE
+    twc_console_loading_begin();
+#endif
     if (!twc_kernel_report.fs_ready) stop(0x11000001u, caller);
     if (!valid_name_pointer(name)) stop(0x11000002u, caller);
     for (i = 0u; i < 12u; ++i) {
@@ -364,6 +381,18 @@ twc_kernel_boot(void)
 {
     volatile u32 *p;
     u32 i;
+#if TWC_CONSOLE_MODE
+    extern u32 console_runtime_start, console_runtime_binary_end;
+    extern u32 console_runtime_bss_start, console_runtime_bss_end;
+    const volatile u32 *carrier = (const volatile u32 *)TWC_CONSOLE_RUNTIME_CARRIER;
+    /* TRANSFER has copied PROGRAM and disabled/purged the cache. Do not copy
+     * from low-RAM staging: the destination overlaps that consumed staging.
+     * The original startup will retire the high-RAM FF carrier as its BSS. */
+    for (p = (volatile u32 *)((u32)&console_runtime_start | 0x20000000u);
+         p < (volatile u32 *)((u32)&console_runtime_binary_end | 0x20000000u); ++p)
+        *p = *carrier++;
+    for (p = &console_runtime_bss_start; p < &console_runtime_bss_end; ++p) *p = 0u;
+#endif
     /* No CRT or GBR-relative runtime is used. Clear only this linked BSS. */
     for (p = &kernel_bss_start; p < &kernel_bss_end; ++p) *p = 0u;
     twc_kernel_report.magic = 0x54574b34u; /* TWK4 */

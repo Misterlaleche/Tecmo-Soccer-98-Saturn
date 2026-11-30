@@ -31,6 +31,8 @@ def parse_args(argv=None):
                     help="run native610 before SGL submits INTBACK, preserving both VBlank paths")
     ap.add_argument("--console-mode", action="store_true",
                     help="coinless console menu, saved game options, CRT centering and readable attract cards")
+    ap.add_argument("--kernel-only", action="store_true",
+                    help="compile/link/export the bridge only; do not prepare or build a disc")
     ap.add_argument("--region-word", type=lambda v: int(v, 0), default=0x4000,
                     help="source-derived native credit policy: default USA ST-V0x4000; recorded in build report")
     ap.add_argument("--epr", type=Path, default=ROOT / "intake_r02/recovered/epr20819.24")
@@ -122,7 +124,8 @@ def main():
     if args.timing_begin:
         sources += ["timing_begin/twc_timing_begin.c"]
     if args.console_mode:
-        sources += ["console/console_gateway.c", "console/console_crt.c", "console/console_crt_hook.s"]
+        sources += ["console/console_gateway.c", "console/console_crt.c", "console/console_crt_hook.s",
+                    "console/console_controls.c", "console/console_controls_tail.s", "console/console_runtime.c"]
     objects = []
     try:
         if args.console_mode:
@@ -162,12 +165,16 @@ def main():
                      build / "kernel.elf", build / "console_resident.bin"])
                 run([objcopy, "-O", "binary", "--only-section=.console_aux",
                      build / "kernel.elf", build / "console_aux.bin"])
+                run([objcopy, "-O", "binary", "--only-section=.console_runtime",
+                     build / "kernel.elf", build / "console_runtime.bin"])
         else:
             run([objcopy, "-O", "binary", build / "kernel.elf", build / "kernel.bin"])
             run([cc, "-m2", "-mb", "-c", HERE / "transition.s", "-o", build / "transition.o"])
             run([cc, "-m2", "-mb", "-nostdlib", "-Wl,-T," + str(HERE / "transition.ld"),
                  build / "transition.o", "-o", build / "transition.elf"])
             run([objcopy, "-O", "binary", build / "transition.elf", build / "transition.bin"])
+        if args.kernel_only:
+            return
         run([sys.executable, HERE / "prepare_payload.py", "--epr", args.epr,
              *(["--game-adapters"] if args.game_adapters else []),
              *(["--native-input"] if args.native_input else []),
@@ -186,7 +193,8 @@ def main():
     finally:
         log.close()
         text = (HERE / "build.log").read_text()
-        report = {"schema": 1, "retail_handoff_enabled": args.retail_handoff, "config634_enabled": args.config634,
+        report = {"schema": 1, "kernel_only": args.kernel_only,
+                  "retail_handoff_enabled": args.retail_handoff, "config634_enabled": args.config634,
                   "game_adapters_enabled": args.game_adapters,
                   "native_input_enabled": args.native_input, "native_input_region_word": args.region_word,
                   "native_backup_enabled": args.native_backup,
@@ -202,9 +210,12 @@ def main():
                   "console_mode_enabled": args.console_mode,
                   "commands": commands, "diagnostics": [line for line in text.splitlines() if "warning:" in line.lower() or "error:" in line.lower()],
                   "artifacts": []}
-        for name in ["build/kernel.elf", "build/kernel.bin", "build/transition.bin",
+        artifacts = ["build/kernel.elf", "build/kernel.bin", "build/transition.bin",
                      "build/console_overlay.elf", "build/console_overlay.bin", "build/console_resident.bin",
-                     "game.elf", "game.raw", "game.ip.bin", "game.iso", "game.bin", "game.cue"]:
+                     "build/console_aux.bin", "build/console_runtime.bin"]
+        if not args.kernel_only:
+            artifacts += ["game.elf", "game.raw", "game.ip.bin", "game.iso", "game.bin", "game.cue"]
+        for name in artifacts:
             p = HERE / name
             if p.exists():
                 data = p.read_bytes()

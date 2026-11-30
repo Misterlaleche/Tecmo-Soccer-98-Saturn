@@ -14,7 +14,7 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def patch_console(program, epr, symbols, resident, auxiliary):
+def patch_console(program, epr, symbols, resident, auxiliary, runtime=None):
     if len(epr) != 1048576 or sha(epr) != SOURCE_SHA:
         raise ValueError("Console patches require the verified World Cup98 source")
     if len(program) != END-START:
@@ -26,11 +26,46 @@ def patch_console(program, epr, symbols, resident, auxiliary):
     if (len(auxiliary) != 0x102 or auxiliary[:2] != b"\x00\x09" or
             auxiliary[0xf2:0xfe] != bytes.fromhex("06003d3c06003d4406004a6c")):
         raise ValueError("Console auxiliary export must preserve the relocated shared literals")
+    from console.audit_runtime_memory import audit_runtime_memory
+    memory = audit_runtime_memory(epr)
+    runtime_start, runtime_limit = memory["runtime_span"]
+    if (runtime is None or not 0 < len(runtime) <= runtime_limit-runtime_start or len(runtime) & 3
+            or symbols["_console_runtime_start"]["address"] != runtime_start
+            or symbols["_console_runtime_binary_end"]["address"] != runtime_start+len(runtime)):
+        raise ValueError("Console runtime export exceeds or mismatches its audited reservation")
     flow = json.loads((HERE / "contracts/flow.json").read_text())
     attract = json.loads((HERE / "contracts/attract.json").read_text())
     poll_region = json.loads((HERE / "contracts/poll_region.json").read_text())
     if flow["source_sha256"] != SOURCE_SHA or attract["epr_sha256"] != SOURCE_SHA:
         raise ValueError("Console research contract uses a different source")
+    controls = json.loads((HERE / "contracts/control_hooks.json").read_text())
+    if controls["source_epr_sha256"] != SOURCE_SHA:
+        raise ValueError("Console control hooks use a different original program")
+
+    def guards(value):
+        if isinstance(value, dict):
+            if "address" in value and "expected_hex" in value:
+                yield value
+            for child in value.values():
+                yield from guards(child)
+        elif isinstance(value, list):
+            for child in value:
+                yield from guards(child)
+
+    for row in guards(controls):
+        at = int(row["address"], 0)-BASE
+        before = bytes.fromhex(row["expected_hex"])
+        if (row.get("bytes", len(before)) != len(before) or not 0 <= at < at+len(before) <= len(epr)
+                or epr[at:at+len(before)] != before):
+            raise ValueError("Console control preimage differs at " + row["address"])
+    # These two now-retired coin strings have no other original consumers,
+    # including pointers to their interiors. The title's third string stays.
+    for begin, end, expected in ((0x060648f8,0x06064907,[0x8e78]),
+                                 (0x06064908,0x0606491c,[0x8e7c])):
+        actual = [at for at in range(0,len(epr)-3,2)
+                  if begin <= (struct.unpack_from(">I",epr,at)[0] & 0x1fffffff) < end]
+        if actual != expected:
+            raise ValueError("Console join-string pointer inventory changed")
     output, patches = bytearray(program), []
 
     def edit(offset, before, after, kind, prepared_before=None, **evidence):
@@ -93,12 +128,29 @@ def patch_console(program, epr, symbols, resident, auxiliary):
     hook = flow["coordinator_hook"]
     edit(0x5884, bytes.fromhex(hook["before"]), bytes.fromhex(hook["replacement_prefix"])+
          struct.pack(">I",symbols["_twc_console_dispatch"]["address"]), "console_scene_dispatch")
+    for name, raw, expected in (("scheduler_hook",0x4228,"060053e0"),
+                                ("join_hook",0x68c8,"06008ba0")):
+        hook = controls[name]
+        target = symbols[hook["symbol"]]["address"]
+        if (int(hook["address"],0) != BASE+raw or hook["bytes"] != 4
+                or hook["expected_hex"] != expected or target & 1
+                or not (0x06000d00 <= target < 0x06003d00
+                        or runtime_start <= target < runtime_start+len(runtime))):
+            raise ValueError("Console control hook is not the audited persistent pointer")
+        edit(raw, bytes.fromhex(expected), struct.pack(">I",target),
+             "console_"+name, replacement_symbol=hook["symbol"])
+    carrier = memory["carrier_raw_span"][0]
+    edit(carrier, bytes([255])*len(runtime), runtime, "console_runtime_carrier",
+         runtime_destination=runtime_start, runtime_reservation=memory["runtime_span"],
+         copied_by="twc_kernel_boot after PROGRAM takeover; before original BSS clear",
+         source_uncached=BASE+carrier+0x20000000)
     # The removed screen is specifically the regional coin/credit statistics
     # page, not a game-options or match screen. Its delay had no START poll.
     edit(0x582a, bytes.fromhex("d387430b0009"), bytes.fromhex("000900090009"),
          "console_skip_obsolete_credit_statistics")
-    for at, original in ((0x648f8,b"INSERT COIN(S)\0"), (0x64908,b"INSERT MORE COIN(S)\0")):
-        replacement = b"PRESS START" + bytes(len(original)-11)
+    for at, original, text in ((0x648f8,b"INSERT COIN(S)\0",b"P1 Press Start"),
+                               (0x64908,b"INSERT MORE COIN(S)\0",b"P2 Press Start")):
+        replacement = text + bytes(len(original)-len(text))
         edit(at,original,replacement,"console_coin_prompt_to_press_start")
     if len(attract["entries"]) != 112:
         raise ValueError("Incomplete text-card wait inventory")

@@ -9,6 +9,13 @@ typedef unsigned char u8;
 #define TWC_STV_BASE 0x06003d00u
 #define TWC_STV_BIAS 0x3700u
 #define TWC_LOADER_REPORT 0x002fe000u
+/* Audited post-handoff reservations; see console/contracts/runtime_memory.json.
+ * The CD scratch overlaps consumed TRANSFER and must never be boot-cleared. */
+#define TWC_CONSOLE_RUNTIME_ADDRESS 0x002f6648u
+#define TWC_CONSOLE_RUNTIME_LIMIT 0x002f7000u
+#define TWC_CONSOLE_RUNTIME_CARRIER 0x260fa000u
+#define TWC_CONSOLE_CD_SCRATCH_ADDRESS 0x002ff000u
+#define TWC_CONSOLE_CD_SCRATCH_LIMIT 0x002ff800u
 #ifndef TWC_COMPACT_DIAGNOSTICS
 #define TWC_COMPACT_DIAGNOSTICS 0
 #endif
